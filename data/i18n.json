@@ -79,9 +79,9 @@
       "zh-Hant": "Silver Palace"
     },
     "nav.roadmap": {
-      "ko": "로드맵",
-      "en": "Roadmap",
-      "zh-Hant": "路線圖"
+      "ko": "출시 일정",
+      "en": "Releases",
+      "zh-Hant": "上市時程"
     },
     "nav.about": {
       "ko": "플랫폼 소개",
@@ -259,9 +259,9 @@
       "zh-Hant": "整理 {game} 的上市時程、開發商、平台與附來源的確認事實；資料到位後角色資料庫、計算器與地圖將陸續開放。"
     },
     "hub.kicker": {
-      "ko": "MULTI-GAME HUB · 3개 언어",
-      "en": "MULTI-GAME HUB · 3 LANGUAGES",
-      "zh-Hant": "多遊戲資訊站 · 3 種語言"
+      "ko": "게임 정보 허브 · 3개 언어",
+      "en": "Game info hub · 3 languages",
+      "zh-Hant": "遊戲資訊站 · 3 種語言"
     },
     "hub.title": {
       "ko": "게임 하나를 고르면, 숫자와 지도가 따라옵니다.",
@@ -274,9 +274,9 @@
       "zh-Hant": "所有遊戲，一個網址"
     },
     "hub.sub": {
-      "ko": "op.gg처럼 게임만 바꿔 끼우는 구조입니다. 지금은 아난타가 열려 있고, 팰월드 모바일과 PUBG: DED.NET은 출시 전 정보부터 쌓고 있습니다.",
-      "en": "Built like op.gg: swap the game, keep the tools. ANANTA is live today; Palworld Mobile and PUBG: DED.NET are already collecting pre-launch facts.",
-      "zh-Hant": "像 op.gg 一樣只替換遊戲、工具不變。目前《無限大》已開放，《幻獸帕魯 Mobile》與《PUBG: DED.NET》正在累積上市前資訊。"
+      "ko": "신작 출시 전 정보부터 캐릭터 데이터, 피해 계산기, 지도까지 한 곳에 모읍니다. 지금은 실버 팰리스와 아난타를 다루고, 팰월드 모바일·PUBG: DED.NET은 출시 전 정보부터 쌓고 있습니다.",
+      "en": "Pre-launch news, character data, damage calculators and maps for every game we cover. Silver Palace and ANANTA are live; Palworld Mobile and PUBG: DED.NET are already collecting pre-launch facts.",
+      "zh-Hant": "從上市前情報到角色資料、傷害計算器與地圖，都收在同一個地方。目前收錄 Silver Palace 與《無限大》，《幻獸帕魯 Mobile》與《PUBG: DED.NET》正累積上市前資訊。"
     },
     "hub.stats.games": {
       "ko": "등록된 게임",
@@ -354,89 +354,59 @@
       "zh-Hant": "上市後開放"
     },
     "hub.platform.title": {
-      "ko": "왜 멀티게임 허브인가",
-      "en": "Why a multi-game hub",
-      "zh-Hant": "為何採用多遊戲架構"
+      "ko": "게임마다 같은 자리에 같은 도구",
+      "en": "Same tools, same place, every game",
+      "zh-Hant": "每款遊戲，同樣位置、同樣工具"
     },
     "hub.platform.sub": {
-      "ko": "게임이 늘어도 주소·검색·SEO가 깨지지 않도록 처음부터 게임 단위로 나눠 지었습니다.",
-      "en": "Built game-first so URLs, search and SEO keep working as titles are added.",
-      "zh-Hant": "從一開始就以遊戲為單位建置，新增作品時網址、搜尋與 SEO 不會崩壞。"
+      "ko": "게임을 바꿔도 캐릭터 표·계산기·지도가 익숙한 자리에 있습니다.",
+      "en": "Switch games and the character tables, calculators and maps stay where you left them.",
+      "zh-Hant": "換一款遊戲，角色表、計算器與地圖仍在熟悉的位置。"
     },
     "hub.point.data.title": {
-      "ko": "게임은 데이터 폴더 하나",
-      "en": "A game is one data folder",
-      "zh-Hant": "一款遊戲就是一個資料夾"
+      "ko": "캐릭터·계산기·지도가 한 세트",
+      "en": "Characters, calculator, map",
+      "zh-Hant": "角色、計算器、地圖"
     },
     "hub.point.data.desc": {
-      "ko": "data/games/<slug>/ 에 메타·캐릭터·무기·지도·소식을 넣고 registry.json에 한 줄 등록하면 페이지가 생성됩니다.",
-      "en": "Drop meta, characters, weapons, map and news into data/games/<slug>/, add one line to registry.json, and the pages build themselves.",
-      "zh-Hant": "將設定、角色、武器、地圖、消息放入 data/games/<slug>/，在 registry.json 加一行，頁面即自動產生。"
+      "ko": "게임을 고르면 캐릭터 표, 피해 계산기, 지도 페이지가 함께 열립니다. 아난타는 캐릭터 16명과 무기 피해 계산기, 노바시티 지도가 열려 있습니다.",
+      "en": "Pick a game and its character table, damage calculator and map open together. ANANTA ships 16 characters, a weapon damage calculator and the Nova City map.",
+      "zh-Hant": "選一款遊戲，角色表、傷害計算器與地圖頁面會一同開啟。《無限大》目前有 16 名角色、武器傷害計算器與諾瓦市地圖。"
     },
     "hub.point.url.title": {
-      "ko": "주소는 게임별로 고정",
-      "en": "Stable per-game URLs",
-      "zh-Hant": "各遊戲固定網址"
+      "ko": "같은 화면, 같은 사용법",
+      "en": "One layout, learned once",
+      "zh-Hant": "相同版面，一次就上手"
     },
     "hub.point.url.desc": {
-      "ko": "/{언어}/{게임}/characters/ 처럼 규칙이 같아서, 새 게임도 같은 자리에서 같은 도구를 씁니다.",
-      "en": "Every title uses /{lang}/{game}/characters/ and friends, so the same tool sits in the same place.",
-      "zh-Hant": "所有作品都用 /{lang}/{game}/characters/ 等相同規則，工具位置一致。"
+      "ko": "게임이 바뀌어도 도구의 자리와 조작이 같아서, 새 게임을 열어도 화면을 다시 익히지 않아도 됩니다.",
+      "en": "Tools keep the same spot and the same controls, so a new game never means a new interface to learn.",
+      "zh-Hant": "工具位置與操作方式不變，換新遊戲也不必重新適應介面。"
     },
     "hub.point.truth.title": {
-      "ko": "확인된 값만, 출처와 함께",
-      "en": "Confirmed values only, with sources",
-      "zh-Hant": "只放確認值，並附來源"
+      "ko": "수치에는 출처와 확인일",
+      "en": "Every figure has a source and a date",
+      "zh-Hant": "每項數值都附來源與日期"
     },
     "hub.point.truth.desc": {
-      "ko": "모르는 값은 비워 두고, 샘플은 샘플이라고 표시합니다. 게임이 늘어도 이 규칙은 같습니다.",
-      "en": "Unknown values stay empty and samples are labelled. The rule holds for every game added.",
-      "zh-Hant": "未知數值留空，範例資料明確標示；新增作品也遵守同一規則。"
+      "ko": "확률·요구 사양처럼 바뀌는 값에는 기준일을 함께 적었고, 확인되지 않은 값은 비워 둡니다.",
+      "en": "Values that move — drop rates, system requirements — carry the date we checked them. Anything still unconfirmed stays blank.",
+      "zh-Hant": "會變動的數值（機率、系統需求）附上查核日期，尚未確認的數值留空。"
     },
     "hub.roadmap.title": {
-      "ko": "새 게임 추가 로드맵",
-      "en": "Roadmap for new games",
-      "zh-Hant": "新遊戲新增路線圖"
+      "ko": "출시 일정",
+      "en": "Release calendar",
+      "zh-Hant": "上市時程"
     },
     "hub.roadmap.sub": {
-      "ko": "세 단계면 끝입니다. 코드는 건드리지 않습니다.",
-      "en": "Three steps. No code changes.",
-      "zh-Hant": "三個步驟，無需改程式。"
-    },
-    "hub.roadmap.step1.title": {
-      "ko": "1. registry.json에 등록",
-      "en": "1. Register in registry.json",
-      "zh-Hant": "1. 登錄 registry.json"
-    },
-    "hub.roadmap.step1.desc": {
-      "ko": "slug·상태(active/upcoming)·모듈·테마 색만 적으면 목록과 검색에 자동으로 뜹니다.",
-      "en": "Add slug, status (active/upcoming), modules and theme colour; the game appears in the list and search.",
-      "zh-Hant": "填入 slug、狀態（active/upcoming）、模組與主題色，即自動出現在列表與搜尋中。"
-    },
-    "hub.roadmap.step2.title": {
-      "ko": "2. 데이터 폴더 채우기",
-      "en": "2. Fill the data folder",
-      "zh-Hant": "2. 填入資料夾"
-    },
-    "hub.roadmap.step2.desc": {
-      "ko": "game_meta.json은 필수, 캐릭터·무기·지도·소식은 해당 모듈을 켤 때만 필요합니다.",
-      "en": "game_meta.json is required; characters, weapons, map and news are needed only for the modules you enable.",
-      "zh-Hant": "game_meta.json 為必備；角色、武器、地圖、消息僅在啟用對應模組時需要。"
-    },
-    "hub.roadmap.step3.title": {
-      "ko": "3. 빌드·검사·배포",
-      "en": "3. Build, check, deploy",
-      "zh-Hant": "3. 建置、檢查、部署"
-    },
-    "hub.roadmap.step3.desc": {
-      "ko": "build.py --clean → check_build.py → push. 언어·hreflang·sitemap·검색 인덱스가 함께 갱신됩니다.",
-      "en": "build.py --clean → check_build.py → push. Languages, hreflang, sitemap and the search index update together.",
-      "zh-Hant": "build.py --clean → check_build.py → push，語言、hreflang、sitemap 與搜尋索引同步更新。"
+      "ko": "확인된 공식 일정만 적었습니다. 날짜가 바뀌면 이 목록부터 고칩니다.",
+      "en": "Only officially dated releases. When a date moves, this list changes first.",
+      "zh-Hant": "只列官方已公布的日期，日期變動時會先更新這裡。"
     },
     "hub.roadmap.note": {
-      "ko": "지금 등록된 3개 게임이 이 구조의 첫 증거입니다: 아난타는 풀 데이터, 나머지 둘은 메타만으로 이미 랜딩 페이지가 서 있습니다.",
-      "en": "The three games here are the proof: ANANTA runs on full data, while the other two already stand on metadata alone.",
-      "zh-Hant": "現有三款遊戲就是證明：《無限大》使用完整資料，其餘兩款僅靠設定資料便已有專屬頁面。"
+      "ko": "날짜는 각 게임의 공식 발표를 기준으로 적었습니다. 지역과 플랫폼에 따라 하루 앞뒤로 갈 수 있습니다.",
+      "en": "Dates follow each game's official announcement and can move by a day depending on region and platform.",
+      "zh-Hant": "日期依各遊戲官方公告，可能因地區與平台相差一天。"
     },
     "hub.hubs.title": {
       "ko": "게임별 전용 허브",
@@ -444,9 +414,9 @@
       "zh-Hant": "遊戲專屬資訊站"
     },
     "hub.hubs.sub": {
-      "ko": "GMeta 공통 구조 대신 그 게임만을 위해 만든 특화 허브입니다. 같은 주소에서 바로 열립니다.",
-      "en": "Purpose-built hubs for a single game, outside the standard GMeta layout. They open right here on the same domain.",
-      "zh-Hant": "不套用 GMeta 通用架構、專為單一遊戲打造的資訊站，在同一個網域直接開啟。"
+      "ko": "한 게임만 파고들어 만든 전용 허브입니다. 같은 주소에서 바로 열립니다.",
+      "en": "Purpose-built hubs devoted to a single game, on the same domain.",
+      "zh-Hant": "專為單一遊戲打造的資訊站，同網域直接開啟。"
     },
     "hub.extra.cta": {
       "ko": "허브 열기",
@@ -1424,9 +1394,9 @@
       "zh-Hant": "最新指南"
     },
     "hub.guides.sub": {
-      "ko": "출시 전에 읽어 두면 좋은 글. 추정을 빼고 확인된 사실만으로 썼습니다.",
-      "en": "Worth reading before launch — written from confirmed facts, with estimates left out.",
-      "zh-Hant": "上市前值得一讀，剔除推測、只寫已確認事實。"
+      "ko": "신작을 시작하기 전에 읽어 두면 좋은 글을 모았습니다.",
+      "en": "Worth reading before you start a new release.",
+      "zh-Hant": "開始新作前值得先讀的整理。"
     },
     "home.guides.title": {
       "ko": "이 게임 가이드",

@@ -1026,24 +1026,17 @@ class Site:
       </article>"""
             for key, glyph in (("data", "◈"), ("url", "⌁"), ("truth", "✓"))
         )
-        steps = "".join(
+        releases = "".join(
             f"""
-      <li class="road-step">
-        <span class="road-num" aria-hidden="true">{i}</span>
-        <div>
-          <h3>{esc(self.P.get(f'hub.roadmap.step{i}.title', lang))}</h3>
-          <p>{esc(self.P.get(f'hub.roadmap.step{i}.desc', lang))}</p>
-        </div>
-      </li>"""
-            for i in (1, 2, 3)
-        )
-        timeline = "".join(
-            f"""
-        <li class="road-game">
-          <span class="road-game-dot" style="background:{esc(g.theme_value('accent', '#ff2e63'))}"></span>
-          <span class="road-game-name">{esc(g.title(lang))}</span>
-          <span class="road-game-status">{esc(self.t('status.' + g.status, lang, g))}</span>
-          <span class="road-game-date mono">{esc(g.release_display(lang) or '—')}</span>
+        <li class="release-row">
+          <span class="release-dot" aria-hidden="true" style="background:{esc(g.theme_value('accent', '#ff2e63'))}"></span>
+          <a class="release-name" href="{self.url(lang, g, 'home')}">
+            <strong>{esc(g.title(lang))}</strong>
+            <small>{esc(g.title_en())}</small>
+          </a>
+          <span class="release-genre">{esc(g.genres(lang))}</span>
+          <span class="release-date mono">{esc(g.release_display(lang) or '—')}</span>
+          <span class="badge {'active' if g.status == 'active' else 'upcoming'}">{esc(self.t('status.' + g.status, lang, g))}</span>
         </li>"""
             for g in self.games
         )
@@ -1080,6 +1073,7 @@ class Site:
   </div>
 </section>
 {hubs_section}
+{gsec}
 
 <section class="section" id="platform">
   <div class="wrap">
@@ -1091,7 +1085,6 @@ class Site:
     </div>
   </div>
 </section>
-{gsec}
 
 <section class="section" id="roadmap">
   <div class="wrap">
@@ -1099,16 +1092,9 @@ class Site:
       <h2>{esc(self.P.get('hub.roadmap.title', lang))}</h2>
       <p>{esc(self.P.get('hub.roadmap.sub', lang))}</p>
     </div>
-    <div class="roadmap-layout">
-      <ol class="roadmap-steps">{steps}
-      </ol>
-      <div class="card card-pad">
-        <h3 style="font-size:.95rem">{esc(self.P.get('hub.games.title', lang))} · {esc(self.P.get('label.status', lang))}</h3>
-        <ul class="road-games">{timeline}
-        </ul>
-        <p class="small muted" style="margin:.9rem 0 0">{esc(self.P.get('hub.roadmap.note', lang))}</p>
-      </div>
-    </div>
+    <ul class="release-list">{releases}
+    </ul>
+    <p class="small muted" style="margin:1rem 0 0">{esc(self.P.get('hub.roadmap.note', lang))}</p>
   </div>
 </section>
 """
@@ -2118,7 +2104,8 @@ class Site:
         if game_link:
             meta_bits.append(game_link)
         tags = "".join(
-            f'<span class="badge">{esc(self.guide_tag_label(tag, lang))}</span>' for tag in guide.tags
+            f'<span class="badge guide-tag">{esc(self.guide_tag_label(tag, lang))}</span>'
+            for tag in guide.tags if tag != guide.game
         )
 
         return f"""

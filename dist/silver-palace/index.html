@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="dark" data-view="pc">
+<html lang="ko" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>실버 팰리스 공략 허브 | 초반 임무·탐정 추리·속성 파티·쿠폰·활력 계산기</title>
-<meta name="description" content="실버 팰리스(Silver Palace) 초반 임무 검색과 탐정 추리, 7속성·4인 파티 편성, 쿠폰 SILVERPALACE1214와 활력 240·공연별 천장 계산기까지. 공식 1.0 자료로 확인한 범위만 담았습니다." />
+<title>실버 팰리스 공략 | 임무 검색·추리 도구·속성 파티·활력·천장 계산</title>
+<meta name="description" content="실버 팰리스(Silver Palace) 1.0 공략 허브. 임무명·화면 문구·초성으로 찾는 임무 검색과 제보, 탐정 추리 도구, 7속성·4인 파티 편성, 쿠폰 SILVERPALACE1214와 활력 240·공연별 천장 계산기." />
 <!-- GMeta 애드센스 -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5619557886268899" crossorigin="anonymous"></script>
 <link rel="canonical" href="https://goldmir-95.github.io/silver-palace/">
@@ -13,1138 +13,1211 @@
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GMeta">
-<meta property="og:title" content="실버 팰리스 공략 허브 | 초반 임무·탐정 추리·속성 파티·쿠폰·활력 계산기">
-<meta property="og:description" content="실버 팰리스(Silver Palace) 초반 임무 검색과 탐정 추리, 7속성·4인 파티 편성, 쿠폰 SILVERPALACE1214와 활력 240·공연별 천장 계산기까지. 공식 1.0 자료로 확인한 범위만 담았습니다.">
+<meta property="og:title" content="실버 팰리스 공략 | 임무 검색·추리 도구·속성 파티·활력·천장 계산">
+<meta property="og:description" content="임무명·화면 문구·초성으로 찾는 임무 검색, 탐정 추리 도구, 7속성·4인 파티 편성, 쿠폰 SILVERPALACE1214와 활력 240·공연별 천장 계산기.">
 <meta property="og:url" content="https://goldmir-95.github.io/silver-palace/">
 <meta property="og:image" content="https://goldmir-95.github.io/assets/img/og.png">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#080A0F">
+<meta name="theme-color" content="#0a0c11">
 <style>
+  /* ==========================================================================
+     실버 팰리스 허브 — GMeta 독립 앱 시트
+     잉크빛 바탕 · 앤티크 샴페인 골드 · 헤어라인 구분선 · 에디토리얼 타이포
+     ========================================================================== */
   :root {
-    --bg: #080a0f;
-    --bg-elev: #0e121b;
-    --card: #111520;
-    --card-hover: #171d2c;
-    --border: #1e2638;
-    --border-gold: rgba(216, 180, 108, 0.42);
-    --text: #e2e8f0;
-    --text-sub: #94a3b8;
-    --text-muted: #64748b;
-    --gold: #d8b46c;
-    --gold-bright: #f0d08a;
-    --gold-soft: rgba(216, 180, 108, 0.12);
-    --silver: #cbd5e1;
-    --emerald: #34d399;
-    --emerald-soft: rgba(52, 211, 153, 0.12);
-    --amber: #fbbf24;
-    --amber-soft: rgba(251, 191, 36, 0.13);
-    --rose: #fb7185;
-    --rose-soft: rgba(251, 113, 133, 0.13);
-    --sky: #38bdf8;
-    --sky-soft: rgba(56, 189, 248, 0.12);
-    --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    --bg: #0a0c11;
+    --bg-glow: rgba(216, 180, 108, 0.09);
+    --surface: #0f1219;
+    --surface-2: #141924;
+    --surface-3: #1a2030;
+    --line: rgba(255, 255, 255, 0.07);
+    --line-2: rgba(255, 255, 255, 0.13);
+    --text: #e7eaf1;
+    --text-2: #9ba4b4;
+    --text-3: #6b7385;
+    --gold: #d9b779;
+    --gold-2: #f0d8a8;
+    --gold-line: rgba(216, 180, 108, 0.32);
+    --gold-soft: rgba(216, 180, 108, 0.1);
+    --emerald: #43d6a3;
+    --emerald-soft: rgba(67, 214, 163, 0.1);
+    --rose: #f2798d;
+    --rose-soft: rgba(242, 121, 141, 0.1);
+    --sky: #63b9f0;
+    --sky-soft: rgba(99, 185, 240, 0.1);
+    --amber: #eab65a;
+    --amber-soft: rgba(234, 182, 90, 0.1);
     --radius: 14px;
-    --radius-sm: 9px;
+    --radius-sm: 10px;
+    --shadow: 0 20px 44px -28px rgba(0, 0, 0, 0.9);
+    --shadow-lift: 0 24px 48px -24px rgba(0, 0, 0, 0.85);
+    --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo",
+      "Noto Sans KR", "Malgun Gothic", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   }
 
   html[data-theme="light"] {
-    --bg: #f4f5f8;
-    --bg-elev: #ffffff;
-    --card: #ffffff;
-    --card-hover: #f8fafc;
-    --border: #dde2ec;
-    --border-gold: rgba(168, 121, 38, 0.45);
-    --text: #0f172a;
-    --text-sub: #475569;
-    --text-muted: #64748b;
-    --gold: #9a6e1c;
-    --gold-bright: #7c5611;
-    --gold-soft: rgba(154, 110, 28, 0.1);
-    --silver: #334155;
-    --emerald: #059669;
-    --emerald-soft: rgba(5, 150, 105, 0.1);
-    --amber: #d97706;
-    --amber-soft: rgba(217, 119, 6, 0.1);
-    --rose: #e11d48;
-    --rose-soft: rgba(225, 29, 72, 0.1);
-    --sky: #0284c7;
-    --sky-soft: rgba(2, 132, 199, 0.1);
-    --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+    --bg: #f6f5f2;
+    --bg-glow: rgba(154, 110, 28, 0.08);
+    --surface: #ffffff;
+    --surface-2: #fbfaf7;
+    --surface-3: #f1eee7;
+    --line: rgba(20, 26, 40, 0.1);
+    --line-2: rgba(20, 26, 40, 0.18);
+    --text: #14181f;
+    --text-2: #4d5666;
+    --text-3: #6f7787;
+    --gold: #8d6420;
+    --gold-2: #6f4d13;
+    --gold-line: rgba(141, 100, 32, 0.35);
+    --gold-soft: rgba(141, 100, 32, 0.09);
+    --emerald: #0d8a63;
+    --emerald-soft: rgba(13, 138, 99, 0.09);
+    --rose: #c2374f;
+    --rose-soft: rgba(194, 55, 79, 0.09);
+    --sky: #17669b;
+    --sky-soft: rgba(23, 102, 155, 0.09);
+    --amber: #9a6712;
+    --amber-soft: rgba(154, 103, 18, 0.09);
+    --shadow: 0 16px 34px -26px rgba(16, 22, 34, 0.4);
+    --shadow-lift: 0 22px 40px -26px rgba(16, 22, 34, 0.32);
   }
 
-  * { box-sizing: border-box; }
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+
   body {
     margin: 0;
-    background: var(--bg);
+    background:
+      radial-gradient(900px 460px at 78% -8%, var(--bg-glow), transparent 62%),
+      var(--bg);
     color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
-    line-height: 1.55;
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
-  button, input, select, textarea {
-    font-family: inherit;
-    color: inherit;
+  ::selection { background: rgba(216, 180, 108, 0.28); }
+
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--gold-2); }
+  p { margin: 0 0 0.7em; }
+  h1, h2, h3, h4 { margin: 0; line-height: 1.3; letter-spacing: -0.02em; font-weight: 700; }
+  ul, ol { margin: 0; padding-left: 1.15em; }
+  img, svg { display: block; max-width: 100%; }
+  button { font: inherit; color: inherit; }
+  input, select, textarea { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
   }
 
-  .app-shell {
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 0 16px 64px;
-    transition: max-width 0.2s ease;
-  }
+  .shell { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+  @media (max-width: 640px) { .shell { width: calc(100% - 28px); } }
 
-  html[data-view="mobile"] .app-shell {
-    max-width: 430px;
-    border-left: 1px solid var(--border);
-    border-right: 1px solid var(--border);
-    min-height: 100vh;
-    background: var(--bg);
-  }
+  .icon { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .icon--sm { width: 14px; height: 14px; }
 
-  /* Top Live Utility Strip (OP.GG / LoLCHESS Reference) */
-  .live-strip {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 9px 14px;
-    margin-top: 10px;
-    background: var(--bg-elev);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    font-size: 0.79rem;
+  /* ---------------------------------------------------------------- topbar */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(14px) saturate(140%);
   }
+  .topbar-inner { display: flex; align-items: center; gap: 18px; min-height: 62px; }
 
-  .strip-left, .strip-right {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
+  .brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-mark {
+    display: grid; place-items: center; width: 28px; height: 28px; flex: none;
+    border-radius: 8px; border: 1px solid var(--gold-line);
+    background: linear-gradient(150deg, rgba(216, 180, 108, 0.3), rgba(216, 180, 108, 0.06));
+    color: var(--gold-2); font-size: 12px; font-weight: 800; letter-spacing: 0;
   }
+  .brand-meta { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+  .brand-site { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-3); }
+  .brand-title { font-size: 14px; font-weight: 700; white-space: nowrap; }
+  .brand-title span { color: var(--text-3); font-weight: 500; }
 
-  .pill-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text-sub);
-    font-size: 0.77rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.15s ease;
+  .topnav { display: flex; align-items: center; gap: 2px; margin-left: 6px; }
+  .topnav a {
+    padding: 6px 10px; border-radius: 7px; font-size: 13px; font-weight: 600;
+    color: var(--text-2); white-space: nowrap; transition: color .15s ease, background .15s ease;
   }
-  .pill-btn:hover {
-    border-color: var(--border-gold);
-    color: var(--text);
-  }
-  .pill-btn.gold {
-    background: var(--gold-soft);
-    border-color: var(--border-gold);
-    color: var(--gold-bright);
-  }
-  .pill-btn.emerald {
-    background: var(--emerald-soft);
-    border-color: rgba(52, 211, 153, 0.35);
-    color: var(--emerald);
-  }
+  .topnav a:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+  .topnav a[aria-current="page"] { color: var(--gold-2); }
 
-  /* Hotfix Banner (LoLCHESS PBE/Hotfix Style) */
-  .hotfix-banner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: 8px;
-    padding: 8px 14px;
-    border-radius: var(--radius-sm);
-    background: linear-gradient(90deg, rgba(216, 180, 108, 0.14), rgba(17, 21, 32, 0.9));
-    border: 1px solid var(--border-gold);
-    font-size: 0.8rem;
-  }
-  html[data-theme="light"] .hotfix-banner {
-    background: linear-gradient(90deg, rgba(154, 110, 28, 0.12), #fff);
-  }
+  .topbar-utils { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 
-  /* Hero Header with Victorian Astrolabe SVG Watermark */
-  .hero {
-    position: relative;
-    overflow: hidden;
-    margin-top: 12px;
-    padding: 22px 20px 18px;
-    border-radius: var(--radius);
-    background: radial-gradient(circle at 85% 20%, rgba(216, 180, 108, 0.14), transparent 55%), var(--card);
-    border: 1px solid var(--border);
-  }
-
-  .hero-svg {
-    position: absolute;
-    right: -24px;
-    top: -28px;
-    width: 210px;
-    height: 210px;
-    opacity: 0.14;
-    pointer-events: none;
-    color: var(--gold);
-  }
-
-  .hero-kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: var(--gold);
-    text-transform: uppercase;
-    margin-bottom: 4px;
-  }
-
-  .hero-title-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
-  .hero h1 {
-    margin: 0;
-    font-size: 1.5rem;
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    color: var(--text);
-  }
-
-  .hero-desc {
-    margin: 5px 0 0;
-    font-size: 0.88rem;
-    color: var(--text-sub);
-    max-width: 680px;
-  }
-
-  /* Primary Navigation Tabs */
-  .nav-tabs {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    margin-top: 14px;
-    padding-bottom: 2px;
-    scrollbar-width: none;
-  }
-  .nav-tabs::-webkit-scrollbar { display: none; }
-
-  .nav-tab {
-    flex-shrink: 0;
-    padding: 9px 14px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text-sub);
-    font-size: 0.85rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-  .nav-tab:hover {
-    border-color: var(--border-gold);
-    color: var(--text);
-  }
-  .nav-tab.active {
-    background: var(--gold-soft);
-    border-color: var(--gold);
-    color: var(--gold-bright);
-  }
-
-  /* Search Box & Trending Chips (LOL.PS Reference) */
-  .search-card {
-    margin-top: 14px;
-    padding: 16px;
-    border-radius: var(--radius);
-    background: var(--card);
-    border: 1px solid var(--border);
-  }
-
-  .search-form {
-    display: flex;
-    gap: 8px;
-  }
-
-  .search-input-wrap {
-    position: relative;
-    flex: 1;
-  }
-
-  .search-input {
-    width: 100%;
-    padding: 13px 38px 13px 14px;
-    border-radius: var(--radius-sm);
-    border: 1.5px solid var(--border);
-    background: var(--bg-elev);
-    font-size: 0.96rem;
-    outline: none;
-    transition: border-color 0.15s ease;
-  }
-  .search-input:focus {
-    border-color: var(--gold);
-  }
-
-  .clear-btn {
-    position: absolute;
-    right: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-    background: none;
-    border: none;
-    color: var(--text-muted);
-    font-size: 1rem;
-    cursor: pointer;
-    padding: 4px;
-  }
-
-  .primary-btn {
-    padding: 0 20px;
-    border-radius: var(--radius-sm);
-    border: none;
-    background: var(--gold);
-    color: #0b0e14;
-    font-size: 0.92rem;
-    font-weight: 800;
-    cursor: pointer;
+  .reset-chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 11px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--surface);
+    font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: var(--text-3);
     white-space: nowrap;
   }
-  .primary-btn:hover { filter: brightness(1.07); }
+  .reset-chip .icon { color: var(--gold); }
+  .reset-chip strong { color: var(--text); font-size: 12px; letter-spacing: 0; }
 
-  .chip-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    margin-top: 10px;
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    padding: 9px 15px; border-radius: 9px; border: 1px solid var(--line-2);
+    background: var(--surface-2); color: var(--text);
+    font-size: 13px; font-weight: 700; cursor: pointer;
+    transition: transform .12s ease, background .15s ease, border-color .15s ease, color .15s ease;
   }
+  .btn:hover { background: var(--surface-3); border-color: var(--line-2); color: var(--text); }
+  .btn:active { transform: translateY(1px); }
+  .btn--gold {
+    background: linear-gradient(160deg, var(--gold-2), var(--gold));
+    border-color: transparent; color: #1a1409;
+    box-shadow: 0 10px 24px -16px rgba(216, 180, 108, 0.85);
+  }
+  .btn--gold:hover { background: linear-gradient(160deg, #f7e3ba, var(--gold-2)); color: #1a1409; }
+  .btn--quiet { background: transparent; border-color: var(--line); color: var(--text-2); }
+  .btn--quiet:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
+  .btn--sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+  .btn--block { width: 100%; }
+  .btn--coupon .label-short { display: none; }
 
-  .chip-label {
-    font-size: 0.76rem;
-    font-weight: 700;
-    color: var(--text-muted);
-    margin-right: 2px;
+  .icon-btn {
+    display: grid; place-items: center; width: 34px; height: 34px; flex: none;
+    border-radius: 9px; border: 1px solid var(--line); background: var(--surface);
+    color: var(--text-2); cursor: pointer; transition: color .15s ease, border-color .15s ease, background .15s ease;
   }
-
-  .filter-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--bg-elev);
-    color: var(--text-sub);
-    font-size: 0.77rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .filter-chip.active, .filter-chip:hover {
-    border-color: var(--gold);
-    background: var(--gold-soft);
-    color: var(--gold-bright);
-  }
-
-  .rank-badge {
-    font-size: 0.68rem;
-    font-weight: 800;
-    padding: 1px 5px;
-    border-radius: 4px;
-  }
-  .rank-up { background: var(--emerald-soft); color: var(--emerald); }
-  .rank-new { background: var(--amber-soft); color: var(--amber); }
-
-  /* Master-Detail 2-Column Layout */
-  .master-detail {
-    display: grid;
-    grid-template-columns: 1.05fr 1.25fr;
-    gap: 16px;
-    margin-top: 14px;
-    align-items: start;
+  .icon-btn:hover { color: var(--gold-2); border-color: var(--gold-line); background: var(--gold-soft); }
+  .icon-btn:focus-visible, .btn:focus-visible, .tab:focus-visible, .chip:focus-visible,
+  .field input:focus-visible, .field select:focus-visible, .tumbler-btn:focus-visible {
+    outline: 2px solid var(--gold); outline-offset: 2px;
   }
 
-  html[data-view="mobile"] .master-detail {
-    grid-template-columns: 1fr;
+  @media (max-width: 900px) {
+    .topnav { display: none; }
   }
-  @media (max-width: 920px) {
-    .master-detail { grid-template-columns: 1fr; }
+  @media (max-width: 640px) {
+    .topbar-inner { min-height: 56px; gap: 10px; }
+    .brand-site { display: none; }
+    .reset-chip { padding: 6px 9px; font-size: 10px; }
+    .reset-chip .chip-label { display: none; }
+    .btn--coupon .label-long { display: none; }
+    .btn--coupon .label-short { display: inline; }
+    .topbar-utils { gap: 6px; }
+    .icon-btn { width: 32px; height: 32px; }
+  }
+  @media (max-width: 420px) {
+    .brand-title span { display: none; }
+    .btn--coupon { padding: 8px 10px; }
   }
 
-  .mission-list {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
+  /* ------------------------------------------------------------------ hero */
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(circle at 60% 0%, #000 12%, transparent 72%);
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; padding: 52px 0 0; }
+  .hero-copy { max-width: 660px; }
+
+  .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+  }
+  .kicker::before { content: ""; width: 16px; height: 1px; background: currentColor; opacity: .8; }
+
+  .hero h1 { font-size: clamp(27px, 4vw, 40px); letter-spacing: -0.035em; }
+  .hero h1 em {
+    display: block; margin-top: 10px; font-style: normal;
+    font-size: clamp(14px, 1.9vw, 17px); font-weight: 600; letter-spacing: -0.01em; color: var(--text-2);
+  }
+  .hero-lead { margin-top: 16px; font-size: 14.5px; line-height: 1.75; color: var(--text-2); max-width: 58ch; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+
+  .astrolabe {
+    position: absolute; right: -40px; top: -18px; width: 300px; height: 300px;
+    color: var(--gold); opacity: 0.12; pointer-events: none;
+  }
+  @media (max-width: 860px) { .astrolabe { width: 210px; height: 210px; right: -70px; top: -10px; opacity: .09; } }
+
+  .update-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+    margin-top: 26px; padding: 11px 0;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px; color: var(--text-2);
+  }
+  .ver-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 9px; border-radius: 6px;
+    border: 1px solid var(--gold-line); background: var(--gold-soft);
+    color: var(--gold-2); font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: .06em;
+  }
+  .update-row .sep { width: 1px; height: 12px; background: var(--line-2); }
+  .update-row a { color: var(--gold); font-weight: 600; }
+  .update-row a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .update-row .push { margin-left: auto; }
+
+  .statbar {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 8px; margin-bottom: 0;
+    border-top: 1px solid var(--line);
+  }
+  .stat {
+    padding: 20px 20px 22px 0;
+    border-right: 1px solid var(--line);
+  }
+  .stat:last-child { border-right: 0; }
+  .stat:not(:first-child) { padding-left: 22px; }
+  .stat dt { font-size: 11px; font-weight: 600; letter-spacing: .04em; color: var(--text-3); }
+  .stat dd {
+    margin: 6px 0 0; font-family: var(--mono); font-size: 19px; font-weight: 700;
+    letter-spacing: -0.01em; color: var(--text); font-variant-numeric: tabular-nums;
+  }
+  .stat dd small { display: block; margin-top: 2px; font-family: var(--font); font-size: 11.5px; font-weight: 600; color: var(--text-3); letter-spacing: 0; }
+  .stat dd.accent { color: var(--gold-2); }
+  @media (max-width: 780px) {
+    .statbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stat { padding: 16px 14px 16px 0; }
+    .stat:not(:first-child) { padding-left: 0; }
+    .stat:nth-child(2n) { padding-left: 16px; }
+    .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
   }
 
+  /* --------------------------------------------------------------- section */
+  .section { padding: 52px 0; border-bottom: 1px solid var(--line); }
+  .section:last-of-type { border-bottom: 0; }
+  .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; margin-bottom: 22px; }
+  .section-head h2 { font-size: clamp(18px, 2.2vw, 22px); letter-spacing: -0.028em; }
+  .section-head p { margin: 0; font-size: 13px; color: var(--text-3); }
+  .section-head .more { font-size: 12.5px; font-weight: 700; color: var(--gold); white-space: nowrap; }
+  .head-label { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--text-3); }
+
+  /* ----------------------------------------------------------- guide cards */
+  .guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 900px) { .guide-grid { grid-template-columns: 1fr; } }
+
+  .gcard {
+    display: flex; flex-direction: column; gap: 9px;
+    padding: 20px 20px 18px; border-radius: var(--radius);
+    border: 1px solid var(--line); background: var(--surface);
+    transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease, background .16s ease;
+  }
+  .gcard:hover { transform: translateY(-2px); border-color: var(--gold-line); box-shadow: var(--shadow-lift); }
+  .gcard-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .gcard-tag {
+    font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 5px;
+    border: 1px solid var(--line-2); color: var(--text-2); background: rgba(255, 255, 255, 0.03);
+  }
+  .gcard-tag.is-gold { border-color: var(--gold-line); color: var(--gold-2); background: var(--gold-soft); }
+  .gcard-min { font-size: 11px; color: var(--text-3); white-space: nowrap; }
+  .gcard h3 { font-size: 15.5px; line-height: 1.45; letter-spacing: -0.025em; }
+  .gcard p { margin: 0; font-size: 12.8px; line-height: 1.65; color: var(--text-2); flex: 1; }
+  .gcard-foot {
+    display: flex; align-items: center; gap: 6px; margin-top: 4px; padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 12px; font-weight: 700; color: var(--gold);
+  }
+  .gcard:hover .gcard-foot .icon { transform: translateX(2px); }
+  .gcard-foot .icon { transition: transform .16s ease; }
+
+  /* ------------------------------------------------------------------ tabs */
+  .toptabs {
+    display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
+    border-bottom: 1px solid var(--line); margin-bottom: 22px;
+  }
+  .toptabs::-webkit-scrollbar { display: none; }
+  .tab {
+    position: relative; flex: none;
+    padding: 11px 14px 12px; margin-bottom: -1px;
+    background: none; border: 0; border-bottom: 2px solid transparent;
+    font-size: 13.5px; font-weight: 650; color: var(--text-3); cursor: pointer;
+    transition: color .15s ease, border-color .15s ease;
+    display: inline-flex; align-items: center; gap: 7px;
+  }
+  .tab .icon { opacity: .7; }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--gold-2); border-bottom-color: var(--gold); }
+  .tab.active .icon { opacity: 1; }
+  @media (max-width: 640px) {
+    .tab { padding: 10px 11px 11px; font-size: 12.5px; }
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .panel-grid { display: grid; gap: 14px; }
+  .panel-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 860px) { .panel-grid--2 { grid-template-columns: 1fr; } }
+
+  /* ----------------------------------------------------------------- cards */
+  .card {
+    padding: 20px; border-radius: var(--radius);
+    border: 1px solid var(--line); background: var(--surface);
+  }
+  .card--flush { padding: 0; overflow: hidden; }
+  .card-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px 12px; margin-bottom: 14px;
+  }
+  .card-head h3 { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; letter-spacing: -0.02em; }
+  .card-head h3 .icon { color: var(--gold); }
+  .card-note { margin: 12px 0 0; font-size: 11.8px; line-height: 1.6; color: var(--text-3); }
+  .card-note strong { color: var(--text-2); }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.03);
+    font-size: 10.5px; font-weight: 700; letter-spacing: .02em; color: var(--text-2);
+    white-space: nowrap;
+  }
+  .pill--gold { border-color: var(--gold-line); background: var(--gold-soft); color: var(--gold-2); }
+  .pill--emerald { border-color: rgba(67, 214, 163, .35); background: var(--emerald-soft); color: var(--emerald); }
+  .pill--rose { border-color: rgba(242, 121, 141, .35); background: var(--rose-soft); color: var(--rose); }
+  .pill--sky { border-color: rgba(99, 185, 240, .35); background: var(--sky-soft); color: var(--sky); }
+
+  /* ---------------------------------------------------------------- search */
+  .search-card { padding: 20px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
+  .search-form { display: flex; gap: 8px; }
+  .search-field { position: relative; flex: 1; min-width: 0; }
+  .search-field .icon {
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    color: var(--text-3); pointer-events: none; width: 17px; height: 17px;
+  }
+  .search-input {
+    width: 100%; padding: 13px 40px 13px 41px;
+    border-radius: var(--radius-sm); border: 1px solid var(--line-2); background: var(--bg);
+    font-size: 14.5px; color: var(--text); outline: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .search-input::placeholder { color: var(--text-3); }
+  .search-input:focus { border-color: var(--gold-line); box-shadow: 0 0 0 3px var(--gold-soft); }
+  .search-input::-webkit-search-cancel-button { display: none; }
+  .search-clear {
+    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    display: grid; place-items: center; width: 24px; height: 24px;
+    border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.07);
+    color: var(--text-2); font-size: 13px; line-height: 1; cursor: pointer;
+  }
+  .search-clear:hover { background: rgba(255, 255, 255, 0.14); color: var(--text); }
+  .search-submit { padding-inline: 20px; }
+  .search-hint { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 10px; font-size: 11.8px; color: var(--text-3); }
+  .search-hint kbd {
+    font-family: var(--mono); font-size: 10.5px; padding: 1px 5px; border-radius: 4px;
+    border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.04); color: var(--text-2);
+  }
+  @media (max-width: 560px) {
+    .search-form { flex-direction: column; }
+    .search-submit { width: 100%; }
+  }
+
+  .chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 14px; }
+  .chip-label { font-size: 11.5px; font-weight: 600; color: var(--text-3); margin-right: 2px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 10px; border-radius: 999px;
+    border: 1px solid var(--line); background: transparent;
+    font-size: 12px; font-weight: 600; color: var(--text-2); cursor: pointer;
+    transition: color .15s ease, border-color .15s ease, background .15s ease;
+  }
+  .chip:hover { color: var(--gold-2); border-color: var(--gold-line); background: var(--gold-soft); }
+  .chip.active { color: var(--gold-2); border-color: var(--gold-line); background: var(--gold-soft); }
+
+  /* 빈 상태 */
+  .empty {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+    margin-top: 14px; padding: 22px;
+    border-radius: var(--radius); border: 1px dashed var(--line-2); background: var(--surface-2);
+  }
+  .empty-icon {
+    display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+    border: 1px solid var(--gold-line); background: var(--gold-soft); color: var(--gold);
+  }
+  .empty h3 { font-size: 14.5px; }
+  .empty p { margin: 0; font-size: 12.8px; line-height: 1.7; color: var(--text-2); max-width: 56ch; }
+  .empty-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+
+  /* 결과 목록 · 상세 */
+  .master-detail { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr); gap: 14px; margin-top: 14px; align-items: start; }
+  @media (max-width: 900px) { .master-detail { grid-template-columns: 1fr; } }
+  .result-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--text-3); margin-bottom: 8px; }
+  .mission-list { display: grid; gap: 8px; }
   .mission-card {
-    padding: 14px 15px;
-    border-radius: var(--radius);
-    background: var(--card);
-    border: 1px solid var(--border);
-    cursor: pointer;
-    transition: all 0.15s ease;
+    padding: 14px 16px; border-radius: var(--radius-sm);
+    border: 1px solid var(--line); background: var(--surface); cursor: pointer;
+    transition: border-color .15s ease, background .15s ease;
   }
-  .mission-card:hover {
-    border-color: var(--border-gold);
-    background: var(--card-hover);
-  }
-  .mission-card.selected {
-    border-color: var(--gold);
-    box-shadow: 0 0 0 1px var(--gold);
-    background: var(--card-hover);
-  }
+  .mission-card:hover { border-color: var(--gold-line); background: var(--surface-2); }
+  .mission-card.selected { border-color: var(--gold); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--gold-line); }
+  .mission-card h4 { font-size: 14px; }
+  .mission-card p { margin: 5px 0 0; font-size: 12.5px; color: var(--text-2); }
+  .mission-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+  .detail-panel { position: sticky; top: 78px; padding: 18px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
+  @media (max-width: 900px) { .detail-panel { position: static; } }
+  .detail-label { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: 5px; }
+  .detail-hero { margin-top: 12px; padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--gold-line); background: var(--gold-soft); }
+  .detail-hero .v { font-size: 15px; font-weight: 700; }
+  .detail-box { margin-top: 10px; padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--bg); font-size: 13px; }
 
-  .mission-card-top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 8px;
-  }
+  .progress { height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); overflow: hidden; margin: 8px 0 12px; }
+  .progress > span { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-2)); transition: width .2s ease; }
+  .blur { filter: blur(6px); user-select: none; }
 
-  .mission-title {
-    margin: 0;
-    font-size: 1rem;
-    font-weight: 800;
-    color: var(--text);
+  /* --------------------------------------------------------------- controls */
+  .field { display: grid; gap: 5px; margin-bottom: 12px; }
+  .field > label { font-size: 11.5px; font-weight: 600; letter-spacing: .02em; color: var(--text-2); }
+  .field input, .field select, .input {
+    width: 100%; padding: 10px 12px; border-radius: var(--radius-sm);
+    border: 1px solid var(--line-2); background: var(--bg); color: var(--text);
+    font-size: 14px; outline: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
   }
-
-  .mission-next {
-    margin: 6px 0 0;
-    font-size: 0.87rem;
-    color: var(--text-sub);
+  .field input:focus, .field select:focus, .input:focus { border-color: var(--gold-line); box-shadow: 0 0 0 3px var(--gold-soft); }
+  .field input[type="number"], .mono-input { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .field-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 480px) { .field-row { grid-template-columns: 1fr; } }
+  .out {
+    margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm);
+    border: 1px solid var(--line); background: var(--bg);
+    font-size: 13px; font-weight: 600; color: var(--text-2); min-height: 44px;
   }
-
-  .mission-meta-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    margin-top: 8px;
-  }
-
-  .tag {
-    font-size: 0.72rem;
-    font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 5px;
-    background: var(--bg-elev);
-    border: 1px solid var(--border);
-    color: var(--text-sub);
-  }
-  .tag.gold { background: var(--gold-soft); border-color: var(--border-gold); color: var(--gold-bright); }
-  .tag.emerald { background: var(--emerald-soft); border-color: rgba(52,211,153,0.3); color: var(--emerald); }
-  .tag.rose { background: var(--rose-soft); border-color: rgba(251,113,133,0.3); color: var(--rose); }
-  .tag.sky { background: var(--sky-soft); border-color: rgba(56,189,248,0.3); color: var(--sky); }
-
-  /* Detail Panel */
-  .detail-panel {
-    position: sticky;
-    top: 14px;
-    padding: 18px;
-    border-radius: var(--radius);
-    background: var(--card);
-    border: 1px solid var(--border);
-  }
-
-  html[data-view="mobile"] .detail-panel.hidden-mobile,
-  html[data-view="mobile"] .mission-list.hidden-mobile {
-    display: none;
-  }
-  @media (max-width: 920px) {
-    .detail-panel { position: static; }
-    .detail-panel.hidden-mobile, .mission-list.hidden-mobile { display: none; }
-  }
-
-  .detail-hero-box {
-    margin-top: 12px;
-    padding: 14px;
-    border-radius: var(--radius-sm);
-    background: var(--gold-soft);
-    border: 1px solid var(--border-gold);
-  }
-
-  .detail-label {
-    font-size: 0.73rem;
-    font-weight: 800;
-    letter-spacing: 0.05em;
-    color: var(--gold);
-    text-transform: uppercase;
-    margin-bottom: 4px;
-  }
-
-  .spoiler-blur {
-    filter: blur(6px);
-    user-select: none;
-    transition: filter 0.2s ease;
-  }
+  .out strong { color: var(--gold-2); font-family: var(--mono); }
+  .out.is-live { border-color: var(--gold-line); background: var(--gold-soft); color: var(--text); }
 
   .step-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 9px;
-    padding: 9px 11px;
-    border-radius: var(--radius-sm);
-    background: var(--bg-elev);
-    border: 1px solid var(--border);
-    margin-bottom: 7px;
-    font-size: 0.88rem;
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 12px; margin-bottom: 6px; border-radius: var(--radius-sm);
+    border: 1px solid var(--line); background: var(--surface-2); font-size: 12.8px; line-height: 1.6;
   }
-  .step-item.done {
-    opacity: 0.65;
-    text-decoration: line-through;
-  }
+  .step-item:last-child { margin-bottom: 0; }
+  .step-item input[type="checkbox"] { margin: 3px 0 0; accent-color: var(--gold); flex: none; width: 14px; height: 14px; }
+  .step-item.done { opacity: .55; }
+  .step-item.done > span { text-decoration: line-through; }
+  .step-item strong { color: var(--text); }
 
-  .progress-bar {
-    height: 6px;
-    border-radius: 999px;
-    background: var(--bg-elev);
-    overflow: hidden;
-    margin: 8px 0 12px;
+  /* 표 */
+  .table-wrap { overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--line); }
+  table.data { width: 100%; border-collapse: collapse; font-size: 12.8px; min-width: 420px; }
+  table.data th, table.data td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  table.data thead th {
+    font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; font-weight: 700;
+    color: var(--text-3); background: var(--surface-2);
   }
-  .progress-fill {
-    height: 100%;
-    background: var(--gold);
-    transition: width 0.2s ease;
-  }
+  table.data tbody tr:last-child td { border-bottom: 0; }
+  table.data tbody tr:hover { background: rgba(255, 255, 255, 0.02); }
+  table.data td strong { font-weight: 700; color: var(--text); }
+  table.data .attr { font-family: var(--mono); font-size: 11.5px; color: var(--text-3); letter-spacing: .02em; }
 
-  /* Companion Grid Cards */
-  .grid-2 {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-    margin-top: 14px;
+  /* 속성 · 파티 */
+  .flash-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+  @media (max-width: 620px) { .flash-grid { grid-template-columns: 1fr; } }
+  .flash {
+    padding: 11px 13px; border-radius: var(--radius-sm); border: 1px solid var(--line);
+    background: var(--surface-2); font-size: 12.3px; line-height: 1.55; color: var(--text-2);
   }
-  .grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-top: 12px;
-  }
-  html[data-view="mobile"] .grid-2,
-  html[data-view="mobile"] .grid-3 {
-    grid-template-columns: 1fr;
-  }
-  @media (max-width: 820px) {
-    .grid-2, .grid-3 { grid-template-columns: 1fr; }
-  }
+  .flash b { display: block; font-size: 12.8px; color: var(--text); margin-bottom: 2px; }
+  .flash--amber { border-color: rgba(234, 182, 90, .3); background: var(--amber-soft); }
+  .flash--amber b { color: var(--amber); }
+  .flash--rose { border-color: rgba(242, 121, 141, .3); background: var(--rose-soft); }
+  .flash--rose b { color: var(--rose); }
+  .flash--sky { border-color: rgba(99, 185, 240, .3); background: var(--sky-soft); }
+  .flash--sky b { color: var(--sky); }
 
-  .panel-box {
-    padding: 16px;
-    border-radius: var(--radius);
-    background: var(--card);
-    border: 1px solid var(--border);
+  .squad-slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+  @media (max-width: 420px) { .squad-slots { grid-template-columns: 1fr; } }
+  .squad-slot {
+    padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--line-2);
+    background: var(--bg); font-size: 12.5px; min-height: 56px;
   }
-  .panel-box h3 {
-    margin: 0 0 10px;
-    font-size: 1rem;
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
+  .squad-slot .slot-no { font-size: 10px; font-weight: 700; letter-spacing: .1em; color: var(--text-3); }
+  .squad-slot .slot-name { font-weight: 700; margin-top: 2px; }
+  .squad-slot .slot-meta { font-size: 11px; color: var(--text-3); }
+  .squad-slot.is-filled { border-color: var(--gold-line); background: var(--gold-soft); }
+  .roster { display: flex; flex-wrap: wrap; gap: 6px; }
 
-  /* Tumbler & Calculator Controls */
-  .tumbler-row {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    margin: 12px 0;
-  }
+  /* 자물쇠 · 메모 */
+  .tumbler-row { display: flex; justify-content: center; gap: 10px; margin: 4px 0 14px; }
   .tumbler-cell {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    padding: 8px 12px;
-    border-radius: var(--radius-sm);
-    background: var(--bg-elev);
-    border: 1px solid var(--border-gold);
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    padding: 10px 14px; border-radius: var(--radius-sm); border: 1px solid var(--gold-line); background: var(--bg);
   }
-  .tumbler-val {
-    font-size: 1.45rem;
-    font-weight: 900;
-    color: var(--gold-bright);
-    font-variant-numeric: tabular-nums;
+  .tumbler-val { font-family: var(--mono); font-size: 22px; font-weight: 700; color: var(--gold-2); }
+  .tumbler-btn {
+    border: 1px solid var(--line-2); background: var(--surface-2); border-radius: 6px;
+    width: 30px; height: 22px; display: grid; place-items: center;
+    font-size: 9px; color: var(--text-2); cursor: pointer; line-height: 1;
   }
+  .tumbler-btn:hover { color: var(--gold-2); border-color: var(--gold-line); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .clue-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .clue-grid input { width: 100%; padding: 9px 11px; border-radius: var(--radius-sm); border: 1px solid var(--line-2); background: var(--bg); font-size: 12.5px; color: var(--text); }
+  .mirror-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
+  .mirror-row input { width: 68px; padding: 8px 10px; border-radius: var(--radius-sm); border: 1px solid var(--line-2); background: var(--bg); font-family: var(--mono); font-size: 13px; text-align: center; }
 
-  .mini-btn {
-    padding: 5px 10px;
-    border-radius: 7px;
-    border: 1px solid var(--border);
-    background: var(--bg-elev);
-    font-size: 0.78rem;
-    font-weight: 700;
-    cursor: pointer;
+  /* 쿠폰 */
+  .coupon {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 14px; border-radius: var(--radius-sm);
+    border: 1px dashed var(--gold-line); background: var(--gold-soft);
   }
-  .mini-btn:hover { border-color: var(--gold); color: var(--gold-bright); }
-  .mini-btn.gold { background: var(--gold-soft); border-color: var(--border-gold); color: var(--gold-bright); }
+  .coupon-code { font-family: var(--mono); font-size: 14px; font-weight: 700; letter-spacing: .06em; color: var(--gold-2); }
+  .coupon-meta { font-size: 11.5px; line-height: 1.6; color: var(--text-2); margin-top: 3px; }
 
-  /* Table */
-  .data-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.82rem;
+  /* ------------------------------------------------------------------- faq */
+  .faq-list { border-top: 1px solid var(--line); }
+  .faq-item { border-bottom: 1px solid var(--line); }
+  .faq-item summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 16px 2px; cursor: pointer; list-style: none;
+    font-size: 14px; font-weight: 650; color: var(--text);
   }
-  .data-table th, .data-table td {
-    padding: 8px 9px;
-    border-bottom: 1px solid var(--border);
-    text-align: left;
-  }
-  .data-table th {
-    color: var(--text-muted);
-    font-weight: 700;
-    background: var(--bg-elev);
-  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary:hover { color: var(--gold-2); }
+  .faq-item summary .icon { color: var(--text-3); transition: transform .18s ease; }
+  .faq-item[open] summary .icon { transform: rotate(45deg); color: var(--gold); }
+  .faq-body { padding: 0 2px 18px; font-size: 13.2px; line-height: 1.75; color: var(--text-2); max-width: 74ch; }
 
-  /* Modal & Drawer */
+  /* ---------------------------------------------------------------- footer */
+  .sitefoot { border-top: 1px solid var(--line); padding: 34px 0 44px; }
+  .foot-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 22px; }
+  .foot-brand { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; }
+  .foot-note { margin: 10px 0 0; font-size: 11.8px; line-height: 1.7; color: var(--text-3); max-width: 62ch; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 16px; font-size: 12px; color: var(--text-2); }
+  .foot-links a:hover { color: var(--gold-2); }
+  .foot-right { text-align: left; font-size: 11.5px; color: var(--text-3); }
+  .foot-right .mono { color: var(--text-2); }
+  .foot-right p { margin: 0 0 6px; }
+  .foot-stamp { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); font-size: 11px; }
+
+  /* ---------------------------------------------------------------- modals */
   .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(3, 5, 9, 0.76);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    z-index: 50;
+    position: fixed; inset: 0; z-index: 60; display: none;
+    align-items: center; justify-content: center; padding: 18px;
+    background: rgba(4, 6, 10, 0.72); backdrop-filter: blur(3px);
   }
   .modal-backdrop.open { display: flex; }
-
   .modal-card {
-    width: 100%;
-    max-width: 780px;
-    max-height: 88vh;
-    overflow-y: auto;
-    padding: 20px;
-    border-radius: var(--radius);
-    background: var(--card);
-    border: 1px solid var(--border-gold);
-    box-shadow: var(--shadow);
+    width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+    padding: 22px; border-radius: var(--radius);
+    border: 1px solid var(--line-2); background: var(--surface); box-shadow: var(--shadow);
   }
-
-  .footer {
-    margin-top: 32px;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: 0.8rem;
-    color: var(--text-muted);
-  }
+  .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .modal-head h3 { font-size: 15px; }
+  .modal-card ul { font-size: 13px; line-height: 1.7; color: var(--text-2); }
+  .modal-card li { margin-bottom: 6px; }
+  .modal-card li strong { color: var(--text); }
+  .modal-foot { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--text-3); }
 
   .toast {
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 10px 18px;
-    border-radius: 999px;
-    background: #182032;
-    border: 1px solid var(--gold);
-    color: var(--gold-bright);
-    font-size: 0.84rem;
-    font-weight: 700;
-    box-shadow: var(--shadow);
-    z-index: 80;
-    display: none;
+    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 12px);
+    padding: 10px 18px; border-radius: 999px;
+    border: 1px solid var(--gold-line); background: #171b24; color: var(--gold-2);
+    font-size: 12.8px; font-weight: 600; box-shadow: var(--shadow);
+    opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; z-index: 80;
   }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  html[data-theme="light"] .toast { background: #fff; border-color: var(--gold-line); color: var(--gold-2); }
 
-  .hidden { display: none !important; }
-  code, pre {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.78rem;
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   }
-  pre {
-    background: var(--bg-elev);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 10px;
-    overflow-x: auto;
-    white-space: pre-wrap;
-  }
-
-  /* GMeta 멀티 게임 허브 스위처 (빅토리안 누아르 + 앤티크 샴페인 골드) */
-  .hub-switch {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    margin-top: 14px;
-    padding: 8px 12px;
-    background: linear-gradient(180deg, rgba(216, 180, 108, 0.1), rgba(216, 180, 108, 0.02));
-    border: 1px solid var(--border-gold);
-    border-radius: 999px;
-    font-size: 0.78rem;
-  }
-  .hub-switch .hub-brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding-right: 6px;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    color: var(--gold-bright);
-    text-transform: uppercase;
-  }
-  .hub-switch a.hub-switch-link {
-    padding: 3px 10px;
-    border-radius: 999px;
-    color: var(--text-sub);
-    text-decoration: none;
-    font-weight: 650;
-    border: 1px solid transparent;
-  }
-  .hub-switch a.hub-switch-link:hover {
-    color: var(--gold-bright);
-    background: var(--gold-soft);
-    border-color: var(--border-gold);
-  }
-  .hub-switch a.hub-switch-link[aria-current="page"] {
-    background: var(--gold);
-    border-color: var(--gold);
-    color: #12100a;
-  }
-  .hub-switch .hub-switch-sep { color: var(--text-muted); }
-  .hub-switch .hub-switch-note {
-    margin-left: auto;
-    color: var(--text-muted);
-    font-size: 0.72rem;
-    letter-spacing: 0.02em;
-  }
-  @media (max-width: 720px) {
-    .hub-switch .hub-switch-note { display: none; }
-    .hub-switch { border-radius: var(--radius); }
-  }
-  .footer-links-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 14px;
-    font-size: 0.78rem;
-  }
-  .footer-links-row a { color: var(--text-sub); text-decoration: none; }
-  .footer-links-row a:hover { color: var(--gold-bright); text-decoration: underline; }
 </style>
-<style>
-  a.guide-card { display: block; text-decoration: none; color: inherit; transition: border-color .15s ease, transform .15s ease; }
-  a.guide-card:hover { border-color: var(--border-gold); transform: translateY(-2px); }
-  .guide-more { display: inline-block; margin-top: 10px; font-size: 0.8rem; font-weight: 700; color: var(--gold-bright); }
-  .hotfix-banner a.mini-btn { display: inline-flex; align-items: center; text-decoration: none; }
-  select.search-input { background: var(--bg-elev); }
-</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"실버 팰리스 공략 허브","url":"https://goldmir-95.github.io/silver-palace/","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ko","description":"실버 팰리스 초반 임무 검색, 탐정 추리, 속성 파티, 쿠폰·활력 계산 도구를 한 페이지에 모은 공략 허브","isPartOf":{"@type":"WebSite","name":"GMeta","url":"https://goldmir-95.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GMeta","item":"https://goldmir-95.github.io/"},{"@type":"ListItem","position":2,"name":"실버 팰리스 공략","item":"https://goldmir-95.github.io/silver-palace/"}]},{"@type":"ItemList","name":"실버 팰리스 공략 가이드","itemListElement":[{"@type":"ListItem","position":1,"name":"실버 팰리스 세계관·탐정 추리·전투 시스템 총정리","url":"https://goldmir-95.github.io/ko/guides/silver-palace-world-detective-combat/"},{"@type":"ListItem","position":2,"name":"실버 팰리스 출시 현황·지원 플랫폼·설치 준비 체크리스트","url":"https://goldmir-95.github.io/ko/guides/silver-palace-launch-platform-checklist/"},{"@type":"ListItem","position":3,"name":"실버 팰리스 속성·파티 편성·활력·천장 기초 가이드","url":"https://goldmir-95.github.io/ko/guides/silver-palace-team-attributes-stamina/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"실버 팰리스 쿠폰 SILVERPALACE1214는 언제까지 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 12월 21일 23:59(UTC+8), 한국 시간으로 12월 22일 00:59까지입니다. 캐릭터당 1회만 입력할 수 있고, 보상은 게임 우편함에서 30일 안에 받아야 합니다."}},{"@type":"Question","name":"실버 팰리스 활력은 최대 얼마이고 얼마나 걸려 차나요?","acceptedAnswer":{"@type":"Answer","text":"활력 상한은 240이고 6분당 1씩 회복되어 0에서 가득까지 24시간 걸립니다. 도시 탐험에 쓰는 자유 시간은 별도 게이지로 상한 300입니다."}},{"@type":"Question","name":"실버 팰리스 초반 임무 공략은 왜 아직 없나요?","acceptedAnswer":{"@type":"Answer","text":"직접 플레이해 확인한 임무만 공개하는 원칙 때문에 아직 공개된 임무가 없습니다. 확인되지 않은 추측성 공략은 올리지 않고, 대신 공식 자료로 확인한 세계관·전투·플랫폼 가이드를 먼저 제공합니다."}},{"@type":"Question","name":"실버 팰리스 무료 캐릭터는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"탐정이 기본 지급 5성이고, 4성 코델리아는 사전예약 달성 보상, 5성 신시아 2세는 14일 추론 출석으로 무료로 들어옵니다."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"실버 팰리스 공략 허브","url":"https://goldmir-95.github.io/silver-palace/","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ko","description":"실버 팰리스 임무 검색, 탐정 추리 도구, 7속성 파티 편성, 쿠폰·활력·천장 계산을 한 페이지에 모은 공략 허브","isPartOf":{"@type":"WebSite","name":"GMeta","url":"https://goldmir-95.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GMeta","item":"https://goldmir-95.github.io/"},{"@type":"ListItem","position":2,"name":"실버 팰리스 공략","item":"https://goldmir-95.github.io/silver-palace/"}]},{"@type":"ItemList","name":"실버 팰리스 공략 가이드","itemListElement":[{"@type":"ListItem","position":1,"name":"실버 팰리스 세계관·탐정 추리·전투 시스템 총정리","url":"https://goldmir-95.github.io/ko/guides/silver-palace-world-detective-combat/"},{"@type":"ListItem","position":2,"name":"실버 팰리스 출시 현황·지원 플랫폼·설치 준비 체크리스트","url":"https://goldmir-95.github.io/ko/guides/silver-palace-launch-platform-checklist/"},{"@type":"ListItem","position":3,"name":"실버 팰리스 속성·파티 편성·활력·천장 기초 가이드","url":"https://goldmir-95.github.io/ko/guides/silver-palace-team-attributes-stamina/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"실버 팰리스 쿠폰 SILVERPALACE1214는 언제까지 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 12월 21일 23:59(UTC+8), 한국 시간으로 12월 22일 00:59까지입니다. 캐릭터당 1회만 입력할 수 있고, 보상은 게임 우편함에서 30일 안에 받아야 합니다."}},{"@type":"Question","name":"실버 팰리스 활력은 최대 얼마이고 얼마나 걸려 차나요?","acceptedAnswer":{"@type":"Answer","text":"활력 상한은 240이고 6분당 1씩 회복되어 0에서 가득까지 24시간 걸립니다. 도시 탐험에 쓰는 자유 시간은 별도 게이지로 상한 300입니다."}},{"@type":"Question","name":"실버 팰리스 무료 캐릭터는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"탐정이 기본 지급 5성이고, 4성 코델리아는 사전예약 달성 보상, 5성 신시아 2세는 14일 추론 출석으로 무료로 들어옵니다."}},{"@type":"Question","name":"실버 팰리스 뽑기 천장은 몇 회인가요?","acceptedAnswer":{"@type":"Answer","text":"한정 캐릭터 공연은 100회, 상설 공연과 한정 모티브 공연은 80회, 초보자 공연은 50회입니다. 뽑기 1회에 리액터 결정 160개가 들고, 한정 캐릭터 누적 횟수는 다음 한정 캐릭터 공연으로 이월됩니다."}}]}]}</script>
 </head>
 <body>
-<div class="app-shell">
-  <nav class="hub-switch" aria-label="GMeta 허브 전환">
-    <span class="hub-brand" aria-hidden="true">◆ GMeta</span>
-    <a class="hub-switch-link" href="/">GMeta 홈</a>
-    <span class="hub-switch-sep" aria-hidden="true">/</span>
-    <a class="hub-switch-link" href="/silver-palace/" aria-current="page">실버 팰리스</a>
-    <span class="hub-switch-sep" aria-hidden="true">/</span>
-    <a class="hub-switch-link" href="/ko/guides/">공략 가이드</a>
-    <span class="hub-switch-sep" aria-hidden="true">/</span>
-    <a class="hub-switch-link" href="/ko/ananta/">무한대(ANANTA)</a>
-    <span class="hub-switch-note">GMeta 멀티 게임 허브 · 한국어 · English · 繁體中文</span>
-  </nav>
 
-  <div class="live-strip">
-    <div class="strip-left">
-      <span class="pill-btn gold" title="서버 04:00 일일 초기화 = 한국 시간 05:00">⏳ KST 05:00 초기화 <strong id="reset-timer">--:--:--</strong></span>
-      <button type="button" class="pill-btn emerald" onclick="copyText('SILVERPALACE1214', '쿠폰 SILVERPALACE1214 복사 완료! 12/22 00:59까지')">🎁 쿠폰 SILVERPALACE1214 (12/22 00:59까지)</button>
-      <button type="button" class="pill-btn" onclick="openCmdModal()">⌘ 빠른 검색 (Ctrl+K)</button>
-    </div>
-    <div class="strip-right">
-      <button type="button" class="pill-btn" id="btn-zero-toggle" onclick="toggleZeroPublishedMode()">📭 공개 0건 보기</button>
-      <button type="button" class="pill-btn" id="btn-view-toggle" onclick="toggleViewport()">📱 모바일(412px) 뷰</button>
-      <button type="button" class="pill-btn" id="btn-theme-toggle" onclick="toggleTheme()">☀️ 라이트</button>
-      <button type="button" class="pill-btn" onclick="downloadHtmlFile()">⬇️ HTML 저장</button>
-    </div>
-  </div>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"></path></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a3 3 0 0 1 2 5.2V20a3 3 0 0 0-2-1H5.5A1.5 1.5 0 0 1 4 17.5Z"></path><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a3 3 0 0 0-2 5.2V20a3 3 0 0 1 2-1h4.5a1.5 1.5 0 0 0 1.5-1.5Z"></path></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"></path></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.5 6.5 9 9M15 15l2.5 2.5M17.5 6.5 15 9M9 15l-2.5 2.5"></path></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 6 13h5l-1 8 8-10.5h-5.2z"></path></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3.5 6.2v13L9 17l6 2 5.5-2.2v-13L15 6Z"></path><path d="M9 4v13M15 6v13"></path></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 7l5 5-5 5"></path></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"></path></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 13.5 6 5h12l2 8.5V18a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18Z"></path><path d="M4 13.5h4l1 2.5h6l1-2.5h4"></path></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4.5 4.5L19 7"></path></symbol>
+</svg>
 
-  <div class="hotfix-banner" id="version-banner">
-    <div>
-      <span class="tag gold">VER 1.0</span>
-      <span style="margin-left:6px; font-weight:600;">「잿더미 신데렐라」 운영 중 · 다음 버전 2027-01-25 · 신데렐라 한정 공연 1/4 11:59까지</span>
-    </div>
-    <div style="display:flex; gap:6px; flex-shrink:0;">
-      <button type="button" class="mini-btn gold" onclick="openVersionModal()">버전 정보</button>
-      <a class="mini-btn" href="https://silverpalace.elementagames.com/ko-kr/news" target="_blank" rel="noopener noreferrer">공식 공지 ↗</a>
-      <button type="button" class="mini-btn" onclick="document.getElementById('version-banner').classList.add('hidden')">닫기</button>
-    </div>
-  </div>
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <a class="brand" href="/silver-palace/" aria-label="실버 팰리스 공략 허브">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <span class="brand-meta">
+        <span class="brand-site">GMeta</span>
+        <span class="brand-title">실버 팰리스 <span>공략</span></span>
+      </span>
+    </a>
 
-  <header class="hero">
-    <svg class="hero-svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-      <circle cx="100" cy="100" r="88" />
-      <circle cx="100" cy="100" r="68" stroke-dasharray="4 4" />
-      <circle cx="100" cy="100" r="44" />
-      <polygon points="100,12 122,78 188,100 122,122 100,188 78,122 12,100 78,78" />
-      <line x1="100" y1="0" x2="100" y2="200" />
-      <line x1="0" y1="100" x2="200" y2="100" />
-    </svg>
-    <div class="hero-kicker">SILVER PALACE · 2026.12.14 글로벌 출시 · Ver 1.0</div>
-    <div class="hero-title-row">
-      <h1>실버 팰리스 공략 — 초반 임무·탐정 추리·속성 파티</h1>
-      <span class="tag gold" id="fav-counter-badge">★ 저장함 0건</span>
-    </div>
-    <p class="hero-desc">
-      막힌 임무명, 화면에 뜬 문구, 초성(예: ㅅㄱㅌ)으로 다음 행동을 찾는 검색과 함께,
-      공식 자료로 확인한 세계관·전투·플랫폼 정보, 쿠폰·활력·천장 계산기를 한 페이지에 모았습니다.
-      확인되지 않은 수치는 쓰지 않습니다.
-    </p>
-
-    <nav class="nav-tabs" role="tablist">
-      <button type="button" class="nav-tab active" data-tab="search" onclick="switchTab('search')">🔍 임무 · 추리 검색</button>
-      <button type="button" class="nav-tab" data-tab="board" onclick="switchTab('board')">🗂️ 탐정 루틴 보드</button>
-      <button type="button" class="nav-tab" data-tab="cipher" onclick="switchTab('cipher')">🔎 자물쇠 · 암호 보조기</button>
-      <button type="button" class="nav-tab" data-tab="combat" onclick="switchTab('combat')">⚡ 속성 공명 · 파티</button>
-      <button type="button" class="nav-tab" data-tab="routine" onclick="switchTab('routine')">🎁 쿠폰 · 활력 · 천장</button>
-    </nav>
-  </header>
-
-  <section id="guide-links" style="margin:18px 0 6px;">
-    <h2 style="font-size:1.02rem; margin:0 0 10px;">실버 팰리스 공략 가이드</h2>
-    <div class="grid-3">
-      <a class="panel-box guide-card" href="/ko/guides/silver-palace-world-detective-combat/">
-        <span class="tag gold">세계관·추리·전투</span>
-        <h3 style="margin:8px 0 6px; font-size:0.98rem;">세계관·탐정 추리·전투 시스템 총정리</h3>
-        <p style="margin:0; font-size:0.84rem; color:var(--text-sub);">실버니아와 LS, 사건 파일로 단서를 맞추는 추리, 4인 교대·공명·처형까지 1.0 기준으로 정리했습니다.</p>
-        <span class="guide-more">가이드 읽기 →</span>
-      </a>
-      <a class="panel-box guide-card" href="/ko/guides/silver-palace-launch-platform-checklist/">
-        <span class="tag emerald">출시·플랫폼·설치</span>
-        <h3 style="margin:8px 0 6px; font-size:0.98rem;">출시 현황·지원 플랫폼·설치 체크리스트</h3>
-        <p style="margin:0; font-size:0.84rem; color:var(--text-sub);">PC·PS5·iOS·Android 요구 사양과 용량, 서버·계정 연동, 첫날 할 일과 출시 혜택을 정리했습니다.</p>
-        <span class="guide-more">가이드 읽기 →</span>
-      </a>
-      <a class="panel-box guide-card" href="/ko/guides/silver-palace-team-attributes-stamina/">
-        <span class="tag sky">속성·파티·활력</span>
-        <h3 style="margin:8px 0 6px; font-size:0.98rem;">속성·파티 편성·활력·천장 기초 가이드</h3>
-        <p style="margin:0; font-size:0.84rem; color:var(--text-sub);">7속성과 4역할, 4인 파티의 기본 틀, 활력 240과 자유 시간 300, 공연별 천장을 정리했습니다.</p>
-        <span class="guide-more">가이드 읽기 →</span>
-      </a>
-    </div>
-  </section>
-
-  <section id="tab-search">
-    <div class="search-card">
-      <form class="search-form" onsubmit="handleSearchSubmit(event)" role="search">
-        <div class="search-input-wrap">
-          <input id="search-input" type="search" class="search-input"
-            placeholder="임무명이나 화면에 나온 문구를 입력하세요 (단축키 / · 초성 가능)"
-            oninput="handleSearchInput(this.value)" />
-          <button type="button" class="clear-btn hidden" id="clear-search-btn" onclick="resetSearch()" title="검색어 지우기">✕</button>
-        </div>
-        <button type="submit" class="primary-btn">검색</button>
-      </form>
-
-      <div class="chip-row">
-        <span class="chip-label">자주 찾는 주제:</span>
-        <button type="button" class="filter-chip" onclick="switchTab('routine')">쿠폰 SILVERPALACE1214</button>
-        <button type="button" class="filter-chip" onclick="switchTab('routine')">활력 240 계산기</button>
-        <button type="button" class="filter-chip" onclick="switchTab('routine')">공연별 천장</button>
-        <button type="button" class="filter-chip" onclick="switchTab('combat')">속성·파티 편성</button>
-        <button type="button" class="filter-chip" onclick="switchTab('board')">초반 루틴</button>
-      </div>
-
-      <div class="chip-row" style="margin-top:8px;">
-        <span class="chip-label">필터:</span>
-        <button type="button" class="filter-chip active" data-filter="all" onclick="setMissionFilter('all')">전체</button>
-        <button type="button" class="filter-chip" data-filter="단서" onclick="setMissionFilter('단서')">#단서·추리</button>
-        <button type="button" class="filter-chip" data-filter="자물쇠" onclick="setMissionFilter('자물쇠')">#자물쇠·기믹</button>
-        <button type="button" class="filter-chip" data-filter="전투" onclick="setMissionFilter('전투')">#전투·패링</button>
-        <button type="button" class="filter-chip" data-filter="uncompleted" onclick="setMissionFilter('uncompleted')">#미완료만</button>
-        <button type="button" class="filter-chip" data-filter="fav" onclick="setMissionFilter('fav')">#★ 저장함</button>
-      </div>
-    </div>
-
-    <div id="zero-published-box" class="panel-box hidden" style="margin-top:14px;">
-      <h3 style="color:var(--gold-bright);">실버 팰리스 초반 임무 답변을 직접 확인해 등록하고 있습니다.</h3>
-      <p style="margin:6px 0 10px; font-size:0.9rem; color:var(--text-sub);">
-        임무별 다음 행동과 진행 순서는 직접 플레이해 확인한 것만 <code>published</code>로 공개합니다.
-        확인되지 않은 추측성 공략이나 출처 없는 수치는 이 페이지에 올리지 않습니다.
-      </p>
-      <p style="margin:0 0 10px; font-size:0.86rem;">
-        지금은 공식 자료로 확인한 <a href="/ko/guides/silver-palace-world-detective-combat/" style="color:var(--gold); text-decoration:underline;">세계관·추리·전투 가이드</a>,
-        <a href="/ko/guides/silver-palace-team-attributes-stamina/" style="color:var(--gold); text-decoration:underline;">속성·파티·활력 가이드</a>,
-        <a href="/ko/guides/silver-palace-launch-platform-checklist/" style="color:var(--gold); text-decoration:underline;">출시·설치 체크리스트</a>를 먼저 읽어 보세요.
-      </p>
-      <p style="margin:0; font-size:0.84rem;">
-        공식 출처: <a href="https://silverpalace.elementagames.com/ko-kr/" target="_blank" rel="noopener noreferrer" style="color:var(--gold); text-decoration:underline;">실버 팰리스 공식 사이트 ↗</a>
-        · <a href="https://silverpalace.elementagames.com/ko-kr/newsDetail?id=246" target="_blank" rel="noopener noreferrer" style="color:var(--gold); text-decoration:underline;">정식 출시 FAQ ↗</a>
-      </p>
-      <button type="button" class="mini-btn gold" style="margin-top:10px;" onclick="openReportModal()">📩 막힌 임무 제보하기</button>
-    </div>
-
-    <div id="search-workspace" class="master-detail hidden">
-      <div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:0.82rem; color:var(--text-sub);">
-          <span id="result-summary">공개된 임무 목록</span>
-          <button type="button" class="mini-btn hidden" id="reset-filter-btn" onclick="resetSearch()">전체 보기</button>
-        </div>
-        <div id="mission-list" class="mission-list"></div>
-      </div>
-      <aside id="detail-panel" class="detail-panel hidden-mobile"></aside>
-    </div>
-  </section>
-
-  <section id="tab-board" class="hidden">
-    <div class="grid-2">
-      <div class="panel-box">
-        <h3><span>🗂️ 1.0 도시 콘텐츠</span><span class="tag gold">공식 1.0 노트 기준</span></h3>
-        <table class="data-table">
-          <thead><tr><th>콘텐츠</th><th>무엇을 하는 곳인가</th></tr></thead>
-          <tbody>
-            <tr><td><strong>생각 실험</strong></td><td>고정 10개 스테이지와 주기적으로 바뀌는 브레인스토밍으로 구성된 도전 콘텐츠입니다.</td></tr>
-            <tr><td><strong>힐베르트 호텔</strong></td><td>1.0 업데이트 노트에 이름이 올라온 도시 거점 시설입니다.</td></tr>
-            <tr><td><strong>스칼렛 갬빗</strong></td><td>1.0에 함께 열린 도시 콘텐츠입니다.</td></tr>
-            <tr><td><strong>커피하우스</strong></td><td>도시 생활 콘텐츠. 자유 시간을 쓰는 활동이 모여 있습니다.</td></tr>
-            <tr><td><strong>왕실 마술 경기</strong></td><td>1.0 업데이트 노트에 이름이 올라온 경기 콘텐츠입니다.</td></tr>
-          </tbody>
-        </table>
-        <p style="margin:10px 0 0; font-size:0.82rem; color:var(--text-sub);">
-          콘텐츠 이름은 공식 1.0 업데이트 노트 요약을 기준으로 적었습니다. 세부 보상과 규칙은 인게임 안내를 확인하세요.
-        </p>
-      </div>
-
-      <div class="panel-box">
-        <h3><span>🧭 초반 루틴 체크리스트</span><span class="tag emerald">브라우저 저장</span></h3>
-        <div class="step-item"><input type="checkbox" data-routine="stamina" onchange="toggleRoutine(this)" /> <span><strong>활력 240이 넘기 전에 소모:</strong> 6분당 1 회복, 24시간이면 가득 찹니다. 가득 차면 회복이 멈춥니다.</span></div>
-        <div class="step-item"><input type="checkbox" data-routine="freetime" onchange="toggleRoutine(this)" /> <span><strong>자유 시간 회수:</strong> 상한 300. 도시 콘텐츠에 쓰는 별도 게이지입니다.</span></div>
-        <div class="step-item"><input type="checkbox" data-routine="daily" onchange="toggleRoutine(this)" /> <span><strong>일일 지령 정산:</strong> 일일 초기화(서버 04:00 = KST 05:00) 전에 일일 임무를 마칩니다.</span></div>
-        <div class="step-item"><input type="checkbox" data-routine="attendance" onchange="toggleRoutine(this)" /> <span><strong>14일 추론 출석:</strong> 5성 신시아 2세와 전용 모티브가 무료로 들어오는 출석 이벤트입니다.</span></div>
-        <div class="step-item"><input type="checkbox" data-routine="mail" onchange="toggleRoutine(this)" /> <span><strong>우편함 확인:</strong> 출시 기념 우편과 쿠폰 보상은 30일 안에 받아야 합니다.</span></div>
-        <div class="step-item"><input type="checkbox" data-routine="weekly" onchange="toggleRoutine(this)" /> <span><strong>주간 지령:</strong> 월요일 서버 04:00 초기화 전에 주간 보상을 정산합니다.</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="tab-cipher" class="hidden">
-    <div class="grid-2">
-      <div class="panel-box">
-        <h3><span>🔐 4자리 톱니 자물쇠 & 로마 숫자 변환기</span><span class="tag gold">퍼즐 메모 도구</span></h3>
-        <div class="tumbler-row" id="tumbler-row"></div>
-        <div style="display:flex; justify-content:center; gap:8px; margin-bottom:14px;">
-          <button type="button" class="mini-btn gold" onclick="copyTumblerCode()">현재 조합 복사</button>
-          <button type="button" class="mini-btn" onclick="resetTumbler()">0-0-0-0 초기화</button>
-        </div>
-        <label style="font-size:0.8rem; font-weight:700; color:var(--text-sub);" for="roman-input">로마 숫자 / 메모 암호 입력 (예: IV-II-IX-VII)</label>
-        <input id="roman-input" type="text" class="search-input" style="margin-top:6px; padding:10px 12px;" placeholder="예: IV II IX VII" oninput="decodeRoman(this.value)" />
-        <p id="roman-output" style="margin:8px 0 0; font-size:0.88rem; color:var(--gold-bright); font-weight:700;">변환 결과: -</p>
-      </div>
-
-      <div class="panel-box">
-        <h3><span>🕰️ 회중시계 거울 반전 & 단서 보드</span><span class="tag sky">메모 자동저장</span></h3>
-        <div style="display:flex; gap:8px; align-items:center; margin-bottom:10px;">
-          <input type="number" id="watch-h" min="1" max="12" value="3" class="search-input" style="width:74px; padding:8px;" oninput="calcWatch()" aria-label="시" />
-          <span>시</span>
-          <input type="number" id="watch-m" min="0" max="59" value="20" class="search-input" style="width:74px; padding:8px;" oninput="calcWatch()" aria-label="분" />
-          <span>분</span>
-          <span id="watch-mirror-res" class="tag gold" style="margin-left:auto;">거울 반전: 08:40</span>
-        </div>
-        <p style="margin:0 0 8px; font-size:0.8rem; color:var(--text-sub);">사건 현장에서 본 숫자·시각을 적어 두는 4칸 메모 (브라우저에만 저장)</p>
-        <div id="clue-board" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;"></div>
-        <p style="margin:10px 0 0; font-size:0.78rem; color:var(--text-muted);">이 탭의 도구는 정답표가 아니라 계산·메모 도구입니다. 게임 안 퍼즐의 정답은 직접 확인한 뒤 제보해 주세요.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="tab-combat" class="hidden">
-    <div class="grid-2">
-      <div class="panel-box">
-        <h3><span>⚔️ 7속성 · 아이덴티티 · 섬광 대응</span><span class="tag rose">1.0 확인 기준</span></h3>
-        <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-          <div style="flex:1; min-width:150px; padding:10px; border-radius:9px; background:var(--amber-soft); border:1px solid rgba(251,191,36,0.35); font-size:0.82rem;">
-            <strong style="color:var(--amber);">노란 섬광 = 패링</strong><br/>반격 기회
-          </div>
-          <div style="flex:1; min-width:150px; padding:10px; border-radius:9px; background:var(--rose-soft); border:1px solid rgba(251,113,133,0.35); font-size:0.82rem;">
-            <strong style="color:var(--rose);">붉은 섬광 = 회피</strong><br/>패링 대신 대시
-          </div>
-          <div style="flex:1; min-width:150px; padding:10px; border-radius:9px; background:var(--sky-soft); border:1px solid rgba(56,189,248,0.35); font-size:0.82rem;">
-            <strong style="color:var(--sky);">파란 섬광 = 강공격</strong><br/>끊어내기
-          </div>
-        </div>
-        <table class="data-table">
-          <thead><tr><th>속성</th><th>표기</th><th>확인된 캐릭터</th></tr></thead>
-          <tbody>
-            <tr><td><strong>연소</strong></td><td>Ignis</td><td>신데렐라 · 코델리아 · 붉은 장미 · 알프</td></tr>
-            <tr><td><strong>응결</strong></td><td>Glacies</td><td>그라티아 · 벤담 · 아르고스</td></tr>
-            <tr><td><strong>전격</strong></td><td>Fulmen</td><td>렉스 · 로른 · 그림</td></tr>
-            <tr><td><strong>중력</strong></td><td>Gravitas</td><td>탐정 · 수잔</td></tr>
-            <tr><td><strong>방사</strong></td><td>Radiatio</td><td>퍼소</td></tr>
-            <tr><td><strong>정화</strong></td><td>Alba</td><td>신시아 2세 · 틴슬리 · 구시아</td></tr>
-            <tr><td><strong>부식</strong></td><td>Ferrugo</td><td>모르간</td></tr>
-          </tbody>
-        </table>
-        <p style="margin:10px 0 0; font-size:0.82rem; color:var(--text-sub);">
-          아이덴티티는 히어로·가디언·세이비어·위트니스·아웃로·빅팀 6종이며, 파티 스탯보다 장착 가능한 모티브와 육성 재료에 관여합니다.
-          속성 간 반응을 섞어 터뜨리는 시스템은 확인되지 않았습니다.
-        </p>
-      </div>
-
-      <div class="panel-box">
-        <h3><span>🛡️ 4인 파티 메모</span><span class="tag emerald" id="squad-synergy-badge">0인 편성</span></h3>
-        <div id="squad-slots" style="display:grid; grid-template-columns:repeat(2, 1fr); gap:8px; margin-bottom:10px;"></div>
-        <div style="font-size:0.8rem; color:var(--text-sub); margin-bottom:8px;">캐릭터를 눌러 4인 파티에 넣거나 뺍니다 (저장됨):</div>
-        <div id="roster-pool" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
-        <p style="margin:10px 0 0; font-size:0.78rem; color:var(--text-muted);">
-          표시된 캐릭터는 1.0에서 속성·역할이 확인된 9명입니다. 같은 속성 수를 세어 공명 편성에 참고하세요.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section id="tab-routine" class="hidden">
-    <div class="grid-3">
-      <div class="panel-box">
-        <h3><span>⚡ 활력(240) 완충 계산기</span><span class="tag gold">6분당 1 회복</span></h3>
-        <label for="stamina-input" style="font-size:0.8rem; color:var(--text-sub);">현재 보유 활력 (0~240)</label>
-        <input type="number" id="stamina-input" min="0" max="240" value="85" class="search-input" style="margin-top:6px; padding:10px;" oninput="calcStamina()" />
-        <p id="stamina-result" style="margin:10px 0 0; font-size:0.88rem; font-weight:700; color:var(--emerald);"></p>
-        <p style="margin:6px 0 0; font-size:0.78rem; color:var(--text-muted);">상한 240 · 0에서 가득까지 24시간. 자유 시간(상한 300)은 별도 게이지입니다.</p>
-      </div>
-
-      <div class="panel-box">
-        <h3><span>🎰 공연별 천장 계산기</span><span class="tag sky">1회 160 결정</span></h3>
-        <label for="pity-banner" style="font-size:0.8rem; color:var(--text-sub);">공연 종류</label>
-        <select id="pity-banner" class="search-input" style="width:100%; margin:6px 0 8px; padding:9px;" onchange="calcPity()">
-          <option value="100">한정 캐릭터 — 100회</option>
-          <option value="80">상설 공연 — 80회</option>
-          <option value="80">한정 모티브 — 80회</option>
-          <option value="50">초보자 공연 — 50회</option>
-        </select>
-        <div style="display:flex; gap:6px;">
-          <input type="number" id="pull-crystals" min="0" value="4800" placeholder="리액터 결정" class="search-input" style="padding:9px;" oninput="calcPity()" aria-label="리액터 결정" />
-          <input type="number" id="pull-tickets" min="0" value="12" placeholder="탄환" class="search-input" style="padding:9px;" oninput="calcPity()" aria-label="탄환" />
-          <input type="number" id="pull-stack" min="0" max="99" value="18" placeholder="누적" class="search-input" style="padding:9px;" oninput="calcPity()" aria-label="누적 횟수" />
-        </div>
-        <p id="pity-result" style="margin:10px 0 0; font-size:0.88rem; font-weight:700; color:var(--gold-bright);"></p>
-        <p style="margin:6px 0 0; font-size:0.78rem; color:var(--text-muted);">한정 캐릭터 누적 횟수는 다음 한정 캐릭터 공연으로 이월됩니다.</p>
-      </div>
-
-      <div class="panel-box">
-        <h3><span>🎁 쿠폰 &amp; 일일 루틴</span><span class="tag emerald">KST 05:00 초기화</span></h3>
-        <div class="step-item" style="justify-content:space-between;">
-          <span><strong>SILVERPALACE1214</strong><br/><small style="color:var(--text-muted);">리액터 결정 1,600 · 온스 30,000 · 육성 아이템 7종<br/>12/22 00:59(KST)까지 · 캐릭터당 1회</small></span>
-          <button type="button" class="mini-btn gold" onclick="copyText('SILVERPALACE1214', 'SILVERPALACE1214 복사 완료!')">복사</button>
-        </div>
-        <p style="margin:8px 0 6px; font-size:0.78rem;">
-          입력: <a href="https://silverpalace.elementagames.com/special/gift/" target="_blank" rel="noopener noreferrer" style="color:var(--gold); text-decoration:underline;">공식 교환 코드 페이지 ↗</a>
-          또는 인게임 설정 → 계정 → 쿠폰
-        </p>
-        <div id="daily-routine-list"></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="faq" style="margin-top:22px;">
-    <h2 style="font-size:1.02rem; margin:0 0 10px;">자주 묻는 질문</h2>
-    <div class="panel-box">
-      <h3 style="font-size:0.92rem; margin:0 0 6px;">쿠폰 SILVERPALACE1214는 언제까지 쓸 수 있나요?</h3>
-      <p style="margin:0 0 12px; font-size:0.86rem; color:var(--text-sub);">2026년 12월 21일 23:59(UTC+8), 한국 시간으로 12월 22일 00:59까지입니다. 캐릭터당 1회만 입력할 수 있고 보상은 우편함에서 30일 안에 받아야 합니다.</p>
-      <h3 style="font-size:0.92rem; margin:0 0 6px;">활력은 최대 얼마이고 얼마나 걸려 차나요?</h3>
-      <p style="margin:0 0 12px; font-size:0.86rem; color:var(--text-sub);">상한은 240이고 6분당 1씩 회복되어 0에서 가득까지 24시간 걸립니다. 도시 탐험에 쓰는 자유 시간은 별도 게이지로 상한 300입니다.</p>
-      <h3 style="font-size:0.92rem; margin:0 0 6px;">초반 임무 공략은 왜 아직 없나요?</h3>
-      <p style="margin:0 0 12px; font-size:0.86rem; color:var(--text-sub);">직접 플레이해 확인한 임무만 공개하는 원칙 때문에 아직 공개된 임무가 없습니다. 추측성 공략은 올리지 않고, 공식 자료로 확인한 가이드를 먼저 제공합니다.</p>
-      <h3 style="font-size:0.92rem; margin:0 0 6px;">무료로 받는 캐릭터는 무엇인가요?</h3>
-      <p style="margin:0; font-size:0.86rem; color:var(--text-sub);">탐정이 기본 지급 5성이고, 4성 코델리아는 사전예약 달성 보상, 5성 신시아 2세와 전용 모티브는 14일 추론 출석으로 들어옵니다.</p>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div style="display:flex; align-items:center; gap:10px;">
-      <span>익명 방문·검색 통계: <strong id="analytics-status-text">켜짐</strong></span>
-      <button type="button" class="mini-btn" id="btn-optout" onclick="toggleAnalyticsOptOut()">익명 통계 끄기</button>
-    </div>
-    <div style="display:flex; align-items:center; gap:8px;">
-      <span>공식 1.0 자료 확인 기준 · 2026-12-15</span>
-      <button type="button" class="mini-btn gold" onclick="openOpsDrawer()">⚙️ 시트 · SEO · 트래픽 검증 도구</button>
-    </div>
-    <div class="footer-links-row">
-      <a href="/">GMeta 허브</a>
-      <a href="/ko/guides/">공략 가이드</a>
+    <nav class="topnav" aria-label="실버 팰리스 허브 메뉴">
+      <a href="#guides">가이드</a>
+      <a href="#tools">도구</a>
+      <a href="#faq">FAQ</a>
       <a href="/ko/ananta/">무한대(ANANTA)</a>
-      <a href="/ko/about/">소개</a>
-      <a href="/ko/contact/">문의</a>
-      <a href="/ko/privacy/">개인정보처리방침</a>
-      <a href="/ko/terms/">이용약관</a>
-    </div>
-  </footer>
-</div>
+    </nav>
 
-<div class="modal-backdrop" id="cmd-modal" onclick="if(event.target===this) closeModal('cmd-modal')">
-  <div class="modal-card" style="max-width:520px;">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <strong>⌘ 실버 팰리스 빠른 점프 (Ctrl+K)</strong>
-      <button type="button" class="mini-btn" onclick="closeModal('cmd-modal')">ESC</button>
+    <div class="topbar-utils">
+      <span class="reset-chip" title="서버 04:00 일일 초기화 = 한국 시간 05:00">
+        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-clock"></use></svg>
+        <span class="chip-label">초기화까지</span>
+        <strong id="reset-timer" class="mono">--:--:--</strong>
+      </span>
+      <button type="button" class="btn btn--gold btn--coupon" onclick="copyText('SILVERPALACE1214', '쿠폰 코드 SILVERPALACE1214를 복사했습니다.')">
+        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-copy"></use></svg>
+        <span class="label-long">쿠폰 SILVERPALACE1214</span><span class="label-short">쿠폰</span>
+      </button>
+      <button type="button" class="icon-btn" id="btn-theme-toggle" onclick="toggleTheme()" aria-label="밝은 테마로 전환">
+        <svg class="icon icon--sm" aria-hidden="true" id="theme-icon"><use href="#i-sun"></use></svg>
+      </button>
     </div>
-    <input type="text" id="cmd-input" class="search-input" placeholder="임무명, 초성, 쿠폰, 활력..." oninput="renderCmdList(this.value)" />
-    <div id="cmd-list" style="margin-top:10px; display:flex; flex-direction:column; gap:6px;"></div>
   </div>
-</div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="shell hero-inner">
+      <svg class="astrolabe" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.9" aria-hidden="true">
+        <circle cx="100" cy="100" r="88"></circle>
+        <circle cx="100" cy="100" r="66" stroke-dasharray="3 5"></circle>
+        <circle cx="100" cy="100" r="42"></circle>
+        <polygon points="100,14 121,79 186,100 121,121 100,186 79,121 14,100 79,79"></polygon>
+        <line x1="100" y1="2" x2="100" y2="198"></line>
+        <line x1="2" y1="100" x2="198" y2="100"></line>
+      </svg>
+
+      <div class="hero-copy">
+        <p class="kicker">Ver 1.0 · 잿더미 신데렐라</p>
+        <h1>
+          실버 팰리스 공략
+          <em>막힌 임무부터 속성 파티·천장 계산까지, 필요한 화면만 모았습니다</em>
+        </h1>
+        <p class="hero-lead">
+          임무명이나 화면에 뜬 문구, 초성으로 다음 행동을 찾습니다. 7속성과 4인 파티 편성은 계산기로 맞춰 보고,
+          활력·천장·쿠폰은 접속할 때 바로 확인하세요.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn--gold" onclick="goTab('search')">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-search"></use></svg>
+            임무 검색
+          </button>
+          <a class="btn" href="#guides">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-book"></use></svg>
+            공략 가이드
+          </a>
+        </div>
+      </div>
+
+      <div class="update-row">
+        <span class="ver-tag">VER 1.0</span>
+        <span>운영 기간 2026-12-14 ~ 2027-01-24</span>
+        <span class="sep" aria-hidden="true"></span>
+        <span>다음 버전 2027-01-25</span>
+        <span class="sep" aria-hidden="true"></span>
+        <span>신데렐라 한정 공연 1/4 11:59까지</span>
+        <button type="button" class="btn btn--quiet btn--sm push" onclick="openVersionModal()">버전 정보</button>
+      </div>
+
+      <dl class="statbar">
+        <div class="stat">
+          <dt>글로벌 출시</dt>
+          <dd>2026.12.14<small>PC · PS5 · iOS · Android</small></dd>
+        </div>
+        <div class="stat">
+          <dt>활력 상한</dt>
+          <dd class="accent">240<small>6분당 1 회복 · 24시간 완충</small></dd>
+        </div>
+        <div class="stat">
+          <dt>뽑기 1회</dt>
+          <dd>160<small>리액터 결정 기준</small></dd>
+        </div>
+        <div class="stat">
+          <dt>천장</dt>
+          <dd>100 · 80 · 50<small>한정 · 상설·모티브 · 초보자</small></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="guides">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <p class="head-label">Guides</p>
+          <h2 style="margin-top:6px">실버 팰리스 공략 가이드</h2>
+        </div>
+        <a class="more" href="/ko/guides/">가이드 전체 보기</a>
+      </div>
+
+      <div class="guide-grid">
+        <a class="gcard" href="/ko/guides/silver-palace-world-detective-combat/">
+          <div class="gcard-top"><span class="gcard-tag is-gold">세계관 · 추리 · 전투</span><span class="gcard-min">약 7분</span></div>
+          <h3>세계관·탐정 추리·전투 시스템 총정리</h3>
+          <p>실버니아와 LS, 사건 파일로 단서를 맞추는 추리, 4인 교대와 공명·처형까지 1.0 기준으로 정리했습니다.</p>
+          <span class="gcard-foot">가이드 읽기 <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+        </a>
+
+        <a class="gcard" href="/ko/guides/silver-palace-launch-platform-checklist/">
+          <div class="gcard-top"><span class="gcard-tag">출시 · 플랫폼 · 설치</span><span class="gcard-min">약 6분</span></div>
+          <h3>출시 현황·지원 플랫폼·설치 체크리스트</h3>
+          <p>PC·PS5·iOS·Android 요구 사양과 용량, 서버·계정 연동, 첫날 할 일과 출시 혜택을 정리했습니다.</p>
+          <span class="gcard-foot">가이드 읽기 <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+        </a>
+
+        <a class="gcard" href="/ko/guides/silver-palace-team-attributes-stamina/">
+          <div class="gcard-top"><span class="gcard-tag">속성 · 파티 · 활력</span><span class="gcard-min">약 6분</span></div>
+          <h3>속성·파티 편성·활력·천장 기초 가이드</h3>
+          <p>7속성과 4역할, 4인 파티의 기본 틀, 활력 240과 자유 시간 300, 공연별 천장을 정리했습니다.</p>
+          <span class="gcard-foot">가이드 읽기 <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tools">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <p class="head-label">Tools</p>
+          <h2 style="margin-top:6px">실전 도구</h2>
+        </div>
+        <p>탭을 바꾸면 같은 자리에서 도구가 바뀝니다.</p>
+      </div>
+
+      <div class="toptabs" role="tablist" aria-label="실버 팰리스 도구">
+        <button type="button" class="tab active" role="tab" data-tab="search" aria-selected="true" onclick="switchTab('search')">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-search"></use></svg>임무 검색
+        </button>
+        <button type="button" class="tab" role="tab" data-tab="cipher" aria-selected="false" onclick="switchTab('cipher')">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"></use></svg>추리 도구
+        </button>
+        <button type="button" class="tab" role="tab" data-tab="combat" aria-selected="false" onclick="switchTab('combat')">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-spark"></use></svg>속성 · 파티
+        </button>
+        <button type="button" class="tab" role="tab" data-tab="routine" aria-selected="false" onclick="switchTab('routine')">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-bolt"></use></svg>활력 · 천장
+        </button>
+        <button type="button" class="tab" role="tab" data-tab="board" aria-selected="false" onclick="switchTab('board')">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-map"></use></svg>1.0 루틴
+        </button>
+      </div>
+
+      <!-- 임무 검색 -->
+      <section class="panel active" id="tab-search" role="tabpanel" aria-label="임무 검색">
+        <div class="search-card">
+          <form class="search-form" role="search" onsubmit="handleSearchSubmit(event)">
+            <div class="search-field">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+              <input id="search-input" type="search" class="search-input" autocomplete="off"
+                     placeholder="임무 이름이나 화면에 나온 문구를 입력하세요"
+                     aria-label="임무 검색" oninput="handleSearchInput(this.value)" />
+              <button type="button" class="search-clear" id="clear-search-btn" onclick="resetSearch()" aria-label="검색어 지우기" hidden>×</button>
+            </div>
+            <button type="submit" class="btn btn--gold search-submit">검색</button>
+          </form>
+          <p class="search-hint">
+            <span>초성 검색 <kbd>ㅅㄱㅌ</kbd></span>
+            <span>화면 문구 일부만 넣어도 찾습니다</span>
+            <span><kbd>/</kbd> 키로 바로 입력</span>
+          </p>
+
+          <div class="chip-row">
+            <span class="chip-label">바로가기</span>
+            <button type="button" class="chip" onclick="goTab('routine')">쿠폰 SILVERPALACE1214</button>
+            <button type="button" class="chip" onclick="goTab('routine')">활력 240 계산기</button>
+            <button type="button" class="chip" onclick="goTab('routine')">공연별 천장</button>
+            <button type="button" class="chip" onclick="goTab('combat')">속성 · 파티 편성</button>
+            <button type="button" class="chip" onclick="goTab('board')">초반 루틴</button>
+          </div>
+
+          <div class="chip-row" id="filter-row" hidden>
+            <span class="chip-label">분류</span>
+            <button type="button" class="chip active" data-filter="all" onclick="setMissionFilter('all')">전체</button>
+            <button type="button" class="chip" data-filter="단서" onclick="setMissionFilter('단서')">단서 · 추리</button>
+            <button type="button" class="chip" data-filter="자물쇠" onclick="setMissionFilter('자물쇠')">자물쇠 · 기믹</button>
+            <button type="button" class="chip" data-filter="전투" onclick="setMissionFilter('전투')">전투 · 패링</button>
+            <button type="button" class="chip" data-filter="uncompleted" onclick="setMissionFilter('uncompleted')">미완료만</button>
+            <button type="button" class="chip" data-filter="fav" onclick="setMissionFilter('fav')">저장함</button>
+          </div>
+        </div>
+
+        <div id="zero-published-box" class="empty" hidden>
+          <span class="empty-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-inbox"></use></svg></span>
+          <h3 id="empty-title">아직 정리된 임무가 없습니다</h3>
+          <p id="empty-desc">
+            막힌 임무 이름이나 화면에 뜬 문구를 보내주시면, 확인한 뒤 다음 행동과 진행 순서를 정리해 올립니다.
+            그동안에는 아래 가이드에서 세계관·전투·활력 기준을 먼저 볼 수 있습니다.
+          </p>
+          <div class="empty-actions">
+            <button type="button" class="btn btn--gold btn--sm" onclick="openReportModal()">막힌 임무 제보하기</button>
+            <a class="btn btn--quiet btn--sm" href="/ko/guides/silver-palace-world-detective-combat/">추리·전투 가이드</a>
+            <a class="btn btn--quiet btn--sm" href="https://silverpalace.elementagames.com/ko-kr/newsDetail?id=246" target="_blank" rel="noopener noreferrer">정식 출시 FAQ</a>
+          </div>
+        </div>
+
+        <div id="search-workspace" class="master-detail" hidden>
+          <div>
+            <div class="result-head">
+              <span id="result-summary">공개된 임무</span>
+              <button type="button" class="btn btn--quiet btn--sm" id="reset-filter-btn" onclick="resetSearch()" hidden>전체 보기</button>
+            </div>
+            <div id="mission-list" class="mission-list"></div>
+          </div>
+          <aside id="detail-panel" class="detail-panel"></aside>
+        </div>
+      </section>
+
+      <!-- 추리 도구 -->
+      <section class="panel" id="tab-cipher" role="tabpanel" aria-label="추리 도구" hidden>
+        <div class="panel-grid panel-grid--2">
+          <div class="card">
+            <div class="card-head">
+              <h3><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>4자리 자물쇠</h3>
+              <span class="pill">퍼즐 메모</span>
+            </div>
+            <div class="tumbler-row" id="tumbler-row"></div>
+            <div class="btn-row" style="margin-bottom:16px">
+              <button type="button" class="btn btn--gold btn--sm" onclick="copyTumblerCode()">조합 복사</button>
+              <button type="button" class="btn btn--quiet btn--sm" onclick="resetTumbler()">0-0-0-0</button>
+            </div>
+            <div class="field">
+              <label for="roman-input">로마 숫자 변환</label>
+              <input id="roman-input" type="text" class="input mono-input" placeholder="예: IV-II-IX-VII" oninput="decodeRoman(this.value)" />
+            </div>
+            <p class="out" id="roman-output">변환 결과: -</p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>회중시계 거울 반전</h3>
+              <span class="pill">메모 자동저장</span>
+            </div>
+            <div class="mirror-row">
+              <input type="number" id="watch-h" min="1" max="12" value="3" oninput="calcWatch()" aria-label="시" />
+              <span>시</span>
+              <input type="number" id="watch-m" min="0" max="59" value="20" oninput="calcWatch()" aria-label="분" />
+              <span>분</span>
+              <span class="pill pill--gold" id="watch-mirror-res" style="margin-left:auto">거울 반전: 08:40</span>
+            </div>
+            <p class="card-note" style="margin:12px 0 8px">사건 현장에서 본 숫자와 시각을 적어 두는 네 칸 메모입니다. 이 브라우저에만 저장됩니다.</p>
+            <div id="clue-board" class="clue-grid"></div>
+            <p class="card-note">정답표가 아니라 계산과 메모를 돕는 도구입니다. 게임 안 퍼즐의 정답은 직접 확인한 뒤 알려주세요.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 속성 · 파티 -->
+      <section class="panel" id="tab-combat" role="tabpanel" aria-label="속성과 파티" hidden>
+        <div class="panel-grid panel-grid--2">
+          <div class="card">
+            <div class="card-head">
+              <h3><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg>7속성과 섬광 대응</h3>
+              <span class="pill pill--rose">1.0 기준</span>
+            </div>
+            <div class="flash-grid">
+              <div class="flash flash--amber"><b>노란 섬광</b>패링으로 받아치기</div>
+              <div class="flash flash--rose"><b>붉은 섬광</b>패링 대신 회피</div>
+              <div class="flash flash--sky"><b>파란 섬광</b>강공격으로 끊기</div>
+            </div>
+            <div class="table-wrap">
+              <table class="data">
+                <thead><tr><th>속성</th><th>표기</th><th>확인된 캐릭터</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>연소</strong></td><td class="attr">Ignis</td><td>신데렐라 · 코델리아 · 붉은 장미 · 알프</td></tr>
+                  <tr><td><strong>응결</strong></td><td class="attr">Glacies</td><td>그라티아 · 벤담 · 아르고스</td></tr>
+                  <tr><td><strong>전격</strong></td><td class="attr">Fulmen</td><td>렉스 · 로른 · 그림</td></tr>
+                  <tr><td><strong>중력</strong></td><td class="attr">Gravitas</td><td>탐정 · 수잔</td></tr>
+                  <tr><td><strong>방사</strong></td><td class="attr">Radiatio</td><td>퍼소</td></tr>
+                  <tr><td><strong>정화</strong></td><td class="attr">Alba</td><td>신시아 2세 · 틴슬리 · 구시아</td></tr>
+                  <tr><td><strong>부식</strong></td><td class="attr">Ferrugo</td><td>모르간</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="card-note">
+              아이덴티티는 히어로·가디언·세이비어·위트니스·아웃로·빅팀 6종이며, 파티 스탯보다 장착 가능한 모티브와
+              육성 재료에 관여합니다. 속성 간 반응을 섞어 터뜨리는 시스템은 확인되지 않았습니다.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg>4인 파티 편성</h3>
+              <span class="pill pill--emerald" id="squad-synergy-badge">0인 편성</span>
+            </div>
+            <div id="squad-slots" class="squad-slots"></div>
+            <p class="card-note" style="margin:0 0 8px">이름을 눌러 파티에 넣거나 뺍니다. 편성은 이 브라우저에 저장됩니다.</p>
+            <div id="roster-pool" class="roster"></div>
+            <p class="card-note">1.0에서 속성과 역할이 확인된 9명입니다. 같은 속성 수를 세어 공명 편성에 참고하세요.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 활력 · 천장 -->
+      <section class="panel" id="tab-routine" role="tabpanel" aria-label="활력과 천장 계산" hidden>
+        <div class="panel-grid panel-grid--2" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+          <div class="card">
+            <div class="card-head">
+              <h3><svg class="icon" aria-hidden="true"><use href="#i-bolt"></use></svg>활력 완충 계산기</h3>
+              <span class="pill pill--gold">상한 240</span>
+            </div>
+            <div class="field">
+              <label for="stamina-input">현재 활력 (0 ~ 240)</label>
+              <input type="number" id="stamina-input" min="0" max="240" value="85" class="mono-input" oninput="calcStamina()" />
+            </div>
+            <p class="out" id="stamina-result"></p>
+            <p class="card-note">6분당 1씩 회복해 0에서 가득까지 24시간이 걸립니다. 가득 차면 회복이 멈춥니다.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3><svg class="icon" aria-hidden="true"><use href="#i-bolt"></use></svg>공연별 천장 계산기</h3>
+              <span class="pill pill--sky">1회 160 결정</span>
+            </div>
+            <div class="field">
+              <label for="pity-banner">공연 종류</label>
+              <select id="pity-banner" onchange="calcPity()">
+                <option value="100">한정 캐릭터 — 100회</option>
+                <option value="80">상설 공연 — 80회</option>
+                <option value="80">한정 모티브 — 80회</option>
+                <option value="50">초보자 공연 — 50회</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <div class="field" style="margin-bottom:0">
+                <label for="pull-crystals">리액터 결정</label>
+                <input type="number" id="pull-crystals" min="0" value="4800" class="mono-input" oninput="calcPity()" />
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label for="pull-tickets">탄환</label>
+                <input type="number" id="pull-tickets" min="0" value="12" class="mono-input" oninput="calcPity()" />
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label for="pull-stack">누적 횟수</label>
+                <input type="number" id="pull-stack" min="0" max="99" value="18" class="mono-input" oninput="calcPity()" />
+              </div>
+            </div>
+            <p class="out" id="pity-result"></p>
+            <p class="card-note">한정 캐릭터의 누적 횟수는 다음 한정 캐릭터 공연으로 이월됩니다.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>쿠폰</h3>
+              <span class="pill pill--gold">12/22 00:59까지</span>
+            </div>
+            <div class="coupon">
+              <div>
+                <div class="coupon-code">SILVERPALACE1214</div>
+                <div class="coupon-meta">리액터 결정 1,600 · 온스 30,000 · 육성 아이템 7종<br />캐릭터당 1회 · 보상은 우편함에서 30일 안에 수령</div>
+              </div>
+              <button type="button" class="btn btn--gold btn--sm" onclick="copyText('SILVERPALACE1214', 'SILVERPALACE1214를 복사했습니다.')">복사</button>
+            </div>
+            <p class="card-note">
+              입력은 <a href="https://silverpalace.elementagames.com/special/gift/" target="_blank" rel="noopener noreferrer">공식 교환 코드 페이지</a> 또는
+              인게임 설정 → 계정 → 쿠폰에서 합니다.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>일일 루틴</h3>
+              <span class="pill pill--emerald">KST 05:00 초기화</span>
+            </div>
+            <div id="daily-routine-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1.0 루틴 -->
+      <section class="panel" id="tab-board" role="tabpanel" aria-label="1.0 루틴과 도시 콘텐츠" hidden>
+        <div class="panel-grid panel-grid--2">
+          <div class="card">
+            <div class="card-head">
+              <h3><svg class="icon" aria-hidden="true"><use href="#i-map"></use></svg>1.0 도시 콘텐츠</h3>
+              <span class="pill pill--gold">1.0 업데이트 기준</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data">
+                <thead><tr><th>콘텐츠</th><th>무엇을 하는 곳인가</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>생각 실험</strong></td><td>고정 10개 스테이지와 주기적으로 바뀌는 브레인스토밍으로 구성된 도전 콘텐츠입니다.</td></tr>
+                  <tr><td><strong>힐베르트 호텔</strong></td><td>1.0 업데이트 노트에 이름이 올라온 도시 거점 시설입니다.</td></tr>
+                  <tr><td><strong>스칼렛 갬빗</strong></td><td>1.0에 함께 열린 도시 콘텐츠입니다.</td></tr>
+                  <tr><td><strong>커피하우스</strong></td><td>도시 생활 콘텐츠. 자유 시간을 쓰는 활동이 모여 있습니다.</td></tr>
+                  <tr><td><strong>왕실 마술 경기</strong></td><td>1.0 업데이트 노트에 이름이 올라온 경기 콘텐츠입니다.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="card-note">콘텐츠 이름은 공식 1.0 업데이트 노트 요약을 기준으로 적었습니다. 세부 보상과 규칙은 인게임 안내를 확인하세요.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>초반 루틴 체크리스트</h3>
+              <span class="pill pill--emerald">브라우저 저장</span>
+            </div>
+            <div class="step-item">
+              <input type="checkbox" data-routine="stamina" onchange="toggleRoutine(this)" />
+              <span><strong>활력 240이 차기 전에 소모</strong> — 6분당 1 회복, 24시간이면 가득 찹니다. 가득 차면 회복이 멈춥니다.</span>
+            </div>
+            <div class="step-item">
+              <input type="checkbox" data-routine="freetime" onchange="toggleRoutine(this)" />
+              <span><strong>자유 시간 회수</strong> — 상한 300. 도시 콘텐츠에 쓰는 별도 게이지입니다.</span>
+            </div>
+            <div class="step-item">
+              <input type="checkbox" data-routine="daily" onchange="toggleRoutine(this)" />
+              <span><strong>일일 지령 정산</strong> — 서버 04:00(한국 05:00) 초기화 전에 일일 임무를 마칩니다.</span>
+            </div>
+            <div class="step-item">
+              <input type="checkbox" data-routine="attendance" onchange="toggleRoutine(this)" />
+              <span><strong>14일 추론 출석</strong> — 5성 신시아 2세와 전용 모티브가 무료로 들어오는 출석 이벤트입니다.</span>
+            </div>
+            <div class="step-item">
+              <input type="checkbox" data-routine="mail" onchange="toggleRoutine(this)" />
+              <span><strong>우편함 확인</strong> — 출시 기념 우편과 쿠폰 보상은 30일 안에 받아야 합니다.</span>
+            </div>
+            <div class="step-item">
+              <input type="checkbox" data-routine="weekly" onchange="toggleRoutine(this)" />
+              <span><strong>주간 지령</strong> — 월요일 서버 04:00 초기화 전에 주간 보상을 정산합니다.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <p class="head-label">FAQ</p>
+          <h2 style="margin-top:6px">자주 묻는 질문</h2>
+        </div>
+        <p>쿠폰 · 활력 · 천장 · 무료 캐릭터</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>쿠폰 SILVERPALACE1214는 언제까지 쓸 수 있나요?
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-plus"></use></svg></summary>
+          <div class="faq-body">2026년 12월 21일 23:59(UTC+8), 한국 시간으로 12월 22일 00:59까지입니다. 캐릭터당 1회만 입력할 수 있고 보상은 우편함에서 30일 안에 받아야 합니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>활력은 최대 얼마이고 얼마나 걸려 차나요?
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-plus"></use></svg></summary>
+          <div class="faq-body">활력 상한은 240이고 6분당 1씩 회복되어 0에서 가득까지 24시간 걸립니다. 도시 탐험에 쓰는 자유 시간은 별도 게이지로 상한 300입니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>무료로 받는 캐릭터는 무엇인가요?
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-plus"></use></svg></summary>
+          <div class="faq-body">탐정이 기본 지급 5성이고, 4성 코델리아는 사전예약 달성 보상, 5성 신시아 2세와 전용 모티브는 14일 추론 출석으로 들어옵니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>뽑기 천장은 몇 회인가요?
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-plus"></use></svg></summary>
+          <div class="faq-body">한정 캐릭터 공연은 100회, 상설 공연과 한정 모티브 공연은 80회, 초보자 공연은 50회입니다. 뽑기 1회에 리액터 결정 160개가 들고, 한정 캐릭터 누적 횟수는 다음 한정 캐릭터 공연으로 이월됩니다.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="sitefoot">
+  <div class="shell">
+    <div class="foot-top">
+      <div>
+        <div class="foot-brand">
+          <span class="brand-mark" aria-hidden="true">G</span>
+          GMeta · 실버 팰리스 공략
+        </div>
+        <p class="foot-note">
+          비공식 팬 사이트입니다. 실버 팰리스의 개발사·퍼블리셔와 제휴하거나 승인을 받지 않았습니다.
+          게임 명칭과 상표는 각 권리자에게 있습니다.
+        </p>
+        <nav class="foot-links" aria-label="사이트 링크">
+          <a href="/">GMeta 홈</a>
+          <a href="/ko/guides/">공략 가이드</a>
+          <a href="/ko/ananta/">무한대(ANANTA)</a>
+          <a href="/ko/about/">소개</a>
+          <a href="/ko/contact/">문의</a>
+          <a href="/ko/privacy/">개인정보처리방침</a>
+          <a href="/ko/terms/">이용약관</a>
+        </nav>
+      </div>
+      <div class="foot-right">
+        <p>자료 기준</p>
+        <p class="mono">공식 1.0 자료 확인 2026-12-15</p>
+        <p style="margin-top:12px">
+          <a class="foot-stamp" href="https://silverpalace.elementagames.com/ko-kr/" target="_blank" rel="noopener noreferrer">
+            공식 사이트
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
 
 <div class="modal-backdrop" id="version-modal" onclick="if(event.target===this) closeModal('version-modal')">
-  <div class="modal-card" style="max-width:560px;">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <strong>📋 버전 1.0 정보 (공식 공지 기준)</strong>
-      <button type="button" class="mini-btn" onclick="closeModal('version-modal')">닫기</button>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-label="버전 1.0 정보">
+    <div class="modal-head">
+      <h3>버전 1.0 「잿더미 신데렐라」</h3>
+      <button type="button" class="btn btn--quiet btn--sm" onclick="closeModal('version-modal')">닫기</button>
     </div>
-    <ul style="margin:0; padding-left:18px; font-size:0.88rem; color:var(--text-sub);">
-      <li><strong>1.0 「잿더미 신데렐라」:</strong> 2026-12-14 ~ 2027-01-24 운영, 플레이 가능 캐릭터 20명.</li>
-      <li><strong>다음 버전:</strong> 2027-01-25 시작. 세부 콘텐츠는 추가 공지 확인 필요.</li>
-      <li><strong>한정 공연 「개미의 복수」:</strong> 신데렐라, 2027-01-04 11:59(서버 시간)까지. 100회 안에 픽업 5성 확정.</li>
-      <li><strong>출시 기념 우편:</strong> 12/15~17 사흘간 30회분 뽑기 재화. 2027-01-25 05:59(UTC+8) 전 캐릭터 생성 시 모두 수령.</li>
-      <li><strong>쿠폰 SILVERPALACE1214:</strong> 12/22 00:59(KST)까지, 캐릭터당 1회.</li>
+    <ul>
+      <li><strong>운영 기간</strong> — 2026-12-14 ~ 2027-01-24, 플레이 가능 캐릭터 20명.</li>
+      <li><strong>다음 버전</strong> — 2027-01-25 시작. 세부 콘텐츠는 추가 공지 예정.</li>
+      <li><strong>한정 공연 「개미의 복수」</strong> — 신데렐라, 2027-01-04 11:59(서버 시간)까지. 100회 안에 픽업 5성 확정.</li>
+      <li><strong>출시 기념 우편</strong> — 12/15~17 사흘간 30회분 뽑기 재화. 2027-01-25 05:59(UTC+8) 전 캐릭터 생성 시 수령.</li>
+      <li><strong>쿠폰 SILVERPALACE1214</strong> — 12/22 00:59(KST)까지, 캐릭터당 1회.</li>
     </ul>
-    <p style="margin:10px 0 0; font-size:0.8rem; color:var(--text-muted);">
-      공식 출처: <a href="https://silverpalace.elementagames.com/ko-kr/news" target="_blank" rel="noopener noreferrer" style="color:var(--gold);">공지·뉴스</a> ·
-      <a href="https://silverpalace.elementagames.com/ko-kr/newsDetail?id=246" target="_blank" rel="noopener noreferrer" style="color:var(--gold);">출시 FAQ</a>
+    <p class="modal-foot">
+      출처: <a href="https://silverpalace.elementagames.com/ko-kr/news" target="_blank" rel="noopener noreferrer">공식 공지·뉴스</a> ·
+      <a href="https://silverpalace.elementagames.com/ko-kr/newsDetail?id=246" target="_blank" rel="noopener noreferrer">정식 출시 FAQ</a>
     </p>
   </div>
 </div>
 
 <div class="modal-backdrop" id="report-modal" onclick="if(event.target===this) closeModal('report-modal')">
-  <div class="modal-card" style="max-width:480px;">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <strong>📩 막힌 임무 제보하기</strong>
-      <button type="button" class="mini-btn" onclick="closeModal('report-modal')">닫기</button>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-label="막힌 임무 제보">
+    <div class="modal-head">
+      <h3>막힌 임무 제보</h3>
+      <button type="button" class="btn btn--quiet btn--sm" onclick="closeModal('report-modal')">닫기</button>
     </div>
-    <p style="margin:0 0 8px; font-size:0.84rem; color:var(--text-sub);">제보는 운영자가 직접 확인한 뒤 시트에 <code>draft</code>로 넣고, 검증을 마치면 공개합니다.</p>
-    <input type="text" id="report-title" class="search-input" placeholder="임무명 또는 화면 문구" style="margin-bottom:8px; padding:10px;" />
-    <input type="text" id="report-note" class="search-input" placeholder="막힌 상황 간단 메모 (선택)" style="margin-bottom:10px; padding:10px;" />
-    <button type="button" class="primary-btn" style="width:100%; padding:11px;" onclick="submitStuckReport()">제보 등록</button>
+    <div class="field">
+      <label for="report-title">임무 이름 또는 화면 문구</label>
+      <input id="report-title" type="text" class="input" placeholder="예: 잿더미 신데렐라 2장 — 시계탑 문" />
+    </div>
+    <div class="field">
+      <label for="report-note">막힌 상황 (선택)</label>
+      <textarea id="report-note" class="input" rows="3" placeholder="어디까지 진행했는지, 어떤 안내가 나왔는지 적어 주세요."></textarea>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn btn--gold" onclick="submitStuckReport()">메일로 보내기</button>
+      <button type="button" class="btn btn--quiet" onclick="copyReportText()">내용 복사</button>
+    </div>
+    <p class="modal-foot">
+      확인한 임무부터 다음 행동과 진행 순서를 정리해 올립니다. 제보는 goldmir100@gmail.com 으로 전달됩니다.
+    </p>
   </div>
 </div>
 
-<div class="modal-backdrop" id="ops-modal" onclick="if(event.target===this) closeModal('ops-modal')">
-  <div class="modal-card">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-      <strong>⚙️ 시트 · SEO · 트래픽 검증 도구</strong>
-      <button type="button" class="mini-btn" onclick="closeModal('ops-modal')">닫기</button>
-    </div>
-    <div class="chip-row" style="margin-bottom:12px;">
-      <button type="button" class="filter-chip active" data-opstab="sheets" onclick="switchOpsTab('sheets')">1. 임무 시트</button>
-      <button type="button" class="filter-chip" data-opstab="seo" onclick="switchOpsTab('seo')">2. SEO 색인 URL</button>
-      <button type="button" class="filter-chip" data-opstab="reports" onclick="switchOpsTab('reports')">3. 제보함</button>
-      <button type="button" class="filter-chip" data-opstab="retention" onclick="switchOpsTab('retention')">4. 익명 통계</button>
-    </div>
-    <div id="ops-body"></div>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const CHOSEONG = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
@@ -1168,17 +1241,11 @@ let currentTab = "search";
 let currentQuery = "";
 let currentFilter = "all";
 let selectedSlug = "";
-let mobileShowDetail = false;
 let spoilerShield = false;
-let zeroPublishedMode = false;
-let analyticsOptOut = false;
 let favSlugs = JSON.parse(localStorage.getItem("sp_favs") || "[]");
 let completedSteps = JSON.parse(localStorage.getItem("sp_steps") || "{}");
 let tumbler = [0, 0, 0, 0];
 let selectedSquad = JSON.parse(localStorage.getItem("sp_squad") || "[]");
-let eventLogs = [];
-let stuckReports = [];
-let opsTab = "sheets";
 
 const ROSTER = [
   { name: "신데렐라", attr: "Ignis", role: "메인 딜러" },
@@ -1192,21 +1259,23 @@ const ROSTER = [
   { name: "모르간", attr: "Ferrugo", role: "공명 딜러" }
 ];
 
+const CONTACT_EMAIL = "goldmir100@gmail.com";
+
 function showToast(msg) {
   const el = document.getElementById("toast");
   el.textContent = msg;
-  el.style.display = "block";
+  el.classList.add("show");
   clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 2400);
+  window._toastTimer = setTimeout(() => { el.classList.remove("show"); }, 2600);
 }
 
 function copyText(text, msg) {
   if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
-  showToast(msg || "클립보드에 복사되었습니다.");
+  showToast(msg || "복사했습니다.");
 }
 
+/* ------------------------------------------------ 검색 -------------------------------------------------- */
 function getPublishedMissions() {
-  if (zeroPublishedMode) return [];
   const seen = new Set();
   return sheetRows.filter(r => {
     if (r.status !== "published") return false;
@@ -1245,7 +1314,7 @@ function isMissionCompleted(m) {
 
 function handleSearchInput(val) {
   currentQuery = val;
-  document.getElementById("clear-search-btn").classList.toggle("hidden", !val);
+  document.getElementById("clear-search-btn").hidden = !val;
   renderSearchWorkspace();
 }
 
@@ -1253,41 +1322,20 @@ function handleSearchSubmit(e) {
   if (e) e.preventDefault();
   const q = document.getElementById("search-input").value;
   currentQuery = q;
-  mobileShowDetail = false;
-  const results = getFilteredResults();
   renderSearchWorkspace();
-  if (q.trim() && !analyticsOptOut) {
-    const pii = /([a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}|https?:\/\/|www\.|01[0-9]-?\d{3,4}-?\d{4})/i.test(q);
-    const savedQ = results.length === 0 ? (pii ? "[민감정보 차단됨]" : normText(q).slice(0, 80)) : "(결과 있음 - 미저장)";
-    eventLogs.unshift({
-      time: new Date().toTimeString().slice(0, 8),
-      type: "search",
-      source: "direct",
-      detail: "결과 " + results.length + "건 · zero_query=" + savedQ
-    });
-  }
-}
-
-function quickSearch(q) {
-  const inp = document.getElementById("search-input");
-  inp.value = q;
-  document.getElementById("clear-search-btn").classList.remove("hidden");
-  handleSearchSubmit();
 }
 
 function resetSearch() {
   document.getElementById("search-input").value = "";
-  document.getElementById("clear-search-btn").classList.add("hidden");
+  document.getElementById("clear-search-btn").hidden = true;
   currentQuery = "";
   currentFilter = "all";
-  mobileShowDetail = false;
   document.querySelectorAll("[data-filter]").forEach(el => el.classList.toggle("active", el.dataset.filter === "all"));
   renderSearchWorkspace();
 }
 
 function setMissionFilter(f) {
   currentFilter = f;
-  mobileShowDetail = false;
   document.querySelectorAll("[data-filter]").forEach(el => el.classList.toggle("active", el.dataset.filter === f));
   renderSearchWorkspace();
 }
@@ -1303,66 +1351,66 @@ function getFilteredResults() {
 }
 
 function renderSearchWorkspace() {
-  document.getElementById("fav-counter-badge").textContent = "★ 저장함 " + favSlugs.length + "건";
   const zeroBox = document.getElementById("zero-published-box");
   const ws = document.getElementById("search-workspace");
+  const filterRow = document.getElementById("filter-row");
   const published = getPublishedMissions();
 
   if (published.length === 0) {
-    zeroBox.classList.remove("hidden");
-    ws.classList.add("hidden");
+    filterRow.hidden = true;
+    ws.hidden = true;
+    zeroBox.hidden = false;
+    const q = currentQuery.trim();
+    document.getElementById("empty-title").textContent = q
+      ? "‘" + q + "’에 맞는 임무를 아직 정리하지 못했습니다"
+      : "아직 정리된 임무가 없습니다";
+    document.getElementById("empty-desc").textContent = q
+      ? "이 임무를 알려주시면 확인한 뒤 다음 행동과 진행 순서를 정리해 올립니다. 가이드의 세계관·전투 항목도 함께 볼 수 있습니다."
+      : "막힌 임무 이름이나 화면에 뜬 문구를 보내주시면, 확인한 뒤 다음 행동과 진행 순서를 정리해 올립니다. 그동안에는 아래 가이드에서 세계관·전투·활력 기준을 먼저 볼 수 있습니다.";
     return;
   }
-  zeroBox.classList.add("hidden");
-  ws.classList.remove("hidden");
+
+  zeroBox.hidden = true;
+  ws.hidden = false;
+  filterRow.hidden = false;
 
   const results = getFilteredResults();
   const isSearching = currentQuery.trim().length > 0 || currentFilter !== "all";
   document.getElementById("result-summary").textContent = isSearching
-    ? "검색/필터 결과 " + results.length + "건"
+    ? "검색 결과 " + results.length + "건"
     : "공개된 초반 임무 " + results.length + "건";
-  document.getElementById("reset-filter-btn").classList.toggle("hidden", !isSearching);
+  document.getElementById("reset-filter-btn").hidden = !isSearching;
 
   const listEl = document.getElementById("mission-list");
   const detailEl = document.getElementById("detail-panel");
 
   if (results.length === 0) {
-    listEl.innerHTML = '<div class="panel-box"><p style="margin:0 0 6px; font-weight:800;">일치하는 임무를 찾지 못했습니다.</p>' +
-      '<p style="margin:0 0 12px; font-size:0.86rem; color:var(--text-sub);">임무명의 일부 단어나 화면에 표시된 짧은 문구(또는 초성)로 다시 검색해 보세요.</p>' +
-      '<button type="button" class="mini-btn gold" onclick="openReportModal()">📩 이 임무 등록 제보하기</button></div>';
-    detailEl.innerHTML = '<p style="margin:0; color:var(--text-muted); font-size:0.88rem;">좌측에서 임무를 선택하면 다음 행동과 진행 순서가 표시됩니다.</p>';
+    listEl.innerHTML = '<div class="empty"><h3>일치하는 임무가 없습니다</h3>' +
+      '<p>임무 이름의 일부 단어나 화면에 표시된 짧은 문구, 초성으로 다시 검색해 보세요.</p>' +
+      '<div class="empty-actions"><button type="button" class="btn btn--gold btn--sm" onclick="openReportModal()">이 임무 제보하기</button></div></div>';
+    detailEl.innerHTML = '<p class="card-note" style="margin:0">왼쪽에서 임무를 고르면 다음 행동과 진행 순서가 나옵니다.</p>';
     return;
   }
 
-  if (!results.some(r => r.mission.slug === selectedSlug)) {
-    selectedSlug = results[0].mission.slug;
-  }
-
-  listEl.classList.toggle("hidden-mobile", mobileShowDetail);
-  detailEl.classList.toggle("hidden-mobile", !mobileShowDetail);
+  if (!results.some(r => r.mission.slug === selectedSlug)) selectedSlug = results[0].mission.slug;
 
   listEl.innerHTML = results.map(({ mission, rank, matchedText }) => {
     const isFav = favSlugs.includes(mission.slug);
     const done = isMissionCompleted(mission);
     return '<article class="mission-card ' + (mission.slug === selectedSlug ? "selected" : "") + '" onclick="selectMission(\'' + mission.slug + '\')">' +
-      '<div class="mission-card-top"><h2 class="mission-title">' + mission.title + '</h2>' +
-      '<button type="button" class="mini-btn" onclick="event.stopPropagation(); toggleFav(\'' + mission.slug + '\')">' + (isFav ? "★" : "☆") + '</button></div>' +
-      '<p class="mission-next">' + mission.next_action + '</p>' +
-      '<div class="mission-meta-tags"><span class="tag gold">' + mission.category + '</span>' +
-      (done ? '<span class="tag emerald">✓ 완료됨</span>' : "") +
-      (rank === 3 && matchedText ? '<span class="tag sky">화면 문구 일치: ' + matchedText + '</span>' : "") +
+      '<div style="display:flex;justify-content:space-between;gap:8px"><h4>' + mission.title + '</h4>' +
+      '<button type="button" class="btn btn--quiet btn--sm" onclick="event.stopPropagation(); toggleFav(\'' + mission.slug + '\')" aria-label="저장">' + (isFav ? "★" : "☆") + '</button></div>' +
+      '<p>' + mission.next_action + '</p>' +
+      '<div class="mission-tags"><span class="pill pill--gold">' + mission.category + '</span>' +
+      (done ? '<span class="pill pill--emerald">완료</span>' : "") +
+      (rank === 3 && matchedText ? '<span class="pill pill--sky">문구 일치: ' + matchedText + '</span>' : "") +
       '</div></article>';
   }).join("");
 
-  const active = (results.find(r => r.mission.slug === selectedSlug) || results[0]).mission;
-  renderDetailPanel(active);
+  renderDetailPanel((results.find(r => r.mission.slug === selectedSlug) || results[0]).mission);
 }
 
-function selectMission(slug) {
-  selectedSlug = slug;
-  mobileShowDetail = true;
-  renderSearchWorkspace();
-}
+function selectMission(slug) { selectedSlug = slug; renderSearchWorkspace(); }
 
 function shareUrlFor(slug) {
   return location.origin + location.pathname.replace(/\/$/, "") + "/missions/" + slug + "/";
@@ -1372,89 +1420,103 @@ function renderDetailPanel(m) {
   const detailEl = document.getElementById("detail-panel");
   const doneCount = (m.steps || []).filter((_, i) => !!completedSteps[m.slug + ":" + i]).length;
   const pct = m.steps && m.steps.length ? Math.round((doneCount / m.steps.length) * 100) : 0;
-  const blurCls = spoilerShield ? "spoiler-blur" : "";
+  const blurCls = spoilerShield ? "blur" : "";
   const shareSummary = "[실버 팰리스] " + m.title + "\n▶ 다음 행동: " + m.next_action +
     "\n▶ 위치: " + m.location_or_requirement + "\n▶ 바로보기: " + shareUrlFor(m.slug);
 
   detailEl.innerHTML =
-    '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">' +
-      '<button type="button" class="mini-btn" onclick="mobileShowDetail=false; renderSearchWorkspace();">← 목록으로</button>' +
-      '<div style="display:flex; gap:6px;">' +
-        '<button type="button" class="mini-btn ' + (spoilerShield ? "gold" : "") + '" onclick="spoilerShield=!spoilerShield; renderDetailPanel(sheetRows.find(x=>x.slug===\'' + m.slug + '\'))">🛡️ 스포일러 가림막 ' + (spoilerShield ? "ON" : "OFF") + '</button>' +
-        '<button type="button" class="mini-btn gold" onclick=\'copyText(' + JSON.stringify(shareSummary) + ', "커뮤니티 3줄 답변 복사 완료!")\'>📋 커뮤니티 답변 복사</button>' +
+    '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">' +
+      '<button type="button" class="btn btn--quiet btn--sm" onclick="mobileBackToList()">목록으로</button>' +
+      '<div class="btn-row">' +
+        '<button type="button" class="btn btn--quiet btn--sm" onclick="toggleSpoiler()">스포일러 가림 ' + (spoilerShield ? "ON" : "OFF") + '</button>' +
+        '<button type="button" class="btn btn--gold btn--sm" onclick=\'copyText(' + JSON.stringify(shareSummary) + ', "커뮤니티 답변 형식으로 복사했습니다.")\'>답변 복사</button>' +
       '</div>' +
     '</div>' +
-    '<div style="margin-top:12px;"><span class="tag gold">/silver-palace/missions/' + m.slug + '</span>' +
-      '<h2 style="margin:6px 0 0; font-size:1.22rem;">' + m.title + '</h2></div>' +
-    '<div class="detail-hero-box"><div class="detail-label">다음 행동</div>' +
-      '<div class="' + blurCls + '" style="font-size:1.02rem; font-weight:800;">' + m.next_action + '</div></div>' +
-    '<div style="margin-top:12px; padding:12px; border-radius:9px; background:var(--bg-elev); border:1px solid var(--border);">' +
-      '<div class="detail-label">위치 / 선행 조건</div><div style="font-size:0.9rem;">' + m.location_or_requirement + '</div></div>' +
+    '<div style="margin-top:14px"><span class="pill pill--gold">/silver-palace/missions/' + m.slug + '</span>' +
+      '<h3 style="margin:8px 0 0;font-size:16px">' + m.title + '</h3></div>' +
+    '<div class="detail-hero"><div class="detail-label">다음 행동</div><div class="v ' + blurCls + '">' + m.next_action + '</div></div>' +
+    '<div class="detail-box"><div class="detail-label">위치 / 선행 조건</div><div>' + m.location_or_requirement + '</div></div>' +
     (m.steps && m.steps.length ? (
-      '<div style="margin-top:12px;">' +
-        '<div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--text-sub);">' +
-          '<strong style="color:var(--gold);">진행 순서 (' + doneCount + '/' + m.steps.length + ')</strong><span>' + pct + '% 완료</span></div>' +
-        '<div class="progress-bar"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+      '<div style="margin-top:12px">' +
+        '<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-2)">' +
+          '<strong style="color:var(--gold)">진행 순서 ' + doneCount + '/' + m.steps.length + '</strong><span>' + pct + '%</span></div>' +
+        '<div class="progress"><span style="width:' + pct + '%"></span></div>' +
         '<div class="' + blurCls + '">' + m.steps.map((st, idx) => {
           const checked = !!completedSteps[m.slug + ":" + idx];
           return '<label class="step-item ' + (checked ? "done" : "") + '">' +
-            '<input type="checkbox" ' + (checked ? "checked" : "") + ' onchange="toggleStep(\'' + m.slug + '\', ' + idx + ')" />' +
+            '<input type="checkbox" ' + (checked ? "checked" : "") + ' onchange="toggleStep(\'' + m.slug + "', " + idx + ')" />' +
             '<span>' + (idx + 1) + '. ' + st + '</span></label>';
         }).join("") + '</div>' +
       '</div>') : "") +
-    '<div style="margin-top:12px; padding:12px; border-radius:9px; background:var(--bg-elev); border:1px solid var(--border); font-size:0.82rem; color:var(--text-sub);">' +
-      '<div>확인 날짜: <strong>' + m.verified_at + '</strong> · 게임 버전: <strong>' + m.game_version + '</strong></div>' +
-      (m.source_url ? '<div style="margin-top:4px;">출처: <a href="' + m.source_url + '" target="_blank" rel="noopener noreferrer" style="color:var(--gold); text-decoration:underline;">' + m.source_url + '</a></div>' : "") +
-      (m.tip ? '<div style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--border); color:var(--text);">💬 <strong>탐정 한줄 팁:</strong> ' + m.tip + '</div>' : "") +
-      '<div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center;">' +
-        '<button type="button" class="mini-btn" onclick="likeMission(\'' + m.slug + '\')">👍 도움이 됐어요 (' + (m.likes || 0) + ')</button>' +
-        '<span style="font-size:0.74rem; color:var(--text-muted);">HowTo JSON-LD</span></div></div>';
+    '<div class="detail-box" style="font-size:12px;color:var(--text-2)">' +
+      '<div>확인 <strong>' + m.verified_at + '</strong> · 버전 <strong>' + m.game_version + '</strong></div>' +
+      (m.source_url ? '<div style="margin-top:4px"><a href="' + m.source_url + '" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">출처 열기</a></div>' : "") +
+      (m.tip ? '<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line)">' + m.tip + '</div>' : "") +
+      '<div style="margin-top:8px"><button type="button" class="btn btn--quiet btn--sm" onclick="likeMission(\'' + m.slug + '\')">도움이 됐어요 (' + (m.likes || 0) + ')</button></div>' +
+    '</div>';
 }
 
+function mobileBackToList() { renderSearchWorkspace(); }
+function toggleSpoiler() {
+  spoilerShield = !spoilerShield;
+  const m = sheetRows.find(x => x.slug === selectedSlug);
+  if (m) renderDetailPanel(m);
+}
 function toggleFav(slug) {
   if (favSlugs.includes(slug)) favSlugs = favSlugs.filter(s => s !== slug);
   else favSlugs.push(slug);
   localStorage.setItem("sp_favs", JSON.stringify(favSlugs));
   renderSearchWorkspace();
 }
-
 function toggleStep(slug, idx) {
   const key = slug + ":" + idx;
   completedSteps[key] = !completedSteps[key];
   localStorage.setItem("sp_steps", JSON.stringify(completedSteps));
   renderSearchWorkspace();
 }
-
 function likeMission(slug) {
   const m = sheetRows.find(x => x.slug === slug);
-  if (m) { m.likes = (m.likes || 0) + 1; renderDetailPanel(m); showToast("추천이 반영되었습니다!"); }
+  if (m) { m.likes = (m.likes || 0) + 1; renderDetailPanel(m); showToast("반영했습니다."); }
 }
 
+/* ------------------------------------------------ 탭 ---------------------------------------------------- */
 function switchTab(tab) {
   currentTab = tab;
-  document.querySelectorAll(".nav-tab").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tab));
-  ["search", "board", "cipher", "combat", "routine"].forEach(t => {
-    document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+  document.querySelectorAll(".tab").forEach(btn => {
+    const on = btn.dataset.tab === tab;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  document.querySelectorAll(".panel").forEach(panel => {
+    const on = panel.id === "tab-" + tab;
+    panel.classList.toggle("active", on);
+    panel.hidden = !on;
   });
 }
+function goTab(tab) {
+  switchTab(tab);
+  const el = document.getElementById("tools");
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 
-/* 퍼즐 메모 도구 */
+/* ------------------------------------------------ 추리 도구 --------------------------------------------- */
 function renderTumbler() {
   document.getElementById("tumbler-row").innerHTML = tumbler.map((v, i) =>
     '<div class="tumbler-cell">' +
-      '<button type="button" class="mini-btn" onclick="stepTumbler(' + i + ', 1)">▲</button>' +
+      '<button type="button" class="tumbler-btn" onclick="stepTumbler(' + i + ', 1)" aria-label="' + (i + 1) + '번째 올리기">▲</button>' +
       '<div class="tumbler-val">' + v + '</div>' +
-      '<button type="button" class="mini-btn" onclick="stepTumbler(' + i + ', -1)">▼</button>' +
+      '<button type="button" class="tumbler-btn" onclick="stepTumbler(' + i + ', -1)" aria-label="' + (i + 1) + '번째 내리기">▼</button>' +
     '</div>').join("");
 }
 function stepTumbler(i, delta) { tumbler[i] = (tumbler[i] + delta + 10) % 10; renderTumbler(); }
 function resetTumbler() { tumbler = [0, 0, 0, 0]; renderTumbler(); }
-function copyTumblerCode() { copyText(tumbler.join("-"), "자물쇠 조합 " + tumbler.join("-") + " 복사 완료!"); }
+function copyTumblerCode() { copyText(tumbler.join("-"), "자물쇠 조합 " + tumbler.join("-") + " 을 복사했습니다."); }
 
 function decodeRoman(str) {
   const map = { I: 1, V: 5, X: 10, L: 50, C: 100 };
   const tokens = str.toUpperCase().split(/[^IVXLC]+/).filter(Boolean);
-  if (!tokens.length) { document.getElementById("roman-output").textContent = "변환 결과: -"; return; }
+  const out = document.getElementById("roman-output");
+  if (!tokens.length) { out.textContent = "변환 결과: -"; out.classList.remove("is-live"); return; }
   const nums = tokens.map(tok => {
     let sum = 0;
     for (let i = 0; i < tok.length; i++) {
@@ -1463,7 +1525,8 @@ function decodeRoman(str) {
     }
     return sum;
   });
-  document.getElementById("roman-output").textContent = "변환 결과: " + nums.join(" - ");
+  out.innerHTML = "변환 결과: <strong>" + nums.join(" - ") + "</strong>";
+  out.classList.add("is-live");
 }
 
 function calcWatch() {
@@ -1472,13 +1535,13 @@ function calcWatch() {
   const total = (720 - ((h % 12) * 60 + m)) % 720;
   const mh = Math.floor(total / 60) || 12;
   const mm = String(total % 60).padStart(2, "0");
-  document.getElementById("watch-mirror-res").textContent = "거울 반전: " + String(mh).padStart(2, "0") + ":" + mm;
+  document.getElementById("watch-mirror-res").textContent = "거울 반전 " + String(mh).padStart(2, "0") + ":" + mm;
 }
 
 function renderClueBoard() {
   const saved = JSON.parse(localStorage.getItem("sp_clues") || '["","","",""]');
   document.getElementById("clue-board").innerHTML = saved.map((txt, i) =>
-    '<input type="text" class="search-input" style="padding:8px 10px; font-size:0.82rem;" placeholder="단서 메모 #' + (i + 1) + '" value="' + String(txt).replace(/"/g, "&quot;") + '" oninput="saveClue(' + i + ', this.value)" />').join("");
+    '<input type="text" placeholder="단서 메모 ' + (i + 1) + '" value="' + String(txt).replace(/"/g, "&quot;") + '" oninput="saveClue(' + i + ', this.value)" aria-label="단서 메모 ' + (i + 1) + '" />').join("");
 }
 function saveClue(i, val) {
   const saved = JSON.parse(localStorage.getItem("sp_clues") || '["","","",""]');
@@ -1486,18 +1549,22 @@ function saveClue(i, val) {
   localStorage.setItem("sp_clues", JSON.stringify(saved));
 }
 
-/* 파티 메모 */
+/* ------------------------------------------------ 파티 -------------------------------------------------- */
 function renderSquad() {
   document.getElementById("squad-slots").innerHTML = [0, 1, 2, 3].map(i => {
     const name = selectedSquad[i];
     const char = ROSTER.find(r => r.name === name);
-    return '<div style="padding:10px; border-radius:9px; background:var(--bg-elev); border:1px solid var(--border-gold); font-size:0.82rem; font-weight:700;">' +
-      (i + 1) + '번 슬롯: ' + (char ? char.name + '<br/><small style="color:var(--text-sub);">' + char.attr + ' · ' + char.role + '</small>' : "비어 있음") + '</div>';
+    return '<div class="squad-slot ' + (char ? "is-filled" : "") + '">' +
+      '<div class="slot-no">SLOT ' + (i + 1) + '</div>' +
+      (char
+        ? '<div class="slot-name">' + char.name + '</div><div class="slot-meta">' + char.attr + ' · ' + char.role + '</div>'
+        : '<div class="slot-meta" style="margin-top:4px">비어 있음</div>') +
+      '</div>';
   }).join("");
   document.getElementById("roster-pool").innerHTML = ROSTER.map(c => {
     const active = selectedSquad.includes(c.name);
-    return '<button type="button" class="filter-chip ' + (active ? "active" : "") + '" onclick="toggleSquadMember(\'' + c.name + '\')">' +
-      (active ? "✓ " : "+ ") + c.name + ' <small style="opacity:.7;">' + c.attr + '</small></button>';
+    return '<button type="button" class="chip ' + (active ? "active" : "") + '" onclick="toggleSquadMember(\'' + c.name + '\')">' +
+      (active ? "− " : "+ ") + c.name + ' <span style="opacity:.6">' + c.attr + '</span></button>';
   }).join("");
   const attrs = {};
   selectedSquad.forEach(n => {
@@ -1511,22 +1578,27 @@ function renderSquad() {
 function toggleSquadMember(name) {
   if (selectedSquad.includes(name)) selectedSquad = selectedSquad.filter(x => x !== name);
   else if (selectedSquad.length < 4) selectedSquad.push(name);
-  else { showToast("파티는 최대 4명까지 편성할 수 있습니다."); return; }
+  else { showToast("파티는 4명까지 편성할 수 있습니다."); return; }
   localStorage.setItem("sp_squad", JSON.stringify(selectedSquad));
   renderSquad();
 }
 
-/* 활력 · 천장 · 루틴 */
+/* ------------------------------------------------ 계산기 ------------------------------------------------ */
 function calcStamina() {
   const cur = Math.min(240, Math.max(0, Number(document.getElementById("stamina-input").value) || 0));
   const rem = 240 - cur;
   const mins = rem * 6;
+  const out = document.getElementById("stamina-result");
+  if (rem === 0) {
+    out.textContent = "이미 최대치(240)입니다. 지금 쓰지 않으면 회복이 멈춥니다.";
+    out.classList.add("is-live");
+    return;
+  }
   const fullAt = new Date(Date.now() + mins * 60000);
   const hh = String(fullAt.getHours()).padStart(2, "0");
   const mm = String(fullAt.getMinutes()).padStart(2, "0");
-  document.getElementById("stamina-result").textContent = rem === 0
-    ? "이미 최대치(240)입니다. 지금 소모하지 않으면 회복이 멈춥니다."
-    : "완충까지 " + Math.floor(mins / 60) + "시간 " + (mins % 60) + "분 (예상 " + hh + ":" + mm + ")";
+  out.innerHTML = "완충까지 <strong>" + Math.floor(mins / 60) + "시간 " + (mins % 60) + "분</strong> · 예상 " + hh + ":" + mm;
+  out.classList.add("is-live");
 }
 
 function calcPity() {
@@ -1537,9 +1609,10 @@ function calcPity() {
   const pulls = Math.floor(crystals / 160) + tickets;
   const total = pulls + stack;
   const need = Math.max(0, ceiling - total);
-  document.getElementById("pity-result").textContent = need === 0
-    ? "누적 " + total + "회 — " + ceiling + "회 천장까지 남은 횟수 0회. 확정 구간입니다."
-    : "보유 " + pulls + "회 + 누적 " + stack + "회 = " + total + "회 (천장 " + ceiling + "회까지 " + need + "회 부족)";
+  const out = document.getElementById("pity-result");
+  if (need === 0) out.innerHTML = "누적 <strong>" + total + "회</strong> — 천장 " + ceiling + "회까지 남은 횟수 0회";
+  else out.innerHTML = "보유 <strong>" + pulls + "회</strong> + 누적 " + stack + "회 = " + total + "회 · 천장 " + ceiling + "회까지 <strong>" + need + "회</strong> 부족";
+  out.classList.add("is-live");
 }
 
 function renderDailyRoutine() {
@@ -1573,142 +1646,44 @@ function restoreBoard() {
   document.querySelectorAll("[data-routine]").forEach(el => { el.checked = !!state[el.dataset.routine]; });
 }
 
-/* 모달 · 운영 도구 */
-function openCmdModal() { document.getElementById("cmd-modal").classList.add("open"); renderCmdList(""); setTimeout(() => document.getElementById("cmd-input").focus(), 30); }
+/* ------------------------------------------------ 모달 -------------------------------------------------- */
 function openVersionModal() { document.getElementById("version-modal").classList.add("open"); }
-function openReportModal() { document.getElementById("report-title").value = currentQuery; document.getElementById("report-modal").classList.add("open"); }
-function openOpsDrawer() { document.getElementById("ops-modal").classList.add("open"); renderOpsBody(); }
+function openReportModal() {
+  const t = document.getElementById("report-title");
+  if (!t.value) t.value = currentQuery;
+  document.getElementById("report-modal").classList.add("open");
+  setTimeout(() => t.focus(), 30);
+}
 function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
-function renderCmdList(q) {
-  const matches = searchMissions(getPublishedMissions(), q);
-  const list = document.getElementById("cmd-list");
-  if (!matches.length) {
-    list.innerHTML = '<p style="margin:0; font-size:0.84rem; color:var(--text-sub);">공개된 임무가 아직 없습니다. 공략 가이드를 먼저 확인해 보세요.</p>' +
-      '<a class="mini-btn gold" style="text-align:center;" href="/ko/guides/silver-palace-world-detective-combat/">세계관·추리·전투 가이드 열기</a>';
-    return;
-  }
-  list.innerHTML = matches.map(({ mission }) =>
-    '<button type="button" class="mission-card" style="text-align:left;" onclick="closeModal(\'cmd-modal\'); switchTab(\'search\'); selectMission(\'' + mission.slug + '\')">' +
-      '<strong>' + mission.title + '</strong>' +
-      '<div style="font-size:0.8rem; color:var(--text-sub);">' + mission.next_action + '</div></button>').join("");
+function reportBody() {
+  const title = document.getElementById("report-title").value.trim();
+  const note = document.getElementById("report-note").value.trim();
+  return "[실버 팰리스 임무 제보]\n임무: " + (title || "(미입력)") + "\n상황: " + (note || "(없음)") + "\n페이지: " + location.href;
 }
 
 function submitStuckReport() {
-  const q = document.getElementById("report-title").value.trim();
-  const note = document.getElementById("report-note").value.trim();
-  if (!q) return;
-  stuckReports.unshift({ id: Date.now(), query: q, note: note, status: "대기" });
+  const title = document.getElementById("report-title").value.trim();
+  if (!title) { showToast("임무 이름을 먼저 적어 주세요."); return; }
+  const url = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("[실버 팰리스 제보] " + title) + "&body=" + encodeURIComponent(reportBody());
+  location.href = url;
   closeModal("report-modal");
-  showToast("제보가 등록되었습니다. 운영 도구에서 확인할 수 있습니다.");
+  showToast("메일 앱에서 제보를 보낼 수 있습니다.");
 }
 
-function switchOpsTab(tab) {
-  opsTab = tab;
-  document.querySelectorAll("[data-opstab]").forEach(b => b.classList.toggle("active", b.dataset.opstab === tab));
-  renderOpsBody();
+function copyReportText() {
+  copyText(reportBody(), "제보 내용을 복사했습니다.");
 }
 
-function renderOpsBody() {
-  const el = document.getElementById("ops-body");
-  if (opsTab === "sheets") {
-    el.innerHTML = '<p style="margin:0 0 8px; font-size:0.83rem; color:var(--text-sub);">비공개 Google 스프레드시트 <code>missions</code> 탭과 연결되는 10열 모델입니다. <code>published</code> 행만 검색·직접 주소·sitemap에 반영됩니다.</p>' +
-      (sheetRows.length
-        ? '<table class="data-table"><thead><tr><th>status</th><th>slug</th><th>title</th><th>상태 전환</th></tr></thead><tbody>' +
-          sheetRows.map((r, i) => '<tr><td><span class="tag ' + (r.status === "published" ? "emerald" : "") + '">' + r.status + '</span></td>' +
-            '<td><code>' + r.slug + '</code></td><td>' + r.title + '</td>' +
-            '<td><button type="button" class="mini-btn" onclick="toggleSheetStatus(' + i + ')">' + (r.status === "published" ? "draft로 내리기" : "published 공개") + '</button></td></tr>').join("") +
-          '</tbody></table>'
-        : '<p style="margin:0; font-size:0.86rem;">현재 시트 행이 없습니다. 직접 확인한 임무부터 <code>draft</code>로 넣고, 검증을 마치면 공개합니다.</p>');
-  } else if (opsTab === "seo") {
-    const base = "https://goldmir-95.github.io";
-    const urls = [
-      base + "/silver-palace/",
-      base + "/ko/guides/silver-palace-world-detective-combat/",
-      base + "/ko/guides/silver-palace-launch-platform-checklist/",
-      base + "/ko/guides/silver-palace-team-attributes-stamina/",
-      base + "/sitemap.xml"
-    ].concat(getPublishedMissions().map(m => base + "/silver-palace/missions/" + m.slug + "/"));
-    el.innerHTML = '<p style="margin:0 0 8px; font-size:0.83rem; color:var(--text-sub);">Search Console 색인 요청용 URL 목록입니다.</p>' +
-      '<pre>' + urls.join("\n") + '</pre>' +
-      '<button type="button" class="mini-btn gold" onclick=\'copyText(' + JSON.stringify(urls.join("\n")) + ', "URL 전체 복사 완료!")\'>전체 URL 복사</button>';
-  } else if (opsTab === "reports") {
-    el.innerHTML = stuckReports.length
-      ? stuckReports.map((rep, idx) => '<div class="step-item" style="justify-content:space-between;">' +
-          '<div><strong>' + rep.query + '</strong><br/><small style="color:var(--text-muted);">' + (rep.note || "메모 없음") + ' (' + rep.status + ')</small></div>' +
-          '<button type="button" class="mini-btn gold" onclick="convertReportToDraft(' + idx + ')">draft 행 변환</button></div>').join("")
-      : '<p style="margin:0; font-size:0.86rem;">아직 등록된 제보가 없습니다.</p>';
-  } else {
-    el.innerHTML = '<p style="margin:0 0 8px; font-size:0.83rem; color:var(--text-sub);">익명 통계는 서버 기록 후 표시됩니다. 결과 0건 검색어만 80자 이내로 정규화해 저장하고, 이메일·전화번호·URL은 차단합니다.</p>' +
-      (eventLogs.length ? '<pre>' + eventLogs.map(l => "[" + l.time + "] (" + l.type + ") " + l.detail).join("\n") + '</pre>'
-        : '<p style="margin:0; font-size:0.86rem;">이 브라우저에 기록된 이벤트가 없습니다.</p>');
-  }
-}
-
-function toggleSheetStatus(i) {
-  sheetRows[i].status = sheetRows[i].status === "published" ? "draft" : "published";
-  renderOpsBody();
-  renderSearchWorkspace();
-  showToast("상태가 " + sheetRows[i].status + "로 변경되었습니다.");
-}
-
-function convertReportToDraft(idx) {
-  const rep = stuckReports[idx];
-  if (!rep) return;
-  rep.status = "시트 변환됨";
-  sheetRows.push({
-    status: "draft",
-    slug: "user-report-" + Date.now().toString().slice(-4),
-    title: rep.query,
-    aliases: [],
-    next_action: "확인 후 다음 행동을 입력하세요.",
-    location_or_requirement: rep.note || "실버니아",
-    steps: ["현장 확인 필요"],
-    game_version: "1.0",
-    verified_at: new Date().toISOString().slice(0, 10),
-    source_url: "",
-    category: "단서",
-    likes: 0,
-    tip: ""
-  });
-  renderOpsBody();
-  showToast("draft 행으로 추가되었습니다. 확인 후 공개하세요.");
-}
-
-function toggleZeroPublishedMode() {
-  zeroPublishedMode = !zeroPublishedMode;
-  document.getElementById("btn-zero-toggle").textContent = zeroPublishedMode ? "📋 공개 답변 보기" : "📭 공개 0건 보기";
-  renderSearchWorkspace();
-}
-
-function toggleViewport() {
-  const html = document.documentElement;
-  const next = html.dataset.view === "pc" ? "mobile" : "pc";
-  html.dataset.view = next;
-  document.getElementById("btn-view-toggle").textContent = next === "pc" ? "📱 모바일(412px) 뷰" : "🖥️ PC 와이드 뷰";
-}
-
+/* ------------------------------------------------ 테마 · 시계 ------------------------------------------- */
 function toggleTheme() {
   const html = document.documentElement;
   const next = html.dataset.theme === "dark" ? "light" : "dark";
   html.dataset.theme = next;
-  document.getElementById("btn-theme-toggle").textContent = next === "dark" ? "☀️ 라이트" : "🌙 다크";
-}
-
-function toggleAnalyticsOptOut() {
-  analyticsOptOut = !analyticsOptOut;
-  document.getElementById("analytics-status-text").textContent = analyticsOptOut ? "꺼짐" : "켜짐";
-  document.getElementById("btn-optout").textContent = analyticsOptOut ? "통계 다시 켜기" : "익명 통계 끄기";
-  showToast(analyticsOptOut ? "익명 통계 수집이 중지되었습니다." : "익명 통계 수집이 활성화되었습니다.");
-}
-
-function downloadHtmlFile() {
-  const blob = new Blob([document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "silver-palace-hub.html";
-  a.click();
-  showToast("silver-palace-hub.html 저장이 시작되었습니다.");
+  const btn = document.getElementById("btn-theme-toggle");
+  const icon = document.getElementById("theme-icon");
+  btn.setAttribute("aria-label", next === "dark" ? "밝은 테마로 전환" : "어두운 테마로 전환");
+  icon.innerHTML = '<use href="#' + (next === "dark" ? "i-sun" : "i-moon") + '"></use>';
 }
 
 function updateKstResetClock() {
@@ -1725,15 +1700,14 @@ function updateKstResetClock() {
 }
 
 document.addEventListener("keydown", e => {
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+  const tag = (document.activeElement && document.activeElement.tagName) || "";
+  if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
     e.preventDefault();
-    openCmdModal();
-  } else if (e.key === "/" && document.activeElement.tagName !== "INPUT") {
-    e.preventDefault();
-    switchTab("search");
+    goTab("search");
     document.getElementById("search-input").focus();
   } else if (e.key === "Escape") {
-    ["cmd-modal", "version-modal", "report-modal", "ops-modal"].forEach(closeModal);
+    closeModal("version-modal");
+    closeModal("report-modal");
   }
 });
 

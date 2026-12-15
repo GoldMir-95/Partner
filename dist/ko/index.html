@@ -23,9 +23,9 @@
 <meta name="theme-color" content="#08090f">
 
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/style.css?v=4adff9fe85">
+<link rel="stylesheet" href="/assets/css/style.css?v=cbd6d9ed69">
 <link rel="alternate" type="application/rss+xml" title="GMeta" href="/feed.xml">
-<meta name="search-index" content="/assets/data/search-4adff9fe85.json">
+<meta name="search-index" content="/assets/data/search-cbd6d9ed69.json">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"GMeta","url":"https://goldmir-95.github.io/ko/","inLanguage":"ko","description":"아난타·팰월드 모바일·PUBG: DED.NET을 한 주소에서. 게임을 고르면 캐릭터 DB, 무기 피해 계산기, 지도 허브가 열립니다. 모든 수치에 출처와 확인일을 붙입니다.","potentialAction":{"@type":"SearchAction","target":"https://goldmir-95.github.io/ko/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"ItemList","name":"게임 목록","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"name":"아난타","url":"https://goldmir-95.github.io/ko/ananta/"},{"@type":"ListItem","position":2,"name":"팰월드 모바일","url":"https://goldmir-95.github.io/ko/palworld-mobile/"},{"@type":"ListItem","position":3,"name":"PUBG: DED.NET","url":"https://goldmir-95.github.io/ko/dednet/"}]}]}</script>
 
@@ -52,7 +52,7 @@
         <li><a class="nav-link" href="/ko/" aria-current="page">게임 목록</a></li>
         <li><a class="nav-link" href="/silver-palace/">실버 팰리스</a></li>
         <li><a class="nav-link" href="/ko/guides/">가이드</a></li>
-        <li><a class="nav-link" href="/ko/#roadmap">로드맵</a></li>
+        <li><a class="nav-link" href="/ko/#roadmap">출시 일정</a></li>
         <li><a class="nav-link" href="/ko/about/">소개</a></li>
       </ul>
       <div class="lang-switch" role="group" aria-label="언어">
@@ -66,9 +66,9 @@
 
 <section class="hero hero--hub">
   <div class="wrap">
-    <p class="eyebrow">MULTI-GAME HUB · 3개 언어</p>
+    <p class="eyebrow">게임 정보 허브 · 3개 언어</p>
     <h1><span class="h1-name">모든 게임을 한 주소에서</span><span class="h1-line">게임 하나를 고르면, 숫자와 지도가 따라옵니다.</span></h1>
-    <p class="hero-sub">op.gg처럼 게임만 바꿔 끼우는 구조입니다. 지금은 아난타가 열려 있고, 팰월드 모바일과 PUBG: DED.NET은 출시 전 정보부터 쌓고 있습니다.</p>
+    <p class="hero-sub">신작 출시 전 정보부터 캐릭터 데이터, 피해 계산기, 지도까지 한 곳에 모읍니다. 지금은 실버 팰리스와 아난타를 다루고, 팰월드 모바일·PUBG: DED.NET은 출시 전 정보부터 쌓고 있습니다.</p>
     
       <form class="quick-search quick-search--inline" role="search" data-search-box autocomplete="off">
         <label class="visually-hidden" for="q-inline">게임·페이지 빠른 검색</label>
@@ -150,7 +150,7 @@
   <div class="wrap">
     <div class="section-head">
       <h2>게임별 전용 허브</h2>
-      <p>GMeta 공통 구조 대신 그 게임만을 위해 만든 특화 허브입니다. 같은 주소에서 바로 열립니다.</p>
+      <p>한 게임만 파고들어 만든 전용 허브입니다. 같은 주소에서 바로 열립니다.</p>
     </div>
     <div class="hub-grid">
       <a class="card hub-card" href="/silver-palace/">
@@ -164,34 +164,11 @@
 </section>
 
 
-<section class="section" id="platform">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>왜 멀티게임 허브인가</h2>
-      <p>게임이 늘어도 주소·검색·SEO가 깨지지 않도록 처음부터 게임 단위로 나눠 지었습니다.</p>
-    </div>
-    <div class="grid grid-3">
-      <article class="card feature-card">
-        <h3><span class="feature-icon" aria-hidden="true">◈</span>게임은 데이터 폴더 하나</h3>
-        <p>data/games/&lt;slug&gt;/ 에 메타·캐릭터·무기·지도·소식을 넣고 registry.json에 한 줄 등록하면 페이지가 생성됩니다.</p>
-      </article>
-      <article class="card feature-card">
-        <h3><span class="feature-icon" aria-hidden="true">⌁</span>주소는 게임별로 고정</h3>
-        <p>/{언어}/{게임}/characters/ 처럼 규칙이 같아서, 새 게임도 같은 자리에서 같은 도구를 씁니다.</p>
-      </article>
-      <article class="card feature-card">
-        <h3><span class="feature-icon" aria-hidden="true">✓</span>확인된 값만, 출처와 함께</h3>
-        <p>모르는 값은 비워 두고, 샘플은 샘플이라고 표시합니다. 게임이 늘어도 이 규칙은 같습니다.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
 <section class="section" id="guides">
   <div class="wrap">
     <div class="section-head">
       <h2>최신 가이드</h2>
-      <p>출시 전에 읽어 두면 좋은 글. 추정을 빼고 확인된 사실만으로 썼습니다.</p>
+      <p>신작을 시작하기 전에 읽어 두면 좋은 글을 모았습니다.</p>
     </div>
     <div class="guide-grid">
       <a class="card guide-card" href="/ko/guides/silver-palace-world-detective-combat/">
@@ -235,61 +212,68 @@
   </div>
 </section>
 
+<section class="section" id="platform">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>게임마다 같은 자리에 같은 도구</h2>
+      <p>게임을 바꿔도 캐릭터 표·계산기·지도가 익숙한 자리에 있습니다.</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="card feature-card">
+        <h3><span class="feature-icon" aria-hidden="true">◈</span>캐릭터·계산기·지도가 한 세트</h3>
+        <p>게임을 고르면 캐릭터 표, 피해 계산기, 지도 페이지가 함께 열립니다. 아난타는 캐릭터 16명과 무기 피해 계산기, 노바시티 지도가 열려 있습니다.</p>
+      </article>
+      <article class="card feature-card">
+        <h3><span class="feature-icon" aria-hidden="true">⌁</span>같은 화면, 같은 사용법</h3>
+        <p>게임이 바뀌어도 도구의 자리와 조작이 같아서, 새 게임을 열어도 화면을 다시 익히지 않아도 됩니다.</p>
+      </article>
+      <article class="card feature-card">
+        <h3><span class="feature-icon" aria-hidden="true">✓</span>수치에는 출처와 확인일</h3>
+        <p>확률·요구 사양처럼 바뀌는 값에는 기준일을 함께 적었고, 확인되지 않은 값은 비워 둡니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="roadmap">
   <div class="wrap">
     <div class="section-head">
-      <h2>새 게임 추가 로드맵</h2>
-      <p>세 단계면 끝입니다. 코드는 건드리지 않습니다.</p>
+      <h2>출시 일정</h2>
+      <p>확인된 공식 일정만 적었습니다. 날짜가 바뀌면 이 목록부터 고칩니다.</p>
     </div>
-    <div class="roadmap-layout">
-      <ol class="roadmap-steps">
-      <li class="road-step">
-        <span class="road-num" aria-hidden="true">1</span>
-        <div>
-          <h3>1. registry.json에 등록</h3>
-          <p>slug·상태(active/upcoming)·모듈·테마 색만 적으면 목록과 검색에 자동으로 뜹니다.</p>
-        </div>
-      </li>
-      <li class="road-step">
-        <span class="road-num" aria-hidden="true">2</span>
-        <div>
-          <h3>2. 데이터 폴더 채우기</h3>
-          <p>game_meta.json은 필수, 캐릭터·무기·지도·소식은 해당 모듈을 켤 때만 필요합니다.</p>
-        </div>
-      </li>
-      <li class="road-step">
-        <span class="road-num" aria-hidden="true">3</span>
-        <div>
-          <h3>3. 빌드·검사·배포</h3>
-          <p>build.py --clean → check_build.py → push. 언어·hreflang·sitemap·검색 인덱스가 함께 갱신됩니다.</p>
-        </div>
-      </li>
-      </ol>
-      <div class="card card-pad">
-        <h3 style="font-size:.95rem">게임 목록 · 상태</h3>
-        <ul class="road-games">
-        <li class="road-game">
-          <span class="road-game-dot" style="background:#ff2e63"></span>
-          <span class="road-game-name">아난타</span>
-          <span class="road-game-status">운영 중 · 데이터 연결됨</span>
-          <span class="road-game-date mono">2027년 1월 15일 (금)</span>
+    <ul class="release-list">
+        <li class="release-row">
+          <span class="release-dot" aria-hidden="true" style="background:#ff2e63"></span>
+          <a class="release-name" href="/ko/ananta/">
+            <strong>아난타</strong>
+            <small>ANANTA</small>
+          </a>
+          <span class="release-genre">urban open-world, action RPG</span>
+          <span class="release-date mono">2027년 1월 15일 (금)</span>
+          <span class="badge active">운영 중 · 데이터 연결됨</span>
         </li>
-        <li class="road-game">
-          <span class="road-game-dot" style="background:#34d399"></span>
-          <span class="road-game-name">팰월드 모바일</span>
-          <span class="road-game-status">출시 전 · 데이터 준비 중</span>
-          <span class="road-game-date mono">2027</span>
+        <li class="release-row">
+          <span class="release-dot" aria-hidden="true" style="background:#34d399"></span>
+          <a class="release-name" href="/ko/palworld-mobile/">
+            <strong>팰월드 모바일</strong>
+            <small>Palworld Mobile</small>
+          </a>
+          <span class="release-genre">팰 수집, 오픈월드 생존, 모바일</span>
+          <span class="release-date mono">2027</span>
+          <span class="badge upcoming">출시 전 · 데이터 준비 중</span>
         </li>
-        <li class="road-game">
-          <span class="road-game-dot" style="background:#4cc9f0"></span>
-          <span class="road-game-name">PUBG: DED.NET</span>
-          <span class="road-game-status">출시 전 · 데이터 준비 중</span>
-          <span class="road-game-date mono">2027</span>
+        <li class="release-row">
+          <span class="release-dot" aria-hidden="true" style="background:#4cc9f0"></span>
+          <a class="release-name" href="/ko/dednet/">
+            <strong>PUBG: DED.NET</strong>
+            <small>PUBG: DED.NET</small>
+          </a>
+          <span class="release-genre">멀티플레이 FPS, 로그라이트, 콘솔 우선</span>
+          <span class="release-date mono">2027</span>
+          <span class="badge upcoming">출시 전 · 데이터 준비 중</span>
         </li>
-        </ul>
-        <p class="small muted" style="margin:.9rem 0 0">지금 등록된 3개 게임이 이 구조의 첫 증거입니다: 아난타는 풀 데이터, 나머지 둘은 메타만으로 이미 랜딩 페이지가 서 있습니다.</p>
-      </div>
-    </div>
+    </ul>
+    <p class="small muted" style="margin:1rem 0 0">날짜는 각 게임의 공식 발표를 기준으로 적었습니다. 지역과 플랫폼에 따라 하루 앞뒤로 갈 수 있습니다.</p>
   </div>
 </section>
 
@@ -304,7 +288,6 @@
     </div>
     <p class="footer-disclaimer">비공식 팬 사이트입니다. 각 게임의 개발사·퍼블리셔와 제휴하거나 승인을 받지 않았습니다. 게임 명칭과 상표는 각 권리자에게 있습니다.</p>
     <p class="footer-policy">모든 수치에는 출처와 확인일을 붙입니다. 확인되지 않은 값은 비워 두고, 샘플은 샘플이라고 표시합니다.</p>
-    <p class="footer-built">정적 사이트 · data/registry.json 과 data/games/* 기반 자동 빌드 · 2026-12-15</p>
     <ul class="footer-policy-links">
       <li><a href="/ko/guides/">가이드</a></li>
       <li><a href="/ko/about/">사이트 소개</a></li>
@@ -341,8 +324,8 @@
     </form>
   </div>
 </div>
-<script src="/assets/js/app.js?v=4adff9fe85" defer></script>
-<script src="/assets/js/search.js?v=4adff9fe85" defer></script>
+<script src="/assets/js/app.js?v=cbd6d9ed69" defer></script>
+<script src="/assets/js/search.js?v=cbd6d9ed69" defer></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5619557886268899" crossorigin="anonymous"></script>
 </body>
 </html>
