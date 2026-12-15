@@ -903,6 +903,8 @@
   table.data.data--fit td .attr { font-size: 10.5px; }
   @media (max-width: 380px) { table.data.data--fit td .attr { font-size: 9.5px; letter-spacing: 0; } }
   .table-wrap--fit { overflow-x: hidden; }
+  /* 긴 문장 표 — 넓은 화면은 일반 표, 640px 이하에서는 카드형 스택 */
+  table.data.data--stackfit { min-width: 0; table-layout: auto; }
   /* 390px — data--fit 3열 표: 칸이 좁아도 단어 중간에서 쪼개지지 않게 (06시 검수) */
   @media (max-width: 640px) {
     table.data.data--fit { font-size: 12px; }
@@ -1321,12 +1323,12 @@
                 <colgroup><col style="width:30%"><col style="width:24%"><col></colgroup>
                 <thead><tr><th>속성</th><th>표기</th><th>확인된 캐릭터</th></tr></thead>
                 <tbody>
-                  <tr><td><span class="attr-cell" style="--attr-color:#ff7a4d"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-ignis"></use></svg></span><strong>연소</strong></span></td><td class="attr">Ignis</td><td>신데렐라 · 코델리아 · 붉은 장미 · 알프</td></tr>
+                  <tr><td><span class="attr-cell" style="--attr-color:#ff7a4d"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-ignis"></use></svg></span><strong>연소</strong></span></td><td class="attr">Ignis</td><td>신데렐라 · 코델리아 · 붉은&nbsp;장미 · 알프</td></tr>
                   <tr><td><span class="attr-cell" style="--attr-color:#6cc8f2"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-glacies"></use></svg></span><strong>응결</strong></span></td><td class="attr">Glacies</td><td>그라티아 · 벤담 · 아르고스</td></tr>
                   <tr><td><span class="attr-cell" style="--attr-color:#f2cf4a"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-fulmen"></use></svg></span><strong>전격</strong></span></td><td class="attr">Fulmen</td><td>렉스 · 로른 · 그림</td></tr>
                   <tr><td><span class="attr-cell" style="--attr-color:#a78bfa"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-gravitas"></use></svg></span><strong>중력</strong></span></td><td class="attr">Gravitas</td><td>탐정 · 수잔 · 페시</td></tr>
-                  <tr><td><span class="attr-cell" style="--attr-color:#4ade80"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-radiatio"></use></svg></span><strong>방사</strong></span></td><td class="attr">Radiatio</td><td>퍼소 · 덜커덩 팀장 · 블루텅</td></tr>
-                  <tr><td><span class="attr-cell" style="--attr-color:#cbb075"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-alba"></use></svg></span><strong>정화</strong></span></td><td class="attr">Alba</td><td>신시아 2세 · 틴슬리 · 구시아</td></tr>
+                  <tr><td><span class="attr-cell" style="--attr-color:#4ade80"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-radiatio"></use></svg></span><strong>방사</strong></span></td><td class="attr">Radiatio</td><td>퍼소 · 덜커덩&nbsp;팀장 · 블루텅</td></tr>
+                  <tr><td><span class="attr-cell" style="--attr-color:#cbb075"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-alba"></use></svg></span><strong>정화</strong></span></td><td class="attr">Alba</td><td>신시아&nbsp;2세 · 틴슬리 · 구시아</td></tr>
                   <tr><td><span class="attr-cell" style="--attr-color:#d98a5b"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-ferrugo"></use></svg></span><strong>부식</strong></span></td><td class="attr">Ferrugo</td><td>모르가네</td></tr>
                 </tbody>
               </table>
@@ -1352,8 +1354,8 @@
                 <thead><tr><th>역할</th><th>인원</th><th>대표 캐릭터</th></tr></thead>
                 <tbody>
                   <tr><td><span class="attr-cell"><span class="attr-badge" style="--attr-color:var(--gold)"><svg class="glyph" aria-hidden="true"><use href="#role-dealer"></use></svg></span><strong>딜러</strong></span></td><td class="attr">5</td><td>신데렐라 · 탐정 · 렉스 · 알프 · 벤담</td></tr>
-                  <tr><td><span class="attr-cell"><span class="attr-badge" style="--attr-color:var(--gold)"><svg class="glyph" aria-hidden="true"><use href="#role-breaker"></use></svg></span><strong>제압</strong></span></td><td class="attr">4</td><td>틴슬리 · 코델리아 · 로른 · 덜커덩 팀장</td></tr>
-                  <tr><td><span class="attr-cell"><span class="attr-badge" style="--attr-color:var(--gold)"><svg class="glyph" aria-hidden="true"><use href="#role-support"></use></svg></span><strong>서포터</strong></span></td><td class="attr">8</td><td>신시아 2세 · 모르가네 · 아르고스 · 구시아</td></tr>
+                  <tr><td><span class="attr-cell"><span class="attr-badge" style="--attr-color:var(--gold)"><svg class="glyph" aria-hidden="true"><use href="#role-breaker"></use></svg></span><strong>제압</strong></span></td><td class="attr">4</td><td>틴슬리 · 코델리아 · 로른 · 덜커덩&nbsp;팀장</td></tr>
+                  <tr><td><span class="attr-cell"><span class="attr-badge" style="--attr-color:var(--gold)"><svg class="glyph" aria-hidden="true"><use href="#role-support"></use></svg></span><strong>서포터</strong></span></td><td class="attr">8</td><td>신시아&nbsp;2세 · 모르가네 · 아르고스 · 구시아</td></tr>
                   <tr><td><span class="attr-cell"><span class="attr-badge" style="--attr-color:var(--gold)"><svg class="glyph" aria-hidden="true"><use href="#role-sustain"></use></svg></span><strong>생존</strong></span></td><td class="attr">3</td><td>그라티아 · 퍼소 · 페시</td></tr>
                 </tbody>
               </table>
@@ -1404,11 +1406,11 @@
               <h3><svg class="icon" aria-hidden="true"><use href="#i-bolt"></use></svg>스턴 → 처형 4단계</h3>
               <span class="pill pill--gold">한 전투에 2~3번</span>
             </div>
-            <div class="table-wrap table-wrap--fit"><table class="data data--fit"><thead><tr><th>단계</th><th>할 일</th><th>흔한 실수</th></tr></thead><tbody>
-<tr><td>쌓기</td><td>패링을 기본으로 삼고 브레이커의 끊기 공격을 섞습니다. 리액터 에너지는 3칸까지 모아 두고 쓰지 않습니다.</td><td>게이지가 반도 안 찼는데 교대 기습기를 낭비합니다.</td></tr>
-<tr><td>깨기 직전</td><td>주력 딜러로 미리 교대합니다. 처형 피해는 때리는 캐릭터의 공격력·치명타를 따르고, 파티 버프는 누가 넣든 똑같이 붙습니다.</td><td>서포터가 필드에 있을 때 처형 프롬프트를 그대로 눌러 버립니다.</td></tr>
-<tr><td>처형</td><td>스턴 중 몇 대 더 때려 취약 배율을 올린 뒤, 숫자가 더 안 오를 때 누릅니다. 최대 150%입니다.</td><td>101%에서 바로 처형해 최대 피해의 3분의 2를 버립니다.</td></tr>
-<tr><td>약화</td><td>방어력이 낮고 공명이 빨리 차는 구간입니다. 모아 둔 리액터 에너지로 네 명을 순서대로 교대합니다.</td><td>교대를 아껴 약화가 끝난 뒤에 씁니다.</td></tr>
+            <div class="table-wrap table-wrap--stack"><table class="data data--matrix data--stackfit"><thead><tr><th>단계</th><th>할 일</th><th>흔한 실수</th></tr></thead><tbody>
+<tr><td data-label="단계">쌓기</td><td data-label="할 일">패링을 기본으로 삼고 브레이커의 끊기 공격을 섞습니다. 리액터 에너지는 3칸까지 모아 두고 쓰지 않습니다.</td><td data-label="흔한 실수">게이지가 반도 안 찼는데 교대 기습기를 낭비합니다.</td></tr>
+<tr><td data-label="단계">깨기 직전</td><td data-label="할 일">주력 딜러로 미리 교대합니다. 처형 피해는 때리는 캐릭터의 공격력·치명타를 따르고, 파티 버프는 누가 넣든 똑같이 붙습니다.</td><td data-label="흔한 실수">서포터가 필드에 있을 때 처형 프롬프트를 그대로 눌러 버립니다.</td></tr>
+<tr><td data-label="단계">처형</td><td data-label="할 일">스턴 중 몇 대 더 때려 취약 배율을 올린 뒤, 숫자가 더 안 오를 때 누릅니다. 최대 150%입니다.</td><td data-label="흔한 실수">101%에서 바로 처형해 최대 피해의 3분의 2를 버립니다.</td></tr>
+<tr><td data-label="단계">약화</td><td data-label="할 일">방어력이 낮고 공명이 빨리 차는 구간입니다. 모아 둔 리액터 에너지로 네 명을 순서대로 교대합니다.</td><td data-label="흔한 실수">교대를 아껴 약화가 끝난 뒤에 씁니다.</td></tr>
 </tbody></table></div>
             <p class="card-note">
               처형은 파티 전체 피해 증가 버프와 실버드립을 주고 적을 잠깐 약화 상태로 만듭니다. 약화에는 방어력이 낮아지고
@@ -1420,11 +1422,11 @@
               <h3><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>스턴 게이지 예산</h3>
               <span class="pill pill--sky">CBT2 데이터마인</span>
             </div>
-            <div class="table-wrap table-wrap--fit"><table class="data data--fit"><thead><tr><th>구분</th><th>최대 스턴</th><th>1회당</th><th>깨지는 횟수</th></tr></thead><tbody>
-<tr><td>보스급</td><td>8,000</td><td>600</td><td>14회</td></tr>
-<tr><td>삶과 죽음</td><td>4,000</td><td>600</td><td>7회</td></tr>
-<tr><td>정예급</td><td>3,400</td><td>320</td><td>11회</td></tr>
-<tr><td>일반</td><td>600~1,200</td><td>120</td><td>5~10회</td></tr>
+            <div class="table-wrap table-wrap--stack"><table class="data data--matrix data--stackfit"><thead><tr><th>구분</th><th>최대 스턴</th><th>1회당</th><th>깨지는 횟수</th></tr></thead><tbody>
+<tr><td data-label="구분">보스급</td><td data-label="최대 스턴">8,000</td><td data-label="1회당">600</td><td data-label="깨지는 횟수">14회</td></tr>
+<tr><td data-label="구분">삶과 죽음</td><td data-label="최대 스턴">4,000</td><td data-label="1회당">600</td><td data-label="깨지는 횟수">7회</td></tr>
+<tr><td data-label="구분">정예급</td><td data-label="최대 스턴">3,400</td><td data-label="1회당">320</td><td data-label="깨지는 횟수">11회</td></tr>
+<tr><td data-label="구분">일반</td><td data-label="최대 스턴">600~1,200</td><td data-label="1회당">120</td><td data-label="깨지는 횟수">5~10회</td></tr>
 </tbody></table></div>
             <p class="card-note">
               게이지는 적 HP 바 아래에 있고, 가득 차면 빨갛게 변하며 적이 행동하지 못합니다. 스턴 중 계속 때리면 지속시간이
