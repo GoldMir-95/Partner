@@ -1492,6 +1492,41 @@
       "ko": "2027년",
       "en": "2027",
       "zh-Hant": "2027 年"
+    },
+    "guide.tag.detective": {
+      "ko": "추리",
+      "en": "Detective",
+      "zh-Hant": "推理"
+    },
+    "guide.tag.platform": {
+      "ko": "플랫폼",
+      "en": "Platforms",
+      "zh-Hant": "平台"
+    },
+    "guide.tag.requirements": {
+      "ko": "사양·설치",
+      "en": "Requirements",
+      "zh-Hant": "配備需求"
+    },
+    "guide.tag.party": {
+      "ko": "파티",
+      "en": "Party",
+      "zh-Hant": "隊伍"
+    },
+    "guide.tag.attributes": {
+      "ko": "속성",
+      "en": "Attributes",
+      "zh-Hant": "屬性"
+    },
+    "guide.tag.stamina": {
+      "ko": "활력",
+      "en": "Stamina",
+      "zh-Hant": "體力"
+    },
+    "guide.tag.pity": {
+      "ko": "천장",
+      "en": "Pity",
+      "zh-Hant": "保底"
     }
   }
 }

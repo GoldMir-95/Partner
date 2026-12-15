@@ -2103,12 +2103,32 @@ class Site:
         ]
         if game_link:
             meta_bits.append(game_link)
-        def _tag_is_game(tag: str) -> bool:
-            norm = lambda v: re.sub(r"[\s\-_]+", "", str(v)).lower()
-            return bool(guide.game) and (norm(tag) == norm(guide.game)
-                                         or norm(tag) == norm(game.title(lang) if game else ""))
+        def _norm_tag(value: str) -> str:
+            return re.sub(r"[\s\-_·.,()/]+", "", str(value)).lower()
 
-        tag_list = [tag for tag in guide.tags if not _tag_is_game(tag)][:3]
+        game_names = {_norm_tag(slug) for slug in EXTRA_APPS}
+        for game in self.games:
+            game_names.add(_norm_tag(game.slug))
+            for lang_code in self.languages:
+                game_names.add(_norm_tag(game.title(lang_code)))
+
+        title_norm = _norm_tag(guide.title(lang))
+
+        def _tag_is_game(tag: str) -> bool:
+            """게임 이름이나 글 제목 앞머리를 되풀이하는 태그는 배지에서 뺍니다."""
+            norm = _norm_tag(tag)
+            return (norm in game_names or title_norm.startswith(norm)
+                    or norm.endswith("공략") or norm.endswith("guide"))
+
+        tag_list, seen_tags = [], set()
+        for tag in guide.tags:
+            norm = _norm_tag(tag)
+            if _tag_is_game(tag) or norm in seen_tags:
+                continue
+            seen_tags.add(norm)
+            tag_list.append(tag)
+            if len(tag_list) == 4:
+                break
         tags = "".join(
             f'<span class="badge guide-tag">{esc(self.guide_tag_label(tag, lang))}</span>'
             for tag in tag_list
