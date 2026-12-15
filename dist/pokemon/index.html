@@ -206,8 +206,8 @@
   .mem img { width: 30px; height: 30px; object-fit: contain; flex: none; }
   .mem .mono-dot { width: 30px; height: 30px; border-radius: 7px; display: grid; place-items: center; background: var(--panel-3); font-size: 11px; font-weight: 800; color: var(--text-3); flex: none; }
   .mem .txt { min-width: 0; }
-  .mem b { display: block; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .mem small { display: block; font-size: 10px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mem b { display: block; font-size: 11.5px; line-height: 1.3; }
+  .mem small { display: block; font-size: 10px; color: var(--text-3); line-height: 1.25; }
   .builds { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; padding: 12px 14px; }
   .build { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--panel-2); }
   .build img { width: 42px; height: 42px; object-fit: contain; }
@@ -516,7 +516,7 @@ function renderTeams() {
       <div class="team-head"><strong>${t.title}</strong><span class="fmt">${t.format}</span><small>${t.author}</small></div>
       <div class="members">${t.members.map(m => `
         <div class="mem">${m.art ? `<img src="${m.art}" alt="${m.name}" width="28" height="28" loading="lazy">` : `<span class="mono-dot">${m.name.slice(0,1)}</span>`}
-          <span class="txt"><b>${m.name}</b><small>${m.item}</small></span></div>`).join('')}</div>
+          <span class="txt"><b title="${m.name}">${m.name}</b><small>${m.item}</small></span></div>`).join('')}</div>
     </article>`).join('');
   document.getElementById('builds').innerHTML = D.builds.map(b => `
     <div class="build"><img src="${b.art}" alt="${b.name}" width="42" height="42" loading="lazy">
