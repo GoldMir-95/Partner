@@ -605,6 +605,11 @@
   .db-add .icon { width: 11px; height: 11px; }
   .db-add:hover, .db-add:focus-visible { color: var(--gold-2); border-color: var(--gold-line); background: var(--gold-soft); }
   .db-add.is-in { color: var(--gold-2); border-color: var(--gold-line); background: var(--gold-soft); }
+  .db-open {
+    position: absolute; inset: 0; z-index: 1; padding: 0; border: 0; border-radius: inherit;
+    background: transparent; cursor: pointer;
+  }
+  .db-open:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
   .db-card .db-hint {
     position: absolute; left: 11px; bottom: 7px; z-index: 2;
     font-size: 9.5px; font-weight: 700; letter-spacing: .04em; color: var(--text-3); opacity: 0;
@@ -2317,10 +2322,10 @@ function renderRoster() {
     const inSquad = selectedSquad.indexOf(c.name) >= 0;
     const obtainCls = c.obtain === "free" ? " db-tag--free" : (c.obtain === "soon" ? " db-tag--soon" : "");
     return '<div class="db-card r' + c.rarity + (inSquad ? " is-in" : "") + '"' +
-      ' role="button" tabindex="0" aria-haspopup="dialog"' +
       ' style="--attr-color:' + a.color + '" data-attr="' + c.attr + '" data-role="' + c.role + '"' +
-      ' data-rarity="' + c.rarity + '" title="' + escAttr(c.name) + ' 상세 보기"' +
-      ' onclick="openCharModal(\'' + escAttr(c.name) + '\')" onkeydown="dbCardKey(event,\'' + escAttr(c.name) + '\')">' +
+      ' data-rarity="' + c.rarity + '">' +
+      '<button type="button" class="db-open" aria-haspopup="dialog" aria-label="' + escAttr(c.name) + ' 상세 보기"' +
+        ' onclick="openCharModal(\'' + escAttr(c.name) + '\')"></button>' +
       '<button type="button" class="db-add' + (inSquad ? " is-in" : "") + '" aria-pressed="' + (inSquad ? "true" : "false") + '"' +
         ' aria-label="' + escAttr(c.name) + (inSquad ? ' 파티에서 빼기' : ' 파티에 추가') + '"' +
         ' title="' + (inSquad ? '파티에서 빼기' : '파티에 추가') + '"' +

@@ -1457,14 +1457,15 @@ class Site:
                           f'<span>{esc(tr(item.get("detail"), lang))}</span></span></label>')
             groups += ('<h3 class="nx-check-head">'
                        f'{esc(tr(group.get("title"), lang))}</h3>'
-                       f'<div class="nx-checklist" data-nx-check="{esc(storage)}">{items}</div>')
+                       f'<div class="nx-checklist">{items}</div>')
         meter = ('<div class="nx-meter" data-nx-meter="' + esc(storage) + '">'
                  '<div class="nx-meter-bar"><span></span></div>'
                  f'<b>0/{total}</b>'
                  f'<button type="button" class="nx-reset" data-nx-reset="{esc(storage)}">'
                  f'{esc(self.P.get("home.board.reset", lang))}</button></div>')
         note = f'<p class="nx-note" style="margin-top:10px">{esc(self.P.get("home.board.saved", lang))}</p>'
-        return self._card(esc(tr(panel.get("title"), lang)), meter + groups + note,
+        body = f'<div data-nx-check="{esc(storage)}">{meter}{groups}</div>{note}'
+        return self._card(esc(tr(panel.get("title"), lang)), body,
                           sub=esc(tr(panel.get("sub"), lang)))
 
     def _panel_regions(self, game: Game, lang: str, panel: dict) -> str:
@@ -1578,9 +1579,13 @@ class Site:
             big = f'<div class="nx-big"><b>{"D+" + str(days) if released else "D-" + str(days)}</b>' \
                   f'<span>{esc(label)}</span></div>'
             note = self.t("home.countdown.note", lang, game) if game.S.has("home.countdown.note") else ""
+            release_text = game.release_display(lang)
+            if note.startswith(release_text):
+                summary = esc(note)
+            else:
+                summary = esc(release_text) + ((" · " + esc(note)) if note else "")
             cards.append(self._card(esc(self.P.get("home.rail.status", lang)),
-                                    f'{big}<p class="nx-note" style="margin-top:9px">{esc(game.release_display(lang))}'
-                                    f'{(" · " + esc(note)) if note else ""}</p>'))
+                                    f'{big}<p class="nx-note" style="margin-top:9px">{summary}</p>'))
 
         rows = [
             (self.t("home.meta.release", lang, game), esc(game.release_display(lang))),
