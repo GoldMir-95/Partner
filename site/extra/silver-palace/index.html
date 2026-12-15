@@ -1671,10 +1671,8 @@ function renderOpsBody() {
     const urls = getPublishedMissions().map(m => `https://silverpalace-help.vercel.app/silver-palace/missions/${m.slug}`);
     el.innerHTML = `
       <p style="margin:0 0 8px; font-size:0.83rem; color:var(--text-sub);">Google Search Console 즉시 색인 요청용 공개 URL 목록 & 유입 경로 분석</p>
-      <pre>${urls.join("
-")}</pre>
-      <button type="button" class="mini-btn gold" onclick="copyText(${JSON.stringify(urls.join("
-"))}, '색인용 URL 전체 복사 완료!')">전체 URL 복사</button>`;
+      <pre>${urls.join("\n")}</pre>
+      <button type="button" class="mini-btn gold" onclick="copyText(${JSON.stringify(urls.join("\n"))}, '색인용 URL 전체 복사 완료!')">전체 URL 복사</button>`;
   } else if (opsTab === "reports") {
     el.innerHTML = stuckReports.map((rep, idx) => `
       <div class="step-item" style="justify-content:space-between;">
@@ -1684,8 +1682,7 @@ function renderOpsBody() {
   } else {
     el.innerHTML = `
       <p style="margin:0 0 8px; font-size:0.83rem; color:var(--text-sub);"><strong>14일 KST 재검색률 경계 조건 검증:</strong> 당일 재검색 제외, +1일~+14일 포함, +15일 제외, 관찰 기간 미완료 제외 (목표 해석 기준: 브라우저 200개 / 15%)</p>
-      <pre>${eventLogs.map(l => `[${l.time}] (${l.type}) ${l.detail}`).join("
-")}</pre>`;
+      <pre>${eventLogs.map(l => `[${l.time}] (${l.type}) ${l.detail}`).join("\n")}</pre>`;
   }
 }
 
