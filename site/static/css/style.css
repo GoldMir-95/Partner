@@ -801,7 +801,7 @@ body.is-search-open { overflow: hidden; }
 .guide-meta { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; font-size: 0.75rem; color: var(--muted-2); margin-top: 1rem; }
 .guide-meta a { color: var(--accent); font-weight: 600; }
 .guide-layout { display: grid; grid-template-columns: 216px minmax(0, 1fr); gap: 2.4rem; align-items: start; }
-@media (max-width: 900px) { .guide-layout { grid-template-columns: 1fr; gap: 1.4rem; } }
+@media (max-width: 900px) { .guide-layout { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; } }
 .guide-toc { position: sticky; top: 130px; padding: 1.1rem 1.15rem; }
 @media (max-width: 900px) { .guide-toc { position: static; } }
 .guide-toc-title {
@@ -818,6 +818,12 @@ body.is-search-open { overflow: hidden; }
 .prose li { margin-bottom: 0.5rem; }
 .prose h3 { font-size: 0.98rem; margin: 1.5rem 0 0.5rem; }
 .prose .table-wrap { margin: 1.2rem 0; }
+@media (max-width: 620px) {
+  /* 가이드 표도 좁은 화면에서는 카드 폭에 맞춰 줄바꿈합니다(가로 스크롤 없이). */
+  .prose table.data { min-width: 0; table-layout: fixed; font-size: 0.78rem; }
+  .prose table.data th, .prose table.data td { padding: 0.5rem 0.45rem; word-break: keep-all; overflow-wrap: anywhere; }
+  .prose .table-wrap { overflow-x: hidden; }
+}
 .guide-section + .guide-section { border-top: 1px solid var(--border); margin-top: 2rem; padding-top: 2rem; }
 .guide-section h2 { font-size: 1.16rem; margin-bottom: 0.8rem; scroll-margin-top: 130px; letter-spacing: -0.02em; }
 .guide-tag { text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.68rem; color: var(--muted-2); }
