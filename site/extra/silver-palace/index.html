@@ -182,6 +182,9 @@
     box-shadow: 0 10px 24px -16px rgba(216, 180, 108, 0.85);
   }
   .btn--gold:hover { background: linear-gradient(160deg, #f7e3ba, var(--gold-2)); color: #1a1409; }
+  html[data-theme="light"] .btn--gold { color: #fffdf7; }
+  html[data-theme="light"] .btn--gold:hover { color: #fffdf7; }
+  html[data-theme="light"] .step-item input[type="checkbox"]:checked::after { border-color: #fffdf7; }
   .btn--quiet { background: transparent; border-color: var(--line); color: var(--text-2); }
   .btn--quiet:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
   .btn--sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
@@ -1696,15 +1699,25 @@ function copyReportText() {
 }
 
 /* ------------------------------------------------ 테마 · 시계 ------------------------------------------- */
-function toggleTheme() {
+function applyTheme(next) {
   const html = document.documentElement;
-  const next = html.dataset.theme === "dark" ? "light" : "dark";
   html.dataset.theme = next;
   const btn = document.getElementById("btn-theme-toggle");
   const icon = document.getElementById("theme-icon");
   btn.setAttribute("aria-label", next === "dark" ? "밝은 테마로 전환" : "어두운 테마로 전환");
   icon.innerHTML = '<use href="#' + (next === "dark" ? "i-sun" : "i-moon") + '"></use>';
 }
+
+function toggleTheme() {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(next);
+  try { localStorage.setItem("sp_theme", next); } catch (e) { /* 저장이 막힌 브라우저 */ }
+}
+
+try {
+  const savedTheme = localStorage.getItem("sp_theme");
+  if (savedTheme === "light" || savedTheme === "dark") applyTheme(savedTheme);
+} catch (e) { /* 저장된 값이 없으면 기본값 */ }
 
 function updateKstResetClock() {
   const now = new Date();
