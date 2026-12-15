@@ -355,7 +355,7 @@ python3 tests/run_js_tests.py        # 계산기 수치·필터·지도 저장·
 | 대상 | 할 일 |
 |---|---|
 | GitHub Pages | Settings → Pages → Source: **GitHub Actions** → Actions 탭에서 배포 성공 확인 |
-| Google Search Console | `https://goldmir-95.github.io/Partner/` 속성 추가 → 소유확인(HTML 태그) → `config.json` 의 `verification.google` 입력 → `sitemap.xml` 제출 |
+| Google Search Console | `https://goldmir-95.github.io/` 속성 추가 → 소유확인(HTML 파일 방식이면 `config.json` 의 `verification.google_html_file` 에 토큰 입력 → 빌드가 `/google<토큰>.html` 생성, HTML 태그 방식이면 `verification.google`) → `sitemap.xml` 제출 |
 | 네이버 서치어드바이저 | 사이트 등록 → `verification.naver` → `robots.txt`·`sitemap.xml` 제출 |
 | Bing Webmaster | `verification.bing` → 사이트맵 제출 |
 | 분석 | `analytics.ga4_id` 입력(선택) |

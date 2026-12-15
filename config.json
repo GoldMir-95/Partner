@@ -34,11 +34,12 @@
     "ga4_id": "예: G-XXXXXXXXXX. 비워 두면 스크립트가 삽입되지 않습니다.",
     "cloudflare_token": "Cloudflare Web Analytics 토큰. Cloudflare Pages로 배포하면 자동 계측되므로 보통 비워 둡니다.",
     "adsense": "AdSense 승인 후 client(예: ca-pub-0000000000000000)를 넣고 enabled를 true로 바꾸세요. 그러면 ads.txt 가 실제 레코드로 생성되고 광고 스크립트가 삽입됩니다.",
-    "verification": "Search Console/네이버 서치어드바이저/빙 소유확인 값을 넣으면 <meta> 태그가 자동 삽입됩니다."
+    "verification": "Search Console/네이버 서치어드바이저/빙 소유확인 값을 넣으면 <meta> 태그가 자동 삽입됩니다. google_html_file 에는 Google 이 준 HTML 파일 이름에서 확장자를 뺀 값(예: googlee88fcb860325bbc7)을 넣으세요. 그러면 빌드가 /google<토큰>.html 을 만들어 dist/ 루트에 둡니다."
   },
   "verification": {
     "google": "",
     "naver": "",
-    "bing": ""
+    "bing": "",
+    "google_html_file": "googlee88fcb860325bbc7"
   }
 }

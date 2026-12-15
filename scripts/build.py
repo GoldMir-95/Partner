@@ -36,6 +36,7 @@
     dist/{game}/                                  언어 자동 선택 바로가기
     dist/silver-palace/                          실버 팰리스 공략 허브 (site/extra/ 사본)
     dist/sitemap.xml · robots.txt · feed.xml · 404.html · _headers · ads.txt · .nojekyll
+    dist/google<토큰>.html                        검색엔진 소유확인 파일 (config.json verification.google_html_file)
     dist/assets/data/search.json                  통합 검색 인덱스
 """
 from __future__ import annotations
@@ -2602,6 +2603,27 @@ ul{{list-style:none;padding:0;display:flex;gap:1rem}} a{{color:{esc(game.theme_v
         """GitHub Pages 가 Jekyll 처리를 거치지 않도록 빈 표지 파일을 만듭니다."""
         (DIST / ".nojekyll").write_text("", encoding="utf-8")
 
+    def build_google_verification_file(self) -> str | None:
+        """Google Search Console 소유확인 HTML 파일을 dist/ 루트에 만듭니다.
+
+        Google 은 <meta> 태그(config.json 의 verification.google)와 HTML 파일 업로드 방식을
+        모두 받습니다. 파일 방식은 https://도메인/google<토큰>.html 이
+        "google-site-verification: <파일명>" 한 줄을 정확히 돌려줘야 하므로,
+        dist/ 를 --clean 으로 지웠다가 다시 빌드해도 사라지지 않도록 여기서 매번 생성합니다.
+        파일은 도메인 루트(/)에서만 확인되므로 base_path 와 무관하게 dist/ 바로 아래에 씁니다.
+        """
+        verification = self.config.get("verification") or {}
+        token = (verification.get("google_html_file") or "").strip()
+        if not token:
+            return None
+        if not re.fullmatch(r"google[0-9a-f]{16}", token):
+            warn(f"verification.google_html_file 형식이 이상합니다: {token!r} — 소유확인 파일을 만들지 않습니다.")
+            return None
+        rel = f"{token}.html"
+        # Google 이 요구하는 본문: 'google-site-verification: <파일명>' 한 줄. 원본과 같게 끝 개행 없이 씁니다.
+        (DIST / rel).write_text(f"google-site-verification: {rel}", encoding="utf-8")
+        return rel
+
     def build_feed(self) -> None:
         items = []
         for game in self.games:
@@ -2840,6 +2862,7 @@ def main() -> int:
     site.build_headers()
     site.build_ads_txt()
     site.build_nojekyll()
+    verification_file = site.build_google_verification_file()
     assets = site.copy_static()
     extra = site.build_extra()
     site.build_search_index()
@@ -2849,6 +2872,8 @@ def main() -> int:
           f"가이드·정책 페이지 {static_pages}개 (가이드 {len(site.guides)}편 × 언어 {len(site.languages)} + 정책 5종), "
           f"바로가기 {shortcuts}개, 독립 허브 {extra}개 파일, 파일 {files}개, 에셋 {assets}개 → dist/")
     print(f"[build] 기준 주소 {site.origin}{site.base_path or '/'} · build id {site.build_id} · {site.build_date}")
+    if verification_file:
+        print(f"[build]   · /{verification_file} — 검색엔진 소유확인 파일 (Google Search Console)")
     for app in site.extra_app_urls():
         print(f"[build]   · {app['url']} — site/extra/{app['slug']}/ ({app['lang']})")
     for game in site.games:

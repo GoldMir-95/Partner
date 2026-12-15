@@ -273,6 +273,9 @@ def check_expected(site: "builder.Site", pages: list[dict]) -> None:
         expected.add(f"{game.slug}/index.html")
     for app in site.extra_app_urls():
         expected.add(site.html_rel(app["url"]))
+    verification = CONFIG.get("verification") or {}
+    if (verification.get("google_html_file") or "").strip():
+        expected.add(f"{(verification.get('google_html_file') or '').strip()}.html")
     for extra in sorted(produced - expected):
         warnings.append(f"예상에 없는 HTML: dist/{extra}")
 
@@ -435,6 +438,23 @@ def check_robots_headers() -> None:
         errors.append("_headers 에 /assets/* 캐시 규칙이 없음")
 
 
+def check_verification_files() -> None:
+    """검색엔진 소유확인 HTML 파일 — dist/ 루트에 정확한 한 줄로 있어야 합니다."""
+    verification = CONFIG.get("verification") or {}
+    token = (verification.get("google_html_file") or "").strip()
+    if not token:
+        return
+    rel = f"{token}.html"
+    path = DIST / rel
+    if not path.exists():
+        errors.append(f"소유확인 파일 없음 → dist/{rel}")
+        return
+    body = path.read_bytes().decode("utf-8")
+    expected = f"google-site-verification: {rel}"
+    if body.rstrip("\r\n") != expected:
+        errors.append(f"dist/{rel}: 본문이 다름 → {body!r} (기대 {expected!r})")
+
+
 def check_search_index(site: "builder.Site") -> None:
     hub = read(DIST / site.html_rel(site.url("ko", None, "hub")))
     match = re.search(r'<meta name="search-index" content="([^"]+)">', hub)
@@ -548,6 +568,7 @@ def main() -> int:
     check_sitemap(site, pages)
     check_feed()
     check_robots_headers()
+    check_verification_files()
     check_search_index(site)
     check_data(site)
 
