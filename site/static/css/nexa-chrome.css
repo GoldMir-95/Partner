@@ -316,7 +316,9 @@ button.nx-chip:hover { border-color: var(--gold, var(--accent)); }
   top: calc(var(--nx-header-h) + var(--nx-tabbar-h) + var(--nx-gap));
 }
 @media (max-width: 1040px) {
-  .nx-layout { grid-template-columns: 1fr; }
+  /* 1fr 의 최소값은 auto(min-content) — 좁은 화면에서 내용이 넓으면 컬럼이 뷰포트보다
+     커져 가로 스크롤이 생깁니다. minmax(0, 1fr) 로 0 에서 출발하게 둡니다. */
+  .nx-layout { grid-template-columns: minmax(0, 1fr); }
   .nx-rail { position: static; }
 }
 
