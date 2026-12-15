@@ -14,6 +14,14 @@
       <description>In Silver Palace you pick a weapon (Motive) by Identity rather than rarity, Implements are decided by a single four-piece set, and every character has its own skill order. This guide collects the 1.0 skill priority for all 20 characters, the Implement set for each role, free and paid team compositions, and the investment order. The deeper rules for all four gear layers live in the separate gear guide.</description>
     </item>
     <item>
+      <title>[Guide] Silver Palace bosses and gauntlets — all 12 boss patterns, resistances and all 8 gauntlet clears (1.0)</title>
+      <link>https://goldmir-95.github.io/en/guides/silver-palace-boss-gate-guide/</link>
+      <guid isPermaLink="false">guide-silver-palace-boss-gate-guide</guid>
+      <pubDate>2026-12-16T09:00:00Z</pubDate>
+      <category>Guides</category>
+      <description>Silver Palace has no weak attributes. Every enemy carries a 10% floor resistance to all seven attributes, and a boss raises just one of them to 40%, which cuts that attribute to 60% damage. This guide covers the twelve bosses&#x27; signals and answers, when a Breaker is worth a slot based on Tenacity, all eight Implement gauntlets with their two-set drops and the team to bring, and which gauntlet to farm first at 1.0.</description>
+    </item>
+    <item>
       <title>[Guide] Silver Palace: world, detective deduction and combat systems (1.0)</title>
       <link>https://goldmir-95.github.io/en/guides/silver-palace-world-detective-combat/</link>
       <guid isPermaLink="false">guide-silver-palace-world-detective-combat</guid>
@@ -156,13 +164,5 @@
       <pubDate>2026-12-15T09:00:00Z</pubDate>
       <category>ANANTA</category>
       <description>Release date, platforms, monetisation and how characters are earned — the points worth settling before January 15, 2027, taken from official material.</description>
-    </item>
-    <item>
-      <title>[ANANTA] ANANTA набрала 27,5 миллиона предварительных регистраций - до следующей награды осталось совсем немного</title>
-      <link>https://steamstore-a.akamaihd.net/news/externalpost/PlayGround.ru - официальная группа/1850460852997754</link>
-      <guid isPermaLink="false">steam_news:1850460852997754</guid>
-      <pubDate>2026-11-30T05:51:52Z</pubDate>
-      <category>ANANTA</category>
-      <description>Бесплатная ролевая игра с открытым миром ANANTA продолжает набирать популярность ещё до выхода. По данным официального сайта, количество предварительных регистраций достигло 27,5 миллиона. До следующей отметки, за которую разработчики подготовили дополнительные награды, осталось всего 2,5 миллиона участников. Темпы роста аудитории впечатляют: в августе 2026 года, во время gamescom, команда сообщал</description>
     </item>
 </channel></rss>

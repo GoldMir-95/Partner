@@ -1,0 +1,651 @@
+{
+ "slug": "silver-palace-boss-gate-guide",
+ "game": null,
+ "published_at": "2026-12-16",
+ "updated_at": "2026-12-16",
+ "tags": ["silver-palace", "boss", "gauntlet", "gate", "resistance", "implements", "farm"],
+ "title": {
+  "ko": "실버 팰리스 보스 12종 패턴·약점 속성 & 게이트 8종 클리어 공략 (1.0)",
+  "en": "Silver Palace bosses and gauntlets — all 12 boss patterns, resistances and all 8 gauntlet clears (1.0)",
+  "zh-Hant": "《白銀之城》12 名首領的招式與抗性、8 個關卡通關攻略（1.0）"
+ },
+ "summary": {
+  "ko": "실버 팰리스에는 약점 속성이 없습니다. 모든 적이 7속성에 10% 바닥 내성을 갖고, 보스는 한 속성만 40%까지 올라가 그 속성 피해가 60%로 깎입니다. 이 글은 보스 12종의 신호와 대응, 테너시티에 따른 브레이커 선택, 임플리먼트 게이트 8종의 드롭 세트와 팀 구성, 어느 게이트부터 돌아야 하는지를 1.0 기준으로 정리했습니다.",
+  "en": "Silver Palace has no weak attributes. Every enemy carries a 10% floor resistance to all seven attributes, and a boss raises just one of them to 40%, which cuts that attribute to 60% damage. This guide covers the twelve bosses' signals and answers, when a Breaker is worth a slot based on Tenacity, all eight Implement gauntlets with their two-set drops and the team to bring, and which gauntlet to farm first at 1.0.",
+  "zh-Hant": "《白銀之城》沒有弱點屬性。所有敵人對七種屬性都有 10% 基礎抗性，首領只把其中一種拉到 40%，該屬性的傷害只剩 60%。本文整理 12 名首領的預告動作與應對、依韌性決定是否帶破防、8 個 Implement 關卡的掉落套裝與組隊，以及 1.0 該先刷哪個關卡。"
+ },
+ "sections": [
+  {
+   "id": "quick-answers",
+   "title": {
+    "ko": "3분 요약 — 이 여섯 줄이면 보스·게이트가 풀립니다",
+    "en": "Three-minute summary: six lines that unlock bosses and gauntlets",
+    "zh-Hant": "三分鐘摘要：掌握這六點就能打通首領與關卡"
+   },
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      {
+       "ko": "약점 속성은 없습니다. 보스는 한 속성만 40% 내성이라 그 속성 피해가 60%로 깎이고, 나머지 여섯 속성은 10% 바닥이라 90%가 들어갑니다. 주력 딜러의 속성을 바꾸는 것만으로 딜이 1.5배 차이 납니다.",
+       "en": "There is no weakness system. A boss resists one attribute at 40%, cutting it to 60% damage, while the other six sit on the 10% floor and take 90%. Changing your carry's attribute is worth a 1.5x swing.",
+       "zh-Hant": "沒有弱點屬性。首領只把一種屬性抗到 40%，該屬性只吃 60% 傷害，其餘六種維持 10% 基礎抗性、吃 90%。光是換掉主輸出的屬性就有 1.5 倍差距。"
+      },
+      {
+       "ko": "테너시티가 낮은 보스(불량아 3인방·붉은 거미·야성의 집행자)는 브레이커로 묶고, 높은 보스(피맺힌 콘도르·삶과 죽음)는 브레이커를 빼고 버프와 순수 피해로 갑니다.",
+       "en": "Low-Tenacity bosses (the Unruly Trio, Redback Spider, Savage Enforcer) get stun-locked with a Breaker; high-Tenacity bosses (Bloodweeper Vulture, Vita et Mors) want the Breaker dropped for buffs and raw damage.",
+       "zh-Hant": "韌性低的首領（不良三人組、紅蜘蛛、野性執行者）用破防角色鎖暈；韌性高的首領（血淚禿鷹、生與死）則換掉破防，改走增益與純傷害。"
+      },
+      {
+       "ko": "게이트는 판당 활력 30이고 세트 두 종이 섞여 나옵니다. 원하는 세트가 있는 게이트만 돌아야 반쪽이 헛나오지 않습니다.",
+       "en": "A gauntlet costs 30 Vitality and drops two sets mixed, so farm only the gauntlet that carries the set you want or half your runs are wasted.",
+       "zh-Hant": "每個關卡 30 活力、混掉兩種套裝，只刷有你要的套裝的那個關卡，否則一半場次白打。"
+      },
+      {
+       "ko": "게이트를 여는 것은 게이트가 아니라 정신 돌파 I(글러튼)입니다. 명성 20에서 S.T.A.T.S. 건물 2층 거울로 들어가 깨면 위기 등급이 올라가고 임플리먼트가 나오기 시작합니다.",
+       "en": "The gates are opened not by gates but by Mental Breakthrough I (the Glutton): at Renown 20, clear it through the mirror on the second floor of the S.T.A.T.S. building and the Crisis Level rises, which is when Implements start dropping.",
+       "zh-Hant": "開啟關卡的不是關卡本身，而是精神突破 I（Glutton）：名聲 20 時從 S.T.A.T.S. 大樓二樓鏡子進入並通關，危機等級提升後才開始掉 Implement。"
+      },
+      {
+       "ko": "드롭 레벨은 위기 등급이 정합니다. 낮은 등급에서 맞춘 세트는 40·60·70에서 통째로 다시 맞춰야 하므로, 깰 수 있는 가장 높은 등급에서 파밍하세요.",
+       "en": "Crisis Level decides drop level. A set built at a low tier has to be redone entirely at 40, 60 and 70, so farm at the highest level you can clear.",
+       "zh-Hant": "掉落等級由危機等級決定。低等級凑出的套裝到 40、60、70 都要整套重刷，請在能通關的最高等級刷。"
+      },
+      {
+       "ko": "사건 회고는 주 3회·활력 60입니다. 주력 4인이 메서드 9→10에서 쓰는 보스 재료를 먼저 확인하고, 그 사건 회고에 3회를 몰아주세요.",
+       "en": "Case Review pays three times a week at 60 Vitality a run. Check which boss material your main four need at Method 9 to 10 first, then put all three claims into that Case Review.",
+       "zh-Hant": "案件回顧每週 3 次、每場 60 活力。先確認主力四人 Method 9→10 需要的首領素材，再把 3 次全投在對應的案件回顧。"
+      }
+     ]
+    },
+    {
+     "type": "note",
+     "text": {
+      "ko": "이 글은 2026-12-16 확인 기준 1.0 데이터입니다. 내성·테너시티·스턴 게이지 수치는 커뮤니티 DB(CBT2 관측)를 따랐고, 1.0 인게임 적 정보 화면의 표시가 항상 우선입니다.",
+      "en": "This guide reflects 1.0 data checked on 2026-12-16. Resistances, Tenacity and Stun gauge figures follow community databases observed in CBT2; the in-game enemy info screen always wins.",
+      "zh-Hant": "本文以 2026-12-16 確認的 1.0 資料為準。抗性、韌性與暈眩條數值取自社群資料庫（CBT2 觀察），遊戲內敵人資訊畫面永遠優先。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "no-weakness",
+   "title": {
+    "ko": "약점 속성이 없는 게임 — 대신 '40% 내성'을 피합니다",
+    "en": "A game with no weak attribute: avoid the 40% resistance instead",
+    "zh-Hant": "沒有弱點屬性的遊戲：改為避開 40% 抗性"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": {
+      "ko": "'물>불>풀' 같은 상성표가 없으니 '이 보스의 약점은 무엇인가'라는 질문 자체가 없습니다. 대신 모든 적이 일곱 속성에 10% 내성을 기본으로 깔고, 보스는 그중 한 속성만 40%까지 올립니다. 그래서 보스전 준비는 약점을 찍는 일이 아니라, 내 주력 딜러의 속성이 그 보스의 40% 줄에 걸리는지 확인하는 일입니다.",
+      "en": "With no rock-paper-scissors chart there is no such question as which attribute a boss is weak to. Instead every enemy carries a 10% base resistance across all seven attributes and a boss lifts just one of them to 40%. Preparation is therefore not about finding a weakness but about checking whether your carry's attribute sits on that boss's 40% line.",
+      "zh-Hant": "沒有「水剋火」那樣的相剋表，也就不存在「這首領的弱點是什麼」這個問題。取而代之的是所有敵人對七種屬性都有 10% 基礎抗性，首領只把其中一種拉到 40%。因此準備重點不是找弱點，而是確認主輸出的屬性有沒有踩在那條 40% 線上。"
+     }
+    },
+    {
+     "type": "table",
+     "head": [
+      {"ko": "내성", "en": "Resistance", "zh-Hant": "抗性"},
+      {"ko": "들어가는 피해", "en": "Damage that lands", "zh-Hant": "實際傷害"},
+      {"ko": "실전 판단", "en": "What to do", "zh-Hant": "實戰判斷"}
+     ],
+     "rows": [
+      [
+       {"ko": "40% — 그 보스가 올린 한 속성", "en": "40%: the one attribute a boss has raised", "zh-Hant": "40%：該首領拉高的那一種"},
+       {"ko": "원시 피해의 60%", "en": "60% of raw damage", "zh-Hant": "原始傷害的 60%"},
+       {"ko": "그 속성을 주력으로 데려가지 않습니다. 딜러를 바꾸는 편이 장비 한 단계보다 큽니다.", "en": "Do not bring that attribute as your carry; swapping the carry beats a gear step.", "zh-Hant": "不要把該屬性當主輸出，換角色比升一階裝備更有效。"}
+      ],
+      [
+       {"ko": "10% — 나머지 여섯 속성(바닥값)", "en": "10%: the other six attributes at the floor", "zh-Hant": "10%：其餘六種（基礎值）"},
+       {"ko": "원시 피해의 90%", "en": "90% of raw damage", "zh-Hant": "原始傷害的 90%"},
+       {"ko": "어느 속성이든 무난합니다. 파티 시너지와 역할을 먼저 봅니다.", "en": "Any of them is fine; pick by party synergy and role instead.", "zh-Hant": "任何一種都行，優先看隊伍協同與定位。"}
+      ],
+      [
+       {"ko": "30% — 예외값(야성의 집행자 연소)", "en": "30%: the exception (Savage Enforcer, Ignis)", "zh-Hant": "30%：例外值（野性執行者，燃燒）"},
+       {"ko": "40%보다는 덜 깎이지만 여전히 손해", "en": "Less punishing than 40% but still a loss", "zh-Hant": "比 40% 輕，但仍是損失"},
+       {"ko": "보스 표준(40%)보다 낮은 예외값입니다. 연소 주력이면 그래도 다른 속성이 낫습니다.", "en": "An exception below the 40% boss standard; an Ignis carry is still better swapped out.", "zh-Hant": "低於首領標準（40%）的例外值，若主輸出是燃燒，換屬性仍較好。"}
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": {
+      "ko": "이 구조 덕분에 팀을 짜는 순서가 정해집니다. 먼저 그 보스의 40% 속성을 확인하고, 그 속성을 쓰지 않는 주력 딜러를 고른 뒤, 나머지 두 칸을 역할(브레이커·서포터·생존)로 채웁니다. 40% 내성 보스는 신데렐라(연소)·렉스(전격)·불량아 3인방(전격)·매니저&감독관(전격·연소)·무혼 경(정화)·훈장 기사(정화)·골목 대장 쿼터백(연소)·피맺힌 콘도르(응결)·붉은 거미(방사)·탐식자 글러튼(전격)·삶과 죽음(정화)입니다.",
+      "en": "That structure sets the order of team building: check the boss's 40% attribute, pick a carry that does not use it, then fill the other two slots by role (Breaker, support, sustain). The 40% bosses are Cinderella (Ignis), Rex (Fulmen), the Unruly Trio (Fulmen), Manager and Supervisor (Fulmen and Ignis), Soulless Lord (Alba), Medallion Knight (Alba), Street Tyrant Quarterback (Ignis), Bloodweeper Vulture (Glacies), Redback Spider (Radiatio), the Devourer Glutton (Fulmen) and Vita et Mors (Alba).",
+      "zh-Hant": "這個結構也決定了組隊順序：先確認首領的 40% 屬性，選一位不使用該屬性的主輸出，再用定位（破防、輔助、生存）補滿另外兩格。40% 抗性的首領為灰姑娘（燃燒）、Rex（電擊）、不良三人組（電擊）、經理與主管（電擊・燃燒）、無魂爵（淨化）、勳章騎士（淨化）、街頭霸王・四分衛（燃燒）、血淚禿鷹（凝結）、紅蜘蛛（放射）、吞噬者 Glutton（電擊）、生與死（淨化）。"
+     }
+    },
+    {
+     "type": "note",
+     "text": {
+      "ko": "수치는 CBT2 클라이언트 관측값(커뮤니티 DB)입니다. 1.0에서 조정됐다면 인게임 적 정보 화면의 내성 표시를 따르세요.",
+      "en": "Figures come from CBT2 client observations collected by community databases. If 1.0 adjusted them, follow the resistance shown on the in-game enemy info screen.",
+      "zh-Hant": "數值為 CBT2 客戶端觀察（社群資料庫）。若 1.0 有調整，請以遊戲內敵人資訊畫面的抗性顯示為準。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "boss-twelve",
+   "title": {
+    "ko": "보스 12종 — 내성·테너시티와 읽어야 할 신호",
+    "en": "The twelve bosses: resistance, Tenacity and the signal to read",
+    "zh-Hant": "12 名首領：抗性、韌性與該讀的訊號"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": {
+      "ko": "표의 '패턴과 신호'는 그 보스에서 실제로 갈리는 한 가지입니다. 노랑은 패링, 빨강은 회피, 파랑은 더 강한 공격으로 끊기 — 세 신호를 나눠 쓰는 규칙은 보스가 바뀌어도 같고, 보스마다 달라지는 것은 신호가 뜨는 타이밍과 테너시티입니다.",
+      "en": "The pattern column lists the one thing that actually differs per boss. Yellow means parry, red means dodge, blue means interrupt with a stronger attack; that rule never changes, while the timing of the flash and the Tenacity rating do.",
+      "zh-Hant": "「招式與訊號」一欄寫的是該首領真正不同的一點。黃光招架、紅光閃避、藍光用更強攻擊打斷——這條規則不變，會變的是訊號出現的時機與韌性。"
+     }
+    },
+    {
+     "type": "table",
+     "head": [
+      {"ko": "보스", "en": "Boss", "zh-Hant": "首領"},
+      {"ko": "40% 내성 · 테너시티", "en": "40% resist and Tenacity", "zh-Hant": "40% 抗性・韌性"},
+      {"ko": "패턴과 신호", "en": "Pattern and signal", "zh-Hant": "招式與訊號"},
+      {"ko": "대응", "en": "Answer", "zh-Hant": "應對"},
+      {"ko": "만나는 곳", "en": "Where", "zh-Hant": "出現場所"}
+     ],
+     "rows": [
+      [
+       {"ko": "삶과 죽음 (Vita et Mors)", "en": "Vita et Mors", "zh-Hant": "生與死"},
+       {"ko": "정화 · 높음(끊기 불가)", "en": "Alba; high, unbreakable", "zh-Hant": "淨化・高（無法打斷）"},
+       {"ko": "두 형체가 HP 한 줄을 공유하고, 한쪽은 근접으로 바닥을 쓸고 다른 쪽은 원거리에서 쏩니다. 두 공격이 겹치는 순간이 유일한 위험 구간입니다.", "en": "Two bodies share one HP bar: one sweeps the floor in melee, the other fires from range. The only dangerous window is when both attacks overlap.", "zh-Hant": "兩個形體共用一條 HP 條，一個近戰掃地、一個遠程射擊。唯一危險的區間是兩者攻擊重疊時。"},
+       {"ko": "패링과 회피만 깔끔하게. 브레이커를 넣을 이유가 없고(게이지 4,000·7회), 사실상 패링 교습장입니다.", "en": "Clean parry and dodge only; there is no reason for a Breaker (4,000 gauge, 7 staggers). This is effectively the parry tutorial.", "zh-Hant": "只求乾淨的招架與閃避；沒有帶破防的理由（暈眩條 4,000・7 次），本質是招架教學。"},
+       {"ko": "프롤로그 · 사건 회고 「영원과 찰나」", "en": "Prologue; Case Review: The Eternal and the Ephemeral", "zh-Hant": "序幕、案件回顧「永恆與剎那」"}
+      ],
+      [
+       {"ko": "「신데렐라」(애슐리)", "en": "Cinderella (Ashley)", "zh-Hant": "「灰姑娘」（Ashley）"},
+       {"ko": "연소 · 보통", "en": "Ignis; standard", "zh-Hant": "燃燒・普通"},
+       {"ko": "1페이즈는 백마 두 마리가 끄는 호박 마차가 전장을 가로지릅니다. 2페이즈는 불의 검 연타와 기총을 번갈아 씁니다.", "en": "Phase one charges a pumpkin carriage pulled by two white horses across the arena; phase two alternates a burning sword combo with a machine gun.", "zh-Hant": "第一階段是白馬南瓜馬車橫越場地；第二階段火焰長劍連擊與機槍交替。"},
+       {"ko": "마차는 진로에서 옆으로 비키고, 검 구간에는 붙어 다단 패링, 총을 들면 옆으로 움직여 사선을 벗어납니다.", "en": "Step sideways out of the carriage lane, close in to parry the sword combo, and strafe out of the line of fire when the gun comes up.", "zh-Hant": "馬車來時橫向離開路線，長劍時貼身多段招架，舉槍時橫移離開火線。"},
+       {"ko": "스토리 · 사건 회고 「이별과 재」", "en": "Story; Case Review: Farewells and Cinders", "zh-Hant": "主線、案件回顧「離別與灰燼」"}
+      ],
+      [
+       {"ko": "렉스·감독관", "en": "Rex, the Superintendent", "zh-Hant": "Rex・督察"},
+       {"ko": "전격 · 보통", "en": "Fulmen; standard", "zh-Hant": "電擊・普通"},
+       {"ko": "곤봉 연타가 빠르게 이어지고 경찰견 두 마리가 옆에서 압박합니다. 연타가 곧 스턴 공급원입니다.", "en": "Baton flurries come fast with two police dogs pressuring from the side; the flurry itself is your Stun supply.", "zh-Hant": "警棍連擊很快，兩隻警犬在側邊施壓；那串連擊本身就是暈眩來源。"},
+       {"ko": "뒤로 물러나지 말고 자리를 지키며 연타 전체를 패링하고, 패링 카운터까지 넣습니다.", "en": "Hold your ground instead of backing off, parry the whole chain, then add Parry Counters.", "zh-Hant": "不要後退，站穩把整串接下來，再補招架反擊。"},
+       {"ko": "스토리 결투 · 게이트 「감독」", "en": "Story duel; Superintendence gauntlet", "zh-Hant": "主線決鬥、關卡「督察」"}
+      ],
+      [
+       {"ko": "불량아 3인방 (알렉스·보보·카이사르)", "en": "The Unruly Trio (Alex, Bobo, Caesar)", "zh-Hant": "不良三人組（Alex、Bobo、Caesar）"},
+       {"ko": "전격 · 낮음", "en": "Fulmen; low", "zh-Hant": "電擊・低"},
+       {"ko": "공유 보스 바 아래에 각자 HP 바가 따로 있고, 셋이 사방에서 들어옵니다.", "en": "Each has its own HP bar under the shared boss bar and all three close in from different sides.", "zh-Hant": "共用首領條下三人各有 HP 條，三人從不同方向逼近。"},
+       {"ko": "신시아 2세 같은 군중 제어로 셋을 한 점에 모은 뒤 범위 끊기로 한꺼번에 스턴. 셋 다 화면 안에 두는 것이 생존 규칙입니다.", "en": "Group them with crowd control such as Cynthia II, then break all three with AoE. Keeping all three on screen is the survival rule.", "zh-Hant": "用 Cynthia II 之類控場把三人聚到一點，再以範圍削韌一次打暈。把三人留在畫面內是生存守則。"},
+       {"ko": "스토리 · 게이트 「반란」", "en": "Story; Rebels' Turmoil gauntlet", "zh-Hant": "主線、關卡「叛亂」"}
+      ],
+      [
+       {"ko": "매니저 & 감독관", "en": "Manager and Supervisor", "zh-Hant": "經理與主管"},
+       {"ko": "전격 + 연소 · 보통", "en": "Fulmen and Ignis; standard", "zh-Hant": "電擊＋燃燒・普通"},
+       {"ko": "2인 보스인데 내성이 전격과 연소로 갈라져 있어, 어떤 단일 속성 주력이든 한 명에게 손해입니다. 무거운 기술의 준비 동작이 깁니다.", "en": "A paired fight with resistances split between Fulmen and Ignis, so any single-attribute carry loses to one of them. Heavy moves have long wind-ups.", "zh-Hant": "雙首領且抗性分為電擊與燃燒，任何單一屬性主輸出都會對其中一人吃虧。重招準備動作很長。"},
+       {"ko": "가장자리를 돌며 둘 사이에 서지 않기. 응결(벤담·그라티아)이나 중력(탐정)이면 두 내성을 다 피하고, 한 명이 준비할 때 다른 쪽을 칩니다.", "en": "Circle the edge and never stand between them. Glacies (Bentham, Gratia) or Gravitas (the Detective) dodges both resistances; punish the other one during a wind-up.", "zh-Hant": "沿邊緣繞行、不站在兩人之間。凝結（Bentham、Gratia）或重力（偵探）可同時避開兩種抗性，趁一人準備時打另一人。"},
+       {"ko": "스토리 기계실", "en": "Story, machinery hall", "zh-Hant": "主線機械廳"}
+      ],
+      [
+       {"ko": "무혼 경 (Soulless Lord)", "en": "Soulless Lord", "zh-Hant": "無魂爵"},
+       {"ko": "정화 · 보통", "en": "Alba; standard", "zh-Hant": "淨化・普通"},
+       {"ko": "속이 빈 거대 석상. 내려찍기 준비 동작이 길게 늘어져 일찍 패링하면 그대로 맞고, 2페이즈에서 빙의된 형태로 바뀝니다.", "en": "A giant hollow statue: the overhead slam has a long delayed wind-up that punishes an early parry, and phase two shifts into a possessed form.", "zh-Hant": "中空巨大石像。下砸準備動作刻意拉長，提早招架就會吃招；第二階段轉為附身形態。"},
+       {"ko": "손이 땅에 닿기 직전 노랑 신호에 맞춰 패링. 전격·연소 딜러가 답입니다.", "en": "Press on the yellow flash just before the hand lands; a Fulmen or Ignis carry is the answer.", "zh-Hant": "等手快觸地前的黃光再按；答案是電擊或燃燒主輸出。"},
+       {"ko": "스토리 · 사고 실험 10번 상단", "en": "Story; Thought Experiment room 10 top", "zh-Hant": "主線、思想實驗第 10 間上半"}
+      ],
+      [
+       {"ko": "훈장 기사 (Medallion Knight)", "en": "Medallion Knight", "zh-Hant": "勳章騎士"},
+       {"ko": "정화 · 보통", "en": "Alba; standard", "zh-Hant": "淨化・普通"},
+       {"ko": "광장의 기마 보스. 긴 돌진으로 거리를 벌리고, 베타 영상에는 1분 30초 제한이 찍혀 있었습니다.", "en": "A mounted boss in the plaza that opens distance with long charges; beta footage showed a 90-second timer.", "zh-Hant": "廣場上的騎乘首領，用長距離衝刺拉開距離；封測影片顯示 90 秒限制。"},
+       {"ko": "돌진을 흘리고 방향을 못 잡는 후딜레이에 붙어 지속 딜. 한 방 버스트가 아니라 스턴-처형 사이클 유지가 핵심입니다.", "en": "Slip the charges and punish the recovery with sustained damage; this is not a burst race, and keeping the stun-to-Execution cycle alive is the point.", "zh-Hant": "閃過衝刺，在無法轉向的硬直期持續輸出；不是爆發競速，維持暈眩—處刑循環才是關鍵。"},
+       {"ko": "스토리 광장 · 게이트 「기사의 창」", "en": "Story plaza; Knightly Joust gauntlet", "zh-Hant": "主線廣場、關卡「騎士長槍」"}
+      ],
+      [
+       {"ko": "골목 대장·쿼터백", "en": "Street Tyrant Quarterback", "zh-Hant": "街頭霸王・四分衛"},
+       {"ko": "연소 · 보통", "en": "Ignis; standard", "zh-Hant": "燃燒・普通"},
+       {"ko": "긴 돌진 하나에 공격이 실려 있습니다. 돌진을 흘리면 다음 수가 없습니다.", "en": "Almost everything rides on one long dash; slip it and the boss has little follow-up.", "zh-Hant": "攻擊幾乎都掛在一次長衝刺上，閃過之後就沒什麼後手。"},
+       {"ko": "돌진을 흘리고 후딜레이에 붙어서 때립니다.", "en": "Slip the dash and punish the recovery.", "zh-Hant": "閃過衝刺，趁硬直輸出。"},
+       {"ko": "스토리 정예", "en": "Story elite", "zh-Hant": "主線精英"}
+      ],
+      [
+       {"ko": "피맺힌 콘도르 (Bloodweeper Vulture)", "en": "Bloodweeper Vulture", "zh-Hant": "血淚禿鷹"},
+       {"ko": "응결 · 높음", "en": "Glacies; high", "zh-Hant": "凝結・高"},
+       {"ko": "패링을 잘해도 스턴 게이지가 거의 차지 않고, 끊기 저항 페이즈에서는 더 안 찹니다.", "en": "Even clean parries barely move the gauge, and interruption-resist phases move it less.", "zh-Hant": "即使招架精準暈眩條也幾乎不動，打斷抗性階段更不動。"},
+       {"ko": "브레이커를 빼고 그 자리를 서포터·생존으로 바꿔 버프와 순수 피해로 밀어붙입니다.", "en": "Drop the Breaker for a support or sustain slot and push with buffs and raw damage.", "zh-Hant": "換掉破防，改成輔助或生存位，用增益與純傷害推進。"},
+       {"ko": "스토리 정예", "en": "Story elite", "zh-Hant": "主線精英"}
+      ],
+      [
+       {"ko": "붉은 거미 (Redback Spider)", "en": "Redback Spider", "zh-Hant": "紅蜘蛛"},
+       {"ko": "방사 · 낮음", "en": "Radiatio; low", "zh-Hant": "放射・低"},
+       {"ko": "패링만으로도 게이지가 빨리 차는데, 보안부 대장이라 주변을 정리하며 들어옵니다.", "en": "Parries alone move the gauge fast, and as Security Captain it brings adds to clear first.", "zh-Hant": "光靠招架暈眩條就漲得快；身為保安隊長，會帶著雜兵進場。"},
+       {"ko": "브레이커를 붙여 스턴을 고정하고, 스턴 중 몇 대 더 때려 취약 배율을 올린 뒤 처형합니다.", "en": "Add a Breaker to stun-lock, extend the stun for Vulnerability, then commit the Execution.", "zh-Hant": "帶破防鎖暈，暈眩中多打幾下提高易傷倍率後再處刑。"},
+       {"ko": "스토리 정예", "en": "Story elite", "zh-Hant": "主線精英"}
+      ],
+      [
+       {"ko": "탐식자 「글러튼」(Glutton)", "en": "The Devourer Glutton", "zh-Hant": "吞噬者 Glutton"},
+       {"ko": "전격 · 보스급 8,000(14회)", "en": "Fulmen; boss-sized 8,000 (14 staggers)", "zh-Hant": "電擊・首領級 8,000（14 次）"},
+       {"ko": "정예로 분류되지만 스턴 게이지가 보스급입니다. 오래 끌면 그만큼 얻어맞습니다.", "en": "Classed as an elite but carrying a boss-sized gauge: the longer it runs, the more you eat.", "zh-Hant": "分類為精英，暈眩條卻是首領級；拖越久挨打越多。"},
+       {"ko": "브레이커를 반드시 붙여 14회 경직을 빨리 채웁니다. 임플리먼트 해금 관문이니 여기서 막히면 파밍이 시작되지 않습니다.", "en": "Bring a Breaker and fill the 14 staggers fast; this is the gate to Implements, so being stuck here stops your farming entirely.", "zh-Hant": "務必帶破防，快速填滿 14 次。這是 Implement 的開關，卡在這裡就等於無法開始刷裝。"},
+       {"ko": "정신 돌파 I · 게이트 「늑대왕의 사냥」", "en": "Mental Breakthrough I; Wolf King's Hunt gauntlet", "zh-Hant": "精神突破 I、關卡「狼王之獵」"}
+      ],
+      [
+       {"ko": "야성의 집행자 (Savage Enforcer)", "en": "Savage Enforcer", "zh-Hant": "野性執行者"},
+       {"ko": "연소 30% · 아주 낮음(한 번에 깨짐)", "en": "Ignis 30%; very low, one stagger", "zh-Hant": "燃燒 30%・極低（一次即破）"},
+       {"ko": "칼을 휘두르기 전 준비 동작이 있고, 첫 패링에 게이지가 한 번에 터집니다.", "en": "It winds up before swinging, and the first parry breaks the gauge outright.", "zh-Hant": "揮刀前有準備動作，第一次招架就把暈眩條打爆。"},
+       {"ko": "미리 거리를 벌렸다가 준비 동작에 맞춰 붙어 패링. 첫 패링을 놓치면 대부분의 이득을 잃습니다.", "en": "Make space first, then step in and parry on the wind-up; missing the first parry throws away most of the value.", "zh-Hant": "先拉開距離，再配合準備動作貼上招架；漏掉第一次招架就等於丟掉大半收益。"},
+       {"ko": "골목·부둣가 · 사고 실험 4번", "en": "Alleys and docks; Thought Experiment room 4", "zh-Hant": "巷弄與碼頭、思想實驗第 4 間"}
+      ]
+     ]
+    },
+    {
+     "type": "note",
+     "text": {
+      "ko": "한국어 보스 이름은 클라이언트 표기가 아니라 커뮤니티 번역을 따랐습니다(삶과 죽음, 무혼 경 등). 영어 이름을 함께 확인하세요. 내성·테너시티·게이지는 CBT2 관측값입니다.",
+      "en": "Korean boss names follow community translations rather than the client (Vita et Mors is often rendered as Life and Death), so check the English names too. Resistances, Tenacity and gauges are CBT2 observations.",
+      "zh-Hant": "韓文首領名稱採用社群翻譯而非客戶端顯示（生與死、無魂爵等），請一併對照英文名。抗性、韌性與暈眩條為 CBT2 觀察值。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gate-eight",
+   "title": {
+    "ko": "게이트 8종 — 무엇이 나오고, 어떤 팀으로 깨나",
+    "en": "All eight gauntlets: what drops and which team clears it",
+    "zh-Hant": "8 個關卡：掉落什麼、用哪支隊伍通關"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": {
+      "ko": "게이트는 어젠다의 「임플리먼트 정비(Implement Overhaul)」에 모여 있고, 판당 활력 30에 세트 두 종이 섞여 나옵니다. 같은 세트를 두 번 노리면 한 판은 반드시 다른 세트가 나오므로, '이 게이트만 돌면 이 세트 하나는 확정'이라고 생각하는 편이 맞습니다. 아래 팀 칸은 그 게이트 보스의 40% 속성을 피하는 것을 전제로 적었습니다.",
+      "en": "The gauntlets sit under Implement Overhaul in the Agenda, cost 30 Vitality a run and mix two sets. Chasing one set means every other run feeds the other set, so treat a gauntlet as a guarantee for one set, not both. The team notes below assume you dodge that gauntlet boss's 40% attribute.",
+      "zh-Hant": "關卡集中在議程的「Implement 整備」，每場 30 活力、混掉兩種套裝。要刷同一套時，每隔一場必定掉另一套，所以把關卡看成「保證其中一套」比較實際。下方組隊欄以避開該關卡首領的 40% 屬性為前提。"
+     }
+    },
+    {
+     "type": "table",
+     "head": [
+      {"ko": "게이트", "en": "Gauntlet", "zh-Hant": "關卡"},
+      {"ko": "보스 · 40% 내성", "en": "Boss and 40% resist", "zh-Hant": "首領・40% 抗性"},
+      {"ko": "드롭 세트 2종", "en": "Two sets that drop", "zh-Hant": "掉落套裝（兩套）"},
+      {"ko": "클리어 요령", "en": "How to clear it", "zh-Hant": "通關要點"}
+     ],
+     "rows": [
+      [
+       {"ko": "늑대왕의 사냥", "en": "Wolf King's Hunt", "zh-Hant": "狼王之獵"},
+       {"ko": "탐식자 「글러튼」 · 전격", "en": "The Devourer Glutton · Fulmen", "zh-Hant": "吞噬者 Glutton・電擊"},
+       {"ko": "엠버스 앤 플레임 · 코그스 오브 더 시티", "en": "Embers and Flame; Cogs of the City", "zh-Hant": "Embers and Flame、Cogs of the City"},
+       {"ko": "임플리먼트를 여는 첫 게이트입니다. 브레이커 1·딜러 2·서포터 1로 가고 전격(렉스·로른) 주력은 피하세요. 8,000 게이지를 14회 경직으로 깨야 해서 브레이커가 없으면 판이 길어집니다.", "en": "The first gate that unlocks Implements. Bring one Breaker, two damage dealers and a support, and avoid a Fulmen carry (Rex, Lorin); the 8,000 gauge needs 14 staggers, so without a Breaker the run drags.", "zh-Hant": "開啟 Implement 的第一個關卡。帶 1 破防、2 輸出、1 輔助，避開電擊主輸出（Rex、Lorin）；8,000 暈眩條要 14 次，沒破防會拖很久。"}
+      ],
+      [
+       {"ko": "감독", "en": "Superintendence", "zh-Hant": "督察"},
+       {"ko": "렉스·감독관 · 전격", "en": "Rex, the Superintendent · Fulmen", "zh-Hant": "Rex・督察・電擊"},
+       {"ko": "헤이 잭 · 사냥꾼과 사냥감", "en": "Hey, Jack; The Hunter and the Hunted", "zh-Hant": "Hey, Jack、The Hunter and the Hunted"},
+       {"ko": "곤봉 연타를 끝까지 패링해 스턴을 채우는 판입니다. 물러나면 연타가 끊겨 게이지가 안 차니 자리를 지키세요. 패링 카운터를 아끼지 않습니다.", "en": "A run where you parry the whole baton flurry to build Stun; backing off breaks the chain and the gauge stalls, so hold ground and spend Parry Counters freely.", "zh-Hant": "靠把警棍連擊完整招架來累積暈眩；後退會斷連擊、暈眩條不漲，請站穩並大方使用招架反擊。"}
+      ],
+      [
+       {"ko": "반란", "en": "Rebels' Turmoil", "zh-Hant": "叛亂"},
+       {"ko": "불량아 3인방 · 전격", "en": "The Unruly Trio · Fulmen", "zh-Hant": "不良三人組・電擊"},
+       {"ko": "투 서브 앤 프로텍트 · 엘리티즘", "en": "To Serve and Protect; Elitism", "zh-Hant": "To Serve and Protect、Elitism"},
+       {"ko": "몰이 담당(신시아 2세)으로 셋을 모아 범위 끊기를 넣습니다. 테너시티가 낮아 한 번에 스턴이 오고, 공명 딜러 세트인 투 서브 앤 프로텍트를 노린다면 이 게이트가 정답입니다.", "en": "Group all three with a gatherer such as Cynthia II and break with AoE; low Tenacity means one sweep stuns them, and this is the gauntlet for the resonance carry set To Serve and Protect.", "zh-Hant": "用聚怪（Cynthia II）把三人集中再放範圍削韌；韌性低能一次暈住，若要共鳴輸出套裝 To Serve and Protect，就是這個關卡。"}
+      ],
+      [
+       {"ko": "돌비 포격", "en": "Stonefall Artillery", "zh-Hant": "落石砲擊"},
+       {"ko": "무기 밀수꾼 「구리 손가락」 · 부식", "en": "Arms Smuggler Copper Finger · Ferrugo", "zh-Hant": "武器走私者「銅指」・腐蝕"},
+       {"ko": "퀸즈 디바인 라이트 · 일루전 오브 라이프", "en": "Queen's Divine Right; Illusion of Life", "zh-Hant": "Queen's Divine Right、Illusion of Life"},
+       {"ko": "부식 주력(모르가네 등)은 피해가 60%만 들어갑니다. 일루전 오브 라이프는 벤담·알프의 공명 딜러 세트라, 그 둘을 키울 때 이 게이트를 돕니다.", "en": "A Ferrugo carry such as Morgane lands only 60% damage. Illusion of Life is the resonance carry set for Bentham and Alf, so this is the gauntlet to run when building them.", "zh-Hant": "腐蝕主輸出（Morgane 等）只吃 60% 傷害。Illusion of Life 是 Bentham、Alf 的共鳴輸出套裝，養這兩位時就刷這裡。"}
+      ],
+      [
+       {"ko": "외부 도전", "en": "Foreign Challenge", "zh-Hant": "外部挑戰"},
+       {"ko": "장검 전문가 · 부식", "en": "Longblade Specialist · Ferrugo", "zh-Hant": "長劍專家・腐蝕"},
+       {"ko": "시티 그라임 얼라이언스 · 리테이너스 코드", "en": "City Grime Alliance; Retainer's Code", "zh-Hant": "City Grime Alliance、Retainer's Code"},
+       {"ko": "장검 전문가는 긴 베기와 찌르기를 섞습니다. 베기는 패링, 찌르기는 회피로 나눠 받고 한 동작에 스태미나를 다 쓰지 않습니다. 부식 내성이라 모르가네 주력은 피하세요.", "en": "The specialist mixes long slashes and thrusts: parry the slashes, dodge the thrusts, and never spend all your Stamina on one answer. With Ferrugo resistance, keep a Morgane carry out.", "zh-Hant": "長劍專家混合長斬與突刺：斬擊招架、突刺閃避，別在一個動作裡用光耐力。抗腐蝕，避免 Morgane 主輸出。"}
+      ],
+      [
+       {"ko": "기사의 창", "en": "Knightly Joust", "zh-Hant": "騎士長槍"},
+       {"ko": "훈장 기사 · 정화", "en": "Medallion Knight · Alba", "zh-Hant": "勳章騎士・淨化"},
+       {"ko": "더 프리-아전트 라이트 · 히포크라틱 오스", "en": "The Pre-Argent Light; Hippocratic Oath", "zh-Hant": "The Pre-Argent Light、Hippocratic Oath"},
+       {"ko": "베타 영상 기준 90초 제한이 있는 구간이라 버스트보다 지속 딜 팀이 맞습니다. 여기서 나오는 두 세트는 서포터용인데, 궁극 충전 효율 125%를 맞출 수 있는 캐릭터에게만 4세트 효과가 켜집니다.", "en": "Beta footage shows a 90-second timer here, so a sustained-damage team beats a burst one. Both sets are support gear, and their four-piece bonus only switches on for a character who can reach 125% Ultimate Charge Efficiency.", "zh-Hant": "封測影片顯示 90 秒限制，持續輸出隊比爆發隊合適。此處兩套皆為輔助裝備，四件效果只對能達到終極充能效率 125% 的角色生效。"}
+      ],
+      [
+       {"ko": "가는 등불", "en": "Fleeting Lamplight", "zh-Hant": "流動燈火"},
+       {"ko": "고속도로 약탈자 「아비우스」 · 연소", "en": "Highway Raider Avius · Ignis", "zh-Hant": "公路掠奪者 Avius・燃燒"},
+       {"ko": "센추리스 오브 위즈덤 · 세앙스 위스퍼스", "en": "Centuries of Wisdom; Séance Whispers", "zh-Hant": "Centuries of Wisdom、Séance Whispers"},
+       {"ko": "연소 주력(신데렐라·붉은 장미)은 손해입니다. 약탈자 계열은 붉은 신호 회피가 잦아 스태미나를 회피에 남겨 두고, 세앙스 위스퍼스는 공명 팀 서포터용입니다.", "en": "An Ignis carry such as Cinderella or Red Rose loses damage here. Raiders throw frequent red signals, so keep Stamina for dodges, and Séance Whispers is support gear for resonance teams.", "zh-Hant": "燃燒主輸出（灰姑娘、紅薔薇）吃虧。掠奪者常出紅光，請把耐力留給閃避；Séance Whispers 是共鳴隊的輔助裝備。"}
+      ],
+      [
+       {"ko": "도망자의 계략", "en": "The Fugitive's Ploy", "zh-Hant": "逃亡者的計謀"},
+       {"ko": "외국인 중범 「테일브레이크」 · 부식", "en": "Foreign Felon Tailbreak · Ferrugo", "zh-Hant": "外籍重犯 Tailbreak・腐蝕"},
+       {"ko": "플로라 앤 페이트 · 본 위드 어 실버 스푼", "en": "Flora and Fate; Born With a Silver Spoon", "zh-Hant": "Flora and Fate、Born With a Silver Spoon"},
+       {"ko": "범용 서포터 세트인 본 위드 어 실버 스푼이 나오는 게이트라 서포터를 키울 때 가장 자주 돌게 됩니다. 부식 내성이므로 모르가네는 피하고, 같은 팀 버프는 겹치지 않으니 팀원끼리 같은 세트를 겹쳐 입히지 않습니다.", "en": "This is the gauntlet for Born With a Silver Spoon, the general support set, so it becomes your most-run gate while raising supports. Ferrugo resistance rules out Morgane, and identical team buffs do not stack, so never dress two members in the same set.", "zh-Hant": "這裡掉落通用輔助套裝 Born With a Silver Spoon，養輔助時最常來。抗腐蝕所以別用 Morgane；相同全隊增益不疊加，隊員不要穿同一套。"}
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": {
+      "ko": "게이트를 고르는 기준은 결국 '지금 키우는 캐릭터가 어느 세트를 쓰는가'입니다. 치명타 딜러(탐정·신데렐라·코델리아)는 엠버스 앤 플레임, 공명 딜러(Rex)는 투 서브 앤 프로텍트, 대안 공명 딜러(벤담·알프)는 일루전 오브 라이프, 브레이커(틴슬리·덜커덩 팀장·로른)는 코그스 오브 더 시티, 서포터는 도망자의 계략·기사의 창 쪽입니다.",
+      "en": "The rule for picking a gauntlet is simply which set the character you are building wears: crit carries (the Detective, Cinderella, Cordelia) want Embers and Flame, the resonance carry Rex wants To Serve and Protect, the alternative resonance carries Bentham and Alf want Illusion of Life, Breakers (Tinsley, Captain Kaboom, Lorin) want Cogs of the City, and supports come from The Fugitive's Ploy and Knightly Joust.",
+      "zh-Hant": "選關卡的標準就是「現在養的角色穿哪套」：暴擊輸出（偵探、灰姑娘、Cordelia）要 Embers and Flame，共鳴輸出 Rex 要 To Serve and Protect，替代共鳴輸出 Bentham、Alf 要 Illusion of Life，破防（Tinsley、Captain Kaboom、Lorin）要 Cogs of the City，輔助則來自逃亡者的計謀與騎士長槍。"
+     }
+    },
+    {
+     "type": "note",
+     "text": {
+      "ko": "게이트 활력 비용은 1.0 인게임 표기 기준 30입니다. 출시 전 자료에 40으로 적힌 곳이 있어 패치 전 값으로 보이며, 입장 화면의 표시가 우선입니다.",
+      "en": "The gauntlet cost is 30 Vitality on the 1.0 in-game display. Some pre-launch material lists 40, which reads as a pre-patch value; the entry screen wins.",
+      "zh-Hant": "關卡消耗依 1.0 遊戲內標示為 30 活力。上市前資料有寫 40 的，應為改版前數值，以進場畫面為準。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gate-farming",
+   "title": {
+    "ko": "게이트 도는 순서 — 무엇부터 맞추나",
+    "en": "Gauntlet farming order: what to build first",
+    "zh-Hant": "關卡刷取順序：先凑什麼"
+   },
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      {"ko": "순서", "en": "Order", "zh-Hant": "順序"},
+      {"ko": "할 일", "en": "What to do", "zh-Hant": "要做的事"},
+      {"ko": "이유", "en": "Why", "zh-Hant": "理由"}
+     ],
+     "rows": [
+      [
+       {"ko": "1", "en": "1", "zh-Hant": "1"},
+       {"ko": "게이트를 열고, 주력 딜러가 쓸 세트가 나오는 게이트만 돌기", "en": "Unlock the gauntlets and run only those that carry your carry's set", "zh-Hant": "開啟關卡後，只刷會掉主輸出套裝的關卡"},
+       {"ko": "한 판에 두 세트가 섞여 나오므로 목표가 아닌 세트는 버려집니다. 활력 30이 매 판 사라지는 셈입니다.", "en": "Two sets drop per run, so the non-target set is discarded and 30 Vitality goes with it.", "zh-Hant": "每場混掉兩套，非目標的那套等於白丟，30 活力也一起消失。"}
+      ],
+      [
+       {"ko": "2", "en": "2", "zh-Hant": "2"},
+       {"ko": "위기 등급을 먼저 올리고 입장", "en": "Raise Crisis Level before farming", "zh-Hant": "先提升危機等級再進場"},
+       {"ko": "드롭 레벨이 위기 등급을 따르므로, 낮은 등급에서 맞춘 세트는 40·60·70에서 통째로 다시 맞춰야 합니다.", "en": "Drop level follows Crisis Level, so a set built low has to be rebuilt entirely at 40, 60 and 70.", "zh-Hant": "掉落等級跟著危機等級，低等級凑的套裝到 40、60、70 要整套重做。"}
+      ],
+      [
+       {"ko": "3", "en": "3", "zh-Hant": "3"},
+       {"ko": "주력 4피스 강화(장신구부터)", "en": "Improve the carry's four pieces, Accessory first", "zh-Hant": "強化主力四件（從飾品開始）"},
+       {"ko": "4피스에 200,000 오운스가 들고, 완료하면 딜러 피해가 23~27% 오릅니다(시뮬레이터 계산). 오운스는 모티브·에피파니와 경쟁합니다.", "en": "Four pieces cost 200,000 Ounce and lift carry damage 23-27% (simulator), while Ounce is also competing with Motive and Epiphany upgrades.", "zh-Hant": "四件要 200,000 盎司，完成後主輸出傷害提升 23～27%（模擬器計算），但盎司同時要和 Motive、Epiphany 強化競爭。"}
+      ],
+      [
+       {"ko": "4", "en": "4", "zh-Hant": "4"},
+       {"ko": "서포터 세트는 주력 뒤에", "en": "Leave support sets until after the carry", "zh-Hant": "輔助套裝擺在主輸出之後"},
+       {"ko": "서포터 세트는 궁극 충전 효율 125% 조건을 못 맞추면 4세트를 끼고도 아무 효과가 켜지지 않습니다.", "en": "A support set does nothing at four pieces unless the wearer reaches 125% Ultimate Charge Efficiency.", "zh-Hant": "輔助套裝若達不到終極充能效率 125%，即使穿滿四件也不會啟用。"}
+      ],
+      [
+       {"ko": "5", "en": "5", "zh-Hant": "5"},
+       {"ko": "사건 회고 3회는 재료 소비처에 몰아주기", "en": "Put all three Case Review claims into one material", "zh-Hant": "案件回顧 3 次集中在同一素材"},
+       {"ko": "주 3회 제한이고 메서드 9→10에 보스 재료가 들어가므로, 두 보스에 나눠 쓰면 주력 한 명이 늦어집니다.", "en": "Three claims a week and Method 9 to 10 needs boss material, so splitting across both bosses delays one of your main four.", "zh-Hant": "每週只有 3 次，Method 9→10 又需要首領素材，兩邊分著打會拖慢主力其中一人。"}
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "ko": "세트를 2+2로 섞는 실수: 임플리먼트에는 2세트 효과가 없어 아무 효과도 켜지지 않습니다.",
+       "en": "Mixing two and two: Implements have no two-piece bonuses, so nothing switches on.",
+       "zh-Hant": "兩套各穿兩件的錯誤：Implement 沒有兩件效果，等於什麼都沒開。"
+      },
+      {
+       "ko": "보스 내성을 무시한 팀: 40% 속성 주력이면 피해가 60%만 들어가, 같은 장비로도 1.5배 차이가 납니다.",
+       "en": "Ignoring the boss resistance: a 40% attribute carry lands 60% damage, a 1.5x gap on identical gear.",
+       "zh-Hant": "忽略首領抗性的隊伍：40% 屬性主輸出只吃 60% 傷害，同樣裝備就差 1.5 倍。"
+      },
+      {
+       "ko": "활력을 40으로 기억하는 것: 1.0 인게임 표시는 30입니다. 입장 화면 숫자가 우선입니다.",
+       "en": "Remembering the cost as 40: the 1.0 in-game display says 30, and the entry screen wins.",
+       "zh-Hant": "記成 40 活力：1.0 遊戲內顯示是 30，以進場畫面數字為準。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "case-review",
+   "title": {
+    "ko": "사건 회고 — 보스를 다시 상대하는 주간 콘텐츠",
+    "en": "Case Review: the weekly boss rematch",
+    "zh-Hant": "案件回顧：每週重打首領"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": {
+      "ko": "사건 회고는 스토리 보스를 다시 상대하는 콘텐츠로, 위기 등급 2에서 열리고 한 판에 활력 60을 쓰며 보상은 주 3회까지입니다. 스토리에서 익힌 패턴이 그대로 통하는 대신, 내성과 테너시티가 같은 규칙으로 다시 적용되니 위의 보스 표가 그대로 준비표가 됩니다.",
+      "en": "Case Review is the weekly rematch against story bosses: it opens at Crisis Level 2, costs 60 Vitality a run and pays up to three times a week. The story patterns carry over, and the same resistance and Tenacity rules apply again, so the boss table above works as your prep sheet.",
+      "zh-Hant": "案件回顧是重打主線首領的每週內容：危機等級 2 開放、每場 60 活力、獎勵每週 3 次。主線學到的招式可以直接沿用，抗性與韌性規則也相同，上面的首領表就是準備表。"
+     }
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "ko": "「영원과 찰나」 — 삶과 죽음(정화). 드롭 재료는 병 속의 배아로, 아르고스·신시아 2세·붉은 장미·구시아·덜커덩 팀장·그림·모르가네·코델리아가 씁니다.",
+       "en": "The Eternal and the Ephemeral: Vita et Mors (Alba). It drops Embryo in a Bottle, used by Argos, Cynthia II, Red Rose, Gucia, Captain Kaboom, Grimm, Morgane and Cordelia.",
+       "zh-Hant": "「永恆與剎那」：生與死（淨化）。掉落瓶中胚胎，供 Argos、Cynthia II、紅薔薇、Gucia、Captain Kaboom、Grimm、Morgane、Cordelia 使用。"
+      },
+      {
+       "ko": "「이별과 재」 — 「신데렐라」(연소). 드롭 재료는 영원히 타오르는 체인소드로, 휴긴·신데렐라·알프·로른·퍼소·렉스·벤담·그라티아·무닌·틴슬리·수잔·페시·블루텅(스킹크)이 씁니다.",
+       "en": "Farewells and Cinders: Cinderella (Ignis). It drops the Everburning Chainsword, used by Hugin, Cinderella, Alf, Lorin, Firtho, Rex, Bentham, Gratia, Munin, Tinsley, Susan, Feys and Skink.",
+       "zh-Hant": "「離別與灰燼」：灰姑娘（燃燒）。掉落永燃鏈鋸劍，供 Hugin、灰姑娘、Alf、Lorin、Firtho、Rex、Bentham、Gratia、Munin、Tinsley、Susan、Feys、Skink 使用。"
+      },
+      {
+       "ko": "판당 보상은 오운스 8,750(최고 난이도 20,000)과 명성 300, 그리고 그 보스만 주는 재료입니다. 난이도 I~VI의 적 레벨은 32~80입니다.",
+       "en": "A run pays 8,750 Ounce (20,000 at the top difficulty), 300 Reputation and the boss's own material; difficulties I to VI span enemy level 32 to 80.",
+       "zh-Hant": "每場給 8,750 盎司（最高難度 20,000）、300 聲望與該首領專屬素材；難度 I～VI 的敵等級為 32～80。"
+      }
+     ]
+    },
+    {
+     "type": "note",
+     "text": {
+      "ko": "사건 회고의 활력 60·주 3회·위기 등급 2 해금은 1.0 인게임 표기를 정리한 자료를 따랐습니다. 보상 수치는 게임 내 보상 화면 기준입니다.",
+      "en": "The 60 Vitality cost, three weekly claims and Crisis Level 2 unlock follow in-game 1.0 records; reward amounts come from the in-game reward screen.",
+      "zh-Hant": "60 活力、每週 3 次、危機等級 2 開放依 1.0 遊戲內資料；獎勵數值取自遊戲內獎勵畫面。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "open-questions",
+   "title": {
+    "ko": "확인하지 못한 것",
+    "en": "What we could not confirm",
+    "zh-Hant": "未能確認的部分"
+   },
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      {
+       "ko": "보스별 40% 내성·테너시티·스턴 게이지는 커뮤니티 DB의 CBT2 관측값입니다. 1.0 인게임 적 정보 화면과 다르면 인게임이 우선입니다.",
+       "en": "Per-boss 40% resistances, Tenacity and Stun gauges are CBT2 observations from community databases; where the 1.0 in-game enemy screen differs, the game wins.",
+       "zh-Hant": "各首領的 40% 抗性、韌性與暈眩條為社群資料庫的 CBT2 觀察值；若與 1.0 遊戲內敵人資訊不同，以遊戲為準。"
+      },
+      {
+       "ko": "한국어 보스 이름은 클라이언트 표기가 아니라 커뮤니티 번역입니다(삶과 죽음, 무혼 경, 탐식자 글러튼 등).",
+       "en": "Korean boss names come from community translations rather than the client (Vita et Mors, Soulless Lord, the Devourer Glutton).",
+       "zh-Hant": "韓文首領名稱採用社群翻譯而非客戶端顯示（生與死、無魂爵、吞噬者 Glutton 等）。"
+      },
+      {
+       "ko": "훈장 기사의 90초 제한은 베타 영상에서 확인한 값입니다. 1.0 인게임에서도 같은지는 입장 화면에서 확인해야 합니다.",
+       "en": "The Medallion Knight's 90-second limit comes from beta footage; whether 1.0 kept it has to be checked on the entry screen.",
+       "zh-Hant": "勳章騎士的 90 秒限制取自封測影片，1.0 是否保留需在進場畫面確認。"
+      },
+      {
+       "ko": "야성의 집행자의 연소 내성 30%는 보스 표준(40%)과 다른 예외값입니다. 인게임 표시로 재확인할 항목입니다.",
+       "en": "The Savage Enforcer's 30% Ignis resistance is an exception to the 40% boss standard and is worth rechecking in game.",
+       "zh-Hant": "野性執行者的燃燒 30% 抗性是首領標準（40%）之外的例外值，值得在遊戲內再確認。"
+      }
+     ]
+    },
+    {
+     "type": "note",
+     "text": {
+      "ko": "틀린 수치나 바뀐 패턴을 발견하면 각 페이지의 오류 제보로 알려 주세요. 다음 확인 때 표와 본문을 함께 고칩니다.",
+      "en": "If you find a wrong figure or a changed pattern, use the error report on the page and we will fix the table and the text together on the next check.",
+      "zh-Hant": "若發現錯誤數值或改動的招式，請用頁面的錯誤回報告訴我們，下次確認時會一併修正表格與本文。"
+     }
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": {
+    "ko": "실버 팰리스 보스의 약점 속성은 무엇인가요?",
+    "en": "What is a Silver Palace boss weak to?",
+    "zh-Hant": "《白銀之城》首領的弱點屬性是什麼？"
+   },
+   "a": {
+    "ko": "약점 속성 자체가 없습니다. 모든 적이 7속성에 10% 기본 내성을 갖고, 보스는 한 속성만 40%까지 올립니다. 그래서 '약점을 찌르는' 대신 그 40% 속성을 피해 주력 딜러를 고르는 것이 정답이고, 이때 피해가 60%에서 90%로 올라 1.5배 차이가 납니다.",
+    "en": "There is no weak attribute. Every enemy has a 10% base resistance to all seven attributes and a boss raises only one to 40%, so instead of hitting a weakness you avoid that attribute when picking your carry, which moves damage from 60% to 90%.",
+    "zh-Hant": "沒有弱點屬性。所有敵人對七種屬性都有 10% 基礎抗性，首領只把其中一種拉到 40%。因此不是找弱點，而是避開那 40% 來選主輸出，傷害就會從 60% 回到 90%。"
+   }
+  },
+  {
+   "q": {
+    "ko": "브레이커 없이 잡는 보스도 있나요?",
+    "en": "Are there bosses you fight without a Breaker?",
+    "zh-Hant": "有不帶破防角色打的的首領嗎？"
+   },
+   "a": {
+    "ko": "있습니다. 피맺힌 콘도르와 삶과 죽음은 테너시티가 높거나 끊기 불가라서 게이지가 거의 차지 않습니다. 이 둘은 브레이커 자리를 서포터나 생존(퍼소·그라티아)으로 바꾸고 버프와 순수 피해로 가는 편이 빠릅니다.",
+    "en": "Yes. The Bloodweeper Vulture and Vita et Mors have high Tenacity or cannot be interrupted, so the gauge barely fills. Swap the Breaker for a support or sustain slot (Firtho, Gratia) and push with buffs and raw damage.",
+    "zh-Hant": "有。血淚禿鷹與生與死韌性高或無法打斷，暈眩條幾乎不漲。把破防位換成輔助或生存（Firtho、Gratia），改以增益與純傷害推進更快。"
+   }
+  },
+  {
+   "q": {
+    "ko": "게이트 8종 중 어디부터 돌아야 하나요?",
+    "en": "Which of the eight gauntlets should I farm first?",
+    "zh-Hant": "8 個關卡該先刷哪一個？"
+   },
+   "a": {
+    "ko": "지금 키우는 주력 딜러의 세트가 나오는 곳부터입니다. 치명타 딜러는 「늑대왕의 사냥」(엠버스 앤 플레임), 공명 딜러는 「반란」(투 서브 앤 프로텍트) 또는 「돌비 포격」(일루전 오브 라이프)입니다. 서포터 세트는 주력 4피스를 끝낸 뒤에 손대세요.",
+    "en": "Start where your current carry's set drops: crit carries at Wolf King's Hunt (Embers and Flame), resonance carries at Rebels' Turmoil (To Serve and Protect) or Stonefall Artillery (Illusion of Life). Touch support sets only after the carry's four pieces are done.",
+    "zh-Hant": "從現在主輸出套裝的掉落處開始：暴擊輸出刷「狼王之獵」（Embers and Flame），共鳴輸出刷「叛亂」（To Serve and Protect）或「落石砲擊」（Illusion of Life）。輔助套裝等主力四件完成後再碰。"
+   }
+  },
+  {
+   "q": {
+    "ko": "게이트가 열리지 않습니다. 무엇이 필요한가요?",
+    "en": "The gauntlets are not open yet; what is required?",
+    "zh-Hant": "關卡還沒開啟，需要什麼條件？"
+   },
+   "a": {
+    "ko": "임플리먼트는 위기 등급 2에서 열립니다. 명성 20에서 S.T.A.T.S. 건물 2층 거울로 정신 돌파 I(글러튼)에 들어가 깨면 위기 등급이 오르고 어젠다의 게이트에서 장비가 나오기 시작합니다.",
+    "en": "Implements unlock at Crisis Level 2. At Renown 20, enter Mental Breakthrough I (the Glutton) through the mirror on the S.T.A.T.S. building's second floor; clearing it raises the Crisis Level and the Agenda gates start dropping gear.",
+    "zh-Hant": "Implement 在危機等級 2 開放。名聲 20 時從 S.T.A.T.S. 大樓二樓鏡子進入精神突破 I（Glutton）並通關，危機等級提升後議程關卡才會掉裝備。"
+   }
+  },
+  {
+   "q": {
+    "ko": "게이트 한 판에 활력이 30인가요, 40인가요?",
+    "en": "Does a gauntlet cost 30 or 40 Vitality?",
+    "zh-Hant": "關卡一場是 30 還是 40 活力？"
+   },
+   "a": {
+    "ko": "1.0 인게임 표시는 30입니다. 출시 전 자료에 40으로 적힌 곳이 있어 패치 전 값으로 보이며, 입장 화면의 표시가 항상 우선입니다.",
+    "en": "The 1.0 in-game display says 30. Some pre-launch material lists 40, which reads as a pre-patch value, and the entry screen always wins.",
+    "zh-Hant": "1.0 遊戲內顯示為 30。上市前資料有寫 40 的，應為改版前數值，進場畫面永遠優先。"
+   }
+  },
+  {
+   "q": {
+    "ko": "사건 회고 3회는 어디에 쓰는 게 좋나요?",
+    "en": "Where should the three Case Review claims go?",
+    "zh-Hant": "案件回顧的 3 次獎勵該用在哪裡？"
+   },
+   "a": {
+    "ko": "주력 4인이 메서드 9→10에서 쓰는 보스 재료 쪽에 몰아주세요. 「영원과 찰나」는 병 속의 배아, 「이별과 재」는 영원히 타오르는 체인소드입니다. 두 곳에 나눠 쓰면 한쪽 재료가 모자라 주력 한 명의 성장이 늦어집니다.",
+    "en": "Put them into the boss material your main four need at Method 9 to 10: Embryo in a Bottle from The Eternal and the Ephemeral, Everburning Chainsword from Farewells and Cinders. Splitting them leaves one side short and delays one of your carries.",
+    "zh-Hant": "集中在主力四人 Method 9→10 所需的首領素材：「永恆與剎那」給瓶中胚胎，「離別與灰燼」給永燃鏈鋸劍。兩邊分著打會有一邊不足，拖慢其中一位主力。"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "label": "엘리멘타 「탐정 실전 매뉴얼 I」 (2026-12-11) — 스턴·취약·처형 공식 정의",
+   "url": "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=220",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "엘리멘타 「탐정 실전 매뉴얼 II」 (2026-12-12) — 노랑·빨강·파랑 신호",
+   "url": "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=236",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "실버 팰리스 공식 사이트 (한국어)",
+   "url": "https://silverpalace.elementagames.com/ko-kr/",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Tooltip.gg 게이트 목록 (2026-12-14 확인) — 임플리먼트 정비 8종",
+   "url": "https://tooltip.gg/silver-palace/gauntlets/",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Tooltip.gg 게이트·보상 정리 — 사건 회고 두 보스와 재료",
+   "url": "https://tooltip.gg/silver-palace/gauntlets/",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Prydwen.gg Implements 가이드 (2026-12-08) — 슬롯별 주능력치·강화",
+   "url": "https://www.prydwen.gg/silver-palace/guides/implements-guide",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Prydwen.gg 게임 모드 가이드 — 사건 회고 구조",
+   "url": "https://www.prydwen.gg/silver-palace/guides/game-modes-guide",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Game8 전체 임플리먼트 목록 (2026-12-15 갱신) — 세트 효과·게이트",
+   "url": "https://game8.co/games/Silver-Palace/archives/651064",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Game8 일일·주간 과제 가이드 — 사건 회고 주 3회·활력 60",
+   "url": "https://game8.co/games/Silver-Palace/archives/649906",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Silver Palace Wiki 보스 가이드 — 게이지·내성 데이터마인",
+   "url": "https://silverpalacegame.wiki/guides/boss-guide-silver-palace/",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Silver Palace Codex 보스 가이드 — 텔레그래프와 전투 형태",
+   "url": "https://silverpalaces.wiki/guides/silver-palace-bosses",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Silver Palace Codex 스턴·처형 가이드",
+   "url": "https://silverpalaces.wiki/guides/silver-palace-stun-execution-guide",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "GachaDex 보스 가이드 — 보스별 페이즈·내성 대응표",
+   "url": "https://www.gachadex.gg/silver-palace/guides/boss-guide/",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "SilverPalaceTools 보스 가이드 (2026-12-12)",
+   "url": "https://silverpalacetools.com/boss-guide",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Hako 장비 가이드 — 강화 순서와 비용 계산",
+   "url": "https://hakosilverpalace.com/gear-guide",
+   "verified_at": "2026-12-16"
+  }
+ ]
+}
