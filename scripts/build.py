@@ -182,6 +182,21 @@ STATIC_PAGES = {
     "privacy": "privacy/",
     "terms": "terms/",
 }
+# ---------------------------------------------------------------- giscus 댓글
+# 게임 허브·가이드 글 하단의 커뮤니티(댓글·팁·빌드 공유) 섹션.
+# 스레드는 GitHub Discussions 의 "General" 카테고리에 페이지 주소(pathname)로 묶입니다.
+GISCUS = {
+    "repo": "GoldMir-95/goldmir-95.github.io",
+    "repo_id": "R_kgDOWTwN6g",
+    "category": "General",
+    "category_id": "DIC_kwDOWTwN6s4DNiDc",
+    "mapping": "pathname",
+    "theme": "dark",  # NEXA 는 다크 단일 테마 — 라이트 OS 에서도 위젯이 배경과 붙습니다.
+}
+# giscus 가 받는 언어 코드 (사이트 언어 → giscus data-lang)
+GISCUS_LANGS = {"ko": "ko", "en": "en", "zh-Hant": "zh-TW"}
+# 댓글을 붙이는 페이지 id. 정책·안내(about·contact·privacy·terms)·404 에는 붙이지 않습니다.
+COMMENT_PAGES = {"home", "guides", "guide"}
 GOOGLE_ADS_TXT_AUTHORITY = "f08c47fec0942fa0"
 
 # page id -> 하위 경로 (게임 루트 기준)
@@ -1103,6 +1118,48 @@ class Site:
         return (f"<style>:root{{--accent:{accent};--accent-soft:{soft};"
                 f"--accent-line:{line};--accent-gradient:{gradient};}}</style>")
 
+    def comments_section(self, lang: str, *, heading_id: str = "nx-comments-title") -> str:
+        """게임 허브·가이드 하단의 giscus 댓글 카드 (커뮤니티 · 공략 제보 & 팁 공유).
+
+        build_extra() 도 같은 마크업을 site/extra/ 독립 허브에 붙입니다.
+        """
+        data_lang = GISCUS_LANGS.get(lang, "en")
+        threads = f"https://github.com/{GISCUS['repo']}/discussions"
+        attrs = "\n              ".join(
+            f'data-{k}="{esc(v)}"'
+            for k, v in (
+                ("repo", GISCUS["repo"]),
+                ("repo-id", GISCUS["repo_id"]),
+                ("category", GISCUS["category"]),
+                ("category-id", GISCUS["category_id"]),
+                ("mapping", GISCUS["mapping"]),
+                ("strict", "0"),
+                ("reactions-enabled", "1"),
+                ("emit-metadata", "0"),
+                ("input-position", "top"),
+                ("theme", GISCUS["theme"]),
+                ("lang", data_lang),
+                ("loading", "lazy"),
+            )
+        )
+        return f"""
+<section class="nx-comments" aria-labelledby="{heading_id}">
+  <div class="nx-comments-inner">
+    <div class="nx-comments-head">
+      <h2 class="nx-comments-title" id="{heading_id}"><span class="nx-comments-dot" aria-hidden="true"></span>{esc(self.P.get('comments.title', lang))}</h2>
+      <p class="nx-comments-desc">{esc(self.P.get('comments.desc', lang))}</p>
+    </div>
+    <div class="nx-comments-body">
+      <script src="https://giscus.app/client.js"
+              {attrs}
+              crossorigin="anonymous"
+              async></script>
+    </div>
+    <p class="nx-comments-foot">{esc(self.P.get('comments.note', lang))} <a href="{threads}" rel="noopener nofollow" target="_blank">{esc(self.P.get('comments.open', lang))}</a></p>
+  </div>
+</section>
+"""
+
     def footer_links(self, game: Game | None, lang: str) -> str:
         links = []
         if game is None:
@@ -1180,6 +1237,7 @@ class Site:
             "BREADCRUMB": self.breadcrumb(lang, game, page),
             "THEME_CSS": self.theme_css(game),
             "BODY": body,
+            "COMMENTS": self.comments_section(lang) if page in COMMENT_PAGES else "",
             "SCRIPTS": scripts,
             "FOOTER_DISCLAIMER": esc(self.P.get("footer.disclaimer", lang)),
             "FOOTER_POLICY": esc(self.P.get("footer.data_policy", lang)),
@@ -3388,11 +3446,28 @@ ul{{list-style:none;padding:0;display:flex;gap:1rem}} a{{color:{esc(game.theme_v
     def extra_app_href(self, slug: str) -> str:
         return f"{self.base_path}/{slug}/"
 
+    def extra_comments(self, text: str, lang: str) -> str:
+        """독립 허브 HTML 의 최상위 <footer> 직전에 giscus 댓글 카드를 넣습니다.
+
+        site/extra/ 허버는 공통 템플릿을 쓰지 않으므로 바디 끝(푸터 앞)에 한 번만 붙입니다.
+        이미 들어 있으면(다시 빌드해도) 건드리지 않습니다.
+        """
+        if 'class="nx-comments"' in text or "giscus.app/client.js" in text:
+            return text
+        match = re.search(r"^<footer\b[^>]*>", text, re.M)
+        if match:
+            return text[:match.start()] + self.comments_section(lang, heading_id="nx-comments-title") + text[match.start():]
+        close = text.rfind("</body>")
+        if close == -1:
+            return text
+        return text[:close] + self.comments_section(lang, heading_id="nx-comments-title") + text[close:]
+
     def build_extra(self) -> int:
         """site/extra/ 아래 파일을 dist/ 루트로 복사하고 자리표시자를 치환합니다.
 
         {{NAV}} 는 이 사이트의 nav() 결과로 바뀝니다 — 독립 허브도 본체와 같은
         게임 드롭다운·현재 페이지 표시를 쓰도록 마크업을 한 곳에서 내려 줍니다.
+        index.html 에는 같은 이유로 giscus 댓글 카드도 빌드가 직접 붙입니다.
         """
         if not EXTRA_DIR.exists():
             return 0
@@ -3402,12 +3477,16 @@ ul{{list-style:none;padding:0;display:flex;gap:1rem}} a{{color:{esc(game.theme_v
                 continue
             rel = path.relative_to(EXTRA_DIR).as_posix()
             text = path.read_text(encoding="utf-8")
+            lang = self.default_lang
             if "{{NAV}}" in text:
                 slug = rel.split("/")[0]
                 if slug not in EXTRA_APPS:
                     die(f"site/extra/{rel}: {{{{NAV}}}} 를 쓰려면 첫 폴더가 EXTRA_APPS 의 slug 여야 합니다.")
                 lang = EXTRA_APPS[slug].get("lang", self.default_lang)
                 text = text.replace("{{NAV}}", self.nav(lang, slug, None))
+            if rel.endswith(".html"):
+                lang = EXTRA_APPS.get(rel.split("/")[0], {}).get("lang", lang)
+                text = self.extra_comments(text, lang)
             text = (text.replace("{{ORIGIN}}", self.origin)
                         .replace("{{BASE}}", self.base_path)
                         .replace("{{SITE_NAME}}", self.site_name)

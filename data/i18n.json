@@ -1388,6 +1388,26 @@
       "en": "Static site · built from data/registry.json and data/games/*",
       "zh-Hant": "靜態網站 · 由 data/registry.json 與 data/games/* 自動建置"
     },
+    "comments.title": {
+      "ko": "커뮤니티 · 공략 제보 & 팁 공유",
+      "en": "Community · Tips & Discussion",
+      "zh-Hant": "社群討論與攻略回報"
+    },
+    "comments.desc": {
+      "ko": "빌드·각성·파밍 팁, 수치 오류 제보를 GitHub Discussions에 남겨 주세요. GitHub 계정으로 바로 참여할 수 있습니다.",
+      "en": "Share builds, awakening and farming tips, or stat corrections on GitHub Discussions — sign in with GitHub to join.",
+      "zh-Hant": "配裝、覺醒與刷取心得，或數值勘誤，都歡迎寫在 GitHub Discussions，登入 GitHub 即可參與。"
+    },
+    "comments.note": {
+      "ko": "댓글은 이 페이지 주소를 기준으로 GitHub Discussions 스레드에 쌓입니다.",
+      "en": "Comments are collected in a GitHub Discussions thread keyed to this page's address.",
+      "zh-Hant": "留言依本頁網址歸入對應的 GitHub Discussions 討論串。"
+    },
+    "comments.open": {
+      "ko": "GitHub에서 토론 열기",
+      "en": "Open the thread on GitHub",
+      "zh-Hant": "在 GitHub 開啟討論"
+    },
     "notfound.title": {
       "ko": "페이지를 찾을 수 없습니다",
       "en": "Page not found",

@@ -566,3 +566,51 @@ button.nx-chip:hover { border-color: var(--gold, var(--accent)); }
   .nx-strip-art li { min-width: 0; padding: 6px 9px; font-size: 0; }
   .nx-strip-art li b { font-size: 12px; }
 }
+
+/* ------------------------------------------------- giscus 댓글 · 커뮤니티 카드
+   게임 허브(base.html 의 게임 홈·가이드, site/extra/ 독립 허브) 하단에 붙는
+   '커뮤니티 · 공략 제보 & 팁 공유' 섹션. 폭은 본문(.nx-shell)과 같게 맞춥니다. */
+.nx-comments {
+  margin-top: 34px;
+  padding: 30px 0 42px;
+  border-top: 1px solid var(--line, var(--border, rgba(255, 255, 255, .08)));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg-2, #0d0f17) 62%, transparent), transparent 70%);
+}
+.nx-comments-inner {
+  width: min(var(--nx-shell, 1180px), calc(100% - var(--nx-gutter, 36px)));
+  margin-inline: auto;
+}
+.nx-comments-head { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+.nx-comments-title {
+  display: flex; align-items: center; gap: 9px; margin: 0;
+  font-size: 17px; font-weight: 800; letter-spacing: -.2px;
+  color: var(--text, #e9edf7);
+}
+.nx-comments-dot {
+  width: 7px; height: 7px; flex: none; border-radius: 50%;
+  background: var(--accent, #ff2e63);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent, #ff2e63) 16%, transparent);
+}
+.nx-comments-desc { margin: 0; font-size: 13px; line-height: 1.6; color: var(--text-2, var(--muted, #98a1b6)); }
+.nx-comments-body {
+  min-height: 96px;
+  padding: 14px;
+  border: 1px solid var(--line, var(--border, rgba(255, 255, 255, .08)));
+  border-radius: var(--nx-radius, 14px);
+  background: var(--panel, var(--surface, #12141d));
+}
+.nx-comments-body .giscus { margin: 0; }
+.nx-comments-body .giscus-frame { width: 100%; border: 0; }
+.nx-comments-foot {
+  margin: 10px 2px 0; font-size: 12px; line-height: 1.55;
+  color: var(--text-3, var(--muted-2, #6f7891));
+}
+.nx-comments-foot a { color: var(--accent, #ff2e63); text-decoration: underline; text-underline-offset: 2px; }
+.nx-comments-foot a:hover { color: var(--gold-2, var(--accent, #ff2e63)); }
+
+@media (max-width: 640px) {
+  .nx-comments { margin-top: 24px; padding: 22px 0 32px; }
+  .nx-comments-inner { width: calc(100% - 24px); }
+  .nx-comments-title { font-size: 15.5px; }
+  .nx-comments-body { padding: 10px; border-radius: 12px; }
+}
