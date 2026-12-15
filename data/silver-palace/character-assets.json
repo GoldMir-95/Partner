@@ -1,0 +1,187 @@
+{
+  "updated_at": "2026-12-15",
+  "source": "https://silverpalace.elementagames.com/ko-kr/roles (실버 팰리스 공식 캐릭터 소개)",
+  "note": "공식 페이지에서 내려받아 webp로 변환한 캐릭터 초상화·전신 일러스트. 사이트는 site/static/img/silver-palace/ 에서 자체 서빙합니다.",
+  "characters": [
+    {
+      "name": "탐정",
+      "slug": "detective",
+      "official_name": "탐정",
+      "portrait": "/assets/img/silver-palace/characters/detective.webp",
+      "art": "/assets/img/silver-palace/art/detective.webp",
+      "official_avatar_file": "char_avatar_0.BZ0-kDxp.png",
+      "official_art_file": "char_2d_img_0.B1NVFVje.png"
+    },
+    {
+      "name": "신데렐라",
+      "slug": "cinderella",
+      "official_name": "신데렐라",
+      "portrait": "/assets/img/silver-palace/characters/cinderella.webp",
+      "art": "/assets/img/silver-palace/art/cinderella.webp",
+      "official_avatar_file": "char_avatar_4.DmxszYUP.png",
+      "official_art_file": "char_2d_img_4.BwBHX7Rl.png"
+    },
+    {
+      "name": "신시아 2세",
+      "slug": "cynthia-2",
+      "official_name": "신시아 2세·영애",
+      "portrait": "/assets/img/silver-palace/characters/cynthia-2.webp",
+      "art": "/assets/img/silver-palace/art/cynthia-2.webp",
+      "official_avatar_file": "char_avatar_5.b4q62fU7.png",
+      "official_art_file": "char_2d_img_5.7zT1VTg7.png"
+    },
+    {
+      "name": "그라티아",
+      "slug": "gratia",
+      "official_name": "그라티아·기사",
+      "portrait": "/assets/img/silver-palace/characters/gratia.webp",
+      "art": "/assets/img/silver-palace/art/gratia.webp",
+      "official_avatar_file": "char_avatar_9.B4t25PrS.png",
+      "official_art_file": "char_2d_img_9.DXK4ZG0x.png"
+    },
+    {
+      "name": "렉스",
+      "slug": "rex",
+      "official_name": "렉스·감독관",
+      "portrait": "/assets/img/silver-palace/characters/rex.webp",
+      "art": "/assets/img/silver-palace/art/rex.webp",
+      "official_avatar_file": "char_avatar_10.CildvPpc.png",
+      "official_art_file": "char_2d_img_10.CoaWHny7.png"
+    },
+    {
+      "name": "틴슬리",
+      "slug": "tinsley",
+      "official_name": "틴슬리·우등생",
+      "portrait": "/assets/img/silver-palace/characters/tinsley.webp",
+      "art": "/assets/img/silver-palace/art/tinsley.webp",
+      "official_avatar_file": "char_avatar_20.Cx3UGiaN.png",
+      "official_art_file": "char_2d_img_20.CRF639wf.png"
+    },
+    {
+      "name": "모르가네",
+      "slug": "morgane",
+      "official_name": "모르가네·묘지기",
+      "portrait": "/assets/img/silver-palace/characters/morgane.webp",
+      "art": "/assets/img/silver-palace/art/morgane.webp",
+      "official_avatar_file": "char_avatar_15.C7pZ7kgh.png",
+      "official_art_file": "char_2d_img_15.n2PhFTAp.png"
+    },
+    {
+      "name": "붉은 장미",
+      "slug": "red-rose",
+      "official_name": "붉은 장미·댄서",
+      "portrait": "/assets/img/silver-palace/characters/red-rose.webp",
+      "art": "/assets/img/silver-palace/art/red-rose.webp",
+      "official_avatar_file": "char_avatar_8.DxzG8jvh.png",
+      "official_art_file": "char_2d_img_8.wLS1puO8.png"
+    },
+    {
+      "name": "알프",
+      "slug": "alf",
+      "official_name": "알프·메이드",
+      "portrait": "/assets/img/silver-palace/characters/alf.webp",
+      "art": "/assets/img/silver-palace/art/alf.webp",
+      "official_avatar_file": "char_avatar_2.dLIV1OzQ.png",
+      "official_art_file": "char_2d_img_2.C3aRv7FK.png"
+    },
+    {
+      "name": "아르고스",
+      "slug": "argos",
+      "official_name": "아르고스·바텐더",
+      "portrait": "/assets/img/silver-palace/characters/argos.webp",
+      "art": "/assets/img/silver-palace/art/argos.webp",
+      "official_avatar_file": "char_avatar_3.BuJVHaW_.png",
+      "official_art_file": "char_2d_img_3.BVO2aTFZ.png"
+    },
+    {
+      "name": "벤담",
+      "slug": "bentham",
+      "official_name": "벤담·비서",
+      "portrait": "/assets/img/silver-palace/characters/bentham.webp",
+      "art": "/assets/img/silver-palace/art/bentham.webp",
+      "official_avatar_file": "char_avatar_11.mUa5Ow0l.png",
+      "official_art_file": "char_2d_img_11.CGFS5Ryu.png"
+    },
+    {
+      "name": "퍼소",
+      "slug": "firtho",
+      "official_name": "퍼소·의사",
+      "portrait": "/assets/img/silver-palace/characters/firtho.webp",
+      "art": "/assets/img/silver-palace/art/firtho.webp",
+      "official_avatar_file": "char_avatar_6.D1huW33M.png",
+      "official_art_file": "char_2d_img_6.DyLxpzd5.png"
+    },
+    {
+      "name": "로른",
+      "slug": "lorin",
+      "official_name": "로른·경감",
+      "portrait": "/assets/img/silver-palace/characters/lorin.webp",
+      "art": "/assets/img/silver-palace/art/lorin.webp",
+      "official_avatar_file": "char_avatar_7.1UWBWFae.png",
+      "official_art_file": "char_2d_img_7.C9p183YM.png"
+    },
+    {
+      "name": "그림",
+      "slug": "grimm",
+      "official_name": "그림·기자",
+      "portrait": "/assets/img/silver-palace/characters/grimm.webp",
+      "art": "/assets/img/silver-palace/art/grimm.webp",
+      "official_avatar_file": "char_avatar_12.998u-Cgy.png",
+      "official_art_file": "char_2d_img_12.3v6i62hf.png"
+    },
+    {
+      "name": "덜커덩 팀장",
+      "slug": "kaboom",
+      "official_name": "덜커덩 팀장·수리공",
+      "portrait": "/assets/img/silver-palace/characters/kaboom.webp",
+      "art": "/assets/img/silver-palace/art/kaboom.webp",
+      "official_avatar_file": "char_avatar_13.Duk6F9wW.png",
+      "official_art_file": "char_2d_img_13.DaIAvJBB.png"
+    },
+    {
+      "name": "블루텅",
+      "slug": "skink",
+      "official_name": "블루텅·참모",
+      "portrait": "/assets/img/silver-palace/characters/skink.webp",
+      "art": "/assets/img/silver-palace/art/skink.webp",
+      "official_avatar_file": "char_avatar_19.Cmtx-1_u.png",
+      "official_art_file": "char_2d_img_19.C03qtJqo.png"
+    },
+    {
+      "name": "구시아",
+      "slug": "gucia",
+      "official_name": "구시아·견습생",
+      "portrait": "/assets/img/silver-palace/characters/gucia.webp",
+      "art": "/assets/img/silver-palace/art/gucia.webp",
+      "official_avatar_file": "char_avatar_14.uFJLrMud.png",
+      "official_art_file": "char_2d_img_14.DTur1KG1.png"
+    },
+    {
+      "name": "코델리아",
+      "slug": "cordelia",
+      "official_name": "코델리아·불량 학생",
+      "portrait": "/assets/img/silver-palace/characters/cordelia.webp",
+      "art": "/assets/img/silver-palace/art/cordelia.webp",
+      "official_avatar_file": "char_avatar_16.CK5RYbwG.png",
+      "official_art_file": "char_2d_img_16.DLUTT9Zi.png"
+    },
+    {
+      "name": "페시",
+      "slug": "feys",
+      "official_name": "페시·리셉셔니스트",
+      "portrait": "/assets/img/silver-palace/characters/feys.webp",
+      "art": "/assets/img/silver-palace/art/feys.webp",
+      "official_avatar_file": "char_avatar_18.Bz6k2jM8.png",
+      "official_art_file": "char_2d_img_18.B1m8foYR.png"
+    },
+    {
+      "name": "수잔",
+      "slug": "susan",
+      "official_name": "수잔·집배원",
+      "portrait": "/assets/img/silver-palace/characters/susan.webp",
+      "art": "/assets/img/silver-palace/art/susan.webp",
+      "official_avatar_file": "char_avatar_17.w985Utsj.png",
+      "official_art_file": "char_2d_img_17.BGMa87mg.png"
+    }
+  ]
+}

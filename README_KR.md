@@ -267,6 +267,16 @@ python3 scripts/build.py --clean && python3 scripts/check_build.py && python3 te
 - 애드센스 정책상 푸터에서 `/ko/about/`·`/ko/contact/`·`/ko/privacy/`·`/ko/terms/` 로 나가는 링크를 반드시 유지하세요.
 - `scripts/check_build.py` 는 독립 허브에 대해 canonical·og:url·h1 1개·JSON-LD 파싱·애드센스 스크립트·허브 링크·내부 링크를 따로 검사합니다(`check_extra_apps`).
 
+### 캐릭터 초상화·아이콘 (실버 팰리스 허브)
+
+캐릭터 도감 카드·4인 파티 슬롯·히어로·라인업 스트립이 쓰는 이미지와 아이콘은 다음과 같이 관리합니다.
+
+- 초상화: `site/static/img/silver-palace/characters/<slug>.webp` (115×115, 공식 캐릭터 소개 페이지의 `char_avatar_N` 이미지를 webp 로 변환)
+- 전신 일러스트: `site/static/img/silver-palace/art/<slug>.webp` (폭 380, 공식 `char_2d_img_N`, 캐릭터 상세 모달에서만 불러옴)
+- 출처·원본 파일명·대응 관계: `data/silver-palace/character-assets.json` (공식 페이지는 `https://silverpalace.elementagames.com/ko-kr/roles`)
+- 7속성·4역할 메달리온 아이콘은 외부 이미지가 아니라 `site/extra/silver-palace/index.html` 안의 인라인 SVG 심볼(`#el-*`, `#role-*`)입니다. 색은 `--attr-color` 로 카드·칩·표가 함께 씁니다.
+- 이미지는 `site/static/` 이 그대로 `dist/assets/` 로 복사되므로 페이지에서는 `{{BASE}}/assets/img/silver-palace/...` 로 부릅니다. 새 캐릭터를 넣을 때는 `ROSTER` 항목에 `id`(파일명 slug)를 반드시 채우세요.
+
 ---
 
 ## 8. 폴더 구조
