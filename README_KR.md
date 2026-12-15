@@ -263,9 +263,9 @@ python3 scripts/build.py --clean && python3 scripts/check_build.py && python3 te
 
 게임 하나만을 위한 특수 화면(예: 실버 팰리스 임무 검색)은 NEXA 공통 템플릿 대신 완성된 단일 HTML 파일을 `site/extra/<slug>/index.html` 로 넣습니다.
 
-- `python3 scripts/build.py` 가 `site/extra/` 아래 파일을 `dist/` 루트로 복사하며 `{{ORIGIN}}`(사이트 주소), `{{BASE}}`(서브패스), `{{SITE_NAME}}`, `{{BUILD_DATE}}` 를 실제 값으로 치환합니다.
+- `python3 scripts/build.py` 가 `site/extra/` 아래 파일을 `dist/` 루트로 복사하며 `{{ORIGIN}}`(사이트 주소), `{{BASE}}`(서브패스), `{{SITE_NAME}}`, `{{BUILD_DATE}}`, `{{BUILD_ID}}` 를 실제 값으로 치환합니다.
 - 새 독립 허브를 추가하면 `scripts/build.py` 의 `EXTRA_APPS` 에 `"slug": {"lang": "ko", "sitemap": True}` 한 줄을 넣습니다. 그러면 sitemap·허브 카드·검사·상단 내비게이션에 자동으로 연결됩니다.
-- 각 페이지는 자체 테마를 씁니다: 실버 팰리스(빅토리안 누아르 + 앤티크 골드), `/lol/`(룬테라 딥 네이비 `#091428` + 골드 `#C8AA6E`, Riot Data Dragon 이미지), `/pokemon/`(바이브런트 아레나 + 18타입 컬러, PokeAPI 공식 아트워크). 세 허브 모두 상단에 게임 스위처(실버 팰리스 / LoL · 증바람 / 포켓몬 챔피언스 / GTA 6 / 무한대)를 두고, `<head>` 에 애드센스 스크립트와 canonical·OG·JSON-LD 가 들어 있습니다.
+- 각 페이지는 자체 테마를 씁니다: 실버 팰리스(빅토리안 누아르 + 앤티크 골드), `/lol/`(룬테라 딥 네이비 `#091428` + 골드 `#C8AA6E`, Riot Data Dragon 이미지), `/pokemon/`(바이브런트 아레나 + 18타입 컬러, PokeAPI 공식 아트워크). 허브별로 페이지 테마(색)만 바꾸고, **상단 헤더·게임 스위처·서브탭 바·2컬럼 골격은 공통 크롬 `site/static/css/nexa-chrome.css` 하나로 공유**합니다(각 허브와 `base.html` 페이지가 같은 파일을 `<link>` 합니다). `<head>` 에는 애드센스 스크립트와 canonical·OG·JSON-LD 가 들어 있습니다.
 - `/lol/`·`/pokemon/` 데이터는 각 `index.html` 안의 `<script type="application/json">` 블록 하나에 모여 있습니다. 수치를 고칠 때는 이 블록만 바꾸면 됩니다(챔피언 12명·증강 7종·탑 TOP 10·LCK 순위 / 랭킹·팀·선물 마감).
 - 애드센스 정책상 푸터에서 `/ko/about/`·`/ko/contact/`·`/ko/privacy/`·`/ko/terms/` 로 나가는 링크를 반드시 유지하세요.
 - `scripts/check_build.py` 는 독립 허브에 대해 canonical·og:url·h1 1개·JSON-LD 파싱·애드센스 스크립트·허브 링크·내부 링크를 따로 검사합니다(`check_extra_apps`).
@@ -299,7 +299,7 @@ gmeta-hub/
 ├─ site/
 │  ├─ templates/base.html      페이지 껍데기(헤더·게임 탭·검색 오버레이·푸터·SEO 자리표시자)
 │  ├─ static/                  css / js / img(og.png)
-│  └─ extra/silver-palace/     ★ 독립 허브 앱 — NEXA 공통 틀 없이 dist/ 루트로 그대로 복사
+│  └─ extra/silver-palace/     ★ 독립 허브 앱 — 공통 크롬(nexa-chrome.css)만 공유하고 dist/ 루트로 복사
 ├─ scripts/
 │  ├─ build.py                 정적 생성기 — registry·pages·guides 를 읽어 페이지 생성
 │  ├─ check_build.py           결과물 검사 (링크·앵커·hreflang·sitemap·검색 인덱스·데이터)

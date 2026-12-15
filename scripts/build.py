@@ -22,7 +22,7 @@
     data/games/<slug>/updates.json     소식·수집 소스
     site/templates/base.html       페이지 껍데기
     site/static/                   css, js, img
-    site/extra/                    독립 허브 앱(공통 틀 미사용) — dist/ 루트로 복사. {{ORIGIN}}·{{BASE}} 치환
+    site/extra/                    독립 허브 앱(공통 크롬만 공유) — dist/ 루트로 복사. {{ORIGIN}}·{{BASE}}·{{BUILD_ID}} 치환
 
 출력
     dist/{lang}/                                  멀티게임 허브
