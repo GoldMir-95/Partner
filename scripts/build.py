@@ -61,6 +61,12 @@ SITE = ROOT / "site"
 DIST = ROOT / "dist"
 EXTRA_DIR = SITE / "extra"
 
+# 검색 별칭 — 게임 제목과 따로, 사람들이 실제로 입력하는 이름을 검색 인덱스에 더합니다.
+# (예: 넷이즈 한국 공식 표기는 '무한대'라서 '무한대'로도 허브·계산기·지도가 잡혀야 합니다.)
+GAME_SEARCH_ALIASES = {
+    "ananta": ["무한대", "무한대(ANANTA)", "무한대 아난타", "아난타", "ananta", "無限大"],
+}
+
 # NEXA 공통 틀을 쓰지 않고 site/extra/ 에 통째로 두는 독립 허브 앱.
 # build_extra() 가 dist/ 루트로 복사하며 {{ORIGIN}}·{{BASE}} 자리표시자를 실제 값으로 바꿉니다.
 # card 는 허브 게임 그리드에 같은 모양으로 끼워 넣기 위한 정보입니다.
@@ -3490,8 +3496,11 @@ ul{{list-style:none;padding:0;display:flex;gap:1rem}} a{{color:{esc(game.theme_v
                                   "games", "게임 목록", "홈", "home"]),
             })
             for game in self.games:
+                aliases = " ".join(GAME_SEARCH_ALIASES.get(game.slug, []))
                 for entry in game.search_entries(lang, self.url, self.t):
                     entry["lang"] = lang
+                    if aliases:
+                        entry["keys"] = " ".join(filter(None, [entry.get("keys", ""), aliases]))
                     entries.append(entry)
             for page_id in STATIC_PAGES:
                 if page_id == "guides":

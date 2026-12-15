@@ -84,7 +84,7 @@
       "zh-Hant": "GTA 6"
     },
     "nav.ananta": {
-      "ko": "아난타",
+      "ko": "무한대(ANANTA)",
       "en": "ANANTA",
       "zh-Hant": "無限大"
     },
@@ -114,7 +114,7 @@
       "zh-Hant": "LoL"
     },
     "nav.short.ananta": {
-      "ko": "아난타",
+      "ko": "무한대",
       "en": "ANANTA",
       "zh-Hant": "無限大"
     },
@@ -444,7 +444,7 @@
       "zh-Hant": "遊戲與頁面快速搜尋"
     },
     "hub.search.placeholder": {
-      "ko": "게임, 캐릭터, 계산기… (예: 아난타 캡틴)",
+      "ko": "게임, 캐릭터, 계산기… (예: 무한대 캡틴)",
       "en": "Game, character, calculator… (e.g. ananta captain)",
       "zh-Hant": "遊戲、角色、計算器…（例：無限大 Captain）"
     },
@@ -1849,7 +1849,7 @@
       "zh-Hant": "推理工具"
     },
     "hub.tool.ananta-calc.tag": {
-      "ko": "아난타 · 계산",
+      "ko": "무한대 · 계산",
       "en": "ANANTA · Calculator",
       "zh-Hant": "無限大 · 計算"
     },
@@ -1864,12 +1864,12 @@
       "zh-Hant": "以攻擊力與穿透比較有效 DPS。"
     },
     "hub.tool.ananta-calc.short": {
-      "ko": "아난타 계산기",
+      "ko": "무한대 계산기",
       "en": "ANANTA calculator",
       "zh-Hant": "無限大計算器"
     },
     "hub.tool.ananta-map.tag": {
-      "ko": "아난타 · 지도",
+      "ko": "무한대 · 지도",
       "en": "ANANTA · Map",
       "zh-Hant": "無限大 · 地圖"
     },
@@ -1889,7 +1889,7 @@
       "zh-Hant": "新星城地圖"
     },
     "hub.tool.ananta-chars.tag": {
-      "ko": "아난타 · 도감",
+      "ko": "무한대 · 도감",
       "en": "ANANTA · Database",
       "zh-Hant": "無限大 · 資料庫"
     },
@@ -1904,7 +1904,7 @@
       "zh-Hant": "區分官方公開與報導資料。"
     },
     "hub.tool.ananta-chars.short": {
-      "ko": "아난타 캐릭터",
+      "ko": "무한대 캐릭터",
       "en": "ANANTA characters",
       "zh-Hant": "無限大角色"
     },
