@@ -339,8 +339,77 @@ def run_search_filter() -> int:
     return 0 if not problems else 1
 
 
+def run_genre_filter() -> int:
+    """홈 장르 필터 — 탭을 누르면 카드와 묶음 제목이 같이 걸러지는지."""
+    setup = f"""
+    {PRELUDE}
+    function card(genre) {{
+      var el = __mkEl("card" + Math.random(), "");
+      el.setAttribute("data-genre-card", "");
+      el.setAttribute("data-genre", genre);
+      el.hidden = false;
+      return el;
+    }}
+    function tab(genre, selected) {{
+      var el = __mkEl("tab" + Math.random(), "");
+      el.setAttribute("data-genre-filter", genre);
+      el.setAttribute("aria-selected", selected ? "true" : "false");
+      return el;
+    }}
+    var battleCards = [card("battle"), card("battle")];
+    var rpgCards = [card("rpg")];
+    var allCards = battleCards.concat(rpgCards);
+    var battleBlock = __mkEl("blockBattle", "");
+    battleBlock.setAttribute("data-genre-group", "battle");
+    battleBlock.querySelectorAll = function () {{ return battleCards; }};
+    var rpgBlock = __mkEl("blockRpg", "");
+    rpgBlock.setAttribute("data-genre-group", "rpg");
+    rpgBlock.querySelectorAll = function () {{ return rpgCards; }};
+    var blocks = [battleBlock, rpgBlock];
+    var tabs = [tab("all", true), tab("battle", false)];
+    document.querySelectorAll = function (sel) {{
+      if (sel === "[data-genre-filter]") return tabs;
+      if (sel === "[data-genre-card]") return allCards;
+      if (sel === "[data-genre-group]") return blocks;
+      return [];
+    }};
+    """
+    src = (JS / "genre.js").read_text(encoding="utf-8")
+    ctx = quickjs.Context()
+    ctx.eval(setup)
+    ctx.eval(src)
+
+    problems = []
+    start = ctx.eval("allCards.filter(function(c){return !c.hidden}).length")
+    if start != 3:
+        problems.append(f"초기 표시 카드 {start} (기대 3)")
+
+    ctx.eval("tabs[1]._h.click()")
+    battle_only = ctx.eval("allCards.filter(function(c){return !c.hidden}).length")
+    if battle_only != 2:
+        problems.append(f"'전략' 탭 후 표시 카드 {battle_only} (기대 2)")
+    if not ctx.eval("rpgCards[0].hidden"):
+        problems.append("다른 장르 카드가 숨겨지지 않음")
+    if not ctx.eval("rpgBlock.hidden"):
+        problems.append("빈 장르 묶음 제목이 숨겨지지 않음")
+    if ctx.eval('tabs[1].getAttribute("aria-selected")') != "true":
+        problems.append("선택한 탭의 aria-selected 가 true 가 아님")
+    if ctx.eval('tabs[0].getAttribute("aria-selected")') != "false":
+        problems.append("나머지 탭의 aria-selected 가 false 가 아님")
+
+    ctx.eval("tabs[0]._h.click()")
+    back = ctx.eval("allCards.filter(function(c){return !c.hidden}).length")
+    if back != 3 or ctx.eval("rpgBlock.hidden"):
+        problems.append(f"'전체' 탭 복귀 실패 (표시 {back}, rpg 묶음 숨김 {ctx.eval('rpgBlock.hidden')})")
+
+    print(f"[js] genre.js — 초기 {start}장 · '전략' 탭 {battle_only}장 · '전체' 복귀 {back}장")
+    for problem in problems:
+        print(f"[js] 실패: {problem}", file=sys.stderr)
+    return 0 if not problems else 1
+
+
 def main() -> int:
-    codes = [run_calculator(), run_characters_filter(), run_map_filter(), run_search_filter()]
+    codes = [run_calculator(), run_characters_filter(), run_map_filter(), run_search_filter(), run_genre_filter()]
     if any(codes):
         print("[js] 일부 테스트 실패", file=sys.stderr)
         return 1

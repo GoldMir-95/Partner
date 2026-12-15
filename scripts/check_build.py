@@ -300,6 +300,45 @@ def check_hub(site: "builder.Site") -> None:
         for anchor in ("id=\"games\"", "id=\"tools\"", "id=\"platform\"", "id=\"roadmap\""):
             if anchor not in raw:
                 errors.append(f"{rel}: 허브 섹션 {anchor} 없음")
+        if "data-nx-mega" not in raw or "data-genre-filter" not in raw:
+            errors.append(f"{rel}: 상단 장르 드롭다운/홈 장르 필터가 없음")
+        genre_cards = raw.count("data-genre-card")
+        if genre_cards != expected_cards + len(site.soon_items()):
+            errors.append(f"{rel}: 장르 카드 {genre_cards}개 (기대 {expected_cards + len(site.soon_items())})")
+
+
+def check_genres(site: "builder.Site") -> None:
+    """장르 묶음 — 홈 필터와 상단 드롭다운이 같은 목록을 쓰고, 없는 허브로 링크하지 않는지."""
+    soon = site.soon_items()
+    if not site.genre_groups or not soon:
+        errors.append("data/genres.json: 장르 묶음 또는 순차 오픈 게임이 없음")
+        return
+    for lang in LANGS:
+        rel = site.html_rel(site.url(lang, None, "hub"))
+        raw = read(DIST / rel)
+        for group in site.genre_groups:
+            genre_id = group["id"]
+            if f'data-genre-filter="{genre_id}"' not in raw:
+                errors.append(f"{rel}: 장르 필터 탭 {genre_id} 없음")
+            if f'data-genre-group="{genre_id}"' not in raw:
+                errors.append(f"{rel}: 장르 묶음 {genre_id} 없음")
+            if site.genre_label(genre_id, lang) not in raw:
+                errors.append(f"{rel}: 장르 이름 {genre_id} 가 본문에 없음")
+        count = raw.count("game-card--soon")
+        if count != len(soon):
+            errors.append(f"{rel}: 순차 오픈 카드 {count}개 (기대 {len(soon)})")
+        if re.search(r'<a[^>]*game-card--soon', raw):
+            errors.append(f"{rel}: 순차 오픈 카드가 링크(<a>)로 나감 — 404 가 생깁니다")
+        for item in soon:
+            if site.P.get(item["meta"]["name_key"], lang) not in raw:
+                errors.append(f"{rel}: 순차 오픈 {item['slug']} 이름이 없음")
+    for app in site.extra_app_urls():
+        rel = site.html_rel(app["url"])
+        raw = read(DIST / rel)
+        if "data-nx-mega" not in raw:
+            errors.append(f"{rel}: 상단 '전체 게임' 드롭다운이 없음")
+        if "nx-mega-panel" not in raw:
+            errors.append(f"{rel}: 드롭다운 패널이 없음")
 
 
 def check_game_pages(site: "builder.Site") -> None:
@@ -569,6 +608,7 @@ def main() -> int:
     check_expected(site, pages)
     check_extra_apps(site)
     check_hub(site)
+    check_genres(site)
     check_game_pages(site)
     check_sitemap(site, pages)
     check_feed()

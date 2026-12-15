@@ -639,6 +639,29 @@ body.is-search-open { overflow: hidden; }
 .badge.active { color: var(--green); border-color: rgba(52, 211, 153, 0.4); background: rgba(52, 211, 153, 0.1); }
 .badge.upcoming { color: var(--gold); border-color: rgba(255, 209, 102, 0.35); background: rgba(255, 209, 102, 0.08); }
 
+/* ---------- 홈 장르 묶음 · 필터 ---------- */
+.nx-genretabs { margin: 0 0 1.15rem; }
+.genre-blocks { display: grid; gap: 1.7rem; }
+.genre-block[hidden] { display: none; }
+.genre-head {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.2rem 0.55rem;
+  margin: 0 0 0.75rem; padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 1rem; font-weight: 780; letter-spacing: -0.01em;
+}
+.genre-head small { font-size: 0.75rem; font-weight: 600; color: var(--muted-2); }
+.genre-note { margin: 1.2rem 0 0; font-size: 0.78rem; line-height: 1.65; color: var(--muted-2); }.game-card-topchips { display: inline-flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 0.3rem; }
+.nx-tag--genre {
+  font-size: 0.66rem; font-weight: 700; color: var(--muted);
+  border-color: var(--border); background: rgba(255, 255, 255, 0.04);
+}
+/* 허브가 아직 없는 게임 — 링크 없이 자리만 잡아 둔 카드 */
+.game-card--soon { border-style: dashed; background: rgba(255, 255, 255, 0.012); opacity: 0.82; }
+.game-card--soon::before { opacity: 0.45; }
+.game-card--soon:hover { transform: none; border-color: var(--border); }
+.game-card[hidden] { display: none; }
+.game-card .go.is-soon { color: var(--muted-2); }
+
 /* ---------- 게임별 전용 허브 카드 (site/extra/ 독립 앱) ---------- */
 .hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
 .hub-card {

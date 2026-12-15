@@ -701,6 +701,14 @@ class Site:
             die(f"registry.json: default_game({self.default_game})이 등록된 게임이 아닙니다.")
         self.by_slug = {g.slug: g for g in self.games}
 
+        # 장르 묶음 — 상단 '전체 게임' 드롭다운과 홈 장르 필터가 이 한 목록을 같이 씁니다.
+        self.genres_data = load_json(DATA / "genres.json", label="data/genres.json")
+        self.genre_groups = self.resolve_genres()
+        self.genre_of = {item["slug"]: group["id"]
+                         for group in self.genre_groups for item in group["items"]
+                         if item["kind"] == "game"}
+        self.nav_quick = self.resolve_nav_quick()
+
         self.pages_data = load_json(DATA / "pages.json", label="data/pages.json")
         self.source_labels = load_json(DATA / "source-labels.json", optional=True).get("labels") or {}
         self.guides: list[Guide] = []
@@ -747,6 +755,81 @@ class Site:
     def abs_url(self, lang: str, game: Game | None, page: str) -> str:
         return f"{self.origin}{self.url(lang, game, page)}"
 
+    # ---------------- 장르 묶음 ---------------- #
+    def resolve_genres(self) -> list[dict]:
+        """data/genres.json 을 게임 객체로 풀어 둡니다. 빠지거나 겹친 게임은 빌드를 멈춥니다."""
+        data = self.genres_data
+        soon_map = data.get("soon") or {}
+        groups: list[dict] = []
+        placed: dict[str, str] = {}
+        for entry in data.get("genres") or []:
+            genre_id = str(entry.get("id") or "")
+            if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", genre_id):
+                die(f"data/genres.json: genre id 는 소문자·숫자·하이픈으로 지정하세요 (지금: {genre_id!r})")
+            items: list[dict] = []
+            for raw in entry.get("games") or []:
+                if raw.get("slug"):
+                    slug = str(raw["slug"])
+                    game = self.by_slug.get(slug)
+                    if game is None and slug not in EXTRA_APPS:
+                        die(f"data/genres.json: 등록되지 않은 게임 {slug} — registry 또는 EXTRA_APPS 에 먼저 등록하세요.")
+                    if slug in placed:
+                        die(f"data/genres.json: {slug} 가 {placed[slug]} 와 {genre_id} 두 장르에 있습니다.")
+                    placed[slug] = genre_id
+                    items.append({"kind": "game", "slug": slug, "genre": genre_id, "game": game})
+                elif raw.get("soon"):
+                    key = str(raw["soon"])
+                    meta = soon_map.get(key) or {}
+                    if not meta.get("name_key"):
+                        die(f"data/genres.json: soon.{key} 에 name_key 가 없습니다.")
+                    items.append({"kind": "soon", "slug": key, "genre": genre_id, "meta": meta})
+                else:
+                    die(f"data/genres.json: genres.{genre_id} 의 games 항목에는 slug 또는 soon 이 필요합니다.")
+            groups.append({"id": genre_id, "items": items})
+        if not groups:
+            die("data/genres.json: genres 배열이 비어 있습니다.")
+        missing = [slug for slug in list(self.by_slug) + list(EXTRA_APPS) if slug not in placed]
+        if missing:
+            die(f"data/genres.json: 장르가 정해지지 않은 게임 {', '.join(missing)}")
+        return groups
+
+    def resolve_nav_quick(self) -> list[dict]:
+        """헤더에 남길 핵심 허브 바로가기 — config 대신 data/genres.json 의 nav_quick."""
+        quick = []
+        for raw in self.genres_data.get("nav_quick") or []:
+            slug = str(raw.get("slug") or "")
+            if slug not in self.by_slug and slug not in EXTRA_APPS:
+                die(f"data/genres.json: nav_quick 의 {slug} 는 등록된 게임이 아닙니다.")
+            key = str(raw.get("label_key") or "")
+            if not key:
+                die(f"data/genres.json: nav_quick 의 {slug} 에 label_key 가 없습니다.")
+            quick.append({"slug": slug, "label_key": key})
+        return quick
+
+    def genre_items(self) -> list[dict]:
+        return [item for group in self.genre_groups for item in group["items"]]
+
+    def soon_items(self) -> list[dict]:
+        return [item for item in self.genre_items() if item["kind"] == "soon"]
+
+    def game_href(self, lang: str, slug: str) -> str:
+        """게임 홈 주소 — 독립 허브(site/extra/)는 언어 없는 루트 주소를 씁니다."""
+        if slug in EXTRA_APPS:
+            return self.extra_app_href(slug)
+        return self.url(lang, self.by_slug[slug], "home")
+
+    def game_nav_label(self, lang: str, slug: str) -> str:
+        if slug in EXTRA_APPS:
+            return self.P.get(EXTRA_APPS[slug].get("label_key", f"nav.{slug}"), lang)
+        key = f"nav.{slug.replace('-', '')}"
+        return self.P.get(key, lang) if self.P.has(key) else self.by_slug[slug].title(lang)
+
+    def genre_label(self, genre_id: str, lang: str) -> str:
+        return self.P.get(f"genre.{genre_id}", lang)
+
+    def genre_sub(self, genre_id: str, lang: str) -> str:
+        return self.P.get(f"genre.{genre_id}.sub", lang)
+
     def t(self, key: str, lang: str, game: Game | None = None) -> str:
         if game is not None and game.S.has(key):
             return game.S.get(key, lang)
@@ -782,8 +865,26 @@ class Site:
         for game in self.games:
             self.warnings.extend(game.validate())
         self.validate_policy_pages()
+        self.validate_genres()
         for guide in self.guides:
             self.warnings.extend(guide.validate())
+
+    def validate_genres(self) -> None:
+        """장르 이름·부제·순차 오픈 이름·네비 라벨이 3개 언어로 모두 있는지 확인합니다."""
+        for group in self.genre_groups:
+            for key in (f"genre.{group['id']}", f"genre.{group['id']}.sub"):
+                if not self.P.has(key):
+                    die(f"data/genres.json: data/i18n.json 에 {key} 가 없습니다.")
+            for item in group["items"]:
+                if item["kind"] == "soon" and not self.P.has(item["meta"]["name_key"]):
+                    die(f"data/genres.json: data/i18n.json 에 {item['meta']['name_key']} 가 없습니다.")
+        for key in ("nav.all_games", "nav.all_by_genre", "genre.all", "genre.label",
+                    "genre.view_all", "badge.soon", "hub.soon.note", "hub.soon.desc"):
+            if not self.P.has(key):
+                die(f"data/i18n.json 에 {key} 가 없습니다.")
+        for item in self.nav_quick:
+            if not self.P.has(item["label_key"]):
+                die(f"data/i18n.json 에 nav_quick 라벨 {item['label_key']} 가 없습니다.")
 
     def validate_policy_pages(self) -> None:
         """애드센스 심사를 위해 항상 있어야 하는 페이지(소개·문의·개인정보·약관)."""
@@ -820,39 +921,72 @@ class Site:
             die("data/pages.json 이 {email} 자리표시자를 쓰지만 config.json 의 contact_email 이 비어 있습니다.")
 
     # ---------------- 공통 조각 ---------------- #
-    # 게임 스위처 순서는 여기 한 곳에서만 정합니다. site/extra/ 독립 허브도 같은 순서를 씁니다.
-    SWITCHER_EXTRA_APPS = ("silver-palace", "lol", "pokemon")
-    SWITCHER_GAME_SLUGS = ("gta-6", "ananta")
+    # 게임 링크의 순서·묶음은 data/genres.json 한 곳에서 정합니다.
+    # site/extra/ 독립 허브도 build_extra() 가 같은 nav() 결과를 받아 씁니다.
 
     def nav(self, lang: str, page: str, game: Game | None = None) -> str:
-        """상단 게임 스위처 — 모든 페이지에서 같은 순서·같은 간격."""
-        links: list[tuple[str, str, bool]] = [
-            (self.P.get("nav.hub", lang), self.url(lang, None, "hub"), page == "hub"),
-        ]
-        for slug in self.SWITCHER_EXTRA_APPS:
-            links.append((self.P.get(f"nav.{'silver' if slug == 'silver-palace' else slug}", lang),
-                          self.extra_app_href(slug), page == slug))
-        games_by_slug = {item.slug: item for item in self.games}
-        for slug in self.SWITCHER_GAME_SLUGS:
-            entry = games_by_slug.get(slug)
-            if entry is None:
-                continue
-            key = f"nav.{entry.slug.replace('-', '')}"
-            label = self.P.get(key, lang) if self.P.has(key) else entry.title(lang)
-            links.append((label, self.url(lang, entry, "home"),
-                          game is not None and game.slug == slug))
-        links.append((self.P.get("nav.guides", lang), self.static_url(lang, "guides"),
-                      page in ("guides", "guide")))
-        links.append((self.P.get("nav.about_page", lang), self.static_url(lang, "about"), page == "about"))
+        """상단 탐색 — 게임 목록 · '전체 게임' 장르 드롭다운 · 핵심 허브 · 가이드/소개.
 
-        out = []
-        for index, (label, href, current) in enumerate(links):
-            if index == len(links) - 2:
-                out.append('<span class="nx-games-sep" aria-hidden="true"></span>')
-            attr = ' aria-current="page"' if current else ""
-            out.append(f'<a href="{href}"{attr}>{esc(label)}</a>')
+        게임이 12종을 넘어도 헤더 한 줄이 넘치지 않도록, 개별 게임 링크는 드롭다운 안에서
+        장르별로 묶습니다. base.html 페이지와 site/extra/ 독립 허브가 이 함수 하나를 같이 씁니다.
+        """
+        hub_url = self.url(lang, None, "hub")
+        current_slug = game.slug if game is not None else (page if page in EXTRA_APPS else None)
+        quick_slugs = [item["slug"] for item in self.nav_quick]
+        total = len(self.genre_items())
+
+        columns = []
+        for group in self.genre_groups:
+            genre_id = group["id"]
+            rows = []
+            for item in group["items"]:
+                if item["kind"] == "game":
+                    current = ' aria-current="page"' if item["slug"] == current_slug else ""
+                    rows.append(f'<li><a href="{self.game_href(lang, item["slug"])}"{current}>'
+                                f'{esc(self.game_nav_label(lang, item["slug"]))}</a></li>')
+                else:
+                    rows.append(f'<li><span class="nx-mega-soon">{esc(self.P.get(item["meta"]["name_key"], lang))}'
+                                f'<small>{esc(self.P.get("badge.soon", lang))}</small></span></li>')
+            rows.append(f'<li><a class="nx-mega-all" href="{hub_url}?genre={genre_id}#games">'
+                        f'{esc(self.P.get("genre.view_all", lang))} →</a></li>')
+            columns.append(
+                '<details class="nx-mega-col" open>'
+                f'<summary class="nx-mega-head"><span>{esc(self.genre_label(genre_id, lang))}</span>'
+                f'<small>{esc(self.genre_sub(genre_id, lang))}</small></summary>'
+                f'<ul class="nx-mega-list">{"".join(rows)}</ul></details>'
+            )
+
+        mega_current = " is-current" if current_slug and current_slug not in quick_slugs else ""
+        mega = (
+            '<div class="nx-mega" data-nx-mega>'
+            f'<button class="nx-mega-btn{mega_current}" type="button" data-nx-mega-btn '
+            'aria-expanded="false" aria-controls="nx-mega-panel">'
+            f'<span>{esc(self.P.get("nav.all_games", lang))}</span>'
+            f'<span class="nx-mega-count" aria-hidden="true">{total}</span>'
+            '<span class="nx-mega-caret" aria-hidden="true">▾</span></button>'
+            '<div class="nx-mega-panel" id="nx-mega-panel" data-nx-mega-panel hidden>'
+            f'<div class="nx-mega-grid">{"".join(columns)}</div>'
+            f'<p class="nx-mega-foot"><a href="{hub_url}#games">'
+            f'{esc(self.P.get("nav.all_by_genre", lang))} →</a></p>'
+            '</div></div>'
+        )
+
+        out = [f'<a class="nx-games-home" href="{hub_url}"'
+               f'{" aria-current=\"page\"" if page == "hub" else ""}'
+               f'>{esc(self.P.get("nav.hub", lang))}</a>', mega]
+        for item in self.nav_quick:
+            current = ' aria-current="page"' if item["slug"] == current_slug else ""
+            out.append(f'<a class="nx-quick" href="{self.game_href(lang, item["slug"])}"{current}>'
+                       f'{esc(self.P.get(item["label_key"], lang))}</a>')
+        out.append('<span class="nx-games-sep" aria-hidden="true"></span>')
+        guides_current = ' aria-current="page"' if page in ("guides", "guide") else ""
+        out.append(f'<a href="{self.static_url(lang, "guides")}"{guides_current}>'
+                   f'{esc(self.P.get("nav.guides", lang))}</a>')
+        about_current = ' aria-current="page"' if page == "about" else ""
+        out.append(f'<a href="{self.static_url(lang, "about")}"{about_current}>'
+                   f'{esc(self.P.get("nav.about_page", lang))}</a>')
         return (f'<nav class="nx-games" id="nx-games" aria-label="{esc(self.P.get("nav.label", lang))}">'
-                + "".join(out) + "</nav>")
+                + "".join(out) + '</nav>')
 
     def lang_home_url(self, lang: str) -> str:
         return self.url(lang, None, "hub")
@@ -951,10 +1085,12 @@ class Site:
         )
 
     def footer_games(self, lang: str) -> str:
-        return "\n        ".join(
-            f'<li><a href="{self.url(lang, g, "home")}">{esc(g.title(lang))}</a></li>'
-            for g in self.games
-        )
+        items = [f'<li><a href="{self.url(lang, g, "home")}">{esc(g.title(lang))}</a></li>'
+                 for g in self.games]
+        items += [f'<li><a href="{self.extra_app_href(slug)}">'
+                  f'{esc(self.P.get(meta.get("label_key", f"nav.{slug}"), lang))}</a></li>'
+                  for slug, meta in EXTRA_APPS.items()]
+        return "\n        ".join(items)
 
     def render_page(self, *, lang: str, game: Game | None, page: str, title: str, description: str,
                     body: str, scripts: str = "", jsonld: dict | None = None,
@@ -1085,13 +1221,16 @@ class Site:
       </form>"""
 
     # ---------------- 페이지: 허브 ---------------- #
-    def game_card(self, game: Game, lang: str, pages_count: int) -> str:
+    def game_card(self, game: Game, lang: str) -> str:
         accent = game.theme_value("accent", "#ff2e63")
         mark = game.theme_value("mark", game.slug[:1].upper())
         name = game.title(lang)
         name_en = game.title_en()
         sub = "" if (lang == "en" or name == name_en) else f"<small>{esc(name_en)}</small>"
         release = game.release_display(lang)
+        genre_id = self.genre_of.get(game.slug, "")
+        genre_chip = (f'<span class="nx-tag nx-tag--genre">{esc(self.genre_label(genre_id, lang))}</span>'
+                      if genre_id else "")
         if game.status == "active":
             badge = f'<span class="badge active">{esc(self.t("badge.active", lang, game))}</span>'
             release_line = f'{esc(self.t("hub.card.release", lang))} · {esc(release)}'
@@ -1114,10 +1253,10 @@ class Site:
         cta = tr(game.meta.get("card", {}).get("cta"), lang) or self.t("hub.card.open", lang, game)
         summary = tr(game.meta.get("card", {}).get("summary"), lang)
         return f"""
-      <a class="card game-card" href="{self.url(lang, game, "home")}" style="--card-accent:{esc(accent)}">
+      <a class="card game-card" href="{self.url(lang, game, "home")}" data-genre-card data-genre="{esc(genre_id)}" style="--card-accent:{esc(accent)}">
         <div class="game-card-top">
           <span class="game-mark" aria-hidden="true">{esc(mark)}</span>
-          {badge}
+          <span class="game-card-topchips">{genre_chip}{badge}</span>
         </div>
         <h3 class="game-card-name">{esc(name)}{sub}</h3>
         <p class="game-card-release">{release_line}</p>
@@ -1143,11 +1282,14 @@ class Site:
                 if meta.get("release_note_key") else meta.get("release_note", ""))
         release_line = esc(note) if note else (
             f'{esc(self.P.get("hub.card.release", lang))} · {esc(release)}' if release else "")
+        genre_id = self.genre_of.get(slug, "")
+        genre_chip = (f'<span class="nx-tag nx-tag--genre">{esc(self.genre_label(genre_id, lang))}</span>'
+                      if genre_id else "")
         return f"""
-      <a class="card game-card" href="{self.extra_app_href(slug)}" style="--card-accent:{esc(accent)}">
+      <a class="card game-card" href="{self.extra_app_href(slug)}" data-genre-card data-genre="{esc(genre_id)}" style="--card-accent:{esc(accent)}">
         <div class="game-card-top">
           <span class="game-mark" aria-hidden="true">{esc(mark)}</span>
-          <span class="badge active">{esc(self.P.get('badge.active', lang))}</span>
+          <span class="game-card-topchips">{genre_chip}<span class="badge active">{esc(self.P.get('badge.active', lang))}</span></span>
         </div>
         <h3 class="game-card-name">{esc(name)}{sub}</h3>
         <p class="game-card-release">{release_line}</p>
@@ -1158,6 +1300,28 @@ class Site:
           <span class="go">{esc(self.P.get('hub.extra.cta', lang))} →</span>
         </div>
       </a>"""
+
+    def soon_card(self, item: dict, lang: str) -> str:
+        """허브가 아직 없는 게임 — 링크 없는 카드로 장르 묶음 안에 자리만 집아 둡니다(404 링크 금지)."""
+        meta = item["meta"]
+        genre_id = item["genre"]
+        name = self.P.get(meta["name_key"], lang)
+        name_en = self.P.get(meta["name_key"], "en")
+        sub = "" if (lang == "en" or name == name_en) else f"<small>{esc(name_en)}</small>"
+        return f"""
+      <div class="card game-card game-card--soon" data-genre-card data-genre="{esc(genre_id)}" style="--card-accent:{esc(meta.get('accent', '#8b93a7'))}">
+        <div class="game-card-top">
+          <span class="game-mark" aria-hidden="true">{esc(meta.get('mark') or name[:1])}</span>
+          <span class="game-card-topchips"><span class="nx-tag nx-tag--genre">{esc(self.genre_label(genre_id, lang))}</span><span class="badge upcoming">{esc(self.P.get('badge.soon', lang))}</span></span>
+        </div>
+        <h3 class="game-card-name">{esc(name)}{sub}</h3>
+        <p class="game-card-summary">{esc(self.P.get('hub.soon.desc', lang))}</p>
+        <div class="game-card-mods"><span class="is-planned">{esc(self.P.get('hub.card.db_soon', lang))}</span></div>
+        <div class="game-card-foot">
+          <span class="status-dot">{esc(self.P.get('badge.soon', lang))}</span>
+          <span class="go is-soon">{esc(self.P.get('badge.planned', lang))}</span>
+        </div>
+      </div>"""
 
     def hub_tool_href(self, lang: str, game_slug: str | None, href: str) -> str:
         if game_slug in EXTRA_APPS:
@@ -1221,8 +1385,39 @@ class Site:
         pages_count = ((pages_per_game + len(EXTRA_APPS)) * len(self.languages)
                        + len(self.languages) * len(STATIC_PAGES))
         game_total = len(self.games) + len(EXTRA_APPS)
-        cards = "".join(self.game_card(g, lang, pages_count) for g in self.games)
-        cards += "".join(self.extra_game_card(slug, lang) for slug in EXTRA_APPS)
+
+        # 장르 필터 탭 — 전체 + 장르별. 괄호 안 숫자는 그 묶음에 든 게임 수입니다.
+        filters = [
+            f'<button type="button" role="tab" aria-selected="true" data-genre-filter="all">'
+            f'{esc(self.P.get("genre.all", lang))}<small>{len(self.genre_items())}</small></button>'
+        ]
+        for group in self.genre_groups:
+            filters.append(
+                f'<button type="button" role="tab" aria-selected="false" data-genre-filter="{group["id"]}">'
+                f'{esc(self.genre_label(group["id"], lang))}<small>{len(group["items"])}</small></button>'
+            )
+        genre_filter = ('<div class="nx-seg nx-genretabs" role="tablist" '
+                        f'aria-label="{esc(self.P.get("genre.label", lang))}">'
+                        + "".join(filters) + '</div>')
+
+        # 장르별 묶음 — 묶음 제목 아래에 게임 카드, 허브가 없는 게임은 링크 없는 카드로 자리만.
+        blocks = []
+        for group in self.genre_groups:
+            group_cards = []
+            for item in group["items"]:
+                if item["kind"] == "game":
+                    group_cards.append(self.extra_game_card(item["slug"], lang)
+                                       if item["slug"] in EXTRA_APPS
+                                       else self.game_card(item["game"], lang))
+                else:
+                    group_cards.append(self.soon_card(item, lang))
+            blocks.append(
+                f'<div class="genre-block" data-genre-group="{group["id"]}">'
+                f'<h3 class="genre-head"><span>{esc(self.genre_label(group["id"], lang))}</span>'
+                f'<small>{esc(self.genre_sub(group["id"], lang))}</small></h3>'
+                f'<div class="game-grid">{"".join(group_cards)}</div></div>'
+            )
+        cards = "".join(blocks)
         points = "".join(
             f"""
       <article class="card feature-card">
@@ -1291,8 +1486,10 @@ class Site:
       <h2>{esc(self.P.get('hub.games.title', lang))}</h2>
       <p>{esc(self.P.get('hub.games.sub', lang))}</p>
     </div>
-    <div class="game-grid{' is-five' if game_total == 5 else ''}">{cards}
+    {genre_filter}
+    <div class="genre-blocks" data-genre-blocks>{cards}
     </div>
+    <p class="genre-note" data-genre-note>{esc(self.P.get('hub.soon.note', lang))}</p>
   </div>
 </section>
 {tools}
@@ -2766,7 +2963,9 @@ class Site:
 
             for game, page, title, desc, body, jsonld in pages:
                 scripts = ""
-                if page == "home" and game.status == "active":
+                if page == "hub":
+                    scripts = f'<script src="{self.asset_url("/assets/js/genre.js")}?v={self.build_id}" defer></script>'
+                elif page == "home" and game.status == "active":
                     scripts = (f'<script>window.__RELEASE__ = {json.dumps({"iso": game.release_iso(), "liveLabel": self.t("home.countdown.live", lang, game)}, ensure_ascii=False)};</script>'
                                f'\n<script src="{self.asset_url("/assets/js/hub-tools.js")}?v={self.build_id}" defer></script>')
                 elif page == "characters":
@@ -3146,7 +3345,11 @@ ul{{list-style:none;padding:0;display:flex;gap:1rem}} a{{color:{esc(game.theme_v
         return f"{self.base_path}/{slug}/"
 
     def build_extra(self) -> int:
-        """site/extra/ 아래 파일을 dist/ 루트로 복사하고 자리표시자를 치환합니다."""
+        """site/extra/ 아래 파일을 dist/ 루트로 복사하고 자리표시자를 치환합니다.
+
+        {{NAV}} 는 이 사이트의 nav() 결과로 바뀝니다 — 독립 허브도 본체와 같은
+        게임 드롭다운·현재 페이지 표시를 쓰도록 마크업을 한 곳에서 내려 줍니다.
+        """
         if not EXTRA_DIR.exists():
             return 0
         count = 0
@@ -3155,6 +3358,12 @@ ul{{list-style:none;padding:0;display:flex;gap:1rem}} a{{color:{esc(game.theme_v
                 continue
             rel = path.relative_to(EXTRA_DIR).as_posix()
             text = path.read_text(encoding="utf-8")
+            if "{{NAV}}" in text:
+                slug = rel.split("/")[0]
+                if slug not in EXTRA_APPS:
+                    die(f"site/extra/{rel}: {{{{NAV}}}} 를 쓰려면 첫 폴더가 EXTRA_APPS 의 slug 여야 합니다.")
+                lang = EXTRA_APPS[slug].get("lang", self.default_lang)
+                text = text.replace("{{NAV}}", self.nav(lang, slug, None))
             text = (text.replace("{{ORIGIN}}", self.origin)
                         .replace("{{BASE}}", self.base_path)
                         .replace("{{SITE_NAME}}", self.site_name)

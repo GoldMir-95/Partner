@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-15",
+  "notice": "장르별 묶음 — 상단 네비게이션의 '전체 게임' 드롭다운과 홈의 장르 필터가 이 파일 하나를 읽습니다. 게임 페이지가 있는 타이틀은 {\"slug\": ...} 로, 아직 허브가 없는 타이틀은 {\"soon\": ...} 으로 적고 아래 soon 사전에 이름 키(i18n 의 soon.<key>)·영문명·마크를 둡니다. 여기 없는 slug 가 있으면 빌드가 멈춥니다. 장르 이름과 부제는 data/i18n.json 의 genre.<id> · genre.<id>.sub 입니다.",
+  "nav_quick": [
+    { "slug": "silver-palace", "label_key": "nav.short.silver" },
+    { "slug": "lol", "label_key": "nav.short.lol" },
+    { "slug": "ananta", "label_key": "nav.short.ananta" }
+  ],
+  "genres": [
+    {
+      "id": "battle",
+      "games": [
+        { "slug": "lol" },
+        { "slug": "pokemon" },
+        { "soon": "tft" }
+      ]
+    },
+    {
+      "id": "rpg",
+      "games": [
+        { "slug": "silver-palace" },
+        { "slug": "ananta" },
+        { "slug": "palworld-mobile" },
+        { "soon": "wuwa" },
+        { "soon": "genshin" },
+        { "soon": "starrail" }
+      ]
+    },
+    {
+      "id": "shooter",
+      "games": [
+        { "slug": "gta-6" },
+        { "soon": "arc-raiders" }
+      ]
+    },
+    {
+      "id": "roguelike",
+      "games": [
+        { "slug": "dednet" },
+        { "soon": "maplestory" },
+        { "soon": "sts2" }
+      ]
+    }
+  ],
+  "soon": {
+    "tft": { "name_key": "soon.tft", "mark": "T", "accent": "#4f8ef7" },
+    "wuwa": { "name_key": "soon.wuwa", "mark": "W", "accent": "#22d3ee" },
+    "genshin": { "name_key": "soon.genshin", "mark": "G", "accent": "#60a5fa" },
+    "starrail": { "name_key": "soon.starrail", "mark": "HS", "accent": "#a78bfa" },
+    "arc-raiders": { "name_key": "soon.arc-raiders", "mark": "AR", "accent": "#f97316" },
+    "maplestory": { "name_key": "soon.maplestory", "mark": "M", "accent": "#34d399" },
+    "sts2": { "name_key": "soon.sts2", "mark": "S2", "accent": "#f43f5e" }
+  }
+}

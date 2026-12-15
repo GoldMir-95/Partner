@@ -223,6 +223,21 @@ cp data/games/palworld-mobile/game_meta.json data/games/my-game/game_meta.json
 문구를 게임에 맞게 바꾸려면 `data/games/<slug>/i18n.json` 을 추가하세요(선택).
 `data/i18n.json`(플랫폼 공통)의 같은 키를 덮어씁니다. 예: `home.title`, `meta.game.home.desc`.
 
+### 4단계 · `data/genres.json` 의 장르 묶음에 넣기
+
+상단 **'전체 게임' 드롭다운**과 홈의 **장르 필터 탭**은 `data/genres.json` 하나만 읽습니다.
+장르가 정해지지 않은 게임이 있으면 빌드가 멈추므로, 게임을 등록하면 여기에도 반드시 한 줄 넣습니다.
+
+```json
+{ "id": "battle", "games": [{ "slug": "lol" }, { "soon": "tft" }] }
+```
+
+- `slug` — 페이지가 있는 게임 (registry 또는 `site/extra/` 의 독립 허브).
+- `soon` — 아직 허브가 없는 게임. 아래 `soon` 사전에 `name_key`(=`data/i18n.json` 의 이름 키)·`mark`·`accent` 를 둡니다.
+  홈에서는 링크 없는 **"순차 오픈 예정"** 카드로 자리만 잡습니다. 404 링크는 만들지 않습니다.
+- 장르 이름·부제는 `genre.<id>` · `genre.<id>.sub` 키로 세 언어를 모두 채웁니다.
+- 헤더에 남길 핵심 허브 바로가기는 `nav_quick`(slug + `label_key`)입니다.
+
 마지막으로:
 
 ```bash

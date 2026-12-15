@@ -93,6 +93,136 @@
       "en": "Silver Palace",
       "zh-Hant": "Silver Palace"
     },
+    "nav.all_games": {
+      "ko": "전체 게임",
+      "en": "All games",
+      "zh-Hant": "全部遊戲"
+    },
+    "nav.all_by_genre": {
+      "ko": "장르별 전체 목록",
+      "en": "All games by genre",
+      "zh-Hant": "依類型看全部"
+    },
+    "nav.short.silver": {
+      "ko": "실버 팰리스",
+      "en": "Silver Palace",
+      "zh-Hant": "Silver Palace"
+    },
+    "nav.short.lol": {
+      "ko": "LoL",
+      "en": "LoL",
+      "zh-Hant": "LoL"
+    },
+    "nav.short.ananta": {
+      "ko": "아난타",
+      "en": "ANANTA",
+      "zh-Hant": "無限大"
+    },
+    "genre.label": {
+      "ko": "장르별 보기",
+      "en": "Browse by genre",
+      "zh-Hant": "依類型瀏覽"
+    },
+    "genre.all": {
+      "ko": "전체",
+      "en": "All",
+      "zh-Hant": "全部"
+    },
+    "genre.view_all": {
+      "ko": "전체 보기",
+      "en": "View all",
+      "zh-Hant": "查看全部"
+    },
+    "genre.battle": {
+      "ko": "전략 · 배틀",
+      "en": "Strategy · Battle",
+      "zh-Hant": "策略 · 對戰"
+    },
+    "genre.battle.sub": {
+      "ko": "MOBA · 오토배틀러 · 대전",
+      "en": "MOBA · Auto battler · Fighting",
+      "zh-Hant": "MOBA · 自走棋 · 對戰"
+    },
+    "genre.rpg": {
+      "ko": "오픈월드 · RPG",
+      "en": "Open World · RPG",
+      "zh-Hant": "開放世界 · RPG"
+    },
+    "genre.rpg.sub": {
+      "ko": "서브컬처 · 오픈월드 액션 RPG",
+      "en": "Anime · open-world action RPG",
+      "zh-Hant": "二次元 · 開放世界動作 RPG"
+    },
+    "genre.shooter": {
+      "ko": "슈터 · 액션",
+      "en": "Shooter · Action",
+      "zh-Hant": "射擊 · 動作"
+    },
+    "genre.shooter.sub": {
+      "ko": "오픈월드 슈터 · 추출 슈터",
+      "en": "Open-world & extraction shooters",
+      "zh-Hant": "開放世界 · 撤離射擊"
+    },
+    "genre.roguelike": {
+      "ko": "MMORPG · 로그라이크",
+      "en": "MMORPG · Roguelike",
+      "zh-Hant": "MMORPG · Roguelike"
+    },
+    "genre.roguelike.sub": {
+      "ko": "MMORPG · 로그라이크 덱빌딩",
+      "en": "MMORPG & roguelike deckbuilders",
+      "zh-Hant": "MMORPG · Roguelike 牌組構築"
+    },
+    "badge.soon": {
+      "ko": "순차 오픈 예정",
+      "en": "Rolling out",
+      "zh-Hant": "陸續開放"
+    },
+    "hub.soon.note": {
+      "ko": "순차 오픈 예정으로 표시된 게임은 장르 묶음에 자리를 잡아 두었고, 허브가 열리는 순서대로 링크가 연결됩니다.",
+      "en": "Titles marked rolling out keep their place in the genre groups; each is linked as its hub opens.",
+      "zh-Hant": "標示「陸續開放」的遊戲已在類型分組中預留位置，專站上線後依序連結。"
+    },
+    "hub.soon.desc": {
+      "ko": "허브 오픈 준비 중 — 티어표와 핵심 도구를 함께 공개합니다.",
+      "en": "Hub in preparation — tier tables and core tools open with it.",
+      "zh-Hant": "專站籌備中 — 梯度表與核心工具將同步開放。"
+    },
+    "soon.tft": {
+      "ko": "롤토체스",
+      "en": "Teamfight Tactics",
+      "zh-Hant": "聯盟戰棋"
+    },
+    "soon.wuwa": {
+      "ko": "명조",
+      "en": "Wuthering Waves",
+      "zh-Hant": "鳴潮"
+    },
+    "soon.genshin": {
+      "ko": "원신",
+      "en": "Genshin Impact",
+      "zh-Hant": "原神"
+    },
+    "soon.starrail": {
+      "ko": "붕괴: 스타레일",
+      "en": "Honkai: Star Rail",
+      "zh-Hant": "崩壞：星穹鐵道"
+    },
+    "soon.arc-raiders": {
+      "ko": "아크 레이더스",
+      "en": "ARC Raiders",
+      "zh-Hant": "ARC Raiders"
+    },
+    "soon.maplestory": {
+      "ko": "메이플스토리",
+      "en": "MapleStory",
+      "zh-Hant": "新楓之谷"
+    },
+    "soon.sts2": {
+      "ko": "슬레이 더 스파이어 2",
+      "en": "Slay the Spire 2",
+      "zh-Hant": "殺戮尖塔 2"
+    },
     "nav.roadmap": {
       "ko": "출시 일정",
       "en": "Releases",
