@@ -1580,7 +1580,7 @@ class Site:
                   f'<span>{esc(label)}</span></div>'
             note = self.t("home.countdown.note", lang, game) if game.S.has("home.countdown.note") else ""
             release_text = game.release_display(lang)
-            if note.startswith(release_text):
+            if note and release_text and release_text in note:
                 summary = esc(note)
             else:
                 summary = esc(release_text) + ((" · " + esc(note)) if note else "")
