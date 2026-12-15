@@ -23,9 +23,9 @@
 <meta name="theme-color" content="#08090f">
 
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/style.css?v=bde4f34935">
+<link rel="stylesheet" href="/assets/css/style.css?v=58d65b42a8">
 <link rel="alternate" type="application/rss+xml" title="GMeta" href="/feed.xml">
-<meta name="search-index" content="/assets/data/search-bde4f34935.json">
+<meta name="search-index" content="/assets/data/search-58d65b42a8.json">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"GMeta","url":"https://goldmir-95.github.io/ko/","inLanguage":"ko","description":"아난타·팰월드 모바일·PUBG: DED.NET을 한 주소에서. 게임을 고르면 캐릭터 DB, 무기 피해 계산기, 지도 허브가 열립니다. 모든 수치에 출처와 확인일을 붙입니다.","potentialAction":{"@type":"SearchAction","target":"https://goldmir-95.github.io/ko/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"ItemList","name":"게임 목록","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"name":"아난타","url":"https://goldmir-95.github.io/ko/ananta/"},{"@type":"ListItem","position":2,"name":"팰월드 모바일","url":"https://goldmir-95.github.io/ko/palworld-mobile/"},{"@type":"ListItem","position":3,"name":"PUBG: DED.NET","url":"https://goldmir-95.github.io/ko/dednet/"}]}]}</script>
 
@@ -66,10 +66,12 @@
 
 <section class="hero hero--hub">
   <div class="wrap">
-    <p class="eyebrow">게임 정보 허브 · 4개 게임 · 3개 언어</p>
-    <h1><span class="h1-name">모든 게임을 한 주소에서</span><span class="h1-line">게임 하나를 고르면, 숫자와 지도가 따라옵니다.</span></h1>
-    <p class="hero-sub">신작 출시 전 정보부터 캐릭터 데이터, 피해 계산기, 지도까지 한 곳에 모읍니다. 지금은 실버 팰리스와 아난타를 다루고, 팰월드 모바일과 PUBG: DED.NET은 출시 전 정보부터 쌓고 있습니다.</p>
-    
+    <div class="hub-hero-grid">
+      <div class="hub-hero-copy">
+        <p class="eyebrow">게임 정보 허브 · 4개 게임 · 3개 언어</p>
+        <h1><span class="h1-name">모든 게임을 한 주소에서</span><span class="h1-line">게임 하나를 고르면, 숫자와 지도가 따라옵니다.</span></h1>
+        <p class="hero-sub">신작 출시 전 정보부터 캐릭터 데이터, 피해 계산기, 지도까지 한 곳에 모읍니다. 지금은 실버 팰리스와 아난타를 다루고, 팰월드 모바일과 PUBG: DED.NET은 출시 전 정보부터 쌓고 있습니다.</p>
+        
       <form class="quick-search quick-search--inline" role="search" data-search-box autocomplete="off">
         <label class="visually-hidden" for="q-inline">게임·페이지 빠른 검색</label>
         <div class="quick-search-field">
@@ -85,12 +87,48 @@
           <p class="quick-search-empty" data-search-empty hidden>일치하는 게임·페이지가 없습니다.</p>
         </div>
       </form>
-    <div class="hub-quick"><a class="chip hub-quick-chip" href="/silver-palace/#tab-roster">캐릭터 도감</a><a class="chip hub-quick-chip" href="/silver-palace/#tab-routine">활력·천장</a><a class="chip hub-quick-chip" href="/ko/ananta/tools/calculator/">아난타 계산기</a><a class="chip hub-quick-chip" href="/ko/ananta/map/">노바시티 지도</a></div>
-    <ul class="hub-stats">
-      <li><strong>4</strong><span>등록된 게임</span></li>
-      <li><strong>36</strong><span>생성된 페이지</span></li>
-      <li><strong>3</strong><span>지원 언어</span></li>
-    </ul>
+        <ul class="hub-stats">
+          <li><strong>4</strong><span>등록된 게임</span></li>
+          <li><strong>36</strong><span>생성된 페이지</span></li>
+          <li><strong>3</strong><span>지원 언어</span></li>
+        </ul>
+      </div>
+      
+      <aside class="card hub-quick-panel">
+        <p class="hub-quick-title">지금 바로 여는 화면</p>
+        <ul class="hub-quick-list">
+        <li>
+          <a href="/silver-palace/#tab-roster">
+            <span class="n mono">01</span>
+            <span class="t"><b>캐릭터 도감</b><small>실버 팰리스</small></span>
+            <span class="g" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="/silver-palace/#tab-routine">
+            <span class="n mono">02</span>
+            <span class="t"><b>활력·천장</b><small>실버 팰리스</small></span>
+            <span class="g" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="/ko/ananta/tools/calculator/">
+            <span class="n mono">03</span>
+            <span class="t"><b>아난타 계산기</b><small>아난타</small></span>
+            <span class="g" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="/ko/ananta/map/">
+            <span class="n mono">04</span>
+            <span class="t"><b>노바시티 지도</b><small>아난타</small></span>
+            <span class="g" aria-hidden="true">→</span>
+          </a>
+        </li>
+        </ul>
+        <a class="hub-quick-more" href="#tools">실전 도구 전체 보기 →</a>
+      </aside>
+    </div>
   </div>
 </section>
 
@@ -421,8 +459,8 @@
     </form>
   </div>
 </div>
-<script src="/assets/js/app.js?v=bde4f34935" defer></script>
-<script src="/assets/js/search.js?v=bde4f34935" defer></script>
+<script src="/assets/js/app.js?v=58d65b42a8" defer></script>
+<script src="/assets/js/search.js?v=58d65b42a8" defer></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5619557886268899" crossorigin="anonymous"></script>
 </body>
 </html>

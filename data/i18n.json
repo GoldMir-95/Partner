@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "updated_at": "2026-12-15T06:20:00Z",
+  "updated_at": "2026-12-15T06:35:00Z",
   "languages": [
     "ko",
     "en",
@@ -1712,6 +1712,16 @@
       "ko": "아난타 캐릭터",
       "en": "ANANTA characters",
       "zh-Hant": "無限大角色"
+    },
+    "hub.quick.title": {
+      "ko": "지금 바로 여는 화면",
+      "en": "Open right now",
+      "zh-Hant": "立即開啟的頁面"
+    },
+    "hub.quick.more": {
+      "ko": "실전 도구 전체 보기",
+      "en": "All tools",
+      "zh-Hant": "查看全部工具"
     }
   }
 }

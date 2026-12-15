@@ -274,9 +274,22 @@ code, kbd { font-family: var(--mono); font-size: 0.9em; }
 .tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
 .tool-grid .tool-card h3 { font-size: 0.98rem; line-height: 1.4; }
 .tool-grid .tool-card .go { margin-top: 0.55rem; }
-.hub-quick { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
-.hub-quick .chip { text-decoration: none; color: var(--text); background: rgba(255, 255, 255, 0.04); }
-.hub-quick .chip:hover { color: #fff; border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.hub-hero-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.8fr); gap: 2.4rem; align-items: end; }
+@media (max-width: 900px) { .hub-hero-grid { grid-template-columns: 1fr; gap: 1.6rem; } }
+.hub-quick-panel { padding: 1.1rem 1.15rem 0.95rem; background: rgba(255, 255, 255, 0.025); }
+.hub-quick-title { margin: 0 0 0.55rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-2); }
+.hub-quick-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.hub-quick-list a { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; gap: 0.5rem; align-items: center; padding: 0.55rem 0.1rem; border-bottom: 1px solid var(--border); }
+.hub-quick-list li:last-child a { border-bottom: 0; }
+.hub-quick-list .n { font-size: 0.7rem; color: var(--muted-2); }
+.hub-quick-list .t { min-width: 0; }
+.hub-quick-list .t b { display: block; font-size: 0.88rem; font-weight: 650; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hub-quick-list .t small { display: block; font-size: 0.7rem; color: var(--muted-2); margin-top: 0.1rem; }
+.hub-quick-list .g { font-size: 0.8rem; color: var(--accent); transition: transform 0.14s ease; }
+.hub-quick-list a:hover .t b { color: #fff; }
+.hub-quick-list a:hover .g { transform: translateX(2px); }
+.hub-quick-more { display: inline-block; margin-top: 0.75rem; font-size: 0.78rem; font-weight: 700; color: var(--accent); }
+.hub-quick-more:hover { text-decoration: underline; text-underline-offset: 3px; }
 .tool-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
 .tool-card h3 { font-size: 1.02rem; margin-bottom: 0.35rem; }
 .tool-card p { color: var(--muted); font-size: 0.86rem; flex: 1; }

@@ -1104,13 +1104,31 @@ class Site:
 </section>
 """
 
-    def quick_links(self, lang: str) -> str:
-        chips = "".join(
-            f'<a class="chip hub-quick-chip" href="{self.hub_tool_href(lang, game_slug, href)}">'
-            f'{esc(self.P.get(f"hub.tool.{key}.short", lang))}</a>'
-            for key, game_slug, href in HUB_QUICK_LINKS
-        )
-        return f'<div class="hub-quick">{chips}</div>'
+    def quick_panel(self, lang: str) -> str:
+        """첫 화면 오른쪽에 붙는 퀵 툴 목록(OP.GG식 바로가기)."""
+        rows = []
+        for index, (key, game_slug, href) in enumerate(HUB_QUICK_LINKS, start=1):
+            if game_slug in EXTRA_APPS:
+                game_label = self.P.get(EXTRA_APPS[game_slug].get("label_key", f"nav.{game_slug}"), lang)
+            elif game_slug in self.by_slug:
+                game_label = self.by_slug[game_slug].title(lang)
+            else:
+                game_label = ""
+            rows.append(f"""
+        <li>
+          <a href="{self.hub_tool_href(lang, game_slug, href)}">
+            <span class="n mono">{index:02d}</span>
+            <span class="t"><b>{esc(self.P.get(f'hub.tool.{key}.short', lang))}</b><small>{esc(game_label)}</small></span>
+            <span class="g" aria-hidden="true">→</span>
+          </a>
+        </li>""")
+        return f"""
+      <aside class="card hub-quick-panel">
+        <p class="hub-quick-title">{esc(self.P.get('hub.quick.title', lang))}</p>
+        <ul class="hub-quick-list">{''.join(rows)}
+        </ul>
+        <a class="hub-quick-more" href="#tools">{esc(self.P.get('hub.quick.more', lang))} →</a>
+      </aside>"""
 
     def hub_body(self, lang: str) -> str:
         pages_per_game = sum(len(g.modules_active()) for g in self.games)
@@ -1155,7 +1173,7 @@ class Site:
         </li>"""
         search = self.search_box(lang, variant="inline")
         tools = self.tools_section(lang)
-        quick = self.quick_links(lang)
+        quick = self.quick_panel(lang)
         gsec = self.guides_section(
             lang, self.guides[:6], section_id="guides",
             title_key="hub.guides.title", sub_key="hub.guides.sub",
@@ -1164,16 +1182,20 @@ class Site:
         return f"""
 <section class="hero hero--hub">
   <div class="wrap">
-    <p class="eyebrow">{esc(self.P.get('hub.kicker', lang))}</p>
-    <h1><span class="h1-name">{esc(self.P.get('hub.title_accent', lang))}</span><span class="h1-line">{esc(self.P.get('hub.title', lang))}</span></h1>
-    <p class="hero-sub">{esc(self.P.get('hub.sub', lang))}</p>
-    {search}
-    {quick}
-    <ul class="hub-stats">
-      <li><strong>{game_total}</strong><span>{esc(self.P.get('hub.stats.games', lang))}</span></li>
-      <li><strong>{pages_count}</strong><span>{esc(self.P.get('hub.stats.pages', lang))}</span></li>
-      <li><strong>{len(self.languages)}</strong><span>{esc(self.P.get('hub.stats.langs', lang))}</span></li>
-    </ul>
+    <div class="hub-hero-grid">
+      <div class="hub-hero-copy">
+        <p class="eyebrow">{esc(self.P.get('hub.kicker', lang))}</p>
+        <h1><span class="h1-name">{esc(self.P.get('hub.title_accent', lang))}</span><span class="h1-line">{esc(self.P.get('hub.title', lang))}</span></h1>
+        <p class="hero-sub">{esc(self.P.get('hub.sub', lang))}</p>
+        {search}
+        <ul class="hub-stats">
+          <li><strong>{game_total}</strong><span>{esc(self.P.get('hub.stats.games', lang))}</span></li>
+          <li><strong>{pages_count}</strong><span>{esc(self.P.get('hub.stats.pages', lang))}</span></li>
+          <li><strong>{len(self.languages)}</strong><span>{esc(self.P.get('hub.stats.langs', lang))}</span></li>
+        </ul>
+      </div>
+      {quick}
+    </div>
   </div>
 </section>
 
