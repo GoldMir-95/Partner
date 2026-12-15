@@ -908,7 +908,7 @@
           <thead><tr><th>콘텐츠</th><th>무엇을 하는 곳인가</th></tr></thead>
           <tbody>
             <tr><td><strong>생각 실험</strong></td><td>고정 10개 스테이지와 주기적으로 바뀌는 브레인스토밍으로 구성된 도전 콘텐츠입니다.</td></tr>
-            <tr><td><strong>힐베르트 호텔</strong></td><td>도시 거점. 운명의 조각으로 원하는 5성 책을 교환하는 곳으로 정리돼 있습니다.</td></tr>
+            <tr><td><strong>힐베르트 호텔</strong></td><td>1.0 업데이트 노트에 이름이 올라온 도시 거점 시설입니다.</td></tr>
             <tr><td><strong>스칼렛 갬빗</strong></td><td>1.0에 함께 열린 도시 콘텐츠입니다.</td></tr>
             <tr><td><strong>커피하우스</strong></td><td>도시 생활 콘텐츠. 자유 시간을 쓰는 활동이 모여 있습니다.</td></tr>
             <tr><td><strong>왕실 마술 경기</strong></td><td>1.0 업데이트 노트에 이름이 올라온 경기 콘텐츠입니다.</td></tr>
@@ -923,7 +923,7 @@
         <h3><span>🧭 초반 루틴 체크리스트</span><span class="tag emerald">브라우저 저장</span></h3>
         <div class="step-item"><input type="checkbox" data-routine="stamina" onchange="toggleRoutine(this)" /> <span><strong>활력 240이 넘기 전에 소모:</strong> 6분당 1 회복, 24시간이면 가득 찹니다. 가득 차면 회복이 멈춥니다.</span></div>
         <div class="step-item"><input type="checkbox" data-routine="freetime" onchange="toggleRoutine(this)" /> <span><strong>자유 시간 회수:</strong> 상한 300. 도시 콘텐츠에 쓰는 별도 게이지입니다.</span></div>
-        <div class="step-item"><input type="checkbox" data-routine="daily" onchange="toggleRoutine(this)" /> <span><strong>탐정의 지령 정산:</strong> 일일 초기화(서버 04:00 = KST 05:00) 전에 일일 임무를 마칩니다.</span></div>
+        <div class="step-item"><input type="checkbox" data-routine="daily" onchange="toggleRoutine(this)" /> <span><strong>일일 지령 정산:</strong> 일일 초기화(서버 04:00 = KST 05:00) 전에 일일 임무를 마칩니다.</span></div>
         <div class="step-item"><input type="checkbox" data-routine="attendance" onchange="toggleRoutine(this)" /> <span><strong>14일 추론 출석:</strong> 5성 신시아 2세와 전용 모티브가 무료로 들어오는 출석 이벤트입니다.</span></div>
         <div class="step-item"><input type="checkbox" data-routine="mail" onchange="toggleRoutine(this)" /> <span><strong>우편함 확인:</strong> 출시 기념 우편과 쿠폰 보상은 30일 안에 받아야 합니다.</span></div>
         <div class="step-item"><input type="checkbox" data-routine="weekly" onchange="toggleRoutine(this)" /> <span><strong>주간 지령:</strong> 월요일 서버 04:00 초기화 전에 주간 보상을 정산합니다.</span></div>
@@ -1547,7 +1547,7 @@ function renderDailyRoutine() {
   const items = [
     "일일 초기화 전 활력 소모 (상한 240)",
     "자유 시간 회수 (상한 300)",
-    "탐정의 지령 일일 보상 수령",
+    "일일 지령 보상 수령",
     "14일 추론 출석 확인",
     "우편함 30일 보관 보상 정리"
   ];
