@@ -105,9 +105,9 @@
         {
           "type": "p",
           "text": {
-            "ko": "GMeta의 지도 허브는 실제 지형이 아니라 배치를 확인하기 위한 화면입니다. 지도 그림과 마커는 자리표시자이고, 좌표는 출시 후 공개되는 대로 연결됩니다.",
-            "en": "The map hub on GMeta is a layout check, not real terrain. The map image and markers are placeholders; coordinates are connected as they are published after launch.",
-            "zh-Hant": "GMeta 的地圖中心是確認版面配置的畫面，並非實際地形；地圖底圖與標記為示意，座標將於上市後隨公開資料接上。"
+            "ko": "NEXA의 지도 허브는 실제 지형이 아니라 배치를 확인하기 위한 화면입니다. 지도 그림과 마커는 자리표시자이고, 좌표는 출시 후 공개되는 대로 연결됩니다.",
+            "en": "The map hub on NEXA is a layout check, not real terrain. The map image and markers are placeholders; coordinates are connected as they are published after launch.",
+            "zh-Hant": "NEXA 的地圖中心是確認版面配置的畫面，並非實際地形；地圖底圖與標記為示意，座標將於上市後隨公開資料接上。"
           }
         },
         {

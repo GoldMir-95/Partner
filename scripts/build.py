@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GMeta — 멀티게임 정보 플랫폼 정적 빌더.
+"""NEXA — 멀티게임 정보 플랫폼 정적 빌더.
 
 게임을 플러그인처럼 끼워 넣는 구조입니다. 표준 라이브러리만 사용하며 `npm install`이 필요 없습니다.
 
@@ -61,7 +61,7 @@ SITE = ROOT / "site"
 DIST = ROOT / "dist"
 EXTRA_DIR = SITE / "extra"
 
-# GMeta 공통 틀을 쓰지 않고 site/extra/ 에 통째로 두는 독립 허브 앱.
+# NEXA 공통 틀을 쓰지 않고 site/extra/ 에 통째로 두는 독립 허브 앱.
 # build_extra() 가 dist/ 루트로 복사하며 {{ORIGIN}}·{{BASE}} 자리표시자를 실제 값으로 바꿉니다.
 # card 는 허브 게임 그리드에 같은 모양으로 끼워 넣기 위한 정보입니다.
 EXTRA_APPS = {
@@ -77,10 +77,38 @@ EXTRA_APPS = {
             ("hub.silver.mod.routine", "#tab-routine"),
         ],
     },
+    "lol": {
+        "lang": "ko", "sitemap": True, "label_key": "nav.lol",
+        "title_en": "League of Legends",
+        "release_note_key": "hub.lol.release",
+        "accent": "#c8aa6e",
+        "mark": "L",
+        "mods": [
+            ("hub.lol.mod.mayhem", "#tab-mayhem"),
+            ("hub.lol.mod.augments", "#tab-augments"),
+            ("hub.lol.mod.solo", "#tab-solo"),
+        ],
+    },
+    "pokemon": {
+        "lang": "ko", "sitemap": True, "label_key": "nav.pokemon",
+        "title_en": "Pokémon Champions",
+        "release_note_key": "hub.pokemon.release",
+        "accent": "#f5c542",
+        "mark": "P",
+        "mods": [
+            ("hub.pokemon.mod.rank", "#tab-rank"),
+            ("hub.pokemon.mod.type", "#tab-type"),
+            ("hub.pokemon.mod.team", "#tab-team"),
+        ],
+    },
 }
 
 # 허브 첫 화면에서 바로 눌러 들어가는 실전 도구. (i18n 키, 게임 slug 또는 None, href)
 HUB_TOOLS = [
+    ("lol-aug", "lol", "#tab-mayhem"),
+    ("lol-build", "lol", "#tab-mayhem"),
+    ("pkm-type", "pokemon", "#tab-type"),
+    ("pkm-rank", "pokemon", "#tab-rank"),
     ("sp-roster", "silver-palace", "#tab-roster"),
     ("sp-stamina", "silver-palace", "#tab-routine"),
     ("sp-search", "silver-palace", "#tab-search"),
@@ -92,6 +120,8 @@ HUB_TOOLS = [
 
 # 허브 상단 검색창 아래 바로가기 칩. (i18n 키, 게임 slug 또는 None, href)
 HUB_QUICK_LINKS = [
+    ("lol-aug", "lol", "#tab-mayhem"),
+    ("pkm-type", "pokemon", "#tab-type"),
     ("sp-roster", "silver-palace", "#tab-roster"),
     ("sp-stamina", "silver-palace", "#tab-routine"),
     ("ananta-calc", "ananta", "tools/calculator/"),
@@ -642,7 +672,7 @@ class Site:
         self.languages: list[str] = self.config.get("languages", ["ko", "en", "zh-Hant"])
         self.default_lang: str = self.config.get("default_language", "en")
         self.slugs: dict[str, str] = self.config.get("lang_slugs", {})
-        self.site_name = self.config.get("site_name", "GMeta")
+        self.site_name = self.config.get("site_name", "NEXA")
         self.origin = origin.rstrip("/")
         self.base_path = normalize_base_path(
             base_path if base_path is not None else
@@ -781,6 +811,8 @@ class Site:
     def nav(self, lang: str, page: str) -> str:
         items = [
             ("nav.hub", self.url(lang, None, "hub"), page == "hub"),
+            ("nav.lol", self.extra_app_href("lol"), page == "lol"),
+            ("nav.pokemon", self.extra_app_href("pokemon"), page == "pokemon"),
             ("nav.silver", self.extra_app_href("silver-palace"), page == "silver-palace"),
             ("nav.guides", self.static_url(lang, "guides"), page in ("guides", "guide")),
             ("nav.roadmap", self.url(lang, None, "hub") + "#roadmap", False),
@@ -1059,8 +1091,10 @@ class Site:
         sub = "" if (lang == "en" or not name_en or name == name_en) else f"<small>{esc(name_en)}</small>"
         mods = "".join(f"<span>{esc(self.P.get(key, lang))}</span>" for key, _ in meta.get("mods", []))
         release = meta.get("release", "")
-        release_line = (f'{esc(self.P.get("hub.card.release", lang))} · {esc(release)}'
-                        if release else "")
+        note = (self.P.get(meta["release_note_key"], lang)
+                if meta.get("release_note_key") else meta.get("release_note", ""))
+        release_line = esc(note) if note else (
+            f'{esc(self.P.get("hub.card.release", lang))} · {esc(release)}' if release else "")
         return f"""
       <a class="card game-card" href="{self.extra_app_href(slug)}" style="--card-accent:{esc(accent)}">
         <div class="game-card-top">
@@ -1172,7 +1206,7 @@ class Site:
             <small>{esc(meta.get('title_en', ''))}</small>
           </a>
           <span class="release-genre">{esc(self.P.get(f'hub.{slug}.genre', lang))}</span>
-          <span class="release-date mono">{esc(meta.get('release', '—'))}</span>
+          <span class="release-date mono">{esc(self.P.get(meta['release_note_key'], lang) if meta.get('release_note_key') else (meta.get('release_note') or meta.get('release') or '—'))}</span>
           <span class="badge active">{esc(self.t('status.active', lang))}</span>
         </li>"""
         search = self.search_box(lang, variant="inline")
@@ -2747,7 +2781,7 @@ ul{{list-style:none;padding:0;display:flex;gap:1rem}} a{{color:{esc(game.theme_v
                 return
             warn(f"adsense.client 형식이 이상합니다: {client!r} — ads.txt 는 주석 상태로 둡니다.")
         self.write("ads.txt", (
-            "# GMeta — ads.txt\n"
+            "# NEXA — ads.txt\n"
             "# config.json 의 adsense.client(예: ca-pub-0000000000000000)를 넣고\n"
             "# adsense.enabled 를 true 로 바꾸면 이 파일이\n"
             f"#   google.com, pub-<16 digits>, DIRECT, {GOOGLE_ADS_TXT_AUTHORITY}\n"
@@ -2873,7 +2907,7 @@ ul{{list-style:none;padding:0;display:flex;gap:1rem}} a{{color:{esc(game.theme_v
                 "kind": "hub", "lang": lang, "title": self.site_name,
                 "sub": self.P.get("site.tagline", lang), "url": self.url(lang, None, "hub"),
                 "badge": self.P.get("search.kind.hub", lang),
-                "keys": " ".join(["gmeta", "지메타", self.site_name, "hub", "허브",
+                "keys": " ".join(["gmeta", "넥사", self.site_name, "hub", "허브",
                                   "games", "게임 목록", "홈", "home"]),
             })
             for game in self.games:
@@ -2986,7 +3020,7 @@ def compute_stats(*, base: float, pellets: int = 1, rpm: float, crit_rate: float
 # 진입점
 # --------------------------------------------------------------------------- #
 def main() -> int:
-    parser = argparse.ArgumentParser(description="GMeta 멀티게임 정적 사이트 빌드")
+    parser = argparse.ArgumentParser(description="NEXA 멀티게임 정적 사이트 빌드")
     parser.add_argument("--clean", action="store_true", help="dist/를 지우고 새로 만듭니다")
     parser.add_argument("--origin", default=None, help="사이트 주소 (config.json의 site_origin 덮어쓰기)")
     parser.add_argument("--base-path", default=None,

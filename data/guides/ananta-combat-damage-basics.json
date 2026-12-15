@@ -63,9 +63,9 @@
         {
           "type": "note",
           "text": {
-            "ko": "이 표는 GMeta 계산기의 계산 방식입니다. 아난타가 공식 피해 공식을 공개한 것은 아니며, 공개되면 계산기만 그 공식에 맞춰 바꾸면 됩니다.",
-            "en": "This is how the GMeta calculator works. ANANTA has not published an official damage formula; if one appears, only the calculator needs to be changed to match it.",
-            "zh-Hant": "此表為 GMeta 計算器的計算方式。ANANTA 並未公布官方傷害公式；一旦公布，僅需調整計算器即可。"
+            "ko": "이 표는 NEXA 계산기의 계산 방식입니다. 아난타가 공식 피해 공식을 공개한 것은 아니며, 공개되면 계산기만 그 공식에 맞춰 바꾸면 됩니다.",
+            "en": "This is how the NEXA calculator works. ANANTA has not published an official damage formula; if one appears, only the calculator needs to be changed to match it.",
+            "zh-Hant": "此表為 NEXA 計算器的計算方式。ANANTA 並未公布官方傷害公式；一旦公布，僅需調整計算器即可。"
           }
         }
       ]
@@ -266,7 +266,7 @@
     }
   ],
   "sources": [
-    {"label": "GMeta 계산기 — 계산식 페이지", "url": "https://goldmir-95.github.io/Partner/ko/ananta/tools/calculator/", "verified_at": "2026-12-15"},
+    {"label": "NEXA 계산기 — 계산식 페이지", "url": "https://goldmir-95.github.io/Partner/ko/ananta/tools/calculator/", "verified_at": "2026-12-15"},
     {"label": "anantagame.com — 공식 사이트", "url": "https://www.anantagame.com/", "verified_at": "2026-12-15"}
   ]
 }

@@ -9,19 +9,19 @@
   "default_language": "en",
   "strings": {
     "site.name": {
-      "ko": "지메타",
-      "en": "GMeta",
-      "zh-Hant": "GMeta"
+      "ko": "넥사",
+      "en": "NEXA",
+      "zh-Hant": "NEXA"
     },
     "site.tagline": {
-      "ko": "멀티게임 정보 허브 — 게임을 골라 캐릭터·계산기·지도로 바로",
-      "en": "Multi-game info hub — pick a game, then characters, calculators and maps",
-      "zh-Hant": "多遊戲資訊站 — 選擇遊戲，直達角色、計算器與地圖"
+      "ko": "게임 정보 허브 — 캐릭터·계산기·지도·티어표",
+      "en": "Game info hub — characters, calculators, maps, tiers",
+      "zh-Hant": "遊戲資訊站 — 角色、計算器、地圖、梯度"
     },
     "site.title_suffix": {
-      "ko": "지메타",
-      "en": "GMeta",
-      "zh-Hant": "GMeta"
+      "ko": "넥사",
+      "en": "NEXA",
+      "zh-Hant": "NEXA"
     },
     "lang.ko": {
       "ko": "한국어",
@@ -219,9 +219,9 @@
       "zh-Hant": "上市前 · 資料籌備中"
     },
     "meta.hub.title": {
-      "ko": "지메타 — 게임별 캐릭터·계산기·지도를 한 곳에서",
-      "en": "GMeta — characters, calculators and maps for every game",
-      "zh-Hant": "GMeta — 各遊戲角色、計算器與地圖一站整合"
+      "ko": "넥사 — 게임별 캐릭터·계산기·지도를 한 곳에서",
+      "en": "NEXA — characters, calculators and maps for every game",
+      "zh-Hant": "NEXA — 各遊戲角色、計算器與地圖一站整合"
     },
     "meta.hub.desc": {
       "ko": "아난타·팰월드 모바일·PUBG: DED.NET을 한 주소에서. 게임을 고르면 캐릭터 DB, 무기 피해 계산기, 지도 허브가 열립니다. 모든 수치에 출처와 확인일을 붙입니다.",
@@ -259,39 +259,39 @@
       "zh-Hant": "整理 {game} 的上市時程、開發商、平台與附來源的確認事實；資料到位後角色資料庫、計算器與地圖將陸續開放。"
     },
     "hub.kicker": {
-      "ko": "게임 정보 허브 · 4개 게임 · 3개 언어",
-      "en": "Game info hub · 4 games · 3 languages",
-      "zh-Hant": "遊戲資訊站 · 4 款遊戲 · 3 種語言"
+      "ko": "게임 정보 허브 · 7개 게임 · 3개 언어",
+      "en": "Game hub · 7 games · 3 languages",
+      "zh-Hant": "遊戲資訊站 · 7 款遊戲 · 3 種語言"
     },
     "hub.title": {
-      "ko": "게임 하나를 고르면, 숫자와 지도가 따라옵니다.",
-      "en": "Pick a game. The numbers and maps follow.",
-      "zh-Hant": "選一款遊戲，數值與地圖隨之而來。"
+      "ko": "티어표 · 계산기 · 도감 · 지도",
+      "en": "Tiers, calculators, databases, maps",
+      "zh-Hant": "梯度 · 計算器 · 圖鑑 · 地圖"
     },
     "hub.title_accent": {
-      "ko": "모든 게임을 한 주소에서",
-      "en": "every game, one address",
-      "zh-Hant": "所有遊戲，一個網址"
+      "ko": "게임을 고르면, 숫자가 바로",
+      "en": "Pick a game, get the numbers",
+      "zh-Hant": "選好遊戲，數字立刻出現"
     },
     "hub.sub": {
-      "ko": "신작 출시 전 정보부터 캐릭터 데이터, 피해 계산기, 지도까지 한 곳에 모읍니다. 지금은 실버 팰리스와 아난타를 다루고, 팰월드 모바일과 PUBG: DED.NET은 출시 전 정보부터 쌓고 있습니다.",
-      "en": "Pre-launch news, character data, damage calculators and maps for every game we cover. Silver Palace and ANANTA are live; Palworld Mobile and PUBG: DED.NET are already collecting pre-launch facts.",
-      "zh-Hant": "從上市前情報到角色資料、傷害計算器與地圖，都收在同一個地方。目前收錄 Silver Palace 與《無限大》，《幻獸帕魯 Mobile》與《PUBG: DED.NET》正累積上市前資訊。"
+      "ko": "캐릭터 도감, 피해·상성 계산기, 티어표, 지도를 게임별로.",
+      "en": "Character DBs, damage and type calculators, tier tables and maps per game.",
+      "zh-Hant": "各遊戲的角色圖鑑、傷害與相性計算器、梯度表與地圖。"
     },
     "hub.stats.games": {
-      "ko": "등록된 게임",
-      "en": "Games registered",
-      "zh-Hant": "已登錄遊戲"
+      "ko": "게임",
+      "en": "games",
+      "zh-Hant": "遊戲"
     },
     "hub.stats.pages": {
-      "ko": "생성된 페이지",
-      "en": "Pages generated",
-      "zh-Hant": "已產生頁面"
+      "ko": "페이지",
+      "en": "pages",
+      "zh-Hant": "頁面"
     },
     "hub.stats.langs": {
-      "ko": "지원 언어",
-      "en": "Languages",
-      "zh-Hant": "支援語言"
+      "ko": "언어",
+      "en": "languages",
+      "zh-Hant": "語言"
     },
     "hub.search.label": {
       "ko": "게임·페이지 빠른 검색",
@@ -304,9 +304,9 @@
       "zh-Hant": "遊戲、角色、計算器…（例：無限大 Captain）"
     },
     "hub.search.hint": {
-      "ko": "입력하는 즉시 결과가 좁혀집니다. ↑↓로 이동, Enter로 열기.",
-      "en": "Results narrow as you type. Use ↑↓ to move, Enter to open.",
-      "zh-Hant": "輸入即時縮小結果，↑↓ 移動、Enter 開啟。"
+      "ko": "입력 즉시 좁혀집니다 · ↑↓ 이동 · Enter 열기",
+      "en": "Narrows as you type · ↑↓ to move · Enter to open",
+      "zh-Hant": "輸入即篩選 · ↑↓ 移動 · Enter 開啟"
     },
     "hub.search.empty": {
       "ko": "일치하는 게임·페이지가 없습니다.",
@@ -319,9 +319,9 @@
       "zh-Hant": "遊戲列表"
     },
     "hub.games.sub": {
-      "ko": "운영 중인 게임은 데이터가 연결되어 있고, 출시 전 게임은 확인된 정보만 쌓아 둡니다.",
-      "en": "Live games have data connected; pre-launch games collect only confirmed facts.",
-      "zh-Hant": "營運中的遊戲已連結資料，上市前的遊戲只累積已確認資訊。"
+      "ko": "운영 중인 게임은 데이터 연결, 출시 전 게임은 확인된 정보만.",
+      "en": "Live games are data-connected; unreleased ones keep only confirmed facts.",
+      "zh-Hant": "營運中遊戲已接資料，未上市遊戲只收錄確認資訊。"
     },
     "hub.card.release": {
       "ko": "출시",
@@ -330,23 +330,23 @@
     },
     "hub.card.modules": {
       "ko": "열린 페이지",
-      "en": "Open pages",
-      "zh-Hant": "已開放頁面"
+      "en": "Pages",
+      "zh-Hant": "頁面"
     },
     "hub.card.db_open": {
-      "ko": "데이터 연결됨",
-      "en": "Data connected",
+      "ko": "데이터 연결",
+      "en": "Data live",
       "zh-Hant": "資料已連結"
     },
     "hub.card.db_soon": {
-      "ko": "데이터 준비 중",
-      "en": "Data pending",
-      "zh-Hant": "資料籌備中"
+      "ko": "준비 중",
+      "en": "Pending",
+      "zh-Hant": "籌備中"
     },
     "hub.card.guides_ready": {
-      "ko": "가이드 공개",
-      "en": "Guides live",
-      "zh-Hant": "攻略已公開"
+      "ko": "가이드",
+      "en": "Guides",
+      "zh-Hant": "攻略"
     },
     "hub.card.open": {
       "ko": "열기",
@@ -359,74 +359,74 @@
       "zh-Hant": "上市後開放"
     },
     "hub.platform.title": {
-      "ko": "게임마다 같은 자리에 같은 도구",
-      "en": "Same tools, same place, every game",
-      "zh-Hant": "每款遊戲，同樣位置、同樣工具"
+      "ko": "게임을 바꿔도 같은 자리",
+      "en": "Same place, every game",
+      "zh-Hant": "換遊戲也同一位置"
     },
     "hub.platform.sub": {
-      "ko": "게임을 바꿔도 캐릭터 표·계산기·지도가 익숙한 자리에 있습니다.",
-      "en": "Switch games and the character tables, calculators and maps stay where you left them.",
-      "zh-Hant": "換一款遊戲，角色表、計算器與地圖仍在熟悉的位置。"
+      "ko": "도구의 위치와 조작이 같습니다.",
+      "en": "Tools stay in the same spot.",
+      "zh-Hant": "工具位置與操作一致。"
     },
     "hub.point.data.title": {
-      "ko": "캐릭터·계산기·지도가 한 세트",
-      "en": "Characters, calculator, map",
-      "zh-Hant": "角色、計算器、地圖"
+      "ko": "도감 · 계산기 · 지도 한 세트",
+      "en": "DB, calculator, map as one set",
+      "zh-Hant": "圖鑑、計算器、地圖一套"
     },
     "hub.point.data.desc": {
-      "ko": "게임을 고르면 캐릭터 표, 피해 계산기, 지도 페이지가 함께 열립니다. 아난타는 캐릭터 16명과 무기 피해 계산기, 노바시티 지도가 열려 있습니다.",
-      "en": "Pick a game and its character table, damage calculator and map open together. ANANTA ships 16 characters, a weapon damage calculator and the Nova City map.",
-      "zh-Hant": "選一款遊戲，角色表、傷害計算器與地圖頁面會一同開啟。《無限大》目前有 16 名角色、武器傷害計算器與諾瓦市地圖。"
+      "ko": "게임을 고르면 세 화면이 같이 열립니다.",
+      "en": "Pick a game and all three open together.",
+      "zh-Hant": "選好遊戲，三個畫面一起開啟。"
     },
     "hub.point.url.title": {
       "ko": "같은 화면, 같은 사용법",
-      "en": "One layout, learned once",
-      "zh-Hant": "相同版面，一次就上手"
+      "en": "Same screen, same usage",
+      "zh-Hant": "同一畫面、同一操作"
     },
     "hub.point.url.desc": {
-      "ko": "게임이 바뀌어도 도구의 자리와 조작이 같아서, 새 게임을 열어도 화면을 다시 익히지 않아도 됩니다.",
-      "en": "Tools keep the same spot and the same controls, so a new game never means a new interface to learn.",
-      "zh-Hant": "工具位置與操作方式不變，換新遊戲也不必重新適應介面。"
+      "ko": "새 게임도 다시 익히지 않습니다.",
+      "en": "No relearning for a new game.",
+      "zh-Hant": "新遊戲也不用重新學。"
     },
     "hub.point.truth.title": {
-      "ko": "수치에는 출처와 확인일",
-      "en": "Every figure has a source and a date",
-      "zh-Hant": "每項數值都附來源與日期"
+      "ko": "수치에는 기준일",
+      "en": "Numbers carry a date",
+      "zh-Hant": "數值附基準日"
     },
     "hub.point.truth.desc": {
-      "ko": "확률·요구 사양처럼 바뀌는 값에는 기준일을 함께 적었고, 확인되지 않은 값은 비워 둡니다.",
-      "en": "Values that move — drop rates, system requirements — carry the date we checked them. Anything still unconfirmed stays blank.",
-      "zh-Hant": "會變動的數值（機率、系統需求）附上查核日期，尚未確認的數值留空。"
+      "ko": "바뀌는 값은 기준일, 미확인 값은 비움.",
+      "en": "Volatile values show their date; unconfirmed ones stay blank.",
+      "zh-Hant": "變動數值標基準日，未確認的值留空。"
     },
     "hub.roadmap.title": {
       "ko": "출시 일정",
-      "en": "Release calendar",
+      "en": "Releases",
       "zh-Hant": "上市時程"
     },
     "hub.roadmap.sub": {
-      "ko": "확인된 공식 일정만 적었습니다. 날짜가 바뀌면 이 목록부터 고칩니다.",
-      "en": "Only officially dated releases. When a date moves, this list changes first.",
-      "zh-Hant": "只列官方已公布的日期，日期變動時會先更新這裡。"
+      "ko": "공식 발표만.",
+      "en": "Official dates only.",
+      "zh-Hant": "僅列官方公布。"
     },
     "hub.roadmap.note": {
-      "ko": "날짜는 각 게임의 공식 발표를 기준으로 적었습니다. 지역과 플랫폼에 따라 하루 앞뒤로 갈 수 있습니다.",
-      "en": "Dates follow each game's official announcement and can move by a day depending on region and platform.",
-      "zh-Hant": "日期依各遊戲官方公告，可能因地區與平台相差一天。"
+      "ko": "지역·플랫폼에 따라 하루 앞뒤로 갈 수 있습니다.",
+      "en": "Can shift a day by region or platform.",
+      "zh-Hant": "依地區與平台可能差一天。"
     },
     "hub.hubs.title": {
       "ko": "게임별 전용 허브",
-      "en": "Dedicated game hubs",
-      "zh-Hant": "遊戲專屬資訊站"
+      "en": "Game hubs",
+      "zh-Hant": "各遊戲專屬站"
     },
     "hub.hubs.sub": {
-      "ko": "한 게임만 파고들어 만든 전용 허브입니다. 같은 주소에서 바로 열립니다.",
-      "en": "Purpose-built hubs devoted to a single game, on the same domain.",
-      "zh-Hant": "專為單一遊戲打造的資訊站，同網域直接開啟。"
+      "ko": "한 게임만 깊게.",
+      "en": "Deep dive per game.",
+      "zh-Hant": "單一遊戲深入。"
     },
     "hub.extra.cta": {
       "ko": "허브 열기",
       "en": "Open hub",
-      "zh-Hant": "開啟資訊站"
+      "zh-Hant": "開啟專站"
     },
     "hub.silver-palace.tag": {
       "ko": "추리 · 공략 검색",
@@ -1264,9 +1264,9 @@
       "zh-Hant": "瀏覽遊戲列表"
     },
     "site.title_line": {
-      "ko": "멀티게임 정보 허브 — 게임별 캐릭터·계산기·지도",
-      "en": "Multi-game hub — characters, calculators and maps",
-      "zh-Hant": "多遊戲資訊站 — 各遊戲角色、計算器與地圖"
+      "ko": "게임별 캐릭터·계산기·지도·티어표를 한 화면에",
+      "en": "Characters, calculators, maps and tiers per game",
+      "zh-Hant": "各遊戲角色、計算器、地圖與梯度"
     },
     "badge.confirmed": {
       "ko": "공식 확인",
@@ -1400,13 +1400,13 @@
     },
     "hub.guides.title": {
       "ko": "최신 가이드",
-      "en": "Latest guides",
-      "zh-Hant": "最新指南"
+      "en": "Guides",
+      "zh-Hant": "最新攻略"
     },
     "hub.guides.sub": {
-      "ko": "신작을 시작하기 전에 읽어 두면 좋은 글을 모았습니다.",
-      "en": "Worth reading before you start a new release.",
-      "zh-Hant": "開始新作前值得先讀的整理。"
+      "ko": "시작 전에 읽을 글.",
+      "en": "Read before you start.",
+      "zh-Hant": "開始前先讀。"
     },
     "home.guides.title": {
       "ko": "이 게임 가이드",
@@ -1424,9 +1424,9 @@
       "zh-Hant": "聯絡信箱"
     },
     "contact.email_note": {
-      "ko": "게임 계정 문의·환불은 각 게임사 고객센터로 보내 주세요. 이 주소는 GMeta 사이트 내용에 대한 문의만 받습니다.",
-      "en": "For game account or refund issues, contact the game's own support desk. This address handles questions about GMeta's own content only.",
-      "zh-Hant": "遊戲帳號與退款問題請洽各遊戲客服；此信箱僅處理 GMeta 網站內容相關問題。"
+      "ko": "게임 계정 문의·환불은 각 게임사 고객센터로 보내 주세요. 이 주소는 NEXA 사이트 내용에 대한 문의만 받습니다.",
+      "en": "For game account or refund issues, contact the game's own support desk. This address handles questions about NEXA's own content only.",
+      "zh-Hant": "遊戲帳號與退款問題請洽各遊戲客服；此信箱僅處理 NEXA 網站內容相關問題。"
     },
     "guide.tag.beginner": {
       "ko": "입문",
@@ -1564,9 +1564,9 @@
       "zh-Hant": "韓語版"
     },
     "hub.silver-palace.card": {
-      "ko": "캐릭터 20명 도감과 4인 파티 빌더, 임무 검색, 쿠폰·활력·천장 계산기를 한 페이지에 모은 공략 허브입니다.",
-      "en": "A Silver Palace hub on one page: a 20-character database, four-slot party builder, quest search, and coupon, stamina and pity calculators.",
-      "zh-Hant": "在單一頁面彙整《白銀之城》20 名角色資料庫、4 人隊伍編成、任務搜尋，以及兌換碼、活力與保底計算器。"
+      "ko": "캐릭터 20명 도감 · 4인 파티 · 임무 검색 · 활력·천장",
+      "en": "20-character DB · 4-slot party · quest search · stamina & pity",
+      "zh-Hant": "20 名角色圖鑑 · 4 人隊伍 · 任務搜尋 · 體力與保底"
     },
     "hub.silver-palace.genre": {
       "ko": "추리 어드벤처 · 가챠",
@@ -1589,14 +1589,14 @@
       "zh-Hant": "活力·保底"
     },
     "hub.tools.title": {
-      "ko": "바로 쓰는 실전 도구",
-      "en": "Tools you actually use",
-      "zh-Hant": "立即可用的實戰工具"
+      "ko": "바로 쓰는 도구",
+      "en": "Tools",
+      "zh-Hant": "即用工具"
     },
     "hub.tools.sub": {
-      "ko": "계산기와 도감은 첫 화면에서 한 번에 엽니다. 어떤 게임을 볼지 정하기 전에 필요한 도구부터 눌러 보세요.",
-      "en": "Calculators and databases open straight from the front page — start with the tool you need, before choosing a game.",
-      "zh-Hant": "計算器與資料庫在主頁即可直接開啟，不必先決定要看哪款遊戲。"
+      "ko": "필요한 화면부터 한 번에.",
+      "en": "Open what you need first.",
+      "zh-Hant": "直接開啟需要的畫面。"
     },
     "hub.tool.open": {
       "ko": "열기",
@@ -1609,19 +1609,19 @@
       "zh-Hant": "白銀之城 · 資料庫"
     },
     "hub.tool.sp-roster.title": {
-      "ko": "캐릭터 20명 도감 · 4인 파티 빌더",
-      "en": "20-character database & party builder",
-      "zh-Hant": "角色 20 名資料庫 · 4 人隊伍編成"
+      "ko": "캐릭터 20명 도감 · 4인 파티",
+      "en": "20-character DB & party",
+      "zh-Hant": "20 名角色圖鑑與隊伍"
     },
     "hub.tool.sp-roster.desc": {
-      "ko": "등급·속성·역할·획득처로 걸러 보고, 카드를 눌러 4인 파티를 짜면 속성 분포까지 계산합니다.",
-      "en": "Filter by rarity, attribute, role and how to obtain them, then click cards to fill a four-slot party and see the attribute spread.",
-      "zh-Hant": "依星級、屬性、職責與取得方式篩選，點選卡片即可編成 4 人隊伍並檢視屬性分布。"
+      "ko": "등급·속성·역할로 걸러 4인 파티를 짭니다.",
+      "en": "Filter by rarity, element and role, then build a party.",
+      "zh-Hant": "依稀有度、屬性、定位篩選並編成隊伍。"
     },
     "hub.tool.sp-roster.short": {
       "ko": "캐릭터 도감",
       "en": "Character DB",
-      "zh-Hant": "角色資料庫"
+      "zh-Hant": "角色圖鑑"
     },
     "hub.tool.sp-stamina.tag": {
       "ko": "실버 팰리스 · 계산",
@@ -1629,19 +1629,19 @@
       "zh-Hant": "白銀之城 · 計算"
     },
     "hub.tool.sp-stamina.title": {
-      "ko": "활력 240 · 공연별 천장 계산기",
-      "en": "Stamina 240 & banner pity calculator",
-      "zh-Hant": "活力 240 · 各公演保底計算器"
+      "ko": "활력 240 · 공연별 천장",
+      "en": "Stamina 240 & banner pity",
+      "zh-Hant": "體力 240 與卡池保底"
     },
     "hub.tool.sp-stamina.desc": {
-      "ko": "지금 활력으로 가득 차는 시각을 계산하고, 가진 결정·탄환으로 공연별 몇 회까지 돌 수 있는지 확인합니다.",
-      "en": "See when stamina refills to the cap, and how many pulls your crystals and tickets cover on each banner.",
-      "zh-Hant": "計算活力回滿的時間，並確認現有結晶與票券在各公演可抽到第幾抽。"
+      "ko": "활력 충전 시각과 공연별 천장을 계산합니다.",
+      "en": "Stamina refill time and per-banner pity.",
+      "zh-Hant": "計算體力回滿時間與各卡池保底。"
     },
     "hub.tool.sp-stamina.short": {
       "ko": "활력·천장",
       "en": "Stamina & pity",
-      "zh-Hant": "活力·保底"
+      "zh-Hant": "體力與保底"
     },
     "hub.tool.sp-search.tag": {
       "ko": "실버 팰리스 · 임무",
@@ -1650,13 +1650,13 @@
     },
     "hub.tool.sp-search.title": {
       "ko": "임무 검색 · 막힌 곳 제보",
-      "en": "Quest search & stuck-point reports",
-      "zh-Hant": "任務搜尋 · 卡關回報"
+      "en": "Quest search & reports",
+      "zh-Hant": "任務搜尋與卡關回報"
     },
     "hub.tool.sp-search.desc": {
-      "ko": "임무 이름이나 화면에 뜬 문구, 초성으로 다음 행동을 찾습니다. 아직 없는 임무는 제보를 받아 정리합니다.",
-      "en": "Find the next step from a quest name, an on-screen line or Korean initials; quests still missing can be reported.",
-      "zh-Hant": "以任務名稱、畫面文字或初聲搜尋下一步；尚未收錄的任務可回報整理。"
+      "ko": "임무명·화면 문구·초성으로 다음 행동을 찾습니다.",
+      "en": "Find the next step by quest name, on-screen line or initials.",
+      "zh-Hant": "用任務名、畫面文字或初聲找下一步。"
     },
     "hub.tool.sp-search.short": {
       "ko": "임무 검색",
@@ -1669,14 +1669,14 @@
       "zh-Hant": "白銀之城 · 推理"
     },
     "hub.tool.sp-cipher.title": {
-      "ko": "4자리 자물쇠 · 회중시계 거울 반전",
-      "en": "Four-digit lock & pocket-watch mirror",
-      "zh-Hant": "四位數密碼鎖 · 懷錶鏡像反轉"
+      "ko": "4자리 자물쇠 · 시계 반전",
+      "en": "Four-digit lock & clock mirror",
+      "zh-Hant": "四位數鎖與懷錶鏡像"
     },
     "hub.tool.sp-cipher.desc": {
-      "ko": "수사 중 만난 자물쇠 조합과 시각 메모를 계산해 두는 도구입니다. 적어 둔 값은 이 브라우저에만 남습니다.",
-      "en": "Work out lock combinations and mirrored clock times while investigating; notes stay in your browser only.",
-      "zh-Hant": "計算調查中遇到的密碼鎖組合與鏡像時刻，筆記僅儲存在此瀏覽器。"
+      "ko": "자물쇠 조합과 시계 거울 반전을 계산합니다.",
+      "en": "Work out lock codes and mirrored clock times.",
+      "zh-Hant": "計算鎖碼組合與鏡像時鐘。"
     },
     "hub.tool.sp-cipher.short": {
       "ko": "추리 도구",
@@ -1694,9 +1694,9 @@
       "zh-Hant": "武器傷害計算器"
     },
     "hub.tool.ananta-calc.desc": {
-      "ko": "무기 공격력·방어력·관통을 넣어 유효 DPS와 처치 시간을 비교합니다. 캐릭터 표와 같은 데이터를 씁니다.",
-      "en": "Enter weapon attack, defence and resistance to compare effective DPS and time-to-kill, on the same data as the character table.",
-      "zh-Hant": "輸入武器攻擊力、防禦與抗性，比較有效 DPS 與擊殺時間，與角色表同一資料。"
+      "ko": "무기 공격력·관통으로 유효 DPS를 비교합니다.",
+      "en": "Compare effective DPS from attack and penetration.",
+      "zh-Hant": "以攻擊力與穿透比較有效 DPS。"
     },
     "hub.tool.ananta-calc.short": {
       "ko": "아난타 계산기",
@@ -1709,14 +1709,14 @@
       "zh-Hant": "無限大 · 地圖"
     },
     "hub.tool.ananta-map.title": {
-      "ko": "노바시티 지도 허브",
-      "en": "Nova City map hub",
-      "zh-Hant": "新星城地圖中心"
+      "ko": "노바시티 지도",
+      "en": "Nova City map",
+      "zh-Hant": "新星城地圖"
     },
     "hub.tool.ananta-map.desc": {
-      "ko": "구역별 지점과 수집 요소를 지도에서 켜고 끄며 확인합니다. 방문 표시는 브라우저에 남습니다.",
-      "en": "Toggle districts and collectibles on the map; visited markers stay in your browser.",
-      "zh-Hant": "在地圖上開關各區地點與收集要素，已到訪標記會保留在瀏覽器。"
+      "ko": "구역별 지점과 수집 요소를 켜고 끕니다.",
+      "en": "Toggle districts and collectibles.",
+      "zh-Hant": "開關各區點位與收集要素。"
     },
     "hub.tool.ananta-map.short": {
       "ko": "노바시티 지도",
@@ -1730,13 +1730,13 @@
     },
     "hub.tool.ananta-chars.title": {
       "ko": "캐릭터 16명 DB",
-      "en": "16-character database",
-      "zh-Hant": "角色 16 名資料庫"
+      "en": "16-character DB",
+      "zh-Hant": "16 名角色資料庫"
     },
     "hub.tool.ananta-chars.desc": {
-      "ko": "공식 공개와 보도 자료를 구분해 표시한 캐릭터 표입니다. 상태 필터로 확인된 인물만 볼 수 있습니다.",
-      "en": "A character table that separates official listings from press reports, with a filter for confirmed entries.",
-      "zh-Hant": "區分官方公開與報導資料的角色表，可用狀態篩選僅看已確認角色。"
+      "ko": "공식 공개와 보도 자료를 구분한 표입니다.",
+      "en": "Official listings separated from press reports.",
+      "zh-Hant": "區分官方公開與報導資料。"
     },
     "hub.tool.ananta-chars.short": {
       "ko": "아난타 캐릭터",
@@ -1744,14 +1744,164 @@
       "zh-Hant": "無限大角色"
     },
     "hub.quick.title": {
-      "ko": "지금 바로 여는 화면",
-      "en": "Open right now",
-      "zh-Hant": "立即開啟的頁面"
+      "ko": "지금 여는 화면",
+      "en": "Open now",
+      "zh-Hant": "立即開啟"
     },
     "hub.quick.more": {
-      "ko": "실전 도구 전체 보기",
+      "ko": "도구 전체",
       "en": "All tools",
-      "zh-Hant": "查看全部工具"
+      "zh-Hant": "全部工具"
+    },
+    "nav.lol": {
+      "ko": "LoL · 증바람",
+      "en": "LoL · Mayhem",
+      "zh-Hant": "LoL · 大亂鬥"
+    },
+    "nav.pokemon": {
+      "ko": "포켓몬 챔피언스",
+      "en": "Pokémon Champions",
+      "zh-Hant": "寶可夢冠軍"
+    },
+    "hub.lol.card": {
+      "ko": "증강 3택 비교 · 12챔피언 티어표 · 상황별 템트리 · 증강 도감",
+      "en": "Augment picker · 12-champion tiers · item trees · augment codex",
+      "zh-Hant": "強化三選一 · 12 名英雄梯度 · 出裝路線 · 強化圖鑑"
+    },
+    "hub.lol.genre": {
+      "ko": "AOS · 무작위 총력전",
+      "en": "MOBA · ARAM",
+      "zh-Hant": "MOBA · 隨機單中"
+    },
+    "hub.lol.mod.mayhem": {
+      "ko": "증바람 3택 비교기",
+      "en": "Mayhem picker",
+      "zh-Hant": "大亂鬥三選一"
+    },
+    "hub.lol.mod.augments": {
+      "ko": "증강 도감",
+      "en": "Augment codex",
+      "zh-Hant": "強化圖鑑"
+    },
+    "hub.lol.mod.solo": {
+      "ko": "탑 티어 TOP 10",
+      "en": "Top lane TOP 10",
+      "zh-Hant": "上路 TOP 10"
+    },
+    "hub.pokemon.card": {
+      "ko": "18타입 상성 계산기 · 싱글 TOP 5 · 레플리카 팀 3종",
+      "en": "18-type calculator · singles TOP 5 · 3 replica teams",
+      "zh-Hant": "18 屬性相性計算器 · 單打 TOP 5 · 3 組複製隊伍"
+    },
+    "hub.pokemon.genre": {
+      "ko": "배틀 시뮬레이션 · e스포츠",
+      "en": "Battle sim · Esports",
+      "zh-Hant": "對戰模擬 · 電競"
+    },
+    "hub.pokemon.mod.rank": {
+      "ko": "싱글 랭킹 TOP 5",
+      "en": "Singles TOP 5",
+      "zh-Hant": "單打排行 TOP 5"
+    },
+    "hub.pokemon.mod.type": {
+      "ko": "18타입 상성",
+      "en": "Type chart",
+      "zh-Hant": "屬性相性"
+    },
+    "hub.pokemon.mod.team": {
+      "ko": "레플리카 팀",
+      "en": "Replica teams",
+      "zh-Hant": "複製隊伍"
+    },
+    "hub.tool.lol-aug.tag": {
+      "ko": "LoL · 증바람",
+      "en": "LoL · Mayhem",
+      "zh-Hant": "LoL · 大亂鬥"
+    },
+    "hub.tool.lol-aug.title": {
+      "ko": "10초 증강 3택 비교기",
+      "en": "10-second augment picker",
+      "zh-Hant": "10 秒強化三選一"
+    },
+    "hub.tool.lol-aug.desc": {
+      "ko": "챔피언을 고르고 3택을 넣으면 1순위와 시너지 점수가 뜹니다.",
+      "en": "Pick a champion, enter three augments, get the top pick.",
+      "zh-Hant": "選好英雄並輸入三個強化，立刻給出首選。"
+    },
+    "hub.tool.lol-aug.short": {
+      "ko": "증강 3택",
+      "en": "Augment picker",
+      "zh-Hant": "強化三選一"
+    },
+    "hub.tool.lol-build.tag": {
+      "ko": "LoL · 빌드",
+      "en": "LoL · Builds",
+      "zh-Hant": "LoL · 出裝"
+    },
+    "hub.tool.lol-build.title": {
+      "ko": "증바람 12챔피언 빌드",
+      "en": "12 Mayhem champion builds",
+      "zh-Hant": "大亂鬥 12 名英雄出裝"
+    },
+    "hub.tool.lol-build.desc": {
+      "ko": "밸런스 보정치 · 핵심 3코어 · 상황별 템트리.",
+      "en": "Balance mods, three-core items, situational trees.",
+      "zh-Hant": "平衡調整值、三件核心、依情況出裝。"
+    },
+    "hub.tool.lol-build.short": {
+      "ko": "챔피언 빌드",
+      "en": "Champion builds",
+      "zh-Hant": "英雄出裝"
+    },
+    "hub.tool.pkm-type.tag": {
+      "ko": "포켓몬 · 계산",
+      "en": "Pokémon · Chart",
+      "zh-Hant": "寶可夢 · 計算"
+    },
+    "hub.tool.pkm-type.title": {
+      "ko": "18타입 방어 상성",
+      "en": "18-type defence chart",
+      "zh-Hant": "18 屬性防禦相性"
+    },
+    "hub.tool.pkm-type.desc": {
+      "ko": "포켓몬을 누르면 4배·2배 약점과 반감이 바로 계산됩니다.",
+      "en": "Tap a Pokémon to get 4x, 2x weaknesses and resists.",
+      "zh-Hant": "點選寶可夢即可算出 4 倍、2 倍弱點與抗性。"
+    },
+    "hub.tool.pkm-type.short": {
+      "ko": "타입 상성",
+      "en": "Type chart",
+      "zh-Hant": "屬性相性"
+    },
+    "hub.tool.pkm-rank.tag": {
+      "ko": "포켓몬 · 랭킹",
+      "en": "Pokémon · Ranked",
+      "zh-Hant": "寶可夢 · 排行"
+    },
+    "hub.tool.pkm-rank.title": {
+      "ko": "싱글 TOP 5 · 트레이너",
+      "en": "Singles TOP 5 & trainers",
+      "zh-Hant": "單打 TOP 5 與訓練家"
+    },
+    "hub.tool.pkm-rank.desc": {
+      "ko": "랭킹 · 트레이너 점수 · 활성 선물 마감.",
+      "en": "Ranking, trainer scores, gift deadlines.",
+      "zh-Hant": "排行、訓練家分數、活動贈禮截止。"
+    },
+    "hub.tool.pkm-rank.short": {
+      "ko": "포챔스 랭킹",
+      "en": "Champions ranks",
+      "zh-Hant": "冠軍排行"
+    },
+    "hub.lol.release": {
+      "ko": "패치 26.24",
+      "en": "Patch 26.24",
+      "zh-Hant": "26.24 版本"
+    },
+    "hub.pokemon.release": {
+      "ko": "2026년 12월 시즌",
+      "en": "Dec 2026 season",
+      "zh-Hant": "2026 年 12 月賽季"
     }
   }
 }

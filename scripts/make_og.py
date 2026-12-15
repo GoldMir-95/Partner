@@ -8,6 +8,7 @@
 """
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -31,6 +32,9 @@ FONT_CANDIDATES = [
 
 
 def find_font() -> str:
+    env = (os.environ.get("OG_FONT") or "").strip()
+    if env and Path(env).exists():
+        return env
     for path in FONT_CANDIDATES:
         if Path(path).exists():
             return path
@@ -73,23 +77,24 @@ def main() -> int:
 
     # 상단 라벨
     draw.rectangle([72, 66, 470, 100], fill=(255, 46, 99, 36), outline=(255, 46, 99, 130), width=1)
-    draw.text((88, 74), "GAME + META  ·  KO / EN / ZH-HANT", font=font(17), fill=(255, 130, 160))
+    draw.text((88, 74), "GAME INFO HUB  ·  KO / EN / ZH-HANT", font=font(17), fill=(255, 130, 160))
 
-    # 브랜드 마크 (앱 헤더의 둥근 사각형 G)
+    # 브랜드 마크 (앱 헤더의 둥근 사각형 N)
     draw.rounded_rectangle([68, 130, 160, 222], radius=24, fill=(255, 46, 99))
     mark_font = font(62, bold=True)
-    mark_w = draw.textlength("G", font=mark_font)
-    draw.text((68 + (92 - mark_w) / 2, 143), "G", font=mark_font, fill=(255, 255, 255))
+    mark_w = draw.textlength("N", font=mark_font)
+    draw.text((68 + (92 - mark_w) / 2, 143), "N", font=mark_font, fill=(255, 255, 255))
 
     # 메인 타이틀
-    draw.text((182, 132), "GMeta", font=font(104, bold=True), fill=(255, 255, 255))
-    draw.text((186, 260), "멀티게임 정보 허브", font=font(38), fill=(200, 207, 224))
+    draw.text((182, 132), "NEXA", font=font(104, bold=True), fill=(255, 255, 255))
+    draw.text((186, 260), "게임 정보 허브", font=font(38), fill=(200, 207, 224))
     draw.line([(186, 318), (560, 318)], fill=(255, 46, 99, 220), width=4)
 
     # 게임 칩
-    chips = [("ANANTA", "2027-01-15", (255, 46, 99)),
-             ("PALWORLD MOBILE", "2027", (52, 211, 153)),
-             ("PUBG: DED.NET", "2027", (76, 201, 240))]
+    chips = [("LoL 증바람", "26.24", (200, 170, 110)),
+             ("POKÉMON CHAMPIONS", "DEC 2026", (255, 203, 5)),
+             ("SILVER PALACE", "LIVE", (216, 180, 108)),
+             ("ANANTA", "2027", (255, 46, 99))]
     name_font = font(19)
     date_font = font(13)
     x = 74
@@ -103,11 +108,11 @@ def main() -> int:
         x += width + 12
 
     # 서브 카피
-    draw.text((74, 428), "게임을 고르면 캐릭터 DB · 무기 계산기 · 지도가 같은 자리에서 열립니다", font=font(25), fill=(160, 169, 190))
-    draw.text((74, 470), "Pick a game — characters, damage calculator and map hub in the same place", font=font(21), fill=(120, 130, 155))
+    draw.text((74, 428), "티어표 · 계산기 · 도감 · 지도", font=font(27), fill=(176, 185, 206))
+    draw.text((74, 470), "Tiers, calculators, databases, maps — one address", font=font(21), fill=(120, 130, 155))
 
     # 하단 메타
-    draw.text((74, H - 104), "gmeta.pages.dev   |   static site built from data/registry.json", font=font(20), fill=(255, 209, 102))
+    draw.text((74, H - 104), "goldmir-95.github.io   |   static site built from data/registry.json", font=font(20), fill=(255, 209, 102))
     draw.text((74, H - 68), "unofficial fan site — game names and trademarks belong to their respective owners", font=font(17), fill=(111, 120, 145))
     draw.text((74, H - 40), "모든 수치에 출처와 확인일 — 확인되지 않은 값은 비워 둡니다", font=font(17), fill=(111, 120, 145))
 

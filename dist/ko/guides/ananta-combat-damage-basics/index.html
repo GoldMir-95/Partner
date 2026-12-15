@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>아난타 전투 수치 기초 — DPS·TTK·방어력, 그리고 계산기 쓰는 법 · GMeta</title>
+<title>아난타 전투 수치 기초 — DPS·TTK·방어력, 그리고 계산기 쓰는 법 · NEXA</title>
 <meta name="description" content="게임이 아직 공식 피해 공식을 공개하지 않은 상태에서, 우리가 무엇을 계산하고 무엇을 계산하지 않는지 설명합니다.">
 <link rel="canonical" href="https://goldmir-95.github.io/ko/guides/ananta-combat-damage-basics/">
 <link rel="alternate" hreflang="ko" href="https://goldmir-95.github.io/ko/guides/ananta-combat-damage-basics/">
@@ -11,23 +11,23 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://goldmir-95.github.io/zh-hant/guides/ananta-combat-damage-basics/">
 <link rel="alternate" hreflang="x-default" href="https://goldmir-95.github.io/en/guides/ananta-combat-damage-basics/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="GMeta">
-<meta property="og:title" content="아난타 전투 수치 기초 — DPS·TTK·방어력, 그리고 계산기 쓰는 법 · GMeta">
+<meta property="og:site_name" content="NEXA">
+<meta property="og:title" content="아난타 전투 수치 기초 — DPS·TTK·방어력, 그리고 계산기 쓰는 법 · NEXA">
 <meta property="og:description" content="게임이 아직 공식 피해 공식을 공개하지 않은 상태에서, 우리가 무엇을 계산하고 무엇을 계산하지 않는지 설명합니다.">
 <meta property="og:url" content="https://goldmir-95.github.io/ko/guides/ananta-combat-damage-basics/">
 <meta property="og:image" content="https://goldmir-95.github.io/assets/img/og.png">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="아난타 전투 수치 기초 — DPS·TTK·방어력, 그리고 계산기 쓰는 법 · GMeta">
+<meta name="twitter:title" content="아난타 전투 수치 기초 — DPS·TTK·방어력, 그리고 계산기 쓰는 법 · NEXA">
 <meta name="twitter:description" content="게임이 아직 공식 피해 공식을 공개하지 않은 상태에서, 우리가 무엇을 계산하고 무엇을 계산하지 않는지 설명합니다.">
 <meta name="theme-color" content="#08090f">
 
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/style.css?v=840b7c7512">
-<link rel="alternate" type="application/rss+xml" title="GMeta" href="/feed.xml">
-<meta name="search-index" content="/assets/data/search-840b7c7512.json">
+<link rel="stylesheet" href="/assets/css/style.css?v=1cf2622e30">
+<link rel="alternate" type="application/rss+xml" title="NEXA" href="/feed.xml">
+<meta name="search-index" content="/assets/data/search-1cf2622e30.json">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"아난타 전투 수치 기초 — DPS·TTK·방어력, 그리고 계산기 쓰는 법","description":"게임이 아직 공식 피해 공식을 공개하지 않은 상태에서, 우리가 무엇을 계산하고 무엇을 계산하지 않는지 설명합니다.","url":"https://goldmir-95.github.io/ko/guides/ananta-combat-damage-basics/","mainEntityOfPage":{"@type":"WebPage","@id":"https://goldmir-95.github.io/ko/guides/ananta-combat-damage-basics/"},"inLanguage":"ko","datePublished":"2026-12-15","dateModified":"2026-12-15","author":{"@type":"Organization","name":"GMeta","url":"https://goldmir-95.github.io/ko/"},"publisher":{"@type":"Organization","name":"GMeta"},"isAccessibleForFree":true,"about":{"@type":"VideoGame","name":"아난타","url":"https://goldmir-95.github.io/ko/ananta/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"게임 목록","item":"https://goldmir-95.github.io/ko/"},{"@type":"ListItem","position":2,"name":"가이드","item":"https://goldmir-95.github.io/ko/guides/"},{"@type":"ListItem","position":3,"name":"아난타 전투 수치 기초 — DPS·TTK·방어력, 그리고 계산기 쓰는 법","item":"https://goldmir-95.github.io/ko/guides/ananta-combat-damage-basics/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"아난타 전투 수치 기초 — DPS·TTK·방어력, 그리고 계산기 쓰는 법","description":"게임이 아직 공식 피해 공식을 공개하지 않은 상태에서, 우리가 무엇을 계산하고 무엇을 계산하지 않는지 설명합니다.","url":"https://goldmir-95.github.io/ko/guides/ananta-combat-damage-basics/","mainEntityOfPage":{"@type":"WebPage","@id":"https://goldmir-95.github.io/ko/guides/ananta-combat-damage-basics/"},"inLanguage":"ko","datePublished":"2026-12-15","dateModified":"2026-12-15","author":{"@type":"Organization","name":"NEXA","url":"https://goldmir-95.github.io/ko/"},"publisher":{"@type":"Organization","name":"NEXA"},"isAccessibleForFree":true,"about":{"@type":"VideoGame","name":"아난타","url":"https://goldmir-95.github.io/ko/ananta/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"게임 목록","item":"https://goldmir-95.github.io/ko/"},{"@type":"ListItem","position":2,"name":"가이드","item":"https://goldmir-95.github.io/ko/guides/"},{"@type":"ListItem","position":3,"name":"아난타 전투 수치 기초 — DPS·TTK·방어력, 그리고 계산기 쓰는 법","item":"https://goldmir-95.github.io/ko/guides/ananta-combat-damage-basics/"}]}]}</script>
 
 </head>
 <body data-lang="ko" data-page="guide" data-game="">
@@ -35,8 +35,8 @@
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/ko/">
-      <span class="brand-mark" aria-hidden="true">G</span>
-      <span class="brand-text">GMeta</span>
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span class="brand-text">NEXA</span>
     </a>
     <button class="search-trigger" type="button" data-search-open aria-label="검색">
       <span class="search-trigger-icon" aria-hidden="true">⌕</span>
@@ -50,6 +50,8 @@
     <nav class="site-nav" id="site-nav" aria-label="주 메뉴">
       <ul>
         <li><a class="nav-link" href="/ko/">게임 목록</a></li>
+        <li><a class="nav-link" href="/lol/">LoL · 증바람</a></li>
+        <li><a class="nav-link" href="/pokemon/">포켓몬 챔피언스</a></li>
         <li><a class="nav-link" href="/silver-palace/">실버 팰리스</a></li>
         <li><a class="nav-link" href="/ko/guides/" aria-current="page">가이드</a></li>
         <li><a class="nav-link" href="/ko/#roadmap">출시 일정</a></li>
@@ -86,7 +88,7 @@
   <h2>숫자 네 개의 뜻</h2>
   <p>DPS는 1초 동안 넣는 피해량입니다. TTK(Time To Kill)는 목표의 체력을 0으로 만드는 데 걸리는 시간이고, 필요 탄수는 그 목표를 쓰러뜨리는 데 몇 발이 필요한지를 셉니다. 피해 감소율은 방어력이 실제 피해를 얼마나 깎는지 보여 주는 비율입니다.</p>
 <div class="table-wrap"><table class="data"><thead><tr><th>출력</th><th>계산 방법</th></tr></thead><tbody><tr><td>비치명타 DPS</td><td>기본 피해 × (연사력 ÷ 60)</td></tr><tr><td>기대 DPS</td><td>비치명타 DPS × (1 + 치명타 확률 × (치명타 배율 − 1))</td></tr><tr><td>피해 감소율</td><td>방어력 ÷ (방어력 + K)</td></tr><tr><td>유효 DPS</td><td>기대 DPS × (1 − 감소율) × (1 − 저항)</td></tr><tr><td>TTK</td><td>목표 체력 ÷ 유효 DPS</td></tr></tbody></table></div>
-<div class="note-block">이 표는 GMeta 계산기의 계산 방식입니다. 아난타가 공식 피해 공식을 공개한 것은 아니며, 공개되면 계산기만 그 공식에 맞춰 바꾸면 됩니다.</div>
+<div class="note-block">이 표는 NEXA 계산기의 계산 방식입니다. 아난타가 공식 피해 공식을 공개한 것은 아니며, 공개되면 계산기만 그 공식에 맞춰 바꾸면 됩니다.</div>
 </section><section class="guide-section" id="using-the-calculator">
   <h2>계산기 사용 순서</h2>
   <ol><li>무기 프리셋을 고릅니다. 프리셋을 바꾸면 기본 피해·연사력·치명타 값이 함께 바뀝니다.</li><li>기본 피해(1발)·1발당 탄수·연사력(RPM)을 확인합니다. 산탄 계열은 탄수를 올리면 자동으로 반영됩니다.</li><li>치명타 확률(%)과 치명타 배율, 방어 상수 K를 넣습니다. 처음에는 기본값 그대로 두어도 됩니다.</li><li>목표 프리셋을 고르고 방어력·저항·체력을 확인합니다. 목표를 바꾸면 TTK와 필요 탄수가 다시 계산됩니다.</li><li>아래 비교표와 TTK 차트에서 모든 프리셋을 같은 조건으로 나란히 봅니다.</li></ol>
@@ -124,7 +126,7 @@
       </div>
       <section class="card card-pad guide-sources">
   <h2>출처와 확인일</h2>
-  <ul class="source-list"><li><a class="src-link" href="https://goldmir-95.github.io/Partner/ko/ananta/tools/calculator/" rel="noopener nofollow" target="_blank">GMeta 계산기 — 계산식 페이지</a><span class="small muted mono">2026-12-15</span></li><li><a class="src-link" href="https://www.anantagame.com/" rel="noopener nofollow" target="_blank">anantagame.com — 공식 사이트</a><span class="small muted mono">2026-12-15</span></li></ul>
+  <ul class="source-list"><li><a class="src-link" href="https://goldmir-95.github.io/Partner/ko/ananta/tools/calculator/" rel="noopener nofollow" target="_blank">NEXA 계산기 — 계산식 페이지</a><span class="small muted mono">2026-12-15</span></li><li><a class="src-link" href="https://www.anantagame.com/" rel="noopener nofollow" target="_blank">anantagame.com — 공식 사이트</a><span class="small muted mono">2026-12-15</span></li></ul>
 </section>
     </article>
   </div>
@@ -177,7 +179,7 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div class="footer-games-wrap">
-      <p class="footer-games-label">GMeta</p>
+      <p class="footer-games-label">NEXA</p>
       <ul class="footer-games"><li><a href="/ko/ananta/">아난타</a></li>
         <li><a href="/ko/palworld-mobile/">팰월드 모바일</a></li>
         <li><a href="/ko/dednet/">PUBG: DED.NET</a></li>
@@ -221,8 +223,8 @@
     </form>
   </div>
 </div>
-<script src="/assets/js/app.js?v=840b7c7512" defer></script>
-<script src="/assets/js/search.js?v=840b7c7512" defer></script>
+<script src="/assets/js/app.js?v=1cf2622e30" defer></script>
+<script src="/assets/js/search.js?v=1cf2622e30" defer></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5619557886268899" crossorigin="anonymous"></script>
 </body>
 </html>

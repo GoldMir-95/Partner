@@ -1,4 +1,4 @@
-/* GMeta — 통합 검색 (의존성 없음)
+/* NEXA — 통합 검색 (의존성 없음)
    빌드가 만든 /assets/data/search.json 을 처음 입력할 때 한 번만 불러와,
    게임·페이지·캐릭터를 즉시 좁혀 보여줍니다.
    순수 필터 함수는 window.__MIRSEARCH__.filter 로 노출해 테스트합니다. */

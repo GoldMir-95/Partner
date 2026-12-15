@@ -221,7 +221,7 @@
         {
           "type": "p",
           "text": {
-            "ko": "GMeta의 캐릭터 DB는 세 가지 배지로 나뉩니다. '공식 공개'는 공식 사이트에 프로필이 있는 인물, '미확인'은 보도·트레일러에 이름만 등장한 인물, 'NPC'는 공식 지역 카드에 나온 인물입니다. 배지를 누르면 그 분류만 남고, 검색창에 이름이나 역할을 넣으면 목록이 바로 좁혀집니다.",
+            "ko": "NEXA의 캐릭터 DB는 세 가지 배지로 나뉩니다. '공식 공개'는 공식 사이트에 프로필이 있는 인물, '미확인'은 보도·트레일러에 이름만 등장한 인물, 'NPC'는 공식 지역 카드에 나온 인물입니다. 배지를 누르면 그 분류만 남고, 검색창에 이름이나 역할을 넣으면 목록이 바로 좁혀집니다.",
             "en": "The database splits entries into three badges: Official for people with a profile on the official site, Unconfirmed for names seen only in press or trailers, and NPC for figures on official location cards. Pressing a badge leaves only that group, and typing a name or role in the search box narrows the list at once.",
             "zh-Hant": "資料庫以三種標籤區分：官方公開（官網設有簡介）、未確認（僅見於報導或預告的名字）、NPC（官方地區卡片中的人物）。點選標籤只顯示該分類，於搜尋框輸入名稱或定位即可立即篩選。"
           }

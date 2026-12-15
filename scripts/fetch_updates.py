@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GMeta 소식 자동 수집 파이프라인 — 게임별 어댑터 구조.
+"""NEXA 소식 자동 수집 파이프라인 — 게임별 어댑터 구조.
 
 게임마다 data/games/<slug>/updates.json 을 따로 두고, 그 안의 sources 를 adapter 로 실행합니다.
 새 게임을 붙일 때 코드는 건드리지 않습니다. updates.json 만 만드세요.
@@ -416,7 +416,7 @@ def run_game(directory: Path, args, stamp: str) -> dict:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="GMeta 게임별 소식 수집·diff 파이프라인")
+    parser = argparse.ArgumentParser(description="NEXA 게임별 소식 수집·diff 파이프라인")
     parser.add_argument("--game", action="append", default=None, help="게임 slug (여러 번 지정 가능)")
     parser.add_argument("--dry-run", action="store_true", help="파일을 쓰지 않고 결과만 출력")
     parser.add_argument("--verbose", action="store_true")

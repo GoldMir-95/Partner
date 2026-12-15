@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>포켓몬 챔피언스 랭킹 · 18타입 상성 계산기 | 포챔스</title>
+<meta name="description" content="포켓몬 챔피언스(포챔스) 허브. 싱글 배틀 TOP 5, 18타입 방어 상성 계산기, 레플리카 팀 3종과 샘플 빌드, 최고의 트레이너 TOP 5, 활성 선물 마감 카운트다운." />
+<!-- NEXA 애드센스 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5619557886268899" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://goldmir-95.github.io/pokemon/">
+<link rel="alternate" hreflang="ko" href="https://goldmir-95.github.io/pokemon/">
+<link rel="alternate" hreflang="x-default" href="https://goldmir-95.github.io/pokemon/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NEXA">
+<meta property="og:title" content="포켓몬 챔피언스 랭킹 · 18타입 상성 계산기">
+<meta property="og:description" content="싱글 TOP 5, 18타입 방어 상성 계산기, 레플리카 팀 3종, 트레이너 TOP 5, 활성 선물 카운트다운.">
+<meta property="og:url" content="https://goldmir-95.github.io/pokemon/">
+<meta property="og:image" content="https://goldmir-95.github.io/assets/img/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1024">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"NEXA 포켓몬 챔피언스 허브","url":"https://goldmir-95.github.io/pokemon/","applicationCategory":"GameApplication","inLanguage":"ko","description":"포켓몬 챔피언스(포챔스) 싱글 랭킹과 18타입 방어 상성 계산기, 레플리카 팀, 트레이너 순위, 활성 선물 마감을 한 화면에 모은 비공식 정보 허브입니다.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"NEXA","url":"https://goldmir-95.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NEXA","item":"https://goldmir-95.github.io/"},{"@type":"ListItem","position":2,"name":"포켓몬 챔피언스","item":"https://goldmir-95.github.io/pokemon/"}]}]}</script>
+<style>
+  :root {
+    --bg: #0b1024;
+    --bg-2: #0e1430;
+    --panel: #121a3a;
+    --panel-2: #162046;
+    --panel-3: #1b2752;
+    --line: rgba(255, 255, 255, 0.09);
+    --line-2: rgba(255, 255, 255, 0.18);
+    --text: #f1f4ff;
+    --text-2: #a7b0cd;
+    --text-3: #737d9d;
+    --gold: #ffcb05;
+    --gold-2: #ffe27a;
+    --gold-soft: rgba(255, 203, 5, 0.13);
+    --coral: #ff6b8a;
+    --coral-soft: rgba(255, 107, 138, 0.14);
+    --cyan: #4fd1e0;
+    --cyan-soft: rgba(79, 209, 224, 0.13);
+    --radius: 14px;
+    --radius-sm: 9px;
+    --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+  html[data-theme="light"] {
+    --bg: #f5f6fc; --bg-2: #eceefa; --panel: #ffffff; --panel-2: #f7f8ff; --panel-3: #eceffb;
+    --line: rgba(20, 30, 70, 0.1); --line-2: rgba(20, 30, 70, 0.2);
+    --text: #101733; --text-2: #4b557a; --text-3: #77809f;
+    --gold: #9a6b00; --gold-2: #6d4c00; --gold-soft: rgba(154, 107, 0, 0.12);
+    --coral: #d32b52; --coral-soft: rgba(211, 43, 82, 0.1);
+    --cyan: #087b8c; --cyan-soft: rgba(8, 123, 140, 0.1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--text); font-family: var(--font); font-size: 14.5px; line-height: 1.55;
+    background:
+      radial-gradient(760px 420px at 88% -8%, rgba(255, 107, 138, 0.16), transparent 62%),
+      radial-gradient(680px 380px at 2% 4%, rgba(79, 209, 224, 0.14), transparent 60%),
+      radial-gradient(520px 320px at 52% 46%, rgba(255, 203, 5, 0.07), transparent 70%),
+      var(--bg);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: break-word;
+  }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--gold-2); }
+  h1, h2, h3, h4 { margin: 0; line-height: 1.28; letter-spacing: -0.02em; }
+  p { margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  img { display: block; max-width: 100%; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  input, select { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .shell { width: min(1180px, calc(100% - 36px)); margin-inline: auto; }
+  @media (max-width: 640px) { .shell { width: calc(100% - 24px); } }
+
+  .top { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 88%, transparent); border-bottom: 1px solid var(--line); backdrop-filter: blur(14px); }
+  .top-inner { display: flex; align-items: center; gap: 16px; min-height: 60px; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+  .brand-mark { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 8px; border: 1px solid rgba(255, 203, 5, 0.4); background: linear-gradient(150deg, rgba(255, 203, 5, 0.34), rgba(255, 107, 138, 0.18)); color: #fff8d6; font-size: 12px; font-weight: 800; }
+  .brand-site { font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--text-3); }
+  .brand-sep { color: var(--line-2); }
+  .brand-title { font-size: 14px; font-weight: 700; white-space: nowrap; }
+  .games { display: flex; align-items: center; gap: 2px; margin-left: 6px; overflow-x: auto; scrollbar-width: none; }
+  .games::-webkit-scrollbar { display: none; }
+  .games a { padding: 6px 10px; border-radius: 7px; font-size: 12.5px; font-weight: 600; color: var(--text-2); white-space: nowrap; }
+  .games a:hover { background: rgba(255,255,255,.06); color: var(--text); }
+  .games a[aria-current="page"] { color: var(--gold-2); background: var(--gold-soft); }
+  .top-utils { margin-left: auto; display: flex; align-items: center; gap: 8px; flex: none; }
+  .season { padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(255,203,5,.35); background: var(--gold-soft); color: var(--gold-2); font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .icon-btn { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--text-2); }
+  .icon-btn:hover { color: var(--gold-2); }
+  @media (max-width: 900px) { .brand-title, .season { display: none; } }
+  @media (max-width: 560px) { .brand-site { display: none; } }
+
+  .tabbar { position: sticky; top: 60px; z-index: 40; background: color-mix(in srgb, var(--bg-2) 94%, transparent); border-bottom: 1px solid var(--line); backdrop-filter: blur(10px); }
+  .tab-inner { display: flex; align-items: center; gap: 6px; min-height: 46px; }
+  .tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { display: inline-flex; align-items: baseline; gap: 5px; padding: 7px 13px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--text-2); font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .tab small { font-size: 10.5px; font-weight: 600; color: var(--text-3); }
+  .tab[aria-selected="true"] { color: #1a1300; background: linear-gradient(160deg, var(--gold-2), var(--gold)); border-color: transparent; }
+  .tab[aria-selected="true"] small { color: rgba(20, 16, 0, .66); }
+  .mode { margin-left: auto; display: inline-flex; padding: 3px; gap: 2px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); }
+  .mode button { padding: 5px 12px; border: 0; border-radius: 7px; background: transparent; color: var(--text-2); font-size: 12px; font-weight: 700; }
+  .mode button[aria-pressed="true"] { background: var(--panel-3); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-2); }
+
+  .strip { border-bottom: 1px solid var(--line); }
+  .strip-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 20px; padding: 22px 0 16px; }
+  .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; background: linear-gradient(90deg, var(--gold), var(--coral), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h1 { font-size: 25px; font-weight: 800; margin-top: 6px; }
+  h1 em { font-style: normal; color: var(--gold-2); }
+  .kpis { display: flex; gap: 20px; margin-top: 12px; flex-wrap: wrap; }
+  .kpis div { display: flex; align-items: baseline; gap: 6px; }
+  .kpis b { font-size: 20px; font-weight: 800; color: var(--gold-2); font-variant-numeric: tabular-nums; }
+  .kpis span { font-size: 11.5px; color: var(--text-3); }
+  .arena { display: flex; gap: 6px; }
+  .arena li { width: 58px; height: 58px; border-radius: 12px; border: 1px solid var(--line-2); background: radial-gradient(circle at 50% 38%, rgba(255,255,255,.16), rgba(255,255,255,.02) 70%); display: grid; place-items: center; flex: none; }
+  .arena img { width: 48px; height: 48px; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,.4)); }
+  @media (max-width: 900px) { .strip-inner { grid-template-columns: 1fr; } .arena { overflow-x: auto; padding-bottom: 4px; } }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; padding: 18px 0 40px; }
+  @media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } }
+  .view { display: flex; flex-direction: column; gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .card-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .card-head h2, .card-head h3 { font-size: 13.5px; font-weight: 800; }
+  .card-head .spacer { margin-left: auto; }
+  .hint { font-size: 11.5px; color: var(--text-3); }
+  .card-body { padding: 12px 14px; }
+
+  /* type chips */
+  .tp { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; color: #14161f; letter-spacing: .01em; }
+
+  /* rank list */
+  .rrow { display: grid; grid-template-columns: 34px 54px minmax(0, 1.1fr) minmax(0, .95fr) minmax(0, .85fr) 22px; align-items: center; gap: 10px; width: 100%; padding: 9px 14px; border: 0; border-bottom: 1px solid var(--line); background: transparent; text-align: left; }
+  .rrow:last-child { border-bottom: 0; }
+  .rrow:hover { background: rgba(255,255,255,.05); }
+  .rrow.is-on { background: linear-gradient(90deg, rgba(255,203,5,.12), transparent 62%); box-shadow: inset 2px 0 0 var(--gold); }
+  .rrow .rk { font-size: 17px; font-weight: 800; color: var(--text-3); font-variant-numeric: tabular-nums; text-align: center; }
+  .rrow .art { width: 50px; height: 50px; display: grid; place-items: center; }
+  .rrow .art img { width: 50px; height: 50px; object-fit: contain; }
+  .rrow .nm strong { display: block; font-size: 14px; }
+  .rrow .nm small { font-size: 10.5px; color: var(--text-3); }
+  .rrow .types { display: flex; gap: 4px; flex-wrap: wrap; }
+  .rrow .item { font-size: 11.5px; color: var(--text-2); }
+  .rrow .item b { display: block; font-size: 12.5px; color: var(--text); font-weight: 700; }
+  .rrow .go { color: var(--text-3); }
+  @media (max-width: 760px) { .rrow { grid-template-columns: 26px 44px minmax(0,1fr) minmax(0,.9fr); } .rrow .item, .rrow .go { display: none; } .rrow .art img, .rrow .art { width: 40px; height: 40px; } }
+
+  /* calculator */
+  .calc-head { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .calc-sel { display: flex; align-items: center; gap: 10px; }
+  .calc-sel .art { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 12px; background: radial-gradient(circle at 50% 40%, rgba(255,255,255,.14), transparent 70%); }
+  .calc-sel img { width: 54px; height: 54px; object-fit: contain; }
+  .calc-sel strong { display: block; font-size: 15px; }
+  .calc-sel .types { display: flex; gap: 4px; margin-top: 4px; }
+  .calc-picks { margin-left: auto; display: flex; gap: 6px; }
+  .calc-picks select { padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--panel-2); font-size: 12px; }
+  .counts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 12px 14px 4px; }
+  .counts div { padding: 8px 10px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--panel-2); }
+  .counts span { display: block; font-size: 10.5px; font-weight: 700; color: var(--text-3); }
+  .counts b { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .counts .x4 b { color: #ff5470; }
+  .counts .x2 b { color: #ff9d5c; }
+  .counts .x05 b { color: #63d9a4; }
+  .counts .x0 b { color: #8b93b5; }
+  .type-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; padding: 10px 14px 16px; }
+  @media (max-width: 720px) { .type-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .counts { grid-template-columns: repeat(2, 1fr); } }
+  .tt { position: relative; padding: 8px 6px 7px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel-2); text-align: center; }
+  .tt .lbl { display: block; font-size: 11px; font-weight: 800; color: var(--text-2); }
+  .tt .mul { display: block; font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--text-3); margin-top: 1px; }
+  .tt.hit4 { background: rgba(255, 84, 112, .18); border-color: rgba(255, 84, 112, .55); }
+  .tt.hit4 .mul { color: #ff7d93; } .tt.hit4 .lbl { color: #ffd0d8; }
+  .tt.hit2 { background: rgba(255, 157, 92, .13); border-color: rgba(255, 157, 92, .38); }
+  .tt.hit2 .mul { color: #ffb47f; } .tt.hit2 .lbl { color: #ffe0cc; }
+  .tt.res { background: rgba(99, 217, 164, .11); border-color: rgba(99, 217, 164, .3); }
+  .tt.res .mul { color: #7fe3b7; }
+  .tt.imm { background: rgba(139, 147, 181, .16); border-color: rgba(139, 147, 181, .4); }
+  .tt.imm .mul { color: #cfd5ee; }
+  .tt.one { opacity: .55; }
+  html[data-theme="light"] .tt.hit4 .lbl { color: #7a0b22; }
+  html[data-theme="light"] .tt.hit2 .lbl { color: #6d3108; }
+
+  .quick { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 10px 14px; border-top: 1px solid var(--line); background: var(--panel-2); }
+  .quick .who { font-size: 12px; font-weight: 800; margin-right: 2px; }
+  .quick .lab { font-size: 11px; color: var(--text-3); }
+  .quick .more { margin-left: auto; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; font-size: 11.5px; font-weight: 700; color: var(--text-2); }
+  .quick .more:hover { color: var(--gold-2); border-color: var(--gold); }
+
+  /* teams */
+  .teams { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; padding: 12px 14px; }
+  .team { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--panel-2); overflow: hidden; }
+  .team-head { display: flex; align-items: center; gap: 8px; padding: 9px 11px; border-bottom: 1px solid var(--line); }
+  .team-head strong { font-size: 13.5px; }
+  .team-head .fmt { padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; background: var(--cyan-soft); color: var(--cyan); }
+  .team-head small { margin-left: auto; font-size: 10.5px; color: var(--text-3); }
+  .members { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 8px 9px 10px; }
+  .mem { display: flex; align-items: center; gap: 6px; padding: 4px 6px; border-radius: 7px; background: rgba(255,255,255,.04); min-width: 0; }
+  .mem img { width: 28px; height: 28px; object-fit: contain; flex: none; }
+  .mem .mono-dot { width: 28px; height: 28px; border-radius: 7px; display: grid; place-items: center; background: var(--panel-3); font-size: 11px; font-weight: 800; color: var(--text-3); flex: none; }
+  .mem .txt { min-width: 0; }
+  .mem b { display: block; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mem small { display: block; font-size: 10px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .builds { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; padding: 12px 14px; }
+  .build { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--panel-2); }
+  .build img { width: 42px; height: 42px; object-fit: contain; }
+  .build b { display: block; font-size: 13px; }
+  .build span { font-size: 11px; color: var(--text-2); }
+
+  /* rail */
+  .rail { position: sticky; top: 118px; display: flex; flex-direction: column; gap: 12px; }
+  @media (max-width: 1000px) { .rail { position: static; } }
+  .detail { padding: 12px 13px; }
+  .detail .art { height: 118px; display: grid; place-items: center; border-radius: var(--radius-sm); background: radial-gradient(circle at 50% 45%, rgba(255,255,255,.14), transparent 72%); }
+  .detail .art img { height: 112px; width: auto; object-fit: contain; filter: drop-shadow(0 8px 14px rgba(0,0,0,.45)); }
+  .detail h3 { font-size: 15px; margin-top: 8px; }
+  .detail .types { display: flex; gap: 4px; margin: 5px 0 9px; }
+  .stats { display: flex; flex-direction: column; gap: 5px; }
+  .stat { display: grid; grid-template-columns: 44px 30px minmax(0, 1fr); align-items: center; gap: 6px; font-size: 11px; color: var(--text-2); }
+  .stat b { font-size: 11.5px; text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
+  .stat .bar { height: 5px; border-radius: 999px; background: rgba(255,255,255,.09); overflow: hidden; }
+  .stat .bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--cyan), var(--gold)); }
+  html[data-theme="light"] .stat .bar { background: rgba(20,30,70,.1); }
+  table.tr { width: 100%; border-collapse: collapse; font-size: 12px; }
+  table.tr th { text-align: left; font-size: 10px; font-weight: 700; letter-spacing: .06em; color: var(--text-3); padding: 6px 10px; border-bottom: 1px solid var(--line); }
+  table.tr td { padding: 6px 10px; border-bottom: 1px solid var(--line); }
+  table.tr tr:last-child td { border-bottom: 0; }
+  table.tr .sc { color: var(--gold-2); font-weight: 800; font-variant-numeric: tabular-nums; }
+  .gift { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  .gift:last-child { border-bottom: 0; }
+  .gift .txt { min-width: 0; }
+  .gift b { display: block; font-size: 11.8px; font-weight: 700; }
+  .gift small { display: block; font-size: 10px; color: var(--text-3); }
+  .gift .cd { margin-left: auto; text-align: right; font-variant-numeric: tabular-nums; flex: none; }
+  .gift .cd b { font-size: 13px; color: var(--gold-2); }
+  .gift .cd small { font-size: 9.5px; }
+  .gift.soon .cd b { color: var(--coral); }
+
+  .foot { border-top: 1px solid var(--line); background: var(--bg-2); padding: 22px 0 30px; }
+  .foot-inner { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; justify-content: space-between; }
+  .foot-brand { font-size: 12px; font-weight: 800; letter-spacing: .16em; color: var(--gold); }
+  .foot-note { margin-top: 5px; max-width: 620px; font-size: 11.5px; color: var(--text-3); line-height: 1.6; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--text-2); }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="shell top-inner">
+    <a class="brand" href="/pokemon/" aria-label="NEXA 포켓몬 챔피언스 허브">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span class="brand-site">NEXA</span>
+      <span class="brand-sep" aria-hidden="true">/</span>
+      <span class="brand-title">포켓몬 챔피언스</span>
+    </a>
+    <nav class="games" aria-label="게임 전환">
+      <a href="/silver-palace/">실버 팰리스</a>
+      <a href="/lol/">LoL · 증바람</a>
+      <a href="/pokemon/" aria-current="page">포켓몬 챔피언스</a>
+      <a href="/ko/gta-6/">GTA 6</a>
+      <a href="/ko/ananta/">무한대</a>
+    </nav>
+    <div class="top-utils">
+      <span class="season">2026년 12월 시즌</span>
+      <button type="button" class="icon-btn" id="theme-btn" onclick="toggleTheme()" aria-label="밝은 테마로 전환">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="tabbar">
+  <div class="shell tab-inner">
+    <div class="tabs" role="tablist" aria-label="포챔스 화면">
+      <button type="button" class="tab" role="tab" id="tab-rank" aria-selected="true" aria-controls="view-rank" onclick="setTab('rank')">랭킹 <small>TOP 5</small></button>
+      <button type="button" class="tab" role="tab" id="tab-type" aria-selected="false" aria-controls="view-type" onclick="setTab('type')">타입 상성 <small>18타입</small></button>
+      <button type="button" class="tab" role="tab" id="tab-team" aria-selected="false" aria-controls="view-team" onclick="setTab('team')">레플리카 팀 <small>3팀</small></button>
+    </div>
+    <div class="mode" role="group" aria-label="배틀 형식">
+      <button type="button" id="mode-single" aria-pressed="true" onclick="setMode('싱글')">싱글</button>
+      <button type="button" id="mode-double" aria-pressed="false" onclick="setMode('더블')">더블</button>
+    </div>
+  </div>
+</div>
+
+<section class="strip">
+  <div class="shell strip-inner">
+    <div>
+      <p class="eyebrow">POKÉMON CHAMPIONS</p>
+      <h1>포챔스 <em>랭킹 · 타입 상성</em></h1>
+      <div class="kpis">
+        <div><b id="kpi-mode">싱글</b><span>배틀</span></div>
+        <div><b>18</b><span>타입</span></div>
+        <div><b>3</b><span>레플리카 팀</span></div>
+        <div><b id="kpi-gift">5</b><span>활성 선물</span></div>
+      </div>
+    </div>
+    <ul class="arena" id="arena" aria-label="싱글 TOP 5"></ul>
+  </div>
+</section>
+
+<div class="shell layout">
+  <main class="content">
+    <section class="view" id="view-rank" role="tabpanel" aria-labelledby="tab-rank">
+      <div class="card">
+        <div class="card-head">
+          <h2 id="rank-title">싱글 배틀 TOP 5</h2>
+          <span class="hint">행을 누르면 상성 계산기에 입력됩니다</span>
+          <span class="hint spacer mono">2026-12-13</span>
+        </div>
+        <div id="rank-rows"></div>
+        <div class="quick" id="quick-weak"></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-type" role="tabpanel" aria-labelledby="tab-type" hidden>
+      <div class="card">
+        <div class="calc-head">
+          <div class="calc-sel">
+            <span class="art"><img id="calc-art" alt="" width="54" height="54"></span>
+            <div><strong id="calc-name">—</strong><div class="types" id="calc-types"></div></div>
+          </div>
+          <div class="calc-picks">
+            <select id="t1" onchange="setType(1,this.value)" aria-label="첫 번째 타입"></select>
+            <select id="t2" onchange="setType(2,this.value)" aria-label="두 번째 타입"></select>
+          </div>
+        </div>
+        <div class="counts">
+          <div class="x4"><span>4배 약점</span><b id="c4">0</b></div>
+          <div class="x2"><span>2배 약점</span><b id="c2">0</b></div>
+          <div class="x05"><span>반감</span><b id="c05">0</b></div>
+          <div class="x0"><span>무효</span><b id="c0">0</b></div>
+        </div>
+        <div class="type-grid" id="type-grid"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>약점만 모아 보기</h2><span class="hint spacer">4배 · 2배</span></div>
+        <div class="card-body" id="weak-line" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-team" role="tabpanel" aria-labelledby="tab-team" hidden>
+      <div class="card">
+        <div class="card-head"><h2>최근 레플리카 팀</h2><span class="hint spacer">팀 코드 공유</span></div>
+        <div class="teams" id="teams"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>샘플 빌드</h2><span class="hint spacer">더블 · 3종</span></div>
+        <div class="builds" id="builds"></div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="rail" aria-label="선택 포켓몬과 선물">
+    <div class="card detail" id="detail"></div>
+    <div class="card">
+      <div class="card-head"><h3>최고의 트레이너 TOP 5</h3><span class="hint spacer">레이팅</span></div>
+      <table class="tr">
+        <thead><tr><th>#</th><th>트레이너</th><th>언어</th><th style="text-align:right">점수</th></tr></thead>
+        <tbody id="trainer-body"></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>활성 선물</h3><span class="hint spacer">마감까지</span></div>
+      <div id="gifts"></div>
+    </div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="shell foot-inner">
+    <div>
+      <p class="foot-brand">NEXA</p>
+      <p class="foot-note">포켓몬 아트워크는 PokeAPI 공식 아트워크, 종족값과 타입은 PokeAPI 데이터를 씁니다. 랭킹·트레이너 점수·선물 일정은 2026-12-13~14 기준 커뮤니티 집계입니다. NEXA는 Nintendo·The Pokémon Company와 무관한 비공식 정보 사이트입니다.</p>
+    </div>
+    <ul class="foot-links">
+      <li><a href="/">NEXA 홈</a></li>
+      <li><a href="/lol/">리그 오브 레전드</a></li>
+      <li><a href="/silver-palace/">실버 팰리스</a></li>
+      <li><a href="/ko/gta-6/">GTA 6</a></li>
+      <li><a href="/ko/ananta/">무한대</a></li>
+      <li><a href="/ko/privacy/">개인정보처리방침</a></li>
+      <li><a href="/ko/contact/">문의</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script id="pkm-data" type="application/json">{"types":[{"ko":"노말","color":"#A8A77A"},{"ko":"불꽃","color":"#EE8130"},{"ko":"물","color":"#6390F0"},{"ko":"전기","color":"#F0C018"},{"ko":"풀","color":"#63B33C"},{"ko":"얼음","color":"#74C7C4"},{"ko":"격투","color":"#C22E28"},{"ko":"독","color":"#A33EA1"},{"ko":"땅","color":"#D9B451"},{"ko":"비행","color":"#9F86E8"},{"ko":"에스퍼","color":"#F95587"},{"ko":"벌레","color":"#96A816"},{"ko":"바위","color":"#B6A136"},{"ko":"고스트","color":"#735797"},{"ko":"드래곤","color":"#6F35FC"},{"ko":"악","color":"#7A5F4E"},{"ko":"강철","color":"#9DA3BF"},{"ko":"페어리","color":"#D685AD"}],"chart":{"노말":{"노말":1,"불꽃":1,"물":1,"전기":1,"풀":1,"얼음":1,"격투":2,"독":1,"땅":1,"비행":1,"에스퍼":1,"벌레":1,"바위":1,"고스트":0,"드래곤":1,"악":1,"강철":1,"페어리":1},"불꽃":{"노말":1,"불꽃":0.5,"물":2,"전기":1,"풀":0.5,"얼음":0.5,"격투":1,"독":1,"땅":2,"비행":1,"에스퍼":1,"벌레":0.5,"바위":2,"고스트":1,"드래곤":1,"악":1,"강철":0.5,"페어리":0.5},"물":{"노말":1,"불꽃":0.5,"물":0.5,"전기":2,"풀":2,"얼음":0.5,"격투":1,"독":1,"땅":1,"비행":1,"에스퍼":1,"벌레":1,"바위":1,"고스트":1,"드래곤":1,"악":1,"강철":0.5,"페어리":1},"전기":{"노말":1,"불꽃":1,"물":1,"전기":0.5,"풀":1,"얼음":1,"격투":1,"독":1,"땅":2,"비행":0.5,"에스퍼":1,"벌레":1,"바위":1,"고스트":1,"드래곤":1,"악":1,"강철":0.5,"페어리":1},"풀":{"노말":1,"불꽃":2,"물":0.5,"전기":0.5,"풀":0.5,"얼음":2,"격투":1,"독":2,"땅":0.5,"비행":2,"에스퍼":1,"벌레":2,"바위":1,"고스트":1,"드래곤":1,"악":1,"강철":1,"페어리":1},"얼음":{"노말":1,"불꽃":2,"물":1,"전기":1,"풀":1,"얼음":0.5,"격투":2,"독":1,"땅":1,"비행":1,"에스퍼":1,"벌레":1,"바위":2,"고스트":1,"드래곤":1,"악":1,"강철":2,"페어리":1},"격투":{"노말":1,"불꽃":1,"물":1,"전기":1,"풀":1,"얼음":1,"격투":1,"독":1,"땅":1,"비행":2,"에스퍼":2,"벌레":0.5,"바위":0.5,"고스트":1,"드래곤":1,"악":0.5,"강철":1,"페어리":2},"독":{"노말":1,"불꽃":1,"물":1,"전기":1,"풀":0.5,"얼음":1,"격투":0.5,"독":0.5,"땅":2,"비행":1,"에스퍼":2,"벌레":0.5,"바위":1,"고스트":1,"드래곤":1,"악":1,"강철":1,"페어리":0.5},"땅":{"노말":1,"불꽃":1,"물":2,"전기":0,"풀":2,"얼음":2,"격투":1,"독":0.5,"땅":1,"비행":1,"에스퍼":1,"벌레":1,"바위":0.5,"고스트":1,"드래곤":1,"악":1,"강철":1,"페어리":1},"비행":{"노말":1,"불꽃":1,"물":1,"전기":2,"풀":0.5,"얼음":2,"격투":0.5,"독":1,"땅":0,"비행":1,"에스퍼":1,"벌레":0.5,"바위":2,"고스트":1,"드래곤":1,"악":1,"강철":1,"페어리":1},"에스퍼":{"노말":1,"불꽃":1,"물":1,"전기":1,"풀":1,"얼음":1,"격투":0.5,"독":1,"땅":1,"비행":1,"에스퍼":0.5,"벌레":2,"바위":1,"고스트":2,"드래곤":1,"악":2,"강철":1,"페어리":1},"벌레":{"노말":1,"불꽃":2,"물":1,"전기":1,"풀":0.5,"얼음":1,"격투":0.5,"독":1,"땅":0.5,"비행":2,"에스퍼":1,"벌레":1,"바위":2,"고스트":1,"드래곤":1,"악":1,"강철":1,"페어리":1},"바위":{"노말":0.5,"불꽃":0.5,"물":2,"전기":1,"풀":2,"얼음":1,"격투":2,"독":0.5,"땅":2,"비행":0.5,"에스퍼":1,"벌레":1,"바위":1,"고스트":1,"드래곤":1,"악":1,"강철":2,"페어리":1},"고스트":{"노말":0,"불꽃":1,"물":1,"전기":1,"풀":1,"얼음":1,"격투":0,"독":0.5,"땅":1,"비행":1,"에스퍼":1,"벌레":0.5,"바위":1,"고스트":2,"드래곤":1,"악":2,"강철":1,"페어리":1},"드래곤":{"노말":1,"불꽃":0.5,"물":0.5,"전기":0.5,"풀":0.5,"얼음":2,"격투":1,"독":1,"땅":1,"비행":1,"에스퍼":1,"벌레":1,"바위":1,"고스트":1,"드래곤":2,"악":1,"강철":1,"페어리":2},"악":{"노말":1,"불꽃":1,"물":1,"전기":1,"풀":1,"얼음":1,"격투":2,"독":1,"땅":1,"비행":1,"에스퍼":0,"벌레":2,"바위":1,"고스트":0.5,"드래곤":1,"악":0.5,"강철":1,"페어리":2},"강철":{"노말":0.5,"불꽃":2,"물":1,"전기":1,"풀":0.5,"얼음":0.5,"격투":2,"독":0,"땅":2,"비행":0.5,"에스퍼":0.5,"벌레":0.5,"바위":0.5,"고스트":1,"드래곤":0.5,"악":1,"강철":0.5,"페어리":0.5},"페어리":{"노말":1,"불꽃":1,"물":1,"전기":1,"풀":1,"얼음":1,"격투":0.5,"독":2,"땅":1,"비행":1,"에스퍼":1,"벌레":0.5,"바위":1,"고스트":1,"드래곤":0,"악":0.5,"강철":2,"페어리":1}},"rank":[{"key":"primarina","en":"Primarina","id":730,"types":["물","페어리"],"stats":[80,74,74,126,116,60],"art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/730.png","rank":1,"name":"누리레느","item":"돌격조끼","role":"특수 어태커","badge":""},{"key":"garchomp","en":"Garchomp","id":445,"types":["드래곤","땅"],"stats":[108,130,95,80,85,102],"art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/445.png","rank":2,"name":"한카리아스","item":"구애스카프","role":"고속 물리","badge":""},{"key":"golisopod","en":"Golisopod","id":768,"types":["벌레","물"],"stats":[75,125,140,60,90,40],"art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/768.png","rank":3,"name":"갑주무사","item":"구애머리띠","role":"선공 브루저","badge":""},{"key":"heatran","en":"Heatran","id":485,"types":["불꽃","강철"],"stats":[91,90,106,130,106,77],"art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/485.png","rank":4,"name":"히드런","item":"풍선","role":"특수 탱커","badge":"신규"},{"key":"salamence","en":"Salamence","id":373,"types":["드래곤","비행"],"stats":[95,135,80,110,80,100],"art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/373.png","rank":5,"name":"보만다","item":"보만다나이트","role":"위협 스위퍼","badge":""}],"doubles":[{"key":"regieleki","en":"Regieleki","id":894,"types":["전기"],"stats":[80,100,50,100,50,200],"art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/894.png","name":"레지에레키","item":"기합의띠","role":"선공 제어","team":"Penglin · 더블"},{"key":"incineroar","en":"Incineroar","id":727,"types":["불꽃","악"],"stats":[95,115,90,80,90,60],"art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/727.png","name":"어흥염","item":"돌격조끼","role":"서포트 딜탱","team":"Penglin · 더블"},{"key":"latias","en":"Latias","id":380,"types":["드래곤","에스퍼"],"stats":[80,80,90,110,130,110],"art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/380.png","name":"라티아스","item":"라티아스나이트","role":"특수 스위퍼","team":"Penglin · 더블"},{"key":"heatran","en":"Heatran","id":485,"types":["불꽃","강철"],"stats":[91,90,106,130,106,77],"art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/485.png","name":"히드런","item":"슈캐열매","role":"불꽃 견제","team":"Penglin · 더블"},{"key":"ninetales-alola","en":"Alolan Ninetales","id":10104,"types":["얼음","페어리"],"stats":[73,67,75,81,100,109],"art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10104.png","name":"알로라 나인테일","item":"빛의점토","role":"눈 설정","team":"Penglin · 더블"}],"teams":[{"title":"어써","format":"싱글","author":"Bold Wizard12","members":[{"name":"메가메가니움","item":"메가니움나이트","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/154.png"},{"name":"어써러셔","item":"먹다남은음식","art":null},{"name":"히드런","item":"풍선","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/485.png"},{"name":"메가라티아스","item":"라티아스나이트","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/380.png"},{"name":"누리레느","item":"돌격조끼","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/730.png"},{"name":"한카리아스","item":"구애스카프","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/445.png"}]},{"title":"OUIIII","format":"싱글","author":"Sonll","members":[{"name":"라티오스","item":"라티오스나이트","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/381.png"},{"name":"카디나르마","item":"구애안경","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/930.png"},{"name":"킬가르도 실드폼","item":"약점보험","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/681.png"},{"name":"돌핀맨","item":"구애머리띠","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/964.png"},{"name":"레지에레키","item":"빛의점토","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/894.png"},{"name":"마스카나","item":"기합의띠","art":null}]},{"title":"Penglin","format":"더블","author":"opgg-developer","members":[{"name":"레지에레키","item":"기합의띠","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/894.png"},{"name":"라이츄","item":"라이츄나이트X","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/26.png"},{"name":"히드런","item":"슈캐열매","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/485.png"},{"name":"어흥염","item":"돌격조끼","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/727.png"},{"name":"라티아스","item":"라티아스나이트","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/380.png"},{"name":"알로라 나인테일","item":"빛의점토","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10104.png"}]}],"builds":[{"key":"garchomp","en":"Garchomp","id":445,"types":["드래곤","땅"],"stats":[108,130,95,80,85,102],"art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/445.png","name":"메가한카리아스","item":"한카리아스나이트","format":"더블","role":"물리 스위퍼"},{"key":"jolteon","en":"Jolteon","id":135,"types":["전기"],"stats":[65,65,60,110,95,130],"art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/135.png","name":"쥬피썬더","item":"생명의구슬","format":"더블","role":"고속 특수"},{"key":"sceptile","en":"Sceptile","id":254,"types":["풀"],"stats":[70,85,65,105,85,120],"art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/254.png","name":"메가나무킹","item":"나무킹나이트","format":"더블","role":"풀 특수 스위퍼"}],"trainers":[{"rank":1,"name":"ツキ","lang":"JPN","score":"2305.980"},{"rank":2,"name":"どんぐりマン","lang":"JPN","score":"2246.664"},{"rank":3,"name":"かんた","lang":"JPN","score":"2222.044"},{"rank":4,"name":"모노","lang":"KOR","score":"2219.677"},{"rank":5,"name":"yowa","lang":"JPN","score":"2218.407"}],"gifts":[{"name":"트레이너 아이콘 · 티켓 6장 · 666VP","src":"비비용 원정 캠페인","end":"2027-02-01T23:59:00+09:00"},{"name":"개굴닌자 (유대변화)","src":"Monthly Challenge · Dec 2026","end":"2026-12-21T23:59:00+09:00"},{"name":"100 Quick Coupons","src":"Monthly Challenge · Dec 2026","end":"2026-12-21T23:59:00+09:00"},{"name":"윌로우박사 코디 · 티켓 10장","src":"Pokémon GO 연동","end":"2026-12-19T23:59:00+09:00"},{"name":"100 Quick Coupons","src":"Serial Code","end":"2027-01-01T23:59:00+09:00"}]}</script>
+<script>
+const D = JSON.parse(document.getElementById('pkm-data').textContent);
+const TYPES = D.types.map(t => t.ko);
+const COLOR = Object.fromEntries(D.types.map(t => [t.ko, t.color]));
+const STAT_LABEL = ['HP','공격','방어','특공','특방','스피드'];
+const state = { tab: 'rank', mode: '싱글', sel: 'Primarina', t1: '물', t2: '페어리' };
+
+const ALL = [...D.rank, ...D.doubles, ...D.builds];
+const findMon = key => ALL.find(p => p.key === key) || D.rank[0];
+const typeChip = t => `<span class="tp" style="background:${COLOR[t] || '#888'}">${t}</span>`;
+const multiLabel = m => m === 4 ? '×4' : m === 2 ? '×2' : m === 1 ? '×1' : m === 0.5 ? '×½' : m === 0.25 ? '×¼' : '×0';
+
+/* ---------- arena ---------- */
+function renderArena() {
+  document.getElementById('arena').innerHTML = D.rank.map(p =>
+    `<li title="${p.name}"><img src="${p.art}" alt="${p.name}" width="48" height="48" loading="lazy"></li>`).join('');
+}
+
+/* ---------- ranking ---------- */
+function renderRank() {
+  const list = state.mode === '싱글' ? D.rank : D.doubles;
+  document.getElementById('rank-title').textContent = state.mode === '싱글' ? '싱글 배틀 TOP 5' : '더블 배틀 채용 상위 5';
+  document.getElementById('rank-rows').innerHTML = list.map((p, i) => `
+    <button type="button" class="rrow${p.key===state.sel&&p.types[0]===state.t1?' is-on':''}" onclick="selectMon('${p.key}','${p.types[0]}','${p.types[1]||'없음'}')">
+      <span class="rk">${p.rank || i + 1}</span>
+      <span class="art"><img src="${p.art}" alt="${p.name}" width="50" height="50" loading="lazy"></span>
+      <span class="nm"><strong>${p.name}${p.badge ? ` <span class="tp" style="background:var(--coral);color:#fff">${p.badge}</span>` : ''}</strong><small>${p.en}</small></span>
+      <span class="types">${p.types.map(typeChip).join('')}</span>
+      <span class="item"><b>${p.item}</b><small>${p.role}</small></span>
+      <span class="go" aria-hidden="true">›</span>
+    </button>`).join('');
+  document.getElementById('kpi-mode').textContent = state.mode;
+}
+
+function renderTrainers() {
+  document.getElementById('trainer-body').innerHTML = D.trainers.map(t => `
+    <tr><td class="mono">${t.rank}</td><td><strong>${t.name}</strong></td><td>${t.lang}</td><td class="sc" style="text-align:right">${t.score}</td></tr>`).join('');
+}
+
+/* ---------- type chart ---------- */
+function multiplier(t1, t2) {
+  const out = {};
+  TYPES.forEach(atk => {
+    let m = 1;
+    [t1, t2].filter(t => t && t !== '없음').forEach(def => { m *= D.chart[def][atk]; });
+    out[atk] = m;
+  });
+  return out;
+}
+function renderCalc() {
+  const mon = findMon(state.sel);
+  document.getElementById('calc-art').src = mon.art;
+  document.getElementById('calc-art').alt = mon.name;
+  document.getElementById('calc-name').textContent = mon.name + ' 방어 상성';
+  document.getElementById('calc-types').innerHTML = [state.t1, state.t2].filter(t => t !== '없음').map(typeChip).join('');
+
+  const t1 = document.getElementById('t1'), t2 = document.getElementById('t2');
+  if (t1.options.length !== TYPES.length) {
+    t1.innerHTML = TYPES.map(t => `<option>${t}</option>`).join('');
+    t2.innerHTML = `<option>없음</option>` + TYPES.map(t => `<option>${t}</option>`).join('');
+  }
+  t1.value = state.t1; t2.value = state.t2 || '없음';
+
+  const m = multiplier(state.t1, state.t2);
+  const buckets = {4:[],2:[],1:[],0.5:[],0.25:[],0:[]};
+  TYPES.forEach(t => buckets[m[t]].push(t));
+  document.getElementById('c4').textContent = buckets[4].length;
+  document.getElementById('c2').textContent = buckets[2].length;
+  document.getElementById('c05').textContent = buckets[0.5].length + buckets[0.25].length;
+  document.getElementById('c0').textContent = buckets[0].length;
+
+  document.getElementById('type-grid').innerHTML = TYPES.map(t => {
+    const v = m[t];
+    const cls = v === 4 ? 'hit4' : v === 2 ? 'hit2' : (v === 0.5 || v === 0.25) ? 'res' : v === 0 ? 'imm' : 'one';
+    return `<div class="tt ${cls}"><span class="lbl">${t}</span><span class="mul">${multiLabel(v)}</span></div>`;
+  }).join('');
+
+  const weak = [...buckets[4], ...buckets[2]];
+  document.getElementById('weak-line').innerHTML = weak.length
+    ? weak.map(t => `<span class="tt ${m[t]===4?'hit4':'hit2'}" style="padding:6px 10px"><span class="lbl" style="display:inline;font-size:12px">${t}</span> <b class="mul" style="display:inline;font-size:12px">${multiLabel(m[t])}</b></span>`).join('')
+    : '<span class="hint">약점이 없습니다.</span>';
+}
+function setType(slot, value) {
+  if (slot === 1) { state.t1 = value; if (state.t2 === state.t1) state.t2 = '없음'; }
+  else state.t2 = value === state.t1 ? '없음' : value;
+  renderCalc();
+}
+
+/* ---------- quick weakness strip ---------- */
+function renderQuick() {
+  const p = findMon(state.sel);
+  const m = multiplier(p.types[0], p.types[1] || '없음');
+  const weak = TYPES.filter(t => m[t] >= 2).sort((a, b) => m[b] - m[a]);
+  document.getElementById('quick-weak').innerHTML = `
+    <span class="who">${p.name}</span>
+    ${p.types.map(typeChip).join('')}
+    <span class="lab">약점</span>
+    ${weak.length ? weak.map(t => `<span class="tp" style="background:${COLOR[t]};color:#14161f">${t} ×${m[t]}</span>`).join('') : '<span class="hint">없음</span>'}
+    <button type="button" class="more" onclick="setTab('type')">18타입 전체 →</button>`;
+}
+
+/* ---------- detail rail ---------- */
+function renderDetail() {
+  const p = findMon(state.sel);
+  document.getElementById('detail').innerHTML = `
+    <div class="art"><img src="${p.art}" alt="${p.name}" width="112" height="112" loading="lazy"></div>
+    <h3>${p.name}</h3>
+    <div class="types">${p.types.map(typeChip).join('')}<span class="hint" style="margin-left:auto">${p.en}</span></div>
+    <div class="stats">${p.stats.map((v, i) => `
+      <div class="stat"><span>${STAT_LABEL[i]}</span><b>${v}</b><span class="bar"><i style="width:${Math.min(100, v / 1.5)}%"></i></span></div>`).join('')}</div>
+    <button type="button" class="tab" style="width:100%;margin-top:10px;justify-content:center;background:var(--panel-2);border-color:var(--line-2);border-radius:8px;color:var(--text)" onclick="openCalc('${p.key}','${p.types[0]}','${p.types[1]||'없음'}')">상성 계산기에 넣기</button>`;
+}
+function selectMon(key, t1, t2) {
+  state.sel = key; state.t1 = t1; state.t2 = t2 || '없음';
+  renderRank(); renderDetail(); renderCalc(); renderQuick();
+}
+function openCalc(key, t1, t2) { selectMon(key, t1, t2); setTab('type'); }
+
+/* ---------- teams ---------- */
+function renderTeams() {
+  document.getElementById('teams').innerHTML = D.teams.map(t => `
+    <article class="team">
+      <div class="team-head"><strong>${t.title}</strong><span class="fmt">${t.format}</span><small>${t.author}</small></div>
+      <div class="members">${t.members.map(m => `
+        <div class="mem">${m.art ? `<img src="${m.art}" alt="${m.name}" width="28" height="28" loading="lazy">` : `<span class="mono-dot">${m.name.slice(0,1)}</span>`}
+          <span class="txt"><b>${m.name}</b><small>${m.item}</small></span></div>`).join('')}</div>
+    </article>`).join('');
+  document.getElementById('builds').innerHTML = D.builds.map(b => `
+    <div class="build"><img src="${b.art}" alt="${b.name}" width="42" height="42" loading="lazy">
+      <div><b>${b.name}</b><span>${b.item} · ${b.format} · ${b.role}</span></div></div>`).join('');
+}
+
+/* ---------- gifts ---------- */
+function renderGifts() {
+  document.getElementById('gifts').innerHTML = D.gifts.map((g, i) => `
+    <div class="gift" data-end="${g.end}" data-i="${i}">
+      <span class="txt"><b>${g.name}</b><small>${g.src}</small></span>
+      <span class="cd"><b class="cd-val">—</b><small class="cd-note"></small></span>
+    </div>`).join('');
+  tickGifts();
+}
+function tickGifts() {
+  const now = Date.now();
+  document.querySelectorAll('.gift').forEach(el => {
+    const end = new Date(el.dataset.end).getTime();
+    let left = end - now;
+    const val = el.querySelector('.cd-val'), note = el.querySelector('.cd-note');
+    if (left <= 0) { val.textContent = '종료'; note.textContent = ''; el.classList.add('soon'); return; }
+    const d = Math.floor(left / 86400000);
+    const h = Math.floor(left % 86400000 / 3600000);
+    const m = Math.floor(left % 3600000 / 60000);
+    val.textContent = d >= 1 ? `${d}일` : `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+    note.textContent = d >= 1 ? `${h}시간 ${m}분` : '오늘 마감';
+    if (left < 3 * 86400000) el.classList.add('soon');
+  });
+}
+
+/* ---------- events ---------- */
+function setTab(name) {
+  state.tab = name;
+  ['rank','type','team'].forEach(t => {
+    document.getElementById('view-' + t).hidden = t !== name;
+    document.getElementById('tab-' + t).setAttribute('aria-selected', String(t === name));
+  });
+  if (history.replaceState) history.replaceState(null, '', '#tab-' + name);
+}
+function setMode(mode) {
+  state.mode = mode;
+  document.getElementById('mode-single').setAttribute('aria-pressed', String(mode === '싱글'));
+  document.getElementById('mode-double').setAttribute('aria-pressed', String(mode === '더블'));
+  renderRank();
+}
+function toggleTheme() {
+  const html = document.documentElement;
+  const next = html.dataset.theme === 'light' ? 'dark' : 'light';
+  html.dataset.theme = next;
+  try { localStorage.setItem('nexa:pkm:theme', next); } catch (e) {}
+}
+
+/* ---------- init ---------- */
+(function init() {
+  try { const t = localStorage.getItem('nexa:pkm:theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  const first = D.rank[0];
+  state.sel = first.key; state.t1 = first.types[0]; state.t2 = first.types[1] || '없음';
+  renderArena(); renderRank(); renderTrainers(); renderCalc(); renderDetail(); renderQuick(); renderTeams(); renderGifts();
+  const hash = location.hash.replace('#', '');
+  if (hash === 'tab-type') setTab('type');
+  else if (hash === 'tab-team') setTab('team');
+  else setTab('rank');
+  window.addEventListener('hashchange', () => {
+    const h = location.hash.replace('#', '');
+    if (h === 'tab-type') setTab('type');
+    else if (h === 'tab-team') setTab('team');
+    else if (h === 'tab-rank') setTab('rank');
+  });
+  setInterval(tickGifts, 30000);
+})();
+</script>
+</body>
+</html>
