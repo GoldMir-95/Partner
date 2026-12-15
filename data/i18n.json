@@ -73,6 +73,11 @@
       "en": "Games",
       "zh-Hant": "遊戲列表"
     },
+    "brand.hub": {
+      "ko": "게임 허브",
+      "en": "Game hub",
+      "zh-Hant": "遊戲中心"
+    },
     "nav.silver": {
       "ko": "실버 팰리스",
       "en": "Silver Palace",

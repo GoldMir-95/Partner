@@ -808,21 +808,53 @@ class Site:
             die("data/pages.json 이 {email} 자리표시자를 쓰지만 config.json 의 contact_email 이 비어 있습니다.")
 
     # ---------------- 공통 조각 ---------------- #
-    def nav(self, lang: str, page: str) -> str:
-        items = [
-            ("nav.hub", self.url(lang, None, "hub"), page == "hub"),
-            ("nav.lol", self.extra_app_href("lol"), page == "lol"),
-            ("nav.pokemon", self.extra_app_href("pokemon"), page == "pokemon"),
-            ("nav.silver", self.extra_app_href("silver-palace"), page == "silver-palace"),
-            ("nav.guides", self.static_url(lang, "guides"), page in ("guides", "guide")),
-            ("nav.roadmap", self.url(lang, None, "hub") + "#roadmap", False),
-            ("nav.about_page", self.static_url(lang, "about"), page == "about"),
+    # 게임 스위처 순서는 여기 한 곳에서만 정합니다. site/extra/ 독립 허브도 같은 순서를 씁니다.
+    SWITCHER_EXTRA_APPS = ("silver-palace", "lol", "pokemon")
+    SWITCHER_GAME_SLUGS = ("gta-6", "ananta")
+
+    def nav(self, lang: str, page: str, game: Game | None = None) -> str:
+        """상단 게임 스위처 — 모든 페이지에서 같은 순서·같은 간격."""
+        links: list[tuple[str, str, bool]] = [
+            (self.P.get("nav.hub", lang), self.url(lang, None, "hub"), page == "hub"),
         ]
+        for slug in self.SWITCHER_EXTRA_APPS:
+            links.append((self.P.get(f"nav.{'silver' if slug == 'silver-palace' else slug}", lang),
+                          self.extra_app_href(slug), page == slug))
+        games_by_slug = {item.slug: item for item in self.games}
+        for slug in self.SWITCHER_GAME_SLUGS:
+            entry = games_by_slug.get(slug)
+            if entry is None:
+                continue
+            links.append((entry.title(lang), self.url(lang, entry, "home"),
+                          game is not None and game.slug == slug))
+        links.append((self.P.get("nav.guides", lang), self.static_url(lang, "guides"),
+                      page in ("guides", "guide")))
+        links.append((self.P.get("nav.about_page", lang), self.static_url(lang, "about"), page == "about"))
+
         out = []
-        for key, href, current in items:
+        for index, (label, href, current) in enumerate(links):
+            if index == len(links) - 2:
+                out.append('<span class="nx-games-sep" aria-hidden="true"></span>')
             attr = ' aria-current="page"' if current else ""
-            out.append(f'<li><a class="nav-link" href="{href}"{attr}>{esc(self.P.get(key, lang))}</a></li>')
-        return "\n        ".join(out)
+            out.append(f'<a href="{href}"{attr}>{esc(label)}</a>')
+        return (f'<nav class="nx-games" id="nx-games" aria-label="{esc(self.P.get("nav.label", lang))}">'
+                + "".join(out) + "</nav>")
+
+    def lang_home_url(self, lang: str) -> str:
+        return self.url(lang, None, "hub")
+
+    def brand_title(self, lang: str, game: Game | None, page: str) -> str:
+        """헤더 브랜드 옆에 붙는 현재 위치 — 게임 페이지면 게임 이름."""
+        if game is not None:
+            return game.title(lang)
+        if page == "hub":
+            return self.P.get("brand.hub", lang)
+        if page == "guide":
+            return self.P.get("nav.guides", lang)
+        key = f"nav.{page}"
+        if self.P.has(key):
+            return self.P.get(key, lang)
+        return self.site_name
 
     def lang_switch(self, url_by_lang: dict[str, str], lang: str) -> str:
         out = []
@@ -840,22 +872,23 @@ class Site:
         return "\n".join(lines)
 
     def subnav(self, lang: str, game: Game, page: str) -> str:
+        """게임 안 서브탭 — 독립 허브의 탭 바와 같은 높이·같은 모양(nx-tabbar)."""
         tabs = []
         for module in game.modules_active():
             href = self.url(lang, game, module)
             current = ' aria-current="page"' if module == page else ""
-            tabs.append(f'<a class="tab" href="{href}"{current}>{esc(self.t(NAV_KEY[module], lang, game))}</a>')
+            tabs.append(f'<a class="nx-tab" href="{href}"{current}>{esc(self.t(NAV_KEY[module], lang, game))}</a>')
         for module in MODULES:
             if module in game.modules:
                 continue
             tabs.append(
-                f'<span class="tab is-planned">{esc(self.t(NAV_KEY[module], lang, game))}'
+                f'<span class="nx-tab is-planned">{esc(self.t(NAV_KEY[module], lang, game))}'
                 f'<em>{esc(self.t("badge.planned", lang, game))}</em></span>'
             )
-        back = f'<a class="tab tab--back" href="{self.url(lang, None, "hub")}">← {esc(self.t("game.back", lang, game))}</a>'
-        return (f'<div class="subnav-wrap"><div class="wrap subnav" role="navigation" '
+        back = f'<a class="nx-tab nx-tab--back" href="{self.url(lang, None, "hub")}">← {esc(self.t("game.back", lang, game))}</a>'
+        return (f'<div class="nx-tabbar"><div class="nx-shell nx-tabbar-inner" role="navigation" '
                 f'aria-label="{esc(self.t("game.switch", lang, game))}">'
-                f'<div class="tab-list">{"".join(tabs)}</div>{back}</div></div>')
+                f'<div class="nx-tabs">{"".join(tabs)}</div>{back}</div></div>')
 
     def breadcrumb(self, lang: str, game: Game | None, page: str) -> str:
         if game is None:
@@ -932,8 +965,9 @@ class Site:
             "SITE_NAME": esc(self.site_name),
             "OG_IMAGE": f"{self.origin}{self.asset_url(og_image)}",
             "OG_LOCALE": OG_LOCALES.get(lang, "en_US"),
-            "NAV": self.nav(lang, page),
-            "NAV_MENU": esc(self.P.get("nav.menu", lang)),
+            "NAV": self.nav(lang, page, game),
+            "BRAND_TITLE": esc(self.brand_title(lang, game, page)),
+            "HOME_URL": urls and self.lang_home_url(lang),            "NAV_MENU": esc(self.P.get("nav.menu", lang)),
             "NAV_LABEL": esc(self.P.get("nav.label", lang)),
             "LANG_LABEL": esc(self.P.get("label.language", lang)),
             "LANG_SWITCH": self.lang_switch(urls, lang),

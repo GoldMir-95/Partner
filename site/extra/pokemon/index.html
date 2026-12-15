@@ -215,8 +215,6 @@
   .build span { font-size: 11px; color: var(--text-2); }
 
   /* rail */
-  .rail { position: sticky; top: 118px; display: flex; flex-direction: column; gap: 12px; }
-  @media (max-width: 1000px) { .rail { position: static; } }
   .detail { padding: 12px 13px; }
   .detail .art { height: 118px; display: grid; place-items: center; border-radius: var(--radius-sm); background: radial-gradient(circle at 50% 45%, rgba(255,255,255,.14), transparent 72%); }
   .detail .art img { height: 112px; width: auto; object-fit: contain; filter: drop-shadow(0 8px 14px rgba(0,0,0,.45)); }
@@ -249,47 +247,57 @@
   .foot-note { margin-top: 5px; max-width: 620px; font-size: 11.5px; color: var(--text-3); line-height: 1.6; }
   .foot-links { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--text-2); }
 </style>
+<link rel="stylesheet" href="{{BASE}}/assets/css/nexa-chrome.css">
 </head>
 <body>
 
-<header class="top">
-  <div class="shell top-inner">
-    <a class="brand" href="{{BASE}}/pokemon/" aria-label="NEXA 포켓몬 챔피언스 허브">
-      <span class="brand-mark" aria-hidden="true">N</span>
-      <span class="brand-site">NEXA</span>
-      <span class="brand-sep" aria-hidden="true">/</span>
-      <span class="brand-title">포켓몬 챔피언스</span>
+<a class="nx-skip" href="#main">본문으로 건너뛰기</a>
+<header class="nx-top">
+  <div class="nx-shell nx-top-inner">
+    <a class="nx-brand" href="{{BASE}}/ko/" aria-label="NEXA 홈">
+      <span class="nx-brand-mark" aria-hidden="true">N</span>
+      <span class="nx-brand-site">NEXA</span>
+      <span class="nx-brand-sep" aria-hidden="true">/</span>
+      <span class="nx-brand-title">포켓몬 챔피언스</span>
     </a>
-    <nav class="games" aria-label="게임 전환">
+    <nav class="nx-games" id="nx-games" aria-label="게임 전환">
+      <a href="{{BASE}}/ko/">게임 목록</a>
       <a href="{{BASE}}/silver-palace/">실버 팰리스</a>
       <a href="{{BASE}}/lol/">LoL · 증바람</a>
       <a href="{{BASE}}/pokemon/" aria-current="page">포켓몬 챔피언스</a>
       <a href="{{BASE}}/ko/gta-6/">GTA 6</a>
-      <a href="{{BASE}}/ko/ananta/">무한대</a>
+      <a href="{{BASE}}/ko/ananta/">아난타</a>
+      <span class="nx-games-sep" aria-hidden="true"></span>
+      <a href="{{BASE}}/ko/guides/">가이드</a>
+      <a href="{{BASE}}/ko/about/">소개</a>
     </nav>
-    <div class="top-utils">
-      <span class="season">2026년 12월 시즌</span>
-      <button type="button" class="icon-btn" id="theme-btn" onclick="toggleTheme()" aria-label="밝은 테마로 전환">◐</button>
+    <div class="nx-utils">
+      <span class="nx-chip nx-chip--data">2026년 12월 시즌</span>
+      <button type="button" class="nx-icon-btn nx-nav-toggle" data-nx-nav-toggle
+              aria-expanded="false" aria-controls="nx-games" aria-label="메뉴"><span aria-hidden="true"></span></button>
+      <button type="button" class="nx-icon-btn" id="theme-btn" onclick="toggleTheme()" aria-label="밝은 테마로 전환">◐</button>
     </div>
   </div>
 </header>
 
-<div class="tabbar">
-  <div class="shell tab-inner">
-    <div class="tabs" role="tablist" aria-label="포챔스 화면">
-      <button type="button" class="tab" role="tab" id="tab-rank" aria-selected="true" aria-controls="view-rank" onclick="setTab('rank')">랭킹 <small>TOP 5</small></button>
-      <button type="button" class="tab" role="tab" id="tab-type" aria-selected="false" aria-controls="view-type" onclick="setTab('type')">타입 상성 <small>18타입</small></button>
-      <button type="button" class="tab" role="tab" id="tab-team" aria-selected="false" aria-controls="view-team" onclick="setTab('team')">레플리카 팀 <small>3팀</small></button>
+<div class="nx-tabbar">
+  <div class="nx-shell nx-tabbar-inner">
+    <div class="nx-tabs" role="tablist" aria-label="포챔스 화면">
+      <button type="button" class="nx-tab" role="tab" id="tab-rank" aria-selected="true" aria-controls="view-rank" onclick="setTab('rank')">랭킹 <small>TOP 5</small></button>
+      <button type="button" class="nx-tab" role="tab" id="tab-type" aria-selected="false" aria-controls="view-type" onclick="setTab('type')">타입 상성 <small>18타입</small></button>
+      <button type="button" class="nx-tab" role="tab" id="tab-team" aria-selected="false" aria-controls="view-team" onclick="setTab('team')">레플리카 팀 <small>3팀</small></button>
     </div>
-    <div class="mode" role="group" aria-label="배틀 형식">
-      <button type="button" id="mode-single" aria-pressed="true" onclick="setMode('싱글')">싱글</button>
-      <button type="button" id="mode-double" aria-pressed="false" onclick="setMode('더블')">더블</button>
+    <div class="nx-tabbar-meta">
+      <div class="mode" role="group" aria-label="배틀 형식">
+        <button type="button" id="mode-single" aria-pressed="true" onclick="setMode('싱글')">싱글</button>
+        <button type="button" id="mode-double" aria-pressed="false" onclick="setMode('더블')">더블</button>
+      </div>
     </div>
   </div>
 </div>
 
 <section class="strip">
-  <div class="shell strip-inner">
+  <div class="nx-shell strip-inner">
     <div>
       <p class="eyebrow">POKÉMON CHAMPIONS</p>
       <h1>포챔스 <em>랭킹 · 타입 상성</em></h1>
@@ -304,8 +312,8 @@
   </div>
 </section>
 
-<div class="shell layout">
-  <main class="content">
+<div class="nx-shell nx-layout">
+  <main class="content" id="main">
     <section class="view" id="view-rank" role="tabpanel" aria-labelledby="tab-rank">
       <div class="card">
         <div class="card-head">
@@ -356,7 +364,7 @@
     </section>
   </main>
 
-  <aside class="rail" aria-label="선택 포켓몬과 선물">
+  <aside class="nx-rail" aria-label="선택 포켓몬과 선물">
     <div class="card detail" id="detail"></div>
     <div class="card">
       <div class="card-head"><h3>최고의 트레이너 TOP 5</h3><span class="hint spacer">레이팅</span></div>
@@ -373,7 +381,7 @@
 </div>
 
 <footer class="foot">
-  <div class="shell foot-inner">
+  <div class="nx-shell foot-inner">
     <div>
       <p class="foot-brand">NEXA</p>
       <p class="foot-note">포켓몬 아트워크는 PokeAPI 공식 아트워크, 종족값과 타입은 PokeAPI 데이터를 씁니다. 랭킹·트레이너 점수·선물 일정은 2026-12-13~14 기준 커뮤니티 집계입니다. NEXA는 Nintendo·The Pokémon Company와 무관한 비공식 정보 사이트입니다.</p>
@@ -594,5 +602,6 @@ function toggleTheme() {
   setInterval(tickGifts, 30000);
 })();
 </script>
+<script src="{{BASE}}/assets/js/chrome.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,241 @@
+/* ==========================================================================
+   NEXA — 공통 플랫폼 크롬
+   base.html 페이지(멀티 언어 허브)와 site/extra/ 독립 허브가 **같은 파일**을 씁니다.
+   게임별로 바뀌는 것은 :root 의 테마 토큰(--bg · --panel · --line · --gold 계열)뿐이고,
+   헤더 높이 · 게임 스위처 순서/타이포 · 서브탭 바 위치 · 2컬럼 골격 · 카드 라운드/간격은
+   전부 이 파일에서 한 번만 정합니다.
+   ========================================================================== */
+
+:root {
+  --nx-shell: 1180px;      /* 본문·헤더 공통 최대 폭 */
+  --nx-gutter: 36px;       /* 좌우 여백 */
+  --nx-header-h: 64px;     /* 상단 바 높이 */
+  --nx-tabbar-h: 46px;     /* 서브탭 바 높이 */
+  --nx-rail: 340px;        /* 오른쪽 고정 패널 폭 */
+  --nx-gap: 16px;          /* 컬럼·카드 사이 간격 */
+  --nx-radius: 14px;
+  --nx-radius-sm: 10px;
+
+  /* 페이지 쪽 토큰 이름이 달라도 같은 값을 쓰도록 맞춥니다. */
+  --radius: var(--nx-radius);
+  --radius-sm: var(--nx-radius-sm);
+}
+
+/* ---------------------------------------------------------------- 공통 셸 */
+.nx-shell,
+.wrap,
+.shell {
+  width: min(var(--nx-shell), calc(100% - var(--nx-gutter)));
+  margin-inline: auto;
+}
+@media (max-width: 640px) {
+  .nx-shell,
+  .wrap,
+  .shell { width: calc(100% - 24px); }
+}
+
+.nx-skip {
+  position: absolute; left: -9999px; top: 0; z-index: 200;
+  padding: 10px 16px; border-radius: 0 0 10px 0;
+  background: var(--gold-2, var(--accent, #fff)); color: #11131a;
+  font-size: 13px; font-weight: 700;
+}
+.nx-skip:focus { left: 0; }
+
+/* ------------------------------------------------------------- 상단 헤더 */
+.nx-top {
+  position: sticky; top: 0; z-index: 60;
+  min-height: var(--nx-header-h);
+  border-bottom: 1px solid var(--line, var(--border));
+  background: color-mix(in srgb, var(--bg, #08090f) 90%, transparent);
+  backdrop-filter: blur(14px);
+}
+.nx-top-inner {
+  display: flex; align-items: center; gap: 18px;
+  min-height: var(--nx-header-h);
+}
+
+/* 브랜드 — 모든 페이지에서 왼쪽 같은 자리, 같은 크기 */
+.nx-brand { display: inline-flex; align-items: center; gap: 8px; flex: none; min-width: 0; }
+.nx-brand-mark {
+  display: grid; place-items: center;
+  width: 28px; height: 28px; border-radius: 8px;
+  border: 1px solid var(--line-2, var(--border-strong));
+  background: linear-gradient(150deg, var(--gold-soft, var(--accent-soft)), transparent);
+  color: var(--gold-2, var(--accent)); font-size: 12px; font-weight: 800;
+}
+.nx-brand-site {
+  font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--text-3, var(--muted-2));
+}
+.nx-brand-sep { color: var(--line-2, var(--border-strong)); font-size: 12px; }
+.nx-brand-title {
+  max-width: 220px;
+  font-size: 14px; font-weight: 700; letter-spacing: -.01em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* 게임 스위처 — 메뉴 순서·간격·글자 크기 고정 */
+.nx-games {
+  display: flex; align-items: center; gap: 2px;
+  margin-left: 4px; min-width: 0;
+  overflow-x: auto; scrollbar-width: none;
+}
+.nx-games::-webkit-scrollbar { display: none; }
+.nx-games a {
+  padding: 6px 10px; border-radius: 8px;
+  font-size: 12.5px; font-weight: 600; color: var(--text-2, var(--muted));
+  white-space: nowrap;
+}
+.nx-games a:hover { background: rgba(255, 255, 255, .05); color: var(--text); }
+.nx-games a[aria-current="page"] {
+  color: var(--gold-2, var(--accent));
+  background: var(--gold-soft, var(--accent-soft));
+  box-shadow: inset 0 0 0 1px var(--line-2, var(--border-strong));
+}
+.nx-games-sep {
+  flex: none; width: 1px; height: 14px; margin: 0 7px;
+  background: var(--line-2, var(--border-strong));
+}
+
+/* 오른쪽 보조 영역 — 오른쪽 끝 기준으로 같은 자리에 붙습니다 */
+.nx-utils { margin-left: auto; display: flex; align-items: center; gap: 8px; flex: none; }
+.nx-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 28px; padding: 0 11px; border-radius: 999px;
+  border: 1px solid var(--line-2, var(--border-strong));
+  background: var(--gold-soft, var(--accent-soft));
+  color: var(--gold-2, var(--accent));
+  font-size: 11px; font-weight: 700; white-space: nowrap;
+}
+.nx-chip strong { font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
+button.nx-chip { cursor: pointer; font-family: inherit; }
+button.nx-chip:hover { border-color: var(--gold, var(--accent)); }
+.nx-icon-btn {
+  display: grid; place-items: center;
+  width: 32px; height: 32px; border-radius: 8px;
+  border: 1px solid var(--line, var(--border));
+  background: var(--panel, var(--surface));
+  color: var(--text-2, var(--muted));
+  cursor: pointer;
+}
+.nx-icon-btn:hover { color: var(--gold-2, var(--accent)); border-color: var(--line-2, var(--border-strong)); }
+
+/* 언어 전환 — 멀티 언어 페이지에서만 쓰는 알약 */
+.nx-lang {
+  display: inline-flex; align-items: center; gap: 2px;
+  padding: 2px; border-radius: 999px;
+  border: 1px solid var(--line, var(--border));
+  background: var(--panel, var(--surface));
+}
+.nx-lang a {
+  padding: 4px 8px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; color: var(--text-3, var(--muted-2));
+  white-space: nowrap;
+}
+.nx-lang a:hover { color: var(--text); }
+.nx-lang a[aria-current="true"] {
+  color: var(--gold-2, var(--accent));
+  background: var(--gold-soft, var(--accent-soft));
+}
+
+/* 좁은 화면 — 메뉴는 햄버거로 접고, 높이·브랜드는 그대로 */
+.nx-nav-toggle {
+  display: none; place-items: center;
+  width: 32px; height: 32px; border-radius: 8px;
+  border: 1px solid var(--line, var(--border));
+  background: var(--panel, var(--surface));
+  color: var(--text-2, var(--muted)); cursor: pointer;
+}
+.nx-nav-toggle span {
+  display: block; width: 15px; height: 1.5px; border-radius: 2px;
+  background: currentColor; box-shadow: 0 4.5px 0 currentColor, 0 -4.5px 0 currentColor;
+}
+
+@media (max-width: 1020px) {
+  .nx-chip--data { display: none; }
+  .nx-nav-toggle { display: grid; }
+  .nx-games {
+    position: absolute; left: 0; right: 0; top: var(--nx-header-h);
+    display: none; flex-direction: column; align-items: stretch; gap: 2px;
+    margin: 0; padding: 8px;
+    border-bottom: 1px solid var(--line, var(--border));
+    background: color-mix(in srgb, var(--bg, #08090f) 96%, transparent);
+    backdrop-filter: blur(14px);
+  }
+  .nx-games.is-open { display: flex; }
+  .nx-games a { padding: 9px 12px; font-size: 13px; }
+  .nx-games-sep { width: auto; height: 1px; margin: 6px 4px; }
+  .nx-top-inner { position: relative; }
+}
+@media (max-width: 820px) {
+  .nx-brand-title { display: none; }
+}
+@media (max-width: 560px) {
+  .nx-brand-site, .nx-brand-sep { display: none; }
+}
+
+/* ------------------------------------------------------------ 서브탭 바 */
+.nx-tabbar {
+  position: sticky; top: var(--nx-header-h); z-index: 50;
+  min-height: var(--nx-tabbar-h);
+  border-bottom: 1px solid var(--line, var(--border));
+  background: color-mix(in srgb, var(--bg-2, var(--bg, #08090f)) 94%, transparent);
+  backdrop-filter: blur(10px);
+}
+.nx-tabbar-inner {
+  display: flex; align-items: center; gap: 4px;
+  min-height: var(--nx-tabbar-h);
+}
+.nx-tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.nx-tabs::-webkit-scrollbar { display: none; }
+.nx-tab {
+  display: inline-flex; flex: none; align-items: baseline; gap: 5px;
+  padding: 7px 13px; border-radius: 8px;
+  border: 1px solid transparent; background: transparent;
+  color: var(--text-2, var(--muted));
+  font-family: inherit; font-size: 13px; font-weight: 700; line-height: 1.4;
+  white-space: nowrap; cursor: pointer;
+}
+.nx-tab small { font-size: 10.5px; font-weight: 600; color: var(--text-3, var(--muted-2)); }
+.nx-tab:hover { color: var(--text); background: rgba(255, 255, 255, .04); }
+.nx-tab[aria-current="page"],
+.nx-tab[aria-selected="true"],
+.nx-tab.is-active {
+  color: var(--gold-2, var(--accent));
+  background: var(--gold-soft, var(--accent-soft));
+  border-color: var(--line-2, var(--border-strong));
+}
+.nx-tab[aria-current="page"] small,
+.nx-tab[aria-selected="true"] small,
+.nx-tab.is-active small { color: var(--gold, var(--accent)); }
+.nx-tab em {
+  font-style: normal; font-size: 10px; font-weight: 700;
+  color: var(--text-3, var(--muted-2)); opacity: .9;
+}
+.nx-tab.is-planned { color: var(--text-3, var(--muted-2)); cursor: default; }
+.nx-tab.is-planned:hover { color: var(--text-3, var(--muted-2)); background: transparent; }
+.nx-tab--back { margin-left: auto; color: var(--text-3, var(--muted-2)); font-weight: 600; }
+.nx-tabbar-meta {
+  margin-left: auto; display: flex; align-items: center; gap: 8px;
+  font-size: 11px; color: var(--text-3, var(--muted-2)); white-space: nowrap;
+}
+@media (max-width: 760px) { .nx-tabbar-meta.is-text { display: none; } }
+
+/* ------------------------------------------------- 2컬럼 골격 · 오른쪽 패널 */
+.nx-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--nx-rail);
+  gap: var(--nx-gap);
+  align-items: start;
+  padding: 18px 0 40px;
+}
+.nx-rail {
+  display: flex; flex-direction: column; gap: var(--nx-gap);
+  position: sticky;
+  top: calc(var(--nx-header-h) + var(--nx-tabbar-h) + var(--nx-gap));
+}
+@media (max-width: 1040px) {
+  .nx-layout { grid-template-columns: 1fr; }
+  .nx-rail { position: static; }
+}

@@ -234,8 +234,6 @@
   @media (max-width: 760px) { .srow { grid-template-columns: 22px 32px minmax(0,1fr) 92px; } .srow .cells, .srow .n { display: none; } }
 
   /* rail */
-  .rail { position: sticky; top: 118px; display: flex; flex-direction: column; gap: 12px; }
-  @media (max-width: 1000px) { .rail { position: static; } }
   .champ-card { padding: 12px 13px; }
   .cc-top { display: flex; gap: 10px; align-items: center; }
   .cc-top img.sq { width: 52px; height: 52px; border-radius: 9px; border: 1px solid var(--line-2); }
@@ -307,44 +305,52 @@
 
   .empty { padding: 26px 14px; text-align: center; color: var(--text-3); font-size: 12.5px; }
 </style>
+<link rel="stylesheet" href="{{BASE}}/assets/css/nexa-chrome.css">
 </head>
 <body>
 
-<header class="top">
-  <div class="shell top-inner">
-    <a class="brand" href="{{BASE}}/lol/" aria-label="NEXA 리그 오브 레전드 허브">
-      <span class="brand-mark" aria-hidden="true">N</span>
-      <span class="brand-site">NEXA</span>
-      <span class="brand-sep" aria-hidden="true">/</span>
-      <span class="brand-title">리그 오브 레전드</span>
+<a class="nx-skip" href="#main">본문으로 건너뛰기</a>
+<header class="nx-top">
+  <div class="nx-shell nx-top-inner">
+    <a class="nx-brand" href="{{BASE}}/ko/" aria-label="NEXA 홈">
+      <span class="nx-brand-mark" aria-hidden="true">N</span>
+      <span class="nx-brand-site">NEXA</span>
+      <span class="nx-brand-sep" aria-hidden="true">/</span>
+      <span class="nx-brand-title">리그 오브 레전드</span>
     </a>
-    <nav class="games" aria-label="게임 전환">
+    <nav class="nx-games" id="nx-games" aria-label="게임 전환">
+      <a href="{{BASE}}/ko/">게임 목록</a>
       <a href="{{BASE}}/silver-palace/">실버 팰리스</a>
       <a href="{{BASE}}/lol/" aria-current="page">LoL · 증바람</a>
       <a href="{{BASE}}/pokemon/">포켓몬 챔피언스</a>
       <a href="{{BASE}}/ko/gta-6/">GTA 6</a>
-      <a href="{{BASE}}/ko/ananta/">무한대</a>
+      <a href="{{BASE}}/ko/ananta/">아난타</a>
+      <span class="nx-games-sep" aria-hidden="true"></span>
+      <a href="{{BASE}}/ko/guides/">가이드</a>
+      <a href="{{BASE}}/ko/about/">소개</a>
     </nav>
-    <div class="top-utils">
-      <span class="patch">패치 26.24</span>
-      <button type="button" class="icon-btn" id="theme-btn" onclick="toggleTheme()" aria-label="밝은 테마로 전환">◐</button>
+    <div class="nx-utils">
+      <span class="nx-chip nx-chip--data">패치 26.24</span>
+      <button type="button" class="nx-icon-btn nx-nav-toggle" data-nx-nav-toggle
+              aria-expanded="false" aria-controls="nx-games" aria-label="메뉴"><span aria-hidden="true"></span></button>
+      <button type="button" class="nx-icon-btn" id="theme-btn" onclick="toggleTheme()" aria-label="밝은 테마로 전환">◐</button>
     </div>
   </div>
 </header>
 
-<div class="tabbar">
-  <div class="shell tab-inner">
-    <div class="tabs" role="tablist" aria-label="리그 오브 레전드 화면">
-      <button type="button" class="tab" role="tab" id="tab-mayhem" aria-selected="true" aria-controls="view-mayhem" onclick="setTab('mayhem')">증바람 <small>아수라장</small></button>
-      <button type="button" class="tab" role="tab" id="tab-augments" aria-selected="false" aria-controls="view-augments" onclick="setTab('augments')">증강 도감 <small>7종</small></button>
-      <button type="button" class="tab" role="tab" id="tab-solo" aria-selected="false" aria-controls="view-solo" onclick="setTab('solo')">솔로 랭크 <small>탑 TOP 10</small></button>
+<div class="nx-tabbar">
+  <div class="nx-shell nx-tabbar-inner">
+    <div class="nx-tabs" role="tablist" aria-label="리그 오브 레전드 화면">
+      <button type="button" class="nx-tab" role="tab" id="tab-mayhem" aria-selected="true" aria-controls="view-mayhem" onclick="setTab('mayhem')">증바람 <small>아수라장</small></button>
+      <button type="button" class="nx-tab" role="tab" id="tab-augments" aria-selected="false" aria-controls="view-augments" onclick="setTab('augments')">증강 도감 <small>7종</small></button>
+      <button type="button" class="nx-tab" role="tab" id="tab-solo" aria-selected="false" aria-controls="view-solo" onclick="setTab('solo')">솔로 랭크 <small>탑 TOP 10</small></button>
     </div>
-    <span class="tab-meta mono">KR · 2026-12-14 기준</span>
+    <span class="nx-tabbar-meta is-text mono">KR · 2026-12-14 기준</span>
   </div>
 </div>
 
 <section class="strip">
-  <div class="shell strip-inner">
+  <div class="nx-shell strip-inner">
     <div>
       <p class="eyebrow">증바람 · ARAM MAYHEM</p>
       <h1>증바람 <em>티어 · 증강 3택</em></h1>
@@ -359,8 +365,8 @@
   </div>
 </section>
 
-<div class="shell layout">
-  <main class="content">
+<div class="nx-shell nx-layout">
+  <main class="content" id="main">
     <section class="view" id="view-mayhem" role="tabpanel" aria-labelledby="tab-mayhem">
       <div class="card">
         <div class="card-head">
@@ -429,7 +435,7 @@
     </section>
   </main>
 
-  <aside class="rail" aria-label="선택 챔피언과 LCK 순위">
+  <aside class="nx-rail" aria-label="선택 챔피언과 LCK 순위">
     <div class="card champ-card" id="rail-champ"></div>
     <div class="card">
       <div class="card-head"><h3>LCK 2026 Playoffs</h3><span class="hint spacer">LoL 전용</span></div>
@@ -442,7 +448,7 @@
 </div>
 
 <footer class="foot">
-  <div class="shell foot-inner">
+  <div class="nx-shell foot-inner">
     <div>
       <p class="foot-brand">NEXA</p>
       <p class="foot-note">챔피언·스펠·아이템 이미지는 Riot Data Dragon(16.24.1), 밸런스 보정치와 티어 수치는 26.24 패치 KR 기준 커뮤니티 집계를 정리한 값입니다. NEXA는 Riot Games와 무관한 비공식 정보 사이트이며, 게임 이름과 상표는 각 권리자에게 있습니다.</p>
@@ -730,5 +736,6 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.moda
   });
 })();
 </script>
+<script src="{{BASE}}/assets/js/chrome.js" defer></script>
 </body>
 </html>

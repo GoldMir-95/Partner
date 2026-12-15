@@ -21,6 +21,7 @@
 {{NOINDEX}}
 <link rel="icon" href="{{BASE}}/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{{BASE}}/assets/css/style.css?v={{BUILD_ID}}">
+<link rel="stylesheet" href="{{BASE}}/assets/css/nexa-chrome.css?v={{BUILD_ID}}">
 <link rel="alternate" type="application/rss+xml" title="{{SITE_NAME}}" href="{{BASE}}/feed.xml">
 <meta name="search-index" content="{{SEARCH_INDEX_URL}}">
 {{THEME_CSS}}
@@ -28,30 +29,28 @@
 {{VERIFY}}
 </head>
 <body data-lang="{{LANG}}" data-page="{{PAGE_ID}}" data-game="{{GAME_SLUG}}">
-<a class="skip" href="#main">{{SKIP}}</a>
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="{{BASE}}/{{LANG_SLUG}}/">
-      <span class="brand-mark" aria-hidden="true">N</span>
-      <span class="brand-text">{{SITE_NAME}}</span>
+<a class="nx-skip" href="#main">{{SKIP}}</a>
+<header class="nx-top">
+  <div class="nx-shell nx-top-inner">
+    <a class="nx-brand" href="{{HOME_URL}}">
+      <span class="nx-brand-mark" aria-hidden="true">N</span>
+      <span class="nx-brand-site">{{SITE_NAME}}</span>
+      <span class="nx-brand-sep" aria-hidden="true">/</span>
+      <span class="nx-brand-title">{{BRAND_TITLE}}</span>
     </a>
-    <button class="search-trigger" type="button" data-search-open aria-label="{{SEARCH_LABEL}}">
-      <span class="search-trigger-icon" aria-hidden="true">⌕</span>
-      <span class="search-trigger-text">{{SEARCH_LABEL}}</span>
-      <kbd class="search-trigger-key" aria-hidden="true">/</kbd>
-    </button>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
-      <span class="nav-toggle-bars" aria-hidden="true"></span>
-      <span class="visually-hidden">{{NAV_MENU}}</span>
-    </button>
-    <nav class="site-nav" id="site-nav" aria-label="{{NAV_LABEL}}">
-      <ul>
-        {{NAV}}
-      </ul>
-      <div class="lang-switch" role="group" aria-label="{{LANG_LABEL}}">
+    {{NAV}}
+    <div class="nx-utils">
+      <button class="nx-chip" type="button" data-search-open aria-label="{{SEARCH_LABEL}}">
+        <span aria-hidden="true">⌕</span>{{SEARCH_LABEL}}
+      </button>
+      <button class="nx-icon-btn nx-nav-toggle" type="button" data-nx-nav-toggle
+              aria-expanded="false" aria-controls="nx-games" aria-label="{{NAV_MENU}}">
+        <span aria-hidden="true"></span>
+      </button>
+      <div class="nx-lang" role="group" aria-label="{{LANG_LABEL}}">
         {{LANG_SWITCH}}
       </div>
-    </nav>
+    </div>
   </div>
 </header>
 {{SUBNAV}}
@@ -97,6 +96,7 @@
   </div>
 </div>
 <script src="{{BASE}}/assets/js/app.js?v={{BUILD_ID}}" defer></script>
+<script src="{{BASE}}/assets/js/chrome.js?v={{BUILD_ID}}" defer></script>
 <script src="{{BASE}}/assets/js/search.js?v={{BUILD_ID}}" defer></script>
 {{SCRIPTS}}
 </body>
