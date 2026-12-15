@@ -1,0 +1,170 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-15",
+  "notice": {
+    "ko": "지역·장소 이름과 설명은 록스타 공식 'Only in Leonida' 페이지와 공식 지도(Media > Leonida Map & Cover Art Poster)에서 확인한 범위만 담았습니다. 맵 크기·지역 경계·수집품 목록은 공식 발표가 없어 넣지 않았습니다.",
+    "en": "Region and place names follow Rockstar's official 'Only in Leonida' page and the official map poster. Map size, region borders and collectible lists are left out because no official source states them.",
+    "zh-Hant": "地區與地點名稱僅採用 Rockstar 官方「Only in Leonida」頁面與官方地圖（Media > Leonida Map & Cover Art Poster）確認的內容。地圖面積、地區邊界與收集品清單因無官方公布而留空。"
+  },
+  "kpis": [
+    { "label": { "ko": "플랫폼", "en": "Platforms", "zh-Hant": "平台" }, "value": { "ko": "2", "en": "2", "zh-Hant": "2" }, "note": { "ko": "PS5 · Xbox Series X|S", "en": "PS5 · Xbox Series X|S", "zh-Hant": "PS5 · Xbox Series X|S" } },
+    { "label": { "ko": "스탠더드", "en": "Standard", "zh-Hant": "標準版" }, "value": { "ko": "$79.99", "en": "$79.99", "zh-Hant": "79.99 美元" }, "note": { "ko": "미국 기준", "en": "US price", "zh-Hant": "美國價格" } },
+    { "label": { "ko": "지역", "en": "Regions", "zh-Hant": "地區" }, "value": { "ko": "6", "en": "6", "zh-Hant": "6" }, "note": { "ko": "공식 명칭 기준", "en": "Officially named", "zh-Hant": "官方命名" } },
+    { "label": { "ko": "수집품", "en": "Collectibles", "zh-Hant": "收集品" }, "value": { "ko": "미확인", "en": "Unconfirmed", "zh-Hant": "未確認" }, "note": { "ko": "공식 목록 없음", "en": "No official list", "zh-Hant": "無官方清單" } }
+  ],
+  "panels": [
+    {
+      "id": "overview",
+      "label": { "ko": "한눈에", "en": "At a glance", "zh-Hant": "總覽" },
+      "type": "overview",
+      "title": { "ko": "지금 살 수 있는 게임, 무엇이 들어 있나", "en": "What is actually in the game you can buy now", "zh-Hant": "現在買得到的遊戲包含什麼" },
+      "cards": [
+        { "title": { "ko": "싱글 플레이 캠페인", "en": "Single-player campaign", "zh-Hant": "單人劇情模式" }, "text": { "ko": "출시 시점 구성은 스토리와 자유 로밍입니다. 온라인 모드는 발표되지 않아 로비·세션 도구가 아직 없습니다.", "en": "At launch the package is the story and free roam. No online mode has been announced, so there are no lobby or session tools yet.", "zh-Hant": "上市時內容為劇情與自由漫遊。線上模式尚未公布，因此目前沒有大廳或連線工具。" }, "tag": { "ko": "확정", "en": "Confirmed", "zh-Hant": "已確認" }, "tag_kind": "ok" },
+        { "title": { "ko": "제이슨과 루시아 교대", "en": "Switch between Jason and Lucia", "zh-Hant": "傑森與露西亞切換" }, "text": { "ko": "두 주인공을 번갈아 조작합니다. 진행 상황과 관계가 행동에 따라 달라진다고 록스타가 안내했습니다.", "en": "You alternate between the two leads; Rockstar says progress and their relationship shift with what you do.", "zh-Hant": "可輪流操作兩名主角。Rockstar 表示進度與兩人的關係會隨行動改變。" }, "tag": { "ko": "확정", "en": "Confirmed", "zh-Hant": "已確認" }, "tag_kind": "ok" },
+        { "title": { "ko": "다섯 카운티", "en": "Five counties", "zh-Hant": "五個郡" }, "text": { "ko": "공식 지도에 Lummox·Kelly·Leonard·Vice-Dale·Mariana 카운티가 표기돼 있습니다. 경계선은 지도에 그려져 있지 않습니다.", "en": "The official map labels Lummox, Kelly, Leonard, Vice-Dale and Mariana counties. It does not draw their borders.", "zh-Hant": "官方地圖標有 Lummox、Kelly、Leonard、Vice-Dale、Mariana 五郡，但未繪出邊界。" }, "tag": { "ko": "공식 지도", "en": "Official map", "zh-Hant": "官方地圖" }, "tag_kind": "accent" },
+        { "title": { "ko": "PC·온라인은 아직", "en": "No PC, no online", "zh-Hant": "尚無 PC 與線上" }, "text": { "ko": "PC 버전은 출시일도 요구 사양도 발표되지 않았습니다. 콘솔 두 기종이 전부입니다.", "en": "No PC version has been announced — no date, no requirements. The two consoles are the whole list.", "zh-Hant": "PC 版未公布發售日與配備需求，目前僅有兩款主機。" }, "tag": { "ko": "미발표", "en": "Not announced", "zh-Hant": "未公布" }, "tag_kind": "wait" }
+      ],
+      "sections": [
+        {
+          "kind": "editions",
+          "title": { "ko": "에디션과 가격", "en": "Editions and price", "zh-Hant": "版本與價格" },
+          "note": { "ko": "미국 스토어 기준 가격입니다. 지역·통화에 따라 달라지며, 얼티밋 구성은 PlayStation Store 얼티밋 업그레이드 설명에서 확인했습니다.", "en": "US store prices; other regions and currencies differ. Ultimate contents are taken from the PlayStation Store ultimate upgrade listing.", "zh-Hant": "為美國商店價格，其他地區與幣別可能不同。終極版內容取自 PlayStation Store 終極版升級說明。" },
+          "items": [
+            {
+              "name": "Standard",
+              "price": "$79.99",
+              "items": [
+                { "ko": "본편 (PS5 / Xbox Series X|S)", "en": "Base game (PS5 / Xbox Series X|S)", "zh-Hant": "遊戲本篇（PS5 / Xbox Series X|S）" },
+                { "ko": "싱글 플레이 캠페인", "en": "Single-player campaign", "zh-Hant": "單人劇情模式" }
+              ]
+            },
+            {
+              "name": "Ultimate",
+              "price": "$99.99",
+              "items": [
+                { "ko": "'67 Vapid Dominator 버기 — Paradise Garage(왓슨 베이)", "en": "'67 Vapid Dominator buggy — Paradise Garage (Watson Bay)", "zh-Hant": "'67 Vapid Dominator 越野車 — Paradise Garage（Watson Bay）" },
+                { "ko": "시추 스쿠알로 스피드보트 — 워싱턴 비치", "en": "Shitzu Squalo speedboat — Washington Beach", "zh-Hant": "Shitzu Squalo 快艇 — Washington Beach" },
+                { "ko": "'95 그로티 쳬타 — 쇼어 드라이브", "en": "'95 Grotti Cheetah — Shore Drive", "zh-Hant": "'95 Grotti Cheetah — Shore Drive" },
+                { "ko": "Hawk & Little 모건 리볼버 — 베르체티 저택", "en": "Hawk & Little Morgan revolvers — Vercetti Estate", "zh-Hant": "Hawk & Little Morgan 左輪 — Vercetti Estate" },
+                { "ko": "PTT Youngin$ 보너스 임무 — 사우스사이드 바이스시티", "en": "PTT Youngin$ bonus mission — Southside Vice City", "zh-Hant": "PTT Youngin$ 獎勵任務 — Southside Vice City" }
+              ]
+            }
+          ],
+          "source_url": "https://store.playstation.com/en-us/product/EP1004-PPSA01547_00-ULTEDTIONUPGRADE",
+          "source_label": "PlayStation Store (US)"
+        }
+      ]
+    },
+    {
+      "id": "progress",
+      "label": { "ko": "진행 보드", "en": "Progress board", "zh-Hant": "進度看板" },
+      "type": "checklist",
+      "title": { "ko": "레오니다 방문 기록", "en": "Leonida visit log", "zh-Hant": "Leonida 造訪紀錄" },
+      "sub": { "ko": "지역을 밟을 때마다 직접 체크하세요. 체크는 이 브라우저에만 저장되고 서버로 보내지 않습니다.", "en": "Tick each region as you reach it. Ticks stay in this browser and are never sent anywhere.", "zh-Hant": "每到一個地區就自行勾選。勾選只保存在本瀏覽器，不會上傳。" },
+      "storage": "gta6-leonida-v1",
+      "groups": [
+        {
+          "title": { "ko": "지역 6곳", "en": "Six regions", "zh-Hant": "六個地區" },
+          "items": [
+            { "id": "vice-city", "label": { "ko": "바이스시티", "en": "Vice City", "zh-Hant": "罪惡城" }, "detail": { "ko": "공식 지도 G6–G7 · 오션 비치·리틀 쿠바·VC 포트", "en": "Map squares G6–G7 · Ocean Beach, Little Cuba, VC Port", "zh-Hant": "官方地圖 G6–G7 · Ocean Beach、Little Cuba、VC Port" } },
+            { "id": "leonida-keys", "label": { "ko": "레오니다 키스", "en": "Leonida Keys", "zh-Hant": "Leonida Keys" }, "detail": { "ko": "열대 제도 · 공식 지도에 같은 이름 라벨 없음", "en": "Tropical archipelago · not labelled by that name on the map", "zh-Hant": "熱帶列島 · 地圖上無同名標籤" } },
+            { "id": "grassrivers", "label": { "ko": "그래스리버스", "en": "Grassrivers", "zh-Hant": "Grassrivers" }, "detail": { "ko": "공식 지도 I4–I5 · 맹그로브 습지", "en": "Map squares I4–I5 · mangrove wetlands", "zh-Hant": "官方地圖 I4–I5 · 紅樹林濕地" } },
+            { "id": "port-gellhorn", "label": { "ko": "포트 겔혼", "en": "Port Gellhorn", "zh-Hant": "Port Gellhorn" }, "detail": { "ko": "공식 지도 E3 · 켈리 카운티의 잊힌 해안", "en": "Map square E3 · the forgotten coast in Kelly County", "zh-Hant": "官方地圖 E3 · Kelly 郡被遺忘的海岸" } },
+            { "id": "ambrosia", "label": { "ko": "암브로시아", "en": "Ambrosia", "zh-Hant": "Ambrosia" }, "detail": { "ko": "공식 지도 E5–E6 · 레오니다 심장부, 제당 공장", "en": "Map squares E5–E6 · heart of Leonida, sugar refinery", "zh-Hant": "官方地圖 E5–E6 · Leonida 核心，製糖廠" } },
+            { "id": "mount-kalaga", "label": { "ko": "마운트 칼라가 국립공원", "en": "Mount Kalaga National Park", "zh-Hant": "Mount Kalaga 國家公園" }, "detail": { "ko": "공식 지도 C5 · 주 북쪽 경계, 사냥·낚시·오프로드", "en": "Map square C5 · northern border, hunting and off-road trails", "zh-Hant": "官方地圖 C5 · 州北邊界，狩獵與越野步道" } }
+          ]
+        },
+        {
+          "title": { "ko": "출시 뒤에 할 일", "en": "After launch", "zh-Hant": "上市後待辦" },
+          "items": [
+            { "id": "check-platform",  "label": { "ko": "플랫폼 확정", "en": "Pick your console", "zh-Hant": "確定主機" }, "detail": { "ko": "PS5 또는 Xbox Series X|S. PC 버전은 없습니다.", "en": "PS5 or Xbox Series X|S; there is no PC build.", "zh-Hant": "PS5 或 Xbox Series X|S，沒有 PC 版。" } },
+            { "id": "free-space", "label": { "ko": "저장 공간 확보", "en": "Free up storage", "zh-Hant": "騰出儲存空間" }, "detail": { "ko": "PS5 사전 다운로드에 212GB 이상 필요.", "en": "PS5 pre-load needs at least 212GB free.", "zh-Hant": "PS5 預先下載需 212GB 以上。" } },
+            { "id": "choose-edition", "label": { "ko": "에디션 비교", "en": "Compare editions", "zh-Hant": "比較版本" }, "detail": { "ko": "얼티밋은 차량·보트·무기·보너스 임무가 붙습니다.", "en": "Ultimate adds vehicles, a boat, revolvers and a bonus mission.", "zh-Hant": "終極版附車輛、快艇、左輪與獎勵任務。" } },
+            { "id": "start-story", "label": { "ko": "캠페인 시작", "en": "Start the campaign", "zh-Hant": "開始劇情" }, "detail": { "ko": "제이슨과 루시아, 어느 쪽으로 시작할지 정합니다.", "en": "Decide whether you open with Jason or Lucia.", "zh-Hant": "決定以傑森或露西亞開場。" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "label": { "ko": "지도·지역", "en": "Map", "zh-Hant": "地圖" },
+      "type": "regions",
+      "title": { "ko": "공식 지도에 이름이 오른 지역", "en": "Regions named by Rockstar", "zh-Hant": "官方命名的地區" },
+      "sub": { "ko": "설명은 록스타 'Only in Leonida' 페이지의 소개 문장을 옮긴 것입니다. 지도 칸 번호는 공식 지도 포스터 기준입니다.", "en": "Descriptions follow Rockstar's Only in Leonida copy; grid squares come from the official map poster.", "zh-Hant": "說明取自 Rockstar「Only in Leonida」介紹，網格編號依官方地圖海報。" },
+      "items": [
+        { "name": { "ko": "바이스시티", "en": "Vice City", "zh-Hant": "罪惡城" }, "grid": "G6–G7", "desc": { "ko": "1980년대는 지났지만 여전히 미국의 태양과 오락의 수도입니다. 화려함과 탐욕이 한 도시에 모여 있습니다. 오션 비치의 파스텔 호텔, 리틀 쿠바의 빵집, 티샤-워카 벼룩시장, 크루즈 선의 항구 VC 포트가 소개됐습니다.", "en": "A long way from the '80s, still the sun and fun capital of America — glamour, hustle and greed in one city. Rockstar names Ocean Beach's art deco hotels, Little Cuba's panaderías, the Tisha-Wocka flea market and VC Port.", "zh-Hant": "雖已遠離 80 年代，仍是美國的陽光與娛樂之都。官方提到 Ocean Beach 的裝飾藝術飯店、Little Cuba 的麵包店、Tisha-Wocka 跳蚤市場與 VC Port。" } },
+        { "name": { "ko": "레오니다 키스", "en": "Leonida Keys", "zh-Hant": "Leonida Keys" }, "grid": { "ko": "지도 라벨 없음", "en": "not labelled", "zh-Hant": "地圖無標籤" }, "desc": { "ko": "화려하지 않지만 느긋한 열대 제도입니다. 미국에서 가장 아름답고 위험한 바다가 바로 앞에 있습니다.", "en": "A tropical archipelago that isn't flashy but is easy — on the doorstep of some of the most beautiful and dangerous water in America.", "zh-Hant": "不張揚卻悠閒的熱帶列島，門前就是全美最美也最危險的海域。" } },
+        { "name": { "ko": "그래스리버스", "en": "Grassrivers", "zh-Hant": "Grassrivers" }, "grid": "I4–I5", "desc": { "ko": "악어가 가장 유명한 원시 습지입니다. 맹그로브 사이에는 더 위험한 포식자와 기이한 발견이 있습니다.", "en": "A primordial expanse where gators are the famous attraction but deadlier predators and stranger discoveries wait among the mangroves.", "zh-Hant": "鱷魚最出名的原始濕地，紅樹林之間還有更危險的掠食者與離奇發現。" } },
+        { "name": { "ko": "포트 겔혼", "en": "Port Gellhorn", "zh-Hant": "Port Gellhorn" }, "grid": "E3", "desc": { "ko": "값싼 모텔과 문 닫은 관광지, 텅 빈 스트립몰이 남은 잊힌 해안입니다. 관광 대신 다른 경제가 자리를 잡았습니다.", "en": "Leonida's forgotten coast: cheap motels, shut-down attractions and empty strip malls, with a new economy in place of tourists.", "zh-Hant": "Leonida 被遺忘的海岸：廉價汽車旅館、歇業景點與空蕩商場，取而代之的是新的經濟。" } },
+        { "name": { "ko": "암브로시아", "en": "Ambrosia", "zh-Hant": "Ambrosia" }, "grid": "E5–E6", "desc": { "ko": "레오니다의 심장부입니다. Allied Crystal 제당 공장이 일자리를, 지역 바이커 갱이 거의 나머지 전부를 맡습니다.", "en": "The heart of Leonida: the Allied Crystal sugar refinery provides the jobs and the local biker gang provides almost everything else.", "zh-Hant": "Leonida 的核心：Allied Crystal 製糖廠提供工作，當地機車幫幾乎包辦其餘一切。" } },
+        { "name": { "ko": "마운트 칼라가 국립공원", "en": "Mount Kalaga National Park", "zh-Hant": "Mount Kalaga 國家公園" }, "grid": "C5", "desc": { "ko": "주 북쪽 경계의 국립 명소입니다. 사냥과 낚시, 오프로드 트레일이 있고 주변 오지에는 기묘한 사람들이 삽니다.", "en": "A national landmark against the state's northern border, with hunting, fishing and off-road trails — and hillbilly mystics in the backwoods.", "zh-Hant": "位於州北邊界的國家名勝，有狩獵、釣魚與越野步道，周邊荒野住著古怪的人們。" } }
+      ],
+      "tables": [
+        {
+          "title": { "ko": "공식 지도에 표기된 카운티 5곳", "en": "Five counties on the official map", "zh-Hant": "官方地圖上的五個郡" },
+          "head": [ { "ko": "카운티", "en": "County", "zh-Hant": "郡" }, { "ko": "지도 칸", "en": "Grid", "zh-Hant": "網格" } ],
+          "rows": [
+            [ "Lummox County", "C4–C6" ],
+            [ "Kelly County", "F4–F5" ],
+            [ "Leonard County", "E6–E8" ],
+            [ "Vice-Dale County", "H6–H8" ],
+            [ "Mariana County", "J3–J5" ]
+          ],
+          "note": { "ko": "지도는 카운티 이름만 표기하고 경계선은 그리지 않습니다. 그래서 어느 지역이 어느 카운티에 속하는지는 공식 정보가 아닙니다.", "en": "The map labels counties without drawing borders, so which region sits in which county is not official.", "zh-Hant": "地圖僅標示郡名而不繪邊界，因此何地區屬何郡並非官方資訊。" }
+        },
+        {
+          "title": { "ko": "이름이 공개된 장소 9곳", "en": "Nine more named places", "zh-Hant": "另有九個公開地名" },
+          "head": [ { "ko": "장소", "en": "Place", "zh-Hant": "地點" }, { "ko": "무엇인가", "en": "What it is", "zh-Hant": "內容" }, { "ko": "지도 칸", "en": "Grid", "zh-Hant": "網格" } ],
+          "rows": [
+            [ "Southside Vice City", { "ko": "PTT Youngin$의 구역, 얼티밋 보너스 임무 무대", "en": "PTT Youngin$ turf, setting of the Ultimate bonus mission", "zh-Hant": "PTT Youngin$ 地盤，終極版獎勵任務場景" }, "I6" ],
+            [ "Watson Bay", { "ko": "Paradise Garage가 있는 만, 얼티밋 버기 보관", "en": "Bay with the Paradise Garage that stores the Ultimate buggy", "zh-Hant": "設有 Paradise Garage 的海灣，存放終極版越野車" }, "J4" ],
+            [ "Washington Beach", { "ko": "얼티밋 스쿠알로 보트가 정박한 해변", "en": "Beach where the Ultimate Squalo is docked", "zh-Hant": "終極版 Squalo 快艇停泊的海灘" }, "F8–F9" ],
+            [ "Gambit Bay", { "ko": "낚시를 권한 만", "en": "Bay suggested for fishing", "zh-Hant": "官方建議釣魚的海灣" }, "K6" ],
+            [ "Shore Drive", { "ko": "쳬타가 오마주하는 도로", "en": "The road the Cheetah pays tribute to", "zh-Hant": "Cheetah 致敬的道路" }, { "ko": "지도 라벨 없음", "en": "not labelled", "zh-Hant": "地圖無標籤" } ],
+            [ "Stockyard", { "ko": "Stock 305 의류점, Electric Fang 문신 가게", "en": "Stock 305 streetwear store and Electric Fang tattoo parlor", "zh-Hant": "Stock 305 服飾店與 Electric Fang 刺青店" }, "F7" ],
+            [ "Lake Leonida", { "ko": "One-Eyed Willie's 오프로드 개조 상점", "en": "One-Eyed Willie's off-road mod shop", "zh-Hant": "One-Eyed Willie's 越野改裝店" }, "D6–E6" ],
+            [ "Vercetti Estate", { "ko": "모건 리볼버의 출처로 적힌 저택", "en": "Estate named as the source of the Morgan revolvers", "zh-Hant": "Morgan 左輪的來源宅邸" }, { "ko": "지도 라벨 없음", "en": "not labelled", "zh-Hant": "地圖無標籤" } ],
+            [ "Leonida Penitentiary", { "ko": "루시아가 수감됐던 주립 교도소", "en": "State prison where Lucia was held", "zh-Hant": "Lucia 曾被關押的州立監獄" }, { "ko": "지도 라벨 없음", "en": "not labelled", "zh-Hant": "地圖無標籤" } ]
+          ],
+          "note": { "ko": "대부분 PlayStation Store 얼티밋 업그레이드 설명에서 이름이 나온 장소입니다. 마이크로소프트 스토어 표기는 일부 설명이 빠져 있습니다.", "en": "Most come from the PlayStation Store Ultimate upgrade listing; the Microsoft Store copy trims some descriptions.", "zh-Hant": "多數出自 PlayStation Store 終極版升級說明，Microsoft Store 版本省略部分描述。" }
+        }
+      ],
+      "source_url": "https://www.rockstargames.com/VI/only-in-leonida",
+      "source_label": "rockstargames.com/VI/only-in-leonida"
+    },
+    {
+      "id": "facts",
+      "label": { "ko": "출시 정보", "en": "Release facts", "zh-Hant": "上市資訊" },
+      "type": "facts",
+      "title": { "ko": "확인된 사실과 출처", "en": "Verified facts and sources", "zh-Hant": "確認事實與來源" },
+      "sub": { "ko": "모든 항목에 확인일과 원문 링크를 붙였습니다.", "en": "Every row carries a verification date and a link to the original.", "zh-Hant": "每項都附上確認日期與原始連結。" },
+      "faq": [
+        { "q": { "ko": "PC 버전은 언제 나오나요?", "en": "When is the PC version out?", "zh-Hant": "PC 版何時推出？" }, "a": { "ko": "발표되지 않았습니다. 록스타 공식 페이지에도 출시일과 요구 사양이 없습니다. 나온다는 보도만으로 날짜를 적지 않습니다.", "en": "It has not been announced. Rockstar's official page carries no date and no requirements, so no date is listed here.", "zh-Hant": "尚未公布。Rockstar 官網沒有發售日與配備需求，因此此處不列日期。" } },
+        { "q": { "ko": "온라인 모드는 없나요?", "en": "Is there no online mode?", "zh-Hant": "沒有線上模式嗎？" }, "a": { "ko": "출시 시점에는 싱글 플레이만 확인됩니다. 온라인 모드는 발표되지 않아, 로비·파티 구성 도구를 아직 만들지 않았습니다.", "en": "Only single-player is confirmed at launch. No online mode has been announced, so no lobby tools exist yet.", "zh-Hant": "上市時僅確認單人模式。線上模式尚未公布，因此尚未提供大廳工具。" } },
+        { "q": { "ko": "설치는 얼마나 필요하나요?", "en": "How much space does it need?", "zh-Hant": "需要多少安裝空間？" }, "a": { "ko": "PS5 사전 다운로드 기준 212GB 이상의 여유 공간이 필요하다고 플레이스테이션 스토어에 적혀 있습니다. Xbox 쪽 수치는 확인하지 못했습니다.", "en": "The PlayStation Store listing asks for at least 212GB free for the PS5 pre-load. The Xbox figure was not verified.", "zh-Hant": "PlayStation Store 標示 PS5 預先下載需 212GB 以上可用空間，Xbox 數值未確認。" } },
+        { "q": { "ko": "얼티밋을 사면 뭐가 좋나요?", "en": "What does Ultimate add?", "zh-Hant": "終極版多了什麼？" }, "a": { "ko": "차량 3종(버기·쳬타), 스피드보트, 리볼버 한 쌍, 보너스 임무가 붙습니다. 스탠더드와의 차액은 20달러(미국 기준)입니다.", "en": "Three vehicles (buggy, Cheetah), a speedboat, a pair of revolvers and a bonus mission — $20 over Standard in the US.", "zh-Hant": "三輛車（越野車、Cheetah）、快艇、一對左輪與獎勵任務，美國價差 20 美元。" } },
+        { "q": { "ko": "지도는 얼마나 큰가요?", "en": "How big is the map?", "zh-Hant": "地圖有多大？" }, "a": { "ko": "공식 수치가 없습니다. 'GTA 5의 몇 배' 같은 비교는 커뮤니티 추정이라 이 사이트에는 넣지 않습니다.", "en": "There is no official figure. Comparisons like 'x times GTA 5' are community estimates and are not used here.", "zh-Hant": "沒有官方數字。「GTA 5 的幾倍」等比較屬社群推估，本站不採用。" } }
+      ]
+    },
+    {
+      "id": "guides",
+      "label": { "ko": "가이드", "en": "Guides", "zh-Hant": "攻略" },
+      "type": "guides",
+      "title": { "ko": "GTA 6 가이드", "en": "GTA 6 guides", "zh-Hant": "GTA 6 攻略" },
+      "sub": { "ko": "출시 정보·지도·인물을 한 편에 정리했습니다.", "en": "Release facts, map and cast in one read.", "zh-Hant": "一次讀完上市資訊、地圖與人物。" }
+    }
+  ],
+  "rail": {
+    "note": {
+      "ko": "이 페이지의 지역·장소 정보는 록스타 공식 페이지와 공식 지도, 스토어 표기를 2026-12-15에 확인한 것입니다. 플레이 후 확인한 수집품·임무 목록은 아직 없습니다.",
+      "en": "Region and place details were checked on 2026-12-15 against Rockstar's official pages, the official map and store listings. No playthrough-verified collectible or mission list exists yet.",
+      "zh-Hant": "本地區與地點資訊於 2026-12-15 對照 Rockstar 官網、官方地圖與商店說明確認。尚無實機驗證的收集品或任務清單。"
+    },
+    "links": [
+      { "label": { "ko": "공식 사이트 (rockstargames.com/VI)", "en": "Official site (rockstargames.com/VI)", "zh-Hant": "官方網站（rockstargames.com/VI）" }, "url": "https://www.rockstargames.com/VI" },
+      { "label": { "ko": "Only in Leonida — 지역 소개", "en": "Only in Leonida — region pages", "zh-Hant": "Only in Leonida — 地區介紹" }, "url": "https://www.rockstargames.com/VI/only-in-leonida" },
+      { "label": { "ko": "공식 지도 포스터 (Media)", "en": "Official map poster (Media)", "zh-Hant": "官方地圖海報（Media）" }, "url": "https://www.rockstargames.com/VI/media" },
+      { "label": { "ko": "PlayStation 스토어", "en": "PlayStation Store", "zh-Hant": "PlayStation Store" }, "url": "https://www.playstation.com/en-us/games/grand-theft-auto-vi/" }
+    ]
+  }
+}

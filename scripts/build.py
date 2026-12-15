@@ -400,6 +400,7 @@ class Game:
         self.characters = load_json(self.dir / "characters.json", optional=True)
         self.locations = load_json(self.dir / "locations.json", optional=True)
         self.updates = load_json(self.dir / "updates.json", optional=True)
+        self.home = load_json(self.dir / "home.json", optional=True)
         weapons_path = self.dir / "weapons.json"
         if weapons_path.exists():
             self.weapons = load_json(weapons_path)
@@ -701,6 +702,7 @@ class Site:
         self.by_slug = {g.slug: g for g in self.games}
 
         self.pages_data = load_json(DATA / "pages.json", label="data/pages.json")
+        self.source_labels = load_json(DATA / "source-labels.json", optional=True).get("labels") or {}
         self.guides: list[Guide] = []
         if GUIDES_DIR.exists():
             for path in sorted(GUIDES_DIR.glob("*.json")):
@@ -749,6 +751,16 @@ class Site:
         if game is not None and game.S.has(key):
             return game.S.get(key, lang)
         return self.P.get(key, lang)
+
+    def source_label(self, label, lang: str) -> str:
+        """가이드 출처 라벨 — 한국어 문자열이면 en/zh 대조표를 거쳐 보여 줍니다."""
+        text = label if isinstance(label, str) else tr(label, lang)
+        if lang == "ko":
+            return text
+        mapped = self.source_labels.get(text)
+        if mapped:
+            return tr(mapped, lang) or text
+        return text
 
     def t_opt(self, key: str, lang: str, game: Game | None = None) -> str | None:
         if game is not None and game.S.has(key):
@@ -911,7 +923,7 @@ class Site:
         return (f"<style>:root{{--accent:{accent};--accent-soft:{soft};"
                 f"--accent-line:{line};--accent-gradient:{gradient};}}</style>")
 
-    def footer_links(self, game: Game | None) -> str:
+    def footer_links(self, game: Game | None, lang: str) -> str:
         links = []
         if game is None:
             return (f'<li><a href="{self.asset_url("sitemap.xml")}">sitemap.xml</a></li>\n      '
@@ -921,7 +933,7 @@ class Site:
         for link in meta.get("official_links", [])[:4]:
             links.append(
                 f'<li><a href="{esc(link["url"])}" rel="noopener nofollow" target="_blank">'
-                f"{esc(link['label'])}</a></li>"
+                f"{esc(tr(link['label'], lang))}</a></li>"
             )
         return "\n      ".join(links)
 
@@ -990,7 +1002,7 @@ class Site:
             "FOOTER_DISCLAIMER": esc(self.P.get("footer.disclaimer", lang)),
             "FOOTER_POLICY": esc(self.P.get("footer.data_policy", lang)),
             "FOOTER_BUILT": esc(self.P.get("footer.built", lang)),
-            "FOOTER_LINKS": self.footer_links(game),
+            "FOOTER_LINKS": self.footer_links(game, lang),
             "FOOTER_POLICY_LINKS": self.footer_policy_links(lang),
             "CONTACT_EMAIL": esc(self.contact_email),
             "FOOTER_GAMES": self.footer_games(lang),
@@ -1311,248 +1323,381 @@ class Site:
 """
 
     # ---------------- 페이지: 액티브 게임 홈 ---------------- #
+    def _release_state(self, game: Game) -> tuple[bool, int]:
+        """(출시일이 지났는지, 남은/지난 일수). 날짜만 확정된 게임은 00:00 UTC 기준."""
+        try:
+            target = datetime.fromisoformat(game.release_iso().replace("Z", "+00:00"))
+        except ValueError:
+            return False, 0
+        if target.tzinfo is None:
+            target = target.replace(tzinfo=timezone.utc)
+        days = (datetime.now(timezone.utc) - target)
+        if days.total_seconds() >= 0:
+            return True, days.days
+        return False, (-days).days
+
+    def _rail_href(self, lang: str, game: Game, url: str) -> tuple[str, bool]:
+        """home.json 의 rail 링크 — '/characters/' 는 같은 게임 페이지, 나머지는 바깥 링크."""
+        if url.startswith("/"):
+            path = url.strip("/")
+            if path in MODULES:
+                return self.url(lang, game, path), False
+            if path in STATIC_PAGES:
+                return self.static_url(lang, path), False
+            return self.url(lang, game, "home"), False
+        return url, True
+
+    def _kpi_cells(self, home: dict, lang: str) -> str:
+        cells = []
+        for kpi in home.get("kpis", []):
+            raw = kpi.get("value")
+            value = tr(raw, lang) if isinstance(raw, dict) else str(raw or "")
+            label = tr(kpi.get("label"), lang)
+            if not value or not label:
+                continue
+            cells.append(f'<div><b>{esc(value)}</b><span>{esc(label)}</span></div>')
+        return f'<div class="nx-kpis">{"".join(cells)}</div>' if cells else ""
+
+    def _strip_chips(self, game: Game, lang: str, released: bool, days: int) -> str:
+        chips = []
+        for platform in game.meta.get("platforms", [])[:4]:
+            label = platform.get("label", "")
+            code = {"PlayStation 5": "PS5", "Xbox Series X|S": "XBOX", "PC": "PC",
+                    "Steam": "STEAM", "iOS": "iOS", "Android": "ANDROID",
+                    "PC (Steam)": "STEAM"}.get(label, label)
+            chips.append(f'<li><b>{esc(code)}</b>{esc(label)}</li>')
+        price = game.meta.get("price_badge") or ""
+        if price:
+            chips.append(f'<li><b>{esc(price)}</b>{esc(self.t("home.meta.price", lang, game))}</li>')
+        if game.release_iso():
+            if released:
+                value, note = f"D+{days}", self.P.get("home.countdown.since", lang)
+            else:
+                value, note = f"D-{days}", self.t("home.countdown.label", lang, game)
+            chips.insert(0, f'<li><b>{esc(value)}</b>{esc(note)}</li>')
+        return f'<ul class="nx-strip-art">{"".join(chips)}</ul>' if chips else ""
+
+    def _kv_rows(self, rows: list[tuple[str, str]]) -> str:
+        body = "".join(f"<div><dt>{esc(k)}</dt><dd>{v}</dd></div>" for k, v in rows if v)
+        return f'<dl class="nx-kv">{body}</dl>' if body else ""
+
+    def _card(self, title: str, body_html: str, *, sub: str = "") -> str:
+        head = f"<h2>{title}</h2>"
+        if sub:
+            head += f'<span class="nx-sp">{sub}</span>'
+        return f'<section class="nx-card"><div class="nx-ch">{head}</div><div class="nx-cb">{body_html}</div></section>'
+
+    def _inner_card(self, title: str, body_html: str) -> str:
+        return (f'<section class="nx-card"><div class="nx-ch"><h3>{title}</h3></div>'
+                f'<div class="nx-cb">{body_html}</div></section>')
+
+    # ---- 패널 렌더러 (각각 카드 묶음을 돌려주고, 바깥에서 nx-panel 로 감쌉니다) ---- #
+    def _panel_overview(self, game: Game, lang: str, panel: dict) -> str:
+        out = []
+        cards = ""
+        for card in panel.get("cards", []):
+            extra_cls = " nx-tile--accent" if card.get("tag_kind") == "accent" else ""
+            tag = ""
+            if card.get("tag"):
+                tag = (f'<div class="nx-tag-row"><span class="nx-tag nx-tag--{esc(card.get("tag_kind", "mute"))}">'
+                       f'{esc(tr(card.get("tag"), lang))}</span></div>')
+            cards += (f'<article class="nx-tile{extra_cls}">'
+                      f'<h3>{esc(tr(card.get("title"), lang))}</h3>'
+                      f'<p>{esc(tr(card.get("text"), lang))}</p>{tag}</article>')
+        if cards:
+            out.append(f'<div class="nx-grid nx-grid--2">{cards}</div>')
+
+        for section in panel.get("sections", []):
+            title = esc(tr(section.get("title"), lang))
+            if section.get("kind") == "editions":
+                items = ""
+                for item in section.get("items", []):
+                    rows = "".join(f"<li>{esc(tr(entry, lang))}</li>" for entry in item.get("items", []))
+                    items += ('<div class="nx-tile"><div class="nx-tag-row">'
+                              f'<span class="nx-tag nx-tag--accent">{esc(item.get("name", ""))}</span>'
+                              f'<span class="nx-tag">{esc(item.get("price", ""))}</span></div>'
+                              f'<ul class="nx-dotlist">{rows}</ul></div>')
+                note = tr(section.get("note"), lang)
+                note_html = ""
+                if note:
+                    link = ""
+                    if section.get("source_url"):
+                        link = (f' · <a href="{esc(section["source_url"])}" rel="noopener nofollow" '
+                                f'target="_blank">{esc(section.get("source_label", "source"))}</a>')
+                    note_html = f'<p class="nx-note" style="margin-top:10px">{esc(note)}{link}</p>'
+                out.append(self._inner_card(title,
+                                            f'<div class="nx-grid nx-grid--2">{items}</div>{note_html}'))
+            elif section.get("kind") == "status":
+                rows = ""
+                for row in section.get("rows", []):
+                    rows += (f'<tr><td>{esc(tr(row.get("item"), lang))}</td>'
+                             f'<td>{esc(tr(row.get("value"), lang))}</td>'
+                             f'<td class="nx-nowrap"><span class="nx-tag nx-tag--{esc(row.get("kind", "mute"))}">'
+                             f'{esc(tr(row.get("status"), lang))}</span></td></tr>')
+                head = (f'<thead><tr><th>{esc(self.P.get("home.facts.col", lang))}</th>'
+                        f'<th>{esc(self.P.get("label.value", lang))}</th>'
+                        f'<th>{esc(self.P.get("label.status", lang))}</th></tr></thead>')
+                out.append(self._inner_card(title,
+                                            f'<div class="nx-table-wrap"><table class="nx-table">{head}'
+                                            f'<tbody>{rows}</tbody></table></div>'))
+        return "".join(out)
+
+    def _panel_checklist(self, game: Game, lang: str, panel: dict) -> str:
+        storage = panel.get("storage", f"{game.slug}-board-v1")
+        groups = ""
+        total = 0
+        for group in panel.get("groups", []):
+            items = ""
+            for item in group.get("items", []):
+                total += 1
+                items += ('<label class="nx-check">'
+                          f'<input type="checkbox" data-check-id="{esc(item.get("id", ""))}">'
+                          '<span class="nx-check-body">'
+                          f'<strong>{esc(tr(item.get("label"), lang))}</strong>'
+                          f'<span>{esc(tr(item.get("detail"), lang))}</span></span></label>')
+            groups += ('<h3 class="nx-check-head">'
+                       f'{esc(tr(group.get("title"), lang))}</h3>'
+                       f'<div class="nx-checklist" data-nx-check="{esc(storage)}">{items}</div>')
+        meter = ('<div class="nx-meter" data-nx-meter="' + esc(storage) + '">'
+                 '<div class="nx-meter-bar"><span></span></div>'
+                 f'<b>0/{total}</b>'
+                 f'<button type="button" class="nx-reset" data-nx-reset="{esc(storage)}">'
+                 f'{esc(self.P.get("home.board.reset", lang))}</button></div>')
+        note = f'<p class="nx-note" style="margin-top:10px">{esc(self.P.get("home.board.saved", lang))}</p>'
+        return self._card(esc(tr(panel.get("title"), lang)), meter + groups + note,
+                          sub=esc(tr(panel.get("sub"), lang)))
+
+    def _panel_regions(self, game: Game, lang: str, panel: dict) -> str:
+        cards = ""
+        for item in panel.get("items", []):
+            cards += ('<article class="nx-tile"><div class="nx-tag-row">'
+                      f'<span class="nx-tag nx-tag--accent">{esc(tr(item.get("grid"), lang))}</span></div>'
+                      f'<h3 style="margin-top:6px">{esc(tr(item.get("name"), lang))}</h3>'
+                      f'<p>{esc(tr(item.get("desc"), lang))}</p></article>')
+        body = [f'<div class="nx-grid nx-grid--3">{cards}</div>'] if cards else []
+        for table in panel.get("tables", []):
+            head = "".join(f"<th>{esc(tr(cell, lang))}</th>" for cell in table.get("head", []))
+            rows = "".join("<tr>" + "".join(f"<td>{esc(tr(cell, lang))}</td>" for cell in row) + "</tr>"
+                           for row in table.get("rows", []))
+            note = tr(table.get("note"), lang)
+            note_html = f'<p class="nx-note" style="margin-top:10px">{esc(note)}</p>' if note else ""
+            body.append(self._inner_card(esc(tr(table.get("title"), lang)),
+                                         f'<div class="nx-table-wrap"><table class="nx-table">{head and "<thead><tr>" + head + "</tr></thead>"}'
+                                         f'<tbody>{rows}</tbody></table></div>{note_html}'))
+        if panel.get("source_url"):
+            body.append(f'<p class="nx-note">{esc(self.P.get("label.source", lang))} · '
+                        f'<a href="{esc(panel["source_url"])}" rel="noopener nofollow" target="_blank">'
+                        f'{esc(panel.get("source_label", "source"))}</a></p>')
+        return self._card(esc(tr(panel.get("title"), lang)), "".join(body),
+                          sub=esc(tr(panel.get("sub"), lang)))
+
+    def _panel_facts(self, game: Game, lang: str, panel: dict) -> str:
+        rows = ""
+        for fact in game.meta.get("facts", []):
+            rows += (f'<tr><td>{esc(tr(fact.get("label"), lang))}</td>'
+                     f'<td><a href="{esc(fact.get("source_url"))}" rel="noopener nofollow" target="_blank">'
+                     f'{esc(fact.get("source_label", "source"))}</a></td>'
+                     f'<td class="nx-nowrap mono">{esc(fact.get("verified_at", ""))}</td></tr>')
+        table = ('<div class="nx-table-wrap"><table class="nx-table"><thead><tr>'
+                 f'<th>{esc(self.t("home.facts.col", lang, game))}</th>'
+                 f'<th>{esc(self.t("label.source", lang, game))}</th>'
+                 f'<th>{esc(self.t("label.verified_at", lang, game))}</th></tr></thead>'
+                 f'<tbody>{rows}</tbody></table></div>')
+        faq_html = ""
+        if panel.get("faq"):
+            items = "".join(
+                f"<details><summary>{esc(tr(item.get('q'), lang))}</summary>"
+                f"<p>{esc(tr(item.get('a'), lang))}</p></details>"
+                for item in panel["faq"]
+            )
+            faq_html = f'<div class="nx-faq" style="margin-top:12px">{items}</div>'
+        return self._card(esc(tr(panel.get("title"), lang)), table + faq_html,
+                          sub=esc(tr(panel.get("sub"), lang)))
+
+    def _panel_guides(self, game: Game, lang: str, panel: dict) -> str:
+        guides = self.guides_for(game.slug)
+        if not guides:
+            return self._card(esc(tr(panel.get("title"), lang)),
+                              f'<p class="nx-note">{esc(self.P.get("home.news.empty", lang))}</p>')
+        cards = "".join(self.guide_card(guide, lang) for guide in guides)
+        more = (f'<p style="margin:12px 0 0"><a class="btn btn--ghost" href="{self.static_url(lang, "guides")}">'
+                f'{esc(self.P.get("guides.more", lang))}</a></p>')
+        return self._card(esc(tr(panel.get("title"), lang)),
+                          f'<div class="guide-grid">{cards}</div>{more}',
+                          sub=esc(tr(panel.get("sub"), lang)))
+
+    def _panel_roster(self, game: Game, lang: str, panel: dict) -> str:
+        legend = game.characters.get("status_legend", {})
+        kinds = {"official_playable": "ok", "reported": "wait", "npc": "mute"}
+        tiles = ""
+        for person in game.characters.get("characters", []):
+            tiles += (f'<a class="nx-tile" href="{self.url(lang, game, "characters")}#char-{esc(person.get("id", ""))}">'
+                      '<div class="nx-tag-row">'
+                      f'<span class="nx-tag nx-tag--{kinds.get(person.get("status"), "mute")}">'
+                      f'{esc(tr(legend.get(person.get("status"), {}), lang))}</span></div>'
+                      f'<h3 style="margin-top:6px">{esc(tr(person.get("name"), lang))}</h3>'
+                      f'<p>{esc(tr(person.get("role"), lang))}</p></a>')
+        if not tiles:
+            return self._card(esc(tr(panel.get("title"), lang)),
+                              f'<p class="nx-note">{esc(self.P.get("home.news.empty", lang))}</p>')
+        more = (f'<p style="margin:12px 0 0"><a class="btn btn--ghost" href="{self.url(lang, game, "characters")}">'
+                f'{esc(self.t("nav.characters", lang, game))} →</a></p>')
+        return self._card(esc(tr(panel.get("title"), lang)),
+                          f'<div class="nx-grid nx-grid--3">{tiles}</div>{more}',
+                          sub=esc(tr(panel.get("sub"), lang)))
+
+    def _panel_cities(self, game: Game, lang: str, panel: dict) -> str:
+        tiles = ""
+        for city in game.locations.get("cities", []):
+            districts = "".join(
+                f'<span class="nx-tag{" nx-tag--accent" if district.get("status") == "confirmed" else ""}">'
+                f'{esc(tr(district.get("name"), lang))}</span>'
+                for district in city.get("districts", [])
+            )
+            tiles += (f'<article class="nx-tile"><h3>{esc(tr(city.get("name"), lang))}</h3>'
+                      f'<div class="nx-tag-row">{districts}</div></article>')
+        if not tiles:
+            empty_title = esc(tr(panel.get("title"), lang))
+            return self._card(empty_title, f'<p class="nx-note">{esc(self.P.get("home.news.empty", lang))}</p>')
+        note = self.t("map.placeholder_notice", lang, game) if game.S.has("map.placeholder_notice") else ""
+        note_html = f'<p class="nx-note" style="margin-top:10px">{esc(note)}</p>' if note else ""
+        more = ""
+        if "map" in game.modules:
+            more = (f'<p style="margin:12px 0 0"><a class="btn btn--ghost" href="{self.url(lang, game, "map")}">'
+                    f'{esc(self.t("nav.map", lang, game))} →</a></p>')
+        return self._card(esc(tr(panel.get("title"), lang)),
+                          f'<div class="nx-grid nx-grid--2">{tiles}</div>{note_html}{more}',
+                          sub=esc(tr(panel.get("sub"), lang)))
+
+    def _rail(self, game: Game, lang: str, home: dict, released: bool, days: int) -> str:
+        meta = game.meta
+        cards = []
+
+        if game.release_iso():
+            label = self.P.get("home.countdown.since" if released else "home.countdown.label", lang)
+            big = f'<div class="nx-big"><b>{"D+" + str(days) if released else "D-" + str(days)}</b>' \
+                  f'<span>{esc(label)}</span></div>'
+            note = self.t("home.countdown.note", lang, game) if game.S.has("home.countdown.note") else ""
+            cards.append(self._card(esc(self.P.get("home.rail.status", lang)),
+                                    f'{big}<p class="nx-note" style="margin-top:9px">{esc(game.release_display(lang))}'
+                                    f'{(" · " + esc(note)) if note else ""}</p>'))
+
+        rows = [
+            (self.t("home.meta.release", lang, game), esc(game.release_display(lang))),
+            (self.t("home.meta.price", lang, game),
+             esc(self.t_opt("home.meta.price_value", lang, game) or (meta.get("price_badge") or ""))),
+            (self.t("home.meta.regions", lang, game), esc(self.t_opt("home.meta.regions_value", lang, game) or "")),
+            (self.t("home.meta.developer", lang, game),
+             esc(f'{meta.get("developer", "")} / {meta.get("publisher", "")}')),
+            (self.P.get("home.meta.platforms", lang),
+             esc(" · ".join(p.get("label", "") for p in meta.get("platforms", [])))),
+        ]
+        cards.append(self._card(esc(self.P.get("home.rail.facts", lang)), self._kv_rows(rows)))
+
+        links = []
+        tool_tag = self.P.get("home.rail.tool", lang)
+        for module, nav_key in (("characters", "nav.characters"), ("calculator", "nav.calculator"), ("map", "nav.map")):
+            if module in game.modules:
+                links.append((self.t(nav_key, lang, game), self.url(lang, game, module), tool_tag))
+        for guide in self.guides_for(game.slug)[:3]:
+            links.append((guide.title(lang), self.guide_url(lang, guide), guide.published_at))
+        if links:
+            items = "".join(
+                f'<li><a href="{href}"><span>{esc(label)}</span><span class="nx-sp">{esc(tag)}</span></a></li>'
+                for label, href, tag in links
+            )
+            cards.append(self._card(esc(self.P.get("home.rail.jump", lang)),
+                                    f'<ul class="nx-linklist">{items}</ul>'))
+
+        rail_links = (home.get("rail") or {}).get("links", [])
+        if rail_links:
+            items = ""
+            for link in rail_links:
+                href, external = self._rail_href(lang, game, link.get("url", ""))
+                target = ' rel="noopener nofollow" target="_blank"' if external else ""
+                items += (f'<li><a href="{href}"{target}><span>{esc(tr(link.get("label"), lang))}</span>'
+                          f'<span class="nx-sp">↗</span></a></li>')
+            cards.append(self._card(esc(self.P.get("home.rail.official", lang)),
+                                    f'<ul class="nx-linklist">{items}</ul>'))
+
+        note = tr((home.get("rail") or {}).get("note"), lang)
+        if note:
+            cards.append(f'<section class="nx-card"><div class="nx-cb"><p class="nx-note">{esc(note)}</p></div></section>')
+
+        label = esc(self.P.get("home.rail.label", lang))
+        return f'<aside class="nx-rail" aria-label="{label}">{"".join(cards)}</aside>'
+
     def game_home_body(self, game: Game, lang: str) -> str:
         meta = game.meta
+        home = game.home or {}
         name = game.title(lang)
         release_display = game.release_display(lang)
-        release_iso = game.release_iso()
+        released, days = self._release_state(game)
 
         kicker = self.t_opt("home.kicker", lang, game) or (
             f"{release_display} · " + " · ".join(p["label"] for p in meta.get("platforms", []))).strip(" ·")
         title_name = self.t_opt("home.title_name", lang, game) or name
         title_line = self.t_opt("home.title", lang, game) or tr(meta.get("tagline"), lang)
         hero_sub = self.t_opt("home.sub", lang, game) or tr(meta.get("card", {}).get("summary"), lang)
-        countdown_note = self.t_opt("home.countdown.note", lang, game) or tr(meta.get("release_time_note"), lang)
 
-        initial = {"days": "--", "hours": "--", "minutes": "--", "seconds": "--"}
-        release_passed = False
-        try:
-            target = datetime.fromisoformat(release_iso.replace("Z", "+00:00"))
-            if target.tzinfo is None:
-                target = target.replace(tzinfo=timezone.utc)
-            total = int((target - datetime.now(timezone.utc)).total_seconds())
-            if total > 0:
-                initial = {
-                    "days": str(total // 86400),
-                    "hours": f"{(total % 86400) // 3600:02d}",
-                    "minutes": f"{(total % 3600) // 60:02d}",
-                    "seconds": f"{total % 60:02d}",
-                }
-            else:
-                release_passed = True
-        except ValueError:
-            pass
-        tiles = "".join(
-            '<div class="countdown-tile">'
-            f'<div class="countdown-num" data-unit="{unit}">{initial[unit]}</div>'
-            f'<div class="countdown-unit">{esc(self.t(f"home.countdown.{unit}", lang, game))}</div>'
-            "</div>"
-            for unit in ("days", "hours", "minutes", "seconds")
-        )
-        tiles_html = "" if release_passed else f'<div class="countdown-tiles">{tiles}</div>'
-        countdown = (
-            '<div class="countdown card" data-countdown>'
-            f'<p class="countdown-label">{esc(self.t("home.countdown.live" if release_passed else "home.countdown.label", lang, game))}</p>'
-            f'<p class="countdown-date">{esc(release_display)}</p>'
-            f'{tiles_html}'
-            f'<p class="countdown-note">{esc(countdown_note)}</p>'
-            "</div>"
-        )
+        crumb = (f'<nav class="nx-crumb" aria-label="Breadcrumb">'
+                 f'<a href="{self.url(lang, None, "hub")}">{esc(self.t("game.breadcrumb.hub", lang, game))}</a>'
+                 f'<span aria-hidden="true">/</span><span aria-current="page">{esc(name)}</span></nav>')
 
-        platform_badges = "".join(
-            f'<span class="badge">{esc(p["label"])}</span>' for p in meta.get("platforms", [])
-        )
-        price_badge = str(meta.get("price_badge") or "F2P")
-
-        # 도구 페이지가 없으면 이 게임의 첫 가이드로, 가이드도 없으면 가이드 목록으로 보냅니다.
-        game_guide_list = self.guides_for(game.slug)
-        if game_guide_list:
-            hero_primary_href, hero_primary_key = self.guide_url(lang, game_guide_list[0]), "home.cta.read_guide"
-        else:
-            hero_primary_href, hero_primary_key = self.static_url(lang, "guides"), "nav.guides"
-        for module, key in (("calculator", "nav.calculator"), ("characters", "nav.characters"),
-                            ("map", "nav.map")):
-            if module in game.modules:
-                hero_primary_href, hero_primary_key = self.url(lang, game, module), key
-                break
-
-        price_value = self.t_opt("home.meta.price_value", lang, game) or ""
-        regions_value = self.t_opt("home.meta.regions_value", lang, game) or ""
-        meta_rows = [
-            ("home.meta.release", release_display),
-            ("home.meta.price", price_value),
-            ("home.meta.regions", regions_value),
-            ("home.meta.developer", f'{meta.get("developer", "")} / {meta.get("publisher", "")}'),
-        ]
-        meta_list = '<ul class="meta-list">' + "".join(
-            f'<li><span class="k">{esc(self.t(k, lang, game))}</span><span class="v">{esc(v)}</span></li>'
-            for k, v in meta_rows if v
-        ) + "</ul>"
-
-        prereg = meta.get("preregistration", {})
-        def milestone_label(target: int) -> str:
-            if lang == "ko":
-                return f"{fmt_int(target // 10000)}만"
-            if lang == "zh-Hant":
-                return f"{fmt_int(target // 10000)}萬"
-            return f"{target / 1_000_000:.0f}M"
-
-        milestones = "".join(
-            f'<li class="{"reached" if m.get("reached") else ""}">{milestone_label(m["target"])}</li>'
-            for m in prereg.get("milestones", [])
-        )
-        prereg_card = ""
-        if prereg:
-            prereg_card = (
-                '<div class="card card-pad" style="margin-top:1rem">'
-                '<div class="prereg-strip" style="margin-top:0;padding-top:0;border-top:0">'
-                f'<span class="prereg-num">{fmt_int(prereg.get("count", 0))}</span>'
-                f'<span class="prereg-label">{esc(self.t("home.prereg.label", lang, game))}</span>'
-                "</div>"
-                f'<p class="small muted" style="margin:.35rem 0 0">{esc(self.t("home.prereg.note", lang, game))}</p>'
-                f'<ul class="milestones" aria-label="{esc(self.t("home.prereg.milestones", lang, game))}">{milestones}</ul>'
-                f'<p class="small" style="color:var(--muted-2);margin:.4rem 0 0">{esc(self.t("home.prereg.rewards_unknown", lang, game))}</p>'
-                "</div>"
-            )
-
-        hero = f"""
-<section class="hero">
-  <div class="wrap hero-grid">
+        strip = f"""
+<section class="nx-strip">
+  <div class="nx-shell nx-strip-inner">
     <div>
-      {self.breadcrumb(lang, game, "home")}
-      <p class="eyebrow">{esc(kicker)}</p>
-      <h1><span class="h1-name">{esc(title_name)}</span><span class="h1-line">{esc(title_line)}</span></h1>
-      <p class="hero-sub">{esc(hero_sub)}</p>
-      <div class="hero-cta">
-        <a class="btn btn--primary" href="{hero_primary_href}">{esc(self.t(hero_primary_key, lang, game))}</a>
-        {'<a class="btn" href="' + self.url(lang, game, "characters") + '">' + esc(self.t("nav.characters", lang, game)) + "</a>" if "characters" in game.modules else ""}
-        {'<a class="btn btn--ghost" href="' + self.url(lang, game, "map") + '">' + esc(self.t("nav.map", lang, game)) + "</a>" if "map" in game.modules else ""}
-      </div>
-      <div class="meta-row" style="margin-top:1.4rem">
-        {platform_badges}
-        <span class="badge live">{esc(price_badge)}</span>
-      </div>
+      {crumb}
+      <p class="nx-eyebrow">{esc(kicker)}</p>
+      <h1><em>{esc(title_name)}</em> {esc(title_line)}</h1>
+      <p class="nx-lede">{esc(hero_sub)}</p>
+      {self._kpi_cells(home, lang)}
     </div>
-    <div>
-      {countdown}
-      {meta_list}
-      {prereg_card}
-    </div>
+    {self._strip_chips(game, lang, released, days)}
   </div>
 </section>
 """
 
-        features = ""
-        feature_cards = [(key, glyph) for key, glyph in (("free", "✦"), ("nogacha", "◈"), ("switch", "⇄"), ("launch", "◎"))
-                         if game.S.has(f"feature.{key}.title") and game.S.has(f"feature.{key}.desc")]
-        if feature_cards:
-            cards = "".join(
-                f"""
-      <article class="card feature-card">
-        <h3><span class="feature-icon" aria-hidden="true">{glyph}</span>{esc(self.t(f"feature.{key}.title", lang, game))}</h3>
-        <p>{esc(self.t(f"feature.{key}.desc", lang, game))}</p>
-      </article>"""
-                for key, glyph in feature_cards
-            )
-            features = f"""
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>{esc(self.t("home.features.title", lang, game))}</h2>
-      <p>{esc(self.t("home.features.sub", lang, game))}</p>
-    </div>
-    <div class="grid grid-4">{cards}
-    </div>
+        renderers = {
+            "overview": self._panel_overview,
+            "checklist": self._panel_checklist,
+            "regions": self._panel_regions,
+            "facts": self._panel_facts,
+            "guides": self._panel_guides,
+            "roster": self._panel_roster,
+            "cities": self._panel_cities,
+        }
+        panels = [panel for panel in home.get("panels", []) if panel.get("type") in renderers]
+        if not panels:
+            panels = [
+                {"id": "facts", "label": {"ko": "출시 정보", "en": "Facts", "zh-Hant": "上市資訊"},
+                 "type": "facts", "title": {"ko": "확인된 사실", "en": "Verified facts", "zh-Hant": "確認事實"}, "sub": ""},
+                {"id": "guides", "label": {"ko": "가이드", "en": "Guides", "zh-Hant": "攻略"},
+                 "type": "guides", "title": {"ko": "가이드", "en": "Guides", "zh-Hant": "攻略"}, "sub": ""},
+            ]
+
+        tabs = "".join(
+            f'<button type="button" role="tab" data-nx-tab="{esc(panel.get("id", ""))}" '
+            f'aria-selected="{"true" if index == 0 else "false"}">{esc(tr(panel.get("label"), lang))}</button>'
+            for index, panel in enumerate(panels)
+        )
+        bodies = []
+        for index, panel in enumerate(panels):
+            hidden = " hidden" if index else ""
+            bodies.append(f'<div class="nx-panel" data-nx-panel="{esc(panel.get("id", ""))}"{hidden}>'
+                          + renderers[panel["type"]](game, lang, panel) + "</div>")
+
+        layout = f"""
+<div class="nx-shell nx-layout">
+  <div class="nx-main">
+    <div class="nx-seg" data-nx-tabs role="tablist" aria-label="{esc(name)}">{tabs}</div>
+    {''.join(bodies)}
   </div>
-</section>
+  {self._rail(game, lang, home, released, days)}
+</div>
 """
-
-        tool_cards = "".join(
-            f"""
-      <a class="card tool-card" href="{self.url(lang, game, module)}">
-        <div class="tool-tag">{esc(self.t(NAV_KEY[module], lang, game))}</div>
-        <h3>{esc(self.t(f"{TOOL_KEY[module]}.title", lang, game))}</h3>
-        <p>{esc(self.t(f"{TOOL_KEY[module]}.desc", lang, game))}</p>
-        <span class="go">{esc(self.t("common.open", lang, game))} →</span>
-      </a>"""
-            for module in MODULES if module in game.modules
-        )
-
-        items = sorted(game.updates.get("items", []), key=lambda i: i.get("published_at", ""), reverse=True)[:6]
-        if items:
-            news_block = '<div class="news-list">' + "".join(self.news_item(item, lang, game) for item in items) + "</div>"
-        else:
-            news_block = f'<p class="muted">{esc(self.t("home.news.empty", lang, game))}</p>'
-
-        game_guides = self.guides_for(game.slug)[:3]
-        gsec = self.guides_section(
-            lang, game_guides, section_id="guides",
-            title_key="home.guides.title", sub_key="home.guides.sub",
-            more_href=self.static_url(lang, "guides"),
-        )
-
-        facts_rows = "".join(
-            f"""
-          <tr>
-            <td>{esc(tr(fact.get("label"), lang))}</td>
-            <td><a class="src-link" href="{esc(fact.get("source_url"))}" rel="noopener nofollow" target="_blank">{esc(fact.get("source_label", "source"))}</a></td>
-            <td class="nowrap mono">{esc(fact.get("verified_at", ""))}</td>
-          </tr>"""
-            for fact in meta.get("facts", [])
-        )
-
-        tool_section = ""
-        if tool_cards:
-            tool_section = f"""
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>{esc(self.t("home.tools.title", lang, game))}</h2>
-      <p>{esc(self.t("home.tools.sub", lang, game))}</p>
-    </div>
-    <div class="grid grid-3">{tool_cards}
-    </div>
-  </div>
-</section>"""
-        news_section = ""
-        if items:
-            news_section = f"""
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>{esc(self.t("home.news.title", lang, game))}</h2>
-      <p>{esc(self.t("home.news.sub", lang, game))}</p>
-    </div>
-    {news_block}
-  </div>
-</section>"""
-
-        return hero + features + tool_section + f"""
-{gsec}
-{news_section}
-
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>{esc(self.t("home.facts.title", lang, game))}</h2>
-      <p>{esc(self.t("home.facts.sub", lang, game))}</p>
-    </div>
-    <div class="table-wrap">
-      <table class="data">
-        <thead>
-          <tr>
-            <th>{esc(self.t("home.facts.col", lang, game))}</th>
-            <th>{esc(self.t("label.source", lang, game))}</th>
-            <th>{esc(self.t("label.verified_at", lang, game))}</th>
-          </tr>
-        </thead>
-        <tbody>{facts_rows}
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-"""
+        return strip + layout
 
     def news_item(self, item: dict, lang: str, game: Game) -> str:
         date = (item.get("published_at") or "")[:10]
@@ -2291,7 +2436,7 @@ class Site:
 
         sources = "".join(
             f'<li><a class="src-link" href="{esc(source["url"])}" rel="noopener nofollow" target="_blank">'
-            f'{esc(source.get("label", source["url"]))}</a>'
+            f'{esc(self.source_label(source.get("label", source["url"]), lang))}</a>'
             f'<span class="small muted mono">{esc(source.get("verified_at", ""))}</span></li>'
             for source in guide.sources
         )
@@ -2618,7 +2763,8 @@ class Site:
             for game, page, title, desc, body, jsonld in pages:
                 scripts = ""
                 if page == "home" and game.status == "active":
-                    scripts = (f'<script>window.__RELEASE__ = {json.dumps({"iso": game.release_iso(), "liveLabel": self.t("home.countdown.live", lang, game)}, ensure_ascii=False)};</script>')
+                    scripts = (f'<script>window.__RELEASE__ = {json.dumps({"iso": game.release_iso(), "liveLabel": self.t("home.countdown.live", lang, game)}, ensure_ascii=False)};</script>'
+                               f'\n<script src="{self.asset_url("/assets/js/hub-tools.js")}?v={self.build_id}" defer></script>')
                 elif page == "characters":
                     scripts = f'<script src="{self.asset_url("/assets/js/characters.js")}?v={self.build_id}" defer></script>'
                 elif page == "calculator":

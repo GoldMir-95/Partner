@@ -158,7 +158,11 @@
     },
     {
       "type": "press",
-      "label": "Take-Two 출시 보도자료",
+      "label": {
+        "ko": "Take-Two 출시 보도자료",
+        "en": "Take-Two launch press release",
+        "zh-Hant": "Take-Two 上市新聞稿"
+      },
       "url": "https://www.take2games.com/ir/news/grand-theft-auto-vi-now-available",
       "verified_at": "2026-12-15"
     }

@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0.0",
+  "notice": "가이드 sources[].label 이 한국어 문자열일 때 영어·번체 페이지에서만 바꿔 쓰는 대조표입니다. ko 페이지는 원문 라벨을 그대로 씁니다. 라벨을 고치면 여기에도 같은 문자열로 추가하세요.",
+  "labels": {
+    "GameMeca 2026-11-10 — 크래프톤 실적·반응": {
+      "en": "GameMeca 2026-11-10 — Krafton earnings and reception",
+      "zh-Hant": "GameMeca 2026-11-10 — Krafton 業績與反應"
+    },
+    "Gamers Together 2026-11-09 — 과금 구조 보도": {
+      "en": "Gamers Together 2026-11-09 — monetisation report",
+      "zh-Hant": "Gamers Together 2026-11-09 — 收費結構報導"
+    },
+    "Gamers Together 2026-11-09 — 캐릭터 정리": {
+      "en": "Gamers Together 2026-11-09 — character rundown",
+      "zh-Hant": "Gamers Together 2026-11-09 — 角色整理"
+    },
+    "IGN India 2026-11-11 — 2027 일정": {
+      "en": "IGN India 2026-11-11 — 2027 schedule",
+      "zh-Hant": "IGN India 2026-11-11 — 2027 時程"
+    },
+    "NEXA 계산기 — 계산식 페이지": {
+      "en": "NEXA calculator — formula page",
+      "zh-Hant": "NEXA 計算器 — 計算式頁面"
+    },
+    "NetEase Q3 2026 실적": {
+      "en": "NetEase Q3 2026 results",
+      "zh-Hant": "NetEase 2026 第三季財報"
+    },
+    "NetEase Q3 2026 실적 — 일정 재확인": {
+      "en": "NetEase Q3 2026 results — schedule recheck",
+      "zh-Hant": "NetEase 2026 第三季財報 — 時程再確認"
+    },
+    "PR TIMES 2026-08-26 — 1,700만·110개국": {
+      "en": "PR TIMES 2026-08-26 — 17M players, 110 countries",
+      "zh-Hant": "PR TIMES 2026-08-26 — 1,700 萬、110 國"
+    },
+    "PR TIMES 2026-08-26 — 2027-01-15 발표": {
+      "en": "PR TIMES 2026-08-26 — 2027-01-15 announcement",
+      "zh-Hant": "PR TIMES 2026-08-26 — 2027-01-15 公布"
+    },
+    "PR TIMES 2026-08-26 — 아난타 일정": {
+      "en": "PR TIMES 2026-08-26 — ANANTA schedule",
+      "zh-Hant": "PR TIMES 2026-08-26 — ANANTA 時程"
+    },
+    "PR TIMES 2026-08-26 — 총샤오 최초 공개": {
+      "en": "PR TIMES 2026-08-26 — Chongxiao revealed",
+      "zh-Hant": "PR TIMES 2026-08-26 — 重霄首次公開"
+    },
+    "PR TIMES 2026-08-26 — 캐릭터·도시 공개": {
+      "en": "PR TIMES 2026-08-26 — characters and city revealed",
+      "zh-Hant": "PR TIMES 2026-08-26 — 角色與城市公開"
+    },
+    "PocketGamer.biz — 사전예약 1,700만 돌파 시점 보도": {
+      "en": "PocketGamer.biz — report on passing 17M pre-registrations",
+      "zh-Hant": "PocketGamer.biz — 事前預約突破 1,700 萬報導"
+    },
+    "PocketGamer.biz — 팰월드 온라인과의 구분": {
+      "en": "PocketGamer.biz — how it differs from Palworld Online",
+      "zh-Hant": "PocketGamer.biz — 與 Palworld Online 的區別"
+    },
+    "Prydwen.gg 실버 팰리스 캐릭터 DB (2026-12-14 갱신)": {
+      "en": "Prydwen.gg Silver Palace character DB (updated 2026-12-14)",
+      "zh-Hant": "Prydwen.gg 《白銀之城》角色資料庫（2026-12-14 更新）"
+    },
+    "SPGG — ガチャ・天井・リセマラ解説 (2026-12-12, 12-14 갱신)": {
+      "en": "SPGG — gacha, pity and reroll guide (2026-12-12, updated 12-14)",
+      "zh-Hant": "SPGG — 轉蛋・保底・首抽解析（2026-12-12，12-14 更新）"
+    },
+    "This Is Game SEA 2026-12-01 — 팰월드 모바일 CBT 보도": {
+      "en": "This Is Game SEA 2026-12-01 — Palworld Mobile CBT report",
+      "zh-Hant": "This Is Game SEA 2026-12-01 — Palworld Mobile CBT 報導"
+    },
+    "VGTimes 2026-08-25 — DED.NET 공개·CBT": {
+      "en": "VGTimes 2026-08-25 — DED.NET reveal and CBT",
+      "zh-Hant": "VGTimes 2026-08-25 — DED.NET 公開與 CBT"
+    },
+    "ZDNet 코리아 2026-12-14 출시 보도": {
+      "en": "ZDNet Korea 2026-12-14 — launch report",
+      "zh-Hant": "ZDNet Korea 2026-12-14 — 上市報導"
+    },
+    "ZDNet 코리아 2026-12-14 출시 보도 — 5성 신시아 2세·146회 상당 재화": {
+      "en": "ZDNet Korea 2026-12-14 — launch report: 5-star Cynthia II and 146 pulls' worth of currency",
+      "zh-Hant": "ZDNet Korea 2026-12-14 — 上市報導：5 星 Cynthia II 與相當於 146 抽的資源"
+    },
+    "ZDNet 코리아 2026-12-14 출시 보도 — 사전예약 3,500만": {
+      "en": "ZDNet Korea 2026-12-14 — launch report: 35M pre-registrations",
+      "zh-Hant": "ZDNet Korea 2026-12-14 — 上市報導：事前預約 3,500 萬"
+    },
+    "anantagame.com — 공식 사이트": {
+      "en": "anantagame.com — official site",
+      "zh-Hant": "anantagame.com — 官方網站"
+    },
+    "anantagame.com — 캐릭터 탭": {
+      "en": "anantagame.com — character tab",
+      "zh-Hant": "anantagame.com — 角色分頁"
+    },
+    "ded.net — 공식 사이트": {
+      "en": "ded.net — official site",
+      "zh-Hant": "ded.net — 官方網站"
+    },
+    "palworldm.com — 공식 사이트": {
+      "en": "palworldm.com — official site",
+      "zh-Hant": "palworldm.com — 官方網站"
+    },
+    "神ゲー攻略 — リセマラ当たりランキング (2026-12-14 갱신)": {
+      "en": "Kamigame — reroll tier ranking (updated 2026-12-14)",
+      "zh-Hant": "神ゲー攻略 — 首抽排行（2026-12-14 更新）"
+    },
+    "공식 공지·뉴스 목록": {
+      "en": "Official notices and news list",
+      "zh-Hant": "官方公告與新聞列表"
+    },
+    "공식 공지·뉴스 목록 (1.0 업데이트·버전 일정)": {
+      "en": "Official notices and news list (1.0 update and version schedule)",
+      "zh-Hant": "官方公告與新聞列表（1.0 更新與版本時程）"
+    },
+    "공식 공지·뉴스 목록 — 1.0 업데이트": {
+      "en": "Official notices and news list — 1.0 update",
+      "zh-Hant": "官方公告與新聞列表 — 1.0 更新"
+    },
+    "공식 사전예약 카운터": {
+      "en": "Official pre-registration counter",
+      "zh-Hant": "官方事前預約計數器"
+    },
+    "공식 영문 출시 FAQ (2026-12-11)": {
+      "en": "Official English launch FAQ (2026-12-11)",
+      "zh-Hant": "官方英文上市 FAQ（2026-12-11）"
+    },
+    "공식 정식 출시 FAQ (2026-12-11)": {
+      "en": "Official launch FAQ (2026-12-11)",
+      "zh-Hant": "官方正式上市 FAQ（2026-12-11）"
+    },
+    "공식 정식 출시 FAQ — 사양·서버·계정·이벤트": {
+      "en": "Official launch FAQ — specs, servers, accounts, events",
+      "zh-Hant": "官方正式上市 FAQ — 配備、伺服器、帳號、活動"
+    },
+    "공식 쿠폰 교환 코드 페이지": {
+      "en": "Official coupon redemption page",
+      "zh-Hant": "官方兌換碼頁面"
+    },
+    "록스타 게임즈 — GTA 6 인물 소개 (제이슨·루시아·주변 인물)": {
+      "en": "Rockstar Games — GTA 6 character pages (Jason, Lucia and the cast)",
+      "zh-Hant": "Rockstar Games — GTA 6 人物介紹（Jason、Lucia 與周邊人物）"
+    },
+    "록스타 게임즈 — Grand Theft Auto VI 공식 페이지": {
+      "en": "Rockstar Games — Grand Theft Auto VI official page",
+      "zh-Hant": "Rockstar Games — Grand Theft Auto VI 官方頁面"
+    },
+    "록스타 게임즈 — Grand Theft Auto VI: Out Now (2026-11-19)": {
+      "en": "Rockstar Games — Grand Theft Auto VI: Out Now (2026-11-19)",
+      "zh-Hant": "Rockstar Games — Grand Theft Auto VI：Out Now（2026-11-19）"
+    },
+    "비즈트리뷴 2026-12-14 출시 보도": {
+      "en": "Biz Tribune 2026-12-14 — launch report",
+      "zh-Hant": "Biz Tribune 2026-12-14 — 上市報導"
+    },
+    "실버 팰리스 공식 사이트 (한국어)": {
+      "en": "Silver Palace official site (Korean)",
+      "zh-Hant": "《白銀之城》官方網站（韓文）"
+    },
+    "실팰지지 SPGG 한국어·영어 이름 대조표": {
+      "en": "SPGG Korean and English name table",
+      "zh-Hant": "SPGG 韓文與英文名稱對照表"
+    },
+    "엑스박스 — Grand Theft Auto VI 게임 페이지": {
+      "en": "Xbox — Grand Theft Auto VI game page",
+      "zh-Hant": "Xbox — Grand Theft Auto VI 遊戲頁面"
+    },
+    "영문 위키백과 — Grand Theft Auto VI (2026-12-10 갱신)": {
+      "en": "English Wikipedia — Grand Theft Auto VI (updated 2026-12-10)",
+      "zh-Hant": "英文維基百科 — Grand Theft Auto VI（2026-12-10 更新）"
+    },
+    "코타쿠 — GTA 6 온라인 모드 보도 (2026-12-09, 익명 소식통)": {
+      "en": "Kotaku — GTA 6 online mode report (2026-12-09, anonymous sources)",
+      "zh-Hant": "Kotaku — GTA 6 線上模式報導（2026-12-09，匿名消息人士）"
+    },
+    "테이크투 인터랙티브 — 예약 판매 보도자료 (2026-06-24)": {
+      "en": "Take-Two Interactive — pre-order press release (2026-06-24)",
+      "zh-Hant": "Take-Two Interactive — 預購新聞稿（2026-06-24）"
+    },
+    "테이크투 인터랙티브 — 출시 보도자료 (2026-11-19)": {
+      "en": "Take-Two Interactive — launch press release (2026-11-19)",
+      "zh-Hant": "Take-Two Interactive — 上市新聞稿（2026-11-19）"
+    },
+    "플레이스테이션 — Grand Theft Auto VI 게임 페이지": {
+      "en": "PlayStation — Grand Theft Auto VI game page",
+      "zh-Hant": "PlayStation — Grand Theft Auto VI 遊戲頁面"
+    }
+  }
+}

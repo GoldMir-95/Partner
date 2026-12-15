@@ -591,6 +591,27 @@
   .db-more:hover, .db-more:focus-visible { color: var(--gold-2); border-color: var(--gold-line); background: var(--gold-soft); opacity: 1; }
   .db-card:hover .db-more, .db-card:focus-within .db-more { opacity: 1; }
   @media (hover: none) { .db-more { opacity: 1; } }
+
+  /* 카드 위 파티 추가 버튼 — 카드 클릭(상세 보기)과 역할을 나눕니다. */
+  .db-add {
+    position: absolute; top: 8px; right: 8px; z-index: 3;
+    display: inline-flex; align-items: center; gap: 4px;
+    height: 24px; min-width: 24px; padding: 0 8px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--line-2);
+    background: color-mix(in srgb, var(--surface-2) 92%, transparent);
+    color: var(--text-2); font-family: inherit; font-size: 10.5px; font-weight: 800; line-height: 1;
+    transition: color .14s ease, border-color .14s ease, background .14s ease;
+  }
+  .db-add .icon { width: 11px; height: 11px; }
+  .db-add:hover, .db-add:focus-visible { color: var(--gold-2); border-color: var(--gold-line); background: var(--gold-soft); }
+  .db-add.is-in { color: var(--gold-2); border-color: var(--gold-line); background: var(--gold-soft); }
+  .db-card .db-hint {
+    position: absolute; left: 11px; bottom: 7px; z-index: 2;
+    font-size: 9.5px; font-weight: 700; letter-spacing: .04em; color: var(--text-3); opacity: 0;
+    transition: opacity .14s ease;
+  }
+  .db-card:hover .db-hint, .db-card:focus-visible .db-hint { opacity: 1; }
+  .db-card { padding-bottom: 20px; }
   .db-card.is-in .db-portrait::after {
     content: ""; position: absolute; inset: -3px; border-radius: 50%;
     border: 1px solid var(--gold); box-shadow: 0 0 16px -6px var(--gold);
@@ -678,6 +699,30 @@
   .squad-attr-bar { flex: 1; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, .07); overflow: hidden; }
   .squad-attr-bar span { display: block; height: 100%; border-radius: 999px; background: var(--attr-color, var(--gold)); }
   .squad-attr-row .cnt { font-family: var(--mono); font-size: 10.5px; color: var(--text-3); }
+  .squad-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .squad-presets .btn { flex: 1 1 auto; justify-content: center; }
+
+  /* 캐릭터 상세 — 역할 팁 · 속성 메모 · 추천 대체 */
+  .char-blocks { display: grid; gap: 9px; margin-top: 14px; }
+  .char-block { padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--panel-2); }
+  .char-block h4 { margin: 0 0 5px; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+  .char-block p { margin: 0; font-size: 12px; line-height: 1.7; color: var(--text-2); }
+  .char-block .src { display: block; margin-top: 5px; font-size: 10.5px; color: var(--text-3); }
+  .char-block .src a { color: var(--gold); }
+  .char-fill { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .char-fill span {
+    display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--line); background: rgba(255, 255, 255, .03); font-size: 10.5px; font-weight: 700; color: var(--text-3);
+  }
+  .char-fill span.on { color: var(--gold-2); border-color: var(--gold-line); background: var(--gold-soft); }
+  .char-alt { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .char-alt button {
+    display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px 3px 3px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--text-2);
+    font-family: inherit; font-size: 11px; font-weight: 650; cursor: pointer;
+  }
+  .char-alt button:hover { color: var(--gold-2); border-color: var(--gold-line); }
+  .char-alt img { width: 20px; height: 20px; border-radius: 50%; display: block; }
 
   /* 자물쇠 · 메모 */
   .tumbler-row { display: flex; justify-content: flex-start; gap: 10px; margin: 4px 0 14px; }
@@ -787,7 +832,7 @@
   .reset-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--text-2); }
   .reset-row strong { font-size: 20px; font-weight: 800; color: var(--gold-2); }
 </style>
-<link rel="stylesheet" href="/assets/css/nexa-chrome.css?v=ff0f5714da">
+<link rel="stylesheet" href="/assets/css/nexa-chrome.css?v=e3a5f39b6f">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"실버 팰리스 공략 허브","url":"https://goldmir-95.github.io/silver-palace/","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ko","description":"실버 팰리스 1.0 캐릭터 20명 도감, 4인 파티 빌더, 7속성 상성, 탐정 추리 도구, 임무 검색, 쿠폰·활력·천장 계산을 한 페이지에 모은 공략 허브","isPartOf":{"@type":"WebSite","name":"NEXA","url":"https://goldmir-95.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NEXA","item":"https://goldmir-95.github.io/"},{"@type":"ListItem","position":2,"name":"실버 팰리스 공략","item":"https://goldmir-95.github.io/silver-palace/"}]},{"@type":"ItemList","name":"실버 팰리스 공략 가이드","itemListElement":[{"@type":"ListItem","position":1,"name":"실버 팰리스 세계관·탐정 추리·전투 시스템 총정리","url":"https://goldmir-95.github.io/ko/guides/silver-palace-world-detective-combat/"},{"@type":"ListItem","position":2,"name":"실버 팰리스 출시 현황·지원 플랫폼·설치 준비 체크리스트","url":"https://goldmir-95.github.io/ko/guides/silver-palace-launch-platform-checklist/"},{"@type":"ListItem","position":3,"name":"실버 팰리스 속성·파티 편성·활력·천장 기초 가이드","url":"https://goldmir-95.github.io/ko/guides/silver-palace-team-attributes-stamina/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"실버 팰리스 쿠폰 SILVERPALACE1214는 언제까지 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 12월 21일 23:59(UTC+8), 한국 시간으로 12월 22일 00:59까지입니다. 캐릭터당 1회만 입력할 수 있고, 보상은 게임 우편함에서 30일 안에 받아야 합니다."}},{"@type":"Question","name":"실버 팰리스 활력은 최대 얼마이고 얼마나 걸려 차나요?","acceptedAnswer":{"@type":"Answer","text":"활력 상한은 240이고 6분당 1씩 회복되어 0에서 가득까지 24시간 걸립니다. 도시 탐험에 쓰는 자유 시간은 별도 게이지로 상한 300입니다."}},{"@type":"Question","name":"실버 팰리스 무료 캐릭터는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"탐정이 기본 지급 5성이고, 4성 코델리아는 사전예약 달성 보상, 5성 신시아 2세는 14일 추론 출석으로 무료로 들어옵니다."}},{"@type":"Question","name":"실버 팰리스 뽑기 천장은 몇 회인가요?","acceptedAnswer":{"@type":"Answer","text":"한정 캐릭터 공연은 100회, 상설 공연과 한정 모티브 공연은 80회, 초보자 공연은 50회입니다. 뽑기 1회에 리액터 결정 160개가 들고, 한정 캐릭터 누적 횟수는 다음 한정 캐릭터 공연으로 이월됩니다."}}]}]}</script>
 </head>
 <body>
@@ -1033,7 +1078,7 @@
             <p class="db-note">
               등급·속성·역할은 1.0 공개 정보와 커뮤니티 DB(Prydwen·silpal.gg)의 표기를 대조해 적었습니다.
               초상화·전신 일러스트는 <a href="https://silverpalace.elementagames.com/ko-kr/roles" target="_blank" rel="noopener noreferrer">실버 팰리스 공식 캐릭터 소개</a>의 이미지를 내려받아 씁니다.
-              카드를 누르면 오른쪽(모바일은 아래) 4인 파티에 들어가고, 다시 누르면 뻐집니다. 카드 오른쪽 위 ⓘ를 누르면 전신 일러스트와 획득처를 볼 수 있습니다.
+              카드를 누르면 전신 일러스트·획득처·역할 팁이 담긴 상세 보기가 열립니다. 카드 오른쪽 위 <b>+</b> 를 누르면 파티에 들어가고, 다시 누르면 빠집니다.
             </p>
           </div>
       </section>
@@ -1378,12 +1423,16 @@
           <span class="pill pill--emerald" id="squad-synergy-badge">0인 편성</span>
         </div>
         <div id="squad-slots" class="squad-slots"></div>
+        <div class="squad-presets">
+          <button type="button" class="btn btn--quiet btn--sm" onclick="applySquadPreset('balanced')">역할 균형 예시</button>
+          <button type="button" class="btn btn--quiet btn--sm" onclick="applySquadPreset('free')">무료만</button>
+        </div>
         <div id="squad-attr" class="squad-attr"></div>
         <div class="btn-row" style="margin-top:12px">
           <button type="button" class="btn btn--quiet btn--sm" onclick="clearSquad()">편성 비우기</button>
           <button type="button" class="btn btn--quiet btn--sm" onclick="copySquad()">목록 복사</button>
         </div>
-        <p class="card-note">같은 속성 수를 세어 공명 편성에 참고하세요. 편성은 이 브라우저에 저장됩니다.</p>
+        <p class="card-note">같은 속성 수를 세어 공명 편성에 참고하세요. 편성은 이 브라우저에 저장됩니다. 예시 버튼은 공식 추천이 아니라 역할 4칸을 채운 참고용입니다.</p>
       </section>
 
       <section class="card">
@@ -1559,8 +1608,223 @@ function toChoseong(s) {
 }
 function isChoseongQuery(s) { const c = compactText(s); return c.length > 0 && /^[ㄱ-ㅎ]+$/.test(c); }
 
-/* 공개 임무 시트 — 직접 확인한 임무만 status: "published" 로 넣습니다. 지금은 공개 0건입니다. */
-let sheetRows = [];
+/* 공개 임무 시트 — 직접 확인한 임무만 status: "published" 로 넣습니다.
+   2026-12-15에 1.0 공략 사이트 두 곳(퀘스트 정리·보스 가이드)과 런칭 가이드에서
+   단계·비밀번호·선택지까지 교차 확인한 항목만 올렸습니다. */
+let sheetRows = [
+  {
+    slug: "constabulary-safe",
+    status: "published",
+    category: "자물쇠",
+    title: "강당 금고 비밀번호 — 1209",
+    aliases: ["금고", "비밀번호", "콘스터블러리", "경찰서", "강당", "safe", "1209", "constabulary"],
+    next_action: "증거실 금고 옆 기록관 메모를 읽고 1209를 입력합니다. 메모의 힌트는 '기록 보관소가 세워진 해'입니다.",
+    location_or_requirement: "리버 콘스터블러리(도시 남쪽) · Act II Scene II «Constabulary» · 1층 동쪽 창문으로 잠입",
+    steps: [
+      "도시 남쪽 리버 콘스터블러리로 이동해 로린과 대화합니다. 곧 렉스가 도착하고 로린이 1층 동쪽의 새는 창문을 알려 줍니다.",
+      "애슐리와 잠입 계획을 짜고 그 창문으로 올라갑니다.",
+      "증거 보관 위치를 찾아 증거실을 조사합니다.",
+      "기록관 메모에서 연도를 확인해 금고에 1209를 입력합니다.",
+      "왼팔과 사진을 챙겨 증거실을 나섭니다. 정문이 막혀 있으니 뒷문을 씁니다.",
+      "밖에서 애슐리와 만나 렉스와 싸웁니다. 컷신 뒤 레드 로즈가 등장합니다."
+    ],
+    game_version: "1.0",
+    verified_at: "2026-12-15",
+    source_url: "https://www.silverpalacebuild.com/quests",
+    tip: "금고 코드는 화면에 숫자로 표시되지 않습니다. 메모를 읽지 않고 코드를 먼저 넣으면 진행이 막힙니다.",
+    likes: 0
+  },
+  {
+    slug: "the-peak-airship",
+    status: "published",
+    category: "자물쇠",
+    title: "The Peak — 에버모어 비행선 (프롤로그)",
+    aliases: ["프롤로그", "비행선", "에버모어", "튜토리얼", "샹들리에", "the peak", "airship"],
+    next_action: "샹들리에 리빌러 빛을 비춰 회로를 따라가고, 다시 연결된 원자로를 해제합니다.",
+    location_or_requirement: "프롤로그 · 에버모어 비행선 · 3년 전 연회",
+    steps: [
+      "연회장에서 동료와 계획을 짜고 환풍구를 기어 부스로 들어갑니다. 여기서 금속을 움직이는 실버-키네시스를 배웁니다.",
+      "신호가 가리키는 지점을 조사합니다. 강조된 물체를 조사할 때마다 좌상단 단서 카운터가 채워집니다.",
+      "덕트로 비행선 밖으로 나갔다가 창문으로 다시 들어옵니다.",
+      "샹들리에에 리빌러 빛을 비추고 빛나는 회로를 끝까지 따라가면 다시 연결된 원자로가 나옵니다. 해제하면 사보타주가 멈춥니다.",
+      "시상식에 참석합니다. 여왕 아고리아가 실버 훈장과 건틀릿을 주고, 직후 퓨리스트 습격 보스전이 이어집니다."
+    ],
+    game_version: "1.0",
+    verified_at: "2026-12-15",
+    source_url: "https://www.silverpalacebuild.com/quests",
+    tip: "튜토리얼 보스는 패링·스턴·처형 루프를 익히는 구간입니다. 게이지가 일반 보스의 절반이라 한 번 익히면 빨리 끝납니다.",
+    likes: 0
+  },
+  {
+    slug: "case-file-clues",
+    status: "published",
+    category: "단서",
+    title: "Case File — 마인드 팰리스 단서 5종",
+    aliases: ["케이스 파일", "마인드 팰리스", "단서", "현장 조사", "case file", "mind palace"],
+    next_action: "마인드 팰리스에서 사건 파일을 열고 현장 조사 0/3을 채운 뒤, 도움 요청 소리를 따라갑니다.",
+    location_or_requirement: "Act I Scene II · 마인드 팰리스 → 탐정 사무소",
+    steps: [
+      "마인드 팰리스에서 사건 파일을 조사하고 범죄 현장을 조사합니다(0/3).",
+      "단서는 녹은 철, 원자로 파편, 몰려 있던 시신, 총알과 맞는 3mm 자국, 재입니다.",
+      "로린이 임무에는 두 사람이 필요하다고 알려 줍니다. 조수를 구해야 합니다.",
+      "도움을 요청하는 소리를 따라가면 갱단 싸움이 나오고 전술 강습을 배웁니다.",
+      "S.T.A.T.S에 다녀온 뒤 3년 비어 있던 탐정 사무소로 돌아가 위층에서 쉽니다.",
+      "뒤섞인 악몽에서 탈출합니다. 짧은 미로 끝에 전투가 하나 있습니다."
+    ],
+    game_version: "1.0",
+    verified_at: "2026-12-15",
+    source_url: "https://www.silverpalacebuild.com/quests",
+    tip: "현장 조사는 강조 표시만 따라가면 카운터가 채워집니다. 단서를 다 모으기 전에 다음 구역으로 넘어가면 다시 돌아와야 합니다.",
+    likes: 0
+  },
+  {
+    slug: "assistant-red-rose",
+    status: "published",
+    category: "단서",
+    title: "Assistant — 지원자 3인과 레드 로즈 변장",
+    aliases: ["조수", "지원자", "레드 로즈", "변장", "증거판", "assistant", "evidence board"],
+    next_action: "서기 지원자에게서 증거 3개(총기·어깨장식·날카로운 은닉 무기)를 모아 레드 로즈의 변장을 벗깁니다.",
+    location_or_requirement: "Act I Scene III · 탐정 사무소 → 보이스파이프 카페",
+    steps: [
+      "사무소를 맡게 된 메이드 알프('미스 메이드 49')를 찾습니다.",
+      "두 번째 지원자인 서기에게서 증거를 모읍니다. 총기, 어깨장식, 날카로운 은닉 무기 세 가지입니다.",
+      "로린과의 대화는 선택입니다. 세 번째 지원자 애슐리가 1층에서 기다립니다.",
+      "보이스파이프 카페에 앉아 애슐리가 설명하는 '은 도난 사건'을 듣습니다.",
+      "카페를 나와 사무소로 돌아간 뒤(알프가 짠 차가 나옵니다) 위층 서재의 증거판을 씁니다.",
+      "은 도난 사건을 추론합니다. 시작점 세 개를 단서에 연결한 뒤 가설을 고릅니다."
+    ],
+    game_version: "1.0",
+    verified_at: "2026-12-15",
+    source_url: "https://www.silverpalacebuild.com/quests",
+    tip: "가설은 셋입니다 — 주인이 거짓말했다 / 열쇠가 복제됐다 / 은이 액체였다. 시작점을 먼저 다 이은 뒤에 골라야 합니다.",
+    likes: 0
+  },
+  {
+    slug: "the-dead-scene",
+    status: "published",
+    category: "단서",
+    title: "The Dead — 비 오는 골목 현장 조사",
+    aliases: ["그림 사망", "골목", "현장 조사", "하이힐", "the dead"],
+    next_action: "17:00까지 기다린 뒤 로비 소파에서 대기하고, 골목 현장의 조사 지점 8곳을 채웁니다.",
+    location_or_requirement: "Act II Scene I · 실베르니아 어두운 골목 · 17:00 이후",
+    steps: [
+      "17:00까지 기다린 뒤 로비 소파에서 기다립니다.",
+      "애슐리가 늦게 도착해 그림의 사망을 알립니다. 정식 고용되고 알프가 기사단 차량을 줍니다.",
+      "현장으로 가서 목격자를 찾습니다.",
+      "바퀴 자국, 탄 시신, 진흙 같은 물질, 모자, 탄 카메라, 두 종류의 발자국, 리빌러 빛에서만 보이는 실베리움 원자로 잔여물을 조사합니다.",
+      "거리 불량배를 쫓아가 제압합니다.",
+      "하이힐을 찾은 뒤 증거판을 씁니다."
+    ],
+    game_version: "1.0",
+    verified_at: "2026-12-15",
+    source_url: "https://www.silverpalacebuild.com/quests",
+    tip: "원자로 잔여물은 리빌러 없이는 보이지 않습니다. 조사 지점이 남아 있는데 진행이 안 되면 리빌러로 다시 훑어보세요.",
+    likes: 0
+  },
+  {
+    slug: "all-becomes-clear",
+    status: "published",
+    category: "단서",
+    title: "All Becomes Clear — 그림의 위장 사망 추론",
+    aliases: ["퍼소", "파이르소", "노트북", "위장 사망", "추론", "all becomes clear"],
+    next_action: "마인드 팰리스에서 '다른 사람들이 당신의 죽음을 믿게 하려고'를 고르고, 사무소 책상의 노트북을 확인합니다.",
+    location_or_requirement: "Act II Scene III · 코너 클리닉 → S.T.A.T.S → 탐정 사무소",
+    steps: [
+      "데이페어 웨이와 사우스 처치 쿼터 교차로의 코너 클리닉으로 갑니다. 퍼소가 사라진 화물을 먼저 찾아오라고 합니다.",
+      "교차로에서 갱단에게 화물 위치를 묻고 갱 조직원을 쫓아가 싸웁니다.",
+      "화물을 클리닉으로 가져다 주면 부검 결과를 받습니다. 30대 남성, 왼팔 골절 수술 핀, 사후 화상, 점성 물질.",
+      "클리닉을 나서면 픽시가 그림이 증거를 숨겼다고 알려 줍니다. S.T.A.T.S의 실험대에서 색 반응 시험을 하면 방화 처리제가 나옵니다.",
+      "마인드 팰리스에서 하이힐을 조사하고 골목으로 들어가 와인병을 조사합니다. 시신은 대체물입니다.",
+      "추론에서 '다른 사람들이 당신의 죽음을 믿게 하려고'를 고르고 죄를 단정하지 않습니다. 신발 크기는 160cm 조금 안 되는 인물.",
+      "형광등과 보관함을 조사한 뒤, '가장 위험한 곳'인 사무소 책상에서 그림의 노트북을 찾아 알프와 대화해 사건을 마칩니다."
+    ],
+    game_version: "1.0",
+    verified_at: "2026-12-15",
+    source_url: "https://www.silverpalacebuild.com/quests",
+    tip: "추론 선택지에서 죄를 단정하는 쪽을 고르면 사건 결론이 달라집니다. 노트북은 사무소를 나가기 전에 책상 위에서 확인해야 합니다.",
+    likes: 0
+  },
+  {
+    slug: "resurrection-mystery",
+    status: "published",
+    category: "단서",
+    title: "부활 미스터리 — 다중 엔딩과 재추론",
+    aliases: ["부활", "묘지", "미스터리", "다중 엔딩", "재추론", "resurrection"],
+    next_action: "단서를 모두 모은 뒤 증거판에서 하나의 가설로 엮습니다. 잘못된 판정이면 재추론으로 다시 시작합니다.",
+    location_or_requirement: "리버사이드 묘지 거리 · 다중 엔딩 추리 · 1,000 EXP·600 원자로 결정 보상",
+    steps: [
+      "증거판을 열기 전에 단서를 전부 모읍니다. 진엔딩은 단서를 하나의 논리로 엮어야 열립니다.",
+      "어떤 엔딩이든 사건 자체는 완료됩니다. 잘못된 엔딩이면 재추론을 눌러 판을 다시 짭니다.",
+      "진엔딩에서 실버 업적 '진실은 밝혀진다'를 받습니다."
+    ],
+    game_version: "1.0",
+    verified_at: "2026-12-15",
+    source_url: "https://www.silverpalacebuild.com/quests",
+    tip: "재추론은 첫 사용이 무료입니다. 단서를 다 모으지 않고 판을 열면 진엔딩이 막힙니다.",
+    likes: 0
+  },
+  {
+    slug: "boss-vita-et-mors",
+    status: "published",
+    category: "전투",
+    title: "Vita et Mors — 프롤로그 보스",
+    aliases: ["비타 에트 모르스", "프롤로그 보스", "패링", "보스", "vita et mors"],
+    next_action: "보스가 노랗게 번쩍일 때 L1로 패링하고, 붉은 예고는 X 회피로 흘립니다. R1 궁극기는 안내가 뜰 때 씁니다.",
+    location_or_requirement: "프롤로그 · 에버모어 비행선 · 두 개의 형체가 하나의 보스 바를 공유",
+    steps: [
+      "기본 공격은 □, 스킬은 △입니다. 두 버튼을 함께 누르는 대체 공격도 있습니다.",
+      "공명이 차면 방향키로 형제를 바꿔 이어 붙입니다.",
+      "패링은 L1, 회피는 X입니다. 스태미나가 한정이라 연타하지 말고 노란 번쩍임에 맞춰 누릅니다.",
+      "안내가 뜨면 ○로 마무리 공격을 넣고, 마지막 컷신까지 밀어붙이면 종료됩니다."
+    ],
+    game_version: "1.0",
+    verified_at: "2026-12-15",
+    source_url: "https://www.pushsquare.com/guides/silver-palace-guide",
+    tip: "이 보스의 스턴 게이지는 4,000으로 일반 보스(8,000)의 절반입니다. 패링만 익혀도 7회 경직으로 처형이 열립니다.",
+    likes: 0
+  },
+  {
+    slug: "boss-rex",
+    status: "published",
+    category: "전투",
+    title: "렉스(Rex) — 콘스터블러리 보스",
+    aliases: ["렉스", "rex", "경찰서 보스", "보스", "전격"],
+    next_action: "전격(Fulmen) 딜러를 빼고 들어가세요. 렉스는 전격 저항 40%라 같은 파티로는 딜이 60%만 들어갑니다.",
+    location_or_requirement: "Act II Scene II 종료 후 · 리버 콘스터블러리 마당 · 1대1",
+    steps: [
+      "돌진을 유도해 흘리고 회복 창에 반격합니다. 조급하게 붙으면 반격만 맞습니다.",
+      "패링(노랑)과 회피(빨강)를 나눠 쓰고, 파란 예고는 방해로 끊습니다.",
+      "스턴 게이지 8,000을 14번 경직으로 깨면 처형이 열립니다.",
+      "전격 비중이 높은 파티라면 다른 속성 딜러로 바꿔 오는 편이 빠릅니다."
+    ],
+    game_version: "1.0",
+    verified_at: "2026-12-15",
+    source_url: "https://silverpalacegame.wiki/guides/boss-guide-silver-palace/",
+    tip: "저항·게이지 수치는 커뮤니티 DB(CBT2 관측) 기준입니다. 1.0에서 달라졌다면 제보해 주세요.",
+    likes: 0
+  },
+  {
+    slug: "boss-resist-stun-table",
+    status: "published",
+    category: "전투",
+    title: "보스 저항·스턴 게이지 한눈에",
+    aliases: ["저항", "스턴", "게이지", "보스 표", "resist", "stun"],
+    next_action: "모든 적은 7속성에 10% 저항 바닥이 있고, 보스는 한 속성만 40%까지 올라갑니다. 40%면 그 속성 딜은 60%만 들어갑니다.",
+    location_or_requirement: "전 보스 공통 규칙 · 커뮤니티 DB 44종 적 데이터(CBT2 관측)",
+    steps: [
+      "일반 보스: 스턴 8,000 / 경직당 600 / 14회",
+      "Vita et Mors: 스턴 4,000 / 경직당 600 / 7회",
+      "정예: 3,400 / 320 / 11회 (Savage Enforcer는 1회)",
+      "저항 40% 보스: 신데렐라(Ignis) · 렉스(Fulmen) · 무법 3인방(Fulmen) · 매니저&슈퍼바이저(Fulmen) · 메달리온 나이트(Alba) · 레드백 스파이더(Radiatio) · 쿼터백(Ignis) · 블러드위퍼 벌처(Glacies) · 소울리스 로드(Alba) · Vita et Mors(Alba)",
+      "긴 보스전에는 생존 역할(퍼소·그라티아)을 넣고, 교대마다 촉매가 발동하도록 4명 모두 장비를 갖춥니다."
+    ],
+    game_version: "1.0",
+    verified_at: "2026-12-15",
+    source_url: "https://silverpalacegame.wiki/guides/boss-guide-silver-palace/",
+    tip: "수치는 CBT2 클라이언트 스냅숏에서 관측된 값입니다. 1.0에서 조정되면 이 항목부터 고칩니다.",
+    likes: 0
+  }
+];
 
 let currentTab = "search";
 let currentQuery = "";
@@ -1583,6 +1847,27 @@ const ATTR_INFO = {
 };
 
 const ROLE_LABEL = { dealer: "딜러", breaker: "제압", support: "서포터", sustain: "생존" };
+
+/* 역할별 운영 팁 — 1.0 공개 자료와 커뮤니티 정리(실버 팰리스 위키·CBT2 관측)에서 확인한 내용만 적었습니다. */
+const ROLE_TIP = {
+  dealer: "파티 피해의 대부분을 맡는 자리입니다. 격파가 스턴을 쌓아 만든 그로기·처형 타이밍에 딜을 몰아넣는 식으로 운영합니다.",
+  breaker: "스턴 게이지를 쌓아 그로기와 처형 타이밍을 만듭니다. 보스 게이지는 8,000이고 한 번 경직에 600씩 줄어 14회면 깨집니다.",
+  support: "공격력·피해 증폭 버프를 걸고 적을 모읍니다. 파티 피해를 곱으로 올리는 자리라 딜러 다음으로 먼저 챙기는 편이 좋습니다.",
+  sustain: "보호막과 회복으로 파티가 버티게 합니다. 보스전은 분 단위로 길어져 이 자리가 비면 체감이 큽니다."
+};
+const ATTR_NOTE = "속성은 적 저항을 피하고 어떤 공명을 노릴지 정하는 데 씁니다. 모든 적은 7속성에 10% 저항 바닥이 깔리고, 보스는 한 속성만 40%까지 올라갑니다. 서로 다른 속성을 섞어 반응을 터뜨리는 시스템은 없습니다.";
+const ATTR_SOURCE = "https://silverpalacegame.wiki/guides/boss-guide-silver-palace/";
+const ROLE_ORDER = ["dealer", "breaker", "support", "sustain"];
+
+/* 정식 표기와 커뮤니티 표기가 갈리는 캐릭터 메모 (1.0 기준). */
+const ROSTER_AKA = {
+  detective: "Hugin(남) · Munin(여) — 고른 성별에 따라 이름이 달라집니다",
+  cinderella: "Ashley — 'Cinderella'는 공연에서 쓰는 이름입니다",
+  morgane: "Morgane / 모르간",
+  firtho: "Firtho / 피르소 / 퍼소",
+  skink: "Skink / 스킹크",
+  kaboom: "Captain Kaboom / 캡틴 카붐"
+};
 
 // 1.0 기준 20명. 등급·속성·전투 역할은 공개 정보와 커뮤니티 DB(Prydwen·silpal.gg) 표기를 대조했습니다.
 // obtain: free(무료·기본 지급) / banner(공연 뽑기) / soon(예정)
@@ -1768,7 +2053,7 @@ function renderSearchWorkspace() {
   const isSearching = currentQuery.trim().length > 0 || currentFilter !== "all";
   document.getElementById("result-summary").textContent = isSearching
     ? "검색 결과 " + results.length + "건"
-    : "공개된 초반 임무 " + results.length + "건";
+    : "공개된 1.0 공략 " + results.length + "건";
   document.getElementById("reset-filter-btn").hidden = !isSearching;
 
   const listEl = document.getElementById("mission-list");
@@ -1959,9 +2244,10 @@ function artUrl(c) { return "/assets/img/silver-palace/art/" + c.id + ".webp"; }
 function attrGlyph(k) { return '<svg class="glyph" aria-hidden="true"><use href="#el-' + k + '"></use></svg>'; }
 function roleGlyph(r) { return '<svg class="glyph" aria-hidden="true"><use href="#role-' + r + '"></use></svg>'; }
 function dbCardKey(event, name) {
+  if (event.target !== event.currentTarget) return;
   if (event.key === "Enter" || event.key === " " || event.key === "Spacebar") {
     event.preventDefault();
-    toggleSquadMember(name);
+    openCharModal(name);
   }
 }
 
@@ -2031,12 +2317,16 @@ function renderRoster() {
     const inSquad = selectedSquad.indexOf(c.name) >= 0;
     const obtainCls = c.obtain === "free" ? " db-tag--free" : (c.obtain === "soon" ? " db-tag--soon" : "");
     return '<div class="db-card r' + c.rarity + (inSquad ? " is-in" : "") + '"' +
-      ' role="button" tabindex="0" aria-pressed="' + (inSquad ? "true" : "false") + '"' +
+      ' role="button" tabindex="0" aria-haspopup="dialog"' +
       ' style="--attr-color:' + a.color + '" data-attr="' + c.attr + '" data-role="' + c.role + '"' +
-      ' data-rarity="' + c.rarity + '" title="' + escAttr(c.obtainDetail) + '"' +
-      ' onclick="toggleSquadMember(\'' + escAttr(c.name) + '\')" onkeydown="dbCardKey(event,\'' + escAttr(c.name) + '\')">' +
-      '<button type="button" class="db-more" aria-label="' + escAttr(c.name) + ' 상세 보기" onclick="event.stopPropagation(); openCharModal(\'' + escAttr(c.name) + '\')">' +
-        '<svg class="icon icon--sm" aria-hidden="true"><use href="#i-info"></use></svg>' +
+      ' data-rarity="' + c.rarity + '" title="' + escAttr(c.name) + ' 상세 보기"' +
+      ' onclick="openCharModal(\'' + escAttr(c.name) + '\')" onkeydown="dbCardKey(event,\'' + escAttr(c.name) + '\')">' +
+      '<button type="button" class="db-add' + (inSquad ? " is-in" : "") + '" aria-pressed="' + (inSquad ? "true" : "false") + '"' +
+        ' aria-label="' + escAttr(c.name) + (inSquad ? ' 파티에서 빼기' : ' 파티에 추가') + '"' +
+        ' title="' + (inSquad ? '파티에서 빼기' : '파티에 추가') + '"' +
+        ' onclick="event.stopPropagation(); toggleSquadMember(\'' + escAttr(c.name) + '\')">' +
+        '<svg class="icon" aria-hidden="true"><use href="#' + (inSquad ? 'i-check' : 'i-plus') + '"></use></svg>' +
+        '<span aria-hidden="true">' + (inSquad ? '편성됨' : '파티') + '</span>' +
       '</button>' +
       '<span class="db-card-top">' +
         '<span class="db-portrait">' +
@@ -2053,6 +2343,7 @@ function renderRoster() {
         '<span class="db-tag' + obtainCls + '">' + escAttr(c.obtainLabel) + '</span>' +
       '</span>' +
       '<span class="db-card-meta"><b>' + escAttr(c.job) + '</b> · ' + escAttr(c.sub) + '</span>' +
+      '<span class="db-hint" aria-hidden="true">상세 보기 →</span>' +
       '</div>';
   }).join("");
 }
@@ -2122,6 +2413,28 @@ function clearSquad() {
   localStorage.setItem("sp_squad", JSON.stringify(selectedSquad));
   renderSquad();
   showToast("파티 편성을 비웠습니다.");
+}
+
+/* 역할 4칸을 채운 참고용 편성 — 무료 캐릭터를 먼저 쓰고, 빈 역할은 목록 순서로 채웁니다.
+   공식 추천 편성이 아닙니다. */
+function applySquadPreset(kind) {
+  let names = [];
+  if (kind === "free") {
+    names = ROSTER.filter(r => r.obtain === "free").map(r => r.name);
+  } else {
+    ROLE_ORDER.forEach(role => {
+      const pool = ROSTER.filter(r => r.role === role);
+      const pick = pool.find(r => r.obtain === "free") || pool[0];
+      if (pick && names.indexOf(pick.name) < 0 && names.length < 4) names.push(pick.name);
+    });
+  }
+  if (!names.length) { showToast("채울 캐릭터를 찾지 못했습니다."); return; }
+  selectedSquad = names.slice(0, 4);
+  localStorage.setItem("sp_squad", JSON.stringify(selectedSquad));
+  renderSquad();
+  showToast(kind === "free"
+    ? "무료 캐릭터 " + selectedSquad.length + "명으로 채웠습니다."
+    : "역할 균형 예시 " + selectedSquad.length + "명을 채웠습니다. 공식 추천이 아닙니다.");
 }
 
 function copySquad() {
@@ -2230,6 +2543,35 @@ function renderCharModal() {
   const inSquad = selectedSquad.indexOf(c.name) >= 0;
   document.getElementById("char-modal-name").textContent = c.name;
   document.getElementById("char-modal-kicker").textContent = c.en + " · " + a.lat;
+
+  // 현재 파티의 역할 구성 — 이 캐릭터를 넣으면 어느 칸이 차는지 바로 보이게 합니다.
+  const squadRoles = {};
+  selectedSquad.forEach(n => {
+    const mate = ROSTER.find(r => r.name === n);
+    if (mate) squadRoles[mate.role] = (squadRoles[mate.role] || 0) + 1;
+  });
+  if (inSquad) squadRoles[c.role] = Math.max(0, (squadRoles[c.role] || 1) - 1);
+  const roleChips = ROLE_ORDER.map(role => {
+    const filled = (squadRoles[role] || 0) > 0;
+    const isThis = role === c.role;
+    return '<span class="' + (filled || isThis ? "on" : "") + '" style="' + (isThis ? "border-color:var(--gold-line)" : "") + '">' +
+      '<svg class="glyph" aria-hidden="true" style="width:10px;height:10px"><use href="#role-' + role + '"></use></svg>' +
+      ROLE_LABEL[role] + (isThis ? " · 이 카드" : (filled ? " 있음" : " 없음")) + '</span>';
+  }).join("");
+
+  const sameAttr = selectedSquad.filter(n => {
+    const mate = ROSTER.find(r => r.name === n);
+    return mate && mate.attr === c.attr && mate.name !== c.name;
+  }).length;
+
+  const alternatives = ROSTER.filter(r => r.role === c.role && r.name !== c.name)
+    .sort((x, y) => y.rarity - x.rarity).slice(0, 5)
+    .map(r => '<button type="button" onclick="openCharModal(\'' + escAttr(r.name) + '\')">' +
+      '<img src="' + portraitUrl(r) + '" alt="" width="20" height="20" loading="lazy" decoding="async">' +
+      escAttr(r.name) + ' <span style="color:var(--text-3)">' + r.rarity + '★</span></button>').join("");
+
+  const aka = ROSTER_AKA[c.id];
+
   document.getElementById("char-modal-body").innerHTML =
     '<div class="char-stage" style="--attr-color:' + a.color + '">' +
       '<div class="char-art">' +
@@ -2247,12 +2589,37 @@ function renderCharModal() {
           '<div class="char-fact"><b>' + escAttr(c.obtainLabel) + '</b><span class="dot"></span>' +
             '<span>' + escAttr(c.job) + ' · ' + escAttr(c.sub) + '</span></div>' +
           '<p class="char-note">' + escAttr(c.obtainDetail) + '</p>' +
+          (aka ? '<p class="char-note" style="color:var(--text-3)">다른 표기 · ' + escAttr(aka) + '</p>' : '') +
         '</div>' +
         '<div class="char-actions">' +
           '<button type="button" class="btn ' + (inSquad ? "btn--quiet" : "btn--gold") + ' btn--sm" onclick="charModalSquad()">' +
             (inSquad ? "파티에서 빼기" : "파티에 넣기") + '</button>' +
           '<a class="btn btn--quiet btn--sm" href="https://silverpalace.elementagames.com/ko-kr/roles" target="_blank" rel="noopener noreferrer">공식 캐릭터 소개 <span aria-hidden="true">↗</span></a>' +
         '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="char-blocks">' +
+      '<div class="char-block">' +
+        '<h4>역할 팁 · ' + escAttr(ROLE_LABEL[c.role] || c.role) + '</h4>' +
+        '<p>' + (ROLE_TIP[c.role] || "") + '</p>' +
+      '</div>' +
+      '<div class="char-block">' +
+        '<h4>속성 메모 · ' + escAttr(a.ko) + '</h4>' +
+        '<p>' + ATTR_NOTE + '</p>' +
+        '<p style="margin-top:6px;color:var(--text-3)">' +
+          (sameAttr ? "현재 파티에 같은 속성이 " + sameAttr + "명 더 있습니다." : "현재 파티에 같은 속성은 없습니다.") +
+          ' 반응 시너지가 아니라 적 저항과 공명을 보고 고르는 값입니다.' +
+        '</p>' +
+        '<span class="src">출처 · <a href="' + ATTR_SOURCE + '" target="_blank" rel="noopener noreferrer">실버 팰리스 위키 보스 가이드</a> (CBT2 관측)</span>' +
+      '</div>' +
+      '<div class="char-block">' +
+        '<h4>파티 4칸에서 이 카드의 자리</h4>' +
+        '<div class="char-fill">' + roleChips + '</div>' +
+        '<p style="margin-top:7px;color:var(--text-3)">' + (inSquad ? "지금 파티에 들어 있습니다." : "파티는 4명까지, 역할을 하나씩 채우면 안정적입니다.") + '</p>' +
+      '</div>' +
+      '<div class="char-block">' +
+        '<h4>같은 역할의 다른 카드</h4>' +
+        '<div class="char-alt">' + alternatives + '</div>' +
       '</div>' +
     '</div>';
 }
@@ -2337,6 +2704,6 @@ window.addEventListener("hashchange", openTabFromLocation);
 updateKstResetClock();
 setInterval(updateKstResetClock, 1000);
 </script>
-<script src="/assets/js/chrome.js?v=ff0f5714da" defer></script>
+<script src="/assets/js/chrome.js?v=e3a5f39b6f" defer></script>
 </body>
 </html>

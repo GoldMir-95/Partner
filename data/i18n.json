@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "updated_at": "2026-12-15T06:35:00Z",
+  "updated_at": "2026-12-15T00:00:00Z",
   "languages": [
     "ko",
     "en",
@@ -1917,6 +1917,56 @@
       "ko": "2026년 12월 시즌",
       "en": "Dec 2026 season",
       "zh-Hant": "2026 年 12 月賽季"
+    },
+    "home.countdown.since": {
+      "ko": "출시 후",
+      "en": "Since launch",
+      "zh-Hant": "上市後"
+    },
+    "home.board.reset": {
+      "ko": "기록 지우기",
+      "en": "Clear",
+      "zh-Hant": "清除紀錄"
+    },
+    "home.board.saved": {
+      "ko": "체크는 이 브라우저에만 저장되고 서버로 보내지 않습니다.",
+      "en": "Checks stay in this browser and are never sent to a server.",
+      "zh-Hant": "勾選僅保存在本瀏覽器，不會上傳。"
+    },
+    "home.rail.label": {
+      "ko": "게임 정보 요약",
+      "en": "Game summary",
+      "zh-Hant": "遊戲資訊摘要"
+    },
+    "home.rail.status": {
+      "ko": "현재 상태",
+      "en": "Current status",
+      "zh-Hant": "目前狀態"
+    },
+    "home.rail.facts": {
+      "ko": "핵심 정보",
+      "en": "Key facts",
+      "zh-Hant": "關鍵資訊"
+    },
+    "home.rail.jump": {
+      "ko": "바로가기",
+      "en": "Jump to",
+      "zh-Hant": "快速前往"
+    },
+    "home.rail.tool": {
+      "ko": "도구",
+      "en": "Tool",
+      "zh-Hant": "工具"
+    },
+    "home.rail.official": {
+      "ko": "공식 링크",
+      "en": "Official links",
+      "zh-Hant": "官方連結"
+    },
+    "label.value": {
+      "ko": "내용",
+      "en": "Value",
+      "zh-Hant": "內容"
     }
   }
 }
