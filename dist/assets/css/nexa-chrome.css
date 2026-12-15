@@ -574,7 +574,8 @@ button.nx-chip:hover { border-color: var(--gold, var(--accent)); }
   margin-top: 34px;
   padding: 30px 0 42px;
   border-top: 1px solid var(--line, var(--border, rgba(255, 255, 255, .08)));
-  background: linear-gradient(180deg, color-mix(in srgb, var(--bg-2, #0d0f17) 62%, transparent), transparent 70%);
+  /* 테마 토큰만으로 배경을 만들어 다크·라이트 어느 쪽에서도 톤이 붙습니다. */
+  background: color-mix(in srgb, var(--text, #e9edf7) 4%, transparent);
 }
 .nx-comments-inner {
   width: min(var(--nx-shell, 1180px), calc(100% - var(--nx-gutter, 36px)));
