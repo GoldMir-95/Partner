@@ -360,9 +360,13 @@
     .tab { padding: 10px 11px 11px; font-size: 12.5px; }
   }
   @media (max-width: 520px) {
-    .toptabs { gap: 0; flex-wrap: wrap; }
-    .tab { padding: 10px 9px 11px; font-size: 12.5px; gap: 0; flex: 1 0 30%; justify-content: center; }
+    .toptabs { gap: 4px; flex-wrap: wrap; border-bottom: 0; padding-bottom: 2px; }
+    .tab {
+      padding: 8px 9px; font-size: 12.5px; gap: 0; flex: 1 0 30%; justify-content: center;
+      margin-bottom: 0; border: 1px solid var(--line); border-radius: 9px;
+    }
     .tab .icon { display: none; }
+    .tab.active { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold-2); }
   }
 
   .panel { display: none; }
