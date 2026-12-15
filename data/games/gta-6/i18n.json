@@ -1,24 +1,44 @@
 {
   "strings": {
-    "home.kicker": {
-      "ko": "2026-11-19 출시 · PlayStation 5 · Xbox Series X|S · 싱글 플레이",
-      "en": "Out November 19, 2026 · PlayStation 5 · Xbox Series X|S · single-player",
-      "zh-Hant": "2026-11-19 發售 · PlayStation 5 · Xbox Series X|S · 單人遊玩"
+    "feature.free.desc": {
+      "ko": "미국 기준 스탠더드 79.99달러. 게임 안 과금은 GTA+ 멤버십과 추가 팩으로 나뉩니다.",
+      "en": "$79.99 standard in the US. In-game spending runs through the GTA+ membership and add-on packs.",
+      "zh-Hant": "美國標準版 79.99 美元；遊戲內消費分為 GTA+ 會員與追加包。"
     },
-    "home.title_name": {
-      "ko": "GTA 6",
-      "en": "GTA 6",
-      "zh-Hant": "GTA 6"
+    "feature.free.title": {
+      "ko": "유료 패키지 게임",
+      "en": "A paid game",
+      "zh-Hant": "付費買斷遊戲"
     },
-    "home.title": {
-      "ko": "바이스시티, USA. 태양이 가장 밝은 곳의 가장 어두운 면.",
-      "en": "Vice City, USA. The darkest side of the sunniest place in America.",
-      "zh-Hant": "罪惡城，美國。陽光最明亮之處最黑暗的一面。"
+    "feature.launch.desc": {
+      "ko": "플로리다를 모델로 한 다섯 개 카운티. 도시와 습지, 섬 줄기, 국립공원이 한 지도에 이어집니다.",
+      "en": "Five counties modelled on Florida, with the city, wetlands, island chain and a national park on one map.",
+      "zh-Hant": "以佛羅里達為原型的五個郡，城市、濕地、島鏈與國家公園連在同一張地圖上。"
     },
-    "home.sub": {
-      "ko": "GTA 6는 레오니다 주와 바이스시티를 무대로 제이슨과 루시아 두 사람을 번갈아 조작하는 액션 어드벤처입니다. 출시일과 플랫폼, 지도 구성, 인물, 가격과 PC·온라인 모드 현황을 공식 발표로 확인한 범위에서 정리했습니다.",
-      "en": "GTA 6 is an action-adventure set in the state of Leonida and Vice City, where you switch between Jason and Lucia. Release date, platforms, the map, the cast, price and the state of PC and online mode — kept to what official announcements confirm.",
-      "zh-Hant": "GTA 6 是以雷歐尼達州與罪惡城為舞台、交替操作傑森與露西亞的動作冒險遊戲。本文依官方公告整理了發售日與平台、地圖構成、角色、價格，以及 PC 版與線上模式的現況。"
+    "feature.launch.title": {
+      "ko": "레오니다와 바이스시티",
+      "en": "Leonida and Vice City",
+      "zh-Hant": "雷歐尼達與罪惡城"
+    },
+    "feature.nogacha.desc": {
+      "ko": "출시 시점에는 온라인 모드가 없습니다. 스토리와 자유 로밍을 혼자 즐기는 구성입니다.",
+      "en": "No online mode at launch: the story and free roam are played alone.",
+      "zh-Hant": "發售時沒有線上模式，劇情與自由漫遊皆為單人遊玩。"
+    },
+    "feature.nogacha.title": {
+      "ko": "싱글 플레이 캠페인",
+      "en": "A single-player campaign",
+      "zh-Hant": "單人劇情模式"
+    },
+    "feature.switch.desc": {
+      "ko": "제이슨과 루시아를 번갈아 조작합니다. 둘의 관계가 행동에 따라 달라집니다.",
+      "en": "Switch between Jason and Lucia; their relationship shifts with what you do.",
+      "zh-Hant": "可交替操作傑森與露西亞，兩人的關係會隨行動改變。"
+    },
+    "feature.switch.title": {
+      "ko": "두 주인공 교대",
+      "en": "Two protagonists",
+      "zh-Hant": "雙主角切換"
     },
     "home.countdown.label": {
       "ko": "출시일",
@@ -35,6 +55,26 @@
       "en": "Released worldwide on November 19, 2026. On sale now for PlayStation 5 and Xbox Series X|S.",
       "zh-Hant": "2026 年 11 月 19 日全球同步發售，現於 PlayStation 5 與 Xbox Series X|S 販售中。"
     },
+    "home.facts.sub": {
+      "ko": "모든 항목에 확인일과 원문 링크를 붙였습니다. 보도만 있는 내용은 본문에서 따로 표시했습니다.",
+      "en": "Every item carries a verification date and a link to the original. Anything known only from reports is marked as such in the article.",
+      "zh-Hant": "所有項目均附查核日期與原文連結；僅見於報導的內容已在本文中另行標示。"
+    },
+    "home.features.sub": {
+      "ko": "공식 발표로 확인된 범위만 담았습니다.",
+      "en": "Only what official announcements confirm.",
+      "zh-Hant": "僅收錄官方公告確認的範圍。"
+    },
+    "home.features.title": {
+      "ko": "이 게임의 기본 정보",
+      "en": "The basics",
+      "zh-Hant": "基本資訊"
+    },
+    "home.kicker": {
+      "ko": "2026-11-19 출시 · PlayStation 5 · Xbox Series X|S · 싱글 플레이",
+      "en": "Out November 19, 2026 · PlayStation 5 · Xbox Series X|S · single-player",
+      "zh-Hant": "2026-11-19 發售 · PlayStation 5 · Xbox Series X|S · 單人遊玩"
+    },
     "home.meta.price_value": {
       "ko": "79.99달러 (스탠더드) / 99.99달러 (얼티밋), 미국 기준",
       "en": "$79.99 standard / $99.99 ultimate (US)",
@@ -45,70 +85,35 @@
       "en": "Worldwide, same day",
       "zh-Hant": "全球同步發售"
     },
-    "home.facts.sub": {
-      "ko": "모든 항목에 확인일과 원문 링크를 붙였습니다. 보도만 있는 내용은 본문에서 따로 표시했습니다.",
-      "en": "Every item carries a verification date and a link to the original. Anything known only from reports is marked as such in the article.",
-      "zh-Hant": "所有項目均附查核日期與原文連結；僅見於報導的內容已在本文中另行標示。"
+    "home.sub": {
+      "ko": "GTA 6는 레오니다 주와 바이스시티를 무대로 제이슨과 루시아 두 사람을 번갈아 조작하는 액션 어드벤처입니다. 출시일과 플랫폼, 지도 구성, 인물, 가격과 PC·온라인 모드 현황을 공식 발표로 확인한 범위에서 정리했습니다.",
+      "en": "GTA 6 is an action-adventure set in the state of Leonida and Vice City, where you switch between Jason and Lucia. Release date, platforms, the map, the cast, price and the state of PC and online mode — kept to what official announcements confirm.",
+      "zh-Hant": "GTA 6 是以雷歐尼達州與罪惡城為舞台、交替操作傑森與露西亞的動作冒險遊戲。本文依官方公告整理了發售日與平台、地圖構成、角色、價格，以及 PC 版與線上模式的現況。"
     },
-    "home.features.title": {
-      "ko": "이 게임의 기본 정보",
-      "en": "The basics",
-      "zh-Hant": "基本資訊"
+    "home.title": {
+      "ko": "바이스시티, USA. 태양이 가장 밝은 곳의 가장 어두운 면.",
+      "en": "Vice City, USA. The darkest side of the sunniest place in America.",
+      "zh-Hant": "罪惡城，美國。陽光最明亮之處最黑暗的一面。"
     },
-    "home.features.sub": {
-      "ko": "공식 발표로 확인된 범위만 담았습니다.",
-      "en": "Only what official announcements confirm.",
-      "zh-Hant": "僅收錄官方公告確認的範圍。"
+    "home.title_name": {
+      "ko": "GTA 6",
+      "en": "GTA 6",
+      "zh-Hant": "GTA 6"
     },
-    "feature.free.title": {
-      "ko": "유료 패키지 게임",
-      "en": "A paid game",
-      "zh-Hant": "付費買斷遊戲"
-    },
-    "feature.free.desc": {
-      "ko": "미국 기준 스탠더드 79.99달러. 게임 안 과금은 GTA+ 멤버십과 추가 팩으로 나뉩니다.",
-      "en": "$79.99 standard in the US. In-game spending runs through the GTA+ membership and add-on packs.",
-      "zh-Hant": "美國標準版 79.99 美元；遊戲內消費分為 GTA+ 會員與追加包。"
-    },
-    "feature.nogacha.title": {
-      "ko": "싱글 플레이 캠페인",
-      "en": "A single-player campaign",
-      "zh-Hant": "單人劇情模式"
-    },
-    "feature.nogacha.desc": {
-      "ko": "출시 시점에는 온라인 모드가 없습니다. 스토리와 자유 로밍을 혼자 즐기는 구성입니다.",
-      "en": "No online mode at launch: the story and free roam are played alone.",
-      "zh-Hant": "發售時沒有線上模式，劇情與自由漫遊皆為單人遊玩。"
-    },
-    "feature.switch.title": {
-      "ko": "두 주인공 교대",
-      "en": "Two protagonists",
-      "zh-Hant": "雙主角切換"
-    },
-    "feature.switch.desc": {
-      "ko": "제이슨과 루시아를 번갈아 조작합니다. 둘의 관계가 행동에 따라 달라집니다.",
-      "en": "Switch between Jason and Lucia; their relationship shifts with what you do.",
-      "zh-Hant": "可交替操作傑森與露西亞，兩人的關係會隨行動改變。"
-    },
-    "feature.launch.title": {
-      "ko": "레오니다와 바이스시티",
-      "en": "Leonida and Vice City",
-      "zh-Hant": "雷歐尼達與罪惡城"
-    },
-    "feature.launch.desc": {
-      "ko": "플로리다를 모델로 한 다섯 개 카운티. 도시와 습지, 섬 줄기, 국립공원이 한 지도에 이어집니다.",
-      "en": "Five counties modelled on Florida, with the city, wetlands, island chain and a national park on one map.",
-      "zh-Hant": "以佛羅里達為原型的五個郡，城市、濕地、島鏈與國家公園連在同一張地圖上。"
+    "meta.game.home.desc": {
+      "ko": "GTA 6가 2026년 11월 19일 PS5·Xbox Series X|S로 출시됐습니다. 레오니다·바이스시티 지도, 제이슨과 루시아, 에디션 가격, PC·온라인 모드 현황을 공식 발표 기준으로 정리했습니다.",
+      "en": "GTA 6 launched on November 19, 2026 for PS5 and Xbox Series X|S. The Leonida and Vice City map, Jason and Lucia, editions and price, and where PC and online mode stand — from official sources.",
+      "zh-Hant": "GTA 6 已於 2026 年 11 月 19 日在 PS5 與 Xbox Series X|S 發售。依官方資料整理雷歐尼達與罪惡城地圖、傑森與露西亞、版本價格，以及 PC 版與線上模式現況。"
     },
     "meta.game.home.title": {
       "ko": "GTA 6 출시일·플랫폼·바이스시티 지도·주인공 (2026년 11월 19일 출시)",
       "en": "GTA 6 release date, platforms, Vice City map and characters — out November 19, 2026",
       "zh-Hant": "GTA 6 發售日、平台、罪惡城地圖與角色（2026 年 11 月 19 日發售）"
     },
-    "meta.game.home.desc": {
-      "ko": "GTA 6가 2026년 11월 19일 PS5·Xbox Series X|S로 출시됐습니다. 레오니다·바이스시티 지도, 제이슨과 루시아, 에디션 가격, PC·온라인 모드 현황을 공식 발표 기준으로 정리했습니다.",
-      "en": "GTA 6 launched on November 19, 2026 for PS5 and Xbox Series X|S. The Leonida and Vice City map, Jason and Lucia, editions and price, and where PC and online mode stand — from official sources.",
-      "zh-Hant": "GTA 6 已於 2026 年 11 月 19 日在 PS5 與 Xbox Series X|S 發售。依官方資料整理雷歐尼達與罪惡城地圖、傑森與露西亞、版本價格，以及 PC 版與線上模式現況。"
+    "status.active": {
+      "ko": "출시됨 · 싱글 플레이",
+      "en": "Released · single-player",
+      "zh-Hant": "已發售 · 單人遊玩"
     }
   }
 }
