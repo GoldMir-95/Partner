@@ -83,6 +83,10 @@ STATE_DATA_VALUES = ("live", "preview")
 NEW_WINDOW_DAYS = 21
 UPDATED_WINDOW_DAYS = 2
 
+# 게임 타이틀이 아니라 NEXA 가 직접 굴리는 플랫폼 도구 — 홈 통계의 '게임' 수와
+# 킥커의 타이틀 수에서 제외합니다(카드·검색·네비에는 그대로 노출).
+PLATFORM_TOOLS = ("codes", "calendar")
+
 # NEXA 공통 틀을 쓰지 않고 site/extra/ 에 통째로 두는 독립 허브 앱.
 # build_extra() 가 dist/ 루트로 복사하며 {{ORIGIN}}·{{BASE}} 자리표시자를 실제 값으로 바꿉니다.
 # card 는 허브 게임 그리드에 같은 모양으로 끼워 넣기 위한 정보입니다.
@@ -1819,11 +1823,15 @@ class Site:
         <a class="hub-quick-more" href="#tools">{esc(self.P.get('hub.quick.more', lang))} →</a>
       </aside>"""
 
+    def extra_titles(self) -> list[str]:
+        """홈 통계에 세는 타이틀 — 플랫폼 도구(codes·calendar)는 제외."""
+        return [slug for slug in EXTRA_APPS if slug not in PLATFORM_TOOLS]
+
     def hub_body(self, lang: str) -> str:
         pages_per_game = sum(len(g.modules_active()) for g in self.games)
         pages_count = ((pages_per_game + len(EXTRA_APPS)) * len(self.languages)
                        + len(self.languages) * len(STATIC_PAGES))
-        game_total = len(self.games) + len(EXTRA_APPS)
+        game_total = len(self.games) + len(self.extra_titles())
 
         # 장르 필터 탭 — 전체 + 장르별. 괄호 안 숫자는 그 묶음에 든 게임 수입니다.
         filters = [
