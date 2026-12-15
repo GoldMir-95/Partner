@@ -717,6 +717,8 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.moda
   if (hash === 'tab-augments') setTab('augments');
   else if (hash === 'tab-solo') setTab('solo');
   else setTab('mayhem');
+  // 해시(#tab-*)로 열 때 브라우저가 탭 버튼까지 스크롤하는 것을 막고 맨 위에서 시작합니다.
+  if (location.hash.indexOf('#tab-') === 0) window.scrollTo(0, 0);
   window.addEventListener('hashchange', () => {
     const h = location.hash.replace('#', '');
     if (h === 'tab-augments') setTab('augments');
