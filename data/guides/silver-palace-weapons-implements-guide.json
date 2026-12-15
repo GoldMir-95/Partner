@@ -356,7 +356,7 @@
                 "en": "Healing grants the team 7% ATK; an Ultimate grants 7% Ultimate Charge Efficiency.",
                 "zh-Hant": "治療時全隊攻擊 +7%；使用終極技後全隊終極充能效率 +7%。"
               },
-              "Firtho, Gratia, Feys"
+              "Firtho, Gratia"
             ],
             [
               {
@@ -370,7 +370,7 @@
                 "en": "Break Exploit +220, and 8.4% Break DMG once it reaches 500.",
                 "zh-Hant": "破防運用 +220，達 500 以上時破防傷害 +8.4%。"
               },
-              "Tinsley, Captain Kaboom, Lorin, Cordelia"
+              "Tinsley, Captain Kaboom, Lorin"
             ],
             [
               {
@@ -384,7 +384,7 @@
                 "en": "At 125% Ultimate Charge Efficiency, a Tactical Assault grants the team 20.2% Resonance CRIT Multiplier.",
                 "zh-Hant": "終極充能效率 125% 以上時，使用戰術突襲給全隊共鳴暴擊倍率 +20.2%。"
               },
-              "Argos, Grimm, Morgane, Gucia"
+              "Argos, Grimm, Morgane"
             ]
           ]
         },
@@ -434,9 +434,9 @@
         {
           "type": "p",
           "text": {
-            "ko": "스킬 우선순위는 '한정된 육성 재화로 어느 스킬부터 올리나'의 순서입니다. 아래는 커뮤니티 빌드 가이드(2026-12-14)의 캐릭터별 순서를 1.0 로스터 표기로 옮긴 것입니다. 스킬 이름은 한국어 클라이언트 표기이고, 다른 언어판에서는 같은 자리의 스킬을 올리면 됩니다.",
-            "en": "Skill priority is the order in which you spend limited upgrade materials. The table below carries each character's order from a community build guide (2026-12-14), matched to the 1.0 roster. Skill names follow the Korean client; on other locales raise the same slot.",
-            "zh-Hant": "技能優先度是指有限養成資源該先投在哪個技能。下表把社群配裝指南（2026-12-14）的角色順序，對照 1.0 名單整理而成。技能名稱以韓文客戶端為準，其他語系升級同一位置的技能即可。"
+            "ko": "스킬 우선순위는 '한정된 육성 재화로 어느 스킬부터 올리나'의 순서입니다. 아래는 커뮤니티 빌드 가이드(2026-12-14)의 캐릭터별 순서를 1.0 로스터 표기로 옮긴 것입니다. 표에는 스킬 이름 대신 자리(스킬·필살기·일반 공격·기습기)로 적었으니, 어느 언어판이든 같은 자리의 스킬을 올리면 됩니다.",
+            "en": "Skill priority is the order in which you spend limited upgrade materials. The table below carries each character's order from a community build guide (2026-12-14), matched to the 1.0 roster. It names the slot rather than the skill, so on any locale you raise the skill in the same slot.",
+            "zh-Hant": "技能優先度是指有限養成資源該先投在哪個技能。下表把社群配裝指南（2026-12-14）的角色順序，對照 1.0 名單整理而成。表格以位置（技能、終結技、普通攻擊、戰術突襲）標示，任何語系升級同一位置的技能即可。"
           }
         },
         {
