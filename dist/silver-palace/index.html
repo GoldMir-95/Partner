@@ -602,10 +602,13 @@
     border: 1px solid var(--line-2); background: var(--surface-2); color: var(--text-2);
     padding: 4px 10px; border-radius: 999px; font-size: 11.8px; font-weight: 650; cursor: pointer;
   }
+  .db-chip { display: inline-flex; align-items: center; gap: 5px; }
+  .db-chip .glyph { width: 11px; height: 11px; color: var(--attr-color, currentColor); }
   .db-chip:hover { color: var(--text); }
   .db-chip.active { color: var(--gold-2); border-color: var(--gold-line); background: var(--gold-soft); }
   .db-chip .n { font-family: var(--mono); font-size: 10px; opacity: .65; margin-left: 3px; }
-  .db-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(166px, 1fr)); gap: 9px; }
+  .db-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(182px, 1fr)); gap: 9px; }
+  @media (max-width: 420px) { .db-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } }
   .db-card {
     position: relative; display: flex; flex-direction: column; gap: 6px; text-align: left;
     padding: 11px 12px 10px; border-radius: var(--radius-sm); border: 1px solid var(--line);
@@ -648,11 +651,141 @@
     border: 1px dashed var(--line-2); border-radius: var(--radius-sm);
   }
   .db-note { margin: 12px 0 0; font-size: 11px; color: var(--text-3); line-height: 1.6; }
+
+  /* 속성 메달리온 — 게임 표기(7속성)를 직접 그린 심볼 */
+  .glyph { fill: currentColor; stroke: none; width: 13px; height: 13px; }
+  .glyph-line { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .attr-badge {
+    display: grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 50%;
+    color: var(--attr-color, var(--gold));
+    background: color-mix(in srgb, var(--surface) 84%, var(--attr-color, var(--gold)) 16%);
+    border: 1px solid color-mix(in srgb, var(--attr-color, var(--gold)) 48%, transparent);
+    box-shadow: 0 0 12px -4px color-mix(in srgb, var(--attr-color, var(--gold)) 65%, transparent);
+  }
+  .attr-badge--lg { width: 28px; height: 28px; }
+  .attr-cell { display: inline-flex; align-items: center; gap: 7px; }
+  .attr-cell .attr-badge { width: 20px; height: 20px; }
+  .attr-cell .attr-badge .glyph { width: 12px; height: 12px; }
+  .attr-badge--lg .glyph { width: 16px; height: 16px; }
+
+  /* 카드 초상화 */
+  .db-portrait {
+    position: relative; width: 56px; height: 56px; flex: none; border-radius: 50%;
+    background: radial-gradient(circle at 50% 24%, color-mix(in srgb, var(--attr-color, var(--gold)) 32%, transparent), transparent 72%);
+  }
+  .db-portrait img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; background: var(--surface-2); }
+  .db-portrait .attr-badge { position: absolute; right: -4px; bottom: -4px; box-shadow: 0 0 0 2px var(--surface), 0 0 12px -4px color-mix(in srgb, var(--attr-color, var(--gold)) 70%, transparent); }
+  .db-card.r5 .db-portrait img { box-shadow: 0 0 0 2px rgba(216, 180, 108, .62), 0 0 22px -9px var(--attr-color, var(--gold)); }
+  .db-card.r4 .db-portrait img { box-shadow: 0 0 0 2px rgba(167, 139, 250, .58), 0 0 22px -9px var(--attr-color, var(--gold)); }
+  html[data-theme="light"] .db-card.r4 .db-portrait img { box-shadow: 0 0 0 2px rgba(109, 76, 214, .5), 0 0 18px -10px rgba(109, 76, 214, .6); }
+  html[data-theme="light"] .db-card.r5 .db-portrait img { box-shadow: 0 0 0 2px rgba(154, 110, 28, .55), 0 0 18px -10px rgba(154, 110, 28, .6); }
+
+  .db-card { padding: 11px 11px 11px; }
+  .db-card::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(120px 70px at 10% -10%, color-mix(in srgb, var(--attr-color, var(--gold)) 12%, transparent), transparent 70%);
+  }
+  .db-card-top { position: relative; z-index: 1; gap: 10px; }
+  .db-id { display: flex; flex-direction: column; gap: 1px; }
+  .db-star { display: none; }
+  .db-tag--star { color: var(--gold-2); border-color: var(--gold-line); background: var(--gold-soft); }
+  .db-tag--attr { display: inline-flex; align-items: center; gap: 4px; }
+  .db-tag--attr .glyph { width: 10px; height: 10px; }
+  .db-more {
+    position: absolute; top: 8px; right: 8px; z-index: 2; width: 24px; height: 24px;
+    display: grid; place-items: center; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--line); background: color-mix(in srgb, var(--surface-2) 88%, transparent); color: var(--text-3);
+    opacity: 0; transition: opacity .14s ease, color .14s ease, border-color .14s ease, background .14s ease;
+  }
+  .db-more:hover, .db-more:focus-visible { color: var(--gold-2); border-color: var(--gold-line); background: var(--gold-soft); opacity: 1; }
+  .db-card:hover .db-more, .db-card:focus-within .db-more { opacity: 1; }
+  @media (hover: none) { .db-more { opacity: 1; } }
+  .db-card.is-in .db-portrait::after {
+    content: ""; position: absolute; inset: -3px; border-radius: 50%;
+    border: 1px solid var(--gold); box-shadow: 0 0 16px -6px var(--gold);
+  }
+
+  /* 파티 슬롯 초상화 */
+  .squad-slot { display: flex; align-items: center; gap: 9px; }
+  .squad-slot .slot-portrait { width: 36px; height: 36px; border-radius: 50%; flex: none; display: block; }
+  .squad-slot .slot-body { min-width: 0; flex: 1; }
+  .squad-slot .slot-body > span { display: block; }
+  .squad-slot .slot-x { font-size: 14px; line-height: 1; color: var(--text-3); flex: none; }
+  .squad-slot .slot-ghost {
+    width: 36px; height: 36px; flex: none; border-radius: 50%; display: grid; place-items: center;
+    border: 1px dashed var(--line-2); color: var(--text-3); font-size: 14px;
+  }
+  .squad-slot .slot-ghost .icon { width: 12px; height: 12px; }
+
+  /* 1.0 라인업 스트립 */
+  .lineup { border-bottom: 1px solid var(--line); background: linear-gradient(180deg, rgba(216, 180, 108, .05), transparent 88%); }
+  .lineup-inner { display: flex; align-items: center; gap: 14px; padding: 13px 0; }
+  .lineup-label { flex: none; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--text-3); }
+  .lineup-label b { display: block; margin-top: 2px; font-size: 11.5px; letter-spacing: 0; text-transform: none; color: var(--text-2); font-weight: 650; }
+  .lineup-track { display: flex; gap: 7px; overflow-x: auto; padding: 4px 2px; scrollbar-width: none; flex: 1; }
+  .lineup-track::-webkit-scrollbar { display: none; }
+  .lineup-item { position: relative; flex: none; padding: 0; border: 0; background: none; border-radius: 50%; cursor: pointer; transition: transform .14s ease; }
+  .lineup-item img { width: 44px; height: 44px; border-radius: 50%; display: block; box-shadow: 0 0 0 1.5px var(--line-2); }
+  .lineup-item.r5 img { box-shadow: 0 0 0 1.5px rgba(216, 180, 108, .55); }
+  .lineup-item.r4 img { box-shadow: 0 0 0 1.5px rgba(167, 139, 250, .5); }
+  .lineup-item:hover { transform: translateY(-3px); }
+  .lineup-item:hover img { box-shadow: 0 0 0 1.5px var(--gold), 0 10px 18px -12px #000; }
+  @media (max-width: 640px) { .lineup-inner { gap: 10px; padding: 11px 0; } .lineup-item img { width: 38px; height: 38px; } .lineup-label b { font-size: 11px; } }
+
+  /* 히어로 쇼케이스 일러스트 */
+  .hero-showcase { position: absolute; right: 0; top: 10px; width: 330px; height: 336px; display: none; pointer-events: none; }
+  .hero-showcase img.showcase-art {
+    position: absolute; right: 4px; top: 0; width: 322px; height: auto;
+    -webkit-mask-image: linear-gradient(180deg, #000 66%, transparent 97%);
+    mask-image: linear-gradient(180deg, #000 66%, transparent 97%);
+    filter: drop-shadow(0 26px 40px rgba(0, 0, 0, .62));
+  }
+  .showcase-tag {
+    position: absolute; right: 6px; bottom: 2px; display: grid; gap: 1px; text-align: right;
+    padding: 7px 11px; border-radius: 10px;
+    border: 1px solid var(--gold-line); background: color-mix(in srgb, var(--bg) 74%, transparent);
+    backdrop-filter: blur(6px);
+  }
+  .showcase-tag span { font-size: 9.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+  .showcase-tag b { font-size: 12.5px; color: var(--text); }
+  .showcase-tag small { font-size: 10.5px; color: var(--text-3); }
+  @media (min-width: 1140px) { .hero-showcase { display: block; } .hero .astrolabe { right: 92px; top: -10px; width: 250px; height: 250px; opacity: .1; } }
+
+  /* 가이드 카드 초상화 */
+  .gcard-side { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; }
+  .gcard-faces { display: inline-flex; }
+  .gcard-faces img { width: 24px; height: 24px; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--surface); margin-left: -8px; }
+  .gcard-faces img:first-child { margin-left: 0; }
+  .gcard:hover .gcard-faces img { box-shadow: 0 0 0 1.5px var(--surface); }
+  .lineup-more { flex: none; }
+  @media (max-width: 640px) { .lineup-more { display: none; } }
+
+  /* 캐릭터 상세 모달 */
+  .char-modal { max-width: 720px; }
+  .char-kicker { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--text-3); }
+  .char-stage { display: grid; grid-template-columns: 214px minmax(0, 1fr); gap: 18px; }
+  @media (max-width: 620px) { .char-stage { grid-template-columns: 1fr; } }
+  .char-art {
+    position: relative; border-radius: var(--radius); border: 1px solid var(--line); overflow: hidden; min-height: 210px;
+    background:
+      radial-gradient(circle at 50% 12%, color-mix(in srgb, var(--attr-color, var(--gold)) 28%, transparent), transparent 66%),
+      linear-gradient(180deg, var(--surface-2), var(--bg));
+    display: grid; place-items: end center;
+  }
+  .char-art img { width: 100%; height: auto; max-height: 320px; object-fit: contain; filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .6)); }
+  .char-facts { display: grid; gap: 9px; align-content: start; }
+  .char-fact { display: flex; align-items: center; gap: 9px; font-size: 12.5px; color: var(--text-3); }
+  .char-fact b { font-size: 13px; font-weight: 700; color: var(--text); }
+  .char-fact .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--line-2); }
+  .char-note { font-size: 12px; line-height: 1.7; color: var(--text-2); }
+  .char-quote { margin-top: 4px; padding: 9px 12px; border-left: 2px solid var(--gold-line); font-size: 12px; color: var(--text-2); }
+  .char-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   .squad-panel { position: sticky; top: 84px; }
   @media (max-width: 900px) { .squad-panel { position: static; } }
   .squad-attr { display: grid; gap: 6px; margin: 12px 0 0; }
   .squad-attr-row { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--text-2); }
-  .squad-attr-row .nm { width: 26px; flex: none; font-weight: 650; }
+  .squad-attr-row .nm { width: auto; flex: none; display: inline-flex; align-items: center; gap: 4px; font-weight: 650; }
+  .squad-attr-row .nm .glyph { width: 10px; height: 10px; color: var(--attr-color, var(--gold)); }
   .squad-attr-bar { flex: 1; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, .07); overflow: hidden; }
   .squad-attr-bar span { display: block; height: 100%; border-radius: 999px; background: var(--attr-color, var(--gold)); }
   .squad-attr-row .cnt { font-family: var(--mono); font-size: 10.5px; color: var(--text-3); }
@@ -764,6 +897,20 @@
   <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 13.5 6 5h12l2 8.5V18a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18Z"></path><path d="M4 13.5h4l1 2.5h6l1-2.5h4"></path></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4.5 4.5L19 7"></path></symbol>
   <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"></circle><path d="M3.5 20a5.5 5.5 0 0 1 11 0"></path><path d="M16 5.4a3 3 0 0 1 0 5.7"></path><path d="M17.5 14.4A5.2 5.2 0 0 1 20.5 20"></path></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 11.2v5.4M12 7.7v.6"></path></symbol>
+
+  <!-- 7속성 · 4역할 메달리온 심볼 (게임 표기 기준으로 직접 그린 아이콘) -->
+  <symbol id="el-ignis" viewBox="0 0 24 24"><path d="M12.7 2.3c.3 3 1.9 4.3 3.3 5.7 1.6 1.7 2.7 3.5 2.7 5.6a6.7 6.7 0 1 1-13.4 0c0-2.4 1.3-4.3 2.9-5.9.7-.7 1.5-1.5 1.9-2.7.3 1 .9 1.8 1.6 2.3.6-1.6.9-3.2 1-5Z"></path></symbol>
+  <symbol id="el-glacies" viewBox="0 0 24 24"><path class="glyph-line" d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5 4.2 16.5"></path><path class="glyph-line" d="M9.3 4.4 12 6.5l2.7-2.1M9.3 19.6 12 17.5l2.7 2.1"></path></symbol>
+  <symbol id="el-fulmen" viewBox="0 0 24 24"><path d="M13.7 2 6 13.5h4.8L9.2 22l8.1-12.2h-4.9z"></path></symbol>
+  <symbol id="el-gravitas" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><ellipse class="glyph-line" cx="12" cy="12" rx="10.2" ry="4.1" transform="rotate(-22 12 12)"></ellipse></symbol>
+  <symbol id="el-radiatio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"></circle><path d="M12 3.1a4.4 4.4 0 0 1 3.8 6.7L12 12 8.2 9.8A4.4 4.4 0 0 1 12 3.1Z"></path><path d="M12 3.1a4.4 4.4 0 0 1 3.8 6.7L12 12 8.2 9.8A4.4 4.4 0 0 1 12 3.1Z" transform="rotate(120 12 12)"></path><path d="M12 3.1a4.4 4.4 0 0 1 3.8 6.7L12 12 8.2 9.8A4.4 4.4 0 0 1 12 3.1Z" transform="rotate(240 12 12)"></path></symbol>
+  <symbol id="el-alba" viewBox="0 0 24 24"><path d="M12 2.2l2.5 6.6 6.6 2.5-6.6 2.5-2.5 6.6-2.5-6.6L3.4 11.3l6.6-2.5z"></path><circle cx="12" cy="11.3" r="1.5" fill="#fff"></circle></symbol>
+  <symbol id="el-ferrugo" viewBox="0 0 24 24"><path class="glyph-line" d="M12 3c3 3.9 5.4 6.3 5.4 9.4a5.4 5.4 0 0 1-10.8 0C6.6 9.3 9 6.9 12 3Z"></path><path class="glyph-line" d="M12.5 8.3l-2.1 3 1.8 1.4-1.4 2.8"></path></symbol>
+  <symbol id="role-dealer" viewBox="0 0 24 24"><path d="M3.1 4.5 4.5 3.1 21 19.6 19.6 21z"></path><path d="M20.9 4.5 19.5 3.1 3 19.6 4.4 21z"></path></symbol>
+  <symbol id="role-breaker" viewBox="0 0 24 24"><path d="M12 2.3l2.3 5.4 5.4-2.3-2.3 5.4 5.4 2.3-5.4 2.3 2.3 5.4-5.4-2.3L12 21.7l-2.3-5.4-5.4 2.3 2.3-5.4L1.2 12.9l5.4-2.3-2.3-5.4 5.4 2.3z"></path></symbol>
+  <symbol id="role-support" viewBox="0 0 24 24"><path class="glyph-line" d="M12 2.9 19.4 6v5.6c0 4.4-3 7.8-7.4 9.5-4.4-1.7-7.4-5.1-7.4-9.5V6z"></path><path class="glyph-line" d="M12 8.1v6M9 11.1h6"></path></symbol>
+  <symbol id="role-sustain" viewBox="0 0 24 24"><path class="glyph-line" d="M12 20.4S4.2 15.6 4.2 10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.8 2.8c0 5.4-7.8 10.2-7.8 10.2Z"></path><path class="glyph-line" d="M6.6 12.2h3l1.4-2.3 2 4.4 1.4-1.9h3"></path></symbol>
 </svg>
 
 <header class="topbar">
@@ -810,6 +957,15 @@
         <line x1="100" y1="2" x2="100" y2="198"></line>
         <line x1="2" y1="100" x2="198" y2="100"></line>
       </svg>
+
+      <div class="hero-showcase" aria-hidden="true">
+        <img class="showcase-art" src="/assets/img/silver-palace/art/cinderella.webp" alt="" width="366" height="373" decoding="async">
+        <div class="showcase-tag">
+          <span>한정 공연</span>
+          <b>신데렐라 · 잿더미</b>
+          <small>1월 4일 11:59까지</small>
+        </div>
+      </div>
 
       <div class="hero-copy">
         <p class="kicker">Ver 1.0 · 잿더미 신데렐라</p>
@@ -870,6 +1026,95 @@
     </div>
   </section>
 
+  <section class="lineup" aria-label="1.0 캐릭터 라인업">
+    <div class="shell lineup-inner">
+      <p class="lineup-label">Roster 1.0<b>캐릭터 20명</b></p>
+      <div class="lineup-track">
+        <button type="button" class="lineup-item r5" style="--attr-color:#a78bfa"
+                title="탐정 · 중력" aria-label="탐정 상세 보기" onclick="openCharModal('탐정')">
+          <img src="/assets/img/silver-palace/characters/detective.webp" alt="" width="44" height="44" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="lineup-item r5" style="--attr-color:#ff7a4d"
+                title="신데렐라 · 연소" aria-label="신데렐라 상세 보기" onclick="openCharModal('신데렐라')">
+          <img src="/assets/img/silver-palace/characters/cinderella.webp" alt="" width="44" height="44" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="lineup-item r5" style="--attr-color:#cbb075"
+                title="신시아 2세 · 정화" aria-label="신시아 2세 상세 보기" onclick="openCharModal('신시아 2세')">
+          <img src="/assets/img/silver-palace/characters/cynthia-2.webp" alt="" width="44" height="44" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="lineup-item r5" style="--attr-color:#6cc8f2"
+                title="그라티아 · 응결" aria-label="그라티아 상세 보기" onclick="openCharModal('그라티아')">
+          <img src="/assets/img/silver-palace/characters/gratia.webp" alt="" width="44" height="44" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="lineup-item r5" style="--attr-color:#f2cf4a"
+                title="렉스 · 전격" aria-label="렉스 상세 보기" onclick="openCharModal('렉스')">
+          <img src="/assets/img/silver-palace/characters/rex.webp" alt="" width="44" height="44" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="lineup-item r5" style="--attr-color:#cbb075"
+                title="틴슬리 · 정화" aria-label="틴슬리 상세 보기" onclick="openCharModal('틴슬리')">
+          <img src="/assets/img/silver-palace/characters/tinsley.webp" alt="" width="44" height="44" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="lineup-item r5" style="--attr-color:#d98a5b"
+                title="모르가네 · 부식" aria-label="모르가네 상세 보기" onclick="openCharModal('모르가네')">
+          <img src="/assets/img/silver-palace/characters/morgane.webp" alt="" width="44" height="44" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="lineup-item r5" style="--attr-color:#ff7a4d"
+                title="붉은 장미 · 연소" aria-label="붉은 장미 상세 보기" onclick="openCharModal('붉은 장미')">
+          <img src="/assets/img/silver-palace/characters/red-rose.webp" alt="" width="44" height="44" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="lineup-item r4" style="--attr-color:#ff7a4d"
+                title="알프 · 연소" aria-label="알프 상세 보기" onclick="openCharModal('알프')">
+          <img src="/assets/img/silver-palace/characters/alf.webp" alt="" width="44" height="44" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="lineup-item r4" style="--attr-color:#6cc8f2"
+                title="아르고스 · 응결" aria-label="아르고스 상세 보기" onclick="openCharModal('아르고스')">
+          <img src="/assets/img/silver-palace/characters/argos.webp" alt="" width="44" height="44" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="lineup-item r4" style="--attr-color:#6cc8f2"
+                title="벤담 · 응결" aria-label="벤담 상세 보기" onclick="openCharModal('벤담')">
+          <img src="/assets/img/silver-palace/characters/bentham.webp" alt="" width="44" height="44" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="lineup-item r4" style="--attr-color:#4ade80"
+                title="퍼소 · 방사" aria-label="퍼소 상세 보기" onclick="openCharModal('퍼소')">
+          <img src="/assets/img/silver-palace/characters/firtho.webp" alt="" width="44" height="44" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="lineup-item r4" style="--attr-color:#f2cf4a"
+                title="로른 · 전격" aria-label="로른 상세 보기" onclick="openCharModal('로른')">
+          <img src="/assets/img/silver-palace/characters/lorin.webp" alt="" width="44" height="44" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="lineup-item r4" style="--attr-color:#f2cf4a"
+                title="그림 · 전격" aria-label="그림 상세 보기" onclick="openCharModal('그림')">
+          <img src="/assets/img/silver-palace/characters/grimm.webp" alt="" width="44" height="44" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="lineup-item r4" style="--attr-color:#4ade80"
+                title="덜커덩 팀장 · 방사" aria-label="덜커덩 팀장 상세 보기" onclick="openCharModal('덜커덩 팀장')">
+          <img src="/assets/img/silver-palace/characters/kaboom.webp" alt="" width="44" height="44" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="lineup-item r4" style="--attr-color:#4ade80"
+                title="블루텅 · 방사" aria-label="블루텅 상세 보기" onclick="openCharModal('블루텅')">
+          <img src="/assets/img/silver-palace/characters/skink.webp" alt="" width="44" height="44" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="lineup-item r4" style="--attr-color:#cbb075"
+                title="구시아 · 정화" aria-label="구시아 상세 보기" onclick="openCharModal('구시아')">
+          <img src="/assets/img/silver-palace/characters/gucia.webp" alt="" width="44" height="44" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="lineup-item r4" style="--attr-color:#ff7a4d"
+                title="코델리아 · 연소" aria-label="코델리아 상세 보기" onclick="openCharModal('코델리아')">
+          <img src="/assets/img/silver-palace/characters/cordelia.webp" alt="" width="44" height="44" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="lineup-item r4" style="--attr-color:#a78bfa"
+                title="페시 · 중력" aria-label="페시 상세 보기" onclick="openCharModal('페시')">
+          <img src="/assets/img/silver-palace/characters/feys.webp" alt="" width="44" height="44" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="lineup-item r4" style="--attr-color:#a78bfa"
+                title="수잔 · 중력" aria-label="수잔 상세 보기" onclick="openCharModal('수잔')">
+          <img src="/assets/img/silver-palace/characters/susan.webp" alt="" width="44" height="44" loading="lazy" decoding="async">
+        </button>
+      </div>
+      <button type="button" class="btn btn--quiet btn--sm lineup-more" onclick="goTab('roster')">도감 전체</button>
+    </div>
+  </section>
+
   <section class="section" id="guides">
     <div class="shell">
       <div class="section-head">
@@ -882,21 +1127,21 @@
 
       <div class="guide-grid">
         <a class="gcard" href="/ko/guides/silver-palace-world-detective-combat/">
-          <div class="gcard-top"><span class="gcard-tag is-gold">세계관 · 추리 · 전투</span><span class="gcard-min">약 7분</span></div>
+          <div class="gcard-top"><span class="gcard-tag is-gold">세계관 · 추리 · 전투</span><span class="gcard-side"><span class="gcard-faces" aria-hidden="true"><img src="/assets/img/silver-palace/characters/detective.webp" alt="" width="24" height="24" loading="lazy" decoding="async"><img src="/assets/img/silver-palace/characters/lorin.webp" alt="" width="24" height="24" loading="lazy" decoding="async"><img src="/assets/img/silver-palace/characters/firtho.webp" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="gcard-min">약 7분</span></span></div>
           <h3>세계관·탐정 추리·전투 시스템 총정리</h3>
           <p>실버니아와 LS, 사건 파일로 단서를 맞추는 추리, 4인 교대와 공명·처형까지 1.0 기준으로 정리했습니다.</p>
           <span class="gcard-foot">가이드 읽기 <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
         </a>
 
         <a class="gcard" href="/ko/guides/silver-palace-launch-platform-checklist/">
-          <div class="gcard-top"><span class="gcard-tag">출시 · 플랫폼 · 설치</span><span class="gcard-min">약 6분</span></div>
+          <div class="gcard-top"><span class="gcard-tag">출시 · 플랫폼 · 설치</span><span class="gcard-side"><span class="gcard-faces" aria-hidden="true"><img src="/assets/img/silver-palace/characters/cinderella.webp" alt="" width="24" height="24" loading="lazy" decoding="async"><img src="/assets/img/silver-palace/characters/gratia.webp" alt="" width="24" height="24" loading="lazy" decoding="async"><img src="/assets/img/silver-palace/characters/rex.webp" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="gcard-min">약 6분</span></span></div>
           <h3>출시 현황·지원 플랫폼·설치 체크리스트</h3>
           <p>PC·PS5·iOS·Android 요구 사양과 용량, 서버·계정 연동, 첫날 할 일과 출시 혜택을 정리했습니다.</p>
           <span class="gcard-foot">가이드 읽기 <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
         </a>
 
         <a class="gcard" href="/ko/guides/silver-palace-team-attributes-stamina/">
-          <div class="gcard-top"><span class="gcard-tag">속성 · 파티 · 활력</span><span class="gcard-min">약 6분</span></div>
+          <div class="gcard-top"><span class="gcard-tag">속성 · 파티 · 활력</span><span class="gcard-side"><span class="gcard-faces" aria-hidden="true"><img src="/assets/img/silver-palace/characters/cordelia.webp" alt="" width="24" height="24" loading="lazy" decoding="async"><img src="/assets/img/silver-palace/characters/morgane.webp" alt="" width="24" height="24" loading="lazy" decoding="async"><img src="/assets/img/silver-palace/characters/susan.webp" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="gcard-min">약 6분</span></span></div>
           <h3>속성·파티 편성·활력·천장 기초 가이드</h3>
           <p>7속성과 4역할, 4인 파티의 기본 틀, 활력 240과 자유 시간 300, 공연별 천장을 정리했습니다.</p>
           <span class="gcard-foot">가이드 읽기 <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
@@ -953,21 +1198,21 @@
               <div class="db-filter-row">
                 <span class="db-filter-label">속성</span>
                 <button type="button" class="db-chip active" data-filter-group="attr" data-filter-value="all" onclick="setDbFilter('attr','all')">전체</button>
-                <button type="button" class="db-chip" data-filter-group="attr" data-filter-value="ignis" onclick="setDbFilter('attr','ignis')">연소</button>
-                <button type="button" class="db-chip" data-filter-group="attr" data-filter-value="glacies" onclick="setDbFilter('attr','glacies')">응결</button>
-                <button type="button" class="db-chip" data-filter-group="attr" data-filter-value="fulmen" onclick="setDbFilter('attr','fulmen')">전격</button>
-                <button type="button" class="db-chip" data-filter-group="attr" data-filter-value="gravitas" onclick="setDbFilter('attr','gravitas')">중력</button>
-                <button type="button" class="db-chip" data-filter-group="attr" data-filter-value="radiatio" onclick="setDbFilter('attr','radiatio')">방사</button>
-                <button type="button" class="db-chip" data-filter-group="attr" data-filter-value="alba" onclick="setDbFilter('attr','alba')">정화</button>
-                <button type="button" class="db-chip" data-filter-group="attr" data-filter-value="ferrugo" onclick="setDbFilter('attr','ferrugo')">부식</button>
+                <button type="button" class="db-chip" style="--attr-color:#ff7a4d" data-filter-group="attr" data-filter-value="ignis" onclick="setDbFilter('attr','ignis')"><svg class="glyph" aria-hidden="true"><use href="#el-ignis"></use></svg>연소</button>
+                <button type="button" class="db-chip" style="--attr-color:#6cc8f2" data-filter-group="attr" data-filter-value="glacies" onclick="setDbFilter('attr','glacies')"><svg class="glyph" aria-hidden="true"><use href="#el-glacies"></use></svg>응결</button>
+                <button type="button" class="db-chip" style="--attr-color:#f2cf4a" data-filter-group="attr" data-filter-value="fulmen" onclick="setDbFilter('attr','fulmen')"><svg class="glyph" aria-hidden="true"><use href="#el-fulmen"></use></svg>전격</button>
+                <button type="button" class="db-chip" style="--attr-color:#a78bfa" data-filter-group="attr" data-filter-value="gravitas" onclick="setDbFilter('attr','gravitas')"><svg class="glyph" aria-hidden="true"><use href="#el-gravitas"></use></svg>중력</button>
+                <button type="button" class="db-chip" style="--attr-color:#4ade80" data-filter-group="attr" data-filter-value="radiatio" onclick="setDbFilter('attr','radiatio')"><svg class="glyph" aria-hidden="true"><use href="#el-radiatio"></use></svg>방사</button>
+                <button type="button" class="db-chip" style="--attr-color:#cbb075" data-filter-group="attr" data-filter-value="alba" onclick="setDbFilter('attr','alba')"><svg class="glyph" aria-hidden="true"><use href="#el-alba"></use></svg>정화</button>
+                <button type="button" class="db-chip" style="--attr-color:#d98a5b" data-filter-group="attr" data-filter-value="ferrugo" onclick="setDbFilter('attr','ferrugo')"><svg class="glyph" aria-hidden="true"><use href="#el-ferrugo"></use></svg>부식</button>
               </div>
               <div class="db-filter-row">
                 <span class="db-filter-label">역할</span>
                 <button type="button" class="db-chip active" data-filter-group="role" data-filter-value="all" onclick="setDbFilter('role','all')">전체</button>
-                <button type="button" class="db-chip" data-filter-group="role" data-filter-value="dealer" onclick="setDbFilter('role','dealer')">메인 딜러</button>
-                <button type="button" class="db-chip" data-filter-group="role" data-filter-value="breaker" onclick="setDbFilter('role','breaker')">격파</button>
-                <button type="button" class="db-chip" data-filter-group="role" data-filter-value="support" onclick="setDbFilter('role','support')">서포터</button>
-                <button type="button" class="db-chip" data-filter-group="role" data-filter-value="sustain" onclick="setDbFilter('role','sustain')">생존</button>
+                <button type="button" class="db-chip" data-filter-group="role" data-filter-value="dealer" onclick="setDbFilter('role','dealer')"><svg class="glyph" aria-hidden="true"><use href="#role-dealer"></use></svg>메인 딜러</button>
+                <button type="button" class="db-chip" data-filter-group="role" data-filter-value="breaker" onclick="setDbFilter('role','breaker')"><svg class="glyph" aria-hidden="true"><use href="#role-breaker"></use></svg>격파</button>
+                <button type="button" class="db-chip" data-filter-group="role" data-filter-value="support" onclick="setDbFilter('role','support')"><svg class="glyph" aria-hidden="true"><use href="#role-support"></use></svg>서포터</button>
+                <button type="button" class="db-chip" data-filter-group="role" data-filter-value="sustain" onclick="setDbFilter('role','sustain')"><svg class="glyph" aria-hidden="true"><use href="#role-sustain"></use></svg>생존</button>
               </div>
               <div class="db-filter-row">
                 <span class="db-filter-label">등급</span>
@@ -982,8 +1227,8 @@
             <div id="roster-grid" class="db-grid"></div>
             <p class="db-note">
               등급·속성·역할은 1.0 공개 정보와 커뮤니티 DB(Prydwen·silpal.gg)의 표기를 대조해 적었습니다.
-              카드를 누르면 오른쪽(모바일은 아래) 4인 파티에 들어가고, 다시 누르면 뻐집니다.
-              역할은 메인 딜러·격파·서포터·생존 네 갈래로 묶고, 카드에는 세부 표기(스킬·공명)를 함께 적었습니다.
+              초상화·전신 일러스트는 <a href="https://silverpalace.elementagames.com/ko-kr/roles" target="_blank" rel="noopener noreferrer">실버 팰리스 공식 캐릭터 소개</a>의 이미지를 내려받아 씁니다.
+              카드를 누르면 오른쪽(모바일은 아래) 4인 파티에 들어가고, 다시 누르면 뻐집니다. 카드 오른쪽 위 ⓘ를 누르면 전신 일러스트와 획득처를 볼 수 있습니다.
             </p>
           </div>
 
@@ -1125,13 +1370,13 @@
               <table class="data">
                 <thead><tr><th>속성</th><th>표기</th><th>확인된 캐릭터</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>연소</strong></td><td class="attr">Ignis</td><td>신데렐라 · 코델리아 · 붉은 장미 · 알프</td></tr>
-                  <tr><td><strong>응결</strong></td><td class="attr">Glacies</td><td>그라티아 · 벤담 · 아르고스</td></tr>
-                  <tr><td><strong>전격</strong></td><td class="attr">Fulmen</td><td>렉스 · 로른 · 그림</td></tr>
-                  <tr><td><strong>중력</strong></td><td class="attr">Gravitas</td><td>탐정 · 수잔 · 페시</td></tr>
-                  <tr><td><strong>방사</strong></td><td class="attr">Radiatio</td><td>퍼소 · 덜커덩 팀장 · 블루텅</td></tr>
-                  <tr><td><strong>정화</strong></td><td class="attr">Alba</td><td>신시아 2세 · 틴슬리 · 구시아</td></tr>
-                  <tr><td><strong>부식</strong></td><td class="attr">Ferrugo</td><td>모르가네</td></tr>
+                  <tr><td><span class="attr-cell" style="--attr-color:#ff7a4d"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-ignis"></use></svg></span><strong>연소</strong></span></td><td class="attr">Ignis</td><td>신데렐라 · 코델리아 · 붉은 장미 · 알프</td></tr>
+                  <tr><td><span class="attr-cell" style="--attr-color:#6cc8f2"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-glacies"></use></svg></span><strong>응결</strong></span></td><td class="attr">Glacies</td><td>그라티아 · 벤담 · 아르고스</td></tr>
+                  <tr><td><span class="attr-cell" style="--attr-color:#f2cf4a"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-fulmen"></use></svg></span><strong>전격</strong></span></td><td class="attr">Fulmen</td><td>렉스 · 로른 · 그림</td></tr>
+                  <tr><td><span class="attr-cell" style="--attr-color:#a78bfa"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-gravitas"></use></svg></span><strong>중력</strong></span></td><td class="attr">Gravitas</td><td>탐정 · 수잔 · 페시</td></tr>
+                  <tr><td><span class="attr-cell" style="--attr-color:#4ade80"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-radiatio"></use></svg></span><strong>방사</strong></span></td><td class="attr">Radiatio</td><td>퍼소 · 덜커덩 팀장 · 블루텅</td></tr>
+                  <tr><td><span class="attr-cell" style="--attr-color:#cbb075"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-alba"></use></svg></span><strong>정화</strong></span></td><td class="attr">Alba</td><td>신시아 2세 · 틴슬리 · 구시아</td></tr>
+                  <tr><td><span class="attr-cell" style="--attr-color:#d98a5b"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-ferrugo"></use></svg></span><strong>부식</strong></span></td><td class="attr">Ferrugo</td><td>모르가네</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1154,10 +1399,10 @@
               <table class="data">
                 <thead><tr><th>역할</th><th>인원</th><th>대표 캐릭터</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>딜러</strong></td><td class="attr">5</td><td>신데렐라 · 탐정 · 렉스 · 알프 · 벤담</td></tr>
-                  <tr><td><strong>제압</strong></td><td class="attr">4</td><td>틴슬리 · 코델리아 · 로른 · 덜커덩 팀장</td></tr>
-                  <tr><td><strong>서포터</strong></td><td class="attr">8</td><td>신시아 2세 · 모르가네 · 아르고스 · 구시아</td></tr>
-                  <tr><td><strong>생존</strong></td><td class="attr">3</td><td>그라티아 · 퍼소 · 페시</td></tr>
+                  <tr><td><span class="attr-cell"><span class="attr-badge" style="--attr-color:var(--gold)"><svg class="glyph" aria-hidden="true"><use href="#role-dealer"></use></svg></span><strong>딜러</strong></span></td><td class="attr">5</td><td>신데렐라 · 탐정 · 렉스 · 알프 · 벤담</td></tr>
+                  <tr><td><span class="attr-cell"><span class="attr-badge" style="--attr-color:var(--gold)"><svg class="glyph" aria-hidden="true"><use href="#role-breaker"></use></svg></span><strong>제압</strong></span></td><td class="attr">4</td><td>틴슬리 · 코델리아 · 로른 · 덜커덩 팀장</td></tr>
+                  <tr><td><span class="attr-cell"><span class="attr-badge" style="--attr-color:var(--gold)"><svg class="glyph" aria-hidden="true"><use href="#role-support"></use></svg></span><strong>서포터</strong></span></td><td class="attr">8</td><td>신시아 2세 · 모르가네 · 아르고스 · 구시아</td></tr>
+                  <tr><td><span class="attr-cell"><span class="attr-badge" style="--attr-color:var(--gold)"><svg class="glyph" aria-hidden="true"><use href="#role-sustain"></use></svg></span><strong>생존</strong></span></td><td class="attr">3</td><td>그라티아 · 퍼소 · 페시</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1419,6 +1664,20 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="char-modal" onclick="if(event.target===this) closeModal('char-modal')">
+  <div class="modal-card char-modal" role="dialog" aria-modal="true" aria-labelledby="char-modal-name">
+    <div class="modal-head">
+      <div>
+        <p class="char-kicker" id="char-modal-kicker"></p>
+        <h3 id="char-modal-name"></h3>
+      </div>
+      <button type="button" class="btn btn--quiet btn--sm" onclick="closeModal('char-modal')">닫기</button>
+    </div>
+    <div id="char-modal-body"></div>
+    <p class="modal-foot">초상화·전신 일러스트: <a href="https://silverpalace.elementagames.com/ko-kr/roles" target="_blank" rel="noopener noreferrer">실버 팰리스 공식 캐릭터 소개</a> · 등급·속성·역할은 1.0 기준입니다.</p>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1464,64 +1723,64 @@ const ROLE_LABEL = { dealer: "딜러", breaker: "제압", support: "서포터", 
 // 1.0 기준 20명. 등급·속성·전투 역할은 공개 정보와 커뮤니티 DB(Prydwen·silpal.gg) 표기를 대조했습니다.
 // obtain: free(무료·기본 지급) / banner(공연 뽑기) / soon(예정)
 const ROSTER = [
-  { name: "탐정", en: "Detective", rarity: 5, attr: "gravitas", role: "dealer", roleLabel: "스킬 딜러",
+  { id: "detective", name: "탐정", en: "Detective", rarity: 5, attr: "gravitas", role: "dealer", roleLabel: "스킬 딜러",
     job: "탐정", sub: "까마귀의 발톱", obtain: "free", obtainLabel: "기본 지급",
     obtainDetail: "주인공. 처음부터 사용 가능한 5성" },
-  { name: "신데렐라", en: "Cinderella", rarity: 5, attr: "ignis", role: "dealer", roleLabel: "스킬 딜러",
+  { id: "cinderella", name: "신데렐라", en: "Cinderella", rarity: 5, attr: "ignis", role: "dealer", roleLabel: "스킬 딜러",
     job: "복수자", sub: "개미의 복수", obtain: "banner", obtainLabel: "한정 공연",
     obtainDetail: "기간 한정 공연 「개미의 복수」 (2027-01-04까지)" },
-  { name: "신시아 2세", en: "Cynthia II", rarity: 5, attr: "alba", role: "support", roleLabel: "전장 서포터",
+  { id: "cynthia-2", name: "신시아 2세", en: "Cynthia II", rarity: 5, attr: "alba", role: "support", roleLabel: "전장 서포터",
     job: "영애", sub: "싹튼 황금 나뭇가지", obtain: "free", obtainLabel: "출석 무료",
     obtainDetail: "14일 추론 출석으로 무료 지급 · 상설 공연에도 포함" },
-  { name: "그라티아", en: "Gratia", rarity: 5, attr: "glacies", role: "sustain", roleLabel: "생존 힐러",
+  { id: "gratia", name: "그라티아", en: "Gratia", rarity: 5, attr: "glacies", role: "sustain", roleLabel: "생존 힐러",
     job: "기사", sub: "여왕의 은총", obtain: "banner", obtainLabel: "상설 공연",
     obtainDetail: "상설 공연 「막이 내린 뒤」 · 신인 탐정 데뷔 공연" },
-  { name: "렉스", en: "Rex", rarity: 5, attr: "fulmen", role: "dealer", roleLabel: "공명 딜러",
+  { id: "rex", name: "렉스", en: "Rex", rarity: 5, attr: "fulmen", role: "dealer", roleLabel: "공명 딜러",
     job: "감독관", sub: "흑과 백의 천칭", obtain: "banner", obtainLabel: "상설 공연",
     obtainDetail: "상설 공연 「막이 내린 뒤」" },
-  { name: "틴슬리", en: "Tinsley", rarity: 5, attr: "alba", role: "breaker", roleLabel: "공명 제압",
+  { id: "tinsley", name: "틴슬리", en: "Tinsley", rarity: 5, attr: "alba", role: "breaker", roleLabel: "공명 제압",
     job: "우등생", sub: "위대한 유산", obtain: "banner", obtainLabel: "상설 공연",
     obtainDetail: "상설 공연 「막이 내린 뒤」" },
-  { name: "모르가네", en: "Morgane", rarity: 5, attr: "ferrugo", role: "support", roleLabel: "공명 서포터",
+  { id: "morgane", name: "모르가네", en: "Morgane", rarity: 5, attr: "ferrugo", role: "support", roleLabel: "공명 서포터",
     job: "묘지기", sub: "꿰뚫어 보는 마녀", obtain: "banner", obtainLabel: "상설 공연",
     obtainDetail: "상설 공연 「막이 내린 뒤」 (모르간으로도 불립니다)" },
-  { name: "붉은 장미", en: "Red Rose", rarity: 5, attr: "ignis", role: "support", roleLabel: "스킬 서포터",
+  { id: "red-rose", name: "붉은 장미", en: "Red Rose", rarity: 5, attr: "ignis", role: "support", roleLabel: "스킬 서포터",
     job: "댄서", sub: "장미는 살상용 무기", obtain: "soon", obtainLabel: "1/4 예정",
     obtainDetail: "2027-01-04 기간 한정 공연 「핏빛 성상에 피어난 장미」로 등장 예정" },
-  { name: "알프", en: "Alf", rarity: 4, attr: "ignis", role: "dealer", roleLabel: "공명 딜러",
+  { id: "alf", name: "알프", en: "Alf", rarity: 4, attr: "ignis", role: "dealer", roleLabel: "공명 딜러",
     job: "메이드", sub: "당신만을 위한 이야기", obtain: "banner", obtainLabel: "상설 공연",
     obtainDetail: "상설 공연 · 신인 탐정 데뷔 공연" },
-  { name: "아르고스", en: "Argos", rarity: 4, attr: "glacies", role: "support", roleLabel: "전장 서포터",
+  { id: "argos", name: "아르고스", en: "Argos", rarity: 4, attr: "glacies", role: "support", roleLabel: "전장 서포터",
     job: "바텐더", sub: "아르고스의 눈", obtain: "banner", obtainLabel: "공연 UP",
     obtainDetail: "「개미의 복수」 UP 대상 · 상설 공연" },
-  { name: "벤담", en: "Bentham", rarity: 4, attr: "glacies", role: "dealer", roleLabel: "공명 딜러",
+  { id: "bentham", name: "벤담", en: "Bentham", rarity: 4, attr: "glacies", role: "dealer", roleLabel: "공명 딜러",
     job: "비서", sub: "쿼츠 넷", obtain: "banner", obtainLabel: "공연 UP",
     obtainDetail: "「개미의 복수」 UP 대상 · 상설 공연" },
-  { name: "퍼소", en: "Firtho", rarity: 4, attr: "radiatio", role: "sustain", roleLabel: "생존 힐러",
+  { id: "firtho", name: "퍼소", en: "Firtho", rarity: 4, attr: "radiatio", role: "sustain", roleLabel: "생존 힐러",
     job: "의사", sub: "메디컬 랜싯", obtain: "banner", obtainLabel: "공연 UP",
     obtainDetail: "「개미의 복수」 UP 대상 · 상설 공연 (피르소로도 불립니다)" },
-  { name: "로른", en: "Lorin", rarity: 4, attr: "fulmen", role: "breaker", roleLabel: "공명 제압",
+  { id: "lorin", name: "로른", en: "Lorin", rarity: 4, attr: "fulmen", role: "breaker", roleLabel: "공명 제압",
     job: "경감", sub: "빠질 수 없는 조각", obtain: "banner", obtainLabel: "상설 공연",
     obtainDetail: "상설 공연 · 신인 탐정 데뷔 공연" },
-  { name: "그림", en: "Grimm", rarity: 4, attr: "fulmen", role: "support", roleLabel: "전장 서포터",
+  { id: "grimm", name: "그림", en: "Grimm", rarity: 4, attr: "fulmen", role: "support", roleLabel: "전장 서포터",
     job: "기자", sub: "철펜의 독설가", obtain: "banner", obtainLabel: "상설 공연",
     obtainDetail: "상설 공연 · 신인 탐정 데뷔 공연" },
-  { name: "덜커덩 팀장", en: "Captain Kaboom", rarity: 4, attr: "radiatio", role: "breaker", roleLabel: "스킬 제압",
+  { id: "kaboom", name: "덜커덩 팀장", en: "Captain Kaboom", rarity: 4, attr: "radiatio", role: "breaker", roleLabel: "스킬 제압",
     job: "수리공", sub: "스패너와 동요", obtain: "banner", obtainLabel: "상설 공연",
     obtainDetail: "상설 공연 · 신인 탐정 데뷔 공연 (캡틴 카붐으로도 불립니다)" },
-  { name: "블루텅", en: "Skink", rarity: 4, attr: "radiatio", role: "support", roleLabel: "전장 서포터",
+  { id: "skink", name: "블루텅", en: "Skink", rarity: 4, attr: "radiatio", role: "support", roleLabel: "전장 서포터",
     job: "참모", sub: "구밀복검", obtain: "banner", obtainLabel: "상설 공연",
     obtainDetail: "상설 공연 · 신인 탐정 데뷔 공연 (스킹크로도 불립니다)" },
-  { name: "구시아", en: "Gucia", rarity: 4, attr: "alba", role: "support", roleLabel: "공명 서포터",
+  { id: "gucia", name: "구시아", en: "Gucia", rarity: 4, attr: "alba", role: "support", roleLabel: "공명 서포터",
     job: "견습생", sub: "상아탑에서 온 자", obtain: "banner", obtainLabel: "상설 공연",
     obtainDetail: "상설 공연 · 신인 탐정 데뷔 공연" },
-  { name: "코델리아", en: "Cordelia", rarity: 4, attr: "ignis", role: "breaker", roleLabel: "스킬 제압",
+  { id: "cordelia", name: "코델리아", en: "Cordelia", rarity: 4, attr: "ignis", role: "breaker", roleLabel: "스킬 제압",
     job: "불량 학생", sub: "고난의 때", obtain: "free", obtainLabel: "사전예약 무료",
     obtainDetail: "글로벌 사전예약 달성 보상 4성 · 상설 공연에도 포함" },
-  { name: "페시", en: "Feys", rarity: 4, attr: "gravitas", role: "sustain", roleLabel: "생존 힐러",
+  { id: "feys", name: "페시", en: "Feys", rarity: 4, attr: "gravitas", role: "sustain", roleLabel: "생존 힐러",
     job: "리셉셔니스트", sub: "강을 떠도는 배", obtain: "banner", obtainLabel: "상설 공연",
     obtainDetail: "상설 공연 · 신인 탐정 데뷔 공연" },
-  { name: "수잔", en: "Susan", rarity: 4, attr: "gravitas", role: "support", roleLabel: "전장 서포터",
+  { id: "susan", name: "수잔", en: "Susan", rarity: 4, attr: "gravitas", role: "support", roleLabel: "전장 서포터",
     job: "집배원", sub: "길 잃은 침묵의 새", obtain: "banner", obtainLabel: "상설 공연",
     obtainDetail: "상설 공연 · 신인 탐정 데뷔 공연" }
 ];
@@ -1831,6 +2090,16 @@ function attrOf(c) { return ATTR_INFO[c.attr] || { ko: c.attr, lat: c.attr, colo
 function escAttr(v) {
   return String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
+function portraitUrl(c) { return "/assets/img/silver-palace/characters/" + c.id + ".webp"; }
+function artUrl(c) { return "/assets/img/silver-palace/art/" + c.id + ".webp"; }
+function attrGlyph(k) { return '<svg class="glyph" aria-hidden="true"><use href="#el-' + k + '"></use></svg>'; }
+function roleGlyph(r) { return '<svg class="glyph" aria-hidden="true"><use href="#role-' + r + '"></use></svg>'; }
+function dbCardKey(event, name) {
+  if (event.key === "Enter" || event.key === " " || event.key === "Spacebar") {
+    event.preventDefault();
+    toggleSquadMember(name);
+  }
+}
 
 function matchesDb(c) {
   if (dbFilter.attr !== "all" && c.attr !== dbFilter.attr) return false;
@@ -1897,23 +2166,30 @@ function renderRoster() {
     const a = attrOf(c);
     const inSquad = selectedSquad.indexOf(c.name) >= 0;
     const obtainCls = c.obtain === "free" ? " db-tag--free" : (c.obtain === "soon" ? " db-tag--soon" : "");
-    return '<button type="button" class="db-card' + (inSquad ? " is-in" : "") + '"' +
+    return '<div class="db-card r' + c.rarity + (inSquad ? " is-in" : "") + '"' +
+      ' role="button" tabindex="0" aria-pressed="' + (inSquad ? "true" : "false") + '"' +
       ' style="--attr-color:' + a.color + '" data-attr="' + c.attr + '" data-role="' + c.role + '"' +
-      ' data-rarity="' + c.rarity + '" aria-pressed="' + (inSquad ? "true" : "false") + '"' +
-      ' title="' + escAttr(c.obtainDetail) + '" onclick="toggleSquadMember(\'' + escAttr(c.name) + '\')">' +
+      ' data-rarity="' + c.rarity + '" title="' + escAttr(c.obtainDetail) + '"' +
+      ' onclick="toggleSquadMember(\'' + escAttr(c.name) + '\')" onkeydown="dbCardKey(event,\'' + escAttr(c.name) + '\')">' +
+      '<button type="button" class="db-more" aria-label="' + escAttr(c.name) + ' 상세 보기" onclick="event.stopPropagation(); openCharModal(\'' + escAttr(c.name) + '\')">' +
+        '<svg class="icon icon--sm" aria-hidden="true"><use href="#i-info"></use></svg>' +
+      '</button>' +
       '<span class="db-card-top">' +
-        '<span class="db-monogram" aria-hidden="true">' + escAttr(c.name.charAt(0)) + '</span>' +
+        '<span class="db-portrait">' +
+          '<img src="' + portraitUrl(c) + '" alt="" width="56" height="56" loading="lazy" decoding="async">' +
+          '<span class="attr-badge" style="--attr-color:' + a.color + '">' + attrGlyph(c.attr) + '</span>' +
+        '</span>' +
         '<span class="db-id"><span class="db-name">' + escAttr(c.name) + '</span>' +
         '<span class="db-en">' + escAttr(c.en) + '</span></span>' +
-        '<span class="db-star">' + c.rarity + '★</span>' +
       '</span>' +
       '<span class="db-tags">' +
-        '<span class="db-tag db-tag--attr">' + escAttr(a.ko) + '</span>' +
+        '<span class="db-tag db-tag--star">' + c.rarity + '★</span>' +
+        '<span class="db-tag db-tag--attr">' + attrGlyph(c.attr) + escAttr(a.ko) + '</span>' +
         '<span class="db-tag">' + escAttr(c.roleLabel) + '</span>' +
         '<span class="db-tag' + obtainCls + '">' + escAttr(c.obtainLabel) + '</span>' +
       '</span>' +
       '<span class="db-card-meta"><b>' + escAttr(c.job) + '</b> · ' + escAttr(c.sub) + '</span>' +
-      '</button>';
+      '</div>';
   }).join("");
 }
 
@@ -1924,15 +2200,19 @@ function renderSquad() {
       const name = selectedSquad[i];
       const char = ROSTER.find(r => r.name === name);
       if (!char) {
-        return '<div class="squad-slot"><div class="slot-no">SLOT ' + (i + 1) + '</div>' +
-          '<div class="slot-meta" style="margin-top:4px">비어 있음</div></div>';
+        return '<div class="squad-slot is-empty">' +
+          '<span class="slot-ghost" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></span>' +
+          '<span class="slot-body"><span class="slot-no">SLOT ' + (i + 1) + '</span>' +
+          '<span class="slot-meta">비어 있음</span></span></div>';
       }
       const a = attrOf(char);
       return '<button type="button" class="squad-slot is-filled" style="text-align:left;cursor:pointer" ' +
-        'title="빼기" onclick="toggleSquadMember(\'' + escAttr(char.name) + '\')">' +
-        '<div class="slot-no">SLOT ' + (i + 1) + '</div>' +
-        '<div class="slot-name">' + escAttr(char.name) + '</div>' +
-        '<div class="slot-meta" style="color:' + a.color + '">' + escAttr(a.ko) + ' · ' + escAttr(char.roleLabel) + '</div>' +
+        'title="빼기" aria-label="' + escAttr(char.name) + ' 파티에서 빼기" onclick="toggleSquadMember(\'' + escAttr(char.name) + '\')">' +
+        '<img class="slot-portrait" src="' + portraitUrl(char) + '" alt="" width="36" height="36" loading="lazy" decoding="async">' +
+        '<span class="slot-body"><span class="slot-no">SLOT ' + (i + 1) + '</span>' +
+        '<span class="slot-name">' + escAttr(char.name) + '</span>' +
+        '<span class="slot-meta" style="color:' + a.color + '">' + escAttr(a.ko) + ' · ' + escAttr(char.roleLabel) + '</span></span>' +
+        '<span class="slot-x" aria-hidden="true">×</span>' +
         '</button>';
     }).join("");
   }
@@ -1949,7 +2229,7 @@ function renderSquad() {
       ? keys.map(k => {
           const a = ATTR_INFO[k] || { ko: k, color: "#d9b779" };
           return '<div class="squad-attr-row" style="--attr-color:' + a.color + '">' +
-            '<span class="nm">' + escAttr(a.ko) + '</span>' +
+            '<span class="nm">' + attrGlyph(k) + escAttr(a.ko) + '</span>' +
             '<span class="squad-attr-bar"><span style="width:' + (attrs[k] / 4 * 100) + '%"></span></span>' +
             '<span class="cnt">' + attrs[k] + '</span></div>';
         }).join("")
@@ -2063,6 +2343,56 @@ function openReportModal() {
 }
 function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
+/* --------------------------------------------- 캐릭터 상세 모달 ------------------------------------------ */
+let charModalName = "";
+
+function openCharModal(name) {
+  const c = ROSTER.find(r => r.name === name);
+  if (!c) return;
+  charModalName = name;
+  renderCharModal();
+  document.getElementById("char-modal").classList.add("open");
+}
+
+function charModalSquad() {
+  toggleSquadMember(charModalName);
+  renderCharModal();
+}
+
+function renderCharModal() {
+  const c = ROSTER.find(r => r.name === charModalName);
+  if (!c) return;
+  const a = attrOf(c);
+  const inSquad = selectedSquad.indexOf(c.name) >= 0;
+  document.getElementById("char-modal-name").textContent = c.name;
+  document.getElementById("char-modal-kicker").textContent = c.en + " · " + a.lat;
+  document.getElementById("char-modal-body").innerHTML =
+    '<div class="char-stage" style="--attr-color:' + a.color + '">' +
+      '<div class="char-art">' +
+        '<img src="' + artUrl(c) + '" alt="' + escAttr(c.name) + ' 전신 일러스트" width="380" height="388" decoding="async">' +
+      '</div>' +
+      '<div>' +
+        '<div class="char-facts">' +
+          '<div class="char-fact">' +
+            '<span class="attr-badge attr-badge--lg">' + attrGlyph(c.attr) + '</span>' +
+            '<b>' + escAttr(a.ko) + '</b><span>' + escAttr(a.lat) + '</span>' +
+            '<span class="dot"></span><span>' + escAttr(c.roleLabel) + '</span>' +
+          '</div>' +
+          '<div class="char-fact"><b>' + c.rarity + '성</b><span class="dot"></span>' +
+            '<span>' + escAttr(ROLE_LABEL[c.role] || c.role) + '</span></div>' +
+          '<div class="char-fact"><b>' + escAttr(c.obtainLabel) + '</b><span class="dot"></span>' +
+            '<span>' + escAttr(c.job) + ' · ' + escAttr(c.sub) + '</span></div>' +
+          '<p class="char-note">' + escAttr(c.obtainDetail) + '</p>' +
+        '</div>' +
+        '<div class="char-actions">' +
+          '<button type="button" class="btn ' + (inSquad ? "btn--quiet" : "btn--gold") + ' btn--sm" onclick="charModalSquad()">' +
+            (inSquad ? "파티에서 빼기" : "파티에 넣기") + '</button>' +
+          '<a class="btn btn--quiet btn--sm" href="https://silverpalace.elementagames.com/ko-kr/roles" target="_blank" rel="noopener noreferrer">공식 캐릭터 소개 <span aria-hidden="true">↗</span></a>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+}
+
 function reportBody() {
   const title = document.getElementById("report-title").value.trim();
   const note = document.getElementById("report-note").value.trim();
@@ -2125,6 +2455,7 @@ document.addEventListener("keydown", e => {
   } else if (e.key === "Escape") {
     closeModal("version-modal");
     closeModal("report-modal");
+    closeModal("char-modal");
   }
 });
 
