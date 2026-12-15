@@ -758,6 +758,45 @@
   .squad-attr-bar { flex: 1; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, .07); overflow: hidden; }
   .squad-attr-bar span { display: block; height: 100%; border-radius: 999px; background: var(--attr-color, var(--gold)); }
   .squad-attr-row .cnt { font-family: var(--mono); font-size: 10.5px; color: var(--text-3); }
+
+  /* 4인 파티 진단 — 역할·공명·대체·공유. 좁은 레일에서도 가로 넘침이 없도록 전부
+     min-width:0 + overflow-wrap 으로 잡아 둡니다. */
+  .squad-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin: 12px 0 0; }
+  .squad-role {
+    display: flex; align-items: center; gap: 5px; min-width: 0; padding: 5px 7px;
+    border-radius: 8px; border: 1px solid var(--line); background: var(--bg);
+    font-size: 10.8px; font-weight: 650; color: var(--text-3);
+  }
+  .squad-role .glyph { width: 11px; height: 11px; flex: none; color: currentColor; }
+  .squad-role .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .squad-role .ct { margin-left: auto; font-family: var(--mono); font-size: 10px; flex: none; }
+  .squad-role.is-on { border-color: var(--gold-line); background: var(--gold-soft); color: var(--gold-2); }
+  .squad-role.is-miss { border-color: rgba(242, 121, 141, .32); background: var(--rose-soft); color: var(--rose); }
+  .squad-diag { display: grid; gap: 8px; margin: 10px 0 0; }
+  .sd-row { display: grid; gap: 2px; min-width: 0; }
+  .sd-k { font-size: 9.6px; font-weight: 800; letter-spacing: .08em; color: var(--text-3); }
+  .sd-v { font-size: 11.5px; line-height: 1.52; color: var(--text-2); overflow-wrap: anywhere; }
+  .sd-v b { color: var(--text); font-weight: 700; }
+  .sd-v .glyph { width: 10px; height: 10px; vertical-align: -1px; color: var(--attr-color, var(--gold)); }
+  .sd-pill {
+    display: inline-block; margin: 0 4px 4px 0; padding: 1px 7px; border-radius: 999px;
+    border: 1px solid var(--line-2); background: var(--surface-2);
+    font-size: 10.2px; font-weight: 700; color: var(--text-2);
+  }
+  .sd-pill.is-warn { border-color: rgba(242, 121, 141, .32); color: var(--rose); }
+  .sd-pill.is-ok { border-color: rgba(67, 214, 163, .32); color: var(--emerald); }
+  .sd-list { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+  .sd-list li {
+    display: grid; gap: 1px; min-width: 0; padding: 6px 8px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--bg); font-size: 11.2px; line-height: 1.45;
+    color: var(--text-2); overflow-wrap: anywhere;
+  }
+  .sd-list li .h { color: var(--text); font-weight: 700; }
+  .sd-list li .s { color: var(--text-3); font-size: 10.6px; }
+  .sd-box { padding: 7px 9px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg); }
+  .sd-box.is-warn { border-color: rgba(242, 121, 141, .3); background: var(--rose-soft); }
+  .sd-box.is-ok { border-color: rgba(67, 214, 163, .3); background: var(--emerald-soft); }
+  .sd-note { font-size: 10.6px; line-height: 1.5; color: var(--text-3); overflow-wrap: anywhere; }
   .squad-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .squad-presets .btn { flex: 1 1 auto; justify-content: center; }
   .squad-presets .btn.squad-presets-all { flex: 1 0 100%; }
@@ -949,8 +988,8 @@
   .matrix-kpi span { font-size: 10.5px; color: var(--text-3); letter-spacing: .04em; }
   @media (max-width: 620px) { .matrix-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
-<link rel="stylesheet" href="/assets/css/nexa-chrome.css?v=bdc3685ee2">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"실버 팰리스 공략 허브","url":"https://goldmir-95.github.io/silver-palace/","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ko","description":"실버 팰리스 1.0 캐릭터 20명 도감, 4인 파티 빌더, 7속성 상성, 탐정 추리 도구, 임무 검색, 쿠폰·활력·천장 계산을 한 페이지에 모은 공략 허브","isPartOf":{"@type":"WebSite","name":"NEXA","url":"https://goldmir-95.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NEXA","item":"https://goldmir-95.github.io/"},{"@type":"ListItem","position":2,"name":"실버 팰리스 공략","item":"https://goldmir-95.github.io/silver-palace/"}]},{"@type":"ItemList","name":"실버 팰리스 공략 가이드","itemListElement":[{"@type":"ListItem","position":1,"name":"실버 팰리스 세계관·탐정 추리·전투 시스템 총정리","url":"https://goldmir-95.github.io/ko/guides/silver-palace-world-detective-combat/"},{"@type":"ListItem","position":2,"name":"실버 팰리스 출시 현황·지원 플랫폼·설치 준비 체크리스트","url":"https://goldmir-95.github.io/ko/guides/silver-palace-launch-platform-checklist/"},{"@type":"ListItem","position":3,"name":"실버 팰리스 속성·파티 편성·활력·천장 기초 가이드","url":"https://goldmir-95.github.io/ko/guides/silver-palace-team-attributes-stamina/"},{"@type":"ListItem","position":4,"name":"실버 팰리스 보스 12종 패턴·약점 속성 & 게이트 8종 클리어 공략","url":"https://goldmir-95.github.io/ko/guides/silver-palace-boss-gate-guide/"},{"@type":"ListItem","position":5,"name":"실버 팰리스 리세마라·초반 5성 우선순위·무과금 4인 파티 & 첫 주 성장 루트","url":"https://goldmir-95.github.io/ko/guides/silver-palace-reroll-tier-guide/"},{"@type":"ListItem","position":6,"name":"실버 팰리스 파티 조합·속성 시너지 & 4인 스쿼드 편성 가이드","url":"https://goldmir-95.github.io/ko/guides/silver-palace-party-synergy-guide/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"실버 팰리스 쿠폰 SILVERPALACE1214는 언제까지 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 12월 21일 23:59(UTC+8), 한국 시간으로 12월 22일 00:59까지입니다. 캐릭터당 1회만 입력할 수 있고, 보상은 게임 우편함에서 30일 안에 받아야 합니다."}},{"@type":"Question","name":"실버 팰리스 활력은 최대 얼마이고 얼마나 걸려 차나요?","acceptedAnswer":{"@type":"Answer","text":"활력 상한은 240이고 6분당 1씩 회복되어 0에서 가득까지 24시간 걸립니다. 도시 탐험에 쓰는 자유 시간은 별도 게이지로 상한 300입니다."}},{"@type":"Question","name":"실버 팰리스 무료 캐릭터는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"뽑기 없이 확보되는 캐릭터는 여섯입니다. 탐정은 시작부터 5성으로 주어지고, 4성 벤담은 14일 추론 출석 2일차, 5성 신시아 2세는 3일차(전용 모티브는 14일차)에 들어옵니다. 4성 코델리아는 사전예약 달성 보상 우편, 로른은 메이저 케이스 1막 1절, 퍼소는 2막 3절에서 자동 합류합니다. 알프는 스토리 중 안내되는 첫 뽑기에서 확정으로 나옵니다."}},{"@type":"Question","name":"실버 팰리스 뽑기 천장은 몇 회인가요?","acceptedAnswer":{"@type":"Answer","text":"한정 캐릭터 공연은 100회, 상설 공연과 한정 모티브 공연은 80회, 초보자 공연은 50회입니다. 뽑기 1회에 리액터 결정 160개가 들고, 한정 캐릭터 누적 횟수는 다음 한정 캐릭터 공연으로 이월됩니다."}}]}]}</script>
+<link rel="stylesheet" href="/assets/css/nexa-chrome.css?v=82748cc78e">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"실버 팰리스 공략 허브","url":"https://goldmir-95.github.io/silver-palace/","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ko","description":"실버 팰리스 1.0 캐릭터 20명 도감, 4인 파티 빌더, 7속성 상성, 탐정 추리 도구, 임무 검색, 쿠폰·활력·천장 계산을 한 페이지에 모은 공략 허브","isPartOf":{"@type":"WebSite","name":"NEXA","url":"https://goldmir-95.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NEXA","item":"https://goldmir-95.github.io/"},{"@type":"ListItem","position":2,"name":"실버 팰리스 공략","item":"https://goldmir-95.github.io/silver-palace/"}]},{"@type":"ItemList","name":"실버 팰리스 공략 가이드","itemListElement":[{"@type":"ListItem","position":1,"name":"실버 팰리스 세계관·탐정 추리·전투 시스템 총정리","url":"https://goldmir-95.github.io/ko/guides/silver-palace-world-detective-combat/"},{"@type":"ListItem","position":2,"name":"실버 팰리스 출시 현황·지원 플랫폼·설치 준비 체크리스트","url":"https://goldmir-95.github.io/ko/guides/silver-palace-launch-platform-checklist/"},{"@type":"ListItem","position":3,"name":"실버 팰리스 속성·파티 편성·활력·천장 기초 가이드","url":"https://goldmir-95.github.io/ko/guides/silver-palace-team-attributes-stamina/"},{"@type":"ListItem","position":4,"name":"실버 팰리스 보스 12종 패턴·약점 속성 & 게이트 8종 클리어 공략","url":"https://goldmir-95.github.io/ko/guides/silver-palace-boss-gate-guide/"},{"@type":"ListItem","position":5,"name":"실버 팰리스 리세마라·초반 5성 우선순위·무과금 4인 파티 & 첫 주 성장 루트","url":"https://goldmir-95.github.io/ko/guides/silver-palace-reroll-tier-guide/"},{"@type":"ListItem","position":6,"name":"실버 팰리스 파티 조합·속성 시너지 & 4인 스쿼드 편성 가이드","url":"https://goldmir-95.github.io/ko/guides/silver-palace-party-synergy-guide/"},{"@type":"ListItem","position":7,"name":"실버 팰리스 일일·주간 루틴과 활력 240 파밍 가이드","url":"https://goldmir-95.github.io/ko/guides/silver-palace-daily-vitality-farming-guide/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"실버 팰리스 쿠폰 SILVERPALACE1214는 언제까지 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 12월 21일 23:59(UTC+8), 한국 시간으로 12월 22일 00:59까지입니다. 캐릭터당 1회만 입력할 수 있고, 보상은 게임 우편함에서 30일 안에 받아야 합니다."}},{"@type":"Question","name":"실버 팰리스 활력은 최대 얼마이고 얼마나 걸려 차나요?","acceptedAnswer":{"@type":"Answer","text":"활력 상한은 240이고 6분당 1씩 회복되어 0에서 가득까지 24시간 걸립니다. 도시 탐험에 쓰는 자유 시간은 별도 게이지로 상한 300입니다."}},{"@type":"Question","name":"실버 팰리스 무료 캐릭터는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"뽑기 없이 확보되는 캐릭터는 여섯입니다. 탐정은 시작부터 5성으로 주어지고, 4성 벤담은 14일 추론 출석 2일차, 5성 신시아 2세는 3일차(전용 모티브는 14일차)에 들어옵니다. 4성 코델리아는 사전예약 달성 보상 우편, 로른은 메이저 케이스 1막 1절, 퍼소는 2막 3절에서 자동 합류합니다. 알프는 스토리 중 안내되는 첫 뽑기에서 확정으로 나옵니다."}},{"@type":"Question","name":"실버 팰리스 뽑기 천장은 몇 회인가요?","acceptedAnswer":{"@type":"Answer","text":"한정 캐릭터 공연은 100회, 상설 공연과 한정 모티브 공연은 80회, 초보자 공연은 50회입니다. 뽑기 1회에 리액터 결정 160개가 들고, 한정 캐릭터 누적 횟수는 다음 한정 캐릭터 공연으로 이월됩니다."}}]}]}</script>
 </head>
 <body>
 
@@ -1016,7 +1055,7 @@
       <button type="button" class="nx-tab" role="tab" data-tab="routine" aria-selected="false" aria-controls="tab-routine" onclick="switchTab('routine')">활력·천장 <small>240</small></button>
       <button type="button" class="nx-tab" role="tab" data-tab="cipher" aria-selected="false" aria-controls="tab-cipher" onclick="switchTab('cipher')">추리 <small>4자리</small></button>
       <button type="button" class="nx-tab" role="tab" data-tab="board" aria-selected="false" aria-controls="tab-board" onclick="switchTab('board')">1.0 루틴 <small>게이트 8</small></button>
-      <button type="button" class="nx-tab" role="tab" data-tab="guides" aria-selected="false" aria-controls="tab-guides" onclick="switchTab('guides')">가이드 <small>6편</small></button>
+      <button type="button" class="nx-tab" role="tab" data-tab="guides" aria-selected="false" aria-controls="tab-guides" onclick="switchTab('guides')">가이드 <small>7편</small></button>
     </div>
     <span class="nx-tabbar-meta is-text mono">KR · 2026-12-16 기준</span>
   </div>
@@ -1510,6 +1549,12 @@
               <span class="pill pill--emerald">KST 05:00 초기화</span>
             </div>
             <div id="daily-routine-list"></div>
+            <p class="card-note">활력은 상한 240·6분당 1 회복이라 24시간이면 가득 차고, 그 뒤로는 회복이 멈춥니다. 게이트 한 판은 활력 30, 사건 회고는 60입니다.</p>
+            <div class="btn-row" style="margin-top:10px">
+              <a class="btn btn--quiet btn--sm" href="/ko/guides/silver-palace-daily-vitality-farming-guide/">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-book"></use></svg>일일·주간 루틴·활력 가이드
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -1703,6 +1748,13 @@
           <p>역할 배분 4자리, 7속성 공명 몰기, 스턴 8,000을 14번에 깨는 사이클, 무과금·소과금·종결 9개 스쿼드와 보스별 교체 기준을 정리했습니다.</p>
           <span class="gcard-foot">가이드 읽기 <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
         </a>
+
+        <a class="gcard" href="/ko/guides/silver-palace-daily-vitality-farming-guide/">
+          <div class="gcard-top"><span class="gcard-tag is-gold">일일·주간 루틴 · 활력 240</span><span class="gcard-side"><span class="gcard-faces" aria-hidden="true"><img src="/assets/img/silver-palace/characters/gratia.webp" alt="" width="24" height="24" loading="lazy" decoding="async"><img src="/assets/img/silver-palace/characters/detective.webp" alt="" width="24" height="24" loading="lazy" decoding="async"><img src="/assets/img/silver-palace/characters/alf.webp" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="gcard-min">약 17분</span></span></div>
+          <h3>일일·주간 루틴 &amp; 활력 240 파밍</h3>
+          <p>명성 20·30·40·50·60·70이 여는 위기 등급과 게이트·호텔 난이도, 30 활력을 먼저 넣을 콘텐츠, 오운스·결정·메서드 재화 배분, 무과금 첫 주 1,680 활력 순서를 정리했습니다.</p>
+          <span class="gcard-foot">가이드 읽기 <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+        </a>
       </div>
       </section>
     </div>
@@ -1720,9 +1772,12 @@
           <button type="button" class="btn btn--gold btn--sm squad-presets-all" onclick="buildPartyFromOwned()">내 보유로 파티 짜기</button>
         </div>
         <div id="squad-attr" class="squad-attr"></div>
+        <div id="squad-roles" class="squad-roles"></div>
+        <div id="squad-diagnosis" class="squad-diag"></div>
         <div class="btn-row" style="margin-top:12px">
           <button type="button" class="btn btn--quiet btn--sm" onclick="clearSquad()">편성 비우기</button>
           <button type="button" class="btn btn--quiet btn--sm" onclick="copySquad()">목록 복사</button>
+          <button type="button" class="btn btn--quiet btn--sm" onclick="shareSquadLink()">링크 공유</button>
         </div>
         <div class="squad-save">
           <button type="button" class="btn btn--quiet btn--sm" id="squad-save-btn" onclick="saveCurrentParty()">
@@ -1731,7 +1786,7 @@
           <span class="squad-save-note" id="squad-save-note">저장 0/3</span>
         </div>
         <div id="squad-saved" class="squad-saved"></div>
-        <p class="card-note">같은 속성 수를 세어 공명 편성에 참고하세요. 편성·보유 체크·저장한 파티는 이 브라우저(localStorage)에 남습니다. 예시 버튼은 공식 추천이 아니라 역할 4칸을 채운 참고용입니다.</p>
+        <p class="card-note">위 진단은 역할 4칸과 속성 공명을 자동으로 세어 보여 줍니다. 보유를 체크하면 미보유 5성의 대체 캐릭터도 함께 골라 주고, 링크 공유로 만든 주소(#party=…)는 다시 열었을 때 같은 편성으로 복원됩니다. 편성·보유 체크·저장한 파티는 이 브라우저(localStorage)에 남습니다. 예시 버튼은 공식 추천이 아니라 역할 4칸을 채운 참고용입니다.</p>
       </section>
 
       <section class="card">
@@ -3789,6 +3844,7 @@ function toggleOwned(name, event) {
   const saved = writeStoredJson(LS_OWNED, ownedIds);
   renderRoster();
   syncModalOwned();
+  renderSquadDiagnosis();
   if (!saved) showToast("브라우저 저장이 막혀 있어 이번 화면에만 적용됩니다.");
   else showToast(c.name + (nowOwned ? " — 보유 중으로 표시했습니다." : " — 보유 표시를 해제했습니다."));
 }
@@ -3803,6 +3859,7 @@ function clearOwnedRoster() {
     writeStoredJson(LS_OWNED, ownedIds);
     renderRoster();
     syncModalOwned();
+    renderSquadDiagnosis();
     showToast("보유 표시를 모두 해제했습니다.");
   });
 }
@@ -3964,6 +4021,7 @@ function renderSquad() {
     badge.textContent = selectedSquad.length + "인 편성 · " +
       (sameAttr ? "같은 속성 " + sameAttr + "쌍" : (selectedSquad.length ? "속성 분산" : "비어 있음"));
   }
+  renderSquadDiagnosis();
   renderRoster();
 }
 
@@ -4014,6 +4072,203 @@ function copySquad() {
   copyText("[실버 팰리스] 4인 파티 — " + text, "파티 구성을 복사했습니다.");
 }
 
+/* --------------------------------------------- 4인 파티 진단 ---------------------------- */
+/* 40% 내성 — 허브 보스 12종 표(1.0)에서 확인된 값만 옮겼습니다. 출처가 갈리는 게이트 보스
+   네 종(†)은 어느 속성인지 단정하지 않으므로 여기서도 경고하지 않습니다. */
+const BOSS_RESIST = [
+  { name: "삶과 죽음", attr: "alba" },
+  { name: "신데렐라", attr: "ignis" },
+  { name: "렉스·감독관", attr: "fulmen" },
+  { name: "불량아 3인방", attr: "fulmen" },
+  { name: "매니저 & 감독관", attr: "fulmen" },
+  { name: "매니저 & 감독관(연소)", attr: "ignis" },
+  { name: "무혼 경", attr: "alba" },
+  { name: "훈장 기사", attr: "alba" },
+  { name: "골목 대장·쿼터백", attr: "ignis" },
+  { name: "피맺힌 콘도르", attr: "glacies" },
+  { name: "붉은 거미", attr: "radiatio" },
+  { name: "탐식자 「글러튼」", attr: "fulmen" },
+  { name: "야성의 집행자", attr: "ignis" }
+];
+
+/* 7속성 공명 효과 — data/guides/silver-palace-party-synergy-guide.json 의 표와 같은 내용입니다.
+   계수는 공개되지 않아 숫자 없이 효과만 적습니다. */
+const ATTR_RESONANCE = {
+  ignis: { name: "극열", effect: "폭발 피해 + 주변 광역 1회", best: "무리 정리" },
+  glacies: { name: "영도", effect: "이동 둔화 + 5회 분할 피해", best: "단일 보스" },
+  fulmen: { name: "초전도", effect: "과부하 중 피격마다 추가 피해 최대 5회", best: "연타형 딜러" },
+  gravitas: { name: "암흑성", effect: "끌어모은 뒤 강한 광역 1회", best: "몰이와 광역" },
+  radiatio: { name: "붕괴", effect: "붕괴 영역으로 지속 피해", best: "자리를 잡는 보스" },
+  alba: { name: "정화", effect: "1초 간격 광역 2회", best: "무리와 단일 모두" },
+  ferrugo: { name: "붕해", effect: "약한 3회 뒤 강한 1회", best: "모르가네 단독" }
+};
+
+const SQUAD_ROLE_KO = { dealer: "메인 딜", breaker: "격파", support: "서포터", sustain: "생존" };
+const SQUAD_ROLE_MISS = {
+  dealer: "처형과 필살기를 맡을 자리가 없어 판이 길어집니다.",
+  breaker: "보스 스턴 게이지가 거의 차지 않아 그로기 창이 열리지 않습니다.",
+  support: "파티 피해가 곱해지지 않아 같은 장비로도 딜이 크게 줄어듭니다.",
+  sustain: "짧은 전투는 버팁니다. 게이트·보스처럼 긴 전투에서 먼저 무너집니다."
+};
+
+function squadMembers() {
+  return selectedSquad.map(n => ROSTER.find(r => r.name === n)).filter(Boolean);
+}
+
+function sdRow(label, value, cls) {
+  return '<div class="sd-row' + (cls ? ' ' + cls : '') + '"><span class="sd-k">' + label + '</span>' +
+    '<span class="sd-v">' + value + '</span></div>';
+}
+
+/* 대체 후보 — 같은 역할을 채울 수 있는 무료·4성 캐릭터를 먼저 놓고, 그다음 같은 속성을 봅니다.
+   (같은 속성은 공명을 같이 채우지만, 역할이 빈 자리를 채우는 일이 더 급합니다.) */
+function squadSubstitutes(char, limit) {
+  const pool = ROSTER.filter(r => r.id !== char.id && r.role === char.role);
+  const rank = r => (r.obtain === "free" ? 0 : 2) + (r.attr === char.attr ? 0 : 1) + (r.rarity === 4 ? 0 : 1);
+  return pool.sort((a, b) => (rank(a) - rank(b)) || (ROSTER.indexOf(a) - ROSTER.indexOf(b))).slice(0, limit || 2);
+}
+
+function renderSquadDiagnosis() {
+  const box = document.getElementById("squad-diagnosis");
+  const roleBox = document.getElementById("squad-roles");
+  if (!box && !roleBox) return;
+  const members = squadMembers();
+  const counts = { dealer: 0, breaker: 0, support: 0, sustain: 0 };
+  members.forEach(c => { counts[c.role] = (counts[c.role] || 0) + 1; });
+
+  if (roleBox) {
+    roleBox.innerHTML = ROLE_ORDER.map(role => {
+      const n = counts[role] || 0;
+      return '<span class="squad-role' + (n ? ' is-on' : ' is-miss') + '" title="' +
+        escAttr(SQUAD_ROLE_KO[role] + " " + n + "명") + '">' + roleGlyph(role) +
+        '<span class="nm">' + SQUAD_ROLE_KO[role] + '</span><span class="ct">' + n + '</span></span>';
+    }).join("");
+  }
+  if (!box) return;
+  if (!members.length) {
+    box.innerHTML = '<p class="sd-note">4명을 채우면 역할 균형·속성 공명·미보유 5성의 대체 캐릭터를 한 번에 진단합니다.</p>';
+    return;
+  }
+
+  const out = [];
+
+  /* 1) 역할 균형 */
+  const missing = ROLE_ORDER.filter(r => !counts[r]);
+  let roleText;
+  if (missing.length) {
+    roleText = '<b>' + members.length + '/4</b> — ' + missing.map(r => SQUAD_ROLE_KO[r]).join("·") + '이 비었습니다. ' +
+      missing.map(r => SQUAD_ROLE_MISS[r]).join(" ");
+  } else {
+    roleText = '<b>네 자리가 모두 찼습니다</b> — ' + ROLE_ORDER.map(r => SQUAD_ROLE_KO[r] + " " + counts[r]).join(" · ") +
+      '. ' + (counts.breaker ? "보스 스턴 창도 직접 열 수 있는 구성입니다." : "보스 스턴 창을 만들 격파가 없으니, 테너시티 높은 보스에서는 이 구성이 오히려 맞습니다.");
+  }
+  out.push(sdRow("역할 균형", roleText));
+
+  /* 2) 속성 공명 */
+  const attrCounts = {};
+  members.forEach(c => { attrCounts[c.attr] = (attrCounts[c.attr] || 0) + 1; });
+  const keyList = Object.keys(attrCounts).sort((x, y) => attrCounts[y] - attrCounts[x]);
+  const top = keyList[0];
+  const topN = attrCounts[top];
+  const res = ATTR_RESONANCE[top] || { name: top, effect: "", best: "" };
+  const dist = keyList.map(k => {
+    const a = ATTR_INFO[k] || { ko: k, color: "#d9b779" };
+    return '<span class="sd-pill" style="border-color:' + a.color + '66;color:' + a.color + '">' +
+      escAttr(a.ko) + ' ' + attrCounts[k] + '</span>';
+  }).join("");
+  let attrText = dist + '<br>';
+  if (topN >= 3) {
+    attrText += '<b>' + escAttr(attrOf({ attr: top }).ko) + '</b> 한 칸에 ' + topN + '명 — 기본형(같은 속성 3 + 예외 1)에 맞습니다. ' +
+      '공명 <b>' + escAttr(res.name) + '</b>: ' + escAttr(res.effect) + ' (' + escAttr(res.best) + ').';
+  } else if (topN === 2) {
+    attrText += '<b>' + escAttr(attrOf({ attr: top }).ko) + '</b> 2명 · 나머지 ' + (members.length - 2) + '명은 다른 속성입니다. ' +
+      '공명 <b>' + escAttr(res.name) + '</b>: ' + escAttr(res.effect) + '. 속성을 반반 섞으면 두 칸이 절반 속도로 차서 공명이 늦습니다.';
+  } else {
+    attrText += '네 명이 모두 다른 속성입니다. 공명이 한 칸에 모이지 않아 ' + escAttr(res.name) + ' 같은 효과가 제때 터지지 않습니다 — ' +
+      '딜러·서포터 두 자리만이라도 같은 속성으로 맞추는 편이 낫습니다.';
+  }
+  out.push(sdRow("속성 공명", attrText));
+
+  /* 3) 보스 40% 내성 — 주력(딜러) 속성만 봅니다. */
+  const dealers = members.filter(c => c.role === "dealer");
+  const mainAttr = dealers.length ? dealers[0].attr : top;
+  const hit = BOSS_RESIST.filter(b => b.attr === mainAttr).map(b => b.name);
+  const mainAttrKo = escAttr(attrOf({ attr: mainAttr }).ko);
+  out.push(sdRow("보스 내성", hit.length
+    ? '주력 속성 <b>' + mainAttrKo + '</b>가 40% 내성과 겹치는 보스가 ' + hit.length + '종 있습니다 — ' +
+      escAttr(hit.slice(0, 3).join(" · ")) + (hit.length > 3 ? ' 외 ' + (hit.length - 3) + '종' : '') +
+      '. 그 전투에서는 딜이 60%만 들어가니 다른 속성 딜러로 바꾸는 편이 낫습니다.'
+    : '확인된 보스 12종 중 <b>' + mainAttrKo + '</b>에 40% 내성을 가진 보스는 없습니다. 모든 적에게 붙는 10% 바닥 저항만 신경 쓰면 됩니다.'));
+
+  /* 4) 대체·보완 추천 — 같은 역할이 여러 번 나오면 한 줄로 묶습니다. */
+  const tips = [];
+  const unownedByRole = {};
+  members.forEach(c => {
+    if (ownedIds.length && c.rarity === 5 && !isOwnedName(c.name)) {
+      (unownedByRole[c.role] = unownedByRole[c.role] || []).push(c.name);
+    }
+  });
+  Object.keys(unownedByRole).forEach(role => {
+    const alts = squadSubstitutes(rosterByName(unownedByRole[role][0]) || members[0], 2);
+    if (!alts.length) return;
+    tips.push('<li class="sd-box is-warn"><span class="h">미보유 5성 ' + escAttr(unownedByRole[role].join("·")) +
+      ' — 같은 ' + escAttr(SQUAD_ROLE_KO[role]) + ' 자리</span><span class="s">대체: ' +
+      alts.map(a => escAttr(a.name) + '(' + escAttr(attrOf(a).ko) + ' ' + a.rarity + '★ · ' + escAttr(obtainTag(a)) + ')').join(" / ") +
+      '</span></li>');
+  });
+  missing.forEach(role => {
+    const ownedPool = ROSTER.filter(r => r.role === role && ownedIds.indexOf(r.id) >= 0 && selectedSquad.indexOf(r.name) < 0);
+    const freePool = ROSTER.filter(r => r.role === role && r.obtain === "free");
+    const pick = ownedPool[0] || freePool[0] || ROSTER.filter(r => r.role === role)[0];
+    if (!pick) return;
+    const alt = (ownedPool[0] ? null : freePool.find(r => r.id !== pick.id));
+    tips.push('<li class="sd-box"><span class="h">' + escAttr(SQUAD_ROLE_KO[role]) + ' 자리 비었음</span><span class="s">' +
+      (ownedPool[0] ? '보유 중인 ' : '무료·기본 지급 ') + escAttr(pick.name) + '(' + escAttr(attrOf(pick).ko) + ' ' + pick.rarity + '★ · ' +
+      escAttr(pick.roleLabel) + ')' + (alt ? ' · 없으면 ' + escAttr(alt.name) + '(' + escAttr(attrOf(alt).ko) + ')' : '') +
+      '</span></li>');
+  });
+  const shown = tips.slice(0, 4).join("");
+  let tipBlock = shown
+    ? '<ul class="sd-list">' + shown + '</ul>' + (tips.length > 4 ? '<p class="sd-note">외 ' + (tips.length - 4) + '건 더 있습니다 — 파티를 바꾸면 다시 계산합니다.</p>' : '')
+    : '<p class="sd-note">' + (ownedIds.length
+        ? '지금 편성에 미보유 5성이나 빈 역할이 없습니다. 보유 표시를 바꾸면 다시 진단합니다.'
+        : '도감 카드에서 <b>보유</b>를 체크하면, 미보유 5성의 대체 캐릭터까지 골라 드립니다.') + '</p>';
+  out.push('<div class="sd-row"><span class="sd-k">대체·보완</span>' + tipBlock + '</div>');
+
+  /* 5) MY NEXA 저장 상태 · 공유 */
+  const signature = selectedSquad.join("|");
+  const savedIndex = savedParties.findIndex(p => p.members.join("|") === signature);
+  out.push(sdRow("MY NEXA", savedIndex >= 0
+    ? '저장 <b>' + (savedIndex + 1) + '/' + PARTY_SAVE_LIMIT + '</b>에 이 편성이 들어 있습니다. 다른 기기로는 <b>링크 공유</b>로 주소를 복사해 옮기세요.'
+    : '아직 저장하지 않은 편성입니다. <b>내 파티 저장</b>을 누르면 이 브라우저의 저장 ' + PARTY_SAVE_LIMIT + '칸에 남습니다. <b>링크 공유</b>는 주소에 편성을 담습니다.'));
+
+  box.innerHTML = out.join("");
+}
+
+/* 파티를 주소 해시(#party=이름,이름)에 담아 복사합니다 — 같은 링크를 열면 그대로 복원됩니다. */
+function shareSquadLink() {
+  if (!selectedSquad.length) { showToast("먼저 파티를 편성해 주세요."); return; }
+  const hash = "#party=" + selectedSquad.map(n => encodeURIComponent(n)).join(",");
+  const url = location.origin + location.pathname + hash;
+  try { history.replaceState(null, "", hash); } catch (e) { /* file:// 등에서는 주소만 복사합니다 */ }
+  copyText(url, "파티 링크를 복사했습니다 — 열면 같은 4인 편성이 복원됩니다.");
+}
+
+function applySquadFromHash() {
+  const m = (location.hash || "").match(/#party=([^&]+)/);
+  if (!m) return false;
+  let raw = m[1];
+  try { raw = decodeURIComponent(raw); } catch (e) { return false; }
+  const names = raw.split(",").map(s => s.trim()).filter(Boolean);
+  const valid = names.map(n => ROSTER.find(r => r.name === n)).filter(Boolean).slice(0, 4).map(r => r.name);
+  if (!valid.length) { showToast("공유 링크의 캐릭터 이름을 찾지 못했습니다."); return false; }
+  selectedSquad = valid;
+  writeStoredJson("sp_squad", selectedSquad);
+  renderSquad();
+  showToast("공유 링크에서 파티 " + valid.length + "명을 불러왔습니다 — " + valid.join(" · "));
+  return true;
+}
+
 /* --------------------------------------------- MY NEXA · 저장한 파티 (nexa:sp:party:v1) ------------------ */
 let savedParties = [];
 
@@ -4045,6 +4300,7 @@ function saveCurrentParty() {
   if (savedParties.length > PARTY_SAVE_LIMIT) { savedParties = savedParties.slice(0, PARTY_SAVE_LIMIT); dropped = true; }
   if (!persistSavedParties()) { showToast("브라우저 저장이 막혀 파티를 저장하지 못했습니다."); return; }
   renderSavedParties();
+  renderSquadDiagnosis();
   showToast(replaced
     ? "같은 편성이 이미 있어 맨 위로 올렸습니다."
     : "내 파티를 저장했습니다 — " + members.join(" · ") + (dropped ? " (가장 오래된 저장은 지웠습니다)" : ""));
@@ -4065,6 +4321,7 @@ function deleteSavedParty(index) {
   savedParties.splice(index, 1);
   persistSavedParties();
   renderSavedParties();
+  renderSquadDiagnosis();
   showToast("저장한 파티(" + gone.members.join(" · ") + ")를 지웠습니다.");
 }
 
@@ -4074,6 +4331,7 @@ function clearSavedParties() {
     savedParties = [];
     persistSavedParties();
     renderSavedParties();
+    renderSquadDiagnosis();
     showToast("저장한 파티를 초기화했습니다.");
   });
 }
@@ -4393,6 +4651,7 @@ calcWatch();
 renderClueBoard();
 loadOwnedIds();
 loadSavedParties();
+applySquadFromHash();
 renderSquad();
 renderSavedParties();
 restoreBoard();
@@ -4400,10 +4659,10 @@ calcStamina();
 calcPity();
 renderDailyRoutine();
 openTabFromLocation();
-window.addEventListener("hashchange", openTabFromLocation);
+window.addEventListener("hashchange", () => { openTabFromLocation(); applySquadFromHash(); });
 updateKstResetClock();
 setInterval(updateKstResetClock, 1000);
 </script>
-<script src="/assets/js/chrome.js?v=bdc3685ee2" defer></script>
+<script src="/assets/js/chrome.js?v=82748cc78e" defer></script>
 </body>
 </html>

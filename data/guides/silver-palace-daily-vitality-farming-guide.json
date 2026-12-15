@@ -1,0 +1,1290 @@
+{
+ "slug": "silver-palace-daily-vitality-farming-guide",
+ "game": null,
+ "published_at": "2026-12-16",
+ "updated_at": "2026-12-16",
+ "tags": [
+  "silver-palace",
+  "vitality",
+  "daily",
+  "weekly",
+  "routine",
+  "renown",
+  "crisis-level",
+  "farming",
+  "free-to-play"
+ ],
+ "title": {
+  "ko": "실버 팰리스 일일·주간 루틴과 활력 240 파밍 — 명성·위기 등급 해금 순서와 재화 분배 (1.0)",
+  "en": "Silver Palace daily and weekly routine: spending 240 Vitality, Crisis Level unlocks and currency split (1.0)",
+  "zh-Hant": "《白銀之城》每日與每週例行、活力 240 刷取 — 聲望與危機等級解鎖順序、資源分配（1.0）"
+ },
+ "summary": {
+  "ko": "활력은 상한 240에 6분당 1 회복이라 24시간마다 한 번 비워야 하고, 게이트 한 판은 30, 사건 회고는 60입니다. 이 글은 일일 초기화(서버 04:00·KST 05:00)와 월요일 주간 초기화를 기준으로, 명성 20·30·40·50·60·70에서 열리는 위기 등급과 그 등급이 여는 게이트·힐베르트 호텔 난이도, 30 활력을 어느 콘텐츠에 먼저 넣을지, 오운스·결정·메서드 재화를 어디에 배분할지, 무과금 첫 주 1,680 활력 사용 순서까지 1.0 확인값으로 정리했습니다.",
+  "en": "Vitality caps at 240, refills one point every six minutes and therefore has to be emptied about once a day; a gauntlet costs 30 and Case Review 60. Using the 04:00 server reset (05:00 KST) and the Monday weekly reset as anchors, this guide covers the Crisis Levels unlocked at Renown 20, 30, 40, 50, 60 and 70, the gauntlets and Hilbert's Hotel tiers each one opens, which content deserves your 30 Vitality first, how to split Ounce, Crystals and Method materials, and the order a free account should spend its first week's 1,680 Vitality.",
+  "zh-Hant": "活力上限 240、每 6 分鐘回復 1 點，因此大約每天要清空一次；關卡一場 30、案件回顧 60。本文以每日重置（伺服器 04:00、KST 05:00）與週一重置為基準，整理名聲 20、30、40、50、60、70 開放的危機等級及各自解鎖的關卡與希爾伯特飯店難度、30 活力該先投哪個內容、盎司／結晶／Method 素材如何分配，以及無課首週 1,680 活力的使用順序。"
+ },
+ "sections": [
+  {
+   "id": "quick-answers",
+   "title": {
+    "ko": "3분 요약 — 이 여섯 줄이면 하루가 끝납니다",
+    "en": "Three-minute summary: six lines finish the day",
+    "zh-Hant": "三分鐘摘要：這六點就能結束一天"
+   },
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      {
+       "ko": "활력은 상한 240이고 6분에 1씩 회복됩니다. 비어 있던 게이지가 가득 차는 데 꼭 24시간이 걸리고, 가득 차면 회복이 멈추니 하루에 한 번은 비우는 것이 루틴의 전부입니다.",
+       "en": "Vitality caps at 240 and refills one point every six minutes, so an empty bar takes exactly 24 hours to fill — and regeneration stops at the cap. Emptying it once a day is the whole routine.",
+       "zh-Hant": "活力上限 240，每 6 分鐘回復 1 點，從空到滿正好 24 小時；滿了就不再回復，因此每天消耗一次就是例行的全部。"
+      },
+      {
+       "ko": "일일 초기화는 서버 04:00, 아시아 서버 기준 한국 시간 05:00입니다. 도시 순찰 스텝과 일일 기록, 무료 시간이 함께 초기화됩니다.",
+       "en": "Daily reset is 04:00 server time — 05:00 KST on the Asia server. City Roaming Steps, daily Records and Free Time reset together.",
+       "zh-Hant": "每日重置為伺服器時間 04:00，亞洲伺服器即韓國時間 05:00。城市巡邏步數、每日記錄與自由時間同時重置。"
+      },
+      {
+       "ko": "탐정의 게이트는 거의 다 30 활력을 씁니다. 하루 240이면 서른짜리 여덟 판이고, 그중 150을 쓰면 도시 순찰 100스텝이 그 자리에서 끝납니다(접속 20 + 활력 150 소모 60 + 궁극기 3회 20).",
+       "en": "Almost every Detective's Gauntlet costs 30 Vitality, so 240 buys eight runs — and spending 150 of it finishes the 100-Step City Roaming target on the spot (log in 20 + spend 150 Vitality 60 + three Ultimates 20).",
+       "zh-Hant": "偵探關卡幾乎都是 30 活力，240 等於八場；其中花掉 150 活力就能當場完成城市巡邏 100 步（登入 20＋消耗 150 活力 60＋終極技 3 次 20）。"
+      },
+      {
+       "ko": "위기 등급은 명성 20·30·40·50·60·70에서 정신 돌파 시험을 통과해야 오릅니다. 등급이 오르면 캐릭터 레벨 상한과 임플리먼트 드롭 레벨이 같이 올라가므로, 낮은 등급에서 장비를 강화하면 그 오운스는 돌아오지 않습니다.",
+       "en": "Crisis Level rises only after passing a Mental Breakthrough trial at Renown 20, 30, 40, 50, 60 and 70. Each level lifts the character level cap and the Implements drop level, so improving gear at a low Crisis Level burns Ounce you never get back.",
+       "zh-Hant": "危機等級要在名聲 20、30、40、50、60、70 通過精神突破考驗才會提升。等級提高會同時抬高角色等級上限與 Implement 掉落等級，因此在低等級強化裝備，花掉的盎司不會回來。"
+      },
+      {
+       "ko": "임플리먼트 정비 게이트 8종은 판당 활력 30에 온스 500·명성 150이고 세트 두 종이 섞여 나옵니다. 사건 회고는 활력 60에 주 3회, 온스 8,750(최고 난이도 20,000)과 명성 300입니다.",
+       "en": "The eight Implement Overhaul gauntlets cost 30 Vitality per run and pay 500 Ounce and 150 Reputation, but drop two sets mixed. Case Review costs 60 Vitality, pays three times a week, and gives 8,750 Ounce (20,000 at the top difficulty) plus 300 Reputation.",
+       "zh-Hant": "八個 Implement 整備關卡每場 30 活力，給 500 盎司與 150 名聲，但兩套裝混著掉。案件回顧每場 60 活力、每週三次，給 8,750 盎司（最高難度 20,000）與 300 名聲。"
+      },
+      {
+       "ko": "오운스는 캐릭터·모티브 레벨 → 주력 임플리먼트 4피스 강화(4피스 200,000) → 메서드 9→10 → 에피파니 완성 순서입니다. 리액터 결정 리필은 하루 1~2회(60 결정)에서 멈추는 편이 뽑기 값으로 남습니다.",
+       "en": "Ounce goes to character and Motive levels first, then the carry's four Implements (200,000 for all four), then Method 9 to 10, and Epiphany Perfection last. Stop Vitality refills at one or two a day (60 Crystals each) and the rest stays pull currency.",
+       "zh-Hant": "盎司順序是角色與 Motive 等級 → 主力 Implement 四件強化（四件合計 200,000）→ Method 9→10 → Epiphany 完成。活力補充每天停在 1～2 次（每次 60 結晶），其餘留作抽卡。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vitality-240",
+   "title": {
+    "ko": "활력 240의 규칙 — 버리는 240과 쓰는 240",
+    "en": "The 240 Vitality rules: wasting it versus spending it",
+    "zh-Hant": "活力 240 的規則：浪費的 240 與用掉的 240"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": {
+      "ko": "활력은 육성 파밍에만 쓰는 게이지이고, 도시 탐험에 쓰는 자유 시간(상한 300)과는 별개입니다. 두 게이지 모두 상한에서 멈추기 때문에, 접속하기 전에 얼마나 차 있는지 보는 습관 하나가 한 주 재화량을 가릅니다.",
+      "en": "Vitality pays for growth farming only; Free Time (cap 300) is a separate bar for city exploration. Both stop at their cap, so one habit — checking the bar before you log in — decides a week's worth of materials.",
+      "zh-Hant": "活力只用於養成刷取，與城市探索用的自由時間（上限 300）是兩條不同的計量；兩者都會在上限停下，因此登入前先看一眼的習慣就決定了一週的素材量。"
+     }
+    },
+    {
+     "type": "table",
+     "head": [
+      {
+       "ko": "항목",
+       "en": "Item",
+       "zh-Hant": "項目"
+      },
+      {
+       "ko": "값",
+       "en": "Value",
+       "zh-Hant": "數值"
+      },
+      {
+       "ko": "메모",
+       "en": "Note",
+       "zh-Hant": "備註"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "ko": "활력 상한",
+        "en": "Vitality cap",
+        "zh-Hant": "活力上限"
+       },
+       "240",
+       {
+        "ko": "6분당 1 회복 · 0에서 가득까지 24시간",
+        "en": "1 per 6 minutes · 24 hours from empty",
+        "zh-Hant": "每 6 分鐘 1 點 · 從空到滿 24 小時"
+       }
+      ],
+      [
+       {
+        "ko": "일일 초기화",
+        "en": "Daily reset",
+        "zh-Hant": "每日重置"
+       },
+       {
+        "ko": "서버 04:00 · KST 05:00",
+        "en": "04:00 server · 05:00 KST",
+        "zh-Hant": "伺服器 04:00 · KST 05:00"
+       },
+       {
+        "ko": "도시 순찰 스텝·일일 기록·무료 시간",
+        "en": "City Roaming Steps, daily Records, Free Time",
+        "zh-Hant": "城市巡邏步數、每日記錄、自由時間"
+       }
+      ],
+      [
+       {
+        "ko": "주간 초기화",
+        "en": "Weekly reset",
+        "zh-Hant": "每週重置"
+       },
+       {
+        "ko": "월요일 04:00 · KST 월요일 05:00",
+        "en": "Monday 04:00 · Monday 05:00 KST",
+        "zh-Hant": "週一 04:00 · KST 週一 05:00"
+       },
+       {
+        "ko": "힐베르트 호텔 주간 보상·주간 기록",
+        "en": "Hilbert's Hotel weekly rewards, weekly Records",
+        "zh-Hant": "希爾伯特飯店每週獎勵、每週記錄"
+       }
+      ],
+      [
+       {
+        "ko": "자유 시간 상한",
+        "en": "Free Time cap",
+        "zh-Hant": "自由時間上限"
+       },
+       "300",
+       {
+        "ko": "도시 탐험 전용 별도 게이지",
+        "en": "Separate bar for city exploration",
+        "zh-Hant": "城市探索專用計量"
+       }
+      ],
+      [
+       {
+        "ko": "안정제",
+        "en": "Stabiliser",
+        "zh-Hant": "穩定劑"
+       },
+       {
+        "ko": "활력 60 즉시 회복",
+        "en": "Restores 60 Vitality",
+        "zh-Hant": "立即回復 60 活力"
+       },
+       {
+        "ko": "하루 사용 횟수 제한 · 초반엔 후반을 위해 남기기",
+        "en": "Limited uses per day · save them early",
+        "zh-Hant": "每日次數有限 · 前期留給後期"
+       }
+      ],
+      [
+       {
+        "ko": "리액터 결정 리필",
+        "en": "Reactor Crystal refill",
+        "zh-Hant": "反應釜結晶補充"
+       },
+       {
+        "ko": "60 활력 · 1~2회는 60 결정, 3회부터 120 결정 · 하루 6회",
+        "en": "60 Vitality · 60 Crystals for the first two, 120 from the third · six a day",
+        "zh-Hant": "60 活力 · 前兩次 60 結晶，第三次起 120 · 每日 6 次"
+       },
+       {
+        "ko": "뽑기 1회가 160 결정 — 마지막 수단",
+        "en": "A pull costs 160 Crystals — last resort",
+        "zh-Hant": "抽一次 160 結晶 — 最後手段"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": {
+      "ko": "숫자로 보면 하루 240은 30짜리 게이트 여덟 판입니다. 저녁에 한 번 접속해 30 여섯 판만 돌아도 180을 비우고, 남은 60은 다음 날 아침에 6분씩 차오릅니다. 반대로 이틀을 비우면 240이 통째로 사라지고 다시 0에서 시작합니다.",
+      "en": "In practice 240 is eight 30-cost runs. One evening session of six runs clears 180 and the remaining 60 trickles back by next morning; skip two days instead and a full 240 evaporates and you restart from zero.",
+      "zh-Hant": "換算起來，240 就是八場 30 活力的關卡。晚上登入跑六場就清掉 180，剩下的 60 會在隔天早上以每 6 分鐘 1 點補回；若放兩天不管，整整 240 就白白消失，從 0 重新開始。"
+     }
+    },
+    {
+     "type": "note",
+     "text": {
+      "ko": "상한 240·6분당 1·서버 04:00 초기화·리필 60/120 결정은 여러 정리에서 같은 값으로 확인했습니다. 다만 안정제 가격과 하루 사용 한도는 인게임 상점 표기가 가장 정확합니다.",
+      "en": "The 240 cap, one point per six minutes, the 04:00 reset and the 60/120 Crystal refill agree across sources. Stabiliser pricing and the daily use limit are most accurate on the in-game shop screen.",
+      "zh-Hant": "上限 240、每 6 分鐘 1 點、伺服器 04:00 重置、補充 60/120 結晶在各家整理中一致。不過穩定劑價格與每日次數以遊戲內商店標示最準。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gauntlet-priority",
+   "title": {
+    "ko": "30 활력을 어디에 쓸까 — 게이트 우선순위",
+    "en": "Where the 30 Vitality goes: gauntlet priority",
+    "zh-Hant": "30 活力花在哪：關卡優先順序"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": {
+      "ko": "탐정의 게이트는 목적이 넷으로 나뉩니다. 경험치·오운스·모티브 경험치를 주는 일일 루틴, 속성별 잠재 돌파 재료를 주는 잠재 탐색, 정체성별 메서드 재료를 주는 메서드 수행, 그리고 임플리먼트 세트를 주는 정비 게이트입니다. 어느 것이든 30 활력이지만, 막혀 있는 성장 단계가 무엇인지에 따라 순서가 달라집니다.",
+      "en": "Detective's Gauntlets split into four purposes: Daily Routine for EXP, Ounce and Motive EXP; Potential Exploration for per-element breakthrough materials; Method Mastery for per-Identity Method materials; and the Implement Overhaul gauntlets for gear sets. All cost 30 Vitality, but which one you run depends on the growth step you are stuck on.",
+      "zh-Hant": "偵探關卡分四種用途：給經驗、盎司與 Motive 經驗的每日例行；給各屬性突破素材的潛在探索；給各身分 Method 素材的 Method 修練；以及給 Implement 套裝的整備關卡。全都 30 活力，順序取決於你卡在哪個成長階段。"
+     }
+    },
+    {
+     "type": "table",
+     "head": [
+      {
+       "ko": "콘텐츠",
+       "en": "Content",
+       "zh-Hant": "內容"
+      },
+      {
+       "ko": "활력",
+       "en": "Vitality",
+       "zh-Hant": "活力"
+      },
+      {
+       "ko": "드롭",
+       "en": "Drops",
+       "zh-Hant": "掉落"
+      },
+      {
+       "ko": "먼저 돌 때",
+       "en": "Run it first when",
+       "zh-Hant": "優先時機"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "ko": "전투 훈련 (일일 루틴)",
+        "en": "Combat Training (Daily Routine)",
+        "zh-Hant": "戰鬥訓練（每日例行）"
+       },
+       "30",
+       {
+        "ko": "캐릭터 경험치 책",
+        "en": "Character EXP books",
+        "zh-Hant": "角色經驗書"
+       },
+       {
+        "ko": "캐릭터가 20레벨이 되기 전",
+        "en": "Before any character reaches level 20",
+        "zh-Hant": "角色還沒到 20 級時"
+       }
+      ],
+      [
+       {
+        "ko": "자금 모으기 (일일 루틴)",
+        "en": "Funds Gathering (Daily Routine)",
+        "zh-Hant": "資金籌集（每日例行）"
+       },
+       "30",
+       {
+        "ko": "오운스",
+        "en": "Ounce",
+        "zh-Hant": "盎司"
+       },
+       {
+        "ko": "레벨업·강화로 오운스가 바닥날 때",
+        "en": "When levelling and improving drained your Ounce",
+        "zh-Hant": "升級與強化把盎司花光時"
+       }
+      ],
+      [
+       {
+        "ko": "모티브 분석 (일일 루틴)",
+        "en": "Motive Analysis (Daily Routine)",
+        "zh-Hant": "Motive 分析（每日例行）"
+       },
+       "30",
+       {
+        "ko": "모티브 경험치",
+        "en": "Motive EXP",
+        "zh-Hant": "Motive 經驗"
+       },
+       {
+        "ko": "모티브 레벨이 캐릭터 레벨을 못 따라갈 때",
+        "en": "When the Motive's level lags behind the character's",
+        "zh-Hant": "Motive 等級跟不上角色等級時"
+       }
+      ],
+      [
+       {
+        "ko": "잠재 탐색 — 속성 7종",
+        "en": "Potential Exploration (seven elements)",
+        "zh-Hant": "潛在探索 — 七屬性"
+       },
+       "30",
+       {
+        "ko": "그 속성의 잠재 돌파 재료",
+        "en": "That element's breakthrough material",
+        "zh-Hant": "該屬性的突破素材"
+       },
+       {
+        "ko": "20→30은 1개, 30→40은 2개가 필요",
+        "en": "One for 20 to 30, two for 30 to 40",
+        "zh-Hant": "20→30 需 1 個，30→40 需 2 個"
+       }
+      ],
+      [
+       {
+        "ko": "메서드 수행 — 정체성 6종",
+        "en": "Method Mastery (six Identities)",
+        "zh-Hant": "Method 修練 — 六身分"
+       },
+       "30",
+       {
+        "ko": "그 정체성의 메서드 재료",
+        "en": "That Identity's Method materials",
+        "zh-Hant": "該身分的 Method 素材"
+       },
+       {
+        "ko": "잠재 돌파 Lv.2를 찍은 뒤 — 그전에는 강화가 열리지 않습니다",
+        "en": "After Potential Break Lv.2 — upgrades stay locked before that",
+        "zh-Hant": "潛在突破 Lv.2 之後 — 之前強化不開放"
+       }
+      ],
+      [
+       {
+        "ko": "임플리먼트 정비 게이트 8종",
+        "en": "Implement Overhaul gauntlets (eight)",
+        "zh-Hant": "Implement 整備八關"
+       },
+       "30",
+       {
+        "ko": "세트 2종 · 온스 500 · 명성 150",
+        "en": "Two sets · 500 Ounce · 150 Reputation",
+        "zh-Hant": "兩套裝 · 500 盎司 · 150 名聲"
+       },
+       {
+        "ko": "위기 등급 2를 연 뒤, 깰 수 있는 가장 높은 등급에서",
+        "en": "After Crisis Level 2, at the highest level you can clear",
+        "zh-Hant": "開啟危機等級 2 後，在能通關的最高等級"
+       }
+      ],
+      [
+       {
+        "ko": "사건 회고 (보스)",
+        "en": "Case Review (boss)",
+        "zh-Hant": "案件回顧（首領）"
+       },
+       "60",
+       {
+        "ko": "보스 전용 메서드 재료 · 온스 8,750(최고 20,000) · 명성 300",
+        "en": "Boss-only Method material · 8,750 Ounce (20,000 at top) · 300 Reputation",
+        "zh-Hant": "首領專屬 Method 素材 · 8,750 盎司（最高 20,000）· 300 名聲"
+       },
+       {
+        "ko": "주 3회 · 주력 4인이 메서드 9→10에서 쓰는 재료를 확인한 뒤",
+        "en": "Three times a week, once you know which materials your four need at Method 9 to 10",
+        "zh-Hant": "每週三次，先確認主力四人 Method 9→10 需要的素材"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "ko": "먼저 캐릭터 20레벨입니다. 레벨 20에서 잠재 탐색과 메서드가 열리므로, 첫날과 둘째 날은 전투 훈련에 몰아 넣습니다.",
+       "en": "Get characters to level 20 first. Potential Exploration and Method unlock there, so days one and two belong to Combat Training.",
+       "zh-Hant": "先把角色升到 20 級。潛在探索與 Method 在 20 級開放，所以第一、二天全投戰鬥訓練。"
+      },
+      {
+       "ko": "오운스가 비면 그날은 자금 모으기로 바꿉니다. 레벨업 비용이 오운스라, 경험치만 쌓아 두면 레벨을 올릴 수 없습니다.",
+       "en": "When Ounce runs dry, switch that day to Funds Gathering: levelling costs Ounce, so EXP stockpiled alone cannot become levels.",
+       "zh-Hant": "盎司見底時，當天改跑資金籌集。升級要花盎司，只囤經驗是升不了級的。"
+      },
+      {
+       "ko": "주력 딜러의 속성 잠재 탐색으로 돌파 재료를 채웁니다. 20→30은 1개, 30→40은 2개입니다.",
+       "en": "Fill breakthrough materials through your carry's element: one for 20 to 30, two for 30 to 40.",
+       "zh-Hant": "用主輸出的屬性跑潛在探索補突破素材：20→30 要 1 個，30→40 要 2 個。"
+      },
+      {
+       "ko": "잠재 돌파 Lv.2가 찍리면 그 정체성의 메서드 수행으로 옮깁니다. 메서드 강화는 잠재 돌파 Lv.2를 요구하니, 그전에 돌면 재료만 쌓입니다.",
+       "en": "Once Potential Break Lv.2 lands, move to that Identity's Method Mastery. Method upgrades demand Break Lv.2 — running earlier only piles up materials.",
+       "zh-Hant": "潛在突破 Lv.2 一到，就轉到該身分的 Method 修練。Method 強化要求突破 Lv.2，之前跑只會囤素材。"
+      },
+      {
+       "ko": "위기 등급 2를 열면 남는 활력은 게이트로 보냅니다. 드롭 레벨이 등급을 따르므로 가장 높은 등급에서만 도세요. 낮은 등급에서 맞춘 세트는 40·60·70에서 통째로 다시 맞춰야 합니다.",
+       "en": "Once Crisis Level 2 is open, leftover Vitality goes to the gauntlets — and only at the highest level you can clear, because drop level follows Crisis Level. Gear built low is rebuilt whole at 40, 60 and 70.",
+       "zh-Hant": "開啟危機等級 2 後，剩餘活力投入整備關卡，而且只在能通關的最高等級刷。掉落等級隨危機等級，低等級凑的套裝到 40、60、70 都要整套重做。"
+      },
+      {
+       "ko": "사건 회고 3회는 주간 예산입니다. 180 활력을 따로 떼어 두고, 주력 4인의 메서드 9→10 재료를 확인해 그 보스에 몰아줍니다.",
+       "en": "Three Case Review runs are a weekly budget: set aside 180 Vitality, check which boss materials your four need at Method 9 to 10, and spend all three on that boss.",
+       "zh-Hant": "案件回顧三次是每週預算：先留 180 活力，確認主力四人 Method 9→10 的素材後，把三次都投在同一個首領。"
+      }
+     ]
+    },
+    {
+     "type": "note",
+     "text": {
+      "ko": "게이트 한 판은 30 활력이고 세트 두 종이 섞여 나옵니다. 원하는 세트가 나오는 게이트만 골라야 반쪽이 헛나오지 않습니다. 출시 전 자료에는 40으로 적힌 곳도 있는데, 1.0 입장 화면의 활력 표시가 우선입니다.",
+      "en": "A gauntlet costs 30 Vitality and drops two sets mixed, so pick the gauntlet that carries the set you want or half the run is wasted. Some pre-launch records list 40; the 1.0 entry screen is authoritative.",
+      "zh-Hant": "一場關卡 30 活力且混掉兩套裝，只刷會掉目標套裝的關卡，否則一半白打。上市前資料有寫 40 的，1.0 進場畫面的活力標示優先。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "renown-crisis",
+   "title": {
+    "ko": "명성과 위기 등급 — 무엇이 언제 열리는가",
+    "en": "Renown and Crisis Level: what opens, and when",
+    "zh-Hant": "名聲與危機等級：什麼時候開什麼"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": {
+      "ko": "명성은 계정 성장도입니다. 도시 구역 탐험, 사건 추리, 의뢰 완료로 오르고, 명성이 오르면 위기 등급이 올라가면서 캐릭터 레벨 상한, 임플리먼트 드롭 레벨, 힐베르트 호텔 난이도가 함께 열립니다. 캐릭터만 키워서는 더 강해질 수 없는 구간이 생기는 이유가 여기 있습니다.",
+      "en": "Renown is the account's growth track. It rises from exploring districts, deducing cases and finishing requests; as it climbs, Crisis Level rises and with it the character level cap, Implements drop level and Hilbert's Hotel tiers. That is why some stretches cannot be solved by levelling a character alone.",
+      "zh-Hant": "名聲是帳號成長度，透過探索城區、推理案件與完成委託提升；名聲上升帶動危機等級，同時開放角色等級上限、Implement 掉落等級與希爾伯特飯店難度。只練角色的話，某些區段就是過不去。"
+     }
+    },
+    {
+     "type": "table",
+     "head": [
+      {
+       "ko": "위기 등급",
+       "en": "Crisis Level",
+       "zh-Hant": "危機等級"
+      },
+      {
+       "ko": "필요 명성",
+       "en": "Renown needed",
+       "zh-Hant": "所需名聲"
+      },
+      {
+       "ko": "캐릭터 레벨 상한",
+       "en": "Level cap",
+       "zh-Hant": "角色等級上限"
+      },
+      {
+       "ko": "이 등급에서 열리는 것",
+       "en": "What opens here",
+       "zh-Hant": "此等級開放的內容"
+      }
+     ],
+     "rows": [
+      [
+       "1",
+       "0",
+       "30",
+       {
+        "ko": "어젠다(도시 순찰·탐정의 게이트), 스토리 1막",
+        "en": "Agenda (City Roaming, Detective's Gauntlets), Act 1",
+        "zh-Hant": "議程（城市巡邏、偵探關卡）、第一幕"
+       }
+      ],
+      [
+       "2",
+       "20",
+       "40",
+       {
+        "ko": "정신 돌파 I(글러튼) 통과 → 임플리먼트 정비 게이트 8종, 사건 회고(주 3회)",
+        "en": "Clear Mental Breakthrough I (the Glutton) → eight Implement gauntlets, Case Review (three a week)",
+        "zh-Hant": "通過精神突破 I（Glutton）→ Implement 整備八關、案件回顧（每週三次）"
+       }
+      ],
+      [
+       "3",
+       "30",
+       "50",
+       {
+        "ko": "힐베르트 호텔 III(권장 레벨 40)",
+        "en": "Hilbert's Hotel III (suggested level 40)",
+        "zh-Hant": "希爾伯特飯店 III（建議等級 40）"
+       }
+      ],
+      [
+       "4",
+       "40",
+       "60",
+       {
+        "ko": "힐베르트 호텔 IV — 에피파니 두 권 선택지부터",
+        "en": "Hilbert's Hotel IV — pick two Epiphanies from here",
+        "zh-Hant": "希爾伯特飯店 IV — 從此可選兩本 Epiphany"
+       }
+      ],
+      [
+       "5",
+       "50",
+       "70",
+       {
+        "ko": "힐베르트 호텔 V(권장 레벨 60)",
+        "en": "Hilbert's Hotel V (suggested level 60)",
+        "zh-Hant": "希爾伯特飯店 V（建議等級 60）"
+       }
+      ],
+      [
+       "6",
+       "60",
+       "80",
+       {
+        "ko": "힐베르트 호텔 VI(적 레벨 80)",
+        "en": "Hilbert's Hotel VI (enemies at level 80)",
+        "zh-Hant": "希爾伯特飯店 VI（敵人等級 80）"
+       }
+      ],
+      [
+       "7",
+       "70",
+       "80",
+       {
+        "ko": "명성 상한 80 · 마지막 정신 돌파 구간",
+        "en": "Renown cap 80 · the last breakthrough stretch",
+        "zh-Hant": "名聲上限 80 · 最後的精神突破區段"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "ko": "명성 20까지는 스토리·도시 순찰·의뢰로 채웁니다. 어젠다 자체가 첫 메이저 케이스 추리 뒤에 열리므로, 초반에는 스토리를 미는 것이 곧 성장입니다.",
+       "en": "Renown to 20 comes from story, City Roaming and requests. The Agenda itself opens after the first Major Case deduction, so pushing the story is growth early on.",
+       "zh-Hant": "名聲 20 以前靠主線、城市巡邏與委託累積。議程本身在第一個重大案件推理後才開，所以前期推主線就是成長。"
+      },
+      {
+       "ko": "명성 20에서 정신 돌파 I(글러튼)을 잡아야 게이트와 사건 회고가 열립니다. 브레이커를 붙여 14번 경직을 빨리 채우는 것이 요령입니다.",
+       "en": "At Renown 20 you must clear Mental Breakthrough I (the Glutton) to open the gauntlets and Case Review. Bring a breaker and fill the 14 staggers fast.",
+       "zh-Hant": "名聲 20 要打通精神突破 I（Glutton），關卡與案件回顧才會開。帶擊破角色把 14 次硬直快速填滿是訣竅。"
+      },
+      {
+       "ko": "등급을 올리면 적도 강해집니다. 장비가 부족하면 승급 시험을 하루쯤 미루고, 그날 활력으로 캐릭터 레벨과 임플리먼트를 먼저 채우는 편이 낫습니다.",
+       "en": "Higher Crisis Levels make enemies stronger too. If gear lags, delay the trial a day and spend that day's Vitality on character levels and Implements instead.",
+       "zh-Hant": "提升等級也會讓敵人變強。裝備不足時可以把升階考驗延一天，先用力把角色等級與 Implement 補上。"
+      },
+      {
+       "ko": "드롭 레벨은 위기 등급을 따라갑니다. 임플리먼트 레벨은 20·40·60·70 네 단계뿐이라, 낮은 등급에서 강화한 오운스는 40·60·70에서 다시 써야 합니다.",
+       "en": "Drop level follows Crisis Level. Implements come only at levels 20, 40, 60 and 70, so anything improved low has to be paid for again at 40, 60 and 70.",
+       "zh-Hant": "掉落等級隨危機等級。Implement 只有 20、40、60、70 四級，低等級強化的盎司到 40、60、70 要再花一次。"
+      }
+     ]
+    },
+    {
+     "type": "note",
+     "text": {
+      "ko": "위기 등급과 필요 명성, 레벨 상한 표는 1.0 게임 파일을 정리한 커뮤니티 자료(2026-12-15 확인)를 따랐습니다. 명성 상한은 80이고, 20·30·40·50·60·70마다 「정신 돌파」 승급 시험이 붙습니다.",
+      "en": "The Crisis Level, Renown requirement and level cap table follows community records datamined from the 1.0 files (checked 15 December 2026). Renown caps at 80, with a Mental Breakthrough trial at 20, 30, 40, 50, 60 and 70.",
+      "zh-Hant": "危機等級、所需名聲與等級上限表依 1.0 遊戲檔案的社群整理（2026-12-15 確認）。名聲上限 80，20、30、40、50、60、70 各有一道精神突破考驗。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "weekly-routine",
+   "title": {
+    "ko": "주간 루틴 — 월요일 04:00 전에 끝내는 세 가지",
+    "en": "Weekly routine: three things to finish before Monday 04:00",
+    "zh-Hant": "每週例行：週一 04:00 前要完成的三件事"
+   },
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      {
+       "ko": "사건 회고 3회 · 활력 180. 주 3회가 보상 상한이고 다음 주 월요일 04:00(서버)에 다시 찹니다. 두 보스에 나눠 쓰면 한쪽 재료가 모자라므로, 주력 4인의 재료 소비처를 먼저 확인하세요.",
+       "en": "Three Case Review runs, 180 Vitality. Three claims is the weekly cap and it refills on Monday 04:00 server time. Splitting them across both bosses starves one material pile, so check which your four need first.",
+       "zh-Hant": "案件回顧三次、180 活力。每週三次是上限，週一 04:00（伺服器）重置。分給兩個首領會讓一邊素材不夠，先確認主力四人的需求。"
+      },
+      {
+       "ko": "힐베르트 호텔 주간 메리트. 판마다 메리트가 쌓여 단계 보상을 받고, 상한은 3,000입니다. 높은 난이도 두세 판이면 상한에 닿고, 보상은 월요일 04:00에 초기화됩니다.",
+       "en": "Hilbert's Hotel weekly Merits. Each run adds Merit toward a tiered reward track capped at 3,000; two or three high-tier runs reach the cap and the rewards reset Monday 04:00.",
+       "zh-Hant": "希爾伯特飯店每週功績。每場累積功績換階梯獎勵，上限 3,000；高難度兩三場就能到頂，獎勵週一 04:00 重置。"
+      },
+      {
+       "ko": "주간 기록(배틀 패스)과 주간 보스. 둘 다 월요일 04:00 초기화라, 일요일 밤에 몰아서 하면 그대로 사라집니다.",
+       "en": "Weekly Records (battle pass) and the weekly boss. Both reset Monday 04:00, so a Sunday-night cram session simply loses them.",
+       "zh-Hant": "每週記錄（戰令）與每週首領都在週一 04:00 重置，週日晚上才補就白白消失。"
+      },
+      {
+       "ko": "14일 추론 출석은 주간이 아니라 매일입니다. 2일차 4성 벤담, 3일차 5성 신시아 2세, 14일차 전용 모티브가 무료로 들어오니 접속만은 거르지 마세요.",
+       "en": "The Fortnight of Deduction login is daily, not weekly: 4-star Bentham on day 2, 5-star Cynthia II on day 3 and her signature Motive on day 14, all free — so do not skip a login.",
+       "zh-Hant": "14 天推理簽到是每日而非每週：第 2 天 4 星 Bentham、第 3 天 5 星 Cynthia II、第 14 天專屬 Motive 全都免費，別漏登入。"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": {
+      "ko": "힐베르트 호텔 메리트 사다리는 500 단위 6단계이고, 끝까지 받으면 리액터 결정 900(2.5회 뽑기), 오운스 300,000, 인사이트 책 23권 규모입니다. 단계별 결정 수치는 자료마다 조금씩 다르지만 합계 900은 두 곳이 같은 값으로 적습니다.",
+      "en": "The Merit ladder runs six 500-point steps and a full sweep is worth about 900 Reactor Crystals (2.5 pulls), 300,000 Ounce and 23 Insight books. Per-step Crystal counts differ slightly between sources, but the 900 total agrees in two of them.",
+      "zh-Hant": "功績階梯以 500 為單位共六階，全部領完約為 900 反應釜結晶（2.5 抽）、300,000 盎司與 23 本洞察書。各階結晶數各家略有差異，但合計 900 有兩家一致。"
+     }
+    },
+    {
+     "type": "note",
+     "text": {
+      "ko": "힐베르트 호텔 체크인 인센티브(활력으로 여는 상자)의 비용은 자료가 갈립니다. 한쪽은 판당 활력 60, 다른 쪽은 상자당 40 또는 80으로 적습니다. 어느 쪽이든 명성 300과 에피파니가 나오므로, 활력이 남는 날에만 여는 편이 좋습니다.",
+      "en": "Check-In Incentive costs inside Hilbert's Hotel disagree: one record says 60 Vitality per run, another 40 or 80 per chest. Either way they pay 300 Reputation and Epiphany pieces, so open them only on days with spare Vitality.",
+      "zh-Hant": "希爾伯特飯店入住激勵（用活力開箱）的成本各家不同：一說每場 60 活力，另一說每箱 40 或 80。無論哪種都給 300 名聲與 Epiphany，建議只在活力有餘的日子開。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "currency-split",
+   "title": {
+    "ko": "은화(오운스)·장비·스킬 재화 — 어디에 먼저 넣는가",
+    "en": "Ounce, gear and skill currency: what to fund first",
+    "zh-Hant": "盎司、裝備與技能資源：先投在哪裡"
+   },
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      {
+       "ko": "재화",
+       "en": "Currency",
+       "zh-Hant": "資源"
+      },
+      {
+       "ko": "먼저",
+       "en": "First",
+       "zh-Hant": "優先"
+      },
+      {
+       "ko": "그다음",
+       "en": "Then",
+       "zh-Hant": "其次"
+      },
+      {
+       "ko": "남겨 둘 곳",
+       "en": "Hold back for",
+       "zh-Hant": "保留給"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "ko": "오운스 (은화)",
+        "en": "Ounce (coin)",
+        "zh-Hant": "盎司（金幣）"
+       },
+       {
+        "ko": "캐릭터 레벨과 모티브 레벨",
+        "en": "Character and Motive levels",
+        "zh-Hant": "角色等級與 Motive 等級"
+       },
+       {
+        "ko": "주력 임플리먼트 4피스 강화 — 한 칸 5단계 50,000, 4피스 200,000(딜러 피해 23~27%)",
+        "en": "The carry's four Implements — 50,000 per piece to step five, 200,000 for four (23-27% more damage)",
+        "zh-Hant": "主力 Implement 四件強化 — 每件五階 50,000，四件 200,000（主輸出傷害 +23～27%）"
+       },
+       {
+        "ko": "메서드 9→10, 에피파니 완성(4~7%)",
+        "en": "Method 9 to 10, Epiphany Perfection (4-7%)",
+        "zh-Hant": "Method 9→10、Epiphany 完成（4～7%）"
+       }
+      ],
+      [
+       {
+        "ko": "리액터 결정",
+        "en": "Reactor Crystals",
+        "zh-Hant": "反應釜結晶"
+       },
+       {
+        "ko": "뽑기 — 1회 160",
+        "en": "Pulls — 160 each",
+        "zh-Hant": "抽卡 — 每次 160"
+       },
+       {
+        "ko": "활력 리필 1~2회(60 결정)",
+        "en": "One or two Vitality refills (60 each)",
+        "zh-Hant": "活力補充 1～2 次（各 60）"
+       },
+       {
+        "ko": "3회부터 120 결정이라 그 뒤로는 손대지 않기",
+        "en": "From the third refill it costs 120 — stop there",
+        "zh-Hant": "第三次起 120，之後不要再碰"
+       }
+      ],
+      [
+       {
+        "ko": "메서드(스킬) 재료",
+        "en": "Method (skill) materials",
+        "zh-Hant": "Method（技能）素材"
+       },
+       {
+        "ko": "주력 딜러의 핵심 스킬",
+        "en": "The carry's key skills",
+        "zh-Hant": "主輸出的核心技能"
+       },
+       {
+        "ko": "서포터의 버프 스킬",
+        "en": "The support's buff skills",
+        "zh-Hant": "輔助的增益技能"
+       },
+       {
+        "ko": "잠재 돌파 Lv.2 전에는 강화가 열리지 않습니다",
+        "en": "Upgrades stay locked before Potential Break Lv.2",
+        "zh-Hant": "突破 Lv.2 之前強化不開放"
+       }
+      ],
+      [
+       {
+        "ko": "서플러스 머티리얼·스케치 잉크",
+        "en": "Surplus Materials and Sketch Ink",
+        "zh-Hant": "剩餘素材與素描墨水"
+       },
+       {
+        "ko": "주력이 쓰는 책 한 권",
+        "en": "The one book your carry uses",
+        "zh-Hant": "主輸出用的那一本書"
+       },
+       {
+        "ko": "부가 효과 줄 확정 뒤 굴리기",
+        "en": "Roll after locking the Addendum line you want",
+        "zh-Hant": "先鎖定想要的附加詞條再抽"
+       },
+       {
+        "ko": "부캐 책에는 쓰지 않기 — 회수되지 않습니다",
+        "en": "Never on a non-carry's book — it never comes back",
+        "zh-Hant": "不要用在副角色書上 — 收不回來"
+       }
+      ],
+      [
+       {
+        "ko": "운명의 조각",
+        "en": "Fate Clippings",
+        "zh-Hant": "命運碎片"
+       },
+       {
+        "ko": "에피파니 아카이브에서 원하는 책 1,000개",
+        "en": "1,000 for a chosen Epiphany at the archive",
+        "zh-Hant": "在 Epiphany 檔案庫以 1,000 換指定書"
+       },
+       {
+        "ko": "장비 교환",
+        "en": "Gear exchange",
+        "zh-Hant": "裝備兌換"
+       },
+       {
+        "ko": "뽑기 운에 맡기고 싶지 않은 한 권에만",
+        "en": "Only for the one title you refuse to leave to luck",
+        "zh-Hant": "只用在不想靠運氣的那一本"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": {
+      "ko": "초반 병목은 거의 항상 오운스입니다. 임플리먼트 4피스 강화에만 200,000이 들고, 여기에 모티브·에피파니 강화가 겹치면 하루 파밍으로 버는 오운스가 그대로 사라집니다. 그래서 세트를 다 맞추기 전에는 강화를 미루고, 맞춘 뒤에도 주력 4피스에만 넣는 편이 안전합니다.",
+      "en": "Ounce is almost always the early bottleneck. Four Implement pieces cost 200,000, and Motive or Epiphany upgrades on top of that cancel out a day's farming. Hold improvements until a set is complete, then spend only on the carry's four pieces.",
+      "zh-Hant": "前期瓶頸幾乎都是盎司。Implement 四件強化就要 200,000，再疊上 Motive、Epiphany 強化，一天刷來的盎司就沒了。所以套裝沒凑齊前先別強化，凑齊後也只投在主力四件。"
+     }
+    },
+    {
+     "type": "note",
+     "text": {
+      "ko": "강화 비용(한 단계 10,000 오운스 × 5단계)과 4피스 효과, 메서드 9→10 구간, 에피파니 완성의 증가폭은 커뮤니티 계산과 장비 가이드에서 확인된 값입니다. 잉크 비용은 자료마다 표기가 갈려 이 글에서 금액을 단정하지 않습니다.",
+      "en": "The improvement cost (10,000 Ounce per step, five steps), the four-piece effect, the Method 9-to-10 step and the Epiphany Perfection gain come from community math and gear guides. Ink pricing differs by source, so this article states no figure for it.",
+      "zh-Hant": "強化費用（每階 10,000 盎司 × 5 階）、四件效果、Method 9→10 區段與 Epiphany 完成增幅來自社群計算與裝備攻略。墨水成本各家不同，本文不寫死金額。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "f2p-first-week",
+   "title": {
+    "ko": "무과금 첫 주 — 1,680 활력을 쓰는 순서",
+    "en": "Free account, first week: spending 1,680 Vitality in order",
+    "zh-Hant": "無課首週：1,680 活力的使用順序"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": {
+      "ko": "첫 주에 자연 회복으로만 들어오는 활력은 240 × 7 = 1,680입니다. 안정제와 1~2회 리필을 더해도 2,000이 안 되므로, 무엇을 먼저 할지 정해 두지 않으면 그 절반이 낮은 등급 파밍으로 사라집니다.",
+      "en": "A first week brings 1,680 Vitality from natural regeneration alone (240 × 7). Stabilisers and one or two refills keep it under 2,000, so without a fixed order half of it disappears into low-tier farming.",
+      "zh-Hant": "首週自然回復的活力只有 240 × 7 = 1,680。加上穩定劑與 1～2 次補充也到不了 2,000，沒先定好順序，一半就會消失在低等級刷取。"
+     }
+    },
+    {
+     "type": "table",
+     "head": [
+      {
+       "ko": "시점",
+       "en": "When",
+       "zh-Hant": "時點"
+      },
+      {
+       "ko": "할 일",
+       "en": "What to do",
+       "zh-Hant": "要做的事"
+      },
+      {
+       "ko": "활력",
+       "en": "Vitality",
+       "zh-Hant": "活力"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "ko": "1일",
+        "en": "Day 1",
+        "zh-Hant": "第 1 天"
+       },
+       {
+        "ko": "스토리 1막 2절까지 밀어 뽑기 해금 · 쿠폰 SILVERPALACE1214(12-22 00:59까지) · 14일 출석 시작",
+        "en": "Push the story to Act 1 Chapter 2 to unlock pulls · redeem SILVERPALACE1214 (until 22 Dec 00:59) · start the 14-day login",
+        "zh-Hant": "推主線到第一幕第二節開放抽卡 · 兌換 SILVERPALACE1214（至 12-22 00:59）· 開始 14 天簽到"
+       },
+       {
+        "ko": "남는 만큼 전투 훈련",
+        "en": "Whatever is left into Combat Training",
+        "zh-Hant": "剩下的全投戰鬥訓練"
+       }
+      ],
+      [
+       {
+        "ko": "2~3일",
+        "en": "Days 2-3",
+        "zh-Hant": "第 2～3 天"
+       },
+       {
+        "ko": "캐릭터 20→30 · 주력 4인 확정 · 오운스가 비면 자금 모으기",
+        "en": "Characters 20 to 30 · lock the four · Funds Gathering when Ounce is dry",
+        "zh-Hant": "角色 20→30 · 確定主力四人 · 盎司見底就跑資金籌集"
+       },
+       {
+        "ko": "240씩",
+        "en": "240 each day",
+        "zh-Hant": "每天 240"
+       }
+      ],
+      [
+       {
+        "ko": "4~5일",
+        "en": "Days 4-5",
+        "zh-Hant": "第 4～5 天"
+       },
+       {
+        "ko": "명성 20 → 정신 돌파 I(글러튼) → 위기 등급 2 · 게이트 해금",
+        "en": "Renown 20 → Mental Breakthrough I (the Glutton) → Crisis Level 2 · gauntlets open",
+        "zh-Hant": "名聲 20 → 精神突破 I（Glutton）→ 危機等級 2 · 開放關卡"
+       },
+       {
+        "ko": "게이트 30 × n",
+        "en": "30 × n on gauntlets",
+        "zh-Hant": "關卡 30 × n"
+       }
+      ],
+      [
+       {
+        "ko": "6~7일",
+        "en": "Days 6-7",
+        "zh-Hant": "第 6～7 天"
+       },
+       {
+        "ko": "주력 4피스 세트를 가장 높은 등급에서 · 사건 회고 3회",
+        "en": "The carry's four-piece set at your highest Crisis Level · three Case Review runs",
+        "zh-Hant": "在最高等級凑主力四件套 · 案件回顧三次"
+       },
+       {
+        "ko": "60 × 3",
+        "en": "60 × 3",
+        "zh-Hant": "60 × 3"
+       }
+      ],
+      [
+       {
+        "ko": "매일",
+        "en": "Every day",
+        "zh-Hant": "每天"
+       },
+       {
+        "ko": "도시 순찰 100스텝 — 접속 20 + 활력 150 소모 60 + 궁극기 3회 20",
+        "en": "100 City Roaming Steps — log in 20 + 150 Vitality 60 + three Ultimates 20",
+        "zh-Hant": "城市巡邏 100 步 — 登入 20＋消耗 150 活力 60＋終極技三次 20"
+       },
+       {
+        "ko": "150",
+        "en": "150",
+        "zh-Hant": "150"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "ko": "쿠폰 SILVERPALACE1214를 첫날 입력합니다. 리액터 결정 1,600(10뽑)이라 초반 뽑기 수가 두 배가 됩니다. 마감은 12월 22일 00:59(KST)입니다.",
+       "en": "Redeem SILVERPALACE1214 on day one: 1,600 Reactor Crystals is ten pulls and doubles your early count. It closes 22 December 00:59 KST.",
+       "zh-Hant": "第一天就兌換 SILVERPALACE1214：1,600 結晶等於 10 抽，前期抽數直接翻倍；截止 12 月 22 日 00:59（KST）。"
+      },
+      {
+       "ko": "14일 추론 출석을 거르지 않습니다. 2일차 벤담, 3일차 신시아 2세, 14일차 전용 모티브가 접속만으로 들어옵니다.",
+       "en": "Never skip the Fortnight of Deduction login: Bentham on day 2, Cynthia II on day 3 and her Motive on day 14 come from logging in alone.",
+       "zh-Hant": "14 天推理簽到不要漏：第 2 天 Bentham、第 3 天 Cynthia II、第 14 天專屬 Motive 只要登入就拿。"
+      },
+      {
+       "ko": "단계 계획 8단계를 순서대로 깹니다. 단계마다 리액터 결정 100개와 오운스 2만, 명성이 들어오고 앞 단계는 장비도 줍니다.",
+       "en": "Clear the eight Phase Plan stages in order. Each pays 100 Reactor Crystals, 20,000 Ounce and Renown, and early stages hand out gear too.",
+       "zh-Hant": "依序打通階段計畫八階。每階給 100 結晶、2 萬盎司與名聲，前段還送裝備。"
+      },
+      {
+       "ko": "주력 4인을 먼저 정합니다. 네 명을 80으로 나눠 올리면 둘 다 어중간해지므로, 한 팀을 끝낸 뒤 다음 팀으로 갑니다.",
+       "en": "Lock the four early. Spreading levels across two teams leaves both half-done, so finish one team before starting the next.",
+       "zh-Hant": "先確定主力四人。兩隊同時升只會兩邊都不上不下，完成一隊再開下一隊。"
+      },
+      {
+       "ko": "위기 등급 2를 연 뒤에 장비를 맞추고 강화합니다. 그전에는 단계 계획이 주는 장비로 버팁니다.",
+       "en": "Complete and improve gear only after Crisis Level 2; before that, survive on the gear the Phase Plan hands you.",
+       "zh-Hant": "危機等級 2 之後再凑裝與強化，之前用階段計畫送的裝備撐著。"
+      },
+      {
+       "ko": "우편함은 30일 안에 받아야 합니다. 쿠폰 보상과 출시 기념 우편이 같은 규칙입니다.",
+       "en": "Claim the mailbox within 30 days — coupon rewards and launch mail follow the same rule.",
+       "zh-Hant": "信箱獎勵要在 30 天內領取，優惠券與上市紀念信件都一樣。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mistakes",
+   "title": {
+    "ko": "루틴에서 자주 새는 곳 6",
+    "en": "Six places the routine leaks",
+    "zh-Hant": "例行中最常漏掉的六件事"
+   },
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      {
+       "ko": "이렇게 하면",
+       "en": "If you do this",
+       "zh-Hant": "這麼做的話"
+      },
+      {
+       "ko": "무엇을 잃나",
+       "en": "What it costs",
+       "zh-Hant": "損失什麼"
+      },
+      {
+       "ko": "이렇게 하세요",
+       "en": "Do this instead",
+       "zh-Hant": "改成這樣"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "ko": "활력을 가득 채워 두기",
+        "en": "Leaving Vitality at the cap",
+        "zh-Hant": "讓活力一直滿著"
+       },
+       {
+        "ko": "하루 240을 그냥 버립니다",
+        "en": "You throw away 240 a day",
+        "zh-Hant": "每天白白浪費 240"
+       },
+       {
+        "ko": "접속하면 무엇이든 한 판 먼저",
+        "en": "Spend one run the moment you log in",
+        "zh-Hant": "一登入先跑一場"
+       }
+      ],
+      [
+       {
+        "ko": "낮은 위기 등급에서 장비 강화",
+        "en": "Improving gear at a low Crisis Level",
+        "zh-Hant": "低危機等級就強化裝備"
+       },
+       {
+        "ko": "40·60·70에서 다시 맞추고, 쓴 오운스는 회수 불가",
+        "en": "A rebuild at 40, 60 and 70, with the Ounce gone",
+        "zh-Hant": "到 40、60、70 整套重做，盎司收不回"
+       },
+       {
+        "ko": "다음 등급이 보이면 강화를 멈추기",
+        "en": "Hold improvements when the next level is in reach",
+        "zh-Hant": "看到下一等級就先停強化"
+       }
+      ],
+      [
+       {
+        "ko": "결정으로 활력을 습관처럼 리필",
+        "en": "Refilling Vitality with Crystals out of habit",
+        "zh-Hant": "習慣用結晶補活力"
+       },
+       {
+        "ko": "60 결정은 뽑기 0.375회 값이고, 3회부터 120으로 오릅니다",
+        "en": "60 Crystals is 0.375 of a pull, and the third refill costs 120",
+        "zh-Hant": "60 結晶等於 0.375 抽，第三次起漲到 120"
+       },
+       {
+        "ko": "하루 1~2회까지만, 급할 때만",
+        "en": "One or two a day, only when urgent",
+        "zh-Hant": "每天最多 1～2 次，只在急用時"
+       }
+      ],
+      [
+       {
+        "ko": "사건 회고 3회를 일요일 밤에 몰아서",
+        "en": "Cramming three Case Reviews on Sunday night",
+        "zh-Hant": "週日晚才趕案件回顧三次"
+       },
+       {
+        "ko": "월요일 04:00 초기화에 남은 횟수가 사라집니다",
+        "en": "The remaining claims vanish at Monday 04:00",
+        "zh-Hant": "週一 04:00 重置，剩餘次數消失"
+       },
+       {
+        "ko": "주중에 두 번, 주말에 한 번",
+        "en": "Two midweek, one on the weekend",
+        "zh-Hant": "平日兩次、週末一次"
+       }
+      ],
+      [
+       {
+        "ko": "목표 세트가 없는 게이트 돌기",
+        "en": "Farming a gauntlet without your target set",
+        "zh-Hant": "刷沒有目標套裝的關卡"
+       },
+       {
+        "ko": "판당 두 세트 중 하나가 통째로 버려집니다(활력 30 포함)",
+        "en": "Half of every run is discarded, Vitality and all",
+        "zh-Hant": "每場兩套丟一套，活力 30 一起丟"
+       },
+       {
+        "ko": "세트별 드롭 게이트를 확인하고 그곳만",
+        "en": "Check which gauntlet carries your set and run only that",
+        "zh-Hant": "查好套裝掉落關卡，只刷那一關"
+       }
+      ],
+      [
+       {
+        "ko": "안정제를 초반에 다 쓰기",
+        "en": "Burning Stabilisers early",
+        "zh-Hant": "前期就把穩定劑用完"
+       },
+       {
+        "ko": "같은 활력으로 얻는 재료가 후반의 절반 이하입니다",
+        "en": "The same Vitality buys less than half the materials it will later",
+        "zh-Hant": "同樣活力拿到的素材不到後期一半"
+       },
+       {
+        "ko": "상한 초과분이나 마감 직전에만 쓰기",
+        "en": "Use them only on overflow or near a deadline",
+        "zh-Hant": "只在上限溢出或截止前使用"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "open-questions",
+   "title": {
+    "ko": "확인하지 못한 것 — 추측으로 채우지 않았습니다",
+    "en": "What we could not confirm — and did not invent",
+    "zh-Hant": "未能確認的部分 — 不用推測填補"
+   },
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      {
+       "ko": "힐베르트 호텔 메리트 단계별 리액터 결정 수치가 자료마다 다릅니다. 합계 900과 오운스 300,000은 두 곳이 일치하지만, 단계별로는 150 고정이라는 정리와 20·30·40으로 늘어난다는 정리가 있습니다.",
+       "en": "Per-step Reactor Crystal counts on the Hilbert's Hotel Merit ladder differ by source. The 900 total and 300,000 Ounce agree in two, but one record keeps 150 per step while another climbs 20, 30, 40.",
+       "zh-Hant": "希爾伯特飯店功績各階的結晶數各家不同。合計 900 與 300,000 盎司有兩家一致，但一說每階固定 150，另一說為 20、30、40 遞增。"
+      },
+      {
+       "ko": "체크인 인센티브(활력으로 여는 상자)의 비용이 판당 60인지 상자당 40·80인지 갈립니다. 인게임 표시가 우선입니다.",
+       "en": "Check-In Incentive cost is either 60 Vitality per run or 40 and 80 per chest; the in-game label wins.",
+       "zh-Hant": "入住激勵（用活力開箱）是一場 60，還是每箱 40、80，各家不同；以遊戲內標示為準。"
+      },
+      {
+       "ko": "게이트 활력이 30인지 40인지에 대한 출시 전 자료가 있습니다. 1.0 입장 화면 표시(30)를 기준으로 적었습니다.",
+       "en": "Pre-launch records list the gauntlet cost as 40. This article follows the 1.0 entry screen, which says 30.",
+       "zh-Hant": "上市前資料有 40 的說法。本文以 1.0 進場畫面顯示的 30 為準。"
+      },
+      {
+       "ko": "위기 등급과 장비 드롭 레벨의 1:1 대응표는 확인하지 못했습니다. '등급이 드롭 레벨을 정한다'까지만 확인된 사실입니다.",
+       "en": "We could not confirm a one-to-one table of Crisis Level to gear drop level; only that drop level follows Crisis Level.",
+       "zh-Hant": "危機等級與裝備掉落等級的一對一對應表未能確認，只確認「掉落等級隨危機等級」。"
+      },
+      {
+       "ko": "스테이지별 활력 30·40·60 같은 값은 출시 전 테스트 빌드 정리가 섞여 있어, 패치로 조정될 수 있습니다.",
+       "en": "Values such as the 30, 40 and 60 Vitality per stage mix pre-launch build summaries and may shift with patches.",
+       "zh-Hant": "各關卡 30、40、60 活力等數值混有上市前測試版整理，可能隨改版調整。"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": {
+    "ko": "활력은 하루에 얼마나 차나요?",
+    "en": "How much Vitality do I get in a day?",
+    "zh-Hant": "一天能累積多少活力？"
+   },
+   "a": {
+    "ko": "6분에 1씩 회복되어 24시간이면 240이 가득 찹니다. 상한이 240이라 그 뒤로는 회복이 멈추므로, 하루에 한 번은 반드시 비워야 합니다.",
+    "en": "One point every six minutes fills 240 in 24 hours, and regeneration stops at the cap — so empty it at least once a day.",
+    "zh-Hant": "每 6 分鐘回復 1 點，24 小時剛好回滿 240。滿了就不再回復，所以每天至少要消耗一次。"
+   }
+  },
+  {
+   "q": {
+    "ko": "게이트 30 활력을 어디에 먼저 써야 하나요?",
+    "en": "What should the 30-Vitality gauntlet runs go to first?",
+    "zh-Hant": "30 活力的關卡該先刷哪裡？"
+   },
+   "a": {
+    "ko": "캐릭터 20레벨 전에는 전투 훈련, 오운스가 비면 자금 모으기, 그다음이 주력 딜러 속성의 잠재 탐색입니다. 잠재 돌파 Lv.2 뒤에 메서드 수행으로 옮기고, 위기 등급 2를 열면 남는 활력을 게이트로 보냅니다.",
+    "en": "Combat Training until level 20, Funds Gathering whenever Ounce is dry, then Potential Exploration for your carry's element. Move to Method Mastery after Potential Break Lv.2, and send leftovers to the gauntlets once Crisis Level 2 is open.",
+    "zh-Hant": "20 級前跑戰鬥訓練，盎司見底跑資金籌集，接著跑主輸出屬性的潛在探索。突破 Lv.2 後轉 Method 修練，開啟危機等級 2 後剩餘活力投入整備關卡。"
+   }
+  },
+  {
+   "q": {
+    "ko": "명성은 어떻게 올리고 위기 등급은 어떻게 여나요?",
+    "en": "How do I raise Renown and open the next Crisis Level?",
+    "zh-Hant": "名聲怎麼升、危機等級怎麼開？"
+   },
+   "a": {
+    "ko": "명성은 도시 구역 탐험·사건 추리·의뢰로 오릅니다. 20·30·40·50·60·70에서 「정신 돌파」 승급 시험이 붙고, 통과해야 다음 등급이 열립니다. 명성 20의 정신 돌파 I(글러튼)이 임플리먼트 게이트와 사건 회고를 여는 관문입니다.",
+    "en": "Renown rises from district exploration, case deduction and requests. A Mental Breakthrough trial sits at 20, 30, 40, 50, 60 and 70, and you must clear it to advance. At Renown 20, Breakthrough I (the Glutton) is the gate to Implements and Case Review.",
+    "zh-Hant": "名聲透過探索城區、推理案件與完成委託提升。20、30、40、50、60、70 各有一道精神突破考驗，通過才進下一級。名聲 20 的精神突破 I（Glutton）就是開啟 Implement 關卡與案件回顧的門檻。"
+   }
+  },
+  {
+   "q": {
+    "ko": "사건 회고는 몇 번까지 돌 수 있고 활력은 얼마인가요?",
+    "en": "How often can I run Case Review, and what does it cost?",
+    "zh-Hant": "案件回顧能跑幾次、花多少活力？"
+   },
+   "a": {
+    "ko": "활력 60에 주 3회까지 보상이 들어옵니다. 판당 온스 8,750(최고 난이도 20,000)과 명성 300, 보스 전용 메서드 재료가 나옵니다. 위기 등급 2에서 열리고 월요일 04:00에 횟수가 초기화됩니다.",
+    "en": "60 Vitality a run, up to three reward claims a week, each paying 8,750 Ounce (20,000 at the top difficulty), 300 Reputation and the boss's own Method material. It opens at Crisis Level 2 and the claims reset Monday 04:00.",
+    "zh-Hant": "每場 60 活力，每週最多三次獎勵，每次給 8,750 盎司（最高難度 20,000）、300 名聲與該首領專屬 Method 素材。危機等級 2 開放，週一 04:00 重置次數。"
+   }
+  },
+  {
+   "q": {
+    "ko": "무과금은 오운스를 어디에 먼저 쓰나요?",
+    "en": "Where should a free account spend Ounce first?",
+    "zh-Hant": "無課的盎司該先花在哪？"
+   },
+   "a": {
+    "ko": "캐릭터와 모티브 레벨을 먼저 올리고, 그다음 주력 임플리먼트 4피스 강화입니다. 4피스에 200,000 오운스가 들고 딜러 피해가 23~27% 오릅니다. 메서드 9→10이 그다음, 에피파니 완성(4~7%)은 마지막입니다.",
+    "en": "Character and Motive levels first, then the carry's four Implements: 200,000 Ounce for roughly 23% to 27% more damage. Method 9 to 10 comes next, with Epiphany Perfection (4-7%) last.",
+    "zh-Hant": "先升角色與 Motive 等級，接著是主力 Implement 四件強化：200,000 盎司換來約 23～27% 傷害。之後是 Method 9→10，Epiphany 完成（4～7%）最後。"
+   }
+  },
+  {
+   "q": {
+    "ko": "하루 루틴을 최소한으로 끝내려면 어떻게 하나요?",
+    "en": "What is the shortest way to finish the daily?",
+    "zh-Hant": "每日例行最短怎麼做？"
+   },
+   "a": {
+    "ko": "도시 순찰 100스텝만 채우면 그날 보상이 다 들어옵니다. 접속 20 + 활력 150 소모 60 + 궁극기 3회 20이 정확히 100이고, 활력이 모자란 날은 힐베르트 호텔 1회(80)에 접속(20)을 붙이면 됩니다.",
+    "en": "Reaching 100 City Roaming Steps collects the day. Log in (20) plus 150 Vitality (60) plus three Ultimates (20) is exactly 100; on low-Vitality days, one Hilbert's Hotel clear (80) plus a login (20) does it.",
+    "zh-Hant": "只要達到城市巡邏 100 步，當天獎勵就全拿。登入 20＋消耗 150 活力 60＋終極技三次 20 正好 100；活力不足的日子，用希爾伯特飯店一場（80）加登入（20）即可。"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "label": "실버 팰리스 공식 사이트 (한국어)",
+   "url": "https://silverpalace.elementagames.com/ko-kr/",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "공식 공지·뉴스 목록 — 1.0 업데이트",
+   "url": "https://silverpalace.elementagames.com/ko-kr/news",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Game8 실버 팰리스 초보자 가이드 (2026-12-15 갱신)",
+   "url": "https://game8.co/games/Silver-Palace/archives/651064",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Game8 일일·주간 과제 가이드 — 사건 회고 주 3회·활력 60",
+   "url": "https://game8.co/games/Silver-Palace/archives/649906",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Game8 일일 과제 가이드 — 도시 순찰 스텝",
+   "url": "https://game8.co/games/Silver-Palace/archives/649906",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "AllThingsHow 활력 가이드 — 게이트 30활력·하루 150 소모 (2026-12-15)",
+   "url": "https://allthings.how/silver-palace-vitality-guide-what-to-spend-it-on-and-the-daily-routine-agenda/",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Prydwen.gg 활력·자유 시간 가이드 (2026-12-08)",
+   "url": "https://www.prydwen.gg/silver-palace/guides/vitality-free-time-guide",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Prydwen.gg 팁 & 트릭 — 활력·파밍 우선순위",
+   "url": "https://www.prydwen.gg/silver-palace/guides/tips-tricks",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Prydwen.gg 캐릭터 성장 가이드 — 레벨·메서드·장비",
+   "url": "https://www.prydwen.gg/silver-palace/guides/character-progression-guide",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Tooltip.gg 힐베르트 호텔 엔드게임 가이드 — 주간 메리트·초기화 (2026-12-15 갱신)",
+   "url": "https://tooltip.gg/silver-palace/guides/endgame/",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "GachaDex 힐베르트 호텔 가이드 — 메리트 사다리와 1회차 보상",
+   "url": "https://www.gachadex.gg/silver-palace/guides/hilberts-hotel/",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Silver Palace Meta 힐베르트 호텔 — 메리트 사다리 합계",
+   "url": "https://www.silverpalacemeta.com/hilberts-hotel",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "SilverPalaceCalc 일일·주간 초기화 시각 (2026-12-15)",
+   "url": "https://silverpalacecalc.com/daily-reset/",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "SilverPalaceBuild 장비 가이드 (2026-12-14) — 세트·에피파니·어덴덤",
+   "url": "https://www.silverpalacebuild.com/guides/gearing-guide",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Silver Palace Wiki 보스 가이드 — 게이지·내성 데이터마인",
+   "url": "https://silverpalacegame.wiki/guides/boss-guide-silver-palace/",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "실버 팰리스 1.0 초보자 가이드 (데이터마인 정리)",
+   "url": "https://silverpalace.life/database/rules/",
+   "verified_at": "2026-12-16"
+  }
+ ]
+}
