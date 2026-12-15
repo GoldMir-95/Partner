@@ -2103,9 +2103,15 @@ class Site:
         ]
         if game_link:
             meta_bits.append(game_link)
+        def _tag_is_game(tag: str) -> bool:
+            norm = lambda v: re.sub(r"[\s\-_]+", "", str(v)).lower()
+            return bool(guide.game) and (norm(tag) == norm(guide.game)
+                                         or norm(tag) == norm(game.title(lang) if game else ""))
+
+        tag_list = [tag for tag in guide.tags if not _tag_is_game(tag)][:3]
         tags = "".join(
             f'<span class="badge guide-tag">{esc(self.guide_tag_label(tag, lang))}</span>'
-            for tag in guide.tags if tag != guide.game
+            for tag in tag_list
         )
 
         return f"""
