@@ -640,7 +640,7 @@ body.is-search-open { overflow: hidden; }
 .badge.upcoming { color: var(--gold); border-color: rgba(255, 209, 102, 0.35); background: rgba(255, 209, 102, 0.08); }
 
 /* ---------- 홈 장르 묶음 · 필터 ---------- */
-.nx-genretabs { margin: 0 0 1.15rem; }
+.nx-genretabs { width: fit-content; max-width: 100%; margin: 0 0 1.15rem; }
 .genre-blocks { display: grid; gap: 1.7rem; }
 .genre-block[hidden] { display: none; }
 .genre-head {

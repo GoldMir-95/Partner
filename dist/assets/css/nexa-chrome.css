@@ -122,10 +122,10 @@
 .nx-mega-panel {
   position: absolute; top: calc(100% + 10px); left: 0; z-index: 80;
   width: min(720px, calc(100vw - 24px));
+  max-height: min(72vh, 620px); overflow-y: auto;
   padding: 14px 16px 8px;
   border: 1px solid var(--line, var(--border)); border-radius: var(--nx-radius);
-  background: color-mix(in srgb, var(--bg, #08090f) 96%, transparent);
-  backdrop-filter: blur(18px);
+  background: var(--bg, #08090f);
   box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
 }
 .nx-mega-panel[hidden] { display: none; }
@@ -234,7 +234,7 @@ button.nx-chip:hover { border-color: var(--gold, var(--accent)); }
   .nx-mega-btn { display: none; }
   .nx-mega-panel,
   .nx-mega-panel[hidden] {
-    position: static; display: block; width: auto;
+    position: static; display: block !important; width: auto;
     padding: 2px 0 4px; border: 0; border-radius: 0;
     background: none; box-shadow: none; backdrop-filter: none;
   }

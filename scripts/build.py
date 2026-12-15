@@ -1316,10 +1316,8 @@ class Site:
         </div>
         <h3 class="game-card-name">{esc(name)}{sub}</h3>
         <p class="game-card-summary">{esc(self.P.get('hub.soon.desc', lang))}</p>
-        <div class="game-card-mods"><span class="is-planned">{esc(self.P.get('hub.card.db_soon', lang))}</span></div>
         <div class="game-card-foot">
-          <span class="status-dot">{esc(self.P.get('badge.soon', lang))}</span>
-          <span class="go is-soon">{esc(self.P.get('badge.planned', lang))}</span>
+          <span class="status-dot">{esc(self.P.get('hub.card.db_soon', lang))}</span>
         </div>
       </div>"""
 
