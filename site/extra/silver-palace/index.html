@@ -355,6 +355,11 @@
   @media (max-width: 640px) {
     .tab { padding: 10px 11px 11px; font-size: 12.5px; }
   }
+  @media (max-width: 520px) {
+    .toptabs { gap: 0; }
+    .tab { padding: 10px 9px 11px; font-size: 12.5px; gap: 0; flex: 1 0 auto; justify-content: center; }
+    .tab .icon { display: none; }
+  }
 
   .panel { display: none; }
   .panel.active { display: block; }
