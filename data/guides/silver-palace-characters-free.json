@@ -708,7 +708,7 @@
               },
               "Ignis",
               {
-                "ko": "신데렐라, 붉은 장미, 알프, 코델리아",
+                "ko": "신데렐라 · 붉은 장미 · 알프 · 코델리아",
                 "en": "Cinderella, Red Rose, Alf, Cordelia",
                 "zh-Hant": "Cinderella, Red Rose, Alf, Cordelia"
               }
@@ -721,7 +721,7 @@
               },
               "Glacies",
               {
-                "ko": "그라티아, 아르고스, 벤담",
+                "ko": "그라티아 · 아르고스 · 벤담",
                 "en": "Gratia, Argos, Bentham",
                 "zh-Hant": "Gratia, Argos, Bentham"
               }
@@ -734,7 +734,7 @@
               },
               "Fulmen",
               {
-                "ko": "렉스, 로른, 그림",
+                "ko": "렉스 · 로른 · 그림",
                 "en": "Rex, Lorin, Grimm",
                 "zh-Hant": "Rex, Lorin, Grimm"
               }
@@ -747,7 +747,7 @@
               },
               "Gravitas",
               {
-                "ko": "탐정, 페시, 수잔",
+                "ko": "탐정 · 페시 · 수잔",
                 "en": "Detective, Feys, Susan",
                 "zh-Hant": "Detective, Feys, Susan"
               }
@@ -760,7 +760,7 @@
               },
               "Radiatio",
               {
-                "ko": "퍼소, 덜커덩 팀장, 블루텅",
+                "ko": "퍼소 · 덜커덩 팀장 · 블루텅",
                 "en": "Firtho, Captain Kaboom, Skink",
                 "zh-Hant": "Firtho, Captain Kaboom, Skink"
               }
@@ -773,7 +773,7 @@
               },
               "Alba",
               {
-                "ko": "신시아 2세, 틴슬리, 구시아",
+                "ko": "신시아 2세 · 틴슬리 · 구시아",
                 "en": "Cynthia II, Tinsley, Gucia",
                 "zh-Hant": "Cynthia II, Tinsley, Gucia"
               }
@@ -847,7 +847,7 @@
               },
               "5",
               {
-                "ko": "탐정, 신데렐라, 렉스, 알프, 벤담",
+                "ko": "탐정 · 신데렐라 · 렉스 · 알프 · 벤담",
                 "en": "Detective, Cinderella, Rex, Alf, Bentham",
                 "zh-Hant": "Detective, Cinderella, Rex, Alf, Bentham"
               }
@@ -860,7 +860,7 @@
               },
               "4",
               {
-                "ko": "틴슬리, 로른, 덜커덩 팀장, 코델리아",
+                "ko": "틴슬리 · 로른 · 덜커덩 팀장 · 코델리아",
                 "en": "Tinsley, Lorin, Captain Kaboom, Cordelia",
                 "zh-Hant": "Tinsley, Lorin, Captain Kaboom, Cordelia"
               }
@@ -873,7 +873,7 @@
               },
               "8",
               {
-                "ko": "신시아 2세, 모르가네, 붉은 장미, 아르고스, 그림, 블루텅, 구시아, 수잔",
+                "ko": "신시아 2세 · 모르가네 · 붉은 장미 · 아르고스 · 그림 · 블루텅 · 구시아 · 수잔",
                 "en": "Cynthia II, Morgane, Red Rose, Argos, Grimm, Skink, Gucia, Susan",
                 "zh-Hant": "Cynthia II, Morgane, Red Rose, Argos, Grimm, Skink, Gucia, Susan"
               }
@@ -886,7 +886,7 @@
               },
               "3",
               {
-                "ko": "그라티아, 퍼소, 페시",
+                "ko": "그라티아 · 퍼소 · 페시",
                 "en": "Gratia, Firtho, Feys",
                 "zh-Hant": "Gratia, Firtho, Feys"
               }
