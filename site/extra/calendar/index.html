@@ -929,7 +929,7 @@
       box.innerHTML = '<ul class="nx-dotlist">' + list.map(function (ev) {
         var fact = firstFact(ev.note);
         var hint = WEEK_HINTS[ev.t] || "";
-        if (ev.t === "patch" && hasTime(ev.start)) hint = "공지된 시각에 문을 열니니, 그 전에 재화·일일 숙제를 정리하세요.";
+        if (ev.t === "patch" && hasTime(ev.start)) hint = "공지된 시각에 개막합니다. 그 전에 재화·일일 숙제를 정리하세요.";
         return '<li data-g="' + ev.g + '"><b>' + esc(weekWhen(ev)) + ':</b> ' + esc(ev.title) +
           ' <span class="nx-sp">· ' + esc(TYPES[ev.t]) + '</span>' +
           (fact ? ' — ' + esc(fact) + '. ' : ' ') +
