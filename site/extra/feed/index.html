@@ -936,7 +936,8 @@
     }
 
     box.innerHTML = html;
-    var shown = list.length;
+    // 표시 건수는 실제로 그린 카드 수 — 이번 주·게임별 탭에서는 필터 결과보다 적다.
+    var shown = box.querySelectorAll("article.fd").length;
     if (empty) empty.hidden = shown > 0;
     var cnt = $("feed-count");
     if (cnt) cnt.textContent = shown + "건 표시 · 전체 " + ITEMS.length + "건";

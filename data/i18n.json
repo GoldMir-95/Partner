@@ -179,9 +179,9 @@
       "zh-Hant": "工具 · 實用"
     },
     "genre.tools.sub": {
-      "ko": "리딤 코드 · 게임 일정 · 내 대시보드",
-      "en": "Redeem codes, schedules & dashboard",
-      "zh-Hant": "兌換碼 · 遊戲行程 · 我的面板"
+      "ko": "리딤 코드 · 게임 일정 · 업데이트 피드 · 내 대시보드",
+      "en": "Redeem codes, schedules, update feed & dashboard",
+      "zh-Hant": "兌換碼 · 遊戲行程 · 更新動態 · 我的面板"
     },
     "badge.soon": {
       "ko": "순차 오픈 예정",
