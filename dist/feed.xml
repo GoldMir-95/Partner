@@ -22,6 +22,14 @@
       <description>Rerolling is optional in Silver Palace. The 14-day login hands you 5-star Cynthia II with her signature Motive, and the beginner banner guarantees a 5-star within 50 pulls. If you reroll anyway, the targets are limited Cinderella (until 4 January 2027) and the standard five-stars Gratia, Tinsley and Rex — never Cynthia II, who is free. This guide lays out measured times and pull counts per attempt, the account-binding risks, four free-to-play parties and the first week&#x27;s Vitality and Reputation route.</description>
     </item>
     <item>
+      <title>[Guide] Silver Palace party synergy and four-person squad guide (1.0)</title>
+      <link>https://goldmir-95.github.io/en/guides/silver-palace-party-synergy-guide/</link>
+      <guid isPermaLink="false">guide-silver-palace-party-synergy-guide</guid>
+      <pubDate>2026-12-16T09:00:00Z</pubDate>
+      <category>Guides</category>
+      <description>Silver Palace has no counter chart; role budgeting and pooling the Resonance gauge decide fights instead. This guide covers what goes into each of the four seats, the cycle that breaks an 8,000 Stun gauge in fourteen hits, how nine free, low-spend and endgame squads run and swap, and when a boss resistance justifies a team change — all on 1.0 data.</description>
+    </item>
+    <item>
       <title>[Guide] Silver Palace bosses and gauntlets — all 12 boss patterns, resistances and all 8 gauntlet clears (1.0)</title>
       <link>https://goldmir-95.github.io/en/guides/silver-palace-boss-gate-guide/</link>
       <guid isPermaLink="false">guide-silver-palace-boss-gate-guide</guid>
@@ -99,7 +107,7 @@
       <guid isPermaLink="false">guide-silver-palace-characters-free</guid>
       <pubDate>2026-12-15T09:00:00Z</pubDate>
       <category>Guides</category>
-      <description>Every Silver Palace character at 1.0 in one table — rarity, attribute, role and how to get them. Detective, Cynthia II and Cordelia are free; Cinderella stays on a limited banner until 4 January 2027.</description>
+      <description>Every Silver Palace character at 1.0 in one table — rarity, attribute, role and how to get them. Six arrive without a single pull: Detective, Cynthia II, Bentham, Cordelia, Lorin and Firtho; Cinderella stays on a limited banner until 4 January 2027.</description>
     </item>
     <item>
       <title>[Guide] Silver Palace boss guide: per-boss resistance, Tenacity and the stun-to-Execution timing (1.0)</title>
@@ -156,13 +164,5 @@
       <pubDate>2026-12-15T09:00:00Z</pubDate>
       <category>ANANTA</category>
       <description>With no official damage formula published yet, here is what our calculator computes and what it deliberately does not.</description>
-    </item>
-    <item>
-      <title>[Guide] Reading the ANANTA roster: six official profiles, eight reported names, two NPCs</title>
-      <link>https://goldmir-95.github.io/en/guides/ananta-characters-explained/</link>
-      <guid isPermaLink="false">guide-ananta-characters-explained</guid>
-      <pubDate>2026-12-15T09:00:00Z</pubDate>
-      <category>ANANTA</category>
-      <description>The six profiles on the official site separated from names that only appear in press, so you can tell what to rely on before launch and what to hold back.</description>
     </item>
 </channel></rss>

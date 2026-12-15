@@ -1,0 +1,1560 @@
+{
+ "slug": "silver-palace-party-synergy-guide",
+ "game": null,
+ "published_at": "2026-12-16",
+ "updated_at": "2026-12-16",
+ "tags": [
+  "silver-palace",
+  "party",
+  "synergy",
+  "squad",
+  "attributes",
+  "stun",
+  "beginner",
+  "free-to-play"
+ ],
+ "title": {
+  "ko": "실버 팰리스 파티 조합·속성 시너지 & 4인 스쿼드 편성 가이드 (1.0)",
+  "en": "Silver Palace party synergy and four-person squad guide (1.0)",
+  "zh-Hant": "《白銀之城》隊伍組合、屬性協同與四人編成指南（1.0）"
+ },
+ "summary": {
+  "ko": "실버 팰리스는 속성 상성표가 없는 대신 역할 배분과 공명 게이지 몰기가 전투를 가릅니다. 이 글은 네 자리에 무엇을 넣고 무엇을 빼는지, 스턴 8,000 게이지를 14번에 깨는 사이클, 무과금·소과금·종결 9개 스쿼드의 운용과 교대 순서, 보스 내성을 보고 팀을 바꾸는 기준까지 1.0 데이터로 정리했습니다.",
+  "en": "Silver Palace has no counter chart; role budgeting and pooling the Resonance gauge decide fights instead. This guide covers what goes into each of the four seats, the cycle that breaks an 8,000 Stun gauge in fourteen hits, how nine free, low-spend and endgame squads run and swap, and when a boss resistance justifies a team change — all on 1.0 data.",
+  "zh-Hant": "《白銀之城》沒有屬性相剋表，勝負取決於職責分配與共鳴計量的集中。本文整理四個位置該放什麼、以 14 次擊破 8,000 暈眩計量的循環、無課／微課／終盤九支隊伍的操作與換人順序，以及依首領抗性換隊的判斷，全部依 1.0 資料。"
+ },
+ "sections": [
+  {
+   "id": "quick-answers",
+   "title": {
+    "ko": "3분 요약 — 편성은 이 여섯 줄로 끝납니다",
+    "en": "Three-minute summary: six lines settle your squad",
+    "zh-Hant": "三分鐘摘要：六點決定你的四人隊"
+   },
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      {
+       "ko": "파티는 4명이고 한 번에 한 명만 조작합니다. 자리는 메인 딜러·격파·서포터·생존 네 개로 나누고, 먼저 역할을 채운 다음 속성을 맞춥니다.",
+       "en": "A party holds four and you control one at a time. Fill four seats — main damage, breaker, support, sustain — then line up attributes.",
+       "zh-Hant": "隊伍四人、同時只操作一名。先分主輸出、擊破、輔助、生存四個位置，再對屬性。"
+      },
+      {
+       "ko": "속성 상성표는 없습니다. 속성은 보스 내성을 피하는 데 쓰고, 같은 속성을 몰아야 공명 게이지가 한 칸에 모여 빨리 찹니다.",
+       "en": "There is no elemental counter chart. Attributes are for dodging boss resistances, and stacking one attribute pools its Resonance gauge so it fills faster.",
+       "zh-Hant": "沒有屬性相剋表。屬性用來避開首領抗性；同屬性集中，共鳴計量才會集中在一格、充得更快。"
+      },
+      {
+       "ko": "전투는 '스턴 쌓기 → 격파 → 처형 → 약화' 네 박자입니다. 처형은 반드시 메인 딜러가 넣고, 처형 직후 약화 구간에 필살기를 몰아넣습니다.",
+       "en": "Combat runs in four beats: build Stun, break, execute, exploit. The execute must come from the main damage dealer, and the ultimate goes into the weakened window right after it.",
+       "zh-Hant": "戰鬥是四個節拍：累積暈眩、擊破、處刑、弱化。處刑一定由主輸出施放，處刑後立刻在弱化窗口灌入必殺技。"
+      },
+      {
+       "ko": "교대는 아무 때나 하지 않습니다. 기습기로 합류하는 교대를 버프·몰이·처형에 배분하고, 생존은 체력이 떨어졌을 때만 씁니다.",
+       "en": "Do not swap freely. Spend each Tactical Assault swap on a buff, a group-up or an execute, and keep the sustain swap for when health drops.",
+       "zh-Hant": "不要隨便換人。每次以突襲技加入的換人都要用在增益、聚怪或處刑上，生存換人留到血量掉下來時。"
+      },
+      {
+       "ko": "무과금은 딜러와 서포터의 속성만 맞추고 나머지 두 자리를 역할로 채웁니다. 초보자 50연에서 5성이 하나 나오면 그 캐릭터 중심으로 팀이 하나 더 열립니다.",
+       "en": "Free accounts match only the dealer's and support's attributes and fill the other two seats by role. One 5-star from the 50-pull beginner banner opens a second team around that character.",
+       "zh-Hant": "無課只對主輸出與輔助的屬性，其餘兩個位置按職責補齊。新手 50 抽出一名 5 星，就能圍繞他再開一隊。"
+      },
+      {
+       "ko": "팀은 하나로 끝나지 않습니다. 보스의 40% 내성과 테너시티를 보고 그 전투에 맞는 팀으로 바꾸는 것이 정상 운용입니다.",
+       "en": "One team is not the end state. Reading a boss's 40% resistance and Tenacity and switching to the team that fits that fight is normal play.",
+       "zh-Hant": "一隊不是終點。看首領的 40% 抗性與 Tenacity，換成適合該場戰鬥的隊伍，才是正常操作。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "assign-roles",
+   "title": {
+    "ko": "역할 배분 — 네 자리에 무엇을 넣고 무엇을 빼는가",
+    "en": "Role budget: what goes into each of the four seats",
+    "zh-Hant": "職責分配：四個位置各放什麼"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": {
+      "ko": "편성은 역할 네 개를 채우는 일입니다. 속성은 그다음입니다. 같은 속성 네 명이어도 격파가 없으면 보스 게이지가 차지 않아 판이 길어지고, 생존이 없으면 분 단위 보스전에서 먼저 무너집니다. 아래 표가 콘텐츠별로 어느 자리를 빼도 되는지 정리한 것입니다.",
+      "en": "Building a party means filling four roles; attributes come after. Four characters of one attribute with no breaker leave the boss gauge untouched and stretch the fight, and with no sustain you fall first in a boss fight measured in minutes. The table below shows which seat you can drop for each kind of content.",
+      "zh-Hant": "編隊就是補滿四個職責，屬性其次。同屬性四人若沒有擊破，首領計量不會累積、戰鬥變長；沒有生存，以分鐘計的首領戰會先崩。下表整理各種內容可以捨棄哪個位置。"
+     }
+    },
+    {
+     "type": "table",
+     "head": [
+      {
+       "ko": "자리",
+       "en": "Seat",
+       "zh-Hant": "位置"
+      },
+      {
+       "ko": "하는 일",
+       "en": "Job",
+       "zh-Hant": "作用"
+      },
+      {
+       "ko": "대표 캐릭터",
+       "en": "Examples",
+       "zh-Hant": "代表角色"
+      },
+      {
+       "ko": "없으면",
+       "en": "If missing",
+       "zh-Hant": "缺少時"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "ko": "메인 딜러",
+        "en": "Main damage",
+        "zh-Hant": "主輸出"
+       },
+       {
+        "ko": "파티 피해의 대부분. 처형과 필살기를 맡습니다.",
+        "en": "Most of the party's damage; takes the execute and the ultimate.",
+        "zh-Hant": "隊伍大部分傷害，負責處刑與必殺技。"
+       },
+       {
+        "ko": "신데렐라 · 탐정 · 렉스",
+        "en": "Cinderella, Detective, Rex",
+        "zh-Hant": "Cinderella、Detective、Rex"
+       },
+       {
+        "ko": "판이 길어질 뿐 진행은 됩니다. 대신 격파·서포터 보정이 필수가 됩니다.",
+        "en": "Fights just get longer. Breaker and support buffs become mandatory.",
+        "zh-Hant": "只是戰鬥變長，仍可推進；但擊破與輔助增益變成必需。"
+       }
+      ],
+      [
+       {
+        "ko": "격파",
+        "en": "Breaker",
+        "zh-Hant": "擊破"
+       },
+       {
+        "ko": "스턴 게이지를 쌓아 그로기와 처형 타이밍을 만듭니다.",
+        "en": "Builds the Stun gauge to create the groggy execute window.",
+        "zh-Hant": "累積暈眩計量，製造倒地與處刑時機。"
+       },
+       {
+        "ko": "틴슬리 · 코델리아 · 로른 · 덜커덩 팀장",
+        "en": "Tinsley, Cordelia, Lorin, Captain Kaboom",
+        "zh-Hant": "Tinsley、Cordelia、Lorin、Captain Kaboom"
+       },
+       {
+        "ko": "게이지가 거의 차지 않습니다. 테너시티가 높은 보스면 아예 빼고 버프·순수 피해로 갑니다.",
+        "en": "The gauge barely moves; against a high-Tenacity boss, drop the seat and go buffs plus raw damage.",
+        "zh-Hant": "計量幾乎不動；面對高 Tenacity 首領，乾脆拿掉，改走增益與純傷害。"
+       }
+      ],
+      [
+       {
+        "ko": "서포터",
+        "en": "Support",
+        "zh-Hant": "輔助"
+       },
+       {
+        "ko": "공격력·피해 증폭, 적 몰이, 내성 감소.",
+        "en": "Attack and damage amplification, grouping, resistance shred.",
+        "zh-Hant": "攻擊與傷害增幅、聚怪、降抗。"
+       },
+       {
+        "ko": "신시아 2세 · 그림 · 구시아 · 수잔 · 아르고스",
+        "en": "Cynthia II, Grimm, Gucia, Susan, Argos",
+        "zh-Hant": "Cynthia II、Grimm、Gucia、Susan、Argos"
+       },
+       {
+        "ko": "딜이 곱해지지 않아 같은 장비로도 체감 피해가 크게 줄어듭니다.",
+        "en": "Damage stops multiplying; the same gear feels much weaker.",
+        "zh-Hant": "傷害不再相乘，同樣裝備下實際傷害明顯下降。"
+       }
+      ],
+      [
+       {
+        "ko": "생존",
+        "en": "Sustain",
+        "zh-Hant": "生存"
+       },
+       {
+        "ko": "보호막·회복. 교대해도 유지되는 효과가 값이 큽니다.",
+        "en": "Shields and healing; effects that persist after a swap are worth the most.",
+        "zh-Hant": "護盾與治療；換人後仍持續的效果最有價值。"
+       },
+       {
+        "ko": "그라티아 · 퍼소 · 페시",
+        "en": "Gratia, Firtho, Feys",
+        "zh-Hant": "Gratia、Firtho、Feys"
+       },
+       {
+        "ko": "짧은 전투는 버팁니다. 게이트·보스처럼 긴 전투에서 반드시 무너집니다.",
+        "en": "Short fights hold. Long ones — Gauntlets, bosses — collapse.",
+        "zh-Hant": "短戰鬥撐得住；關卡、首領這類長戰鬥必定崩盤。"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "note",
+     "text": {
+      "ko": "기본형은 '딜러 2 + 서포터 1 + 생존 1' 또는 '딜러 1 + 격파 1 + 서포터 1 + 생존 1'입니다. 보스의 그로기 타이밍을 직접 만들어야 하는 전투는 뒤쪽, 잡몹 정리가 많은 전투는 앞쪽이 편합니다. 역할 표기는 커뮤니티 DB(Prydwen·silpal.gg)의 전투 분류를 따랐습니다.",
+      "en": "The two standard shapes are damage×2 + support + sustain, or damage + breaker + support + sustain. Fights where you must create the groggy window yourself want the second; fights with lots of adds are easier with the first. Role names follow the community DBs (Prydwen, silpal.gg).",
+      "zh-Hant": "基本型有兩種：輸出×2＋輔助＋生存，或輸出＋擊破＋輔助＋生存。需要自己製造倒地窗口的戰鬥用後者，雜兵較多的戰鬥用前者較輕鬆。職責名稱依社群資料庫（Prydwen、silpal.gg）。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "attribute-synergy",
+   "title": {
+    "ko": "속성 시너지 — 7속성 공명과 '한 칸에 모으기'",
+    "en": "Attribute synergy: seven Resonances and pooling the gauge",
+    "zh-Hant": "屬性協同：七種共鳴與「集中一格」"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": {
+      "ko": "캐릭터는 일곱 속성 중 하나를 갖고, 같은 속성끼리 맞추면 공명 게이지가 그 속성 칸에 모입니다. 게이지가 차면 공명 효과가 터지는데, 속성을 반반 섞으면 두 칸이 절반 속도로 차서 어느 효과도 제때 나오지 않습니다. 상성표가 없으니 '섞어서 유리해지는' 경우도 없습니다.",
+      "en": "Every character carries one of seven attributes, and stacking the same attribute pools its Resonance gauge in that column. When it fills, the Resonance fires; split the party half and half and both columns charge at half speed, so neither fires on time. With no counter chart, there is also no case where mixing pays off.",
+      "zh-Hant": "角色各帶七種屬性之一，同屬性集中會把共鳴計量累積在該屬性格。計量滿了才觸發共鳴；屬性各半時兩格都以一半速度充能，哪個都趕不上。沒有相剋表，因此也不存在「混搭更有利」的情況。"
+     }
+    },
+    {
+     "type": "table",
+     "head": [
+      {
+       "ko": "속성",
+       "en": "Attribute",
+       "zh-Hant": "屬性"
+      },
+      {
+       "ko": "공명 효과",
+       "en": "Resonance",
+       "zh-Hant": "共鳴效果"
+      },
+      {
+       "ko": "터지면",
+       "en": "What it does",
+       "zh-Hant": "觸發時"
+      },
+      {
+       "ko": "이 속성으로 팀을 짤 때 중심",
+       "en": "Who builds around it",
+       "zh-Hant": "組隊核心"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "ko": "연소 Ignis",
+        "en": "Ignis",
+        "zh-Hant": "燃燒 Ignis"
+       },
+       {
+        "ko": "극열",
+        "en": "Extreme Heat",
+        "zh-Hant": "極熱"
+       },
+       {
+        "ko": "대상에 폭발 피해, 주변에 한 번 더 광역 피해 — 무리 정리에 가장 직관적입니다.",
+        "en": "Explosion on the target plus one more splash — the most direct answer to groups.",
+        "zh-Hant": "對目標爆炸並再對周圍造成一次範圍傷害，清雜最直觀。"
+       },
+       {
+        "ko": "신데렐라 · 알프 · 코델리아 · 붉은 장미",
+        "en": "Cinderella, Alf, Cordelia, Red Rose",
+        "zh-Hant": "Cinderella、Alf、Cordelia、Red Rose"
+       }
+      ],
+      [
+       {
+        "ko": "응결 Glacies",
+        "en": "Glacies",
+        "zh-Hant": "凝結 Glacies"
+       },
+       {
+        "ko": "영도",
+        "en": "Zero Degrees",
+        "zh-Hant": "零度"
+       },
+       {
+        "ko": "이동을 늦추고 5회에 걸쳐 피해 — 단일 보스에 겹쳐 넣는 구조입니다.",
+        "en": "Slows movement and deals damage five times — made for stacking on one boss.",
+        "zh-Hant": "減速並分五次造成傷害，適合對單體首領疊加。"
+       },
+       {
+        "ko": "벤담 · 그라티아 · 아르고스",
+        "en": "Bentham, Gratia, Argos",
+        "zh-Hant": "Bentham、Gratia、Argos"
+       }
+      ],
+      [
+       {
+        "ko": "전격 Fulmen",
+        "en": "Fulmen",
+        "zh-Hant": "雷電 Fulmen"
+       },
+       {
+        "ko": "초전도",
+        "en": "Superconductor",
+        "zh-Hant": "超導"
+       },
+       {
+        "ko": "과부하 상태로 맞을 때마다 추가 피해 최대 5회 — 연타형 딜러와 맞물립니다.",
+        "en": "Overload adds damage on each hit up to five times — pairs with fast hitters.",
+        "zh-Hant": "過載狀態下每次受擊追加傷害最多 5 次，與連擊型輸出相性最好。"
+       },
+       {
+        "ko": "렉스 · 로른 · 그림",
+        "en": "Rex, Lorin, Grimm",
+        "zh-Hant": "Rex、Lorin、Grimm"
+       }
+      ],
+      [
+       {
+        "ko": "중력 Gravitas",
+        "en": "Gravitas",
+        "zh-Hant": "重力 Gravitas"
+       },
+       {
+        "ko": "암흑성",
+        "en": "Dark Star",
+        "zh-Hant": "暗星"
+       },
+       {
+        "ko": "적을 끌어모은 뒤 강한 광역 1회 — 몰이와 광역이 한 번에 해결됩니다.",
+        "en": "Pulls enemies in, then one heavy area hit — grouping and AoE in one.",
+        "zh-Hant": "先聚怪再一記強力範圍攻擊，聚怪與範圍一次解決。"
+       },
+       {
+        "ko": "탐정 · 수잔 · 페시",
+        "en": "Detective, Susan, Feys",
+        "zh-Hant": "Detective、Susan、Feys"
+       }
+      ],
+      [
+       {
+        "ko": "방사 Radiatio",
+        "en": "Radiatio",
+        "zh-Hant": "輻射 Radiatio"
+       },
+       {
+        "ko": "붕괴",
+        "en": "Decay",
+        "zh-Hant": "崩壞"
+       },
+       {
+        "ko": "붕괴 영역이 남아 주변에 지속 피해 — 자리를 잡고 싸우는 보스에 강합니다.",
+        "en": "Leaves a decay field dealing damage over time — strong against bosses you fight in place.",
+        "zh-Hant": "留下崩壞領域持續傷害，對站樁型首領很強。"
+       },
+       {
+        "ko": "퍼소 · 덜커덩 팀장 · 블루텅",
+        "en": "Firtho, Captain Kaboom, Skink",
+        "zh-Hant": "Firtho、Captain Kaboom、Skink"
+       }
+      ],
+      [
+       {
+        "ko": "정화 Alba",
+        "en": "Alba",
+        "zh-Hant": "淨化 Alba"
+       },
+       {
+        "ko": "정화",
+        "en": "Purification",
+        "zh-Hant": "淨化"
+       },
+       {
+        "ko": "대상 중심으로 1초 간격 두 번 광역 피해 — 무리와 단일 모두 무난합니다.",
+        "en": "Two area hits centred on the target — fine on both groups and single targets.",
+        "zh-Hant": "以目標為中心兩次範圍傷害，群體與單體都適用。"
+       },
+       {
+        "ko": "틴슬리 · 신시아 2세 · 구시아",
+        "en": "Tinsley, Cynthia II, Gucia",
+        "zh-Hant": "Tinsley、Cynthia II、Gucia"
+       }
+      ],
+      [
+       {
+        "ko": "부식 Ferrugo",
+        "en": "Ferrugo",
+        "zh-Hant": "腐蝕 Ferrugo"
+       },
+       {
+        "ko": "붕해",
+        "en": "Disintegration",
+        "zh-Hant": "崩解"
+       },
+       {
+        "ko": "약한 피해 3회 뒤 강한 1회 — 캐릭터가 모르가네뿐이라 팀을 짜기 어렵습니다.",
+        "en": "Three weak hits, then one heavy — only Morgane has it, so a dedicated team is hard.",
+        "zh-Hant": "三次弱擊後一次強擊；僅 Morgane 一人擁有，難以組專隊。"
+       },
+       {
+        "ko": "모르가네",
+        "en": "Morgane",
+        "zh-Hant": "Morgane"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": {
+      "ko": "실전 규칙은 세 줄입니다. ① 같은 속성 3명 + 예외 1명을 기본으로 잡습니다. ② 예외 자리는 버프·생존처럼 게이지가 없어도 되는 역할로 채웁니다. ③ 무과금처럼 로스터가 좁으면 딜러와 서포터만 같은 속성으로 맞추고, 격파·생존은 속성을 포기합니다.",
+      "en": "Three rules cover it. 1) Default to three of one attribute plus one exception. 2) Make the exception a buff or sustain seat that does not need the gauge. 3) With a narrow free roster, match only the dealer and support and give up attribute purity on the breaker and sustain seats.",
+      "zh-Hant": "實務有三條：①以同屬性 3 名＋例外 1 名為基本；②例外放在增益或生存這類不需要計量的位置；③無課角色池窄時，只讓輸出與輔助同屬性，擊破與生存放棄屬性。"
+     }
+    },
+    {
+     "type": "note",
+     "text": {
+      "ko": "공명 효과 이름과 동작은 커뮤니티 전투 정리(Prydwen·Silver Palace Codex)와 공식 「탐정 실전 매뉴얼」의 표기를 대조했습니다. 계수는 공개되지 않아 수치로 적지 않았습니다.",
+      "en": "Resonance names and behaviour were cross-checked between the community combat write-ups (Prydwen, Silver Palace Codex) and the official Detective's Field Manual. Coefficients are not public, so no numbers are quoted.",
+      "zh-Hant": "共鳴名稱與作用已對照社群戰鬥整理（Prydwen、Silver Palace Codex）與官方《偵探實戰手冊》。係數未公開，因此不寫數字。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "stun-burst-cycle",
+   "title": {
+    "ko": "스턴 → 버스트 사이클 — 8,000 게이지를 어떻게 14번에 깨는가",
+    "en": "Stun to burst: breaking an 8,000 gauge in fourteen hits",
+    "zh-Hant": "暈眩→爆發循環：如何用 14 次擊破 8,000 計量"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": {
+      "ko": "보스전은 게이지 싸움입니다. 보스 스턴 게이지는 8,000이고 한 번 경직에 600씩 줄어 14회면 깨집니다. 게이지가 차면 스턴, 스턴 중 처형, 처형 직후 약화 구간이 이어지고, 그 짧은 구간에 얼마를 넣느냐가 판 시간을 가릅니다. 아래 여섯 단계를 한 번에 돌리는 것이 기본 사이클입니다.",
+      "en": "Boss fights are gauge fights. A boss Stun gauge is 8,000 and each stagger removes 600, so fourteen breaks it. The gauge fills to Stun, the execute lands during it, and a weakened window follows; how much you land in that short window decides the fight. Running the six steps below as one cycle is the baseline.",
+      "zh-Hant": "首領戰是計量戰。首領暈眩計量 8,000，每次硬直扣 600，14 次擊破。計量滿進入暈眩，暈眩中處刑，處刑後接著弱化窗口；這段短窗能灌多少傷害決定勝負。以下六步連著跑就是基本循環。"
+     }
+    },
+    {
+     "type": "table",
+     "head": [
+      {
+       "ko": "단계",
+       "en": "Step",
+       "zh-Hant": "階段"
+      },
+      {
+       "ko": "무엇을 하는가",
+       "en": "What happens",
+       "zh-Hant": "做什麼"
+      },
+      {
+       "ko": "누가",
+       "en": "Who",
+       "zh-Hant": "誰"
+      },
+      {
+       "ko": "실수",
+       "en": "Common slip",
+       "zh-Hant": "常見失誤"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "ko": "1. 진입",
+        "en": "1. Opening",
+        "zh-Hant": "1. 開場"
+       },
+       {
+        "ko": "몰이·표식·내성 감소를 먼저 깔고 메인 딜러로 교대합니다. 교대 기습기는 이때 한 번 씁니다.",
+        "en": "Lay grouping, marks and resistance shred first, then swap to the main dealer; that swap's Tactical Assault is spent here.",
+        "zh-Hant": "先鋪聚怪、標記、降抗，再換主輸出；這次換人的突襲技用在此處。"
+       },
+       {
+        "ko": "서포터 → 딜러",
+        "en": "Support → dealer",
+        "zh-Hant": "輔助 → 輸出"
+       },
+       {
+        "ko": "딜러로 시작해 버프 없이 때리는 것.",
+        "en": "Opening on the dealer with no buffs up.",
+        "zh-Hant": "開場直接用輸出硬打。"
+       }
+      ],
+      [
+       {
+        "ko": "2. 게이지 쌓기",
+        "en": "2. Gauge build",
+        "zh-Hant": "2. 累積計量"
+       },
+       {
+        "ko": "격파 캐릭터의 패링·스킬·기습기로 스턴 게이지를 600씩 깎습니다. 패링은 피해를 막으면서 게이지를 쌓는 가장 값싼 수단입니다.",
+        "en": "The breaker's parries, skill and Tactical Assault chip 600 a hit. Parrying blocks damage and builds the gauge for free.",
+        "zh-Hant": "擊破角色以格擋、技能、突襲技每次扣 600。格擋是最便宜的累積手段。"
+       },
+       {
+        "ko": "격파",
+        "en": "Breaker",
+        "zh-Hant": "擊破"
+       },
+       {
+        "ko": "격파 없이 게이지가 차기를 기다리는 것 — 차지 않습니다.",
+        "en": "Waiting for the gauge without a breaker — it will not fill.",
+        "zh-Hant": "沒帶擊破卻等計量自己滿，它不會滿。"
+       }
+      ],
+      [
+       {
+        "ko": "3. 버프 갱신",
+        "en": "3. Refresh buffs",
+        "zh-Hant": "3. 更新增益"
+       },
+       {
+        "ko": "경직 사이에 서포터로 한 번 교대해 버프·표식을 새로 겁니다. 게이지가 70~80% 찬 구간이 타이밍입니다.",
+        "en": "Swap to the support once between staggers to reapply buffs and marks; the 70-80% gauge window is the timing.",
+        "zh-Hant": "在硬直之間換一次輔助，重上增益與標記；計量 70~80% 時機正好。"
+       },
+       {
+        "ko": "서포터",
+        "en": "Support",
+        "zh-Hant": "輔助"
+       },
+       {
+        "ko": "처형 직전에 버프를 깔아 교대를 낭비하는 것.",
+        "en": "Landing buffs right before the execute and wasting the swap.",
+        "zh-Hant": "處刑前才補增益，白白浪費換人。"
+       }
+      ],
+      [
+       {
+        "ko": "4. 처형",
+        "en": "4. Execute",
+        "zh-Hant": "4. 處刑"
+       },
+       {
+        "ko": "마지막 경직 직전에 메인 딜러로 교대해 처형을 넣습니다. 파티 전체 피해 증가와 실버드립이 함께 붙습니다.",
+        "en": "Swap to the main dealer just before the final stagger and take the execute; it grants a party-wide damage buff and Silverdrip.",
+        "zh-Hant": "最後一次硬直前換主輸出施放處刑，同時獲得全隊增傷與 Silverdrip。"
+       },
+       {
+        "ko": "메인 딜러",
+        "en": "Main damage",
+        "zh-Hant": "主輸出"
+       },
+       {
+        "ko": "서포터·생존이 처형을 가져가는 것.",
+        "en": "Letting a support or sustain take the execute.",
+        "zh-Hant": "讓輔助或生存吃掉處刑。"
+       }
+      ],
+      [
+       {
+        "ko": "5. 버스트",
+        "en": "5. Burst",
+        "zh-Hant": "5. 爆發"
+       },
+       {
+        "ko": "스턴 중 취약이 최대 150%까지 오릅니다. 필살기·촉매·교대 기습기를 이 구간에 몰아넣습니다.",
+        "en": "Vulnerability climbs to 150% during Stun; dump the ultimate, catalysts and swapped-in Tactical Assaults here.",
+        "zh-Hant": "暈眩中易傷最高 150%，把必殺技、觸媒、換人突襲技全灌在這段。"
+       },
+       {
+        "ko": "메인 딜러",
+        "en": "Main damage",
+        "zh-Hant": "主輸出"
+       },
+       {
+        "ko": "필살기를 사이클 앞에서 써 버리는 것.",
+        "en": "Spending the ultimate earlier in the cycle.",
+        "zh-Hant": "在循環前段就把必殺技用掉。"
+       }
+      ],
+      [
+       {
+        "ko": "6. 약화 구간",
+        "en": "6. Weakened window",
+        "zh-Hant": "6. 弱化窗口"
+       },
+       {
+        "ko": "처형 직후 짧게 열립니다. 적 방어력이 낮아지고 공명이 빨리 차므로, 교대 기습기를 연달아 넣어 공명을 터뜨립니다.",
+        "en": "It opens briefly after the execute: defense drops and Resonance charges faster, so chain swapped-in Tactical Assaults to fire the Resonance.",
+        "zh-Hant": "處刑後短暫開啟：防禦降低、共鳴充能加速，接連用換人突襲技觸發共鳴。"
+       },
+       {
+        "ko": "전원",
+        "en": "Everyone",
+        "zh-Hant": "全員"
+       },
+       {
+        "ko": "이 구간을 그냥 흘려보내는 것.",
+        "en": "Letting the window pass untouched.",
+        "zh-Hant": "白白放掉這段窗口。"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": {
+      "ko": "생존 캐릭터의 교대는 사이클 밖에 둡니다. 체력이 30% 아래로 떨어졌을 때만 투입하고, 그 대신 게이지가 찰 때까지 다른 교대를 아낍니다. 촉매는 캐릭터별 리액터에 3개까지 들어가고 교대 기습기 때 발동하므로, 5단계에서 쓰는 교대 순서에 맞춰 배치해야 효과를 봅니다. 팀 촉매 파워 한도를 넘겨 넣으면 발동하지 않습니다.",
+      "en": "Keep the sustain swap outside the cycle: bring it in only under 30% health, and save the other swaps until the gauge fills. Each character carries up to three catalysts in their reactor and they fire on the swapped-in Tactical Assault, so place them for the step-5 swap order; they will not fire if the team catalyst power cap is exceeded.",
+      "zh-Hant": "生存換人放在循環之外：血量低於 30% 才上場，其餘換人留到計量滿。觸媒每名角色最多裝 3 個，於換人突襲技時發動，因此要配合第 5 步的換人順序配置；超過隊伍觸媒能量上限就不會發動。"
+     }
+    },
+    {
+     "type": "note",
+     "text": {
+      "ko": "8,000·600·14회는 커뮤니티 데이터 정리 기준입니다. 테너시티가 높거나 '끊기 불가'인 보스는 경직 자체가 걸리지 않으므로, 그때는 사이클을 버리고 버프·지속 피해로 갑니다.",
+      "en": "The 8,000 / 600 / fourteen figures come from community datamining. Bosses with high Tenacity or an unbreakable state cannot be staggered at all; for those, drop the cycle and play buffs plus damage over time.",
+      "zh-Hant": "8,000／600／14 次來自社群資料整理。Tenacity 高或「無法打斷」的首領根本不會硬直，此時放棄循環，改走增益與持續傷害。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "f2p-squad",
+   "title": {
+    "ko": "무과금 스쿼드 3종 — 뽑기 없이 도는 조합",
+    "en": "Three free squads that run without a single pull",
+    "zh-Hant": "三種無課隊伍：不抽卡也能跑"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": {
+      "ko": "무료로 확보되는 캐릭터는 탐정·신시아 2세·벤담·코델리아·로른·퍼소 여섯이고, 스토리의 첫 뽑기에서 알프가 확정으로 옵니다. 이 일곱으로 아래 세 팀을 만들 수 있고, 세 팀 모두 게이트와 보스전까지 커버합니다. 속성이 3명까지 모이지 않는 팀이 많은 것은 무과금 로스터의 한계이고, 그만큼 역할 배분이 정확해야 합니다.",
+      "en": "The free roster is Detective, Cynthia II, Bentham, Cordelia, Lorin and Firtho, with Alf guaranteed from the story's first pull. Those seven build the three squads below, and all three reach Gauntlets and bosses. Several cannot reach three of one attribute — that is the limit of a free roster, which makes exact role budgeting matter more.",
+      "zh-Hant": "免費角色為偵探、Cynthia II、Bentham、Cordelia、Lorin、Firtho 六名，主線首抽必定獲得 Alf。這七名能組成以下三隊，且都能打到關卡與首領。多數隊伍湊不到同屬性三名，這是無課角色池的限制，因此職責分配要更精準。"
+     }
+    },
+    {
+     "type": "table",
+     "head": [
+      {
+       "ko": "팀",
+       "en": "Squad",
+       "zh-Hant": "隊伍"
+      },
+      {
+       "ko": "구성",
+       "en": "Line-up",
+       "zh-Hant": "組成"
+      },
+      {
+       "ko": "속성",
+       "en": "Attributes",
+       "zh-Hant": "屬性"
+      },
+      {
+       "ko": "강점",
+       "en": "Strength",
+       "zh-Hant": "優勢"
+      },
+      {
+       "ko": "먼저 키울 순서",
+       "en": "Investment order",
+       "zh-Hant": "優先養成"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "ko": "탐정 중력",
+        "en": "Detective gravity",
+        "zh-Hant": "偵探重力隊"
+       },
+       {
+        "ko": "탐정 · 수잔 · 신시아 2세 · 페시",
+        "en": "Detective, Susan, Cynthia II, Feys",
+        "zh-Hant": "Detective、Susan、Cynthia II、Feys"
+       },
+       {
+        "ko": "중력 3 · 정화 1",
+        "en": "Gravitas 3, Alba 1",
+        "zh-Hant": "重力 3、淨化 1"
+       },
+       {
+        "ko": "암흑성으로 몰이와 광역을 한 번에. 잡몹이 많은 구역·스토리에서 가장 빠릅니다.",
+        "en": "Dark Star handles grouping and AoE at once — fastest in add-heavy areas and the story.",
+        "zh-Hant": "暗星一次解決聚怪與範圍，雜兵多的地區與主線最快。"
+       },
+       {
+        "ko": "탐정 → 수잔 → 페시 → 신시아 2세",
+        "en": "Detective → Susan → Feys → Cynthia II",
+        "zh-Hant": "Detective → Susan → Feys → Cynthia II"
+       }
+      ],
+      [
+       {
+        "ko": "알프 연소",
+        "en": "Alf ignition",
+        "zh-Hant": "Alf 燃燒隊"
+       },
+       {
+        "ko": "알프 · 코델리아 · 신시아 2세 · 퍼소",
+        "en": "Alf, Cordelia, Cynthia II, Firtho",
+        "zh-Hant": "Alf、Cordelia、Cynthia II、Firtho"
+       },
+       {
+        "ko": "연소 2 · 정화 1 · 방사 1",
+        "en": "Ignis 2, Alba 1, Radiatio 1",
+        "zh-Hant": "燃燒 2、淨化 1、輻射 1"
+       },
+       {
+        "ko": "극열 폭발과 두 명의 스턴 담당(알프·코델리아)으로 게이지를 빨리 깨는 타입.",
+        "en": "Extreme Heat plus two stun sources (Alf, Cordelia) break the gauge quickly.",
+        "zh-Hant": "極熱爆炸加上兩名暈眩來源（Alf、Cordelia），計量破得快。"
+       },
+       {
+        "ko": "알프 → 코델리아 → 퍼소 → 신시아 2세",
+        "en": "Alf → Cordelia → Firtho → Cynthia II",
+        "zh-Hant": "Alf → Cordelia → Firtho → Cynthia II"
+       }
+      ],
+      [
+       {
+        "ko": "벤담 응결",
+        "en": "Bentham glacies",
+        "zh-Hant": "Bentham 凝結隊"
+       },
+       {
+        "ko": "벤담 · 아르고스 · 구시아 · 퍼소",
+        "en": "Bentham, Argos, Gucia, Firtho",
+        "zh-Hant": "Bentham、Argos、Gucia、Firtho"
+       },
+       {
+        "ko": "응결 2 · 정화 1 · 방사 1",
+        "en": "Glacies 2, Alba 1, Radiatio 1",
+        "zh-Hant": "凝結 2、淨化 1、輻射 1"
+       },
+       {
+        "ko": "영도 5회 피해를 단일 보스에 겹쳐 넣는 단일 특화. 게이트 보스전에서 안정적입니다.",
+        "en": "Zero Degrees stacked five times on one boss — a single-target specialist that is steady in Gauntlets.",
+        "zh-Hant": "零度五次傷害疊在單體首領身上，單體特化，在關卡首領戰很穩。"
+       },
+       {
+        "ko": "벤담 → 아르고스 → 퍼소 → 구시아",
+        "en": "Bentham → Argos → Firtho → Gucia",
+        "zh-Hant": "Bentham → Argos → Firtho → Gucia"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "ko": "탐정 팀은 탐정 혼자 딜을 거의 다 냅니다. 수잔의 몰이로 적을 한 점에 모은 뒤 암흑성이 터지는 순간에 탐정 필살기를 겹치세요. 페시가 없으면 퍼소로 대체합니다.",
+       "en": "In the Detective squad almost all damage comes from the Detective. Group enemies with Susan and overlap the ultimate with the Dark Star hit; without Feys, use Firtho.",
+       "zh-Hant": "偵探隊幾乎全靠偵探輸出。先用 Susan 聚怪，暗星觸發瞬間疊上偵探必殺技；沒有 Feys 就用 Firtho。"
+      },
+      {
+       "ko": "알프 팀은 두 명이 게이지를 나눠 쌓으므로 경직 간격이 짧습니다. 다만 극열은 알프 단독으로도 터지므로, 코델리아는 게이지가 아니라 '처형 직전 마지막 경직'에만 씁니다.",
+       "en": "Two stun sources shorten the stagger interval in the Alf squad. Extreme Heat fires from Alf alone, so use Cordelia only for the final stagger before the execute.",
+       "zh-Hant": "Alf 隊有兩名分擔累積，硬直間隔較短。極熱單靠 Alf 也會觸發，所以 Cordelia 只用在處刑前最後一次硬直。"
+      },
+      {
+       "ko": "벤담 팀의 핵심은 아르고스의 거품 6칸입니다. 아르고스가 채우고 스킬을 맞힌 뒤 벤담으로 교대하면 응결 피해가 올라갑니다. 교대 순서를 바꾸면 이 보정이 사라집니다.",
+       "en": "The Bentham squad lives on Argos's six bubbles: fill them, land the skill, then swap to Bentham for boosted Glacies damage. Change the order and the bonus is gone.",
+       "zh-Hant": "Bentham 隊的核心是 Argos 的六格氣泡：填滿、命中技能後換 Bentham，凝結傷害提升；順序一變就沒有這個加成。"
+      },
+      {
+       "ko": "세 팀 모두 첫 주에는 한 팀만 80레벨까지 올립니다. 오운스는 한 명을 80으로 올리는 데만 150만 정도 들기 때문에, 두 팀을 동시에 키우면 둘 다 어중간해집니다.",
+       "en": "In the first week level only one squad to 80. Getting one character to 80 costs about 1.5 million Ounce, so raising two at once leaves both half-done.",
+       "zh-Hant": "第一週只把一隊升到 80 級。單一角色升到 80 就要約 150 萬盎司，兩隊同時養會兩邊都不上不下。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "low-spender",
+   "title": {
+    "ko": "소과금 스쿼드 — 초보자 50연 5성 1명으로 여는 세 갈래",
+    "en": "Low-spend squads: three paths from one beginner-banner 5-star",
+    "zh-Hant": "微課隊伍：新手 50 抽一名 5 星開出的三條路"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": {
+      "ko": "초보자 공연을 50회까지 돌리면 5성 한 명이 확정입니다. 그 한 명이 어느 캐릭터냐에 따라 팀이 갈리는데, 세 갈래 모두 무과금 팀보다 한 단계 위입니다. 어느 쪽이 나와도 손해가 아니므로 다시 시작할 이유는 크지 않습니다.",
+      "en": "Fifty pulls on the beginner banner guarantee one 5-star. Which one arrives decides the squad, and all three paths sit a step above the free teams. None is a loss, so there is little reason to restart.",
+      "zh-Hant": "新手卡池 50 抽保底一名 5 星。抽到誰決定隊伍走向，三條路都比無課隊高一階。哪一個都不吃虧，因此重刷理由不大。"
+     }
+    },
+    {
+     "type": "table",
+     "head": [
+      {
+       "ko": "5성",
+       "en": "5-star",
+       "zh-Hant": "5 星"
+      },
+      {
+       "ko": "팀 구성",
+       "en": "Squad",
+       "zh-Hant": "隊伍"
+      },
+      {
+       "ko": "속성",
+       "en": "Attributes",
+       "zh-Hant": "屬性"
+      },
+      {
+       "ko": "운용 핵심",
+       "en": "How it runs",
+       "zh-Hant": "操作核心"
+      },
+      {
+       "ko": "없을 때 대체",
+       "en": "If you lack a piece",
+       "zh-Hant": "缺件時替代"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "ko": "렉스 (전격 공명 딜러)",
+        "en": "Rex (Fulmen Resonance damage)",
+        "zh-Hant": "Rex（雷電共鳴輸出）"
+       },
+       {
+        "ko": "렉스 · 로른 · 그림 · 그라티아",
+        "en": "Rex, Lorin, Grimm, Gratia",
+        "zh-Hant": "Rex、Lorin、Grimm、Gratia"
+       },
+       {
+        "ko": "전격 3 · 응결 1",
+        "en": "Fulmen 3, Glacies 1",
+        "zh-Hant": "雷電 3、凝結 1"
+       },
+       {
+        "ko": "그림의 심층 폭로로 전격 내성을 깎고 로른의 스웨이 캔슬로 그로기를 만든 뒤 렉스로 처형. 초전도 5회가 연타에 겹칩니다.",
+        "en": "Grimm shreds Fulmen resistance, Lorin's sway-cancel creates the groggy window, Rex takes the execute, and Superconductor stacks five hits.",
+        "zh-Hant": "Grimm 降雷電抗性，Lorin 以迴避取消製造倒地，Rex 收處刑；超導五次疊在連擊上。"
+       },
+       {
+        "ko": "그림이 없으면 구시아, 그라티아가 없으면 퍼소.",
+        "en": "No Grimm: Gucia. No Gratia: Firtho.",
+        "zh-Hant": "沒有 Grimm 用 Gucia；沒有 Gratia 用 Firtho。"
+       }
+      ],
+      [
+       {
+        "ko": "틴슬리 (정화 서브 딜러 겸 제압)",
+        "en": "Tinsley (Alba sub-damage and breaker)",
+        "zh-Hant": "Tinsley（淨化副輸出兼擊破）"
+       },
+       {
+        "ko": "틴슬리 · 구시아 · 신시아 2세 · 그라티아",
+        "en": "Tinsley, Gucia, Cynthia II, Gratia",
+        "zh-Hant": "Tinsley、Gucia、Cynthia II、Gratia"
+       },
+       {
+        "ko": "정화 3 · 응결 1",
+        "en": "Alba 3, Glacies 1",
+        "zh-Hant": "淨化 3、凝結 1"
+       },
+       {
+        "ko": "구시아의 정화 내성 감소와 학구열 300pt 증폭을 받은 상태에서 틴슬리가 딜과 게이지를 동시에 냅니다. 광역 피해가 두 번 들어가 잡몹 정리가 빠릅니다.",
+        "en": "With Gucia's Alba shred and 300-point amplification up, Tinsley deals damage and builds the gauge together; the double area hit clears adds fast.",
+        "zh-Hant": "在 Gucia 降淨化抗性與 300 點增幅下，Tinsley 同時輸出與累積計量；兩次範圍傷害清雜很快。"
+       },
+       {
+        "ko": "신시아 2세가 없으면 수잔으로 몰이만 보강.",
+        "en": "No Cynthia II: Susan for grouping only.",
+        "zh-Hant": "沒有 Cynthia II 就用 Susan 補聚怪。"
+       }
+      ],
+      [
+       {
+        "ko": "그라티아 (응결 생존)",
+        "en": "Gratia (Glacies sustain)",
+        "zh-Hant": "Gratia（凝結生存）"
+       },
+       {
+        "ko": "탐정 · 수잔 · 신시아 2세 · 그라티아",
+        "en": "Detective, Susan, Cynthia II, Gratia",
+        "zh-Hant": "Detective、Susan、Cynthia II、Gratia"
+       },
+       {
+        "ko": "중력 2 · 정화 1 · 응결 1",
+        "en": "Gravitas 2, Alba 1, Glacies 1",
+        "zh-Hant": "重力 2、淨化 1、凝結 1"
+       },
+       {
+        "ko": "보호막이 파티 전원에게 걸리고 교대해도 유지됩니다. 무과금 탐정 팀의 생존 자리를 그대로 올린 형태라 가장 적은 투자로 가장 안정적입니다.",
+        "en": "Her shield covers the party and survives swaps; it is the free Detective squad with the sustain seat upgraded — the steadiest path for the least investment.",
+        "zh-Hant": "護盾覆蓋全隊且換人後仍在；等於把無課偵探隊的生存位升級，投入最少、最穩。"
+       },
+       {
+        "ko": "수잔이 없으면 틴슬리로 딜 보강.",
+        "en": "No Susan: Tinsley for more damage.",
+        "zh-Hant": "沒有 Susan 就用 Tinsley 補傷害。"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "note",
+     "text": {
+      "ko": "세 팀 모두 '5성 1 + 4성 3' 구성입니다. 5성이 둘 이상 나오면 아래 종결 조합으로 넘어가되, 그전까지는 이 세 팀 중 하나를 80레벨까지 올려 게이트를 도는 편이 재화 회수가 빠릅니다.",
+      "en": "All three are one 5-star plus three 4-stars. With a second 5-star, move to the endgame squads below — but until then, taking one of these three to level 80 and running Gauntlets returns currency faster.",
+      "zh-Hant": "三隊都是「5 星 1＋4 星 3」。若再出一名 5 星，可轉向下方終盤隊；在那之前先把這三隊之一升到 80 級刷關卡，資源回收更快。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "endgame-squad",
+   "title": {
+    "ko": "종결 스쿼드 — 한정·상시 5성으로 완성하는 조합",
+    "en": "Endgame squads: completed with limited and standard 5-stars",
+    "zh-Hant": "終盤隊伍：以限定與常駐 5 星完成"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": {
+      "ko": "5성이 둘 이상 모이면 팀의 성격이 '역할 채우기'에서 '한 명에게 몰아주기'로 바뀝니다. 아래 세 팀은 1.0에서 확인된 최적 조합이고, 각 팀의 서포터·생존이 왜 그 자리인지가 핵심입니다. 붉은 장미는 2027-01-04 공연 예정이라 아직 육성 데이터가 없어 별도로 표시했습니다.",
+      "en": "With two or more 5-stars the party changes from filling roles to pouring everything into one character. The three squads below are the confirmed 1.0 optima, and the point is why each support and sustain sits where it does. Red Rose arrives on 4 January 2027 with no build data yet, so she is marked separately.",
+      "zh-Hant": "湊到兩名以上 5 星後，隊伍性質會從「補職責」變成「全力餵一人」。以下三隊是 1.0 已確認的最佳組合，重點在於每位輔助與生存為何站在那個位置。Red Rose 預定 2027-01-04 登場，尚無養成資料，另行標註。"
+     }
+    },
+    {
+     "type": "table",
+     "head": [
+      {
+       "ko": "팀",
+       "en": "Squad",
+       "zh-Hant": "隊伍"
+      },
+      {
+       "ko": "구성",
+       "en": "Line-up",
+       "zh-Hant": "組成"
+      },
+      {
+       "ko": "속성",
+       "en": "Attributes",
+       "zh-Hant": "屬性"
+      },
+      {
+       "ko": "사이클",
+       "en": "Cycle",
+       "zh-Hant": "循環"
+      },
+      {
+       "ko": "주의",
+       "en": "Caveat",
+       "zh-Hant": "注意"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "ko": "신데렐라 연소",
+        "en": "Cinderella ignition",
+        "zh-Hant": "Cinderella 燃燒隊"
+       },
+       {
+        "ko": "신데렐라 · 틴슬리 · 신시아 2세 · 그라티아",
+        "en": "Cinderella, Tinsley, Cynthia II, Gratia",
+        "zh-Hant": "Cinderella、Tinsley、Cynthia II、Gratia"
+       },
+       {
+        "ko": "연소 2 · 정화 1 · 응결 1",
+        "en": "Ignis 2, Alba 1, Glacies 1",
+        "zh-Hant": "燃燒 2、淨化 1、凝結 1"
+       },
+       {
+        "ko": "신시아 2세 기습기로 몰이·표식 → 틴슬리로 게이지 → 신데렐라 담금질 상태에서 필살기·처형.",
+        "en": "Cynthia II's Tactical Assault groups and marks → Tinsley builds the gauge → Cinderella takes the ultimate and execute while tempered.",
+        "zh-Hant": "Cynthia II 突襲技聚怪標記 → Tinsley 累積計量 → Cinderella 在淬火狀態下必殺與處刑。"
+       },
+       {
+        "ko": "신데렐라 보스는 연소 40% 내성입니다. 본인을 딜러로 데려가는 전투가 가장 손해입니다.",
+        "en": "The Cinderella boss resists Ignis by 40%; bringing Cinderella herself there is the worst case.",
+        "zh-Hant": "Cinderella 首領有燃燒 40% 抗性，帶她本人上場最吃虧。"
+       }
+      ],
+      [
+       {
+        "ko": "벤담 응결",
+        "en": "Bentham glacies",
+        "zh-Hant": "Bentham 凝結隊"
+       },
+       {
+        "ko": "벤담 · 아르고스 · 틴슬리 · 그라티아",
+        "en": "Bentham, Argos, Tinsley, Gratia",
+        "zh-Hant": "Bentham、Argos、Tinsley、Gratia"
+       },
+       {
+        "ko": "응결 2 · 정화 1 · 응결(생존) 1",
+        "en": "Glacies 3 with Tinsley on Alba",
+        "zh-Hant": "凝結 3（含生存），Tinsley 為淨化"
+       },
+       {
+        "ko": "아르고스 거품 6칸 → 스킬 적중 → 벤담 교대로 규칙 필드 안에서 자금을 유동 자산으로 순환 → 처형 직전 이성적 의사결정.",
+        "en": "Argos fills six bubbles and lands the skill → swap to Bentham, cycle funds into liquid assets inside the rule field → Rational Decision just before the execute.",
+        "zh-Hant": "Argos 填滿六格並命中技能 → 換 Bentham 在規則領域內把資金循環為流動資產 → 處刑前施放理性決策。"
+       },
+       {
+        "ko": "벤담은 필드에 오래 서 있어야 자금이 쌓입니다. 교대를 너무 자주 하면 손해입니다.",
+        "en": "Bentham needs time inside the field to build funds; over-swapping costs damage.",
+        "zh-Hant": "Bentham 需在領域內久站累積資金，換人太頻繁反而虧。"
+       }
+      ],
+      [
+       {
+        "ko": "모르가네 공명 치명",
+        "en": "Morgane resonance crit",
+        "zh-Hant": "Morgane 共鳴暴擊隊"
+       },
+       {
+        "ko": "알프 · 틴슬리 · 모르가네 · 그라티아",
+        "en": "Alf, Tinsley, Morgane, Gratia",
+        "zh-Hant": "Alf、Tinsley、Morgane、Gratia"
+       },
+       {
+        "ko": "연소 1 · 정화 1 · 부식 1 · 응결 1",
+        "en": "Ignis, Alba, Ferrugo, Glacies — one each",
+        "zh-Hant": "燃燒、淨化、腐蝕、凝結各 1"
+       },
+       {
+        "ko": "모르가네 궁극으로 오프필드 소환체를 깔고 10스택 강공격을 기폭 → 공명 딜러의 치명 확률이 올라간 상태에서 처형.",
+        "en": "Morgane's ultimate sets an off-field summon, detonate its ten-stack heavy hit, then execute while resonance crit rates are up.",
+        "zh-Hant": "Morgane 大招放下場外召喚體，引爆 10 層強擊，在共鳴暴擊率提升時處刑。"
+       },
+       {
+        "ko": "속성이 네 갈래라 공명 게이지가 느립니다. 버프와 치명 배율로 버티는 팀이라 사이클이 아닌 화력전으로 봅니다.",
+        "en": "Four attributes split the gauge. This team runs on buffs and crit multipliers, not cycle timing.",
+        "zh-Hant": "四種屬性分散計量，此隊靠增益與暴擊倍率，不靠循環節奏。"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "note",
+     "text": {
+      "ko": "붉은 장미(2027-01-04 예정)는 기습기로 꽃잎을 채워 파티 치명타 피해를 올리는 연소 서포터로 소개되었습니다. 베타 예시는 신데렐라·알프·붉은 장미·퍼소의 연소 단일 팀이지만, 출시 뒤 실제 수치를 보고 확정하는 편이 맞습니다.",
+      "en": "Red Rose (due 4 January 2027) is pitched as an Ignis support who fills petals on her Tactical Assault to raise party crit damage. The beta example was an all-Ignis Cinderella, Alf, Red Rose, Firtho team, but the real numbers should decide after release.",
+      "zh-Hant": "Red Rose（預定 2027-01-04）以突襲技集花瓣、提升全隊暴擊傷害的燃燒輔助身分公開。測試示例為 Cinderella、Alf、Red Rose、Firtho 的純燃燒隊，但實際數值應待上市後確認。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "boss-swap",
+   "title": {
+    "ko": "보스별로 팀을 바꾸는 기준",
+    "en": "When to switch squads for a boss",
+    "zh-Hant": "依首領換隊的判斷"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": {
+      "ko": "이 게임에는 속성 상성표가 없지만, 보스마다 한 속성에 40% 내성이 붙고 모든 적에게 10% 저항 바닥이 깔립니다. 그래서 '내 팀의 주력 속성이 그 보스의 40% 내성과 겹치는가'만 확인하면 됩니다. 아래 네 경우가 실제로 팀을 바꾸는 순간입니다.",
+      "en": "There is no counter chart, but every boss carries 40% resistance to one attribute and every enemy has a 10% resistance floor. So the only check is whether your main attribute overlaps that boss's 40%. The four cases below are when a squad switch is actually worth it.",
+      "zh-Hant": "沒有相剋表，但每名首領對一種屬性有 40% 抗性，所有敵人有 10% 抗性下限。因此只需確認「主屬性是否撞上該首領的 40%」。以下四種情況才值得換隊。"
+     }
+    },
+    {
+     "type": "table",
+     "head": [
+      {
+       "ko": "상황",
+       "en": "Situation",
+       "zh-Hant": "情況"
+      },
+      {
+       "ko": "바꿀 때",
+       "en": "Switch when",
+       "zh-Hant": "何時換"
+      },
+      {
+       "ko": "바꿀 팀",
+       "en": "Switch to",
+       "zh-Hant": "換成"
+      },
+      {
+       "ko": "바꾸지 않는 편이 나을 때",
+       "en": "When not to",
+       "zh-Hant": "不換更好的時候"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "ko": "주력 속성이 40% 내성",
+        "en": "Main attribute hits 40% resistance",
+        "zh-Hant": "主屬性撞 40% 抗性"
+       },
+       {
+        "ko": "내 딜러의 속성이 그 보스의 40% 내성과 같으면 딜이 60%만 들어갑니다.",
+        "en": "If the dealer's attribute matches the boss's 40%, only 60% of the damage lands.",
+        "zh-Hant": "輸出屬性等於首領 40% 抗性時，只打出 60% 傷害。"
+       },
+       {
+        "ko": "다른 속성 딜러 중심 팀(예: 연소 보스에 전격 렉스 팀).",
+        "en": "A squad built on another attribute — e.g. the Fulmen Rex team against an Ignis boss.",
+        "zh-Hant": "改用以其他屬性為核心的隊伍（例如燃燒首領改用雷電 Rex 隊）。"
+       },
+       {
+        "ko": "서포터·생존만 속성이 겹칠 때는 그대로 씁니다. 딜러 속성만 보면 됩니다.",
+        "en": "If only the support or sustain overlaps, stay. Only the dealer's attribute matters.",
+        "zh-Hant": "只有輔助、生存撞屬性時照用，只看輸出屬性。"
+       }
+      ],
+      [
+       {
+        "ko": "테너시티가 높다",
+        "en": "High Tenacity",
+        "zh-Hant": "Tenacity 高"
+       },
+       {
+        "ko": "경직이 거의 걸리지 않아 스턴 사이클이 돌지 않습니다.",
+        "en": "Staggers barely land, so the Stun cycle does not run.",
+        "zh-Hant": "硬直幾乎不觸發，暈眩循環跑不起來。"
+       },
+       {
+        "ko": "격파를 빼고 서포터·생존을 넣은 2딜·2버프 형태.",
+        "en": "Drop the breaker for a second support or sustain — two damage, two buffs.",
+        "zh-Hant": "拿掉擊破，補上輔助或生存，改成雙輸出雙增益。"
+       },
+       {
+        "ko": "그래도 격파를 유지하면 게이지만 쌓다가 시간을 다 씁니다.",
+        "en": "Keeping the breaker just wastes time on a gauge that will not fill.",
+        "zh-Hant": "硬留擊破只是把時間耗在不會滿的計量上。"
+       }
+      ],
+      [
+       {
+        "ko": "적이 여럿",
+        "en": "Many enemies",
+        "zh-Hant": "敵人眾多"
+       },
+       {
+        "ko": "단일 특화(응결·부식) 팀은 잡몹 정리가 느립니다.",
+        "en": "Single-target squads (Glacies, Ferrugo) clear adds slowly.",
+        "zh-Hant": "單體特化（凝結、腐蝕）清雜很慢。"
+       },
+       {
+        "ko": "광역 공명(연소·중력·정화) 중심 팀과 몰이 담당.",
+        "en": "Teams built on area Resonances (Ignis, Gravitas, Alba) with a grouping support.",
+        "zh-Hant": "改用範圍共鳴（燃燒、重力、淨化）核心隊伍，並帶聚怪輔助。"
+       },
+       {
+        "ko": "보스만 남으면 다시 단일 팀으로 돌아옵니다.",
+        "en": "Once only the boss is left, go back to the single-target squad.",
+        "zh-Hant": "只剩首領時再換回單體隊。"
+       }
+      ],
+      [
+       {
+        "ko": "사고 실험처럼 2팀 필요",
+        "en": "Two teams needed, e.g. Thought Experiment",
+        "zh-Hant": "需要兩隊，如思想實驗"
+       },
+       {
+        "ko": "한 팀을 복제하지 말고, 다른 속성으로 두 번째 팀을 만듭니다.",
+        "en": "Do not clone one team; build the second on another attribute.",
+        "zh-Hant": "不要複製同一隊，第二隊改用別的屬性。"
+       },
+       {
+        "ko": "무과금은 탐정 팀 + 알프 팀, 소과금은 렉스 팀 + 탐정 팀.",
+        "en": "Free: Detective squad plus Alf squad. Low spend: Rex squad plus Detective squad.",
+        "zh-Hant": "無課：偵探隊＋Alf 隊；微課：Rex 隊＋偵探隊。"
+       },
+       {
+        "ko": "두 팀을 동시에 80으로 올리면 둘 다 어중간해집니다. 한 팀씩 마무리하세요.",
+        "en": "Levelling both to 80 at once leaves both half-done; finish one first.",
+        "zh-Hant": "兩隊同時升 80 會兩邊都不上不下，一隊一隊完成。"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "note",
+     "text": {
+      "ko": "보스 내성은 데이터 정리에서 확인된 값입니다. 게이트 보스 일부는 출처가 갈려 허브에서 †로 표시해 두었고, 같은 이유로 이 글에서도 어느 속성이 40%인지 단정하지 않았습니다.",
+      "en": "Boss resistances come from datamined records. A few Gauntlet bosses disagree between sources and are marked with † on the hub; for the same reason this guide does not assert which attribute is at 40% for them.",
+      "zh-Hant": "首領抗性來自資料挖掘。部分關卡首領來源不一致，已在 Hub 以 † 標示；因此本文也不斷言它們的 40% 屬性是哪一種。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "field-tips",
+   "title": {
+    "ko": "실전 팁 — 같은 팀으로 10% 더 뽑는 방법",
+    "en": "Field tips: ten percent more out of the same squad",
+    "zh-Hant": "實戰技巧：同隊多榨 10%"
+   },
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      {
+       "ko": "패링을 사이클에 넣으세요. 피해를 막으면서 스턴 게이지가 쌓이는 가장 값싼 수단이고, 퍼소는 패링 성공 시 두 번째 심장을 즉시 발동할 수 있습니다.",
+       "en": "Put parries into the cycle: they block damage and build the Stun gauge for free, and Firtho can fire Second Heart immediately after a successful parry.",
+       "zh-Hant": "把格擋放進循環：既能擋傷害又免費累積暈眩，Firtho 成功格擋後可立即發動第二心臟。"
+      },
+      {
+       "ko": "교대 기습기는 '합류기'입니다. 게이지가 준비되지 않은 교대는 그냥 캐릭터 교체이고, 기습기의 피해·버프·촉매를 통째로 버리는 셈입니다.",
+       "en": "A swap is a Tactical Assault. Swapping without the gauge is a plain character change that throws away the Assault's damage, buff and catalysts.",
+       "zh-Hant": "換人是突襲技。計量沒準備好就換，只是單純換角色，等於丟掉突襲技的傷害、增益與觸媒。"
+      },
+      {
+       "ko": "처형 직전에 촉매를 확인하세요. 촉매는 교대 기습기 때 발동하므로, 처형 교대에 촉매가 실리면 한 번에 두 가지를 챙깁니다.",
+       "en": "Check catalysts before the execute. They fire on the swapped-in Assault, so loading the execute swap takes both at once.",
+       "zh-Hant": "處刑前確認觸媒。觸媒在換人突襲技時發動，處刑換人若帶上觸媒就一次拿到兩樣。"
+      },
+      {
+       "ko": "보호막은 '교대해도 유지'가 핵심입니다. 그라티아의 보호막은 전원에게 걸고 교대해도 남으므로, 위험 구간 전에 미리 깔아 두고 딜러로 돌아옵니다.",
+       "en": "Persistence through swaps is what makes a shield good. Gratia's covers everyone and stays after the swap, so lay it before a dangerous phase and return to the dealer.",
+       "zh-Hant": "護盾的價值在「換人後仍存在」。Gratia 的護盾覆蓋全隊且換人後保留，危險階段前先鋪好再切回輸出。"
+      },
+      {
+       "ko": "정화 게이지가 남아 있을 때 교대하면 손해입니다. 게이지가 0에 가까운 상태에서 교대해야 기습기 합류가 낭비되지 않습니다.",
+       "en": "Do not swap while reactor energy is nearly full — swap near empty so the Assault entry is not wasted.",
+       "zh-Hant": "反應爐能量接近滿時換人會吃虧；應在接近 0 時換，才不浪費突襲技入場。"
+      },
+      {
+       "ko": "스턴 중에는 때릴수록 지속 시간이 늘어납니다. 처형 뒤에도 평타를 계속 넣어 취약 150% 구간을 늘리세요.",
+       "en": "Hitting during Stun extends it. Keep attacking after the execute to stretch the 150% Vulnerability window.",
+       "zh-Hant": "暈眩中持續攻擊可延長時間。處刑後繼續普攻，拉長 150% 易傷窗口。"
+      },
+      {
+       "ko": "보스전은 2분을 넘기기 쉽습니다. 생존 자리를 '딜이 아깝다'고 빼면 후반에 반드시 무너지므로, 생존은 빼지 말고 딜러 숫자로 조절하세요.",
+       "en": "Boss fights run past two minutes easily. Dropping the sustain to 'not waste damage' collapses late; keep it and adjust the number of dealers instead.",
+       "zh-Hant": "首領戰常超過兩分鐘。為省傷害拿掉生存，後半必定崩盤；應保留生存，改調整輸出數量。"
+      },
+      {
+       "ko": "게이트를 돌 때는 그 게이트가 주는 세트를 쓰는 캐릭터를 기준으로 팀을 고르세요. 세트가 안 맞는 캐릭터를 위해 게이트를 도는 것은 재화 낭비입니다.",
+       "en": "Pick Gauntlets by which set your characters use. Running a Gauntlet for a character who does not use its set wastes currency.",
+       "zh-Hant": "刷關卡要依「誰用這套裝」來選。為不穿該套裝的角色刷，等於浪費資源。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mistakes",
+   "title": {
+    "ko": "편성에서 자주 하는 실수 6",
+    "en": "Six squad-building mistakes",
+    "zh-Hant": "編隊常見六個失誤"
+   },
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      {
+       "ko": "실수",
+       "en": "Mistake",
+       "zh-Hant": "失誤"
+      },
+      {
+       "ko": "결과",
+       "en": "Cost",
+       "zh-Hant": "後果"
+      },
+      {
+       "ko": "이렇게 하세요",
+       "en": "Do instead",
+       "zh-Hant": "改成這樣"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "ko": "딜러 넷으로 짜기",
+        "en": "Four dealers",
+        "zh-Hant": "四輸出"
+       },
+       {
+        "ko": "게이지가 안 차고 보호막이 없어 중반에 무너집니다.",
+        "en": "No gauge, no shield, mid-fight collapse.",
+        "zh-Hant": "計量不累積、沒護盾，中段崩盤。"
+       },
+       {
+        "ko": "딜러는 둘까지. 나머지는 격파·서포터·생존으로 채웁니다.",
+        "en": "Two dealers at most; fill the rest with breaker, support, sustain.",
+        "zh-Hant": "輸出最多兩名，其餘補擊破、輔助、生存。"
+       }
+      ],
+      [
+       {
+        "ko": "속성을 네 갈래로 섞기",
+        "en": "Four attributes at once",
+        "zh-Hant": "四種屬性混搭"
+       },
+       {
+        "ko": "공명 게이지가 네 칸에 나뉘어 어느 효과도 안 터집니다.",
+        "en": "The gauge splits four ways and nothing fires.",
+        "zh-Hant": "計量分到四格，哪個都不觸發。"
+       },
+       {
+        "ko": "같은 속성 3 + 예외 1. 예외는 버프·생존으로.",
+        "en": "Three of one attribute plus one exception, used as buff or sustain.",
+        "zh-Hant": "同屬性 3＋例外 1，例外放增益或生存。"
+       }
+      ],
+      [
+       {
+        "ko": "서포터로 처형 넣기",
+        "en": "Support takes the execute",
+        "zh-Hant": "輔助吃處刑"
+       },
+       {
+        "ko": "파티 전체 피해 증가가 가장 약한 캐릭터에 붙습니다.",
+        "en": "The party damage buff lands on the weakest attacker.",
+        "zh-Hant": "全隊增傷落在最弱的角色身上。"
+       },
+       {
+        "ko": "마지막 경직 직전에 메인 딜러로 교대합니다.",
+        "en": "Swap to the main dealer just before the final stagger.",
+        "zh-Hant": "最後硬直前換主輸出。"
+       }
+      ],
+      [
+       {
+        "ko": "무료 캐릭터를 '약하다'고 안 키우기",
+        "en": "Skipping free characters as 'weak'",
+        "zh-Hant": "嫌免費角弱而不養"
+       },
+       {
+        "ko": "퍼소·벤담·로른은 각 팀의 생존·딜·격파 자리를 채우는 실전 카드입니다.",
+        "en": "Firtho, Bentham and Lorin fill real sustain, damage and breaker seats.",
+        "zh-Hant": "Firtho、Bentham、Lorin 各自填補生存、輸出、擊破位置，是實戰卡。"
+       },
+       {
+        "ko": "1주차에는 무료 팀 하나를 80까지 올려 게이트를 돌립니다.",
+        "en": "In week one, take one free squad to 80 and run Gauntlets.",
+        "zh-Hant": "第一週把一隊免費隊升到 80 刷關卡。"
+       }
+      ],
+      [
+       {
+        "ko": "교대를 습관적으로 누르기",
+        "en": "Swapping out of habit",
+        "zh-Hant": "習慣性換人"
+       },
+       {
+        "ko": "기습기·촉매·버프 타이밍이 흩어져 사이클이 깨집니다.",
+        "en": "Assaults, catalysts and buffs scatter and the cycle breaks.",
+        "zh-Hant": "突襲技、觸媒、增益時機散亂，循環崩掉。"
+       },
+       {
+        "ko": "교대는 진입·버프 갱신·처형·생존 네 번만.",
+        "en": "Swap only to open, refresh buffs, execute, or heal.",
+        "zh-Hant": "只在開場、補增益、處刑、治療時換。"
+       }
+      ],
+      [
+       {
+        "ko": "내성 확인 없이 같은 팀으로 모든 보스",
+        "en": "Same squad on every boss without checking resistance",
+        "zh-Hant": "不看抗性用同一隊打全部首領"
+       },
+       {
+        "ko": "40% 내성 보스에서 딜이 60%만 들어가 시간이 두 배가 됩니다.",
+        "en": "Against a 40% resistance boss only 60% lands and fights double in length.",
+        "zh-Hant": "撞上 40% 抗性首領只打出 60%，時間加倍。"
+       },
+       {
+        "ko": "보스마다 딜러 속성만 보고 팀을 바꿉니다.",
+        "en": "Check the dealer's attribute per boss and switch squads.",
+        "zh-Hant": "每個首領只看輸出屬性換隊。"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "open-questions",
+   "title": {
+    "ko": "확인하지 못한 것 — 추측으로 채우지 않았습니다",
+    "en": "What we could not confirm",
+    "zh-Hant": "尚未確認的部分"
+   },
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      {
+       "ko": "공명·스턴 계수는 공개되지 않았습니다. 8,000·600·14회 같은 값은 커뮤니티 데이터 정리이고, 캐릭터·보스별 실제 배율은 인게임 수치와 다를 수 있습니다.",
+       "en": "Resonance and Stun coefficients are not public. Values like 8,000 / 600 / fourteen come from community datamining and per-character or per-boss multipliers may differ in game.",
+       "zh-Hant": "共鳴與暈眩係數未公開。8,000／600／14 等值來自社群資料，角色與首領的實際倍率可能不同。"
+      },
+      {
+       "ko": "촉매 파워 한도의 정확한 수치와 캐릭터별 우선순위는 확인하지 못했습니다. 인게임 촉매 화면의 남은 파워 표시를 기준으로 넣는 편이 안전합니다.",
+       "en": "The exact catalyst power cap and per-character priority are unconfirmed; slot catalysts by the remaining power shown on the in-game catalyst screen.",
+       "zh-Hant": "觸媒能量上限的準確數值與各角色優先度尚未確認；建議依遊戲內觸媒畫面的剩餘能量配置。"
+      },
+      {
+       "ko": "붉은 장미의 실제 성능은 2027-01-04 공연 뒤에 확정됩니다. 지금 표기한 연소 서포터 역할은 공개된 소개와 베타 예시 기준입니다.",
+       "en": "Red Rose's real performance settles after her 4 January 2027 banner; the Ignis support role here is from the published intro and beta examples.",
+       "zh-Hant": "Red Rose 的實際性能待 2027-01-04 卡池後確定；此處的燃燒輔助定位依公開介紹與測試示例。"
+      },
+      {
+       "ko": "무과금 팀의 '가장 빠른 80레벨 순서'는 계정 상태(초보자 공연 결과, 이벤트 보상)에 따라 달라져 일반화하지 않았습니다.",
+       "en": "The fastest route to level 80 for a free squad varies with the account (beginner-banner result, event rewards), so it is not generalised here.",
+       "zh-Hant": "無課隊「最快到 80 級」的順序依帳號狀況（新手卡池結果、活動獎勵）而異，未做通則化。"
+      }
+     ]
+    },
+    {
+     "type": "note",
+     "text": {
+      "ko": "이 글은 2026-12-16에 확인한 공식·커뮤니티 자료와 이 사이트의 실버 팰리스 허브 데이터(캐릭터 20명·무기·임플리먼트·보스/게이트)를 교차 검증해 작성했습니다. 패치로 수치가 바뀌면 수정일과 함께 갱신합니다.",
+      "en": "This guide cross-checks the official and community sources checked on 16 December 2026 with this site's Silver Palace hub data (20 characters, Motives, Implements, bosses and Gauntlets). It will be updated with a new date when patches change the numbers.",
+      "zh-Hant": "本文以 2026-12-16 確認的官方與社群資料，交叉核對本站白銀之城 Hub 資料（20 名角色、Motive、Implement、首領與關卡）撰寫。改版若變動數值，將連同修訂日期更新。"
+     }
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": {
+    "ko": "무과금으로 4인 파티는 무엇을 쓰면 되나요?",
+    "en": "Which free four-person party should I use?",
+    "zh-Hant": "無課該用哪種四人隊？"
+   },
+   "a": {
+    "ko": "탐정·수잔·신시아 2세·페시(중력 3)를 먼저 추천합니다. 잡몹 정리가 가장 빠르고, 페시가 없으면 퍼소로 바꿀 수 있습니다. 단일 보스가 많으면 벤담·아르고스·구시아·퍼소, 스턴이 잘 걸리는 보스면 알프·코델리아·신시아 2세·퍼소가 답입니다.",
+    "en": "Start with Detective, Susan, Cynthia II and Feys (three Gravitas): the fastest add clear, and Firtho replaces Feys. For single bosses use Bentham, Argos, Gucia and Firtho; against bosses that stagger easily, Alf, Cordelia, Cynthia II and Firtho.",
+    "zh-Hant": "先推薦 Detective、Susan、Cynthia II、Feys（重力 3），清雜最快，沒有 Feys 可換 Firtho。單體首領多用 Bentham、Argos、Gucia、Firtho；容易硬直的首領用 Alf、Cordelia、Cynthia II、Firtho。"
+   }
+  },
+  {
+   "q": {
+    "ko": "속성을 꼭 한 가지로 맞춰야 하나요?",
+    "en": "Do I have to match a single attribute?",
+    "zh-Hant": "一定要統一屬性嗎？"
+   },
+   "a": {
+    "ko": "네 명을 다 맞추지 않아도 됩니다. 같은 속성 3명 + 버프·생존 1명이 기본형이고, 무과금처럼 로스터가 좁으면 딜러와 서포터만 맞춥니다. 속성을 네 갈래로 섞으면 공명 게이지가 나뉘어 어느 효과도 제때 나오지 않는 것이 문제입니다.",
+    "en": "Not all four. Three of one attribute plus one buff or sustain is the baseline, and a narrow free roster only needs the dealer and support matched. Splitting four ways divides the gauge so nothing fires on time.",
+    "zh-Hant": "不必四名全同。基本是同屬性 3 名＋增益或生存 1 名；無課角色池窄時只對輸出與輔助。四種屬性混搭會讓計量分散，哪個效果都趕不上。"
+   }
+  },
+  {
+   "q": {
+    "ko": "스턴 게이지가 안 찹니다. 무엇을 봐야 하나요?",
+    "en": "My Stun gauge will not fill — what do I check?",
+    "zh-Hant": "暈眩計量不漲，該看什麼？"
+   },
+   "a": {
+    "ko": "세 가지를 봅니다. ① 격파 역할이 파티에 있는가 ② 패링을 사이클에 넣고 있는가 ③ 보스의 테너시티가 높거나 끊기 불가인가. ①②를 고쳐도 안 차면 ③이고, 그때는 격파를 빼고 버프·지속 피해로 가는 편이 빠릅니다.",
+    "en": "Three checks: is a breaker in the party, are you parrying inside the cycle, and is the boss high-Tenacity or unbreakable. If the first two are fine, it is the third — drop the breaker and play buffs plus damage over time.",
+    "zh-Hant": "看三點：①隊上有擊破嗎 ②循環中有格擋嗎 ③首領 Tenacity 高或無法打斷嗎。前兩者沒問題就是第三者，此時拿掉擊破、改走增益與持續傷害更快。"
+   }
+  },
+  {
+   "q": {
+    "ko": "처형은 누가 넣어야 하나요?",
+    "en": "Who should take the execute?",
+    "zh-Hant": "處刑該由誰施放？"
+   },
+   "a": {
+    "ko": "메인 딜러입니다. 처형은 파티 전체 피해 증가와 실버드립을 주는데, 그 보정을 가장 센 캐릭터에 얹어야 다음 사이클이 커집니다. 마지막 경직 직전에 교대하는 습관을 들이세요.",
+    "en": "The main damage dealer. The execute grants a party-wide damage buff and Silverdrip, so the buff belongs on your strongest attacker to make the next cycle bigger. Get used to swapping just before the final stagger.",
+    "zh-Hant": "由主輸出施放。處刑提供全隊增傷與 Silverdrip，增益要落在最強角色身上，下一循環才會更大。養成在最後硬直前換人的習慣。"
+   }
+  },
+  {
+   "q": {
+    "ko": "교대는 아무 때나 해도 되나요?",
+    "en": "Can I swap whenever I like?",
+    "zh-Hant": "隨時都能換人嗎？"
+   },
+   "a": {
+    "ko": "게이지가 준비된 교대만 기습기로 합류합니다. 사이클에서는 진입·버프 갱신·처형·생존 네 번만 쓰고, 그 밖의 교대는 기습기와 촉매를 버리는 셈입니다.",
+    "en": "Only a swap with reactor energy ready enters as a Tactical Assault. The cycle uses four: opening, buff refresh, execute and sustain; any other swap throws away the Assault and catalysts.",
+    "zh-Hant": "只有能量準備好的換人才會以突襲技入場。循環中只用四次：開場、補增益、處刑、生存；其他換人等於丟掉突襲技與觸媒。"
+   }
+  },
+  {
+   "q": {
+    "ko": "팀을 두 개 키워야 하나요?",
+    "en": "Do I need to build two teams?",
+    "zh-Hant": "需要養兩隊嗎？"
+   },
+   "a": {
+    "ko": "사고 실험이나 다중 파티 콘텐츠 때문에 결국 두 팀이 필요해집니다. 다만 동시에 키우면 둘 다 어중간해지므로, 첫 팀을 80레벨·모티브·임플리먼트 4세트까지 마친 뒤 두 번째 팀을 시작하세요. 두 번째 팀은 첫 팀과 다른 속성으로 만드는 편이 게이트·보스 대응 폭이 넓습니다.",
+    "en": "Eventually yes — Thought Experiment and multi-party content need two. Raising both at once leaves both half-done, so finish the first (level 80, Motive, four-piece Implements) and then start the second, built on a different attribute for wider boss coverage.",
+    "zh-Hant": "思想實驗與多隊內容最終需要兩隊。同時養會兩邊不上不下，先把第一隊完成（80 級、Motive、Implement 四件套）再開第二隊；第二隊用不同屬性，應對關卡與首領的範圍更廣。"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "label": "엘리멘타 「탐정 실전 매뉴얼 I」 (2026-12-11) — 스턴·취약·처형 공식 정의",
+   "url": "https://silverpalace.elementagames.com/ko-kr/news",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "공식 「탐정의 현장 매뉴얼 I」 전투 정리 (2026-12-11)",
+   "url": "https://silverpalace.elementagames.com/ko-kr/news",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Prydwen.gg 전투 시스템 — 공명·스턴·처형",
+   "url": "https://www.prydwen.gg/silver-palace/guides/combat-system",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Prydwen.gg 팀 편성 가이드",
+   "url": "https://www.prydwen.gg/silver-palace/guides/team-building",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Silver Palace Codex 스턴·처형 가이드",
+   "url": "https://silverpalacecodex.com/guides/stun-execution",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Game8 최고 조합 가이드 (2026-12-14)",
+   "url": "https://game8.co/games/Silver-Palace/archives/647338",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Silver Palace Tools 캐릭터 빌드 가이드 (2026-12-14) — 스킬 우선순위·추천 파티",
+   "url": "https://silverpalacetools.com/ko/characters/detective",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "silverpalacemeta 무과금 팀 7종",
+   "url": "https://www.silverpalacemeta.com/guides/free-teams",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Silver Palace Meta 장비 시스템 — 촉매 파워 한도",
+   "url": "https://www.silverpalacemeta.com/guides/gear",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "실버 팰리스 공식 사이트 (한국어)",
+   "url": "https://silverpalace.elementagames.com/ko-kr/",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Prydwen.gg 실버 팰리스 캐릭터 DB (2026-12-14 갱신)",
+   "url": "https://www.prydwen.gg/silver-palace/characters/",
+   "verified_at": "2026-12-16"
+  }
+ ]
+}

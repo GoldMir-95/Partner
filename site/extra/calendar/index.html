@@ -19,7 +19,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#080b14">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"NEXA 통합 게임 캘린더","url":"{{ORIGIN}}{{BASE}}/calendar/","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ko","description":"원신·명조·스타레일·실버 팰리스·포켓몬 챔피언스·롤토체스·무한대의 패치·점검·픽업·리딤 코드 만료일을 한 화면에 모은 비공식 일정 도구입니다.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"NEXA","url":"{{ORIGIN}}{{BASE}}/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NEXA","item":"{{ORIGIN}}{{BASE}}/"},{"@type":"ListItem","position":2,"name":"통합 게임 캘린더","item":"{{ORIGIN}}{{BASE}}/calendar/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"지금 가장 먼저 챙겨야 하는 게임 일정은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"2026년 12월 16일 06시 기준으로는 원신 7.3 업데이트 점검이 이날 07:00에 시작해 12:00에 끝나고, 롤토체스 19.2 패치가 같은 날 적용됩니다. 스타레일 2026HYFXOXO·REDVELVETFR1 코드는 12월 17일에 끝납니다. 원신 POYMANSXF877 코드는 12월 16일 01:00로 이미 지나 지난 일정에 들어갑니다."}},{"@type":"Question","name":"일정 시각은 어떤 시간대인가요?","acceptedAnswer":{"@type":"Answer","text":"기본 표기는 한국 시간(KST, UTC+9)입니다. 원문이 UTC+8이나 PT로 적힌 일정은 한국 시간으로 환산해 적었고, 접속한 기기의 시간대가 한국이 아니면 내 시간대 환산 시각을 함께 보여 줍니다."}},{"@type":"Question","name":"관심 게임 설정은 어디에 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"이 브라우저의 localStorage에만 저장됩니다. 서버로 보내지 않으며 브라우저 데이터를 지우면 초기화됩니다."}},{"@type":"Question","name":"일정을 구글 캘린더에 넣으면 시간대가 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"KST 일정은 Asia/Seoul 시간대로, 시각이 공개되지 않은 일정은 종일 일정으로 추가됩니다. 추가 전에 캘린더 화면에서 날짜와 시각을 한 번 더 확인하세요."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"NEXA 통합 게임 캘린더","url":"{{ORIGIN}}{{BASE}}/calendar/","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ko","description":"원신·명조·스타레일·실버 팰리스·포켓몬 챔피언스·롤토체스·무한대의 패치·점검·픽업·리딤 코드 만료일을 한 화면에 모은 비공식 일정 도구입니다.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"NEXA","url":"{{ORIGIN}}{{BASE}}/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NEXA","item":"{{ORIGIN}}{{BASE}}/"},{"@type":"ListItem","position":2,"name":"통합 게임 캘린더","item":"{{ORIGIN}}{{BASE}}/calendar/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"지금 가장 먼저 챙겨야 하는 게임 일정은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"2026년 12월 16일 07시 기준으로는 원신 7.3 업데이트 점검이 07:00에 시작해 지금 진행 중이고 12:00에 끝납니다. 롤토체스 19.2 패치가 같은 날 적용됩니다. 스타레일 2026HYFXOXO·REDVELVETFR1 코드는 12월 17일에 끝납니다. 원신 POYMANSXF877 코드는 12월 16일 01:00로 이미 지나 지난 일정에 들어갑니다."}},{"@type":"Question","name":"일정 시각은 어떤 시간대인가요?","acceptedAnswer":{"@type":"Answer","text":"기본 표기는 한국 시간(KST, UTC+9)입니다. 원문이 UTC+8이나 PT로 적힌 일정은 한국 시간으로 환산해 적었고, 접속한 기기의 시간대가 한국이 아니면 내 시간대 환산 시각을 함께 보여 줍니다."}},{"@type":"Question","name":"관심 게임 설정은 어디에 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"이 브라우저의 localStorage에만 저장됩니다. 서버로 보내지 않으며 브라우저 데이터를 지우면 초기화됩니다."}},{"@type":"Question","name":"일정을 구글 캘린더에 넣으면 시간대가 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"KST 일정은 Asia/Seoul 시간대로, 시각이 공개되지 않은 일정은 종일 일정으로 추가됩니다. 추가 전에 캘린더 화면에서 날짜와 시각을 한 번 더 확인하세요."}}]}]}</script>
 <style>
   /* ==========================================================================
      통합 게임 캘린더 — NEXA 독립 앱 시트
@@ -209,6 +209,11 @@
   .cal-chip[data-g="tft"] { border-left-color: #4fd1b5; }
   .cal-chip[data-g="ananta"] { border-left-color: #ff8a5c; }
   .cal-chip.is-past { opacity: .42; text-decoration: line-through; }
+  .cal-chip.is-live { border-color: rgba(255, 209, 102, .75); box-shadow: inset 0 0 0 1px rgba(255, 209, 102, .35); }
+  .ttag--live { color: #0d1117; border-color: rgba(255, 209, 102, .9); background: var(--gold); font-weight: 700; }
+  .ttag--live::before { content: ""; display: inline-block; width: .4em; height: .4em; margin-right: .35em; border-radius: 50%; background: #0d1117; vertical-align: middle; }
+  .ev.is-live .ev-when b { color: var(--gold-2); }
+  .nx-dotlist li.is-live b { color: var(--gold-2); }
   .cal-more { font-size: 9px; font-weight: 700; color: var(--text-3); }
   .cal-day-panel { padding: 4px 12px 14px; }
   .cal-day-title { display: flex; align-items: baseline; gap: 8px; padding: 8px 2px 6px; border-top: 1px solid var(--line); }
@@ -299,7 +304,7 @@
       <p class="nx-lede">
         패치·점검·픽업 종료·리딤 코드 만료일·대회 일정을 게임 7종에서 모았습니다.
         관심 게임만 골라 보고, 시각은 한국 시간(KST)으로 먼저 보여 주며 내 시간대가 다르면 환산 시각을 함께 붙입니다.
-        일정은 구글 캘린더에 바로 담을 수 있습니다. 2026년 12월 16일 06시 기준 확인.
+        일정은 구글 캘린더에 바로 담을 수 있습니다. 2026년 12월 16일 07시 기준 확인.
       </p>
       <div class="nx-kpis">
         <div><b id="kpi-week">0</b><span>7일 안 일정</span></div>
@@ -354,7 +359,7 @@
         <div class="nx-ch"><h2>이번 주에 먼저 할 것</h2><small id="week-first-sub">7일 안 마감 순 · 자동 갱신</small></div>
         <div class="nx-cb">
           <div id="week-first"></div>
-          <p class="foot-note" style="margin-top:10px">일정 데이터에서 향후 7일(최대 4건)을 자동으로 골라 만든 목록입니다. 시각이 지나면 30초 안에 다음 일정이 올라오고, 기준 시각은 <span class="mono">2026-12-16 06:00 KST</span>입니다.</p>
+          <p class="foot-note" style="margin-top:10px">일정 데이터에서 향후 7일(최대 4건)을 자동으로 골라 만든 목록입니다. 오른쪽 ‘관심 게임’을 일부만 켜 두면 그 게임 일정을 먼저 고르고, 해당 게임에 7일 안 일정이 없으면 전체에서 골라 안내합니다. 지금 시각이 시작과 끝 사이에 있는 일정에는 <b>진행 중</b> 배지가 붙습니다. 시각이 지나면 30초 안에 다음 일정이 올라오고, 기준 시각은 <span class="mono">2026-12-16 07:00 KST</span>입니다.</p>
         </div>
       </div>
       <div class="nx-card">
@@ -428,7 +433,7 @@
       </div>
 
       <div class="nx-card">
-        <div class="nx-ch"><h2>일정별 출처</h2><small>2026-12-16 06:00 확인</small></div>
+        <div class="nx-ch"><h2>일정별 출처</h2><small>2026-12-16 07:00 확인</small></div>
         <div class="nx-cb">
           <ul class="nx-linklist" id="source-list"></ul>
         </div>
@@ -484,7 +489,7 @@
   <div class="nx-shell foot-inner">
     <div>
       <p class="foot-brand">NEXA</p>
-      <p class="foot-note">패치·점검·픽업·코드 만료·대회 일정은 2026-12-16 06:00(한국 시간) 기준으로 각 게임사 공식 공지와 공식 일정 페이지를 확인해 정리했습니다. 원문이 UTC+8·PT로 적힌 일정은 한국 시간으로 환산했고, 환산값은 공지된 날짜를 기준으로 계산한 값입니다. 점검 시간은 연장될 수 있고 패치일은 변경될 수 있습니다. NEXA는 각 게임사와 무관한 비공식 정보 사이트이며, 게임 이름과 상표는 각 권리자에게 있습니다.</p>
+      <p class="foot-note">패치·점검·픽업·코드 만료·대회 일정은 2026-12-16 07:00(한국 시간) 기준으로 각 게임사 공식 공지와 공식 일정 페이지를 확인해 정리했습니다. 원문이 UTC+8·PT로 적힌 일정은 한국 시간으로 환산했고, 환산값은 공지된 날짜를 기준으로 계산한 값입니다. 점검 시간은 연장될 수 있고 패치일은 변경될 수 있습니다. NEXA는 각 게임사와 무관한 비공식 정보 사이트이며, 게임 이름과 상표는 각 권리자에게 있습니다.</p>
     </div>
     <ul class="foot-links">
       <li><a href="{{BASE}}/">NEXA 홈</a></li>
@@ -733,6 +738,13 @@
     if (end) return state.now.getTime() >= end.getTime();
     return ddayOf(ev.start) < 0;
   }
+  /* 진행 중: 시작 시각과 끝 시각이 모두 공지된 일정이 지금 그 사이에 있는 경우.
+     (시작 시각만 있는 일정은 '지남' 판정만 하고 진행 중으로 보지 않습니다.) */
+  function isRunning(ev) {
+    if (!hasTime(ev.start) || !ev.end || !hasTime(ev.end)) return false;
+    var t = state.now.getTime();
+    return t >= toDate(ev.start).getTime() && t < toDate(ev.end).getTime();
+  }
   function upcomingEvents() {
     return visibleEvents().filter(function (ev) { return !isPast(ev); });
   }
@@ -810,13 +822,15 @@
       var endLabel = endD ? kstParts(endD).hour + ":" + kstParts(endD).minute : hmStr(ev.start);
       chip = '<span class="mini-btn" aria-hidden="true">' + esc(endLabel) + ' 지남</span>';
     }
+    var live = !past && isRunning(ev);
     return '' +
-      '<li class="ev' + (past ? " is-past" : "") + '">' +
+      '<li class="ev' + (past ? " is-past" : "") + (live ? " is-live" : "") + '">' +
         whenCell(ev) +
         '<div class="ev-main">' +
           '<div class="ev-top">' +
             '<span class="gtag" data-g="' + ev.g + '">' + esc(GAMES[ev.g].label) + '</span>' +
             '<span class="ttag" data-t="' + ev.t + '">' + esc(TYPES[ev.t]) + '</span>' +
+            (live ? '<span class="ttag ttag--live">진행 중</span>' : '') +
           '</div>' +
           '<p class="ev-title">' + esc(ev.title) + '</p>' +
           '<p class="ev-note">' + note + '</p>' +
@@ -894,12 +908,29 @@
     release: "출시 당일에는 사전 다운로드와 서버 상태를 먼저 확인하세요."
   };
 
-  function weekFirstEvents() {
+  /* 관심 게임만 보기: 필터에서 끈 게임이 하나라도 있으면 '좁힌 상태'로 봅니다. */
+  function interestGames() {
+    var on = ORDER.filter(function (g) { return state.games[g] !== false; });
+    return on.length === ORDER.length ? null : on;
+  }
+
+  function weekFirstPool() {
     return EVENTS.filter(function (ev) {
       if (isPast(ev)) return false;
       var d = ddayOf(ev.start);
       return d >= 0 && d <= 7;
-    }).sort(function (a, b) { return toDate(a.start) - toDate(b.start); }).slice(0, 4);
+    }).sort(function (a, b) { return toDate(a.start) - toDate(b.start); });
+  }
+
+  function weekFirstEvents() {
+    var pool = weekFirstPool();
+    var picked = interestGames();
+    if (picked) {
+      var mine = pool.filter(function (ev) { return picked.indexOf(ev.g) >= 0; });
+      if (mine.length) return { list: mine.slice(0, 4), picked: picked, fallback: false };
+      return { list: pool.slice(0, 4), picked: picked, fallback: true };
+    }
+    return { list: pool.slice(0, 4), picked: null, fallback: false };
   }
 
   function weekWhen(ev) {
@@ -922,15 +953,29 @@
   function renderWeekFirst() {
     var box = document.getElementById("week-first");
     if (!box) return;
-    var list = weekFirstEvents();
+    var data = weekFirstEvents();
+    var list = data.list;
+    var picked = data.picked;
     var sub = document.getElementById("week-first-sub");
+    var scopeNote = "";
+    if (picked) {
+      var labels = picked.map(function (g) { return GAMES[g].label; }).join(" · ");
+      scopeNote = '<p class="empty-line" style="margin:0 0 8px">' +
+        (data.fallback
+          ? "고른 관심 게임(" + esc(labels) + ")에는 7일 안 일정이 없어, 전체 게임에서 골랐습니다."
+          : "관심 게임(" + esc(labels) + ") 일정만 골랐습니다. 오른쪽 ‘전체 보기’를 누르면 모든 게임이 다시 나옵니다.") +
+        '</p>';
+    }
     if (list.length) {
-      if (sub) sub.textContent = "7일 안 " + list.length + "건 · 마감 빠른 순";
-      box.innerHTML = '<ul class="nx-dotlist">' + list.map(function (ev) {
+      if (sub) sub.textContent = (picked ? "관심 게임 우선 · " : "") + "7일 안 " + list.length + "건 · 마감 빠른 순";
+      box.innerHTML = scopeNote + '<ul class="nx-dotlist">' + list.map(function (ev) {
         var fact = firstFact(ev.note);
         var hint = WEEK_HINTS[ev.t] || "";
         if (ev.t === "patch" && hasTime(ev.start)) hint = "공지된 시각에 개막합니다. 그 전에 재화·일일 숙제를 정리하세요.";
-        return '<li data-g="' + ev.g + '"><b>' + esc(weekWhen(ev)) + ':</b> ' + esc(ev.title) +
+        if (isRunning(ev)) hint = "지금 진행 중입니다. 끝 시각(" + hmStr(ev.end) + ") 전에 남은 일을 정리하세요.";
+        var live = isRunning(ev);
+        return '<li data-g="' + ev.g + '"' + (live ? ' class="is-live"' : '') + '><b>' + esc(weekWhen(ev)) + ':</b> ' +
+          (live ? '<span class="ttag ttag--live">진행 중</span> ' : '') + esc(ev.title) +
           ' <span class="nx-sp">· ' + esc(TYPES[ev.t]) + '</span>' +
           (fact ? ' — ' + esc(fact) + '. ' : ' ') +
           (hint ? esc(hint) : '') + '</li>';
@@ -939,7 +984,7 @@
     }
     if (sub) sub.textContent = "7일 안 마감 일정 없음";
     var next = upcomingEvents().slice(0, 2);
-    box.innerHTML = '<p class="empty-line">7일 안에 마감하는 일정이 없습니다.' +
+    box.innerHTML = scopeNote + '<p class="empty-line">7일 안에 마감하는 일정이 없습니다.' +
       (next.length ? " 다음 일정은 " + next.map(function (ev) {
         return esc(ev.short) + "(" + esc(ddayText(ddayOf(ev.start))) + ")";
       }).join(" · ") + "입니다." : "") + '</p>';
@@ -1079,7 +1124,7 @@
       var key = kstKey(cell.d);
       var items = byDay[key] || [];
       var chips = items.slice(0, 3).map(function (ev) {
-        return '<span class="cal-chip' + (isPast(ev) ? ' is-past' : '') + '" data-g="' + ev.g + '">' + esc(ev.short) + '</span>';
+        return '<span class="cal-chip' + (isPast(ev) ? ' is-past' : (isRunning(ev) ? ' is-live' : '')) + '" data-g="' + ev.g + '">' + esc(ev.short) + '</span>';
       }).join("");
       var more = items.length > 3 ? '<span class="cal-more">+' + (items.length - 3) + '</span>' : "";
       var num = new Date(cell.d.getUTCFullYear(), cell.d.getUTCMonth(), cell.d.getUTCDate()).getDate();

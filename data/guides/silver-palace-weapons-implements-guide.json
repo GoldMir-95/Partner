@@ -1,1314 +1,1314 @@
 {
-  "slug": "silver-palace-weapons-implements-guide",
-  "game": null,
-  "published_at": "2026-12-16",
-  "updated_at": "2026-12-16",
-  "tags": [
-    "silver-palace",
-    "weapons",
-    "motive",
-    "implements",
-    "skill-priority",
-    "team",
-    "f2p"
-  ],
-  "title": {
-    "ko": "실버 팰리스 무기·임플리먼트·스킬 우선순위 — 캐릭터 20명 세팅과 무과금·과금 조합 (1.0)",
-    "en": "Silver Palace weapons, Implements and skill priority — builds for all 20 characters, free and paid teams (1.0)",
-    "zh-Hant": "《白銀之城》武器、Implement 與技能優先度 — 20 名角色配裝與無課、付費隊伍（1.0）"
+ "slug": "silver-palace-weapons-implements-guide",
+ "game": null,
+ "published_at": "2026-12-16",
+ "updated_at": "2026-12-16",
+ "tags": [
+  "silver-palace",
+  "weapons",
+  "motive",
+  "implements",
+  "skill-priority",
+  "team",
+  "f2p"
+ ],
+ "title": {
+  "ko": "실버 팰리스 무기·임플리먼트·스킬 우선순위 — 캐릭터 20명 세팅과 무과금·과금 조합 (1.0)",
+  "en": "Silver Palace weapons, Implements and skill priority — builds for all 20 characters, free and paid teams (1.0)",
+  "zh-Hant": "《白銀之城》武器、Implement 與技能優先度 — 20 名角色配裝與無課、付費隊伍（1.0）"
+ },
+ "summary": {
+  "ko": "실버 팰리스에서 무기(모티브)는 등급이 아니라 정체성으로 고르고, 임플리먼트는 4세트 하나로 끝나며, 스킬은 캐릭터마다 올리는 순서가 다릅니다. 이 글은 1.0 기준 캐릭터 20명의 스킬 우선순위와 역할별 임플리먼트 세트, 무과금·과금 파티 조합, 투자 순서를 한 장에 모았습니다. 장비 네 층의 세부 규칙은 별도 장비 가이드에서 더 깊게 다룹니다.",
+  "en": "In Silver Palace you pick a weapon (Motive) by Identity rather than rarity, Implements are decided by a single four-piece set, and every character has its own skill order. This guide collects the 1.0 skill priority for all 20 characters, the Implement set for each role, free and paid team compositions, and the investment order. The deeper rules for all four gear layers live in the separate gear guide.",
+  "zh-Hant": "在《白銀之城》裡，武器（Motive）要看身分而不是稀有度，Implement 只看一套四件，技能升級順序則因角色而異。本文整理了 1.0 版 20 名角色的技能優先度、各定位的 Implement 套裝、無課與付費隊伍組合，以及投資順序；四層裝備的細節規則請看另一篇裝備指南。"
+ },
+ "sections": [
+  {
+   "id": "quick-answers",
+   "title": {
+    "ko": "3분 요약 — 이 여섯 줄만 맞으면 됩니다",
+    "en": "Three-minute summary: get these six lines right",
+    "zh-Hant": "三分鐘摘要：只要掌握這六點"
+   },
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      {
+       "ko": "무기는 등급이 아니라 정체성(Identity)입니다. 5성이라도 정체성이 어긋나면 패시브가 꺼져 정체성이 맞는 4성보다 약할 수 있습니다.",
+       "en": "A weapon is about Identity, not rarity. An off-Identity 5-star switches its passive off and can lose to an on-Identity 4-star.",
+       "zh-Hant": "武器看的是身分（Identity），不是稀有度。5 星若身分不符，被動不會啟用，可能不如身分相符的 4 星。"
+      },
+      {
+       "ko": "임플리먼트는 4세트가 전부입니다. 2세트 효과가 없어서 두 개씩 섞으면 효과가 하나도 켜지지 않습니다.",
+       "en": "Implements are all or nothing: only four-piece bonuses exist, so mixing two and two switches nothing on.",
+       "zh-Hant": "Implement 只認四件套。沒有兩件套效果，兩套各兩件等於完全沒有加成。"
+      },
+      {
+       "ko": "임플리먼트 레벨은 20·40·60·70 네 단계뿐이고, 조각을 먹은 순간 그 레벨로 고정됩니다. 낮은 위기 등급에서 강화하면 그 오운스는 돌아오지 않습니다.",
+       "en": "Implement levels come only at 20, 40, 60 and 70 and are fixed the moment a piece drops. Upgrading gear from a low Crisis Level wastes the Ounce for good.",
+       "zh-Hant": "Implement 等級只有 20、40、60、70 四段，掉落時就固定。在低危機等級強化，花掉的盎司不會回來。"
+      },
+      {
+       "ko": "스킬 우선순위는 캐릭터마다 다릅니다. 대부분 스킬과 필살기가 먼저지만, 신데렐라·벤담은 일반 공격, 그라티아·모르가네·알프는 필살기가 1순위입니다.",
+       "en": "Skill order differs per character. Most start with Skill and Ultimate, but Cinderella and Bentham start with Normal Attack, and Gratia, Morgane and Alf start with Ultimate.",
+       "zh-Hant": "技能順序因角色而異。多數先升技能與終結技，但 Cinderella、Bentham 先升普通攻擊，Gratia、Morgane、Alf 先升終結技。"
+      },
+      {
+       "ko": "무과금은 탐정(기본 지급 5성)·신시아 2세(14일 출석)·코델리아(사전예약)로 시작해, 주력 한 명의 임플리먼트 4세트와 모티브 레벨에 먼저 몰아줍니다.",
+       "en": "Free players start with the Detective (free 5-star), Cynthia II (14-day login) and Cordelia (pre-registration), then pour everything into one carry's four-piece set and Motive level.",
+       "zh-Hant": "無課以 Detective（初始 5 星）、Cynthia II（14 日簽到）、Cordelia（預約獎勵）起步，先集中資源在主力一人的四件套與 Motive 等級。"
+      },
+      {
+       "ko": "과금은 모티브 뽑기보다 캐릭터 확정이 먼저입니다. 한정 모티브에 추론 탄환을 쓰면 한정 캐릭터 확정이 그만큼 멀어집니다.",
+       "en": "If you spend, secure characters before pulling for Motives: Deduction Shots spent on a limited Motive push the limited character that much further away.",
+       "zh-Hant": "付費時先確保角色，再考慮 Motive。把推理彈用在限定 Motive 上，限定角色就離你更遠。"
+      }
+     ]
+    },
+    {
+     "type": "note",
+     "text": {
+      "ko": "이 글은 2026-12-16 확인 기준 1.0 데이터입니다. 패치로 수치가 바뀔 수 있고, 인게임 화면 표시가 항상 우선입니다.",
+      "en": "This guide reflects 1.0 data checked on 2026-12-16. Patches can change values, and the in-game screen always wins.",
+      "zh-Hant": "本文以 2026-12-16 確認的 1.0 資料為準。數值可能隨改版變動，遊戲內顯示永遠優先。"
+     }
+    }
+   ]
   },
-  "summary": {
-    "ko": "실버 팰리스에서 무기(모티브)는 등급이 아니라 정체성으로 고르고, 임플리먼트는 4세트 하나로 끝나며, 스킬은 캐릭터마다 올리는 순서가 다릅니다. 이 글은 1.0 기준 캐릭터 20명의 스킬 우선순위와 역할별 임플리먼트 세트, 무과금·과금 파티 조합, 투자 순서를 한 장에 모았습니다. 장비 네 층의 세부 규칙은 별도 장비 가이드에서 더 깊게 다룹니다.",
-    "en": "In Silver Palace you pick a weapon (Motive) by Identity rather than rarity, Implements are decided by a single four-piece set, and every character has its own skill order. This guide collects the 1.0 skill priority for all 20 characters, the Implement set for each role, free and paid team compositions, and the investment order. The deeper rules for all four gear layers live in the separate gear guide.",
-    "zh-Hant": "在《白銀之城》裡，武器（Motive）要看身分而不是稀有度，Implement 只看一套四件，技能升級順序則因角色而異。本文整理了 1.0 版 20 名角色的技能優先度、各定位的 Implement 套裝、無課與付費隊伍組合，以及投資順序；四層裝備的細節規則請看另一篇裝備指南。"
+  {
+   "id": "motive",
+   "title": {
+    "ko": "무기(모티브) — 등급보다 정체성, 중복은 공명",
+    "en": "Weapon (Motive): Identity over rarity, duplicates into Resonance",
+    "zh-Hant": "武器（Motive）：身分優先於稀有度，重複品用於共鳴"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": {
+      "ko": "모티브는 무기 한 칸입니다. 레어(3성)·에픽(4성)·레전더리(5성) 세 등급이고 능력치 차이는 크지만, 패시브가 캐릭터의 정체성과 맞아야 켜집니다. 그래서 정체성이 어긋난 5성은 정체성이 맞는 4성보다 약한 경우가 실제로 있습니다.",
+      "en": "A Motive is the single weapon slot. It comes in Rare (3-star), Epic (4-star) and Legendary (5-star), and while the stat gap is real, the passive only switches on when it matches the character's Identity. An off-Identity 5-star can genuinely lose to an on-Identity 4-star.",
+      "zh-Hant": "Motive 是唯一的武器格，分為 Rare（3 星）、Epic（4 星）、Legendary（5 星）。能力值差距確實存在，但被動必須與角色身分相符才會啟用，因此身分不符的 5 星真的可能輸給身分相符的 4 星。"
+     }
+    },
+    {
+     "type": "table",
+     "head": [
+      {
+       "ko": "항목",
+       "en": "Item",
+       "zh-Hant": "項目"
+      },
+      {
+       "ko": "규칙",
+       "en": "Rule",
+       "zh-Hant": "規則"
+      },
+      {
+       "ko": "실전 판단",
+       "en": "In practice",
+       "zh-Hant": "實戰判斷"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "ko": "등급",
+        "en": "Rarity",
+        "zh-Hant": "稀有度"
+       },
+       {
+        "ko": "레어(3성)·에픽(4성)·레전더리(5성)",
+        "en": "Rare (3★), Epic (4★), Legendary (5★)",
+        "zh-Hant": "Rare（3★）、Epic（4★）、Legendary（5★）"
+       },
+       {
+        "ko": "같은 정체성이면 높은 등급이 낫지만, 정체성이 어긋난 5성은 4성만 못합니다.",
+        "en": "With the same Identity the higher rarity wins; an off-Identity 5-star is worse than a 4-star.",
+        "zh-Hant": "身分相同時星級越高越好；身分不符的 5 星不如 4 星。"
+       }
+      ],
+      [
+       {
+        "ko": "정체성(Identity)",
+        "en": "Identity",
+        "zh-Hant": "身分"
+       },
+       {
+        "ko": "히어로·가디언·세이비어·위트니스·아웃로·빅팀 6종",
+        "en": "Six kinds: Hero, Guardian, Savior, Witness, Outlaw, Big Team",
+        "zh-Hant": "英雄、守護者、救世者、見證者、亡命者、大團隊共 6 種"
+       },
+       {
+        "ko": "패시브가 켜지는 조건입니다. 캐릭터 상세 화면의 정체성 표기와 맞춰야 합니다.",
+        "en": "This is the passive's switch. Match it to the Identity shown on the character screen.",
+        "zh-Hant": "這是被動的開關，要對照角色詳細畫面上標示的身分。"
+       }
+      ],
+      [
+       {
+        "ko": "레벨",
+        "en": "Level",
+        "zh-Hant": "等級"
+       },
+       {
+        "ko": "80에서 멈추고, 80에서 수수께끼 해결(Enigma Resolution)로 기본 능력치를 한 번 더 올립니다.",
+        "en": "Caps at 80; Enigma Resolution at 80 raises base stats once more.",
+        "zh-Hant": "上限 80，滿 80 後可用「謎題解析（Enigma Resolution）」再提升一次基礎能力值。"
+       },
+       {
+        "ko": "모티브 레벨이 캐릭터 레벨보다 높으면 장착할 수 없습니다.",
+        "en": "A Motive above the character's level cannot be equipped.",
+        "zh-Hant": "Motive 等級高於角色時無法裝備。"
+       }
+      ],
+      [
+       {
+        "ko": "공명(Resonate)",
+        "en": "Resonance",
+        "zh-Hant": "共鳴"
+       },
+       {
+        "ko": "중복으로 R1~R5까지 올립니다.",
+        "en": "Duplicates raise it from R1 to R5.",
+        "zh-Hant": "重複品可升到 R1～R5。"
+       },
+       {
+        "ko": "예: 포멀리즘 미스터리는 기습기 후 공격력 17.5%·스턴 축적 73.5%에서 5단계에 20%·84%가 됩니다.",
+        "en": "Example: Formalism Mystery goes from 17.5% ATK and 73.5% stagger buildup after a Tactical Assault, to 20% and 84% at R5.",
+        "zh-Hant": "例：Formalism Mystery 在戰術突襲後提供攻擊 17.5%、失衡累積 73.5%，R5 時為 20%、84%。"
+       }
+      ],
+      [
+       {
+        "ko": "획득",
+        "en": "Where it comes from",
+        "zh-Hant": "取得"
+       },
+       {
+        "ko": "독백(Monologue) 뽑기. 한정 독백은 추론 탄환, 상시 독백은 시뮬레이션 탄환을 씁니다. 5성 80회·4성 10회 확정입니다.",
+        "en": "The Monologue banner: limited uses Deduction Shots, standard uses Simulation Shots, with pity at 80 for a 5-star and 10 for a 4-star.",
+        "zh-Hant": "「獨白（Monologue）」抽取：限定用推理彈，常駐用模擬彈，5 星 80 抽、4 星 10 抽保底。"
+       },
+       {
+        "ko": "무과금은 스토리·단계 계획·임무로 들어오는 모티브로 시작하고, 뽑기는 뒤로 미룹니다.",
+        "en": "Free players start with Motives from story, stage plans and missions and delay pulling.",
+        "zh-Hant": "無課先用主線、階段計畫與任務取得的 Motive，抽取往後延。"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "ko": "모티브 경험치는 일일 루틴의 「모티브 분석」 게이트에서 나옵니다(활력 30). 캐릭터 경험치와 재화가 따로 도니까 한쪽만 돌면 다른 쪽이 병목이 됩니다.",
+       "en": "Motive EXP comes from the daily Motive Analysis gate (30 Stamina). Character EXP and Motive EXP use different currency, so farming only one leaves the other as the bottleneck.",
+       "zh-Hant": "Motive 經驗來自每日「Motive 分析」關卡（消耗 30 活力）。角色經驗與 Motive 經驗是不同資源，只刷一邊就會卡在另一邊。"
+      },
+      {
+       "ko": "서포터·생존은 모티브의 공격력보다 패시브가 중요합니다. 정체성이 맞는 4성이라면 공명을 올리는 편이 5성 1개를 끼는 것보다 팀 기여가 큽니다.",
+       "en": "For supports and sustain, the passive matters more than attack. An on-Identity 4-star with Resonance raised contributes more to the team than a single unranked 5-star.",
+       "zh-Hant": "輔助與生存位看被動多於攻擊力。身分相符的 4 星把共鳴升上去，對團隊的貢獻往往大於單一把 5 星。"
+      },
+      {
+       "ko": "무과금은 모티브 뽑기에 탄환을 먼저 쓰지 마세요. 스토리·임무 모티브만으로도 4성이 여럿 확보되고, 정체성만 맞으면 5성 없이도 보스전이 돌아갑니다.",
+       "en": "Free players should not spend shots on Motives first. Story and mission rewards already supply several 4-stars, and with the right Identity they clear boss fights without a 5-star.",
+       "zh-Hant": "無課不要把彈藥先花在 Motive。主線與任務已能取得多把 4 星，只要身分相符，沒有 5 星也能打首領。"
+      }
+     ]
+    },
+    {
+     "type": "note",
+     "text": {
+      "ko": "캐릭터별 정체성과 전용 모티브 이름은 인게임 도감·모티브 화면이 가장 정확합니다. 이 글은 1.0 공개분 기준으로 '고르는 규칙'만 정리했습니다.",
+      "en": "The in-game archive and Motive screen are the most accurate source for each character's Identity and signature Motive. This guide only covers the selection rules as published for 1.0.",
+      "zh-Hant": "各角色的身分與專屬 Motive 名稱，以遊戲內圖鑑與 Motive 畫面最準確。本文只整理 1.0 已公開的「選擇規則」。"
+     }
+    }
+   ]
   },
-  "sections": [
+  {
+   "id": "implements",
+   "title": {
+    "ko": "임플리먼트 — 역할별 4세트와 강화 순서",
+    "en": "Implements: the four-piece set for each role and the upgrade order",
+    "zh-Hant": "Implement：各定位的四件套與強化順序"
+   },
+   "blocks": [
     {
-      "id": "quick-answers",
-      "title": {
-        "ko": "3분 요약 — 이 여섯 줄만 맞으면 됩니다",
-        "en": "Three-minute summary: get these six lines right",
-        "zh-Hant": "三分鐘摘要：只要掌握這六點"
-      },
-      "blocks": [
-        {
-          "type": "list",
-          "items": [
-            {
-              "ko": "무기는 등급이 아니라 정체성(Identity)입니다. 5성이라도 정체성이 어긋나면 패시브가 꺼져 정체성이 맞는 4성보다 약할 수 있습니다.",
-              "en": "A weapon is about Identity, not rarity. An off-Identity 5-star switches its passive off and can lose to an on-Identity 4-star.",
-              "zh-Hant": "武器看的是身分（Identity），不是稀有度。5 星若身分不符，被動不會啟用，可能不如身分相符的 4 星。"
-            },
-            {
-              "ko": "임플리먼트는 4세트가 전부입니다. 2세트 효과가 없어서 두 개씩 섞으면 효과가 하나도 켜지지 않습니다.",
-              "en": "Implements are all or nothing: only four-piece bonuses exist, so mixing two and two switches nothing on.",
-              "zh-Hant": "Implement 只認四件套。沒有兩件套效果，兩套各兩件等於完全沒有加成。"
-            },
-            {
-              "ko": "임플리먼트 레벨은 20·40·60·70 네 단계뿐이고, 조각을 먹은 순간 그 레벨로 고정됩니다. 낮은 위기 등급에서 강화하면 그 오운스는 돌아오지 않습니다.",
-              "en": "Implement levels come only at 20, 40, 60 and 70 and are fixed the moment a piece drops. Upgrading gear from a low Crisis Level wastes the Ounce for good.",
-              "zh-Hant": "Implement 等級只有 20、40、60、70 四段，掉落時就固定。在低危機等級強化，花掉的盎司不會回來。"
-            },
-            {
-              "ko": "스킬 우선순위는 캐릭터마다 다릅니다. 대부분 스킬과 필살기가 먼저지만, 신데렐라·벤담은 일반 공격, 그라티아·모르가네·알프는 필살기가 1순위입니다.",
-              "en": "Skill order differs per character. Most start with Skill and Ultimate, but Cinderella and Bentham start with Normal Attack, and Gratia, Morgane and Alf start with Ultimate.",
-              "zh-Hant": "技能順序因角色而異。多數先升技能與終結技，但 Cinderella、Bentham 先升普通攻擊，Gratia、Morgane、Alf 先升終結技。"
-            },
-            {
-              "ko": "무과금은 탐정(기본 지급 5성)·신시아 2세(14일 출석)·코델리아(사전예약)로 시작해, 주력 한 명의 임플리먼트 4세트와 모티브 레벨에 먼저 몰아줍니다.",
-              "en": "Free players start with the Detective (free 5-star), Cynthia II (14-day login) and Cordelia (pre-registration), then pour everything into one carry's four-piece set and Motive level.",
-              "zh-Hant": "無課以 Detective（初始 5 星）、Cynthia II（14 日簽到）、Cordelia（預約獎勵）起步，先集中資源在主力一人的四件套與 Motive 等級。"
-            },
-            {
-              "ko": "과금은 모티브 뽑기보다 캐릭터 확정이 먼저입니다. 한정 모티브에 추론 탄환을 쓰면 한정 캐릭터 확정이 그만큼 멀어집니다.",
-              "en": "If you spend, secure characters before pulling for Motives: Deduction Shots spent on a limited Motive push the limited character that much further away.",
-              "zh-Hant": "付費時先確保角色，再考慮 Motive。把推理彈用在限定 Motive 上，限定角色就離你更遠。"
-            }
-          ]
-        },
-        {
-          "type": "note",
-          "text": {
-            "ko": "이 글은 2026-12-16 확인 기준 1.0 데이터입니다. 패치로 수치가 바뀔 수 있고, 인게임 화면 표시가 항상 우선입니다.",
-            "en": "This guide reflects 1.0 data checked on 2026-12-16. Patches can change values, and the in-game screen always wins.",
-            "zh-Hant": "本文以 2026-12-16 確認的 1.0 資料為準。數值可能隨改版變動，遊戲內顯示永遠優先。"
-          }
-        }
-      ]
+     "type": "p",
+     "text": {
+      "ko": "임플리먼트는 머리·목·보조무기·장신구 네 칸이 한 세트입니다. 네 칸을 같은 세트로 맞춰야 4세트 효과가 켜지고, 2세트 효과는 없습니다. 능력치는 이름·등급·레벨로 완전히 고정되어 '더 좋은 옵션'을 노리는 파밍은 없습니다. 세트는 16종이고, 4세트 효과가 비어 있는 세트도 있다는 정리가 있어 효과 문장을 읽고 고르세요.",
+      "en": "Implements are four slots, Head, Neck, Secondary Weapon and Accessory, bound as one set. All four must share a set to switch the four-piece bonus on, and there are no two-piece bonuses. Stats are completely fixed by name, rarity and level, so there is no hunt for better rolls. There are 16 sets, and some are reported to have an empty four-piece effect, so read the effect text before committing.",
+      "zh-Hant": "Implement 是頭、頸、副武器、飾品四格組成的套裝。四格同套才會啟用四件效果，沒有兩件效果。能力值由名稱、稀有度、等級完全固定，不存在刷更好詞條的空間。套裝共 16 種，且有說法指出部分套裝的四件效果是空的，選之前請先讀效果文。"
+     }
     },
     {
-      "id": "motive",
-      "title": {
-        "ko": "무기(모티브) — 등급보다 정체성, 중복은 공명",
-        "en": "Weapon (Motive): Identity over rarity, duplicates into Resonance",
-        "zh-Hant": "武器（Motive）：身分優先於稀有度，重複品用於共鳴"
+     "type": "table",
+     "head": [
+      {
+       "ko": "역할",
+       "en": "Role",
+       "zh-Hant": "定位"
       },
-      "blocks": [
-        {
-          "type": "p",
-          "text": {
-            "ko": "모티브는 무기 한 칸입니다. 레어(3성)·에픽(4성)·레전더리(5성) 세 등급이고 능력치 차이는 크지만, 패시브가 캐릭터의 정체성과 맞아야 켜집니다. 그래서 정체성이 어긋난 5성은 정체성이 맞는 4성보다 약한 경우가 실제로 있습니다.",
-            "en": "A Motive is the single weapon slot. It comes in Rare (3-star), Epic (4-star) and Legendary (5-star), and while the stat gap is real, the passive only switches on when it matches the character's Identity. An off-Identity 5-star can genuinely lose to an on-Identity 4-star.",
-            "zh-Hant": "Motive 是唯一的武器格，分為 Rare（3 星）、Epic（4 星）、Legendary（5 星）。能力值差距確實存在，但被動必須與角色身分相符才會啟用，因此身分不符的 5 星真的可能輸給身分相符的 4 星。"
-          }
-        },
-        {
-          "type": "table",
-          "head": [
-            {
-              "ko": "항목",
-              "en": "Item",
-              "zh-Hant": "項目"
-            },
-            {
-              "ko": "규칙",
-              "en": "Rule",
-              "zh-Hant": "規則"
-            },
-            {
-              "ko": "실전 판단",
-              "en": "In practice",
-              "zh-Hant": "實戰判斷"
-            }
-          ],
-          "rows": [
-            [
-              {
-                "ko": "등급",
-                "en": "Rarity",
-                "zh-Hant": "稀有度"
-              },
-              {
-                "ko": "레어(3성)·에픽(4성)·레전더리(5성)",
-                "en": "Rare (3★), Epic (4★), Legendary (5★)",
-                "zh-Hant": "Rare（3★）、Epic（4★）、Legendary（5★）"
-              },
-              {
-                "ko": "같은 정체성이면 높은 등급이 낫지만, 정체성이 어긋난 5성은 4성만 못합니다.",
-                "en": "With the same Identity the higher rarity wins; an off-Identity 5-star is worse than a 4-star.",
-                "zh-Hant": "身分相同時星級越高越好；身分不符的 5 星不如 4 星。"
-              }
-            ],
-            [
-              {
-                "ko": "정체성(Identity)",
-                "en": "Identity",
-                "zh-Hant": "身分"
-              },
-              {
-                "ko": "히어로·가디언·세이비어·위트니스·아웃로·빅팀 6종",
-                "en": "Six kinds: Hero, Guardian, Savior, Witness, Outlaw, Big Team",
-                "zh-Hant": "英雄、守護者、救世者、見證者、亡命者、大團隊共 6 種"
-              },
-              {
-                "ko": "패시브가 켜지는 조건입니다. 캐릭터 상세 화면의 정체성 표기와 맞춰야 합니다.",
-                "en": "This is the passive's switch. Match it to the Identity shown on the character screen.",
-                "zh-Hant": "這是被動的開關，要對照角色詳細畫面上標示的身分。"
-              }
-            ],
-            [
-              {
-                "ko": "레벨",
-                "en": "Level",
-                "zh-Hant": "等級"
-              },
-              {
-                "ko": "80에서 멈추고, 80에서 수수께끼 해결(Enigma Resolution)로 기본 능력치를 한 번 더 올립니다.",
-                "en": "Caps at 80; Enigma Resolution at 80 raises base stats once more.",
-                "zh-Hant": "上限 80，滿 80 後可用「謎題解析（Enigma Resolution）」再提升一次基礎能力值。"
-              },
-              {
-                "ko": "모티브 레벨이 캐릭터 레벨보다 높으면 장착할 수 없습니다.",
-                "en": "A Motive above the character's level cannot be equipped.",
-                "zh-Hant": "Motive 等級高於角色時無法裝備。"
-              }
-            ],
-            [
-              {
-                "ko": "공명(Resonate)",
-                "en": "Resonance",
-                "zh-Hant": "共鳴"
-              },
-              {
-                "ko": "중복으로 R1~R5까지 올립니다.",
-                "en": "Duplicates raise it from R1 to R5.",
-                "zh-Hant": "重複品可升到 R1～R5。"
-              },
-              {
-                "ko": "예: 포멀리즘 미스터리는 기습기 후 공격력 17.5%·스턴 축적 73.5%에서 5단계에 20%·84%가 됩니다.",
-                "en": "Example: Formalism Mystery goes from 17.5% ATK and 73.5% stagger buildup after a Tactical Assault, to 20% and 84% at R5.",
-                "zh-Hant": "例：Formalism Mystery 在戰術突襲後提供攻擊 17.5%、失衡累積 73.5%，R5 時為 20%、84%。"
-              }
-            ],
-            [
-              {
-                "ko": "획득",
-                "en": "Where it comes from",
-                "zh-Hant": "取得"
-              },
-              {
-                "ko": "독백(Monologue) 뽑기. 한정 독백은 추론 탄환, 상시 독백은 시뮬레이션 탄환을 씁니다. 5성 80회·4성 10회 확정입니다.",
-                "en": "The Monologue banner: limited uses Deduction Shots, standard uses Simulation Shots, with pity at 80 for a 5-star and 10 for a 4-star.",
-                "zh-Hant": "「獨白（Monologue）」抽取：限定用推理彈，常駐用模擬彈，5 星 80 抽、4 星 10 抽保底。"
-              },
-              {
-                "ko": "무과금은 스토리·단계 계획·임무로 들어오는 모티브로 시작하고, 뽑기는 뒤로 미룹니다.",
-                "en": "Free players start with Motives from story, stage plans and missions and delay pulling.",
-                "zh-Hant": "無課先用主線、階段計畫與任務取得的 Motive，抽取往後延。"
-              }
-            ]
-          ]
-        },
-        {
-          "type": "list",
-          "items": [
-            {
-              "ko": "모티브 경험치는 일일 루틴의 「모티브 분석」 게이트에서 나옵니다(활력 30). 캐릭터 경험치와 재화가 따로 도니까 한쪽만 돌면 다른 쪽이 병목이 됩니다.",
-              "en": "Motive EXP comes from the daily Motive Analysis gate (30 Stamina). Character EXP and Motive EXP use different currency, so farming only one leaves the other as the bottleneck.",
-              "zh-Hant": "Motive 經驗來自每日「Motive 分析」關卡（消耗 30 活力）。角色經驗與 Motive 經驗是不同資源，只刷一邊就會卡在另一邊。"
-            },
-            {
-              "ko": "서포터·생존은 모티브의 공격력보다 패시브가 중요합니다. 정체성이 맞는 4성이라면 공명을 올리는 편이 5성 1개를 끼는 것보다 팀 기여가 큽니다.",
-              "en": "For supports and sustain, the passive matters more than attack. An on-Identity 4-star with Resonance raised contributes more to the team than a single unranked 5-star.",
-              "zh-Hant": "輔助與生存位看被動多於攻擊力。身分相符的 4 星把共鳴升上去，對團隊的貢獻往往大於單一把 5 星。"
-            },
-            {
-              "ko": "무과금은 모티브 뽑기에 탄환을 먼저 쓰지 마세요. 스토리·임무 모티브만으로도 4성이 여럿 확보되고, 정체성만 맞으면 5성 없이도 보스전이 돌아갑니다.",
-              "en": "Free players should not spend shots on Motives first. Story and mission rewards already supply several 4-stars, and with the right Identity they clear boss fights without a 5-star.",
-              "zh-Hant": "無課不要把彈藥先花在 Motive。主線與任務已能取得多把 4 星，只要身分相符，沒有 5 星也能打首領。"
-            }
-          ]
-        },
-        {
-          "type": "note",
-          "text": {
-            "ko": "캐릭터별 정체성과 전용 모티브 이름은 인게임 도감·모티브 화면이 가장 정확합니다. 이 글은 1.0 공개분 기준으로 '고르는 규칙'만 정리했습니다.",
-            "en": "The in-game archive and Motive screen are the most accurate source for each character's Identity and signature Motive. This guide only covers the selection rules as published for 1.0.",
-            "zh-Hant": "各角色的身分與專屬 Motive 名稱，以遊戲內圖鑑與 Motive 畫面最準確。本文只整理 1.0 已公開的「選擇規則」。"
-          }
-        }
+      {
+       "ko": "세트",
+       "en": "Set",
+       "zh-Hant": "套裝"
+      },
+      {
+       "ko": "4세트 효과",
+       "en": "Four-piece effect",
+       "zh-Hant": "四件效果"
+      },
+      {
+       "ko": "주로 쓰는 캐릭터",
+       "en": "Mainly used by",
+       "zh-Hant": "常用角色"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "ko": "치명타 딜러",
+        "en": "Crit carry",
+        "zh-Hant": "暴擊輸出"
+       },
+       "Embers and Flame",
+       {
+        "ko": "궁극기를 쓰면 20초간 치명타 피해 +48%. 장신구에 치명타 확률이 붙습니다.",
+        "en": "Using an Ultimate grants 48% CRIT DMG for 20 seconds; the Accessory carries CRIT Rate.",
+        "zh-Hant": "使用終結技後 20 秒暴擊傷害 +48%，飾品帶暴擊率。"
+       },
+       "Detective, Cinderella, Cordelia"
+      ],
+      [
+       {
+        "ko": "공명 딜러",
+        "en": "Resonance carry",
+        "zh-Hant": "共鳴輸出"
+       },
+       "To Serve and Protect",
+       {
+        "ko": "공명 치명타 배율 +28.8%. 공명 치명타가 50% 이상이면 같은 값이 한 번 더 붙습니다.",
+        "en": "Resonance CRIT Multiplier +28.8%, doubled again once Resonance CRIT passes 50%.",
+        "zh-Hant": "共鳴暴擊倍率 +28.8%，共鳴暴擊超過 50% 時再疊一次同值。"
+       },
+       "Rex"
+      ],
+      [
+       {
+        "ko": "공명 딜러 (대안)",
+        "en": "Resonance carry (alternative)",
+        "zh-Hant": "共鳴輸出（替代）"
+       },
+       "Illusion of Life",
+       {
+        "ko": "피해를 주면 16초간 공명 치명타 배율 +13.5%, 3회까지 중첩됩니다.",
+        "en": "Dealing damage grants 13.5% Resonance CRIT Multiplier for 16 seconds, stacking three times.",
+        "zh-Hant": "造成傷害後 16 秒共鳴暴擊倍率 +13.5%，可疊 3 層。"
+       },
+       "Bentham, Alf"
+      ],
+      [
+       {
+        "ko": "치명타 팀 서포터",
+        "en": "Support in a crit team",
+        "zh-Hant": "暴擊隊輔助"
+       },
+       "The Pre-Argent Light",
+       {
+        "ko": "궁극 충전 효율 125% 이상일 때 기습기 사용 시 팀 치명타 피해 +20.2%.",
+        "en": "With Ultimate Charge Efficiency at 125% or more, a Tactical Assault grants the team 20.2% CRIT DMG.",
+        "zh-Hant": "終極充能效率達 125% 以上時，使用戰術突襲給全隊暴擊傷害 +20.2%。"
+       },
+       "Red Rose, Skink, Susan"
+      ],
+      [
+       {
+        "ko": "범용 서포터",
+        "en": "Support, any team",
+        "zh-Hant": "通用輔助"
+       },
+       "Born With a Silver Spoon",
+       {
+        "ko": "궁극 사용 시 팀 공격력 +12%(50초).",
+        "en": "An Ultimate grants the team 12% ATK for 50 seconds.",
+        "zh-Hant": "使用終極技時全隊攻擊 +12%（50 秒）。"
+       },
+       {
+        "ko": "서포터 전반",
+        "en": "Supports generally",
+        "zh-Hant": "各類輔助"
+       }
+      ],
+      [
+       {
+        "ko": "힐러·보호막",
+        "en": "Healer and shielder",
+        "zh-Hant": "治療與護盾"
+       },
+       "Hippocratic Oath",
+       {
+        "ko": "회복할 때 팀 공격력 +7%, 궁극 사용 뒤 팀 궁극 충전 효율 +7%.",
+        "en": "Healing grants the team 7% ATK; an Ultimate grants 7% Ultimate Charge Efficiency.",
+        "zh-Hant": "治療時全隊攻擊 +7%；使用終極技後全隊終極充能效率 +7%。"
+       },
+       "Firtho, Gratia"
+      ],
+      [
+       {
+        "ko": "제압(브레이커)",
+        "en": "Breaker",
+        "zh-Hant": "破防"
+       },
+       "Cogs of the City",
+       {
+        "ko": "브레이크 활용 +220. 500 이상이면 브레이크 피해 +8.4%.",
+        "en": "Break Exploit +220, and 8.4% Break DMG once it reaches 500.",
+        "zh-Hant": "破防運用 +220，達 500 以上時破防傷害 +8.4%。"
+       },
+       "Tinsley, Captain Kaboom, Lorin"
+      ],
+      [
+       {
+        "ko": "공명 팀 서포터",
+        "en": "Support in a resonance team",
+        "zh-Hant": "共鳴隊輔助"
+       },
+       "Séance Whispers",
+       {
+        "ko": "궁극 충전 효율 125% 이상일 때 기습기 사용 시 팀 공명 치명타 배율 +20.2%.",
+        "en": "At 125% Ultimate Charge Efficiency, a Tactical Assault grants the team 20.2% Resonance CRIT Multiplier.",
+        "zh-Hant": "終極充能效率 125% 以上時，使用戰術突襲給全隊共鳴暴擊倍率 +20.2%。"
+       },
+       "Argos, Grimm, Morgane"
       ]
+     ]
     },
     {
-      "id": "implements",
-      "title": {
-        "ko": "임플리먼트 — 역할별 4세트와 강화 순서",
-        "en": "Implements: the four-piece set for each role and the upgrade order",
-        "zh-Hant": "Implement：各定位的四件套與強化順序"
+     "type": "list",
+     "items": [
+      {
+       "ko": "강화(Improve Implement)는 같은 세트·같은 등급·같은 레벨의 조각 하나와 오운스 10,000을 먹여 두 번째 능력치를 한 단계 올립니다. 최대 5단계, 조각당 50,000 오운스이고 4피스면 200,000입니다.",
+       "en": "Improve Implement consumes one piece of the same set, rarity and level plus 10,000 Ounce to raise the second stat by one step. The cap is five steps: 50,000 Ounce per piece, 200,000 for four.",
+       "zh-Hant": "強化（Improve Implement）需要同套裝、同稀有度、同等級的一片，加上 10,000 盎司，將第二能力值升一階。上限 5 階，每片 50,000 盎司，四件共 200,000。"
       },
-      "blocks": [
-        {
-          "type": "p",
-          "text": {
-            "ko": "임플리먼트는 머리·목·보조무기·장신구 네 칸이 한 세트입니다. 네 칸을 같은 세트로 맞춰야 4세트 효과가 켜지고, 2세트 효과는 없습니다. 능력치는 이름·등급·레벨로 완전히 고정되어 '더 좋은 옵션'을 노리는 파밍은 없습니다. 세트는 16종이고, 4세트 효과가 비어 있는 세트도 있다는 정리가 있어 효과 문장을 읽고 고르세요.",
-            "en": "Implements are four slots, Head, Neck, Secondary Weapon and Accessory, bound as one set. All four must share a set to switch the four-piece bonus on, and there are no two-piece bonuses. Stats are completely fixed by name, rarity and level, so there is no hunt for better rolls. There are 16 sets, and some are reported to have an empty four-piece effect, so read the effect text before committing.",
-            "zh-Hant": "Implement 是頭、頸、副武器、飾品四格組成的套裝。四格同套才會啟用四件效果，沒有兩件效果。能力值由名稱、稀有度、等級完全固定，不存在刷更好詞條的空間。套裝共 16 種，且有說法指出部分套裝的四件效果是空的，選之前請先讀效果文。"
-          }
-        },
-        {
-          "type": "table",
-          "head": [
-            {
-              "ko": "역할",
-              "en": "Role",
-              "zh-Hant": "定位"
-            },
-            {
-              "ko": "세트",
-              "en": "Set",
-              "zh-Hant": "套裝"
-            },
-            {
-              "ko": "4세트 효과",
-              "en": "Four-piece effect",
-              "zh-Hant": "四件效果"
-            },
-            {
-              "ko": "주로 쓰는 캐릭터",
-              "en": "Mainly used by",
-              "zh-Hant": "常用角色"
-            }
-          ],
-          "rows": [
-            [
-              {
-                "ko": "치명타 딜러",
-                "en": "Crit carry",
-                "zh-Hant": "暴擊輸出"
-              },
-              "Embers and Flame",
-              {
-                "ko": "궁극기를 쓰면 20초간 치명타 피해 +48%. 장신구에 치명타 확률이 붙습니다.",
-                "en": "Using an Ultimate grants 48% CRIT DMG for 20 seconds; the Accessory carries CRIT Rate.",
-                "zh-Hant": "使用終結技後 20 秒暴擊傷害 +48%，飾品帶暴擊率。"
-              },
-              "Detective, Cinderella, Cordelia"
-            ],
-            [
-              {
-                "ko": "공명 딜러",
-                "en": "Resonance carry",
-                "zh-Hant": "共鳴輸出"
-              },
-              "To Serve and Protect",
-              {
-                "ko": "공명 치명타 배율 +28.8%. 공명 치명타가 50% 이상이면 같은 값이 한 번 더 붙습니다.",
-                "en": "Resonance CRIT Multiplier +28.8%, doubled again once Resonance CRIT passes 50%.",
-                "zh-Hant": "共鳴暴擊倍率 +28.8%，共鳴暴擊超過 50% 時再疊一次同值。"
-              },
-              "Rex"
-            ],
-            [
-              {
-                "ko": "공명 딜러 (대안)",
-                "en": "Resonance carry (alternative)",
-                "zh-Hant": "共鳴輸出（替代）"
-              },
-              "Illusion of Life",
-              {
-                "ko": "피해를 주면 16초간 공명 치명타 배율 +13.5%, 3회까지 중첩됩니다.",
-                "en": "Dealing damage grants 13.5% Resonance CRIT Multiplier for 16 seconds, stacking three times.",
-                "zh-Hant": "造成傷害後 16 秒共鳴暴擊倍率 +13.5%，可疊 3 層。"
-              },
-              "Bentham, Alf"
-            ],
-            [
-              {
-                "ko": "치명타 팀 서포터",
-                "en": "Support in a crit team",
-                "zh-Hant": "暴擊隊輔助"
-              },
-              "The Pre-Argent Light",
-              {
-                "ko": "궁극 충전 효율 125% 이상일 때 기습기 사용 시 팀 치명타 피해 +20.2%.",
-                "en": "With Ultimate Charge Efficiency at 125% or more, a Tactical Assault grants the team 20.2% CRIT DMG.",
-                "zh-Hant": "終極充能效率達 125% 以上時，使用戰術突襲給全隊暴擊傷害 +20.2%。"
-              },
-              "Red Rose, Skink, Susan"
-            ],
-            [
-              {
-                "ko": "범용 서포터",
-                "en": "Support, any team",
-                "zh-Hant": "通用輔助"
-              },
-              "Born With a Silver Spoon",
-              {
-                "ko": "궁극 사용 시 팀 공격력 +12%(50초).",
-                "en": "An Ultimate grants the team 12% ATK for 50 seconds.",
-                "zh-Hant": "使用終極技時全隊攻擊 +12%（50 秒）。"
-              },
-              {
-                "ko": "서포터 전반",
-                "en": "Supports generally",
-                "zh-Hant": "各類輔助"
-              }
-            ],
-            [
-              {
-                "ko": "힐러·보호막",
-                "en": "Healer and shielder",
-                "zh-Hant": "治療與護盾"
-              },
-              "Hippocratic Oath",
-              {
-                "ko": "회복할 때 팀 공격력 +7%, 궁극 사용 뒤 팀 궁극 충전 효율 +7%.",
-                "en": "Healing grants the team 7% ATK; an Ultimate grants 7% Ultimate Charge Efficiency.",
-                "zh-Hant": "治療時全隊攻擊 +7%；使用終極技後全隊終極充能效率 +7%。"
-              },
-              "Firtho, Gratia"
-            ],
-            [
-              {
-                "ko": "제압(브레이커)",
-                "en": "Breaker",
-                "zh-Hant": "破防"
-              },
-              "Cogs of the City",
-              {
-                "ko": "브레이크 활용 +220. 500 이상이면 브레이크 피해 +8.4%.",
-                "en": "Break Exploit +220, and 8.4% Break DMG once it reaches 500.",
-                "zh-Hant": "破防運用 +220，達 500 以上時破防傷害 +8.4%。"
-              },
-              "Tinsley, Captain Kaboom, Lorin"
-            ],
-            [
-              {
-                "ko": "공명 팀 서포터",
-                "en": "Support in a resonance team",
-                "zh-Hant": "共鳴隊輔助"
-              },
-              "Séance Whispers",
-              {
-                "ko": "궁극 충전 효율 125% 이상일 때 기습기 사용 시 팀 공명 치명타 배율 +20.2%.",
-                "en": "At 125% Ultimate Charge Efficiency, a Tactical Assault grants the team 20.2% Resonance CRIT Multiplier.",
-                "zh-Hant": "終極充能效率 125% 以上時，使用戰術突襲給全隊共鳴暴擊倍率 +20.2%。"
-              },
-              "Argos, Grimm, Morgane"
-            ]
-          ]
-        },
-        {
-          "type": "list",
-          "items": [
-            {
-              "ko": "강화(Improve Implement)는 같은 세트·같은 등급·같은 레벨의 조각 하나와 오운스 10,000을 먹여 두 번째 능력치를 한 단계 올립니다. 최대 5단계, 조각당 50,000 오운스이고 4피스면 200,000입니다.",
-              "en": "Improve Implement consumes one piece of the same set, rarity and level plus 10,000 Ounce to raise the second stat by one step. The cap is five steps: 50,000 Ounce per piece, 200,000 for four.",
-              "zh-Hant": "強化（Improve Implement）需要同套裝、同稀有度、同等級的一片，加上 10,000 盎司，將第二能力值升一階。上限 5 階，每片 50,000 盎司，四件共 200,000。"
-            },
-            {
-              "ko": "위기 등급이 드롭 레벨을 정합니다. 맞출 수 있는 가장 높은 등급에서 파밍하세요. 낮은 등급에서 맞춘 세트는 40·60·70에서 통째로 다시 맞춰야 합니다.",
-              "en": "Crisis Level decides drop level, so farm at the highest level you can clear. A set built at a low level has to be rebuilt entirely at 40, 60 and 70.",
-              "zh-Hant": "危機等級決定掉落等級，請在能通關的最高等級刷。低等級凑出的套裝，到 40、60、70 要整套重刷。"
-            },
-            {
-              "ko": "주력 4피스부터 강화하세요. 4피스 강화에 200,000 오운스가 들어 모티브·에피파니 강화와 겹치면 오운스가 먼저 바닥납니다. 강화는 장신구(치명타 계열)부터 하는 편이 체감이 큽니다.",
-              "en": "Upgrade your carry's four pieces first. Four pieces cost 200,000 Ounce, and stacked with Motive and Epiphany upgrades the Ounce runs dry first. Start with the Accessory, where the crit stats sit.",
-              "zh-Hant": "先強化主力的四件。四件要 200,000 盎司，和 Motive、Epiphany 強化疊在一起時盎司會先見底。建議從飾品（暴擊類）開始，感受最明顯。"
-            },
-            {
-              "ko": "임플리먼트는 위기 등급 2에서 열립니다. 명성 20에서 S.T.A.T.S. 건물 2층 거울로 시작하는 정신 돌파 I(글러튼)을 깨면 등급이 오르고, 그때부터 어젠다의 게이트에서 파밍할 수 있습니다.",
-              "en": "Implements unlock at Crisis Level 2: clear Mental Breakthrough I (the Glutton) from the S.T.A.T.S. building's second-floor mirror at Renown 20 to raise the level, and the Agenda gates start dropping gear.",
-              "zh-Hant": "Implement 在危機等級 2 開放。名聲 20 時，從 S.T.A.T.S. 大樓二樓鏡子進入並通關精神突破 I（Glutton），等級提升後即可在 Agenda 關卡刷裝備。"
-            }
-          ]
-        },
-        {
-          "type": "note",
-          "text": {
-            "ko": "게이트 한 판은 활력 30이고 세트 두 종이 섞여 나옵니다. 원하는 세트가 나오는 게이트를 골라야 반쪽이 헛나오지 않습니다. 입장 화면의 활력 표시가 우선입니다(출시 전 자료에는 40으로 적힌 곳도 있습니다).",
-            "en": "A gate run costs 30 Stamina and drops two sets mixed, so pick the gate that carries the set you want. The Stamina shown on the entry screen wins; some pre-launch material lists 40.",
-            "zh-Hant": "每場關卡消耗 30 活力，會混著掉落兩種套裝，要挑有你要的套裝的關卡。入場畫面的活力顯示為準（上市前資料有寫 40 的）。"
-          }
-        }
-      ]
+      {
+       "ko": "위기 등급이 드롭 레벨을 정합니다. 맞출 수 있는 가장 높은 등급에서 파밍하세요. 낮은 등급에서 맞춘 세트는 40·60·70에서 통째로 다시 맞춰야 합니다.",
+       "en": "Crisis Level decides drop level, so farm at the highest level you can clear. A set built at a low level has to be rebuilt entirely at 40, 60 and 70.",
+       "zh-Hant": "危機等級決定掉落等級，請在能通關的最高等級刷。低等級凑出的套裝，到 40、60、70 要整套重刷。"
+      },
+      {
+       "ko": "주력 4피스부터 강화하세요. 4피스 강화에 200,000 오운스가 들어 모티브·에피파니 강화와 겹치면 오운스가 먼저 바닥납니다. 강화는 장신구(치명타 계열)부터 하는 편이 체감이 큽니다.",
+       "en": "Upgrade your carry's four pieces first. Four pieces cost 200,000 Ounce, and stacked with Motive and Epiphany upgrades the Ounce runs dry first. Start with the Accessory, where the crit stats sit.",
+       "zh-Hant": "先強化主力的四件。四件要 200,000 盎司，和 Motive、Epiphany 強化疊在一起時盎司會先見底。建議從飾品（暴擊類）開始，感受最明顯。"
+      },
+      {
+       "ko": "임플리먼트는 위기 등급 2에서 열립니다. 명성 20에서 S.T.A.T.S. 건물 2층 거울로 시작하는 정신 돌파 I(글러튼)을 깨면 등급이 오르고, 그때부터 어젠다의 게이트에서 파밍할 수 있습니다.",
+       "en": "Implements unlock at Crisis Level 2: clear Mental Breakthrough I (the Glutton) from the S.T.A.T.S. building's second-floor mirror at Renown 20 to raise the level, and the Agenda gates start dropping gear.",
+       "zh-Hant": "Implement 在危機等級 2 開放。名聲 20 時，從 S.T.A.T.S. 大樓二樓鏡子進入並通關精神突破 I（Glutton），等級提升後即可在 Agenda 關卡刷裝備。"
+      }
+     ]
     },
     {
-      "id": "skill-priority",
-      "title": {
-        "ko": "캐릭터 20명 스킬 우선순위 — 1순위부터",
-        "en": "Skill priority for all 20 characters, first to last",
-        "zh-Hant": "20 名角色的技能優先度（從第一順位起）"
-      },
-      "blocks": [
-        {
-          "type": "p",
-          "text": {
-            "ko": "스킬 우선순위는 '한정된 육성 재화로 어느 스킬부터 올리나'의 순서입니다. 아래는 커뮤니티 빌드 가이드(2026-12-14)의 캐릭터별 순서를 1.0 로스터 표기로 옮긴 것입니다. 표에는 스킬 이름 대신 자리(스킬·필살기·일반 공격·기습기)로 적었으니, 어느 언어판이든 같은 자리의 스킬을 올리면 됩니다.",
-            "en": "Skill priority is the order in which you spend limited upgrade materials. The table below carries each character's order from a community build guide (2026-12-14), matched to the 1.0 roster. It names the slot rather than the skill, so on any locale you raise the skill in the same slot.",
-            "zh-Hant": "技能優先度是指有限養成資源該先投在哪個技能。下表把社群配裝指南（2026-12-14）的角色順序，對照 1.0 名單整理而成。表格以位置（技能、終結技、普通攻擊、戰術突襲）標示，任何語系升級同一位置的技能即可。"
-          }
-        },
-        {
-          "type": "table",
-          "head": [
-            {
-              "ko": "캐릭터",
-              "en": "Character",
-              "zh-Hant": "角色"
-            },
-            {
-              "ko": "역할 · 속성",
-              "en": "Role · Element",
-              "zh-Hant": "定位 · 屬性"
-            },
-            {
-              "ko": "우선순위 (1→4)",
-              "en": "Priority (1→4)",
-              "zh-Hant": "優先度（1→4）"
-            }
-          ],
-          "rows": [
-            [
-              "Detective",
-              {
-                "ko": "탐정 · 중력 · 스킬 딜러",
-                "en": "Detective · Gravitas · Skill dealer",
-                "zh-Hant": "Detective · 重力 · 技能輸出"
-              },
-              {
-                "ko": "스킬 → 필살기 → 일반 공격 → 기습기",
-                "en": "Skill → Ultimate → Normal attack → Tactical assault",
-                "zh-Hant": "技能 → 終結技 → 普通攻擊 → 戰術突襲"
-              }
-            ],
-            [
-              "Cinderella",
-              {
-                "ko": "신데렐라 · 연소 · 스킬 딜러",
-                "en": "Cinderella · Ignis · Skill dealer",
-                "zh-Hant": "Cinderella · 燃燒 · 技能輸出"
-              },
-              {
-                "ko": "일반 공격 → 스킬 → 필살기 → 기습기",
-                "en": "Normal attack → Skill → Ultimate → Tactical assault",
-                "zh-Hant": "普通攻擊 → 技能 → 終結技 → 戰術突襲"
-              }
-            ],
-            [
-              "Cynthia II",
-              {
-                "ko": "신시아 2세 · 정화 · 전장 서포터",
-                "en": "Cynthia II · Alba · Field support",
-                "zh-Hant": "Cynthia II · 淨化 · 戰場輔助"
-              },
-              {
-                "ko": "스킬 → 필살기 → 일반 공격 → 기습기",
-                "en": "Skill → Ultimate → Normal attack → Tactical assault",
-                "zh-Hant": "技能 → 終結技 → 普通攻擊 → 戰術突襲"
-              }
-            ],
-            [
-              "Gratia",
-              {
-                "ko": "그라티아 · 응결 · 생존 힐러",
-                "en": "Gratia · Glacies · Sustain healer",
-                "zh-Hant": "Gratia · 凝結 · 生存治療"
-              },
-              {
-                "ko": "필살기 → 스킬 → 기습기 → 일반 공격",
-                "en": "Ultimate → Skill → Tactical assault → Normal attack",
-                "zh-Hant": "終結技 → 技能 → 戰術突襲 → 普通攻擊"
-              }
-            ],
-            [
-              "Rex",
-              {
-                "ko": "렉스 · 전격 · 공명 딜러",
-                "en": "Rex · Fulmen · Resonance dealer",
-                "zh-Hant": "Rex · 電擊 · 共鳴輸出"
-              },
-              {
-                "ko": "스킬 → 필살기 → 일반 공격 → 기습기",
-                "en": "Skill → Ultimate → Normal attack → Tactical assault",
-                "zh-Hant": "技能 → 終結技 → 普通攻擊 → 戰術突襲"
-              }
-            ],
-            [
-              "Tinsley",
-              {
-                "ko": "틴슬리 · 정화 · 공명 제압",
-                "en": "Tinsley · Alba · Resonance breaker",
-                "zh-Hant": "Tinsley · 淨化 · 共鳴擊破"
-              },
-              {
-                "ko": "스킬 → 필살기 → 일반 공격 → 기습기",
-                "en": "Skill → Ultimate → Normal attack → Tactical assault",
-                "zh-Hant": "技能 → 終結技 → 普通攻擊 → 戰術突襲"
-              }
-            ],
-            [
-              "Morgane",
-              {
-                "ko": "모르가네 · 부식 · 공명 서포터",
-                "en": "Morgane · Ferrugo · Resonance support",
-                "zh-Hant": "Morgane · 腐蝕 · 共鳴輔助"
-              },
-              {
-                "ko": "필살기 → 기습기 → 스킬 → 일반 공격",
-                "en": "Ultimate → Tactical assault → Skill → Normal attack",
-                "zh-Hant": "終結技 → 戰術突襲 → 技能 → 普通攻擊"
-              }
-            ],
-            [
-              "Alf",
-              {
-                "ko": "알프 · 연소 · 공명 딜러",
-                "en": "Alf · Ignis · Resonance dealer",
-                "zh-Hant": "Alf · 燃燒 · 共鳴輸出"
-              },
-              {
-                "ko": "필살기 → 일반 공격 → 기습기 → 스킬",
-                "en": "Ultimate → Normal attack → Tactical assault → Skill",
-                "zh-Hant": "終結技 → 普通攻擊 → 戰術突襲 → 技能"
-              }
-            ],
-            [
-              "Argos",
-              {
-                "ko": "아르고스 · 응결 · 전장 서포터",
-                "en": "Argos · Glacies · Field support",
-                "zh-Hant": "Argos · 凝結 · 戰場輔助"
-              },
-              {
-                "ko": "스킬 → 필살기 → 기습기 → 일반 공격",
-                "en": "Skill → Ultimate → Tactical assault → Normal attack",
-                "zh-Hant": "技能 → 終結技 → 戰術突襲 → 普通攻擊"
-              }
-            ],
-            [
-              "Bentham",
-              {
-                "ko": "벤담 · 응결 · 공명 딜러",
-                "en": "Bentham · Glacies · Resonance dealer",
-                "zh-Hant": "Bentham · 凝結 · 共鳴輸出"
-              },
-              {
-                "ko": "일반 공격 → 필살기 → 스킬 → 기습기",
-                "en": "Normal attack → Ultimate → Skill → Tactical assault",
-                "zh-Hant": "普通攻擊 → 終結技 → 技能 → 戰術突襲"
-              }
-            ],
-            [
-              "Firtho",
-              {
-                "ko": "퍼소 · 방사 · 생존 힐러",
-                "en": "Firtho · Radiatio · Sustain healer",
-                "zh-Hant": "Firtho · 放射 · 生存治療"
-              },
-              {
-                "ko": "필살기 → 스킬 → 기습기 → 일반 공격",
-                "en": "Ultimate → Skill → Tactical assault → Normal attack",
-                "zh-Hant": "終結技 → 技能 → 戰術突襲 → 普通攻擊"
-              }
-            ],
-            [
-              "Lorin",
-              {
-                "ko": "로른 · 전격 · 공명 제압",
-                "en": "Lorin · Fulmen · Resonance breaker",
-                "zh-Hant": "Lorin · 電擊 · 共鳴擊破"
-              },
-              {
-                "ko": "스킬 → 필살기 → 일반 공격 → 기습기",
-                "en": "Skill → Ultimate → Normal attack → Tactical assault",
-                "zh-Hant": "技能 → 終結技 → 普通攻擊 → 戰術突襲"
-              }
-            ],
-            [
-              "Grimm",
-              {
-                "ko": "그림 · 전격 · 전장 서포터",
-                "en": "Grimm · Fulmen · Field support",
-                "zh-Hant": "Grimm · 電擊 · 戰場輔助"
-              },
-              {
-                "ko": "스킬 → 일반 공격 → 필살기 → 기습기",
-                "en": "Skill → Normal attack → Ultimate → Tactical assault",
-                "zh-Hant": "技能 → 普通攻擊 → 終結技 → 戰術突襲"
-              }
-            ],
-            [
-              "Captain Kaboom",
-              {
-                "ko": "덜커덩 팀장 · 방사 · 스킬 제압",
-                "en": "Captain Kaboom · Radiatio · Skill breaker",
-                "zh-Hant": "Captain Kaboom · 放射 · 技能擊破"
-              },
-              {
-                "ko": "일반 공격 → 스킬 → 필살기 → 기습기",
-                "en": "Normal attack → Skill → Ultimate → Tactical assault",
-                "zh-Hant": "普通攻擊 → 技能 → 終結技 → 戰術突襲"
-              }
-            ],
-            [
-              "Skink",
-              {
-                "ko": "블루텅 · 방사 · 전장 서포터",
-                "en": "Skink · Radiatio · Field support",
-                "zh-Hant": "Skink · 放射 · 戰場輔助"
-              },
-              {
-                "ko": "스킬 → 필살기 → 기습기 → 일반 공격",
-                "en": "Skill → Ultimate → Tactical assault → Normal attack",
-                "zh-Hant": "技能 → 終結技 → 戰術突襲 → 普通攻擊"
-              }
-            ],
-            [
-              "Gucia",
-              {
-                "ko": "구시아 · 정화 · 공명 서포터",
-                "en": "Gucia · Alba · Resonance support",
-                "zh-Hant": "Gucia · 淨化 · 共鳴輔助"
-              },
-              {
-                "ko": "스킬 → 필살기 → 일반 공격 → 기습기",
-                "en": "Skill → Ultimate → Normal attack → Tactical assault",
-                "zh-Hant": "技能 → 終結技 → 普通攻擊 → 戰術突襲"
-              }
-            ],
-            [
-              "Cordelia",
-              {
-                "ko": "코델리아 · 연소 · 스킬 제압",
-                "en": "Cordelia · Ignis · Skill breaker",
-                "zh-Hant": "Cordelia · 燃燒 · 技能擊破"
-              },
-              {
-                "ko": "일반 공격 → 필살기 → 기습기 → 스킬",
-                "en": "Normal attack → Ultimate → Tactical assault → Skill",
-                "zh-Hant": "普通攻擊 → 終結技 → 戰術突襲 → 技能"
-              }
-            ],
-            [
-              "Feys",
-              {
-                "ko": "페시 · 중력 · 생존 힐러",
-                "en": "Feys · Gravitas · Sustain healer",
-                "zh-Hant": "Feys · 重力 · 生存治療"
-              },
-              {
-                "ko": "스킬 → 기습기 → 필살기 → 일반 공격",
-                "en": "Skill → Tactical assault → Ultimate → Normal attack",
-                "zh-Hant": "技能 → 戰術突襲 → 終結技 → 普通攻擊"
-              }
-            ],
-            [
-              "Susan",
-              {
-                "ko": "수잔 · 중력 · 전장 서포터",
-                "en": "Susan · Gravitas · Field support",
-                "zh-Hant": "Susan · 重力 · 戰場輔助"
-              },
-              {
-                "ko": "일반 공격 → 필살기 → 기습기 → 스킬",
-                "en": "Normal attack → Ultimate → Tactical assault → Skill",
-                "zh-Hant": "普通攻擊 → 終結技 → 戰術突襲 → 技能"
-              }
-            ]
-          ]
-        },
-        {
-          "type": "note",
-          "text": {
-            "ko": "붉은 장미(Red Rose)는 2027-01-04 공연 전이라 육성 데이터가 없어 표에서 뺐습니다. 공개된 정보로는 기습기로 꽃잎을 채워 파티 치명타 피해 버프를 거는 서포터입니다.",
-            "en": "Red Rose is left out because she arrives with the 2027-01-04 banner and has no build data yet; published information describes a support who fills petals with her Tactical Assault to buff the team's CRIT DMG.",
-            "zh-Hant": "Red Rose 要到 2027-01-04 公演才登場，尚無養成資料，因此未列入。已公開資訊描述她以戰術突襲累積花瓣，為全隊提供暴擊傷害增益。"
-          }
-        },
-        {
-          "type": "note",
-          "text": {
-            "ko": "같은 캐릭터라도 파티에서 맡는 역할이 달라지면 순서가 바뀔 수 있습니다. 예를 들어 틴슬리를 메인 딜러로 쓰면 서브 딜러로 쓸 때보다 스킬 비중이 더 올라갑니다.",
-            "en": "The order can shift when a character takes a different role in the team: Tinsley as the main dealer leans harder on her Skill than when she is a sub-dealer.",
-            "zh-Hant": "同一角色在隊中定位不同，順序也可能改變。例如 Tinsley 當主輸出時，技能的比重會比當副輸出時更高。"
-          }
-        }
-      ]
-    },
-    {
-      "id": "teams",
-      "title": {
-        "ko": "무과금·과금 파티 조합 — 주력별 4인",
-        "en": "Free and paid teams: four slots around each carry",
-        "zh-Hant": "無課與付費隊伍：以主力為核心的四人組合"
-      },
-      "blocks": [
-        {
-          "type": "p",
-          "text": {
-            "ko": "파티는 4명이고 한 번에 한 명만 조작합니다. 기본형은 딜러 둘·서포터 하나·생존 하나이고, 그로기를 만들어야 하는 보스에서는 딜러 한 자리를 제압으로 바꿉니다. 아래 표는 주력 딜러별로 '최적 4인'과 '무료·4성으로 맞춘 4인'을 나란히 둔 것입니다.",
-            "en": "A team is four characters and you control one at a time. The default shape is two dealers, one support and one sustain; against bosses that need stagger, swap one dealer for a breaker. The table pairs each carry's best four with a four built from free and 4-star characters.",
-            "zh-Hant": "隊伍四人，一次操作一人。基本型是兩輸出、一輔助、一生存；需要製造失衡的首領，就把一個輸出換成擊破。下表為各主力輸出並列「最佳四人」與「免費、4 星四人」。"
-          }
-        },
-        {
-          "type": "table",
-          "head": [
-            {
-              "ko": "주력",
-              "en": "Carry",
-              "zh-Hant": "主力"
-            },
-            {
-              "ko": "최적 4인",
-              "en": "Best four",
-              "zh-Hant": "最佳四人"
-            },
-            {
-              "ko": "무과금·4성 4인",
-              "en": "Free and 4-star four",
-              "zh-Hant": "無課、4 星四人"
-            }
-          ],
-          "rows": [
-            [
-              "Detective",
-              {
-                "ko": "탐정 · 틴슬리 · 수잔 · 그라티아",
-                "en": "Detective, Tinsley, Susan, Gratia",
-                "zh-Hant": "Detective、Tinsley、Susan、Gratia"
-              },
-              {
-                "ko": "탐정 · 덜커덩 팀장 · 수잔 · 퍼소",
-                "en": "Detective, Captain Kaboom, Susan, Firtho",
-                "zh-Hant": "Detective、Captain Kaboom、Susan、Firtho"
-              }
-            ],
-            [
-              "Cinderella",
-              {
-                "ko": "신데렐라 · 틴슬리 · 신시아 2세 · 그라티아",
-                "en": "Cinderella, Tinsley, Cynthia II, Gratia",
-                "zh-Hant": "Cinderella、Tinsley、Cynthia II、Gratia"
-              },
-              {
-                "ko": "신데렐라 · 코델리아 · 신시아 2세 · 퍼소",
-                "en": "Cinderella, Cordelia, Cynthia II, Firtho",
-                "zh-Hant": "Cinderella、Cordelia、Cynthia II、Firtho"
-              }
-            ],
-            [
-              "Rex",
-              {
-                "ko": "렉스 · 그림 · 틴슬리 · 그라티아",
-                "en": "Rex, Grimm, Tinsley, Gratia",
-                "zh-Hant": "Rex、Grimm、Tinsley、Gratia"
-              },
-              {
-                "ko": "렉스 · 로른 · 그림 · 퍼소",
-                "en": "Rex, Lorin, Grimm, Firtho",
-                "zh-Hant": "Rex、Lorin、Grimm、Firtho"
-              }
-            ],
-            [
-              "Bentham",
-              {
-                "ko": "벤담 · 틴슬리 · 아르고스 · 그라티아",
-                "en": "Bentham, Tinsley, Argos, Gratia",
-                "zh-Hant": "Bentham、Tinsley、Argos、Gratia"
-              },
-              {
-                "ko": "벤담 · 덜커덩 팀장 · 아르고스 · 퍼소",
-                "en": "Bentham, Captain Kaboom, Argos, Firtho",
-                "zh-Hant": "Bentham、Captain Kaboom、Argos、Firtho"
-              }
-            ],
-            [
-              "Alf",
-              {
-                "ko": "알프 · 틴슬리 · 모르가네 · 그라티아",
-                "en": "Alf, Tinsley, Morgane, Gratia",
-                "zh-Hant": "Alf、Tinsley、Morgane、Gratia"
-              },
-              {
-                "ko": "알프 · 덜커덩 팀장 · 신시아 2세 · 퍼소",
-                "en": "Alf, Captain Kaboom, Cynthia II, Firtho",
-                "zh-Hant": "Alf、Captain Kaboom、Cynthia II、Firtho"
-              }
-            ]
-          ]
-        },
-        {
-          "type": "list",
-          "items": [
-            {
-              "ko": "무료로 확보되는 캐릭터는 셋입니다. 탐정(기본 지급 5성)·신시아 2세(14일 추론 출석 5성)·코델리아(글로벌 사전예약 4성). 셋 중 둘이 5성이라, 한정 캐릭터를 확정으로 노리지 않는다면 리세마라를 다시 할 이유가 크지 않습니다.",
-              "en": "Three characters are free: the Detective (a gifted 5-star), Cynthia II (5-star from the 14-day login) and Cordelia (4-star from global pre-registration). Two of them are 5-stars, so unless you are chasing a limited character there is little reason to reroll.",
-              "zh-Hant": "可免費取得的角色有三名：Detective（初始贈送 5 星）、Cynthia II（14 日簽到 5 星）、Cordelia（全球預約 4 星）。其中兩名是 5 星，若不追求限定角色，重刷首抽的理由不大。"
-            },
-            {
-              "ko": "서포터는 속성이 아니라 '무엇을 올려 주는지'로 고릅니다. 수잔은 몰이와 중력 피해, 그림은 심층 폭로로 전격 내성 감소, 신시아 2세는 퇴장 후에도 남는 표식, 아르고스는 응결 피해 증폭, 모르가네는 팀 공명 치명타 확률, 구시아는 정화 내성 감소입니다.",
-              "en": "Pick supports by what they add, not by element: Susan groups enemies and raises Gravitas damage, Grimm cuts Fulmen resistance with Deep Exposure, Cynthia II leaves a mark after she leaves the field, Argos amplifies Glacies damage, Morgane raises the team's Resonance CRIT Rate, and Gucia cuts Alba resistance.",
-              "zh-Hant": "選輔助看的是「提供什麼」，不是屬性：Susan 聚怪並提升重力傷害，Grimm 以深層揭露降低電擊抗性，Cynthia II 離場後仍留下標記，Argos 放大凝結傷害，Morgane 提升全隊共鳴暴擊率，Gucia 降低淨化抗性。"
-            },
-            {
-              "ko": "같은 팀 버프는 두 번 겹치지 않는 것으로 계산됩니다. 팀원끼리 같은 세트를 겹쳐 입히기보다 서로 다른 버프 세트를 나눠 입히세요.",
-              "en": "Identical team buffs are treated as not stacking, so spread different buff sets across the team instead of wearing the same one twice.",
-              "zh-Hant": "相同的團隊增益不疊加，與其讓隊友穿同一套，不如分穿不同的增益套裝。"
-            },
-            {
-              "ko": "보스의 약점 속성을 맞추는 것은 역할을 갖춘 다음 문제입니다. 먼저 딜러·서포터·생존(필요하면 제압)을 채우고, 그 다음에 속성을 바꾸세요.",
-              "en": "Matching the boss's weak element comes after roles. Fill dealer, support and sustain (plus a breaker when needed) first, then adjust elements.",
-              "zh-Hant": "對上首領弱點屬性是補齊定位之後的事。先湊好輸出、輔助、生存（必要時擊破），再調整屬性。"
-            }
-          ]
-        },
-        {
-          "type": "note",
-          "text": {
-            "ko": "추천 조합은 커뮤니티 빌드 가이드의 표를 1.0 로스터 이름으로 맞춘 것입니다. 보유 캐릭터가 다르면 역할만 맞춰 교체하세요. 신데렐라 보스는 연소 40% 내성이라 신데렐라 본인을 주력으로 데려가면 딜이 60%만 들어갑니다.",
-            "en": "The line-ups adapt a community build guide to the 1.0 roster names. If you own different characters, swap by role. Cinderella's own boss has 40% Ignis resistance, so taking Cinderella as the carry there lands only 60% of her damage.",
-            "zh-Hant": "推薦組合是把社群配裝指南對照 1.0 名單名稱整理而成。持有角色不同時，按定位替換即可。Cinderella 首領有 40% 燃燒抗性，讓 Cinderella 本人上場當主力只吃得到 60% 傷害。"
-          }
-        }
-      ]
-    },
-    {
-      "id": "investment",
-      "title": {
-        "ko": "무과금·과금 투자 순서 — 오운스가 먼저 바닥납니다",
-        "en": "Investment order: Ounce runs out first",
-        "zh-Hant": "投資順序：盎司會先見底"
-      },
-      "blocks": [
-        {
-          "type": "table",
-          "head": [
-            {
-              "ko": "순서",
-              "en": "Order",
-              "zh-Hant": "順序"
-            },
-            {
-              "ko": "할 일",
-              "en": "What to do",
-              "zh-Hant": "要做的事"
-            },
-            {
-              "ko": "이유",
-              "en": "Why",
-              "zh-Hant": "理由"
-            }
-          ],
-          "rows": [
-            [
-              {
-                "ko": "1",
-                "en": "1",
-                "zh-Hant": "1"
-              },
-              {
-                "ko": "주력 한 명 캐릭터 레벨 80",
-                "en": "Take one carry to character level 80",
-                "zh-Hant": "主力一人角色等級 80"
-              },
-              {
-                "ko": "장비 레벨보다 캐릭터 레벨이 낮으면 장착 자체가 안 됩니다.",
-                "en": "A character below the gear's level cannot equip it at all.",
-                "zh-Hant": "角色等級低於裝備就無法裝備。"
-              }
-            ],
-            [
-              {
-                "ko": "2",
-                "en": "2",
-                "zh-Hant": "2"
-              },
-              {
-                "ko": "정체성 맞는 모티브 레벨 올리기(4성이어도)",
-                "en": "Raise an on-Identity Motive, even a 4-star",
-                "zh-Hant": "提升身分相符的 Motive（4 星也可）"
-              },
-              {
-                "ko": "한 칸짜리 투자 중 단일 효율이 가장 좋습니다.",
-                "en": "It is the most efficient single-slot investment.",
-                "zh-Hant": "單一格投資中效率最高。"
-              }
-            ],
-            [
-              {
-                "ko": "3",
-                "en": "3",
-                "zh-Hant": "3"
-              },
-              {
-                "ko": "주력 임플리먼트 4세트를 최고 위기 등급에서 맞추기",
-                "en": "Build the carry's four-piece set at your highest Crisis Level",
-                "zh-Hant": "在最高危機等級凑齊主力四件套"
-              },
-              {
-                "ko": "4세트 효과가 장비 값의 대부분입니다.",
-                "en": "The four-piece bonus is most of what gear is worth.",
-                "zh-Hant": "四件效果就是裝備價值的大部分。"
-              }
-            ],
-            [
-              {
-                "ko": "4",
-                "en": "4",
-                "zh-Hant": "4"
-              },
-              {
-                "ko": "그 4피스 강화(장신구부터)",
-                "en": "Improve those four pieces, Accessory first",
-                "zh-Hant": "強化這四件（從飾品開始）"
-              },
-              {
-                "ko": "4피스 합계 200,000 오운스로 딜러 피해 23~27% 증가(시뮬레이터 계산).",
-                "en": "200,000 Ounce across four pieces lifts carry damage by 23-27% (simulator).",
-                "zh-Hant": "四件共 200,000 盎司，主力傷害提升 23～27%（模擬器計算）。"
-              }
-            ],
-            [
-              {
-                "ko": "5",
-                "en": "5",
-                "zh-Hant": "5"
-              },
-              {
-                "ko": "주력 책의 부가 효과 4줄 목표 정하고 굴리기",
-                "en": "Fix four Addendum lines on the carry's book and reroll",
-                "zh-Hant": "為主力的書設定四條附加詞條再洗"
-              },
-              {
-                "ko": "4줄 완성 시 딜러 피해 1.85~2.5배(계산).",
-                "en": "Four finished lines multiply carry damage 1.85-2.5x (calculation).",
-                "zh-Hant": "四條完成時主力傷害為 1.85～2.5 倍（計算）。"
-              }
-            ],
-            [
-              {
-                "ko": "6",
-                "en": "6",
-                "zh-Hant": "6"
-              },
-              {
-                "ko": "서포터 세트·촉매 정리",
-                "en": "Sort support sets and Catalysts",
-                "zh-Hant": "整理輔助套裝與觸媒"
-              },
-              {
-                "ko": "서포터 세트는 궁극 충전 효율 125% 조건을 맞춰야 켜집니다.",
-                "en": "Support sets need 125% Ultimate Charge Efficiency to switch on.",
-                "zh-Hant": "輔助套裝需達終極充能效率 125% 才會啟用。"
-              }
-            ],
-            [
-              {
-                "ko": "7",
-                "en": "7",
-                "zh-Hant": "7"
-              },
-              {
-                "ko": "에피파니 완성(Perfection)은 마지막",
-                "en": "Leave Epiphany Perfection for last",
-                "zh-Hant": "Epiphany 完成（Perfection）擺最後"
-              },
-              {
-                "ko": "계산상 4~7% 수준이라 마지막에 손대는 것이 맞습니다.",
-                "en": "Calculated at 4-7%, it belongs at the end.",
-                "zh-Hant": "計算約 4～7%，最後再碰即可。"
-              }
-            ]
-          ]
-        },
-        {
-          "type": "list",
-          "items": [
-            {
-              "ko": "뽑기 비용: 1회 160 리액터 결정. 천장은 한정 캐릭터 100회, 상설 공연·한정 모티브 80회, 초보자 공연 50회입니다. 한정 캐릭터의 누적 횟수는 다음 한정 캐릭터 공연으로 이월됩니다.",
-              "en": "Pull cost: 160 Reactor Crystals each. Pity sits at 100 for a limited character, 80 for standard banners and limited Motives, and 50 for the beginner banner. Limited-character progress carries over to the next limited banner.",
-              "zh-Hant": "抽取成本：一次 160 反應爐結晶。保底為限定角色 100 抽、常駐公演與限定 Motive 80 抽、新手公演 50 抽。限定角色的累積次數會繼承到下一個限定公演。"
-            },
-            {
-              "ko": "쿠폰 SILVERPALACE1214은 2026-12-22 00:59(KST)까지이고 리액터 결정 1,600(10회분)을 줍니다. 한정 캐릭터 천장 100회를 노린다면 남은 90회분을 따로 모아야 합니다.",
-              "en": "The SILVERPALACE1214 coupon runs to 2026-12-22 00:59 KST and gives 1,600 Reactor Crystals, ten pulls. Chasing a 100-pull limited pity leaves another 90 pulls to save.",
-              "zh-Hant": "兌換碼 SILVERPALACE1214 到 2026-12-22 00:59（KST），給 1,600 反應爐結晶（10 抽）。若要衝限定角色 100 抽保底，還得另外存 90 抽。"
-            },
-            {
-              "ko": "이미 강화한 에피파니 줄을 다른 줄로 덮으면 강화 단계가 사라집니다. 넣을 줄을 정한 뒤에 굴리세요.",
-              "en": "Overwriting an upgraded Epiphany line with another wipes its steps. Decide the lines before you reroll.",
-              "zh-Hant": "把已強化的 Epiphany 詞條覆蓋成別條，強化階級會消失。先決定要哪幾條再洗。"
-            },
-            {
-              "ko": "무과금은 '캐릭터 확정 → 모티브 레벨 → 임플리먼트 4세트 → 4피스 강화 → 책' 순서로 가고, 뽑기는 이 흐름을 막지 않을 때만 합니다.",
-              "en": "Free players follow character guarantee, then Motive level, then four-piece set, then piece upgrades, then the book, and pull only when it does not stall that flow.",
-              "zh-Hant": "無課依「角色保底 → Motive 等級 → 四件套 → 四件強化 → 書」推進，只有在不影響這條線時才抽。"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "mistakes",
-      "title": {
-        "ko": "자주 하는 실수 7가지",
-        "en": "Seven common mistakes",
-        "zh-Hant": "七個常見錯誤"
-      },
-      "blocks": [
-        {
-          "type": "list",
-          "items": [
-            {
-              "ko": "임플리먼트 2세트+2세트: 2세트 효과가 없어 아무 효과도 켜지지 않습니다.",
-              "en": "Mixing two and two Implements: there are no two-piece bonuses, so nothing switches on.",
-              "zh-Hant": "Implement 兩套各兩件：沒有兩件效果，等於什麼都沒開。"
-            },
-            {
-              "ko": "낮은 위기 등급에서 강화: 40·60·70에서 다시 맞춰야 하고 강화에 쓴 오운스는 돌아오지 않습니다.",
-              "en": "Upgrading gear from a low Crisis Level: you rebuild at 40, 60 and 70 and the Ounce is gone.",
-              "zh-Hant": "在低危機等級強化：到 40、60、70 要重刷，強化的盎司不會回來。"
-            },
-            {
-              "ko": "정체성이 다른 5성 모티브: 패시브가 꺼져 정체성 맞는 4성보다 약할 수 있습니다.",
-              "en": "An off-Identity 5-star Motive: the passive is off and it can lose to an on-Identity 4-star.",
-              "zh-Hant": "身分不符的 5 星 Motive：被動不啟用，可能不如身分相符的 4 星。"
-            },
-            {
-              "ko": "모티브 뽑기에 먼저 과금: 캐릭터 확정이 그만큼 멀어집니다.",
-              "en": "Pulling Motives before characters: the character guarantee moves further away.",
-              "zh-Hant": "先課 Motive 抽取：角色保底就更遠了。"
-            },
-            {
-              "ko": "주력이 아닌 캐릭터의 에피파니에 잉크 사용: 회수되지 않는 재화가 됩니다.",
-              "en": "Spending ink on a non-carry's Epiphany: that currency never comes back.",
-              "zh-Hant": "把墨水用在非主力的 Epiphany：資源收不回來。"
-            },
-            {
-              "ko": "빈 리액터: 교대할 때마다 촉매 버스트를 버리는 셈입니다. 네 명 모두 최소 1칸은 채우세요.",
-              "en": "Empty Reactors: every swap throws away a Catalyst burst. Give all four at least one slot.",
-              "zh-Hant": "反應爐留空：每次換人都浪費一次觸媒爆發，四人至少各放一格。"
-            },
-            {
-              "ko": "레벨 낮은 캐릭터에 높은 장비: 장착 자체가 안 됩니다. 캐릭터 레벨을 먼저 올리세요.",
-              "en": "High gear on a low character: it cannot be equipped. Raise the character first.",
-              "zh-Hant": "低等級角色配高等裝備：根本無法裝備，先把角色等級拉起來。"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "checklist",
-      "title": {
-        "ko": "세팅 점검 체크리스트",
-        "en": "Build check list",
-        "zh-Hant": "配裝檢查清單"
-      },
-      "blocks": [
-        {
-          "type": "list",
-          "items": [
-            {
-              "ko": "주력 1명 캐릭터 레벨 80 · 모티브 레벨 80",
-              "en": "One carry at character level 80 and Motive level 80",
-              "zh-Hant": "主力一人角色 80、Motive 80"
-            },
-            {
-              "ko": "정체성이 맞는 모티브인지, 공명 R단계가 올라가 있는지",
-              "en": "Motive matches the Identity and its Resonance ranks are raised",
-              "zh-Hant": "Motive 身分相符、共鳴階級已提升"
-            },
-            {
-              "ko": "임플리먼트 4세트가 역할 표와 맞는지, 2세트 섞임이 없는지",
-              "en": "The four-piece set matches the role table and nothing is split two and two",
-              "zh-Hant": "四件套與定位表相符，沒有兩件混搭"
-            },
-            {
-              "ko": "4피스 강화 5단계(장신구부터)",
-              "en": "Four pieces improved to step five, Accessory first",
-              "zh-Hant": "四件強化至第 5 階（從飾品開始）"
-            },
-            {
-              "ko": "에피파니 주능력치 2줄 + 부가 효과 4줄 목표",
-              "en": "Epiphany main stats plus a four-line Addendum target",
-              "zh-Hant": "Epiphany 主能力值加上四條附加詞條目標"
-            },
-            {
-              "ko": "서포터 세트의 궁극 충전 효율 125% 조건 충족",
-              "en": "Support sets meet the 125% Ultimate Charge Efficiency condition",
-              "zh-Hant": "輔助套裝達到終極充能效率 125% 條件"
-            },
-            {
-              "ko": "촉매 4명 최소 1칸, 같은 촉매 중복 없음",
-              "en": "Catalysts: at least one slot on all four, no duplicate Catalyst",
-              "zh-Hant": "觸媒：四人各至少一格，且不重複"
-            },
-            {
-              "ko": "파티 역할 딜러2·서포터1·생존1 (그로기 보스는 제압1)",
-              "en": "Team roles: two dealers, one support, one sustain (a breaker for stagger bosses)",
-              "zh-Hant": "隊伍定位：兩輸出、一輔助、一生存（失衡首領加一擊破）"
-            }
-          ]
-        },
-        {
-          "type": "note",
-          "text": {
-            "ko": "다음 위기 등급이 보인다면 그 전까지 강화를 멈추는 편이 낫습니다. 등급이 오르면 드롭 레벨이 올라가 같은 오운스로 더 높은 장비를 만들 수 있습니다.",
-            "en": "If the next Crisis Level is within reach, hold upgrades until then: a higher level raises drop level and turns the same Ounce into better gear.",
-            "zh-Hant": "若下一個危機等級已在眼前，先暫停強化。等級提升後掉落等級也提高，同樣的盎司能做出更好的裝備。"
-          }
-        }
-      ]
-    },
-    {
-      "id": "open-questions",
-      "title": {
-        "ko": "확인하지 못한 것",
-        "en": "What we could not confirm",
-        "zh-Hant": "尚未確認的事項"
-      },
-      "blocks": [
-        {
-          "type": "list",
-          "items": [
-            {
-              "ko": "캐릭터별 정체성과 전용 모티브 이름: 인게임 도감·모티브 화면이 확정값입니다. 이 글에는 정체성 6종의 규칙만 적었습니다.",
-              "en": "Each character's Identity and signature Motive name: the in-game archive and Motive screen are definitive; this guide only covers the six-Identity rule.",
-              "zh-Hant": "各角色的身分與專屬 Motive 名稱：以遊戲內圖鑑與 Motive 畫面為準，本文只寫六種身分的規則。"
-            },
-            {
-              "ko": "4세트 효과가 비어 있는 세트의 정확한 목록은 정리하지 못했습니다(세트 16종은 두 자료가 일치).",
-              "en": "We could not pin down which sets have an empty four-piece effect; two sources agree there are 16 sets.",
-              "zh-Hant": "哪些套裝的四件效果是空的，尚未整理出來（16 種套裝有兩份資料一致）。"
-            },
-            {
-              "ko": "임플리먼트 최고 레벨은 70으로 보이지만 일부 출시 전 자료는 80레벨 드롭을 언급합니다.",
-              "en": "The top Implement level looks like 70, though some pre-launch material mentions level-80 drops.",
-              "zh-Hant": "Implement 最高等級看來是 70，但部分上市前資料提到 80 級掉落。"
-            },
-            {
-              "ko": "촉매 총 개수는 자료에 따라 17~21종으로 갈립니다. 1.0 공식 총수는 공개되지 않았습니다.",
-              "en": "Catalyst totals range from 17 to 21 across sources; 1.0 has no official count.",
-              "zh-Hant": "觸媒總數依資料在 17～21 種之間，1.0 沒有官方總數。"
-            }
-          ]
-        },
-        {
-          "type": "note",
-          "text": {
-            "ko": "이 글은 2026-12-16 확인한 Prydwen·Game8·커뮤니티 빌드 자료와 1.0 인게임 정리를 대조해 썼습니다. 패치로 수치가 바뀌면 수정일과 함께 갱신합니다.",
-            "en": "This guide compares Prydwen, Game8 and community build material checked on 2026-12-16 with 1.0 in-game data. Values are revised with a new date when patches change them.",
-            "zh-Hant": "本文對照 2026-12-16 確認的 Prydwen、Game8、社群配裝資料與 1.0 遊戲內整理。數值若因改版變動，會連同修改日期一起更新。"
-          }
-        }
-      ]
+     "type": "note",
+     "text": {
+      "ko": "게이트 한 판은 활력 30이고 세트 두 종이 섞여 나옵니다. 원하는 세트가 나오는 게이트를 골라야 반쪽이 헛나오지 않습니다. 입장 화면의 활력 표시가 우선입니다(출시 전 자료에는 40으로 적힌 곳도 있습니다).",
+      "en": "A gate run costs 30 Stamina and drops two sets mixed, so pick the gate that carries the set you want. The Stamina shown on the entry screen wins; some pre-launch material lists 40.",
+      "zh-Hant": "每場關卡消耗 30 活力，會混著掉落兩種套裝，要挑有你要的套裝的關卡。入場畫面的活力顯示為準（上市前資料有寫 40 的）。"
+     }
     }
-  ],
-  "faq": [
+   ]
+  },
+  {
+   "id": "skill-priority",
+   "title": {
+    "ko": "캐릭터 20명 스킬 우선순위 — 1순위부터",
+    "en": "Skill priority for all 20 characters, first to last",
+    "zh-Hant": "20 名角色的技能優先度（從第一順位起）"
+   },
+   "blocks": [
     {
-      "q": {
-        "ko": "무기는 5성이 무조건 좋은가요?",
-        "en": "Is a 5-star weapon always better?",
-        "zh-Hant": "武器一定 5 星更好嗎？"
-      },
-      "a": {
-        "ko": "아닙니다. 모티브 패시브는 캐릭터 정체성과 맞아야 켜지므로, 정체성이 어긋난 5성은 정체성이 맞는 4성보다 약할 수 있습니다. 서포터·생존은 특히 패시브가 중요합니다.",
-        "en": "No. A Motive passive only switches on with a matching Identity, so an off-Identity 5-star can lose to an on-Identity 4-star, especially on supports and sustain.",
-        "zh-Hant": "不是。Motive 被動必須與角色身分相符才會啟用，身分不符的 5 星可能不如身分相符的 4 星，輔助與生存位尤其如此。"
-      }
+     "type": "p",
+     "text": {
+      "ko": "스킬 우선순위는 '한정된 육성 재화로 어느 스킬부터 올리나'의 순서입니다. 아래는 커뮤니티 빌드 가이드(2026-12-14)의 캐릭터별 순서를 1.0 로스터 표기로 옮긴 것입니다. 표에는 스킬 이름 대신 자리(스킬·필살기·일반 공격·기습기)로 적었으니, 어느 언어판이든 같은 자리의 스킬을 올리면 됩니다.",
+      "en": "Skill priority is the order in which you spend limited upgrade materials. The table below carries each character's order from a community build guide (2026-12-14), matched to the 1.0 roster. It names the slot rather than the skill, so on any locale you raise the skill in the same slot.",
+      "zh-Hant": "技能優先度是指有限養成資源該先投在哪個技能。下表把社群配裝指南（2026-12-14）的角色順序，對照 1.0 名單整理而成。表格以位置（技能、終結技、普通攻擊、戰術突襲）標示，任何語系升級同一位置的技能即可。"
+     }
     },
     {
-      "q": {
-        "ko": "임플리먼트 2세트만 두 개 맞추면 어떤가요?",
-        "en": "What if I wear two pieces from each of two sets?",
-        "zh-Hant": "只凑兩套各兩件可以嗎？"
+     "type": "table",
+     "head": [
+      {
+       "ko": "캐릭터",
+       "en": "Character",
+       "zh-Hant": "角色"
       },
-      "a": {
-        "ko": "효과가 없습니다. 이 게임의 임플리먼트에는 2세트 효과가 없어서 4칸을 같은 세트로 맞춰야 합니다. 못 맞추겠으면 4칸을 비워 두고 캐릭터 레벨·모티브에 먼저 투자하세요.",
-        "en": "Nothing happens. Implements have no two-piece bonuses, so all four slots must share a set. If you cannot complete one, leave the slots empty and invest in character level and Motive first.",
-        "zh-Hant": "沒有用。這裡的 Implement 沒有兩件效果，四格必須同套。凑不齊就先空著，把資源投在角色等級與 Motive。"
+      {
+       "ko": "역할 · 속성",
+       "en": "Role · Element",
+       "zh-Hant": "定位 · 屬性"
+      },
+      {
+       "ko": "우선순위 (1→4)",
+       "en": "Priority (1→4)",
+       "zh-Hant": "優先度（1→4）"
       }
+     ],
+     "rows": [
+      [
+       "Detective",
+       {
+        "ko": "탐정 · 중력 · 스킬 딜러",
+        "en": "Detective · Gravitas · Skill dealer",
+        "zh-Hant": "Detective · 重力 · 技能輸出"
+       },
+       {
+        "ko": "스킬 → 필살기 → 일반 공격 → 기습기",
+        "en": "Skill → Ultimate → Normal attack → Tactical assault",
+        "zh-Hant": "技能 → 終結技 → 普通攻擊 → 戰術突襲"
+       }
+      ],
+      [
+       "Cinderella",
+       {
+        "ko": "신데렐라 · 연소 · 스킬 딜러",
+        "en": "Cinderella · Ignis · Skill dealer",
+        "zh-Hant": "Cinderella · 燃燒 · 技能輸出"
+       },
+       {
+        "ko": "일반 공격 → 스킬 → 필살기 → 기습기",
+        "en": "Normal attack → Skill → Ultimate → Tactical assault",
+        "zh-Hant": "普通攻擊 → 技能 → 終結技 → 戰術突襲"
+       }
+      ],
+      [
+       "Cynthia II",
+       {
+        "ko": "신시아 2세 · 정화 · 전장 서포터",
+        "en": "Cynthia II · Alba · Field support",
+        "zh-Hant": "Cynthia II · 淨化 · 戰場輔助"
+       },
+       {
+        "ko": "스킬 → 필살기 → 일반 공격 → 기습기",
+        "en": "Skill → Ultimate → Normal attack → Tactical assault",
+        "zh-Hant": "技能 → 終結技 → 普通攻擊 → 戰術突襲"
+       }
+      ],
+      [
+       "Gratia",
+       {
+        "ko": "그라티아 · 응결 · 생존 힐러",
+        "en": "Gratia · Glacies · Sustain healer",
+        "zh-Hant": "Gratia · 凝結 · 生存治療"
+       },
+       {
+        "ko": "필살기 → 스킬 → 기습기 → 일반 공격",
+        "en": "Ultimate → Skill → Tactical assault → Normal attack",
+        "zh-Hant": "終結技 → 技能 → 戰術突襲 → 普通攻擊"
+       }
+      ],
+      [
+       "Rex",
+       {
+        "ko": "렉스 · 전격 · 공명 딜러",
+        "en": "Rex · Fulmen · Resonance dealer",
+        "zh-Hant": "Rex · 電擊 · 共鳴輸出"
+       },
+       {
+        "ko": "스킬 → 필살기 → 일반 공격 → 기습기",
+        "en": "Skill → Ultimate → Normal attack → Tactical assault",
+        "zh-Hant": "技能 → 終結技 → 普通攻擊 → 戰術突襲"
+       }
+      ],
+      [
+       "Tinsley",
+       {
+        "ko": "틴슬리 · 정화 · 공명 제압",
+        "en": "Tinsley · Alba · Resonance breaker",
+        "zh-Hant": "Tinsley · 淨化 · 共鳴擊破"
+       },
+       {
+        "ko": "스킬 → 필살기 → 일반 공격 → 기습기",
+        "en": "Skill → Ultimate → Normal attack → Tactical assault",
+        "zh-Hant": "技能 → 終結技 → 普通攻擊 → 戰術突襲"
+       }
+      ],
+      [
+       "Morgane",
+       {
+        "ko": "모르가네 · 부식 · 공명 서포터",
+        "en": "Morgane · Ferrugo · Resonance support",
+        "zh-Hant": "Morgane · 腐蝕 · 共鳴輔助"
+       },
+       {
+        "ko": "필살기 → 기습기 → 스킬 → 일반 공격",
+        "en": "Ultimate → Tactical assault → Skill → Normal attack",
+        "zh-Hant": "終結技 → 戰術突襲 → 技能 → 普通攻擊"
+       }
+      ],
+      [
+       "Alf",
+       {
+        "ko": "알프 · 연소 · 공명 딜러",
+        "en": "Alf · Ignis · Resonance dealer",
+        "zh-Hant": "Alf · 燃燒 · 共鳴輸出"
+       },
+       {
+        "ko": "필살기 → 일반 공격 → 기습기 → 스킬",
+        "en": "Ultimate → Normal attack → Tactical assault → Skill",
+        "zh-Hant": "終結技 → 普通攻擊 → 戰術突襲 → 技能"
+       }
+      ],
+      [
+       "Argos",
+       {
+        "ko": "아르고스 · 응결 · 전장 서포터",
+        "en": "Argos · Glacies · Field support",
+        "zh-Hant": "Argos · 凝結 · 戰場輔助"
+       },
+       {
+        "ko": "스킬 → 필살기 → 기습기 → 일반 공격",
+        "en": "Skill → Ultimate → Tactical assault → Normal attack",
+        "zh-Hant": "技能 → 終結技 → 戰術突襲 → 普通攻擊"
+       }
+      ],
+      [
+       "Bentham",
+       {
+        "ko": "벤담 · 응결 · 공명 딜러",
+        "en": "Bentham · Glacies · Resonance dealer",
+        "zh-Hant": "Bentham · 凝結 · 共鳴輸出"
+       },
+       {
+        "ko": "일반 공격 → 필살기 → 스킬 → 기습기",
+        "en": "Normal attack → Ultimate → Skill → Tactical assault",
+        "zh-Hant": "普通攻擊 → 終結技 → 技能 → 戰術突襲"
+       }
+      ],
+      [
+       "Firtho",
+       {
+        "ko": "퍼소 · 방사 · 생존 힐러",
+        "en": "Firtho · Radiatio · Sustain healer",
+        "zh-Hant": "Firtho · 放射 · 生存治療"
+       },
+       {
+        "ko": "필살기 → 스킬 → 기습기 → 일반 공격",
+        "en": "Ultimate → Skill → Tactical assault → Normal attack",
+        "zh-Hant": "終結技 → 技能 → 戰術突襲 → 普通攻擊"
+       }
+      ],
+      [
+       "Lorin",
+       {
+        "ko": "로른 · 전격 · 공명 제압",
+        "en": "Lorin · Fulmen · Resonance breaker",
+        "zh-Hant": "Lorin · 電擊 · 共鳴擊破"
+       },
+       {
+        "ko": "스킬 → 필살기 → 일반 공격 → 기습기",
+        "en": "Skill → Ultimate → Normal attack → Tactical assault",
+        "zh-Hant": "技能 → 終結技 → 普通攻擊 → 戰術突襲"
+       }
+      ],
+      [
+       "Grimm",
+       {
+        "ko": "그림 · 전격 · 전장 서포터",
+        "en": "Grimm · Fulmen · Field support",
+        "zh-Hant": "Grimm · 電擊 · 戰場輔助"
+       },
+       {
+        "ko": "스킬 → 일반 공격 → 필살기 → 기습기",
+        "en": "Skill → Normal attack → Ultimate → Tactical assault",
+        "zh-Hant": "技能 → 普通攻擊 → 終結技 → 戰術突襲"
+       }
+      ],
+      [
+       "Captain Kaboom",
+       {
+        "ko": "덜커덩 팀장 · 방사 · 스킬 제압",
+        "en": "Captain Kaboom · Radiatio · Skill breaker",
+        "zh-Hant": "Captain Kaboom · 放射 · 技能擊破"
+       },
+       {
+        "ko": "일반 공격 → 스킬 → 필살기 → 기습기",
+        "en": "Normal attack → Skill → Ultimate → Tactical assault",
+        "zh-Hant": "普通攻擊 → 技能 → 終結技 → 戰術突襲"
+       }
+      ],
+      [
+       "Skink",
+       {
+        "ko": "블루텅 · 방사 · 전장 서포터",
+        "en": "Skink · Radiatio · Field support",
+        "zh-Hant": "Skink · 放射 · 戰場輔助"
+       },
+       {
+        "ko": "스킬 → 필살기 → 기습기 → 일반 공격",
+        "en": "Skill → Ultimate → Tactical assault → Normal attack",
+        "zh-Hant": "技能 → 終結技 → 戰術突襲 → 普通攻擊"
+       }
+      ],
+      [
+       "Gucia",
+       {
+        "ko": "구시아 · 정화 · 공명 서포터",
+        "en": "Gucia · Alba · Resonance support",
+        "zh-Hant": "Gucia · 淨化 · 共鳴輔助"
+       },
+       {
+        "ko": "스킬 → 필살기 → 일반 공격 → 기습기",
+        "en": "Skill → Ultimate → Normal attack → Tactical assault",
+        "zh-Hant": "技能 → 終結技 → 普通攻擊 → 戰術突襲"
+       }
+      ],
+      [
+       "Cordelia",
+       {
+        "ko": "코델리아 · 연소 · 스킬 제압",
+        "en": "Cordelia · Ignis · Skill breaker",
+        "zh-Hant": "Cordelia · 燃燒 · 技能擊破"
+       },
+       {
+        "ko": "일반 공격 → 필살기 → 기습기 → 스킬",
+        "en": "Normal attack → Ultimate → Tactical assault → Skill",
+        "zh-Hant": "普通攻擊 → 終結技 → 戰術突襲 → 技能"
+       }
+      ],
+      [
+       "Feys",
+       {
+        "ko": "페시 · 중력 · 생존 힐러",
+        "en": "Feys · Gravitas · Sustain healer",
+        "zh-Hant": "Feys · 重力 · 生存治療"
+       },
+       {
+        "ko": "스킬 → 기습기 → 필살기 → 일반 공격",
+        "en": "Skill → Tactical assault → Ultimate → Normal attack",
+        "zh-Hant": "技能 → 戰術突襲 → 終結技 → 普通攻擊"
+       }
+      ],
+      [
+       "Susan",
+       {
+        "ko": "수잔 · 중력 · 전장 서포터",
+        "en": "Susan · Gravitas · Field support",
+        "zh-Hant": "Susan · 重力 · 戰場輔助"
+       },
+       {
+        "ko": "일반 공격 → 필살기 → 기습기 → 스킬",
+        "en": "Normal attack → Ultimate → Tactical assault → Skill",
+        "zh-Hant": "普通攻擊 → 終結技 → 戰術突襲 → 技能"
+       }
+      ]
+     ]
     },
     {
-      "q": {
-        "ko": "스킬은 뭐부터 올리나요?",
-        "en": "Which skill do I upgrade first?",
-        "zh-Hant": "技能先升哪個？"
-      },
-      "a": {
-        "ko": "캐릭터마다 다릅니다. 대부분 스킬→필살기→일반 공격→기습기 순이지만, 신데렐라·벤담은 일반 공격이, 그라티아·모르가네·알프는 필살기가 1순위입니다. 20명 순서는 위 표에 있습니다.",
-        "en": "It differs per character. Most go Skill, Ultimate, Normal attack, Tactical assault, but Cinderella and Bentham start with Normal attack and Gratia, Morgane and Alf with Ultimate. The table above lists all 20.",
-        "zh-Hant": "因角色而異。多數是技能→終結技→普通攻擊→戰術突襲，但 Cinderella、Bentham 先升普通攻擊，Gratia、Morgane、Alf 先升終結技。20 名角色的順序見上表。"
-      }
+     "type": "note",
+     "text": {
+      "ko": "붉은 장미(Red Rose)는 2027-01-04 공연 전이라 육성 데이터가 없어 표에서 뺐습니다. 공개된 정보로는 기습기로 꽃잎을 채워 파티 치명타 피해 버프를 거는 서포터입니다.",
+      "en": "Red Rose is left out because she arrives with the 2027-01-04 banner and has no build data yet; published information describes a support who fills petals with her Tactical Assault to buff the team's CRIT DMG.",
+      "zh-Hant": "Red Rose 要到 2027-01-04 公演才登場，尚無養成資料，因此未列入。已公開資訊描述她以戰術突襲累積花瓣，為全隊提供暴擊傷害增益。"
+     }
     },
     {
-      "q": {
-        "ko": "무과금으로 어디까지 할 수 있나요?",
-        "en": "How far can a free player get?",
-        "zh-Hant": "無課能玩到什麼程度？"
-      },
-      "a": {
-        "ko": "탐정·신시아 2세·코델리아로 기본 파티가 갖춰지고, 주력 한 명의 임플리먼트 4세트와 모티브 레벨만 맞추면 보스전이 돌아갑니다. 모티브 뽑기에 탄환을 먼저 쓰지 말고 캐릭터 확정에 모으세요.",
-        "en": "The Detective, Cynthia II and Cordelia form a working core, and one carry with a four-piece set and raised Motive carries boss fights. Do not spend shots on Motives first; save for a character guarantee.",
-        "zh-Hant": "用 Detective、Cynthia II、Cordelia 就能組成基本隊伍，主力一人凑齊四件套與 Motive 等級即可打首領。不要先抽 Motive，把彈藥留給角色保底。"
-      }
-    },
-    {
-      "q": {
-        "ko": "오운스는 어디에 먼저 쓰나요?",
-        "en": "Where should Ounce go first?",
-        "zh-Hant": "盎司先花在哪裡？"
-      },
-      "a": {
-        "ko": "캐릭터 레벨과 모티브 레벨 다음에 주력 임플리먼트 4피스 강화입니다. 4피스에 200,000 오운스가 들고, 에피파니 완성은 계산상 4~7%라 마지막입니다.",
-        "en": "After character and Motive levels, it goes into the carry's four Implement pieces: 200,000 Ounce, which lifts damage 23-27%. Epiphany Perfection is 4-7% and comes last.",
-        "zh-Hant": "角色與 Motive 等級之後，是主力四件 Implement 的強化。四件要 200,000 盎司，可提升 23～27% 傷害；Epiphany 完成約 4～7%，擺最後。"
-      }
+     "type": "note",
+     "text": {
+      "ko": "같은 캐릭터라도 파티에서 맡는 역할이 달라지면 순서가 바뀔 수 있습니다. 예를 들어 틴슬리를 메인 딜러로 쓰면 서브 딜러로 쓸 때보다 스킬 비중이 더 올라갑니다.",
+      "en": "The order can shift when a character takes a different role in the team: Tinsley as the main dealer leans harder on her Skill than when she is a sub-dealer.",
+      "zh-Hant": "同一角色在隊中定位不同，順序也可能改變。例如 Tinsley 當主輸出時，技能的比重會比當副輸出時更高。"
+     }
     }
-  ],
-  "sources": [
+   ]
+  },
+  {
+   "id": "teams",
+   "title": {
+    "ko": "무과금·과금 파티 조합 — 주력별 4인",
+    "en": "Free and paid teams: four slots around each carry",
+    "zh-Hant": "無課與付費隊伍：以主力為核心的四人組合"
+   },
+   "blocks": [
     {
-      "label": "Prydwen.gg Motives 가이드 — 등급·정체성 패시브",
-      "url": "https://www.prydwen.gg/silver-palace/guides/motives-guide",
-      "verified_at": "2026-12-16"
+     "type": "p",
+     "text": {
+      "ko": "파티는 4명이고 한 번에 한 명만 조작합니다. 기본형은 딜러 둘·서포터 하나·생존 하나이고, 그로기를 만들어야 하는 보스에서는 딜러 한 자리를 제압으로 바꿉니다. 아래 표는 주력 딜러별로 '최적 4인'과 '무료·4성으로 맞춘 4인'을 나란히 둔 것입니다.",
+      "en": "A team is four characters and you control one at a time. The default shape is two dealers, one support and one sustain; against bosses that need stagger, swap one dealer for a breaker. The table pairs each carry's best four with a four built from free and 4-star characters.",
+      "zh-Hant": "隊伍四人，一次操作一人。基本型是兩輸出、一輔助、一生存；需要製造失衡的首領，就把一個輸出換成擊破。下表為各主力輸出並列「最佳四人」與「免費、4 星四人」。"
+     }
     },
     {
-      "label": "Game8 모티브 획득·천장 (5성 80회, 4성 10회)",
-      "url": "https://game8.co/games/Silver-Palace/archives/651005",
-      "verified_at": "2026-12-16"
+     "type": "table",
+     "head": [
+      {
+       "ko": "주력",
+       "en": "Carry",
+       "zh-Hant": "主力"
+      },
+      {
+       "ko": "최적 4인",
+       "en": "Best four",
+       "zh-Hant": "最佳四人"
+      },
+      {
+       "ko": "무과금·4성 4인",
+       "en": "Free and 4-star four",
+       "zh-Hant": "無課、4 星四人"
+      }
+     ],
+     "rows": [
+      [
+       "Detective",
+       {
+        "ko": "탐정 · 틴슬리 · 수잔 · 그라티아",
+        "en": "Detective, Tinsley, Susan, Gratia",
+        "zh-Hant": "Detective、Tinsley、Susan、Gratia"
+       },
+       {
+        "ko": "탐정 · 덜커덩 팀장 · 수잔 · 퍼소",
+        "en": "Detective, Captain Kaboom, Susan, Firtho",
+        "zh-Hant": "Detective、Captain Kaboom、Susan、Firtho"
+       }
+      ],
+      [
+       "Cinderella",
+       {
+        "ko": "신데렐라 · 틴슬리 · 신시아 2세 · 그라티아",
+        "en": "Cinderella, Tinsley, Cynthia II, Gratia",
+        "zh-Hant": "Cinderella、Tinsley、Cynthia II、Gratia"
+       },
+       {
+        "ko": "신데렐라 · 코델리아 · 신시아 2세 · 퍼소",
+        "en": "Cinderella, Cordelia, Cynthia II, Firtho",
+        "zh-Hant": "Cinderella、Cordelia、Cynthia II、Firtho"
+       }
+      ],
+      [
+       "Rex",
+       {
+        "ko": "렉스 · 그림 · 틴슬리 · 그라티아",
+        "en": "Rex, Grimm, Tinsley, Gratia",
+        "zh-Hant": "Rex、Grimm、Tinsley、Gratia"
+       },
+       {
+        "ko": "렉스 · 로른 · 그림 · 퍼소",
+        "en": "Rex, Lorin, Grimm, Firtho",
+        "zh-Hant": "Rex、Lorin、Grimm、Firtho"
+       }
+      ],
+      [
+       "Bentham",
+       {
+        "ko": "벤담 · 틴슬리 · 아르고스 · 그라티아",
+        "en": "Bentham, Tinsley, Argos, Gratia",
+        "zh-Hant": "Bentham、Tinsley、Argos、Gratia"
+       },
+       {
+        "ko": "벤담 · 덜커덩 팀장 · 아르고스 · 퍼소",
+        "en": "Bentham, Captain Kaboom, Argos, Firtho",
+        "zh-Hant": "Bentham、Captain Kaboom、Argos、Firtho"
+       }
+      ],
+      [
+       "Alf",
+       {
+        "ko": "알프 · 틴슬리 · 모르가네 · 그라티아",
+        "en": "Alf, Tinsley, Morgane, Gratia",
+        "zh-Hant": "Alf、Tinsley、Morgane、Gratia"
+       },
+       {
+        "ko": "알프 · 덜커덩 팀장 · 신시아 2세 · 퍼소",
+        "en": "Alf, Captain Kaboom, Cynthia II, Firtho",
+        "zh-Hant": "Alf、Captain Kaboom、Cynthia II、Firtho"
+       }
+      ]
+     ]
     },
     {
-      "label": "Prydwen.gg Implements 가이드 (2026-12-08) — 슬롯별 주능력치·강화",
-      "url": "https://www.prydwen.gg/silver-palace/guides/implements-guide",
-      "verified_at": "2026-12-16"
+     "type": "list",
+     "items": [
+      {
+       "ko": "무료로 확보되는 캐릭터는 여섯입니다. 탐정(기본 지급 5성)·신시아 2세(14일 추론 출석 3일차 5성)·벤담(출석 2일차 4성)·코델리아(글로벌 사전예약 4성)·로른(1막 1절)·퍼소(2막 3절). 무료 캐릭터만으로 역할이 맞는 4인 파티가 만들어지므로, 한정 캐릭터를 확정으로 노리지 않는다면 리세마라를 다시 할 이유가 크지 않습니다.",
+       "en": "Six characters are free: the Detective (starting 5-star), Cynthia II (5-star on login day 3), Bentham (4-star on login day 2), Cordelia (pre-registration 4-star), Lorin (Act I, Scene I) and Firtho (Act II, Scene III). They already form a role-matched four, so unless you want a limited character guaranteed there is little reason to reroll.",
+       "zh-Hant": "可免費取得的有六名：偵探（開局 5 星）、Cynthia II（登入第 3 天 5 星）、Bentham（登入第 2 天 4 星）、Cordelia（預約 4 星）、Lorin（第一章第一節）、Firtho（第二章第三節）。僅靠免費角色即可排出職責齊全的四人隊，若不是一定要限定角色，重刷意義不大。"
+      },
+      {
+       "ko": "서포터는 속성이 아니라 '무엇을 올려 주는지'로 고릅니다. 수잔은 몰이와 중력 피해, 그림은 심층 폭로로 전격 내성 감소, 신시아 2세는 퇴장 후에도 남는 표식, 아르고스는 응결 피해 증폭, 모르가네는 팀 공명 치명타 확률, 구시아는 정화 내성 감소입니다.",
+       "en": "Pick supports by what they add, not by element: Susan groups enemies and raises Gravitas damage, Grimm cuts Fulmen resistance with Deep Exposure, Cynthia II leaves a mark after she leaves the field, Argos amplifies Glacies damage, Morgane raises the team's Resonance CRIT Rate, and Gucia cuts Alba resistance.",
+       "zh-Hant": "選輔助看的是「提供什麼」，不是屬性：Susan 聚怪並提升重力傷害，Grimm 以深層揭露降低電擊抗性，Cynthia II 離場後仍留下標記，Argos 放大凝結傷害，Morgane 提升全隊共鳴暴擊率，Gucia 降低淨化抗性。"
+      },
+      {
+       "ko": "같은 팀 버프는 두 번 겹치지 않는 것으로 계산됩니다. 팀원끼리 같은 세트를 겹쳐 입히기보다 서로 다른 버프 세트를 나눠 입히세요.",
+       "en": "Identical team buffs are treated as not stacking, so spread different buff sets across the team instead of wearing the same one twice.",
+       "zh-Hant": "相同的團隊增益不疊加，與其讓隊友穿同一套，不如分穿不同的增益套裝。"
+      },
+      {
+       "ko": "보스의 약점 속성을 맞추는 것은 역할을 갖춘 다음 문제입니다. 먼저 딜러·서포터·생존(필요하면 제압)을 채우고, 그 다음에 속성을 바꾸세요.",
+       "en": "Matching the boss's weak element comes after roles. Fill dealer, support and sustain (plus a breaker when needed) first, then adjust elements.",
+       "zh-Hant": "對上首領弱點屬性是補齊定位之後的事。先湊好輸出、輔助、生存（必要時擊破），再調整屬性。"
+      }
+     ]
     },
     {
-      "label": "Game8 전체 임플리먼트 목록 (2026-12-15 갱신) — 세트 효과·게이트",
-      "url": "https://game8.co/games/Silver-Palace/archives/651064",
-      "verified_at": "2026-12-16"
-    },
-    {
-      "label": "Prydwen.gg 캐릭터 성장 가이드 — 레벨·메서드·장비",
-      "url": "https://www.prydwen.gg/silver-palace/guides/character-progression-guide",
-      "verified_at": "2026-12-16"
-    },
-    {
-      "label": "Silver Palace Tools 캐릭터 빌드 가이드 (2026-12-14) — 스킬 우선순위·추천 파티",
-      "url": "https://silverpalacetools.com/ko/characters",
-      "verified_at": "2026-12-16"
-    },
-    {
-      "label": "Prydwen.gg 팀 편성 가이드",
-      "url": "https://www.prydwen.gg/silver-palace/guides/team-building-guide",
-      "verified_at": "2026-12-16"
-    },
-    {
-      "label": "Game8 최고 조합 가이드 (2026-12-14)",
-      "url": "https://game8.co/games/Silver-Palace/archives/649902",
-      "verified_at": "2026-12-16"
-    },
-    {
-      "label": "Prydwen.gg 뽑기 가이드 (2026-12-14 갱신)",
-      "url": "https://www.prydwen.gg/silver-palace/guides/gacha-guide",
-      "verified_at": "2026-12-16"
-    },
-    {
-      "label": "실버 팰리스 공식 사이트 (한국어)",
-      "url": "https://silverpalace.elementagames.com/ko-kr/",
-      "verified_at": "2026-12-16"
+     "type": "note",
+     "text": {
+      "ko": "추천 조합은 커뮤니티 빌드 가이드의 표를 1.0 로스터 이름으로 맞춘 것입니다. 보유 캐릭터가 다르면 역할만 맞춰 교체하세요. 신데렐라 보스는 연소 40% 내성이라 신데렐라 본인을 주력으로 데려가면 딜이 60%만 들어갑니다.",
+      "en": "The line-ups adapt a community build guide to the 1.0 roster names. If you own different characters, swap by role. Cinderella's own boss has 40% Ignis resistance, so taking Cinderella as the carry there lands only 60% of her damage.",
+      "zh-Hant": "推薦組合是把社群配裝指南對照 1.0 名單名稱整理而成。持有角色不同時，按定位替換即可。Cinderella 首領有 40% 燃燒抗性，讓 Cinderella 本人上場當主力只吃得到 60% 傷害。"
+     }
     }
-  ]
+   ]
+  },
+  {
+   "id": "investment",
+   "title": {
+    "ko": "무과금·과금 투자 순서 — 오운스가 먼저 바닥납니다",
+    "en": "Investment order: Ounce runs out first",
+    "zh-Hant": "投資順序：盎司會先見底"
+   },
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      {
+       "ko": "순서",
+       "en": "Order",
+       "zh-Hant": "順序"
+      },
+      {
+       "ko": "할 일",
+       "en": "What to do",
+       "zh-Hant": "要做的事"
+      },
+      {
+       "ko": "이유",
+       "en": "Why",
+       "zh-Hant": "理由"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "ko": "1",
+        "en": "1",
+        "zh-Hant": "1"
+       },
+       {
+        "ko": "주력 한 명 캐릭터 레벨 80",
+        "en": "Take one carry to character level 80",
+        "zh-Hant": "主力一人角色等級 80"
+       },
+       {
+        "ko": "장비 레벨보다 캐릭터 레벨이 낮으면 장착 자체가 안 됩니다.",
+        "en": "A character below the gear's level cannot equip it at all.",
+        "zh-Hant": "角色等級低於裝備就無法裝備。"
+       }
+      ],
+      [
+       {
+        "ko": "2",
+        "en": "2",
+        "zh-Hant": "2"
+       },
+       {
+        "ko": "정체성 맞는 모티브 레벨 올리기(4성이어도)",
+        "en": "Raise an on-Identity Motive, even a 4-star",
+        "zh-Hant": "提升身分相符的 Motive（4 星也可）"
+       },
+       {
+        "ko": "한 칸짜리 투자 중 단일 효율이 가장 좋습니다.",
+        "en": "It is the most efficient single-slot investment.",
+        "zh-Hant": "單一格投資中效率最高。"
+       }
+      ],
+      [
+       {
+        "ko": "3",
+        "en": "3",
+        "zh-Hant": "3"
+       },
+       {
+        "ko": "주력 임플리먼트 4세트를 최고 위기 등급에서 맞추기",
+        "en": "Build the carry's four-piece set at your highest Crisis Level",
+        "zh-Hant": "在最高危機等級凑齊主力四件套"
+       },
+       {
+        "ko": "4세트 효과가 장비 값의 대부분입니다.",
+        "en": "The four-piece bonus is most of what gear is worth.",
+        "zh-Hant": "四件效果就是裝備價值的大部分。"
+       }
+      ],
+      [
+       {
+        "ko": "4",
+        "en": "4",
+        "zh-Hant": "4"
+       },
+       {
+        "ko": "그 4피스 강화(장신구부터)",
+        "en": "Improve those four pieces, Accessory first",
+        "zh-Hant": "強化這四件（從飾品開始）"
+       },
+       {
+        "ko": "4피스 합계 200,000 오운스로 딜러 피해 23~27% 증가(시뮬레이터 계산).",
+        "en": "200,000 Ounce across four pieces lifts carry damage by 23-27% (simulator).",
+        "zh-Hant": "四件共 200,000 盎司，主力傷害提升 23～27%（模擬器計算）。"
+       }
+      ],
+      [
+       {
+        "ko": "5",
+        "en": "5",
+        "zh-Hant": "5"
+       },
+       {
+        "ko": "주력 책의 부가 효과 4줄 목표 정하고 굴리기",
+        "en": "Fix four Addendum lines on the carry's book and reroll",
+        "zh-Hant": "為主力的書設定四條附加詞條再洗"
+       },
+       {
+        "ko": "4줄 완성 시 딜러 피해 1.85~2.5배(계산).",
+        "en": "Four finished lines multiply carry damage 1.85-2.5x (calculation).",
+        "zh-Hant": "四條完成時主力傷害為 1.85～2.5 倍（計算）。"
+       }
+      ],
+      [
+       {
+        "ko": "6",
+        "en": "6",
+        "zh-Hant": "6"
+       },
+       {
+        "ko": "서포터 세트·촉매 정리",
+        "en": "Sort support sets and Catalysts",
+        "zh-Hant": "整理輔助套裝與觸媒"
+       },
+       {
+        "ko": "서포터 세트는 궁극 충전 효율 125% 조건을 맞춰야 켜집니다.",
+        "en": "Support sets need 125% Ultimate Charge Efficiency to switch on.",
+        "zh-Hant": "輔助套裝需達終極充能效率 125% 才會啟用。"
+       }
+      ],
+      [
+       {
+        "ko": "7",
+        "en": "7",
+        "zh-Hant": "7"
+       },
+       {
+        "ko": "에피파니 완성(Perfection)은 마지막",
+        "en": "Leave Epiphany Perfection for last",
+        "zh-Hant": "Epiphany 完成（Perfection）擺最後"
+       },
+       {
+        "ko": "계산상 4~7% 수준이라 마지막에 손대는 것이 맞습니다.",
+        "en": "Calculated at 4-7%, it belongs at the end.",
+        "zh-Hant": "計算約 4～7%，最後再碰即可。"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "ko": "뽑기 비용: 1회 160 리액터 결정. 천장은 한정 캐릭터 100회, 상설 공연·한정 모티브 80회, 초보자 공연 50회입니다. 한정 캐릭터의 누적 횟수는 다음 한정 캐릭터 공연으로 이월됩니다.",
+       "en": "Pull cost: 160 Reactor Crystals each. Pity sits at 100 for a limited character, 80 for standard banners and limited Motives, and 50 for the beginner banner. Limited-character progress carries over to the next limited banner.",
+       "zh-Hant": "抽取成本：一次 160 反應爐結晶。保底為限定角色 100 抽、常駐公演與限定 Motive 80 抽、新手公演 50 抽。限定角色的累積次數會繼承到下一個限定公演。"
+      },
+      {
+       "ko": "쿠폰 SILVERPALACE1214은 2026-12-22 00:59(KST)까지이고 리액터 결정 1,600(10회분)을 줍니다. 한정 캐릭터 천장 100회를 노린다면 남은 90회분을 따로 모아야 합니다.",
+       "en": "The SILVERPALACE1214 coupon runs to 2026-12-22 00:59 KST and gives 1,600 Reactor Crystals, ten pulls. Chasing a 100-pull limited pity leaves another 90 pulls to save.",
+       "zh-Hant": "兌換碼 SILVERPALACE1214 到 2026-12-22 00:59（KST），給 1,600 反應爐結晶（10 抽）。若要衝限定角色 100 抽保底，還得另外存 90 抽。"
+      },
+      {
+       "ko": "이미 강화한 에피파니 줄을 다른 줄로 덮으면 강화 단계가 사라집니다. 넣을 줄을 정한 뒤에 굴리세요.",
+       "en": "Overwriting an upgraded Epiphany line with another wipes its steps. Decide the lines before you reroll.",
+       "zh-Hant": "把已強化的 Epiphany 詞條覆蓋成別條，強化階級會消失。先決定要哪幾條再洗。"
+      },
+      {
+       "ko": "무과금은 '캐릭터 확정 → 모티브 레벨 → 임플리먼트 4세트 → 4피스 강화 → 책' 순서로 가고, 뽑기는 이 흐름을 막지 않을 때만 합니다.",
+       "en": "Free players follow character guarantee, then Motive level, then four-piece set, then piece upgrades, then the book, and pull only when it does not stall that flow.",
+       "zh-Hant": "無課依「角色保底 → Motive 等級 → 四件套 → 四件強化 → 書」推進，只有在不影響這條線時才抽。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mistakes",
+   "title": {
+    "ko": "자주 하는 실수 7가지",
+    "en": "Seven common mistakes",
+    "zh-Hant": "七個常見錯誤"
+   },
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      {
+       "ko": "임플리먼트 2세트+2세트: 2세트 효과가 없어 아무 효과도 켜지지 않습니다.",
+       "en": "Mixing two and two Implements: there are no two-piece bonuses, so nothing switches on.",
+       "zh-Hant": "Implement 兩套各兩件：沒有兩件效果，等於什麼都沒開。"
+      },
+      {
+       "ko": "낮은 위기 등급에서 강화: 40·60·70에서 다시 맞춰야 하고 강화에 쓴 오운스는 돌아오지 않습니다.",
+       "en": "Upgrading gear from a low Crisis Level: you rebuild at 40, 60 and 70 and the Ounce is gone.",
+       "zh-Hant": "在低危機等級強化：到 40、60、70 要重刷，強化的盎司不會回來。"
+      },
+      {
+       "ko": "정체성이 다른 5성 모티브: 패시브가 꺼져 정체성 맞는 4성보다 약할 수 있습니다.",
+       "en": "An off-Identity 5-star Motive: the passive is off and it can lose to an on-Identity 4-star.",
+       "zh-Hant": "身分不符的 5 星 Motive：被動不啟用，可能不如身分相符的 4 星。"
+      },
+      {
+       "ko": "모티브 뽑기에 먼저 과금: 캐릭터 확정이 그만큼 멀어집니다.",
+       "en": "Pulling Motives before characters: the character guarantee moves further away.",
+       "zh-Hant": "先課 Motive 抽取：角色保底就更遠了。"
+      },
+      {
+       "ko": "주력이 아닌 캐릭터의 에피파니에 잉크 사용: 회수되지 않는 재화가 됩니다.",
+       "en": "Spending ink on a non-carry's Epiphany: that currency never comes back.",
+       "zh-Hant": "把墨水用在非主力的 Epiphany：資源收不回來。"
+      },
+      {
+       "ko": "빈 리액터: 교대할 때마다 촉매 버스트를 버리는 셈입니다. 네 명 모두 최소 1칸은 채우세요.",
+       "en": "Empty Reactors: every swap throws away a Catalyst burst. Give all four at least one slot.",
+       "zh-Hant": "反應爐留空：每次換人都浪費一次觸媒爆發，四人至少各放一格。"
+      },
+      {
+       "ko": "레벨 낮은 캐릭터에 높은 장비: 장착 자체가 안 됩니다. 캐릭터 레벨을 먼저 올리세요.",
+       "en": "High gear on a low character: it cannot be equipped. Raise the character first.",
+       "zh-Hant": "低等級角色配高等裝備：根本無法裝備，先把角色等級拉起來。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "checklist",
+   "title": {
+    "ko": "세팅 점검 체크리스트",
+    "en": "Build check list",
+    "zh-Hant": "配裝檢查清單"
+   },
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      {
+       "ko": "주력 1명 캐릭터 레벨 80 · 모티브 레벨 80",
+       "en": "One carry at character level 80 and Motive level 80",
+       "zh-Hant": "主力一人角色 80、Motive 80"
+      },
+      {
+       "ko": "정체성이 맞는 모티브인지, 공명 R단계가 올라가 있는지",
+       "en": "Motive matches the Identity and its Resonance ranks are raised",
+       "zh-Hant": "Motive 身分相符、共鳴階級已提升"
+      },
+      {
+       "ko": "임플리먼트 4세트가 역할 표와 맞는지, 2세트 섞임이 없는지",
+       "en": "The four-piece set matches the role table and nothing is split two and two",
+       "zh-Hant": "四件套與定位表相符，沒有兩件混搭"
+      },
+      {
+       "ko": "4피스 강화 5단계(장신구부터)",
+       "en": "Four pieces improved to step five, Accessory first",
+       "zh-Hant": "四件強化至第 5 階（從飾品開始）"
+      },
+      {
+       "ko": "에피파니 주능력치 2줄 + 부가 효과 4줄 목표",
+       "en": "Epiphany main stats plus a four-line Addendum target",
+       "zh-Hant": "Epiphany 主能力值加上四條附加詞條目標"
+      },
+      {
+       "ko": "서포터 세트의 궁극 충전 효율 125% 조건 충족",
+       "en": "Support sets meet the 125% Ultimate Charge Efficiency condition",
+       "zh-Hant": "輔助套裝達到終極充能效率 125% 條件"
+      },
+      {
+       "ko": "촉매 4명 최소 1칸, 같은 촉매 중복 없음",
+       "en": "Catalysts: at least one slot on all four, no duplicate Catalyst",
+       "zh-Hant": "觸媒：四人各至少一格，且不重複"
+      },
+      {
+       "ko": "파티 역할 딜러2·서포터1·생존1 (그로기 보스는 제압1)",
+       "en": "Team roles: two dealers, one support, one sustain (a breaker for stagger bosses)",
+       "zh-Hant": "隊伍定位：兩輸出、一輔助、一生存（失衡首領加一擊破）"
+      }
+     ]
+    },
+    {
+     "type": "note",
+     "text": {
+      "ko": "다음 위기 등급이 보인다면 그 전까지 강화를 멈추는 편이 낫습니다. 등급이 오르면 드롭 레벨이 올라가 같은 오운스로 더 높은 장비를 만들 수 있습니다.",
+      "en": "If the next Crisis Level is within reach, hold upgrades until then: a higher level raises drop level and turns the same Ounce into better gear.",
+      "zh-Hant": "若下一個危機等級已在眼前，先暫停強化。等級提升後掉落等級也提高，同樣的盎司能做出更好的裝備。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "open-questions",
+   "title": {
+    "ko": "확인하지 못한 것",
+    "en": "What we could not confirm",
+    "zh-Hant": "尚未確認的事項"
+   },
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      {
+       "ko": "캐릭터별 정체성과 전용 모티브 이름: 인게임 도감·모티브 화면이 확정값입니다. 이 글에는 정체성 6종의 규칙만 적었습니다.",
+       "en": "Each character's Identity and signature Motive name: the in-game archive and Motive screen are definitive; this guide only covers the six-Identity rule.",
+       "zh-Hant": "各角色的身分與專屬 Motive 名稱：以遊戲內圖鑑與 Motive 畫面為準，本文只寫六種身分的規則。"
+      },
+      {
+       "ko": "4세트 효과가 비어 있는 세트의 정확한 목록은 정리하지 못했습니다(세트 16종은 두 자료가 일치).",
+       "en": "We could not pin down which sets have an empty four-piece effect; two sources agree there are 16 sets.",
+       "zh-Hant": "哪些套裝的四件效果是空的，尚未整理出來（16 種套裝有兩份資料一致）。"
+      },
+      {
+       "ko": "임플리먼트 최고 레벨은 70으로 보이지만 일부 출시 전 자료는 80레벨 드롭을 언급합니다.",
+       "en": "The top Implement level looks like 70, though some pre-launch material mentions level-80 drops.",
+       "zh-Hant": "Implement 最高等級看來是 70，但部分上市前資料提到 80 級掉落。"
+      },
+      {
+       "ko": "촉매 총 개수는 자료에 따라 17~21종으로 갈립니다. 1.0 공식 총수는 공개되지 않았습니다.",
+       "en": "Catalyst totals range from 17 to 21 across sources; 1.0 has no official count.",
+       "zh-Hant": "觸媒總數依資料在 17～21 種之間，1.0 沒有官方總數。"
+      }
+     ]
+    },
+    {
+     "type": "note",
+     "text": {
+      "ko": "이 글은 2026-12-16 확인한 Prydwen·Game8·커뮤니티 빌드 자료와 1.0 인게임 정리를 대조해 썼습니다. 패치로 수치가 바뀌면 수정일과 함께 갱신합니다.",
+      "en": "This guide compares Prydwen, Game8 and community build material checked on 2026-12-16 with 1.0 in-game data. Values are revised with a new date when patches change them.",
+      "zh-Hant": "本文對照 2026-12-16 確認的 Prydwen、Game8、社群配裝資料與 1.0 遊戲內整理。數值若因改版變動，會連同修改日期一起更新。"
+     }
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": {
+    "ko": "무기는 5성이 무조건 좋은가요?",
+    "en": "Is a 5-star weapon always better?",
+    "zh-Hant": "武器一定 5 星更好嗎？"
+   },
+   "a": {
+    "ko": "아닙니다. 모티브 패시브는 캐릭터 정체성과 맞아야 켜지므로, 정체성이 어긋난 5성은 정체성이 맞는 4성보다 약할 수 있습니다. 서포터·생존은 특히 패시브가 중요합니다.",
+    "en": "No. A Motive passive only switches on with a matching Identity, so an off-Identity 5-star can lose to an on-Identity 4-star, especially on supports and sustain.",
+    "zh-Hant": "不是。Motive 被動必須與角色身分相符才會啟用，身分不符的 5 星可能不如身分相符的 4 星，輔助與生存位尤其如此。"
+   }
+  },
+  {
+   "q": {
+    "ko": "임플리먼트 2세트만 두 개 맞추면 어떤가요?",
+    "en": "What if I wear two pieces from each of two sets?",
+    "zh-Hant": "只凑兩套各兩件可以嗎？"
+   },
+   "a": {
+    "ko": "효과가 없습니다. 이 게임의 임플리먼트에는 2세트 효과가 없어서 4칸을 같은 세트로 맞춰야 합니다. 못 맞추겠으면 4칸을 비워 두고 캐릭터 레벨·모티브에 먼저 투자하세요.",
+    "en": "Nothing happens. Implements have no two-piece bonuses, so all four slots must share a set. If you cannot complete one, leave the slots empty and invest in character level and Motive first.",
+    "zh-Hant": "沒有用。這裡的 Implement 沒有兩件效果，四格必須同套。凑不齊就先空著，把資源投在角色等級與 Motive。"
+   }
+  },
+  {
+   "q": {
+    "ko": "스킬은 뭐부터 올리나요?",
+    "en": "Which skill do I upgrade first?",
+    "zh-Hant": "技能先升哪個？"
+   },
+   "a": {
+    "ko": "캐릭터마다 다릅니다. 대부분 스킬→필살기→일반 공격→기습기 순이지만, 신데렐라·벤담은 일반 공격이, 그라티아·모르가네·알프는 필살기가 1순위입니다. 20명 순서는 위 표에 있습니다.",
+    "en": "It differs per character. Most go Skill, Ultimate, Normal attack, Tactical assault, but Cinderella and Bentham start with Normal attack and Gratia, Morgane and Alf with Ultimate. The table above lists all 20.",
+    "zh-Hant": "因角色而異。多數是技能→終結技→普通攻擊→戰術突襲，但 Cinderella、Bentham 先升普通攻擊，Gratia、Morgane、Alf 先升終結技。20 名角色的順序見上表。"
+   }
+  },
+  {
+   "q": {
+    "ko": "무과금으로 어디까지 할 수 있나요?",
+    "en": "How far can a free player get?",
+    "zh-Hant": "無課能玩到什麼程度？"
+   },
+   "a": {
+    "ko": "탐정·신시아 2세·코델리아로 기본 파티가 갖춰지고, 주력 한 명의 임플리먼트 4세트와 모티브 레벨만 맞추면 보스전이 돌아갑니다. 모티브 뽑기에 탄환을 먼저 쓰지 말고 캐릭터 확정에 모으세요.",
+    "en": "The Detective, Cynthia II and Cordelia form a working core, and one carry with a four-piece set and raised Motive carries boss fights. Do not spend shots on Motives first; save for a character guarantee.",
+    "zh-Hant": "用 Detective、Cynthia II、Cordelia 就能組成基本隊伍，主力一人凑齊四件套與 Motive 等級即可打首領。不要先抽 Motive，把彈藥留給角色保底。"
+   }
+  },
+  {
+   "q": {
+    "ko": "오운스는 어디에 먼저 쓰나요?",
+    "en": "Where should Ounce go first?",
+    "zh-Hant": "盎司先花在哪裡？"
+   },
+   "a": {
+    "ko": "캐릭터 레벨과 모티브 레벨 다음에 주력 임플리먼트 4피스 강화입니다. 4피스에 200,000 오운스가 들고, 에피파니 완성은 계산상 4~7%라 마지막입니다.",
+    "en": "After character and Motive levels, it goes into the carry's four Implement pieces: 200,000 Ounce, which lifts damage 23-27%. Epiphany Perfection is 4-7% and comes last.",
+    "zh-Hant": "角色與 Motive 等級之後，是主力四件 Implement 的強化。四件要 200,000 盎司，可提升 23～27% 傷害；Epiphany 完成約 4～7%，擺最後。"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "label": "Prydwen.gg Motives 가이드 — 등급·정체성 패시브",
+   "url": "https://www.prydwen.gg/silver-palace/guides/motives-guide",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Game8 모티브 획득·천장 (5성 80회, 4성 10회)",
+   "url": "https://game8.co/games/Silver-Palace/archives/651005",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Prydwen.gg Implements 가이드 (2026-12-08) — 슬롯별 주능력치·강화",
+   "url": "https://www.prydwen.gg/silver-palace/guides/implements-guide",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Game8 전체 임플리먼트 목록 (2026-12-15 갱신) — 세트 효과·게이트",
+   "url": "https://game8.co/games/Silver-Palace/archives/651064",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Prydwen.gg 캐릭터 성장 가이드 — 레벨·메서드·장비",
+   "url": "https://www.prydwen.gg/silver-palace/guides/character-progression-guide",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Silver Palace Tools 캐릭터 빌드 가이드 (2026-12-14) — 스킬 우선순위·추천 파티",
+   "url": "https://silverpalacetools.com/ko/characters",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Prydwen.gg 팀 편성 가이드",
+   "url": "https://www.prydwen.gg/silver-palace/guides/team-building-guide",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Game8 최고 조합 가이드 (2026-12-14)",
+   "url": "https://game8.co/games/Silver-Palace/archives/649902",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Prydwen.gg 뽑기 가이드 (2026-12-14 갱신)",
+   "url": "https://www.prydwen.gg/silver-palace/guides/gacha-guide",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "실버 팰리스 공식 사이트 (한국어)",
+   "url": "https://silverpalace.elementagames.com/ko-kr/",
+   "verified_at": "2026-12-16"
+  }
+ ]
 }

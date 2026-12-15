@@ -51,9 +51,9 @@
        "zh-Hant": "不要把 Cynthia II 當成首抽目標。登入第 3 天免費贈送，抽到她等於抽重複。Cordelia 在預約信件、Detective 從開局就有。"
       },
       {
-       "ko": "회차당 소요 시간은 자료마다 다릅니다. 스킵 포함 15~25분(연구소)과 30~60분(계산기)이 함께 보도됐고, 뽑기 해금은 1막 2절(사건 파일) 클리어 뒤입니다.",
-       "en": "Time per attempt varies by source: 15-25 minutes with scene skips (Lab) against 30-60 minutes (Calc). Pulling unlocks after Act I, Scene II, Case File.",
-       "zh-Hant": "每輪耗時各家不同：含跳過 15~25 分鐘（Lab）與 30~60 分鐘（Calc）皆有報導；抽卡在第一章第二節（案件檔案）通關後解鎖。"
+       "ko": "회차당 소요 시간은 컷신·대사를 전부 건너뛰면 뽑기 해금까지 20~30분입니다. 해금 뒤 보상 수령·쿠폰 교환·뽑기까지 하면 30~40분이 되고, 스토리를 다 보면 1시간을 넘습니다. 뽑기 해금은 1막 2절(사건 파일) 클리어 뒤입니다.",
+       "en": "Getting to the pull screen takes 20-30 minutes per attempt when every cutscene and line of dialogue is skipped. Claiming rewards, redeeming the coupon and pulling brings one round to 30-40 minutes; watching the story pushes it past an hour. Pulls unlock after Act I, Scene II, Case File.",
+       "zh-Hant": "每輪耗時：全部跳過過場與對話時，到解鎖抽卡約 20~30 分鐘；加上領取獎勵、兌換兌換碼與抽卡約 30~40 分鐘；完整看劇情則超過一小時。抽卡在第一章第二節（案件檔案）通關後解鎖。"
       },
       {
        "ko": "한 번 새 계정을 만들면 웹 사전 뽑기 보상은 원래 계정에 귀속됩니다. 게스트 로그인이 없고, 새로 시작하려면 독립 이메일 계정이나 다른 서버를 써야 합니다.",
@@ -88,9 +88,9 @@
     {
      "type": "p",
      "text": {
-      "ko": "결론부터 쓰면 필수가 아닙니다. 1.0은 무료 지급이 두텁습니다. 시작 캐릭터인 탐정이 5성이고, 사전예약 보상인 코델리아 4성과 14일 추론 출석의 5성 신시아 2세(+전용 모티브)가 뽑기 없이 들어옵니다. 여기에 상시 티켓 110뽑과 쿠폰 SILVERPALACE1214의 리액터 결정 1,600개(10뽑)가 더해지고, 그중 50뽑을 초보자 공연에 넣으면 5성이 확정됩니다. 즉 뽑기를 한 번도 사지 않아도 5성이 최소 셋(탐정·신시아 2세·초보자 공연 1명)입니다.",
-      "en": "Short answer: it is optional. Version 1.0 is generous with free units. Your starter Detective is a 5-star, pre-registration mail brings 4-star Cordelia, and the 14-day login delivers 5-star Cynthia II with her signature Motive — none of it needs a pull. On top of that come 110 standard Shots and 1,600 Reactor Crystals (10 pulls) from the code SILVERPALACE1214; spending 50 of those Shots on the beginner banner guarantees a 5-star. Without buying a single pull you already have at least three 5-stars: the Detective, Cynthia II and one from the beginner banner.",
-      "zh-Hant": "結論：非必要。1.0 免費給得很足。初始的 Detective 就是 5 星，預約信件送 4 星 Cordelia，14 天登入送 5 星 Cynthia II（含專屬 Motive），全都不必抽。再加上常駐票券 110 抽與兌換碼 SILVERPALACE1214 的 1,600 結晶（10 抽）；把其中 50 抽投入新手卡池即可保證 5 星。完全不課抽也能擁有至少三名 5 星：Detective、Cynthia II 與新手卡池一人。"
+      "ko": "결론부터 쓰면 필수가 아닙니다. 1.0은 무료 지급이 두텁습니다. 시작 캐릭터인 탐정이 5성이고, 사전예약 보상인 코델리아 4성과 14일 추론 출석의 5성 신시아 2세(+전용 모티브)가 뽑기 없이 들어옵니다. 여기에 4성 벤담(출석 2일차), 로른(1막 1절), 퍼소(2막 3절)가 스토리·출석으로 붙어 1주차 4인 파티가 뽑기 없이 완성됩니다. 상시 티켓 110뽑과 쿠폰 SILVERPALACE1214의 리액터 결정 1,600개(10뽑)가 더해지고, 그중 50뽑을 초보자 공연에 넣으면 5성이 확정됩니다. 즉 뽑기를 한 번도 사지 않아도 5성이 최소 셋(탐정·신시아 2세·초보자 공연 1명)입니다.",
+      "en": "Short answer: rerolling is optional. Version 1.0 hands out a lot for free. The Detective starts as a 5-star, Cordelia comes from the pre-registration mail and the Fortnight of Deduction login gives 5-star Cynthia II with her signature Motive — none of it needs a pull. Add 4-star Bentham (login day 2), Lorin (Act I, Scene I) and Firtho (Act II, Scene III) from login and story, and a working four-person party is done without pulling. On top of that you get 110 standard Shots and 1,600 Reactor Crystals (10 pulls) from the coupon SILVERPALACE1214; put 50 pulls into the beginner banner and one 5-star is guaranteed. Even buying nothing, you end up with at least three 5-stars (Detective, Cynthia II and the beginner-banner unit).",
+      "zh-Hant": "結論：並非必要。1.0 的免費贈送相當充足。開局偵探即為 5 星，Cordelia 來自預約信件，14 天推理登入送 5 星 Cynthia II 與專屬 Motive，全都不必抽卡。再加上 4 星 Bentham（登入第 2 天）、Lorin（第一章第一節）、Firtho（第二章第三節）隨登入與主線自動加入，第一週的四人隊不必抽卡就能成形。另有 110 抽常駐票與兌換碼 SILVERPALACE1214 的 1,600 反應釜結晶（10 抽）；把其中 50 抽投入新手卡池即可保底一名 5 星。即使完全不付費，也至少有三名 5 星（偵探、Cynthia II、新手卡池一名）。"
      }
     },
     {
@@ -186,6 +186,72 @@
       ],
       [
        {
+        "ko": "4성 벤담",
+        "en": "4-star Bentham",
+        "zh-Hant": "4 星 Bentham"
+       },
+       {
+        "ko": "14일 추론 출석",
+        "en": "Fortnight of Deduction login",
+        "zh-Hant": "14 天推理登入"
+       },
+       {
+        "ko": "2일차",
+        "en": "Day 2",
+        "zh-Hant": "第 2 天"
+       },
+       {
+        "ko": "아니오 — 무료",
+        "en": "No — free",
+        "zh-Hant": "否 — 免費"
+       }
+      ],
+      [
+       {
+        "ko": "4성 로른",
+        "en": "4-star Lorin",
+        "zh-Hant": "4 星 Lorin"
+       },
+       {
+        "ko": "메이저 케이스 1막 1절 「귀환」",
+        "en": "Major Case Act I, Scene I: The Return",
+        "zh-Hant": "重大案件第一章第一節「歸還」"
+       },
+       {
+        "ko": "스토리 진행 중 자동 합류",
+        "en": "Joins automatically during the story",
+        "zh-Hant": "推進主線時自動加入"
+       },
+       {
+        "ko": "아니오 — 무료",
+        "en": "No — free",
+        "zh-Hant": "否 — 免費"
+       }
+      ],
+      [
+       {
+        "ko": "4성 퍼소",
+        "en": "4-star Firtho",
+        "zh-Hant": "4 星 Firtho"
+       },
+       {
+        "ko": "메이저 케이스 2막 3절 「모두 밝혀지다」",
+        "en": "Major Case Act II, Scene III: All Becomes Clear",
+        "zh-Hant": "重大案件第二章第三節「真相大白」"
+       },
+       {
+        "ko": "스토리 진행 중 자동 합류",
+        "en": "Joins automatically during the story",
+        "zh-Hant": "推進主線時自動加入"
+       },
+       {
+        "ko": "아니오 — 무료",
+        "en": "No — free",
+        "zh-Hant": "否 — 免費"
+       }
+      ],
+      [
+       {
         "ko": "리액터 결정 1,600 (10뽑)",
         "en": "1,600 Reactor Crystals (10 pulls)",
         "zh-Hant": "1,600 結晶（10 抽）"
@@ -255,9 +321,9 @@
     {
      "type": "note",
      "text": {
-      "ko": "무료 지급 경로는 자료마다 조금씩 다르게 적힙니다. 특히 4성 벤담·로른·퍼소를 '출석'과 '스토리'로 적은 곳과 '상설 공연 획득'으로 적은 곳이 갈립니다. 이 글은 1.0 실측을 다룬 자료(연구소·계산기·실팰지지)를 따랐고, 확인되지 않은 부분은 아래 '확인하지 못한 것'에 남겼습니다.",
-      "en": "Sources describe the free routes slightly differently: 4-star Bentham, Lorin and Firtho are listed both as login or story rewards and as standard-banner units. This guide follows the 1.0 measurement write-ups (Lab, Calc, SPGG) and parks the unresolved part in the open questions below.",
-      "zh-Hant": "各家對免費取得的描述略有差異：4 星 Bentham、Lorin、Firtho 有的寫登入或主線獎勵，有的寫常駐卡池。本文採用 1.0 實測資料（Lab、Calc、SPGG），未確認部分列在下方「尚未確認」。"
+      "ko": "무료 지급 경로는 1.0 인게임 안내로 확인됩니다. 4성 벤담은 「14일 추론」 2일차 출석, 로른은 메이저 케이스 1막 1절 「귀환」, 퍼소는 2막 3절 「모두 밝혀지다」에서 자동으로 합류합니다. 도시 이벤트의 「조수 임명」 화면에서 셋의 획득 여부를 체크 표시로 확인할 수 있습니다. 세 명 모두 상설 공연 「장막 너머」의 4성 풀에도 있어 뽑기로도 만날 수 있고, 지금 열린 「개미의 복수」에서는 벤담·퍼소가, 2027-01-04에 열리는 붉은 장미 공연에서는 로른이 UP 대상입니다. '상설 공연으로만 얻는다'는 표기는 뽑기 풀을 획득 경로로 잘못 적은 것입니다.",
+      "en": "The free routes are confirmed by the 1.0 in-game screens. 4-star Bentham is the day-2 reward of Fortnight of Deduction, Lorin joins automatically in Major Case Act I, Scene I: The Return, and Firtho in Act II, Scene III: All Becomes Clear. City Events > Assistant Appointment shows a check mark for each once you own them. All three are also in the 4-star pool of the standard banner Beyond the Curtain, so pulls can give them too; Bentham and Firtho are rate-up on the running banner The Ant's Revenge, and Lorin is rate-up on the Red Rose banner that opens on 4 January 2027. Labels that list them as standard-banner-only are recording the pull pool as if it were the acquisition route.",
+      "zh-Hant": "免費取得途徑已由 1.0 遊戲內畫面確認。4 星 Bentham 為「14 天推理」登入第 2 天獎勵，Lorin 於重大案件第一章第一節「歸還」自動加入，Firtho 於第二章第三節「真相大白」加入。在城市活動的「助手任命」畫面可看到三人的取得勾選。三人也都在常駐卡池「帷幕之外」的 4 星池中，抽卡同樣可能取得；現行「螞蟻的復仇」卡池中 Bentham、Firtho 為 UP 對象，2027-01-04 開幕的紅玫瑰卡池則以 Lorin 為 UP 對象。把她們寫成「只能用常駐卡池取得」的說法，是把抽卡池誤當成取得途徑。"
      }
     }
    ]
@@ -428,9 +494,9 @@
     {
      "type": "note",
      "text": {
-      "ko": "합계 33뽑은 사전예약·쿠폰·출석만 받고 멈춘 계정 기준입니다. 50회 확정을 채우려면 성장 이야기(단계 계획) 진행 보상으로 시뮬레이션 탄환을 더 모아야 하고, 그만큼 회차 시간이 늘어납니다. 회차당 소요 시간은 스킵 포함 15~25분(연구소)과 30~60분(계산기)으로 갈려, 실제 값은 기기와 서버 상태에 따라 다릅니다.",
-      "en": "The 33 pulls assume you stop after pre-registration, the code and the first login day. Reaching the 50-pull guarantee needs more Simulation Shots from the step plan (A Tale of Growth), which lengthens each attempt. Reported times split between 15-25 minutes with skips (Lab) and 30-60 minutes (Calc); the real figure depends on your device and server.",
-      "zh-Hant": "33 抽是只領預約、兌換碼與首日登入就停下的帳號。要湊滿 50 抽保底，需從階段計畫（A Tale of Growth）取得更多 Simulation Shots，每輪時間也隨之增加。耗時報導分為含跳過 15~25 分鐘（Lab）與 30~60 分鐘（Calc），實際依裝置與伺服器狀態而異。"
+      "ko": "합계 33뽑은 사전예약·쿠폰·출석만 받고 멈춘 계정 기준입니다. 50회 확정을 채우려면 성장 이야기(단계 계획) 진행 보상으로 시뮬레이션 탄환을 더 모아야 하고, 그만큼 회차 시간이 늘어납니다. 회차당 소요 시간은 컷신·대사 전부 스킵 기준 뽑기 해금까지 20~30분이고, 보상 수령·쿠폰 교환·뽑기까지 하면 30~40분입니다. 직접 측정한 기록은 해금까지 26분에 교환·뽑기 3~4분을 더한 사례가 있고, 스토리를 다 보면 1시간을 넘습니다.",
+      "en": "The 33 pulls are what an account gets from pre-registration, the coupon and day-one login only. To reach the 50-pull guarantee you need more Simulation Shots from the Phase Plan rewards, and each attempt gets longer by that much. Reaching the pull screen takes 20-30 minutes with every cutscene and line skipped, and 30-40 minutes including rewards, coupon and pulls; one measured run reached the screen in 26 minutes and spent 3-4 more on redeeming and pulling, while watching the story pushes an attempt past an hour.",
+      "zh-Hant": "33 抽是只領取預約獎勵、兌換碼與首日登入就停下的帳號。要湊滿 50 抽保底，需從階段計畫獎勵取得更多模擬彈藥，每輪時間也隨之增加。全部跳過過場與對話時，到解鎖抽卡約 20~30 分鐘；加上領獎、兌換與抽卡約 30~40 分鐘。有實測紀錄為解鎖 26 分鐘再加兌換與抽卡 3~4 分鐘；完整看劇情則超過一小時。"
      }
     }
    ]
@@ -716,9 +782,9 @@
         "zh-Hant": "Detective、Cynthia II、Cordelia、Firtho"
        },
        {
-        "ko": "전부 무료·출석·스토리 라인 (퍼소는 상설 4성)",
-        "en": "All free, login or story (Firtho is a standard 4-star)",
-        "zh-Hant": "全為免費、登入或主線（Firtho 為常駐 4 星）"
+        "ko": "전부 무료 — 출석 2일차(벤담)·3일차(신시아 2세), 사전예약 우편(코델리아), 2막 3절(퍼소)",
+        "en": "All free — login day 2 (Bentham) and day 3 (Cynthia II), pre-registration mail (Cordelia), Act II Scene III (Firtho)",
+        "zh-Hant": "全為免費 — 登入第 2 天（Bentham）、第 3 天（Cynthia II）、預約信件（Cordelia）、第二章第三節（Firtho）"
        },
        {
         "ko": "탐정이 주력, 코델리아가 스턴, 신시아 2세가 버프·몰이, 퍼소가 회복. 스토리와 초반 호텔에 충분합니다.",
@@ -1162,19 +1228,14 @@
      "type": "list",
      "items": [
       {
-       "ko": "회차당 소요 시간이 자료마다 다릅니다(15~25분 / 30~60분). 기기·서버·스킵 가능 구간에 따라 달라지므로, 실제 값은 직접 한 번 재 보는 것이 정확합니다.",
-       "en": "Reported time per attempt differs (15-25 minutes against 30-60). It varies with device, server and skippable scenes, so timing one attempt yourself is the accurate answer.",
-       "zh-Hant": "每輪耗時各家不同（15~25 分鐘／30~60 分鐘），依裝置、伺服器與可跳過段落而異，自己實測一次最準。"
+       "ko": "초보자 공연 50회 확정을 채우는 데 드는 추가 시간은 계정 상태(단계 계획 진행도, 이벤트 보상 수령 여부)에 따라 달라 평균을 내지 못했습니다. 20~30분은 뽑기 화면까지만 간 기준입니다.",
+       "en": "The extra time needed to fill the 50-pull beginner guarantee varies with the account's step-plan progress and which event rewards were claimed, so we have no average; the 20-30 minutes covers reaching the pull screen only.",
+       "zh-Hant": "要湊滿新手卡池 50 抽保底所需的額外時間，會依帳號狀態（階段計畫進度、是否領取活動獎勵）而不同，無法給出平均值；20~30 分鐘僅指走到抽卡畫面為止。"
       },
       {
        "ko": "5성 확률 표기가 갈립니다. 공식·커뮤니티 정리는 '5성 전체 0.8%, 그중 픽업 0.4%, 천장 포함 종합 1.4%'로 적고, 일부 계산 사이트는 '5성 기본 0.4%'로 적습니다. 인게임 공연 화면의 상세 보기가 우선입니다.",
        "en": "5-star rate wording differs: official and community summaries say 0.8% for any 5-star with 0.4% on the featured unit and 1.4% including pity, while some calculators say '0.4% base'. The in-game banner details screen is authoritative.",
        "zh-Hant": "5 星機率寫法不一：官方與社群整理為「5 星合計 0.8%，其中限定 0.4%，含保底綜合 1.4%」，部分計算站寫「5 星基本 0.4%」。以遊戲內卡池詳情為準。"
-      },
-      {
-       "ko": "4성 벤담·로른·퍼소의 무료 지급 경로가 자료마다 '출석·스토리'와 '상설 공연'으로 갈립니다. 이 글은 실측 자료 쪽(출석 2일차 벤담, 1막 로른, 2막 퍼소)을 따랐습니다.",
-       "en": "For 4-star Bentham, Lorin and Firtho the free route differs by source: login or story in some, standard banner in others. This guide follows the measurement write-ups (Bentham on login day 2, Lorin in Act I, Firtho in Act II).",
-       "zh-Hant": "4 星 Bentham、Lorin、Firtho 的免費途徑各家說法不同（登入／主線 與 常駐卡池）。本文採實測資料（第 2 天 Bentham、第一章 Lorin、第二章 Firtho）。"
       },
       {
        "ko": "무료 뽑기 총량(상시 110뽑, 감사 우편 30뽑, 기본 결정 4,200 등)은 출시 주 정리 값입니다. 이벤트가 끝나면 달라지므로 신규 계정 기준으로 다시 확인해야 합니다.",
