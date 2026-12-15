@@ -223,8 +223,8 @@ button.nx-chip:hover { border-color: var(--gold, var(--accent)); }
     display: none; flex-direction: column; align-items: stretch; gap: 2px;
     margin: 0; padding: 8px; max-height: calc(100vh - var(--nx-header-h)); overflow-y: auto;
     border-bottom: 1px solid var(--line, var(--border));
-    background: color-mix(in srgb, var(--bg, #08090f) 96%, transparent);
-    backdrop-filter: blur(14px);
+    background: var(--bg, #08090f);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, .45);
   }
   .nx-games.is-open { display: flex; }
   .nx-games a { padding: 9px 12px; font-size: 13px; }
