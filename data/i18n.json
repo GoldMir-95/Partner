@@ -94,9 +94,9 @@
       "zh-Hant": "白銀之城"
     },
     "nav.all_games": {
-      "ko": "전체 게임",
-      "en": "All games",
-      "zh-Hant": "全部遊戲"
+      "ko": "전체 게임·도구",
+      "en": "All games & tools",
+      "zh-Hant": "全部遊戲與工具"
     },
     "nav.all_by_genre": {
       "ko": "장르별 전체 목록",
