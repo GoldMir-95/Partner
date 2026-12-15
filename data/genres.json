@@ -13,7 +13,7 @@
       "games": [
         { "slug": "lol" },
         { "slug": "pokemon" },
-        { "soon": "tft" }
+        { "slug": "tft" }
       ]
     },
     {
@@ -22,7 +22,7 @@
         { "slug": "silver-palace" },
         { "slug": "ananta" },
         { "slug": "palworld-mobile" },
-        { "soon": "wuwa" },
+        { "slug": "wuwa" },
         { "soon": "genshin" },
         { "soon": "starrail" }
       ]
@@ -31,7 +31,7 @@
       "id": "shooter",
       "games": [
         { "slug": "gta-6" },
-        { "soon": "arc-raiders" }
+        { "slug": "arc-raiders" }
       ]
     },
     {
@@ -44,11 +44,8 @@
     }
   ],
   "soon": {
-    "tft": { "name_key": "soon.tft", "mark": "T", "accent": "#4f8ef7" },
-    "wuwa": { "name_key": "soon.wuwa", "mark": "W", "accent": "#22d3ee" },
     "genshin": { "name_key": "soon.genshin", "mark": "G", "accent": "#60a5fa" },
     "starrail": { "name_key": "soon.starrail", "mark": "HS", "accent": "#a78bfa" },
-    "arc-raiders": { "name_key": "soon.arc-raiders", "mark": "AR", "accent": "#f97316" },
     "maplestory": { "name_key": "soon.maplestory", "mark": "M", "accent": "#34d399" },
     "sts2": { "name_key": "soon.sts2", "mark": "S2", "accent": "#f43f5e" }
   }

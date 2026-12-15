@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>명조 공략 | 공명자 61명 티어·도감·파티 빌더·역경의 탑·리딤 코드</title>
+<meta name="description" content="명조(워더링 웨이브) 3.8 공략 허브. 공명자 61명(방랑자 4속성 포함)의 속성·역할·등급과 티어, 추천 무기·에코 세트·주옵/부옵, 역경의 탑 3인 파티 빌더, 일일·주간 루틴 체크, 활성 리딤 코드와 웨이브플레이트 240 계산을 한 페이지에." />
+<!-- NEXA 애드센스 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5619557886268899" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://goldmir-95.github.io/wuwa/">
+<link rel="alternate" hreflang="ko" href="https://goldmir-95.github.io/wuwa/">
+<link rel="alternate" hreflang="x-default" href="https://goldmir-95.github.io/wuwa/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NEXA">
+<meta property="og:title" content="명조 공략 | 공명자 61명 티어·도감·파티 빌더·역경의 탑·리딤 코드">
+<meta property="og:description" content="3.8 기준 공명자 61명의 티어·속성·역할 도감, 추천 무기·에코·주옵/부옵, 역경의 탑 3인 파티 빌더, 일일·주간 루틴, 리딤 코드 WUTHERINGGIFT와 웨이브플레이트 240 계산.">
+<meta property="og:url" content="https://goldmir-95.github.io/wuwa/">
+<meta property="og:image" content="https://goldmir-95.github.io/assets/img/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070d12">
+<style>
+  /* ==========================================================================
+     명조(Wuthering Waves) 허브 — NEXA 독립 앱 시트
+     심연빛 바탕 · 파도빛 시안 액센트 · 헤어라인 · 숫자 중심 에디토리얼 타입
+     공통 골격(헤더 64px·서브탭 46px·좌우 2컬럼+340px 레일)은 nexa-chrome.css
+     ========================================================================== */
+  :root {
+    --bg: #070d12;
+    --bg-2: #0a121a;
+    --panel: #0d151d;
+    --panel-2: #111b25;
+    --surface: #0d151d;
+    --surface-2: #111b25;
+    --surface-3: #16222e;
+    --line: rgba(255, 255, 255, 0.075);
+    --line-2: rgba(255, 255, 255, 0.15);
+    --text: #e8eef4;
+    --text-2: #9db0c0;
+    --text-3: #6b7f91;
+    --gold: #4fd3e0;      /* 공통 크롬이 쓰는 액센트 토큰 = 명조 시안 */
+    --gold-2: #a9f0f7;
+    --gold-soft: rgba(79, 211, 224, 0.11);
+    --accent: var(--gold);
+    --accent-soft: var(--gold-soft);
+    --emerald: #5fd6b0;
+    --rose: #f0798f;
+    --amber: #eab65a;
+    --radius: 14px;
+    --radius-sm: 10px;
+    --shadow: 0 20px 44px -30px rgba(0, 0, 0, 0.95);
+    --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo",
+      "Noto Sans KR", "Malgun Gothic", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  html[data-theme="light"] {
+    --bg: #f4f6f8;
+    --bg-2: #eef2f5;
+    --panel: #ffffff;
+    --panel-2: #f7fafb;
+    --surface: #ffffff;
+    --surface-2: #f7fafb;
+    --surface-3: #eaf1f4;
+    --line: rgba(12, 30, 44, 0.1);
+    --line-2: rgba(12, 30, 44, 0.2);
+    --text: #101c26;
+    --text-2: #46596a;
+    --text-3: #6c7f90;
+    --gold: #0b7e8c;
+    --gold-2: #0a6673;
+    --gold-soft: rgba(11, 126, 140, 0.09);
+    --emerald: #0d8a68;
+    --rose: #c2374f;
+    --amber: #996713;
+    --shadow: 0 16px 34px -26px rgba(10, 26, 38, 0.4);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 128px; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1000px 520px at 82% -10%, rgba(79, 211, 224, 0.1), transparent 62%),
+      radial-gradient(760px 420px at 4% 8%, rgba(142, 155, 255, 0.06), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 14.5px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  ::selection { background: rgba(79, 211, 224, 0.26); }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--gold-2); }
+  p { margin: 0 0 0.7em; }
+  h1, h2, h3, h4 { margin: 0; line-height: 1.3; letter-spacing: -0.02em; font-weight: 700; }
+  ul, ol { margin: 0; padding-left: 1.1em; }
+  img, svg { display: block; max-width: 100%; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .icon { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor;
+    stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .icon--sm { width: 13px; height: 13px; }
+  .glyph { width: 13px; height: 13px; flex: none; fill: currentColor; stroke: none; }
+  .glyph-line { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ------------------------------------------------------------- 히어로 배너 */
+  .wu-hero { border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(79, 211, 224, 0.07), transparent 78%); }
+  .wu-hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end; gap: 22px; padding: 26px 0 20px; }
+  .wu-eyebrow { font-size: 10.5px; font-weight: 800; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--gold); }
+  .wu-hero h1 { margin-top: 7px; font-size: clamp(21px, 2.6vw, 27px);
+    font-weight: 800; letter-spacing: -.035em; }
+  .wu-hero h1 em { font-style: normal; color: var(--gold-2); }
+  .wu-lede { margin: 9px 0 0; max-width: 66ch; font-size: 12.8px;
+    line-height: 1.68; color: var(--text-2); }
+  .wu-kpis { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .wu-kpi { display: flex; align-items: baseline; gap: 6px; padding: 5px 11px;
+    border-radius: 999px; border: 1px solid var(--line); background: var(--panel); }
+  .wu-kpi b { font-family: var(--mono); font-size: 13px; font-weight: 800; color: var(--gold-2); }
+  .wu-kpi span { font-size: 10.5px; font-weight: 600; color: var(--text-3); }
+  .wu-hero-side { display: flex; flex-direction: column; gap: 7px; align-items: flex-end; }
+  .wu-version-tag { padding: 10px 14px; border-radius: var(--radius-sm);
+    border: 1px solid rgba(79, 211, 224, 0.34); background: rgba(79, 211, 224, 0.09);
+    text-align: right; min-width: 208px; }
+  .wu-version-tag span { display: block; font-size: 9.5px; font-weight: 800;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+  .wu-version-tag b { display: block; margin-top: 2px; font-size: 13px; }
+  .wu-version-tag small { display: block; margin-top: 3px; font-size: 11px; color: var(--text-3); }
+  @media (max-width: 880px) {
+    .wu-hero-inner { grid-template-columns: 1fr; gap: 14px; }
+    .wu-hero-side { align-items: flex-start; }
+    .wu-version-tag { text-align: left; min-width: 0; }
+  }
+
+  /* --------------------------------------------------------------- 패널 공통 */
+  .wu-lede-row { display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 8px 14px; margin-bottom: 10px; }
+  .wu-lede-row h2 { font-size: 15px; }
+  .wu-lede-row p { margin: 0; font-size: 11.5px; color: var(--text-3); }
+  .wu-note { margin: 10px 0 0; font-size: 11.2px; line-height: 1.6; color: var(--text-3); }
+  .wu-note strong { color: var(--text-2); font-weight: 700; }
+  .wu-note a { color: var(--gold-2); }
+
+  .wu-sec { display: grid; gap: 12px; }
+  .wu-sec + .wu-sec { margin-top: 12px; }
+
+  /* ------------------------------------------------------------ 검색 · 필터 */
+  .wu-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .wu-search { position: relative; flex: 1 1 240px; display: flex; align-items: center; gap: 8px;
+    padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg); }
+  .wu-search .icon { color: var(--text-3); }
+  .wu-search input { flex: 1; min-width: 0; border: 0; background: none; outline: none;
+    font-size: 13px; }
+  .wu-search input::placeholder { color: var(--text-3); }
+  .wu-search button { border: 0; background: none; color: var(--text-3); cursor: pointer;
+    font-size: 15px; line-height: 1; padding: 0 2px; }
+  .wu-search button:hover { color: var(--text); }
+  .wu-count { font-family: var(--mono); font-size: 11.5px; color: var(--text-3); white-space: nowrap; }
+
+  .wu-filters { display: grid; gap: 6px; }
+  .wu-frow { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .wu-flabel { width: 30px; flex: none; font-size: 9.5px; font-weight: 800; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--text-3); }
+  .wu-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px;
+    border-radius: 999px; border: 1px solid var(--line-2); background: var(--panel-2);
+    font-size: 11.6px; font-weight: 650; color: var(--text-2); cursor: pointer;
+    transition: color .14s ease, border-color .14s ease, background .14s ease; }
+  .wu-chip:hover { color: var(--text); border-color: var(--line-2); }
+  .wu-chip.active { color: var(--gold-2); border-color: rgba(79, 211, 224, 0.42);
+    background: var(--gold-soft); }
+  .wu-chip .glyph { color: var(--el, currentColor); }
+  .wu-chip .n { font-family: var(--mono); font-size: 9.5px; opacity: .7; }
+
+  /* ------------------------------------------------------------------ 도감 */
+  .wu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 8px; }
+  @media (max-width: 420px) { .wu-grid { grid-template-columns: repeat(auto-fill, minmax(146px, 1fr)); } }
+
+  .wu-card { position: relative; display: flex; flex-direction: column; gap: 7px;
+    text-align: left; padding: 10px 11px; border-radius: var(--radius-sm);
+    border: 1px solid var(--line); background: var(--panel); cursor: pointer;
+    font: inherit; color: inherit;
+    transition: border-color .15s ease, transform .15s ease, background .15s ease; }
+  .wu-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(120px 66px at 12% -14%, color-mix(in srgb, var(--el) 16%, transparent), transparent 72%); }
+  .wu-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--el) 45%, var(--line-2));
+    background: var(--panel-2); }
+  .wu-card:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+  .wu-card-top { position: relative; z-index: 1; display: flex; align-items: center; gap: 9px; }
+  .wu-mono { width: 32px; height: 32px; flex: none; display: grid; place-items: center;
+    border-radius: 9px; font-weight: 800; font-size: 14px; color: #06131a;
+    background: var(--el); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); }
+  .wu-card-id { min-width: 0; flex: 1; }
+  .wu-name { display: block; font-size: 13.2px; font-weight: 750; letter-spacing: -.01em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wu-en { display: block; font-family: var(--mono); font-size: 9.3px; letter-spacing: .03em;
+    text-transform: uppercase; color: var(--text-3);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wu-tier { flex: none; font-family: var(--mono); font-size: 9.5px; font-weight: 800;
+    padding: 1px 6px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--text-3); }
+  .wu-tier.t0 { color: #07141a; background: var(--gold); border-color: transparent; }
+  .wu-tier.t05 { color: var(--gold-2); border-color: rgba(79, 211, 224, .45); background: var(--gold-soft); }
+  .wu-tier.t1 { color: #a9f0f7; border-color: rgba(169, 240, 247, .3); }
+  .wu-tier.t2 { color: var(--text-2); }
+  .wu-tier.t3, .wu-tier.t4 { color: var(--text-3); }
+  html[data-theme="light"] .wu-tier.t0 { color: #fff; }
+  .wu-card-meta { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 4px; }
+  .wu-mini { display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px;
+    border-radius: 999px; border: 1px solid var(--line); font-size: 9.8px; font-weight: 700;
+    color: var(--text-2); background: rgba(255, 255, 255, .03); }
+  .wu-mini.el { color: var(--el); border-color: color-mix(in srgb, var(--el) 38%, transparent); }
+  .wu-mini.role { color: var(--text-3); }
+  .wu-empty { padding: 24px 14px; text-align: center; font-size: 12.5px;
+    color: var(--text-3); border: 1px dashed var(--line-2); border-radius: var(--radius-sm); }
+
+  /* --------------------------------------------------------------- 탑 · 파티 */
+  .wu-party { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 560px) { .wu-party { grid-template-columns: 1fr; } }
+  .wu-slot { display: flex; align-items: center; gap: 9px; padding: 9px 11px;
+    min-height: 58px; border-radius: var(--radius-sm); border: 1px dashed var(--line-2);
+    background: var(--bg); cursor: pointer; text-align: left; font: inherit; color: inherit;
+    transition: border-color .14s ease, background .14s ease; }
+  .wu-slot:hover { border-color: var(--line-2); background: var(--panel-2); }
+  .wu-slot.is-filled { border-style: solid;
+    border-color: color-mix(in srgb, var(--el, var(--gold)) 52%, transparent);
+    background: color-mix(in srgb, var(--el, var(--gold)) 9%, var(--bg)); }
+  .wu-slot.is-picking { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold-soft); }
+  .wu-slot-ghost { width: 32px; height: 32px; flex: none; display: grid; place-items: center;
+    border-radius: 50%; border: 1px dashed var(--line-2); color: var(--text-3); font-size: 14px; }
+  .wu-slot-body { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 1px; }
+  .wu-slot-no { font-family: var(--mono); font-size: 9.3px; font-weight: 800;
+    letter-spacing: .09em; color: var(--text-3); }
+  .wu-slot-name { font-size: 12.8px; font-weight: 750; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; }
+  .wu-slot-meta { font-size: 10.4px; color: var(--text-3); white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; }
+  .wu-slot-x { flex: none; border: 0; background: none; color: var(--text-3); cursor: pointer;
+    font-size: 13px; line-height: 1; padding: 2px 3px; }
+  .wu-slot-x:hover { color: var(--rose); }
+
+  .wu-picker { margin-top: 10px; padding: 10px; border-radius: var(--radius-sm);
+    border: 1px solid var(--line); background: var(--panel-2); }
+  .wu-picker-list { display: flex; flex-wrap: wrap; gap: 4px; max-height: 148px;
+    overflow-y: auto; margin-top: 8px; }
+  .wu-pick { padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--panel); font-size: 11.2px; font-weight: 650; color: var(--text-2);
+    cursor: pointer; }
+  .wu-pick:hover { color: var(--text); border-color: var(--gold); }
+  .wu-pick.is-in { color: var(--gold-2); border-color: rgba(79, 211, 224, .4);
+    background: var(--gold-soft); }
+
+  .wu-synergy { display: grid; gap: 7px; margin-top: 10px; }
+  .wu-syn { display: flex; align-items: baseline; gap: 8px; padding: 8px 10px;
+    border-radius: var(--radius-sm); border: 1px solid var(--line);
+    background: var(--panel-2); font-size: 11.8px; line-height: 1.6; color: var(--text-2); }
+  .wu-syn b { flex: none; font-size: 10px; font-weight: 800; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--gold); }
+  .wu-presets { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+
+  .wu-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line-2);
+    background: var(--panel-2); font-size: 12px; font-weight: 700; cursor: pointer;
+    transition: border-color .14s ease, background .14s ease, color .14s ease; }
+  .wu-btn:hover { color: var(--gold-2); border-color: rgba(79, 211, 224, .4); background: var(--gold-soft); }
+  .wu-btn.accent { border-color: transparent; color: #06131a;
+    background: linear-gradient(160deg, var(--gold-2), var(--gold)); }
+  .wu-btn.accent:hover { color: #06131a; }
+  html[data-theme="light"] .wu-btn.accent { color: #fff; }
+  .wu-btn.sm { padding: 5px 10px; font-size: 11.2px; }
+
+  .wu-memo { width: 100%; min-height: 76px; resize: vertical; padding: 9px 11px;
+    border-radius: var(--radius-sm); border: 1px solid var(--line-2); background: var(--bg);
+    font-size: 12.2px; line-height: 1.6; outline: none; }
+  .wu-memo:focus { border-color: rgba(79, 211, 224, .45); box-shadow: 0 0 0 3px var(--gold-soft); }
+
+  /* ------------------------------------------------------------------ 루틴 */
+  .wu-checkgroup + .wu-checkgroup { margin-top: 14px; }
+  .wu-grouphead { display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 7px; }
+  .wu-grouphead h3 { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; }
+  .wu-grouphead .wu-reset { border: 1px solid var(--line); background: transparent;
+    color: var(--text-3); font-size: 9.8px; font-weight: 700; padding: 2px 8px;
+    border-radius: 999px; cursor: pointer; }
+  .wu-grouphead .wu-reset:hover { color: var(--text); }
+  .wu-check { display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px;
+    margin-bottom: 5px; border-radius: var(--radius-sm); border: 1px solid var(--line);
+    background: var(--panel-2); font-size: 12.2px; cursor: pointer;
+    transition: border-color .14s ease, opacity .14s ease; }
+  .wu-check:hover { border-color: var(--line-2); }
+  .wu-check input { margin: 3px 0 0; flex: none; width: 14px; height: 14px;
+    accent-color: var(--gold); cursor: pointer; }
+  .wu-check b { display: block; font-size: 12.2px; font-weight: 700; color: var(--text); }
+  .wu-check span { display: block; font-size: 11px; line-height: 1.55; color: var(--text-3); }
+  .wu-check.is-done { opacity: .55; }
+  .wu-check.is-done b { text-decoration: line-through;
+    text-decoration-color: rgba(79, 211, 224, .6); }
+  .wu-meter { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+  .wu-meter-bar { flex: 1; height: 5px; border-radius: 999px;
+    background: rgba(255, 255, 255, .08); overflow: hidden; }
+  .wu-meter-bar span { display: block; height: 100%; width: 0; border-radius: 999px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-2)); transition: width .25s ease; }
+  .wu-meter b { font-family: var(--mono); font-size: 10.5px; color: var(--text-2); min-width: 52px;
+    text-align: right; }
+
+  /* ------------------------------------------------------------- 리딤 코드 */
+  .wu-code { display: flex; align-items: center; gap: 10px; width: 100%; padding: 11px 12px;
+    border-radius: var(--radius-sm); border: 1px dashed rgba(79, 211, 224, 0.42);
+    background: var(--gold-soft); cursor: pointer; text-align: left; font: inherit;
+    transition: border-style .14s ease; }
+  .wu-code:hover { border-style: solid; }
+  .wu-code.is-dead { border-style: dashed; border-color: var(--line-2); background: var(--panel-2);
+    cursor: default; opacity: .72; }
+  .wu-code-main { flex: 1; min-width: 0; }
+  .wu-code-main b { display: block; font-family: var(--mono); font-size: 13.2px; letter-spacing: .03em;
+    color: var(--gold-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wu-code.is-dead .wu-code-main b { color: var(--text-2); text-decoration: line-through; }
+  .wu-code-main span { display: block; margin-top: 2px; font-size: 10.6px; line-height: 1.5;
+    color: var(--text-3); }
+  .wu-code-badge { flex: none; padding: 2px 8px; border-radius: 999px; font-size: 9.6px;
+    font-weight: 800; letter-spacing: .05em; border: 1px solid rgba(95, 214, 176, .35);
+    color: var(--emerald); background: rgba(95, 214, 176, .1); }
+  .wu-code.is-dead .wu-code-badge { color: var(--text-3); border-color: var(--line-2);
+    background: transparent; }
+  .wu-code + .wu-code { margin-top: 6px; }
+
+  /* ------------------------------------------------------------------- 표 */
+  .wu-table-wrap { overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--line); }
+  table.wu-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 440px; }
+  .wu-table th, .wu-table td { padding: 8px 11px; text-align: left; vertical-align: top;
+    border-bottom: 1px solid var(--line); }
+  .wu-table thead th { font-size: 10px; font-weight: 800; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--text-3); background: var(--panel-2); }
+  .wu-table tbody tr:last-child td { border-bottom: 0; }
+  .wu-table tbody tr:hover { background: rgba(255, 255, 255, .022); }
+  .wu-table td strong { color: var(--text); font-weight: 700; }
+  .wu-table .num { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--text-2); }
+
+  /* ------------------------------------------------------------------ 레일 */
+  .wu-rail-card { padding: 0; }
+  .wu-rail-head { display: flex; align-items: center; gap: 6px; padding: 10px 13px;
+    border-bottom: 1px solid var(--line); }
+  .wu-rail-head h2 { font-size: 12px; letter-spacing: -.01em; }
+  .wu-rail-head .icon { color: var(--gold); }
+  .wu-rail-head .wu-sp { margin-left: auto; font-family: var(--mono); font-size: 10px;
+    color: var(--text-3); }
+  .wu-rail-body { padding: 11px 13px; }
+  .wu-rail-body > :last-child { margin-bottom: 0; }
+
+  .wu-cd { display: grid; gap: 1px; }
+  .wu-cd-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+    padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .wu-cd-row:last-child { border-bottom: 0; }
+  .wu-cd-row > span { font-size: 11.2px; color: var(--text-2); }
+  .wu-cd-row > b { font-family: var(--mono); font-size: 12.5px; font-weight: 800; color: var(--gold-2);
+    font-variant-numeric: tabular-nums; }
+  .wu-cd-row small { display: block; font-size: 9.8px; color: var(--text-3); font-weight: 500; }
+
+  .wu-field { display: grid; gap: 4px; margin-bottom: 9px; }
+  .wu-field label { font-size: 10.8px; font-weight: 650; color: var(--text-2); }
+  .wu-field input { width: 100%; padding: 8px 10px; border-radius: 8px;
+    border: 1px solid var(--line-2); background: var(--bg); font-size: 13px;
+    font-family: var(--mono); outline: none; }
+  .wu-field input:focus { border-color: rgba(79, 211, 224, .45); box-shadow: 0 0 0 3px var(--gold-soft); }
+  .wu-out { padding: 9px 11px; border-radius: var(--radius-sm); border: 1px solid var(--line);
+    background: var(--bg); font-size: 11.6px; line-height: 1.6; color: var(--text-2); }
+  .wu-out strong { color: var(--gold-2); font-family: var(--mono); }
+
+  .wu-pickup { display: grid; gap: 6px; }
+  .wu-pick-item { display: flex; align-items: center; gap: 8px; padding: 7px 9px;
+    border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--panel-2); }
+  .wu-pick-dot { width: 6px; height: 6px; border-radius: 50%; flex: none; background: var(--el, var(--gold)); }
+  .wu-pick-body { flex: 1; min-width: 0; }
+  .wu-pick-body b { display: block; font-size: 12px; font-weight: 750; }
+  .wu-pick-body span { display: block; font-size: 10.2px; color: var(--text-3);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wu-pick-w { flex: none; font-family: var(--mono); font-size: 9.4px; color: var(--text-3);
+    text-align: right; max-width: 84px; }
+
+  /* ------------------------------------------------------------------ 모달 */
+  .wu-modal { position: fixed; inset: 0; z-index: 120; display: none; padding: 20px;
+    background: rgba(3, 8, 12, .74); backdrop-filter: blur(6px); overflow-y: auto; }
+  .wu-modal.open { display: block; }
+  .wu-modal-card { width: min(640px, 100%); margin: 24px auto; border-radius: var(--radius);
+    border: 1px solid var(--line-2); background: var(--panel); box-shadow: var(--shadow); }
+  .wu-modal-head { display: flex; align-items: flex-start; gap: 12px; padding: 15px 16px 13px;
+    border-bottom: 1px solid var(--line); }
+  .wu-modal-head .wu-mono { width: 38px; height: 38px; border-radius: 11px; font-size: 16px; }
+  .wu-modal-id { flex: 1; min-width: 0; }
+  .wu-modal-id p { margin: 0 0 2px; font-size: 9.8px; font-weight: 800; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--gold); }
+  .wu-modal-id h2 { font-size: 17px; letter-spacing: -.02em; }
+  .wu-modal-id small { display: block; margin-top: 2px; font-family: var(--mono);
+    font-size: 10px; color: var(--text-3); }
+  .wu-modal-x { flex: none; width: 28px; height: 28px; display: grid; place-items: center;
+    border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2);
+    color: var(--text-2); cursor: pointer; font-size: 13px; line-height: 1; }
+  .wu-modal-x:hover { color: var(--text); }
+  .wu-modal-body { padding: 14px 16px 16px; }
+  .wu-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px; }
+  .wu-block { padding: 11px 12px; border-radius: var(--radius-sm); border: 1px solid var(--line);
+    background: var(--panel-2); margin-bottom: 8px; }
+  .wu-block h3 { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800;
+    letter-spacing: .06em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .wu-block p { margin: 0; font-size: 12.2px; line-height: 1.65; color: var(--text-2); }
+  .wu-block p + p { margin-top: 4px; }
+  .wu-block p b { color: var(--text); font-weight: 700; }
+  .wu-block .wu-k { color: var(--text-3); font-size: 10.8px; }
+  .wu-team { display: flex; flex-wrap: wrap; gap: 5px; }
+  .wu-team span { padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line-2);
+    font-size: 11.4px; font-weight: 700; color: var(--text-2); }
+  .wu-team span.first { color: var(--gold-2); border-color: rgba(79, 211, 224, .4);
+    background: var(--gold-soft); }
+  .wu-modal-foot { margin: 4px 0 0; font-size: 10.4px; line-height: 1.6; color: var(--text-3); }
+  .wu-modal-foot a { color: var(--gold-2); }
+
+  /* ------------------------------------------------------------------ 토스트 */
+  .wu-toast { position: fixed; left: 50%; bottom: 22px; z-index: 200;
+    transform: translate(-50%, 14px); padding: 9px 15px; border-radius: 999px;
+    border: 1px solid var(--line-2); background: rgba(9, 17, 24, .95); color: var(--text);
+    font-size: 12px; font-weight: 650; opacity: 0; pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease; }
+  .wu-toast.show { opacity: 1; transform: translate(-50%, 0); }
+  html[data-theme="light"] .wu-toast { background: rgba(255, 255, 255, .98); }
+
+  /* ------------------------------------------------------------------ 푸터 */
+  .wu-foot { border-top: 1px solid var(--line); margin-top: 8px; padding: 20px 0 30px;
+    background: var(--bg-2); }
+  .wu-foot-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+  .wu-foot-brand { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px;
+    font-weight: 700; }
+  .wu-foot-brand .nx-brand-mark { width: 24px; height: 24px; font-size: 11px; border-radius: 7px; }
+  .wu-foot-note { margin: 8px 0 0; max-width: 62ch; font-size: 11px; line-height: 1.6;
+    color: var(--text-3); }
+  .wu-foot-links { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 9px;
+    font-size: 11.2px; color: var(--text-2); }
+  .wu-foot-links a:hover { color: var(--gold-2); }
+  .wu-foot-right { font-size: 11px; color: var(--text-3); text-align: right; }
+  .wu-foot-right .mono { font-size: 10.5px; }
+  @media (max-width: 640px) { .wu-foot-right { text-align: left; } }
+</style>
+<link rel="stylesheet" href="/assets/css/nexa-chrome.css?v=bdac88d593">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"명조 공략 허브","url":"https://goldmir-95.github.io/wuwa/","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ko","description":"명조(워더링 웨이브) 3.8 공명자 61명(방랑자 4속성 포함) 티어·속성·역할 도감, 추천 무기·에코·주옵/부옵, 역경의 탑 3인 파티 빌더, 일일·주간 루틴 체크, 리딤 코드와 웨이브플레이트 계산을 한 페이지에 모은 공략 허브","isPartOf":{"@type":"WebSite","name":"NEXA","url":"https://goldmir-95.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NEXA","item":"https://goldmir-95.github.io/"},{"@type":"ListItem","position":2,"name":"명조 공략","item":"https://goldmir-95.github.io/wuwa/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"명조 현재 버전과 픽업은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"2026년 12월 15일 기준 3.8 버전 2페이즈입니다. 양양·현령, 수수, 히유키가 12월 21일 11:59(서버 시간)까지 픽업이고, 12월 22일 4.0 업데이트로 안나와 루시엘이 등장합니다."}},{"@type":"Question","name":"명조 웨이브플레이트 상한과 회복 속도는?","acceptedAnswer":{"@type":"Answer","text":"상한은 240이고 6분에 1씩 회복해 0에서 가득까지 24시간이 걸립니다. 상한에 도달하면 웨이브플레이트 결정이 12분에 1개씩 최대 480까지 쌓이고, 결정은 웨이브플레이트와 1:1로 교환합니다."}},{"@type":"Question","name":"명조 리딤 코드는 무엇이 살아 있나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 12월 15일 기준 상시 코드 WUTHERINGGIFT만 유효합니다. 4.0 특별 방송 코드 NEWFEDERATION·CHAPTEROFTHEYEAR·MECHREADY는 2026년 12월 13일(PT)에 만료됐습니다."}},{"@type":"Question","name":"역경의 탑은 언제 초기화되나요?","acceptedAnswer":{"@type":"Answer","text":"심경 구역(잔향·울림·심연의 탑)은 4주마다 초기화되고, 다음 초기화는 2027년 1월 4일입니다. 스테이블·실험·오버드라이브 구역 보상은 1회성입니다."}}]}]}</script>
+</head>
+<body>
+
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"></path></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4.5 4.5L19 7"></path></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"></circle><path d="M3.5 20a5.5 5.5 0 0 1 11 0"></path><path d="M16 5.4a3 3 0 0 1 0 5.7"></path><path d="M17.5 14.4A5.2 5.2 0 0 1 20.5 20"></path></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11.5" rx="1.6"></rect><path d="M2.5 9h19M12 9v11.5"></path><path d="M12 9C9.4 9 7.2 7.8 7.2 6a2 2 0 0 1 3.6-1.2C11.4 5.6 12 9 12 9Zm0 0c2.6 0 4.8-1.2 4.8-3a2 2 0 0 0-3.6-1.2C12.6 5.6 12 9 12 9Z"></path></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 8.5 4.4L12 11.8 3.5 7.4Z"></path><path d="m3.5 12 8.5 4.4L20.5 12"></path><path d="m3.5 16.6 8.5 4.4 8.5-4.4"></path></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 6 13h5l-1 8 8-10.5h-5.2z"></path></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a3 3 0 0 1 2 5.2V20a3 3 0 0 0-2-1H5.5A1.5 1.5 0 0 1 4 17.5Z"></path><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a3 3 0 0 0-2 5.2V20a3 3 0 0 1 2-1h4.5a1.5 1.5 0 0 0 1.5-1.5Z"></path></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 7l5 5-5 5"></path></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 11.2v5.4M12 7.7v.6"></path></symbol>
+
+  <!-- 속성 6종 메달리온 -->
+  <symbol id="el-spectro" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.6" class="glyph-line"></circle><path class="glyph-line" d="M12 2.6v3M12 18.4v3M2.6 12h3M18.4 12h3M5.4 5.4l2.1 2.1M16.5 16.5l2.1 2.1M18.6 5.4l-2.1 2.1M7.5 16.5l-2.1 2.1"></path></symbol>
+  <symbol id="el-havoc" viewBox="0 0 24 24"><path d="M15.4 3.2a9 9 0 1 0 5.2 13.6A7.2 7.2 0 0 1 15.4 3.2Z"></path></symbol>
+  <symbol id="el-aero" viewBox="0 0 24 24"><path class="glyph-line" d="M3.6 9.4c3.2-2.6 6.4-2.6 9.2 0 2.2 2 4.6 2.2 7.2.4"></path><path class="glyph-line" d="M4.4 14.6c2.8 2.4 5.6 2.4 8.4 0 2.4-2.1 4.8-2.2 7-.4"></path><circle cx="7.4" cy="12" r="1.5"></circle></symbol>
+  <symbol id="el-glacio" viewBox="0 0 24 24"><path class="glyph-line" d="M12 2.8v18.4M4.1 7.4l15.8 9.2M19.9 7.4 4.1 16.6"></path><path class="glyph-line" d="M9.4 4.5 12 6.6l2.6-2.1M9.4 19.5 12 17.4l2.6 2.1"></path></symbol>
+  <symbol id="el-electro" viewBox="0 0 24 24"><path d="M13.6 2.2 6.2 13.4h4.6L9.4 21.8l7.9-12.1h-4.8z"></path></symbol>
+  <symbol id="el-fusion" viewBox="0 0 24 24"><path d="M12.6 2.6c.3 3 1.8 4.2 3.2 5.6 1.6 1.6 2.6 3.4 2.6 5.4a6.4 6.4 0 1 1-12.8 0c0-2.3 1.2-4.1 2.8-5.6.7-.7 1.4-1.5 1.8-2.6.3 1 .9 1.7 1.5 2.2.6-1.5.9-3.1 1-5Z"></path></symbol>
+  <!-- 역할 3종 -->
+  <symbol id="role-dps" viewBox="0 0 24 24"><path d="M12 2.4l2 4.1 4.4 1.2-3.1 3.2.7 4.6-4-2.1-4 2.1.7-4.6L5.6 7.7 10 6.5z"></path></symbol>
+  <symbol id="role-sub" viewBox="0 0 24 24"><path class="glyph-line" d="M4.4 12a7.6 7.6 0 0 1 15.2 0"></path><path class="glyph-line" d="M19.6 12a7.6 7.6 0 0 1-15.2 0"></path><circle cx="12" cy="12" r="2.2"></circle></symbol>
+  <symbol id="role-sup" viewBox="0 0 24 24"><path class="glyph-line" d="M12 20.6S4.2 15.8 4.2 10.4A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.8 2.8c0 5.4-7.8 10.2-7.8 10.2Z"></path></symbol>
+</svg>
+
+<a class="nx-skip" href="#main">본문으로 건너뛰기</a>
+<header class="nx-top">
+  <div class="nx-shell nx-top-inner">
+    <a class="nx-brand" href="/ko/" aria-label="NEXA 홈">
+      <span class="nx-brand-mark" aria-hidden="true">N</span>
+      <span class="nx-brand-site">NEXA</span>
+      <span class="nx-brand-sep" aria-hidden="true">/</span>
+      <span class="nx-brand-title">명조</span>
+    </a>
+    <nav class="nx-games" id="nx-games" aria-label="주 메뉴"><a class="nx-games-home" href="/ko/">게임 목록</a><div class="nx-mega" data-nx-mega><button class="nx-mega-btn is-current" type="button" data-nx-mega-btn aria-expanded="false" aria-controls="nx-mega-panel"><span>전체 게임</span><span class="nx-mega-count" aria-hidden="true">14</span><span class="nx-mega-caret" aria-hidden="true">▾</span></button><div class="nx-mega-panel" id="nx-mega-panel" data-nx-mega-panel hidden><div class="nx-mega-grid"><details class="nx-mega-col" open><summary class="nx-mega-head"><span>전략 · 배틀</span><small>MOBA · 오토배틀러 · 대전</small></summary><ul class="nx-mega-list"><li><a href="/lol/">LoL · 증바람</a></li><li><a href="/pokemon/">포켓몬 챔피언스</a></li><li><a href="/tft/">롤토체스</a></li><li><a class="nx-mega-all" href="/ko/?genre=battle#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>오픈월드 · RPG</span><small>서브컬처 · 오픈월드 액션 RPG</small></summary><ul class="nx-mega-list"><li><a href="/silver-palace/">실버 팰리스</a></li><li><a href="/ko/ananta/">아난타</a></li><li><a href="/ko/palworld-mobile/">팰월드 모바일</a></li><li><a href="/wuwa/" aria-current="page">명조</a></li><li><span class="nx-mega-soon">원신<small>순차 오픈 예정</small></span></li><li><span class="nx-mega-soon">붕괴: 스타레일<small>순차 오픈 예정</small></span></li><li><a class="nx-mega-all" href="/ko/?genre=rpg#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>슈터 · 액션</span><small>오픈월드 슈터 · 추출 슈터</small></summary><ul class="nx-mega-list"><li><a href="/ko/gta-6/">GTA 6</a></li><li><a href="/arc-raiders/">아크 레이더스</a></li><li><a class="nx-mega-all" href="/ko/?genre=shooter#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>MMORPG · 로그라이크</span><small>MMORPG · 로그라이크 덱빌딩</small></summary><ul class="nx-mega-list"><li><a href="/ko/dednet/">PUBG: DED.NET</a></li><li><span class="nx-mega-soon">메이플스토리<small>순차 오픈 예정</small></span></li><li><span class="nx-mega-soon">슬레이 더 스파이어 2<small>순차 오픈 예정</small></span></li><li><a class="nx-mega-all" href="/ko/?genre=roguelike#games">전체 보기 →</a></li></ul></details></div><p class="nx-mega-foot"><a href="/ko/#games">장르별 전체 목록 →</a></p></div></div><a class="nx-quick" href="/silver-palace/">실버 팰리스</a><a class="nx-quick" href="/lol/">LoL</a><a class="nx-quick" href="/ko/ananta/">아난타</a><span class="nx-games-sep" aria-hidden="true"></span><a href="/ko/guides/">가이드</a><a href="/ko/about/">소개</a></nav>
+    <div class="nx-utils">
+      <span class="nx-chip nx-chip--data">VER 3.8</span>
+      <button type="button" class="nx-icon-btn nx-nav-toggle" data-nx-nav-toggle
+              aria-expanded="false" aria-controls="nx-games" aria-label="메뉴"><span aria-hidden="true"></span></button>
+      <button type="button" class="nx-icon-btn" id="btn-theme-toggle" onclick="toggleTheme()" aria-label="밝은 테마로 전환">
+        <svg class="icon icon--sm" aria-hidden="true" id="theme-icon"><use href="#i-sun"></use></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="nx-tabbar">
+  <div class="nx-shell nx-tabbar-inner">
+    <div class="nx-tabs" role="tablist" aria-label="명조 화면">
+      <button type="button" class="nx-tab" role="tab" data-tab="roster" id="tab-roster"
+              aria-selected="true" aria-controls="panel-roster" onclick="switchTab('roster')">공명자 도감 <small id="tabcount-roster">61명</small></button>
+      <button type="button" class="nx-tab" role="tab" data-tab="tower" id="tab-tower"
+              aria-selected="false" aria-controls="panel-tower" onclick="switchTab('tower')">역경의 탑 <small>파티 빌더</small></button>
+      <button type="button" class="nx-tab" role="tab" data-tab="routine" id="tab-routine"
+              aria-selected="false" aria-controls="panel-routine" onclick="switchTab('routine')">파밍 루틴 <small>일일/주간</small></button>
+      <button type="button" class="nx-tab" role="tab" data-tab="codes" id="tab-codes"
+              aria-selected="false" aria-controls="panel-codes" onclick="switchTab('codes')">리딤 코드 <small id="tabcount-codes">1</small></button>
+    </div>
+    <span class="nx-tabbar-meta is-text mono">KR · 2026-12-15 기준</span>
+  </div>
+</div>
+
+<main id="main">
+  <section class="wu-hero">
+    <div class="nx-shell wu-hero-inner">
+      <div>
+        <p class="wu-eyebrow">Ver 3.8 · Lilies in a Dying Dream</p>
+        <h1>명조 <em>공략 허브</em></h1>
+        <p class="wu-lede">
+          공명자 61명(방랑자 4속성 포함)의 속성·역할·등급과 티어를 한 화면에서 보고, 카드를 눌러 추천 무기·에코 세트·주옵/부옵·추천 파티를 확인하세요.
+          역경의 탑은 3인 파티 빌더로 짜고, 웨이브플레이트와 일일·주간 초기화는 오른쪽 패널에서 바로 봅니다.
+        </p>
+        <div class="wu-kpis">
+          <div class="wu-kpi"><b>3.8</b><span>현행 버전</span></div>
+          <div class="wu-kpi"><b>61</b><span>공명자(인물 58)</span></div>
+          <div class="wu-kpi"><b>240</b><span>웨이브플레이트 상한</span></div>
+          <div class="wu-kpi"><b>12/22</b><span>4.0 업데이트</span></div>
+        </div>
+      </div>
+      <div class="wu-hero-side">
+        <div class="wu-version-tag">
+          <span>현재 픽업 · 12/21 11:59(서버)</span>
+          <b>양양 · 현령 · 수수 · 히유키</b>
+          <small>12/22 4.0 → 안나 · 루시엘</small>
+        </div>
+        <div class="nx-chip"><span class="mono" id="hero-phase-timer">--:--:--</span>&nbsp;<span>남음</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="nx-shell nx-layout">
+    <div class="nx-main">
+
+      <!-- ============================================================ 도감 -->
+      <section class="nx-panel" id="panel-roster" role="tabpanel" aria-labelledby="tab-roster">
+        <div class="nx-card">
+          <div class="nx-ch">
+            <h2>공명자 티어 &amp; 도감</h2>
+            <small id="roster-sub">3.8 · 역경의 탑 기준</small>
+            <span class="nx-sp" id="roster-count">61명</span>
+            <button type="button" class="nx-reset" onclick="resetRoster()">필터 초기화</button>
+          </div>
+          <div class="nx-cb">
+            <div class="wu-bar">
+              <div class="wu-search">
+                <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+                <input type="search" id="roster-q" placeholder="이름·영문·초성 검색 (예: 히유키, ㅎㅇㅋ, hiyuki)" autocomplete="off" oninput="onRosterSearch(this.value)" />
+                <button type="button" id="roster-clear" aria-label="검색어 지우기" hidden onclick="clearRosterSearch()">✕</button>
+              </div>
+              <span class="wu-count" id="roster-shown">61 / 61</span>
+            </div>
+
+            <div class="wu-filters" style="margin-top:10px">
+              <div class="wu-frow" id="filter-el">
+                <span class="wu-flabel">속성</span>
+              </div>
+              <div class="wu-frow" id="filter-role">
+                <span class="wu-flabel">역할</span>
+              </div>
+              <div class="wu-frow" id="filter-tier">
+                <span class="wu-flabel">티어</span>
+              </div>
+              <div class="wu-frow" id="filter-rarity">
+                <span class="wu-flabel">등급</span>
+              </div>
+            </div>
+
+            <div class="wu-grid" id="roster-grid" style="margin-top:12px"></div>
+            <p class="wu-empty" id="roster-empty" hidden>조건에 맞는 공명자가 없습니다. 검색어나 필터를 바꿔 보세요.</p>
+
+            <p class="wu-note">
+              <strong>티어 기준</strong> — Prydwen·Game8·WuWa Wiki의 3.8 역경의 탑 등급을 종합한 커뮤니티 표기를
+              5성 전용 무기 1재련, 4성 공명 체인 6단계 기준으로 옮겼습니다. T0 최상위 / T0.5 상위 / T1 준수 /
+              T2 무난 / T3 조건부 / T4 하위. 육성도와 파티에 따라 실제 체감은 달라집니다.
+              사이트별로 등급이 갈리는 <strong>쇄명 · 린네 · 에이메스 · 유노 · 루실라</strong>는 T0/T0.5 사이로 두었습니다.
+              <strong>이름 표기</strong>는 한국어 클라이언트 명칭을 우선하고, 무기·에코 이름은 글로벌 표기를 그대로 씁니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="nx-card">
+          <div class="nx-ch"><h2>속성별 공명자 요약</h2><span class="nx-sp">6속성</span></div>
+          <div class="nx-cb">
+            <div class="nx-table-wrap">
+              <table class="wu-table">
+                <thead><tr><th>속성</th><th class="num">인원</th><th>T0·T0.5</th></tr></thead>
+                <tbody id="el-summary-body"></tbody>
+              </table>
+            </div>
+            <p class="wu-note">
+              속성은 적 저항과 파티 버프(저항 감소·피해 보너스)를 맞추는 기준입니다. 역경의 탑은 탑마다
+              저항 감소 속성이 다르므로, 시즌 버프에 맞는 속성 딜러를 한 명씩 준비해 두면 편합니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================== 역경의 탑 -->
+      <section class="nx-panel" id="panel-tower" role="tabpanel" aria-labelledby="tab-tower" hidden>
+        <div class="nx-card">
+          <div class="nx-ch">
+            <h2>역경의 탑 3인 파티 빌더</h2>
+            <small id="party-count">0 / 3</small>
+            <span class="nx-sp" id="party-tier">평균 티어 —</span>
+            <button type="button" class="nx-reset" onclick="clearParty()">비우기</button>
+          </div>
+          <div class="nx-cb">
+            <div class="wu-party" id="party-slots"></div>
+
+            <div class="wu-picker" id="party-picker" hidden>
+              <div class="wu-bar">
+                <div class="wu-search">
+                  <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+                  <input type="search" id="pick-q" placeholder="파티에 넣을 공명자 검색 (초성 가능)" autocomplete="off" oninput="renderPicker(this.value)" />
+                </div>
+              </div>
+              <div class="wu-picker-list" id="pick-list"></div>
+            </div>
+
+            <div class="wu-synergy" id="party-synergy"></div>
+
+            <div class="wu-presets" id="party-presets"></div>
+
+            <div class="wu-field" style="margin-top:12px">
+              <label for="party-memo">시너지·운용 메모 (이 브라우저에 저장)</label>
+              <textarea class="wu-memo" id="party-memo" oninput="saveMemo(this.value)"
+                        placeholder="예: 히유키 인트로로 눈 결정 회수 → 루실라로 응결 피해 증폭 → 수수 궁으로 교체. 3층은 응결 저항 감소라 이 파티로 올인."></textarea>
+            </div>
+
+            <div class="wu-bar" style="margin-top:8px">
+              <button type="button" class="wu-btn sm" onclick="copyParty()">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-copy"></use></svg>파티 구성 복사
+              </button>
+              <button type="button" class="wu-btn sm" onclick="switchTab('roster')">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-users"></use></svg>도감에서 고르기
+              </button>
+            </div>
+            <p class="wu-note">
+              예시 파티는 각 공명자의 추천 조합(공식 공명자 소개·커뮤니티 정리)에서 가져왔습니다. 역경의 탑은
+              구역마다 공명자별 <strong>기세(Vigor)</strong>가 10이고 층마다 소모되므로, 한 파티로 한 구역을 다 밀 수 없습니다.
+              가장 센 파티를 어려운 층에 먼저 쓰고, 초반 층은 다른 라인업으로 도는 편이 좋습니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="nx-card">
+          <div class="nx-ch"><h2>역경의 탑 구조와 초기화</h2><span class="nx-sp" id="tower-cycle">심경 구역 · 4주 주기</span></div>
+          <div class="nx-cb">
+            <div class="nx-table-wrap">
+              <table class="wu-table">
+                <thead><tr><th>구역</th><th>구성</th><th>초기화</th><th class="num">별의 소리</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>스테이블</strong></td><td>첫 구역, 탑 1개</td><td>1회성</td><td class="num">800</td></tr>
+                  <tr><td><strong>실험</strong></td><td>스테이블 클리어 후 개방</td><td>1회성</td><td class="num">1,000</td></tr>
+                  <tr><td><strong>심경</strong></td><td>잔향·울림·심연의 탑 각 4층 = 12층</td><td>4주마다</td><td class="num">사이클당 800</td></tr>
+                  <tr><td><strong>오버드라이브</strong></td><td>탑 3개 × 2스테이지, 레벨 100</td><td>1회성</td><td class="num">1회성 보상</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="wu-note">
+              심경(하자드) 구역은 <strong>층마다 최대 3개의 문장(크레스트)</strong>을 주고, 클리어 1개 + 남은 시간 조건 2개로 나뉩니다.
+              한 사이클에 36개까지 모을 수 있고, 문장은 <strong>역경 상점</strong>에서 프리미엄 튜너·환상 잔향 등으로 교환합니다.
+              2.6에서 3·4층이 추가되면서 만점 조건이 100 별의 소리 + 셸 코인 100,000 + 하자드 기록 240으로 늘었습니다.
+              이번 사이클 다음 초기화는 <strong>2027-01-04 05:00(KST)</strong>입니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="nx-card">
+          <div class="nx-ch"><h2>바닷속 폐허 · 종말 매트릭스</h2><span class="nx-sp">주기 콘텐츠</span></div>
+          <div class="nx-cb">
+            <div class="nx-table-wrap">
+              <table class="wu-table">
+                <thead><tr><th>콘텐츠</th><th>개방</th><th>구성</th><th>초기화</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>바닷속 폐허</strong></td><td>연동 레벨 30</td><td>스테이지마다 두 팀(각 3인), 점수제</td><td>재생 해역 4주 (다음 2026-12-21)</td></tr>
+                  <tr><td><strong>종말 매트릭스</strong></td><td>역경·폐허 진행</td><td>버전마다 페이즈 갱신</td><td>버전 업데이트</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="wu-note">
+              바닷속 폐허는 같은 캐릭터를 두 팀에 넣을 수 없어 <strong>장비를 두 벌</strong> 준비해야 합니다.
+              금기의 해역은 1회성, 재생 해역(심연·급류)은 4주마다 적과 효과가 바뀝니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================== 파밍 루틴 -->
+      <section class="nx-panel" id="panel-routine" role="tabpanel" aria-labelledby="tab-routine" hidden>
+        <div class="nx-card">
+          <div class="nx-ch">
+            <h2>일일·주간 루틴 체크</h2>
+            <small>KST 05:00 초기화</small>
+            <span class="nx-sp" id="routine-progress">0%</span>
+            <button type="button" class="nx-reset" onclick="resetRoutine()">전체 해제</button>
+          </div>
+          <div class="nx-cb">
+            <div class="wu-meter"><div class="wu-meter-bar"><span id="routine-bar"></span></div><b id="routine-meter">0 / 0</b></div>
+            <div id="routine-list"></div>
+            <p class="wu-note">
+              체크는 브라우저에 저장되고, 서버 일일 초기화(04:00)에 맞춰 <strong>KST 05:00</strong>이 지나면 일일 항목이,
+              월요일 05:00이 지나면 주간 항목이 자동으로 풀립니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="nx-card">
+          <div class="nx-ch"><h2>웨이브플레이트 소모처</h2><span class="nx-sp">1회 비용</span></div>
+          <div class="nx-cb">
+            <div class="nx-table-wrap">
+              <table class="wu-table">
+                <thead><tr><th>콘텐츠</th><th class="num">웨이브플레이트</th><th>무엇을 얻나</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>주간 도전</strong></td><td class="num">60</td><td>주간 보스 보상(주 3회)</td></tr>
+                  <tr><td><strong>보스 도전</strong></td><td class="num">60</td><td>공명자 돌파 재료</td></tr>
+                  <tr><td><strong>테이싯 필드</strong></td><td class="num">60</td><td>에코·에코 경험치</td></tr>
+                  <tr><td><strong>연성 도전</strong></td><td class="num">40</td><td>무기·스킬 재료</td></tr>
+                  <tr><td><strong>시뮬레이션 도전</strong></td><td class="num">40</td><td>경험치·셸 코인</td></tr>
+                  <tr><td><strong>나이트메어 정화 · 테이싯 둥지</strong></td><td class="num">0</td><td>무료 에코(일일 한도)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="wu-note">
+              하루 240을 다 쓰면 연성 6회, 또는 보스·테이싯 4회가 됩니다. 일일 활동 100점을 채우려면
+              <strong>웨이브플레이트 180 소모(60점)</strong>가 가장 큰 비중이라, 180은 남겨 쓰는 편이 효율적입니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="nx-card">
+          <div class="nx-ch"><h2>이번 주 일정</h2><span class="nx-sp">2026-12-15 기준</span></div>
+          <div class="nx-cb">
+            <div class="nx-table-wrap">
+              <table class="wu-table">
+                <thead><tr><th>항목</th><th>일시 (KST)</th><th>내용</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>3.8 2페이즈 종료</strong></td><td class="num">12-21 12:59</td><td>양양·현령 · 수수 · 히유키 픽업 종료</td></tr>
+                  <tr><td><strong>바닷속 폐허 주기</strong></td><td class="num">12-21 05:00</td><td>재생 해역 새 주기</td></tr>
+                  <tr><td><strong>4.0 업데이트</strong></td><td class="num">12-22 12:00</td><td>점검 04:00~11:00(UTC+8) 후 개방, 안나·루시엘</td></tr>
+                  <tr><td><strong>역경의 탑 심경</strong></td><td class="num">2027-01-04 05:00</td><td>4주 사이클 초기화</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================== 리딤 코드 -->
+      <section class="nx-panel" id="panel-codes" role="tabpanel" aria-labelledby="tab-codes" hidden>
+        <div class="nx-card">
+          <div class="nx-ch">
+            <h2>리딤 코드</h2>
+            <small id="codes-checked">2026-12-15 확인</small>
+            <span class="nx-sp">누르면 복사</span>
+          </div>
+          <div class="nx-cb">
+            <div id="code-active"></div>
+            <h3 style="margin:14px 0 7px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)">만료된 코드 (참고)</h3>
+            <div id="code-expired"></div>
+            <p class="wu-note">
+              교환은 인게임 <strong>터미널 → 설정 → 기타 설정 → 교환 코드</strong>에서 하고(연동 레벨 2 이상),
+              보상은 우편함에서 받습니다. 웹 교환 페이지는 없습니다. 특별 방송 코드는 보통 공개 후
+              <strong>2일 안에 만료</strong>되므로, 방송을 보면 바로 넣는 편이 좋습니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="nx-card">
+          <div class="nx-ch"><h2>다음 코드는 언제 나오나</h2><span class="nx-sp">버전 특별 방송</span></div>
+          <div class="nx-cb">
+            <div class="nx-table-wrap">
+              <table class="wu-table">
+                <thead><tr><th>시점</th><th>코드 수</th><th>보상 규모</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>버전 미리보기 특별 방송</strong></td><td class="num">3개</td><td>합계 별의 소리 300 + 육성 재료</td></tr>
+                  <tr><td><strong>상시 코드</strong></td><td class="num">1개</td><td>WUTHERINGGIFT (신규 계정 1회)</td></tr>
+                  <tr><td><strong>이벤트·기념일</strong></td><td class="num">수시</td><td>공식 X·디스코드 공지로 배포</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="wu-note">
+              4.0 특별 방송 코드(NEWFEDERATION · CHAPTEROFTHEYEAR · MECHREADY)는 2026-12-13 08:00(PT) /
+              12-14 00:00(UTC+8)에 만료됐습니다. 다음 배치는 4.1 방송 시점으로, 보통 업데이트 1~2주 전입니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /.nx-main -->
+
+    <!-- ============================================================= 레일 -->
+    <aside class="nx-rail" aria-label="리딤 코드 · 웨이브플레이트 · 초기화 · 픽업">
+      <section class="nx-card wu-rail-card">
+        <div class="wu-rail-head">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-gift"></use></svg>
+          <h2>활성 리딤 코드</h2>
+          <span class="wu-sp">1개</span>
+        </div>
+        <div class="wu-rail-body">
+          <button type="button" class="wu-code" onclick="copyCode('WUTHERINGGIFT')">
+            <span class="wu-code-main">
+              <b>WUTHERINGGIFT</b>
+              <span>별의 소리 50 · 상급 공명 약제 2 · 셸 코인 10,000</span>
+            </span>
+            <span class="wu-code-badge">상시</span>
+          </button>
+          <p class="wu-note">계정당 1회 · 만료일 미공지. 눌러서 복사한 뒤 게임 안에서 교환하세요.</p>
+        </div>
+      </section>
+
+      <section class="nx-card wu-rail-card">
+        <div class="wu-rail-head">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-bolt"></use></svg>
+          <h2>웨이브플레이트</h2>
+          <span class="wu-sp">상한 240</span>
+        </div>
+        <div class="wu-rail-body">
+          <div class="wu-field">
+            <label for="plate-now">지금 보유량</label>
+            <input type="number" id="plate-now" min="0" max="240" value="0" inputmode="numeric" oninput="calcPlate()" />
+          </div>
+          <p class="wu-out" id="plate-out">값을 넣으면 가득까지 남은 시간을 계산합니다.</p>
+          <div class="wu-cd" style="margin-top:8px">
+            <div class="wu-cd-row"><span>일일 초기화<small>04:00 서버 = 05:00 KST</small></span><b id="cd-daily">--:--:--</b></div>
+            <div class="wu-cd-row"><span>주간 초기화<small>월요일 05:00 KST</small></span><b id="cd-weekly">--:--:--</b></div>
+          </div>
+          <p class="wu-note">6분에 1 회복으로 0에서 24시간이면 가득 찹니다. 가득 이후에는 결정이 12분에 1개씩 최대 480까지 쌓입니다.</p>
+        </div>
+      </section>
+
+      <section class="nx-card wu-rail-card">
+        <div class="wu-rail-head">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-clock"></use></svg>
+          <h2>사이클 카운트다운</h2>
+          <span class="wu-sp">KST</span>
+        </div>
+        <div class="wu-rail-body">
+          <div class="wu-cd">
+            <div class="wu-cd-row"><span>3.8 2페이즈 종료<small>12-21 12:59 KST</small></span><b id="cd-phase">--:--:--</b></div>
+            <div class="wu-cd-row"><span>4.0 업데이트<small>12-22 12:00 KST</small></span><b id="cd-40">--:--:--</b></div>
+            <div class="wu-cd-row"><span>역경의 탑 심경<small>2027-01-04 05:00 KST</small></span><b id="cd-tower">--:--:--</b></div>
+            <div class="wu-cd-row"><span>바닷속 폐허<small>12-21 05:00 KST</small></span><b id="cd-waste">--:--:--</b></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="nx-card wu-rail-card">
+        <div class="wu-rail-head">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-layers"></use></svg>
+          <h2>현재 픽업</h2>
+          <span class="wu-sp">3.8 Ⅱ</span>
+        </div>
+        <div class="wu-rail-body">
+          <div class="wu-pickup">
+            <div class="wu-pick-item" style="--el:#d977e8">
+              <span class="wu-pick-dot"></span>
+              <span class="wu-pick-body"><b>양양 · 현령</b><span>인멸 · 한손검 · 메인 딜러</span></span>
+              <span class="wu-pick-w">Azure Oath</span>
+            </div>
+            <div class="wu-pick-item" style="--el:#7fd7f5">
+              <span class="wu-pick-dot"></span>
+              <span class="wu-pick-body"><b>수수</b><span>응결 · 법기 · 서포터</span></span>
+              <span class="wu-pick-w">Firstlight's Herald</span>
+            </div>
+            <div class="wu-pick-item" style="--el:#7fd7f5">
+              <span class="wu-pick-dot"></span>
+              <span class="wu-pick-body"><b>히유키</b><span>응결 · 한손검 · 메인 딜러</span></span>
+              <span class="wu-pick-w">Frostburn</span>
+            </div>
+          </div>
+          <p class="wu-note">
+            2026-12-03 10:00 ~ 12-21 11:59(서버). 4성 UP 단근 · 설지 · 연무. 모든 픽업 공명자는
+            <strong>천장(80회) 카운트를 공유</strong>합니다. 다음 4.0은 안나(용융·법기), 루시엘(회절·권총).
+          </p>
+        </div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer class="wu-foot">
+  <div class="nx-shell wu-foot-top">
+    <div>
+      <div class="wu-foot-brand">
+        <span class="nx-brand-mark" aria-hidden="true">N</span>
+        NEXA · 명조 공략
+      </div>
+      <p class="wu-foot-note">
+        비공식 팬 사이트입니다. 명조(워더링 웨이브)의 개발사·퍼블리셔와 제휴하거나 승인을 받지 않았습니다.
+        게임 명칭·캐릭터·상표는 각 권리자에게 있습니다.
+      </p>
+      <nav class="wu-foot-links" aria-label="사이트 링크">
+        <a href="/">NEXA 홈</a>
+        <a href="/ko/">한국어 허브</a>
+        <a href="/wuwa/">명조 공략 홈</a>
+        <a href="/ko/guides/">공략 가이드</a>
+        <a href="/silver-palace/">실버 팰리스</a>
+        <a href="/ko/about/">소개</a>
+        <a href="/ko/privacy/">개인정보처리방침</a>
+        <a href="/ko/terms/">이용약관</a>
+      </nav>
+    </div>
+    <div class="wu-foot-right">
+      <p>자료 기준</p>
+      <p class="mono">3.8 공식·커뮤니티 대조 2026-12-15</p>
+      <p style="margin-top:8px">
+        <a href="https://wutheringwaves.kurogames.com/" target="_blank" rel="noopener noreferrer">공식 사이트</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<div class="wu-modal" id="char-modal" onclick="if(event.target===this) closeChar()">
+  <div class="wu-modal-card" role="dialog" aria-modal="true" aria-labelledby="char-modal-name" tabindex="-1" id="char-modal-card">
+    <div class="wu-modal-head">
+      <span class="wu-mono" id="char-modal-mono" aria-hidden="true">?</span>
+      <div class="wu-modal-id">
+        <p id="char-modal-kicker">공명자</p>
+        <h2 id="char-modal-name">—</h2>
+        <small id="char-modal-en"></small>
+      </div>
+      <button type="button" class="wu-modal-x" onclick="closeChar()" aria-label="닫기">✕</button>
+    </div>
+    <div class="wu-modal-body" id="char-modal-body"></div>
+  </div>
+</div>
+
+<div class="wu-toast" id="wu-toast" role="status" aria-live="polite"></div>
+
+<script src="/assets/js/chrome.js?v=bdac88d593" defer></script>
+<script>
+/* ==========================================================================
+   명조 허브 스크립트
+   데이터 출처: 3.8 기준 (2026-12-15 확인)
+   - 등급·역할: Prydwen / Game8 / WuWa Wiki 3.8 역경의 탑 표기 종합 (WuWaBuild·WuWa Wiki 한국어판)
+   - 육성: 캐릭터별 빌드 정리(WuWaBuild, 2026-11-12 갱신)의 추천 무기·에코·목표 스탯
+   - 운영 규칙: 공식 패치노트 요약 및 SenseOS 정리(일일 04:00 서버 초기화, 웨이브플레이트 240/6분)
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  /* ------------------------------------------------------------- 기본 상수 */
+  var EL = {
+    spectro: { ko: "회절", color: "#f2d06b", glyph: "#el-spectro" },
+    havoc:   { ko: "인멸", color: "#d977e8", glyph: "#el-havoc" },
+    aero:    { ko: "기류", color: "#5fd6b0", glyph: "#el-aero" },
+    glacio:  { ko: "응결", color: "#7fd7f5", glyph: "#el-glacio" },
+    electro: { ko: "전도", color: "#8e9bff", glyph: "#el-electro" },
+    fusion:  { ko: "용융", color: "#ff8a5c", glyph: "#el-fusion" }
+  };
+  var EL_ORDER = ["glacio", "fusion", "electro", "aero", "spectro", "havoc"];
+  var WP = { sword: "한손검", broadblade: "대검", pistols: "권총", gauntlets: "건틀릿", rectifier: "법기" };
+  var ROLE = {
+    dps: { ko: "메인 딜러", glyph: "#role-dps", short: "메인" },
+    sub: { ko: "서브 딜러", glyph: "#role-sub", short: "서브" },
+    sup: { ko: "서포터", glyph: "#role-sup", short: "서포" }
+  };
+  var TIER_ORDER = ["T0", "T0.5", "T1", "T2", "T3", "T4"];
+  var TIER_VAL = { "T0": 6, "T0.5": 5.5, "T1": 5, "T2": 4, "T3": 3, "T4": 2 };
+
+  /* -------------------------------------------------------------- 공명자 DB
+     r: 등급(4/5) · el: 속성 · wp: 무기 · role: dps/sub/sup · tier · ver: 추가 버전
+     b: 상세 빌드 (없으면 역할 기준 범용 가이드) */
+  var ROSTER = [
+    { id: "hiyuki", ko: "히유키", en: "Hiyuki", r: 5, el: "glacio", wp: "sword", role: "dps", tier: "T0", ver: "3.3",
+      b: { w: "Frostburn", wa: ["Blazing Brilliance", "Emerald of Genesis"], set: "Wishes of Quiet Snowfall", main: "Reminiscence: Threnodian - Voidborne Construct",
+        team: ["히유키", "산화", "파수인"], tg: "HP 15,000+ · ATK 1,800~2,200+ · 치확 65%+ · 치피 210~260%+ · 공효 120%" } },
+    { id: "hsin", ko: "여우의 별자리", en: "Hsin", r: 5, el: "electro", wp: "rectifier", role: "dps", tier: "T0", ver: "3.7",
+      b: { w: "Blooming Jadehaven", wa: ["Lethean Elegy", "Stringmaster"], set: "Heart of Sworn Vigil", main: "Reminiscence: Suhsin the Inevitable",
+        team: ["여우의 별자리", "방랑자 · 전도", "수수"], tg: "HP 14,500+ · ATK 2,100~2,500+ · 치확 65%+ · 치피 230~270%+ · 공효 110~115%" } },
+    { id: "jingran", ko: "경연", en: "Jingran", r: 5, el: "fusion", wp: "broadblade", role: "dps", tier: "T0", ver: "3.6",
+      b: { w: "Thousandfold Deliverance", wa: ["Thunderflare Dominion", "Verdant Summit"], set: "Lamp of Nether Road", main: "Myriad Snare: Rustfire Chassis",
+        team: ["경연", "유노", "파수인"], tg: "HP 50,000+ · 치확 60%+ · 치피 260%+ · 공효 120%" } },
+    { id: "qingxiao", ko: "청초", en: "Qingxiao", r: 5, el: "aero", wp: "sword", role: "dps", tier: "T0", ver: "3.6",
+      b: { w: "Glint of Clouds", wa: ["Red Spring", "Azure Oath"], set: "Heart of Evil's Purge", main: "Calamity Effigy",
+        team: ["청초", "데니아", "모니에"], tg: "HP 14,500+ · ATK 2,100~2,400+ · 치확 55~80%+ · 치피 255~275%+ · 공효 110~115%" } },
+    { id: "yangyang-xuanling", ko: "양양 · 현령", en: "Yangyang: Xuanling", r: 5, el: "havoc", wp: "sword", role: "dps", tier: "T0", ver: "3.5",
+      b: { w: "Azure Oath", wa: ["Emerald Sentence", "Everbright Polestar"], set: "Song of Feathered Trace", main: "Thousand-Puppet Pavilion",
+        team: ["양양 · 현령", "린네", "치사"], tg: "HP 15,500+ · ATK 2,100~2,300+ · 치확 65%+ · 치피 255~300%+ · 공효 107~119%" } },
+    { id: "denia", ko: "데니아", en: "Denia", r: 5, el: "fusion", wp: "rectifier", role: "sub", tier: "T0", ver: "3.3",
+      b: { w: "Forged Dwarf Star", wa: ["Stringmaster", "Lethean Elegy"], set: "Chromatic Foam", main: "Reminiscence: Denia",
+        team: ["데니아", "루파", "브렌트"], tg: "ATK 2,100~2,300+ · 치확 70%+ · 치피 270%+ · 공효 108~122%" } },
+    { id: "iuno", ko: "유노", en: "Iuno", r: 5, el: "aero", wp: "gauntlets", role: "sub", tier: "T0", ver: "2.6",
+      b: { w: "Moongazer's Sigil", wa: ["Verity's Handle", "Blazing Justice"], set: "Crown of Valor", main: "Lady of the Sea",
+        team: ["유노", "기염", "양양"], tg: "HP 15,000+ · ATK 1,800~2,400+ · 치확 65~80%+ · 치피 215~260%" } },
+    { id: "lucilla", ko: "루실라", en: "Lucilla", r: 5, el: "glacio", wp: "rectifier", role: "sub", tier: "T0", ver: "3.4",
+      b: { w: "Freeze Frame", wa: ["Whispers of Sirens", "Stringmaster"], set: "Wishes of Quiet Snowfall", main: "Glommoth",
+        team: ["루실라", "히유키", "치사"], tg: "HP 16,000+ · ATK 1,900~2,200+ · 치확 65~80%+ · 치피 210~280%+" } },
+    { id: "chisa", ko: "치사", en: "Chisa", r: 5, el: "havoc", wp: "broadblade", role: "sup", tier: "T0", ver: "2.8",
+      b: { w: "Kumokiri", wa: ["Wildfire Mark", "Ages of Harvest"], set: "Rejuvenating Glow", main: "Fallacy of No Return",
+        team: ["치사", "칸타렐라", "파수인"], tg: "HP 15,000+ · ATK 2,000~2,500+ · 치확 65~80%+ · 공효 125%+" } },
+    { id: "lily", ko: "릴리", en: "Lily", r: 5, el: "spectro", wp: "pistols", role: "sup", tier: "T0", ver: "3.8",
+      b: { w: "Lullaby", wa: ["Cadenza"], set: "Rejuvenating Glow", main: "Fallacy of No Return",
+        team: ["릴리", "여우의 별자리", "쇄명"], tg: "공효를 최대한 확보(파티 버프가 공효 조건) · 회복량·HP 위주" } },
+    { id: "mornye", ko: "모니에", en: "Mornye", r: 5, el: "fusion", wp: "broadblade", role: "sup", tier: "T0", ver: "3.0",
+      b: { w: "Starfield Calibrator", wa: ["Discord"], set: "Halo of Starry Radiance", main: "Reactor Husk",
+        team: ["모니에", "루파", "장리"], tg: "DEF 3,000+ · 공효 240%(에코·패시브 전) · HP 15,000+" } },
+    { id: "suisui", ko: "수수", en: "Suisui", r: 5, el: "glacio", wp: "rectifier", role: "sup", tier: "T0", ver: "3.5",
+      b: { w: "Firstlight's Herald", wa: ["Stellar Symphony", "Variation"], set: "Song of Feathered Trace", main: "Forbidden Bastion",
+        team: ["수수", "양양 · 현령", "치사"], tg: "HP 35,000~40,000+ · 공효 260% · ATK 1,100+" } },
+    { id: "shorekeeper", ko: "파수인", en: "Shorekeeper", r: 5, el: "spectro", wp: "rectifier", role: "sup", tier: "T0", ver: "1.3",
+      b: { w: "Stellar Symphony", wa: ["Variation"], set: "Rejuvenating Glow", main: "Fallacy of No Return",
+        team: ["파수인", "금희", "벨리나"], tg: "HP 20,000~35,000+ · 공효 230%(에코·패시브 전) · 치피 220~280%+" } },
+    { id: "aemeath", ko: "에이메스", en: "Aemeath", r: 5, el: "fusion", wp: "sword", role: "dps", tier: "T0.5", ver: "3.1",
+      b: { w: "Everbright Polestar", wa: ["Emerald of Genesis", "Red Spring"], set: "Trailblazing Star", main: "Sigillum",
+        team: ["에이메스", "린네", "모니에"], tg: "HP 15,000+ · ATK 2,000~2,400+ · 치확 65%+ · 치피 210~260%+ · 공효 115~125%" } },
+    { id: "luuk-herssen", ko: "루크 · 헤르센", en: "Luuk Herssen", r: 5, el: "spectro", wp: "gauntlets", role: "dps", tier: "T0.5", ver: "3.1",
+      b: { w: "Daybreaker's Spine", wa: ["Pulsation Bracer", "Blazing Justice"], set: "Rite of Gilded Revelation", main: "Twin Nova: Nebulous Cannon",
+        team: ["루크 · 헤르센", "파수인", "벨리나"], tg: "ATK 2,100~3,000+ · 치확 65~80%+ · 치피 210~260%+ · 공효 118~125%" } },
+    { id: "sigrika", ko: "시그리카", en: "Sigrika", r: 5, el: "aero", wp: "gauntlets", role: "dps", tier: "T0.5", ver: "3.2",
+      b: { w: "Solsworn Ciphers", wa: ["Blazing Justice", "Verity's Handle"], set: "Sound of True Name", main: "Nameless Explorer",
+        team: ["시그리카", "구원", "파수인"], tg: "ATK 2,400~3,000+ · 치확 65%+ · 치피 210~290%+ · 공효 109~119%" } },
+    { id: "suoming", ko: "쇄명", en: "Suoming", r: 5, el: "electro", wp: "sword", role: "dps", tier: "T0.5", ver: "3.7",
+      b: { w: "Unspoken Rue", wa: ["Red Spring", "Emerald Sentence"], set: "Heart of Sworn Vigil", main: "Soulfrayer",
+        team: ["쇄명", "여우의 별자리", "파수인"], tg: "ATK 2,100~2,400+ · 치확 65~80%+ · 치피 260~280%+ · 공효 100~115%" } },
+    { id: "lynae", ko: "린네", en: "Lynae", r: 5, el: "spectro", wp: "pistols", role: "sub", tier: "T0.5", ver: "3.0",
+      b: { w: "Spectrum Blaster", wa: ["Static Mist", "Phasic Homogenizer"], set: "Pact of Neonlight Leap", main: "Hyvatia",
+        team: ["린네", "페비", "파수인"], tg: "ATK 2,000~2,200+ · 치확 50~80%+ · 치피 250~280%+ · 공효 115~130%" } },
+    { id: "qiuyuan", ko: "구원", en: "Qiuyuan", r: 5, el: "aero", wp: "sword", role: "sub", tier: "T0.5", ver: "2.7",
+      b: { w: "Emerald Sentence", wa: ["Red Spring", "Blazing Brilliance"], set: "Law of Harmony", main: "Reminiscence: Fenrico",
+        team: ["구원", "시그리카", "파수인"], tg: "HP 16,500+ · ATK 1,600~2,400+ · 치확 65~80%+ · 치피 210~260%+" } },
+    { id: "rebecca", ko: "레베카", en: "Rebecca", r: 5, el: "electro", wp: "pistols", role: "sub", tier: "T0.5", ver: "3.4",
+      b: { w: "Skull Thrasher", wa: ["Spectrum Blaster", "Static Mist"], set: "Moonlit Clouds", main: "Bell-Borne Geochelone",
+        team: ["레베카", "양양 · 현령", "치사"], tg: "ATK 2,000~2,300+ · 치확 65~80%+ · 치피 210~280%+ · 공효 117%+" } },
+    { id: "verina", ko: "벨리나", en: "Verina", r: 5, el: "spectro", wp: "rectifier", role: "sup", tier: "T0.5", ver: "1.0",
+      b: { w: "Variation", wa: ["Rectifier#25", "Call of the Abyss"], set: "Rejuvenating Glow", main: "Fallacy of No Return",
+        team: ["벨리나", "금희", "파수인"], tg: "HP 18,000+ · 공효 220~230% · ATK 1,500+ · 치피 210%+" } },
+    { id: "augusta", ko: "아우구스타", en: "Augusta", r: 5, el: "electro", wp: "broadblade", role: "dps", tier: "T1", ver: "2.6",
+      b: { w: "Thunderflare Dominion", wa: ["Verdant Summit", "Ages of Harvest"], set: "Crown of Valor", main: "The False Sovereign",
+        team: ["아우구스타", "음림", "파수인"], tg: "HP 14,500+ · ATK 2,000~2,800+ · 치확 65~80%+ · 치피 210~260%+ · 공효 116~125%" } },
+    { id: "cartethyia", ko: "카르티시아", en: "Cartethyia", r: 5, el: "aero", wp: "sword", role: "dps", tier: "T1", ver: "2.4",
+      b: { w: "Defier's Thorn", wa: ["Red Spring", "Blazing Brilliance"], set: "Windward Pilgrimage", main: "Reminiscence: Fleurdelys",
+        team: ["카르티시아", "샤콘", "파수인"], tg: "HP 35,000~50,000+ · 치확 65~80%+ · 치피 240~270%+ · 공효 110%+" } },
+    { id: "galbrena", ko: "갈브레나", en: "Galbrena", r: 5, el: "fusion", wp: "pistols", role: "dps", tier: "T1", ver: "2.7",
+      b: { w: "Lux & Umbra", wa: ["Phasic Homogenizer", "Spectrum Blaster"], set: "Flamewing's Shadow", main: "Corrosaurus",
+        team: ["갈브레나", "브렌트", "파수인"], tg: "ATK 1,900~2,100+ · 치확 60~80%+ · 치피 230~270%+ · 공효 110~125%" } },
+    { id: "lucy", ko: "루시", en: "Lucy", r: 5, el: "spectro", wp: "pistols", role: "dps", tier: "T1", ver: "3.4",
+      b: { w: "Spectral Trigger", wa: ["Lux & Umbra", "Skull Thrasher"], set: "Shadow of Shattered Dreams", main: "Reminiscence - Nightmare: Adam Smasher",
+        team: ["루시", "레베카", "모니에"], tg: "ATK 2,100~2,200+ · 치확 65%+ · 치피 210%+ · 공효 125%" } },
+    { id: "phrolova", ko: "플로로", en: "Phrolova", r: 5, el: "havoc", wp: "rectifier", role: "dps", tier: "T1", ver: "2.5",
+      b: { w: "Lethean Elegy", wa: ["Stringmaster", "Whispers of Sirens"], set: "Dream of the Lost", main: "Nightmare: Hecate",
+        team: ["플로로", "칸타렐라", "파수인"], tg: "ATK 2,000~2,500+ · 치확 60%+ · 치피 215~260%+ · 공효 110%+" } },
+    { id: "ciaccona", ko: "샤콘", en: "Ciaccona", r: 5, el: "aero", wp: "pistols", role: "sub", tier: "T1", ver: "2.3",
+      b: { w: "Woodland Aria", wa: ["Phasic Homogenizer", "Spectrum Blaster"], set: "Gusts of Welkin", main: "Nightmare: Kelpie",
+        team: ["샤콘", "카르티시아", "파수인"], tg: "HP 16,500+ · ATK 2,000~2,200+ · 치확 55~80%+ · 치피 225~280%+ · 공효 115%+" } },
+    { id: "lupa", ko: "루파", en: "Lupa", r: 5, el: "fusion", wp: "broadblade", role: "sub", tier: "T1", ver: "2.4",
+      b: { w: "Wildfire Mark", wa: ["Ages of Harvest", "Kumokiri"], set: "Flaming Clawprint", main: "Lioness of Glory",
+        team: ["루파", "장리", "브렌트"], tg: "HP 16,000+ · ATK 1,800~2,500+ · 치확 65~80%+ · 치피 215~260%+ · 공효 115~130%" } },
+    { id: "mortefi", ko: "모르테피", en: "Mortefi", r: 4, el: "fusion", wp: "pistols", role: "sub", tier: "T1", ver: "1.0",
+      b: { w: "Static Mist", wa: ["Spectrum Blaster", "The Last Dance"], set: "Moonlit Clouds", main: "Impermanence Heron",
+        team: ["모르테피", "기염", "벨리나"], tg: "HP 15,000+ · ATK 1,900~2,200+ · 치확 60~80% · 치피 215~260%+ · 공효 115~130%" } },
+    { id: "rover-electro", ko: "방랑자 · 전도", en: "Rover (Electro)", r: 5, el: "electro", wp: "sword", role: "sub", tier: "T1", ver: "3.5",
+      b: { w: "Blazing Brilliance", wa: ["Red Spring", "Azure Oath"], set: "Flash of Electric Reflection", main: "Soulfrayer",
+        tg: "HP 15,000+ · ATK 2,100~2,400+ · 치확 65~80%+ · 치피 210~260%+ · 공효 117~120%" } },
+    { id: "sanhua", ko: "산화", en: "Sanhua", r: 4, el: "glacio", wp: "sword", role: "sub", tier: "T1", ver: "1.0",
+      b: { w: "Emerald Sentence", wa: ["Blazing Brilliance", "Azure Oath"], set: "Moonlit Clouds", main: "Impermanence Heron",
+        team: ["산화", "카멜리아", "파수인"], tg: "HP 15,000+ · ATK 1,800~2,200+ · 치확 60~80%+ · 공효 100%" } },
+    { id: "buling", ko: "복링", en: "Buling", r: 4, el: "electro", wp: "rectifier", role: "sup", tier: "T1", ver: "2.8",
+      b: { w: "Stringmaster", wa: ["Lethean Elegy", "Rime-Draped Sprouts"], set: "Rejuvenating Glow", main: "Fallacy of No Return",
+        team: ["복링", "상리요", "연무"], tg: "HP 15,000+ · ATK 1,500~2,000+ · 치확 60~80%+ · 공효 125~180%" } },
+    { id: "carlotta", ko: "카를로타", en: "Carlotta", r: 5, el: "glacio", wp: "pistols", role: "dps", tier: "T1.5", ver: "2.0",
+      b: { w: "The Last Dance", wa: ["Phasic Homogenizer", "Woodland Aria"], set: "Frosty Resolve", main: "Sentry Construct",
+        team: ["카를로타", "절지", "파수인"], tg: "ATK 1,900~2,100+ · 치확 65~80%+ · 치피 210~280%+ · 공효 108~125%" } },
+    { id: "jinhsi", ko: "금희", en: "Jinhsi", r: 5, el: "spectro", wp: "broadblade", role: "dps", tier: "T1.5", ver: "1.1",
+      b: { w: "Ages of Harvest", wa: ["Kumokiri", "Wildfire Mark"], set: "Celestial Light", main: "Jué",
+        team: ["금희", "절지", "파수인"], tg: "ATK 2,000~2,400+ · 치확 65~80%+ · 치피 210~280%+ · 회절 피해 60~90%+" } },
+    { id: "rover-aero", ko: "방랑자 · 기류", en: "Rover (Aero)", r: 5, el: "aero", wp: "sword", role: "sup", tier: "T1.5", ver: "2.2" },
+    { id: "brant", ko: "브렌트", en: "Brant", r: 5, el: "fusion", wp: "sword", role: "dps", tier: "T2", ver: "2.1",
+      b: { w: "Unflickering Valor", wa: ["Laser Shearer", "Bloodpact's Pledge"], set: "Molten Rift", main: "Nightmare: Inferno Rider",
+        team: ["브렌트", "장리", "파수인"], tg: "HP 16,000+ · ATK 1,600~2,000+ · 치확 65~80%+ · 치피 210~260%+ · 공효 250~280%" } },
+    { id: "jiyan", ko: "기염", en: "Jiyan", r: 5, el: "aero", wp: "broadblade", role: "dps", tier: "T2", ver: "1.0",
+      b: { w: "Verdant Summit", wa: ["Thunderflare Dominion", "Ages of Harvest"], set: "Windward Pilgrimage", main: "Nightmare: Kelpie",
+        team: ["기염", "양양", "설지"], tg: "ATK 1,900~2,700+ · 치확 65~80%+ · 치피 215~260%+ · 공효 115~125%" } },
+    { id: "phoebe", ko: "페비", en: "Phoebe", r: 5, el: "spectro", wp: "rectifier", role: "dps", tier: "T2", ver: "2.1",
+      b: { w: "Luminous Hymn", wa: ["Lethean Elegy", "Stringmaster"], set: "Eternal Radiance", main: "Nightmare: Mourning Aix",
+        team: ["페비", "벨리나", "파수인"], tg: "ATK 1,900~2,200+ · 치확 60~80%+ · 치피 215~260%+ · 공효 115~125%" } },
+    { id: "zani", ko: "젠니", en: "Zani", r: 5, el: "spectro", wp: "gauntlets", role: "dps", tier: "T2", ver: "2.3",
+      b: { w: "Blazing Justice", wa: ["Tragicomedy", "Verity's Handle"], set: "Eternal Radiance", main: "Capitaneus",
+        team: ["젠니", "페비", "파수인"], tg: "ATK 1,800~2,300+ · 치확 65%+ · 치피 210~260%+ · 공효 115%+" } },
+    { id: "cantarella", ko: "칸타렐라", en: "Cantarella", r: 5, el: "havoc", wp: "rectifier", role: "sub", tier: "T2", ver: "2.2",
+      b: { w: "Whispers of Sirens", wa: ["Rime-Draped Sprouts", "Stringmaster"], set: "Midnight Veil", main: "Lorelei",
+        team: ["칸타렐라", "카멜리아", "파수인"], tg: "ATK 1,950~2,400+ · 치확 65~80%+ · 치피 210~280%+ · 공효 120~140%" } },
+    { id: "changli", ko: "장리", en: "Changli", r: 5, el: "fusion", wp: "sword", role: "sub", tier: "T2", ver: "1.1",
+      b: { w: "Blazing Brilliance", wa: ["Emerald of Genesis", "Emerald Sentence"], set: "Molten Rift", main: "Nightmare: Inferno Rider",
+        team: ["장리", "브렌트", "파수인"], tg: "ATK 2,000~2,200+ · 치확 65~80%+ · 치피 210~260%+ · 공효 108~120%" } },
+    { id: "rover-spectro", ko: "방랑자 · 회절", en: "Rover (Spectro)", r: 5, el: "spectro", wp: "sword", role: "sup", tier: "T2", ver: "1.0" },
+    { id: "camellya", ko: "카멜리아", en: "Camellya", r: 5, el: "havoc", wp: "sword", role: "dps", tier: "T3", ver: "1.4",
+      b: { w: "Red Spring", wa: ["Emerald Sentence", "Frostburn"], set: "Havoc Eclipse", main: "Nightmare: Crownless",
+        team: ["카멜리아", "산화", "파수인"], tg: "ATK 2,000~2,200+ · 치확 55~80%+ · 치피 220~280%+ · 공효 115~128%" } },
+    { id: "encore", ko: "앙코", en: "Encore", r: 5, el: "fusion", wp: "rectifier", role: "dps", tier: "T3", ver: "1.0",
+      b: { w: "Stringmaster", wa: ["Rime-Draped Sprouts", "Whispers of Sirens"], set: "Molten Rift", main: "Nightmare: Inferno Rider",
+        team: ["앙코", "모르테피", "벨리나"], tg: "ATK 2,000~2,400+ · 치확 60~75%+ · 치피 215~285%+ · 공효 105~130%" } },
+    { id: "lingyang", ko: "능양", en: "Lingyang", r: 5, el: "glacio", wp: "gauntlets", role: "dps", tier: "T3", ver: "1.0" },
+    { id: "xiangli-yao", ko: "상리요", en: "Xiangli Yao", r: 5, el: "electro", wp: "gauntlets", role: "dps", tier: "T3", ver: "1.2",
+      b: { w: "Moongazer's Sigil", wa: ["Verity's Handle", "Blazing Justice"], set: "Void Thunder", main: "Nightmare: Thundering Mephis",
+        team: ["상리요", "음림", "파수인"], tg: "ATK 1,800~2,300+ · 치확 60~80%+ · 치피 215~280%+ · 공효 120%+" } },
+    { id: "danjin", ko: "단근", en: "Danjin", r: 4, el: "havoc", wp: "sword", role: "sub", tier: "T3", ver: "1.0" },
+    { id: "roccia", ko: "로코코", en: "Roccia", r: 5, el: "havoc", wp: "gauntlets", role: "sub", tier: "T3", ver: "2.0",
+      b: { w: "Tragicomedy", wa: ["Solsworn Ciphers", "Blazing Justice"], set: "Midnight Veil", main: "Nightmare: Impermanence Heron",
+        team: ["로코코", "카멜리아", "벨리나"], tg: "HP 16,500+ · ATK 1,900~2,600+ · 치확 70%+ · 치피 210~260%+ · 공효 120~130%" } },
+    { id: "yinlin", ko: "음림", en: "Yinlin", r: 5, el: "electro", wp: "rectifier", role: "sub", tier: "T3", ver: "1.0",
+      b: { w: "Stringmaster", wa: ["Whispers of Sirens", "Rime-Draped Sprouts"], set: "Moonlit Clouds", main: "Impermanence Heron",
+        team: ["음림", "카카루", "파수인"], tg: "ATK 2,000~2,400+ · 치확 45~65%+ · 치피 255~280%+ · 공효 128%+" } },
+    { id: "zhezhi", ko: "절지", en: "Zhezhi", r: 5, el: "glacio", wp: "rectifier", role: "sub", tier: "T3", ver: "1.2",
+      b: { w: "Rime-Draped Sprouts", wa: ["Whispers of Sirens", "Stringmaster"], set: "Empyrean Anthem", main: "Nightmare: Lampylumen Myriad",
+        team: ["절지", "카를로타", "파수인"], tg: "ATK 1,900~2,400+ · 치확 65~80%+ · 치피 215~260%+ · 공효 110%+" } },
+    { id: "baizhi", ko: "설지", en: "Baizhi", r: 4, el: "glacio", wp: "rectifier", role: "sup", tier: "T3", ver: "1.0",
+      b: { w: "Stellar Symphony", wa: ["Variation", "Call of the Abyss"], set: "Rejuvenating Glow", main: "Fallacy of No Return",
+        team: ["설지", "카카루", "산화"], tg: "HP 20,000~35,000+ · 공효 220~230% · 치피 210%+" } },
+    { id: "calcharo", ko: "카카루", en: "Calcharo", r: 5, el: "electro", wp: "broadblade", role: "dps", tier: "T4", ver: "1.0",
+      b: { w: "Wildfire Mark", wa: ["Lustrous Razor", "Ages of Harvest"], set: "Void Thunder", main: "Nightmare: Thundering Mephis",
+        team: ["카카루", "음림", "파수인"], tg: "ATK 1,800~2,300+ · 치확 60~80%+ · 치피 215~280%+ · 공효 120~160%" } },
+    { id: "chixia", ko: "치샤", en: "Chixia", r: 4, el: "fusion", wp: "pistols", role: "dps", tier: "T4", ver: "1.0" },
+    { id: "rover-havoc", ko: "방랑자 · 인멸", en: "Rover (Havoc)", r: 5, el: "havoc", wp: "sword", role: "dps", tier: "T4", ver: "1.0" },
+    { id: "aalto", ko: "알토", en: "Aalto", r: 4, el: "aero", wp: "pistols", role: "sub", tier: "T4", ver: "1.0" },
+    { id: "jianxin", ko: "감심", en: "Jianxin", r: 5, el: "aero", wp: "gauntlets", role: "sub", tier: "T4", ver: "1.0" },
+    { id: "lumi", ko: "루미", en: "Lumi", r: 4, el: "electro", wp: "broadblade", role: "sub", tier: "T4", ver: "1.4" },
+    { id: "taoqi", ko: "도기", en: "Taoqi", r: 4, el: "havoc", wp: "broadblade", role: "sub", tier: "T4", ver: "1.0" },
+    { id: "yangyang", ko: "양양", en: "Yangyang", r: 4, el: "aero", wp: "sword", role: "sub", tier: "T4", ver: "1.0" },
+    { id: "youhu", ko: "유호", en: "Youhu", r: 4, el: "glacio", wp: "gauntlets", role: "sup", tier: "T4", ver: "1.3" },
+    { id: "yuanwu", ko: "연무", en: "Yuanwu", r: 4, el: "electro", wp: "gauntlets", role: "sup", tier: "T4", ver: "1.0" }
+  ];
+
+  var BY_ID = {};
+  ROSTER.forEach(function (c) { BY_ID[c.id] = c; });
+
+  var CODES_ACTIVE = [
+    { code: "WUTHERINGGIFT", note: "상시 코드 · 계정당 1회 · 만료일 미공지", reward: "별의 소리 50 · 상급 공명 약제 2 · 중급 부활 흡입제 2 · 중급 에너지 주머니 2 · 셸 코인 10,000" }
+  ];
+  var CODES_EXPIRED = [
+    { code: "NEWFEDERATION", until: "2026-12-14 00:00 (UTC+8)", note: "4.0 특별 방송 · 별의 소리 100 외" },
+    { code: "CHAPTEROFTHEYEAR", until: "2026-12-14 00:00 (UTC+8)", note: "4.0 특별 방송 · 별의 소리 100 외" },
+    { code: "MECHREADY", until: "2026-12-14 00:00 (UTC+8)", note: "4.0 특별 방송 · 별의 소리 100 외" },
+    { code: "TRAINOFSOULS", until: "2026-11-08 23:59 (UTC+8)", note: "3.8 특별 방송" },
+    { code: "BLOOMINGFLOWERS", until: "2026-11-08 23:59 (UTC+8)", note: "3.8 특별 방송" },
+    { code: "SCHOOLLIFE", until: "2026-11-08 23:59 (UTC+8)", note: "3.8 특별 방송" }
+  ];
+
+  var ROUTINE = [
+    { group: "일일", items: [
+      { k: "d-plate", t: "웨이브플레이트 240이 차기 전에 소모", d: "6분당 1 회복 · 0에서 24시간이면 가득. 가득 이후엔 결정으로 12분당 1개(최대 480)만 쌓입니다." },
+      { k: "d-act", t: "일일 활동 100점 채우기", d: "웨이브플레이트 180 소모 60점 + 로그인 20점 + 나이트메어·테이싯 둥지 1회 20점. 100점에 COST 3·4 에코." },
+      { k: "d-free", t: "나이트메어 정화 · 테이싯 둥지 무료 에코", d: "일일 한도가 따로 있어 웨이브플레이트를 쓰지 않습니다." },
+      { k: "d-signin", t: "출석·이벤트 보상 수령", d: "일일 항목은 04:00 서버 시간(= 05:00 KST)에 갱신됩니다." },
+      { k: "d-mail", t: "우편함 확인", d: "코드·점검 보상은 우편함에서 받고, 오래 두면 사라집니다." }
+    ]},
+    { group: "주간", items: [
+      { k: "w-weekly", t: "주간 도전 3회", d: "1회 60 웨이브플레이트. 주간 보스 재료는 공명자 스킬 레벨에 쓰입니다." },
+      { k: "w-activity", t: "주간 활동 포인트·보상 수령", d: "가이드북 주간 탭. 월요일 04:00(= 05:00 KST)에 초기화되고, 못 받은 보상은 우편으로 옵니다." },
+      { k: "w-merge", t: "지정 합성 10회", d: "월요일 05:00 KST에 횟수가 돌아옵니다." },
+      { k: "w-absorb", t: "COST 4 에코 강화 흡수 20회", d: "데이터뱅크 30레벨 기준 주간 상한." },
+      { k: "w-tower", t: "역경의 탑 · 바닷속 폐허 진행 확인", d: "둘 다 4주 주기이고 서로 초기화일이 다릅니다. 시즌 보상은 주기가 끝나면 사라집니다." }
+    ]}
+  ];
+
+  var PRESETS = [
+    { name: "히유키 응결", ids: ["hiyuki", "lucilla", "suisui"] },
+    { name: "여우의 별자리 합일", ids: ["hsin", "suoming", "lily"] },
+    { name: "경연 용융", ids: ["jingran", "iuno", "shorekeeper"] },
+    { name: "청초 기류", ids: ["qingxiao", "denia", "mornye"] },
+    { name: "에이메스 용융", ids: ["aemeath", "lynae", "mornye"] },
+    { name: "카멜리아 인멸", ids: ["camellya", "sanhua", "shorekeeper"] }
+  ];
+
+  /* ------------------------------------------------------------- 유틸리티 */
+  var LS = {
+    get: function (k, d) {
+      try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; }
+    },
+    set: function (k, v) {
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 저장 불가 환경 무시 */ }
+    }
+  };
+
+  var CHOSEONG = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+  function norm(s) { return String(s || "").trim().replace(/\s+/g, " ").toLowerCase(); }
+  function compact(s) { return norm(s).replace(/\s+/g, ""); }
+  function toCho(s) {
+    var out = "";
+    var arr = Array.prototype.slice.call(compact(s));
+    for (var i = 0; i < arr.length; i++) {
+      var code = arr[i].charCodeAt(0);
+      if (code >= 0xac00 && code <= 0xd7a3) out += CHOSEONG[Math.floor((code - 0xac00) / 588)];
+      else out += arr[i];
+    }
+    return out;
+  }
+  function isCho(s) { var c = compact(s); return c.length > 0 && /^[ㄱ-ㅎ]+$/.test(c); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+  function matches(c, q) {
+    if (!q) return true;
+    var nq = norm(q), cq = compact(q);
+    if (norm(c.ko).indexOf(nq) >= 0 || compact(c.ko).indexOf(cq) >= 0) return true;
+    if (norm(c.en).indexOf(nq) >= 0) return true;
+    if (isCho(cq) && toCho(c.ko).indexOf(cq) >= 0) return true;
+    if (isCho(cq) && toCho(c.en).indexOf(cq) >= 0) return true;
+    return false;
+  }
+  function elSvg(key, cls) {
+    return '<svg class="' + (cls || "glyph") + '" aria-hidden="true"><use href="' + EL[key].glyph + '"></use></svg>';
+  }
+  function roleSvg(key) {
+    return '<svg class="glyph" aria-hidden="true"><use href="' + ROLE[key].glyph + '"></use></svg>';
+  }
+  function tierClass(t) {
+    return "wu-tier " + (t === "T0" ? "t0" : t === "T0.5" ? "t05" : t === "T1" ? "t1" : t === "T2" ? "t2" : "t3");
+  }
+  function showToast(msg) {
+    var el = document.getElementById("wu-toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(window._wuToast);
+    window._wuToast = setTimeout(function () { el.classList.remove("show"); }, 2400);
+  }
+  function copyText(text, msg) {
+    var done = function () { showToast(msg || "복사했습니다."); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text); done(); });
+    } else { legacyCopy(text); done(); }
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch (e) { /* 무시 */ }
+  }
+
+  /* --------------------------------------------------------------- 테마 */
+  function applyTheme(t) {
+    document.documentElement.setAttribute("data-theme", t);
+    var use = document.getElementById("theme-icon");
+    if (use) use.setAttribute("href", t === "light" ? "#i-moon" : "#i-sun");
+    var btn = document.getElementById("btn-theme-toggle");
+    if (btn) btn.setAttribute("aria-label", t === "light" ? "어두운 테마로 전환" : "밝은 테마로 전환");
+  }
+  window.toggleTheme = function () {
+    var cur = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+    applyTheme(cur);
+    LS.set("wu_theme", cur);
+  };
+
+  /* ---------------------------------------------------------------- 탭 */
+  var currentTab = "roster";
+  window.switchTab = function (name) {
+    if (!name) return;
+    currentTab = name;
+    var panels = document.querySelectorAll(".nx-panel");
+    for (var i = 0; i < panels.length; i++) {
+      var on = panels[i].id === "panel-" + name;
+      panels[i].hidden = !on;
+      panels[i].classList.toggle("active", on);
+    }
+    var tabs = document.querySelectorAll(".nx-tab[data-tab]");
+    for (var j = 0; j < tabs.length; j++) {
+      tabs[j].setAttribute("aria-selected", tabs[j].getAttribute("data-tab") === name ? "true" : "false");
+    }
+    if (history.replaceState) history.replaceState(null, "", "#tab-" + name);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  /* -------------------------------------------------------------- 도감 렌더 */
+  var state = { q: "", el: "all", role: "all", tier: "all", rar: "all" };
+
+  function renderFilterChips() {
+    var elBox = document.getElementById("filter-el");
+    var html = [
+      '<button type="button" class="wu-chip active" data-el="all" onclick="setFilter(\'el\',\'all\')">전체 <span class="n">' + ROSTER.length + '</span></button>'
+    ];
+    EL_ORDER.forEach(function (k) {
+      var n = ROSTER.filter(function (c) { return c.el === k; }).length;
+      html.push('<button type="button" class="wu-chip" data-el="' + k + '" style="--el:' + EL[k].color +
+        '" onclick="setFilter(\'el\',\'' + k + '\')">' + elSvg(k) + EL[k].ko + ' <span class="n">' + n + '</span></button>');
+    });
+    elBox.innerHTML = html.join("");
+
+    var roleBox = document.getElementById("filter-role");
+    var rhtml = ['<button type="button" class="wu-chip active" data-role="all" onclick="setFilter(\'role\',\'all\')">전체</button>'];
+    Object.keys(ROLE).forEach(function (k) {
+      var n = ROSTER.filter(function (c) { return c.role === k; }).length;
+      rhtml.push('<button type="button" class="wu-chip" data-role="' + k + '" onclick="setFilter(\'role\',\'' + k + '\')">' +
+        roleSvg(k) + ROLE[k].ko + ' <span class="n">' + n + '</span></button>');
+    });
+    roleBox.innerHTML = rhtml.join("");
+
+    var tierBox = document.getElementById("filter-tier");
+    var thtml = ['<button type="button" class="wu-chip active" data-tier="all" onclick="setFilter(\'tier\',\'all\')">전체</button>'];
+    TIER_ORDER.forEach(function (t) {
+      var n = ROSTER.filter(function (c) { return c.tier === t; }).length;
+      thtml.push('<button type="button" class="wu-chip" data-tier="' + t + '" onclick="setFilter(\'tier\',\'' + t + '\')">' +
+        t + ' <span class="n">' + n + '</span></button>');
+    });
+    tierBox.innerHTML = thtml.join("");
+
+    var rarBox = document.getElementById("filter-rarity");
+    rarBox.innerHTML =
+      '<button type="button" class="wu-chip active" data-rar="all" onclick="setFilter(\'rar\',\'all\')">전체</button>' +
+      '<button type="button" class="wu-chip" data-rar="5" onclick="setFilter(\'rar\',\'5\')">5성 <span class="n">' +
+      ROSTER.filter(function (c) { return c.r === 5; }).length + '</span></button>' +
+      '<button type="button" class="wu-chip" data-rar="4" onclick="setFilter(\'rar\',\'4\')">4성 <span class="n">' +
+      ROSTER.filter(function (c) { return c.r === 4; }).length + '</span></button>';
+  }
+
+  window.setFilter = function (key, val) {
+    state[key] = val;
+    var attr = key === "rar" ? "rar" : key;
+    var box = document.getElementById(key === "el" ? "filter-el" : key === "role" ? "filter-role" : key === "tier" ? "filter-tier" : "filter-rarity");
+    var chips = box.querySelectorAll(".wu-chip");
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].classList.toggle("active", chips[i].getAttribute("data-" + attr) === val);
+    }
+    renderRoster();
+  };
+
+  window.resetRoster = function () {
+    state = { q: "", el: "all", role: "all", tier: "all", rar: "all" };
+    document.getElementById("roster-q").value = "";
+    document.getElementById("roster-clear").hidden = true;
+    renderFilterChips();
+    renderRoster();
+    showToast("필터를 초기화했습니다.");
+  };
+
+  window.onRosterSearch = function (v) {
+    state.q = v;
+    document.getElementById("roster-clear").hidden = !v;
+    renderRoster();
+  };
+  window.clearRosterSearch = function () {
+    state.q = "";
+    document.getElementById("roster-q").value = "";
+    document.getElementById("roster-clear").hidden = true;
+    renderRoster();
+    document.getElementById("roster-q").focus();
+  };
+
+  function visibleRoster() {
+    var list = ROSTER.filter(function (c) {
+      if (state.el !== "all" && c.el !== state.el) return false;
+      if (state.role !== "all" && c.role !== state.role) return false;
+      if (state.tier !== "all" && c.tier !== state.tier) return false;
+      if (state.rar !== "all" && String(c.r) !== state.rar) return false;
+      return matches(c, state.q);
+    });
+    list.sort(function (a, b) {
+      var d = TIER_VAL[b.tier] - TIER_VAL[a.tier];
+      if (d !== 0) return d;
+      if (a.r !== b.r) return b.r - a.r;
+      return a.ko.localeCompare(b.ko, "ko");
+    });
+    return list;
+  }
+
+  function renderRoster() {
+    var list = visibleRoster();
+    var grid = document.getElementById("roster-grid");
+    var html = "";
+    for (var i = 0; i < list.length; i++) {
+      var c = list[i];
+      var el = EL[c.el];
+      html += '<button type="button" class="wu-card" style="--el:' + el.color + '" data-id="' + c.id +
+        '" onclick="openChar(\'' + c.id + '\')" aria-label="' + esc(c.ko) + ' 상세 보기">' +
+        '<span class="wu-card-top">' +
+          '<span class="wu-mono" aria-hidden="true">' + esc(c.ko.charAt(0)) + '</span>' +
+          '<span class="wu-card-id"><span class="wu-name">' + esc(c.ko) + '</span>' +
+          '<span class="wu-en">' + esc(c.en) + '</span></span>' +
+          '<span class="' + tierClass(c.tier) + '">' + c.tier + '</span>' +
+        '</span>' +
+        '<span class="wu-card-meta">' +
+          '<span class="wu-mini el">' + elSvg(c.el) + el.ko + '</span>' +
+          '<span class="wu-mini role">' + ROLE[c.role].short + '</span>' +
+          '<span class="wu-mini">' + c.r + '성</span>' +
+          '<span class="wu-mini">' + WP[c.wp] + '</span>' +
+        '</span>' +
+      '</button>';
+    }
+    grid.innerHTML = html;
+    document.getElementById("roster-empty").hidden = list.length > 0;
+    document.getElementById("roster-shown").textContent = list.length + " / " + ROSTER.length;
+    document.getElementById("roster-count").textContent = list.length + "명";
+  }
+
+  function renderElSummary() {
+    var body = document.getElementById("el-summary-body");
+    var html = "";
+    EL_ORDER.forEach(function (k) {
+      var list = ROSTER.filter(function (c) { return c.el === k; });
+      var top = list.filter(function (c) { return c.tier === "T0" || c.tier === "T0.5"; })
+        .sort(function (a, b) { return TIER_VAL[b.tier] - TIER_VAL[a.tier]; })
+        .map(function (c) { return c.ko + "(" + c.tier + ")"; });
+      html += "<tr><td><span style=\"display:inline-flex;align-items:center;gap:6px;color:" + EL[k].color + "\">" +
+        elSvg(k) + '<strong style="color:var(--text)">' + EL[k].ko + "</strong></span></td>" +
+        '<td class="num">' + list.length + "</td>" +
+        "<td>" + (top.length ? esc(top.join(" · ")) : "—") + "</td></tr>";
+    });
+    body.innerHTML = html;
+  }
+
+  /* ----------------------------------------------------------- 상세 모달 */
+  function genericBuild(c) {
+    var el = EL[c.el].ko;
+    if (c.role === "sup") {
+      return {
+        w: "공명 효율이 붙은 " + WP[c.wp] + " (무기 풀에 따라 Variation·Stellar Symphony 계열)",
+        set: "Rejuvenating Glow 5세트(회복·파티 버프형) 또는 파티 버프 세트",
+        main: "파티 버프형 4코스트 잔향",
+        tg: "공명 효율 200~230%+ · HP 또는 방어력 위주 · 치명타는 부차적"
+      };
+    }
+    if (c.role === "sub") {
+      return {
+        w: "치명타·공격력 위주 " + WP[c.wp] + " (전용무기 → 상시 5성 순)",
+        set: el + " 피해 또는 잔향 스킬 특화 세트",
+        main: "속성 피해 4코스트 잔향",
+        tg: "공격력 2,000+ · 치확 60%+ · 치피 210%+ · 공효 110~130%"
+      };
+    }
+    return {
+      w: "치명타 위주 " + WP[c.wp] + " (전용무기 → 상시 5성 순)",
+      set: el + " 피해 세트 5세트",
+      main: "속성 피해 4코스트 잔향",
+      tg: "공격력 2,000~2,400+ · 치확 65%+ · 치피 210~280%+ · 공효 110~125%"
+    };
+  }
+
+  window.openChar = function (id) {
+    var c = BY_ID[id];
+    if (!c) return;
+    var el = EL[c.el], b = c.b || genericBuild(c);
+    var modal = document.getElementById("char-modal");
+    var mono = document.getElementById("char-modal-mono");
+    mono.textContent = c.ko.charAt(0);
+    mono.style.background = el.color;
+    document.getElementById("char-modal-kicker").textContent =
+      "Tier " + c.tier + " · " + el.ko + " · " + ROLE[c.role].ko;
+    document.getElementById("char-modal-name").textContent = c.ko;
+    document.getElementById("char-modal-en").textContent = c.en + " · " + c.r + "성 · " + WP[c.wp] + " · " + c.ver + " 추가";
+
+    var html = "";
+    html += '<div class="wu-tags">' +
+      '<span class="wu-mini el" style="--el:' + el.color + '">' + elSvg(c.el) + el.ko + "</span>" +
+      '<span class="wu-mini role">' + roleSvg(c.role) + ROLE[c.role].ko + "</span>" +
+      '<span class="wu-mini">' + WP[c.wp] + "</span>" +
+      '<span class="wu-mini">' + c.r + '성</span>' +
+      '<span class="' + tierClass(c.tier) + '">' + c.tier + "</span>" +
+    "</div>";
+
+    html += '<div class="wu-block"><h3>추천 무기</h3>' +
+      "<p><b>" + esc(b.w) + "</b> <span class=\"wu-k\">1순위</span></p>" +
+      (b.wa && b.wa.length ? "<p><span class=\"wu-k\">대안</span> " + esc(b.wa.join(" · ")) + "</p>" : "") +
+      "</div>";
+
+    html += '<div class="wu-block"><h3>추천 에코 세트</h3>' +
+      "<p><b>" + esc(b.set) + "</b> 5세트</p>" +
+      (b.main ? "<p><span class=\"wu-k\">주 잔향</span> " + esc(b.main) + "</p>" : "") +
+      "<p><span class=\"wu-k\">코스트 배치</span> " +
+        (c.role === "sup" ? "4-3-3-1-1 또는 4-4-1-1-1 (공효·HP 확보가 우선)"
+                         : "4-3-3-1-1 기본, 전용무기에 HP·방어 계수 보정이 붙으면 4-4-1-1-1") +
+      "</p></div>";
+
+    html += '<div class="wu-block"><h3>주옵 / 부옵</h3>' +
+      '<p><span class="wu-k">주옵</span> 4코스트 ' +
+        (c.role === "sup" ? "공명 효율 또는 HP%" : "치명타 확률 / 치명타 피해") +
+        " · 3코스트 " + (c.role === "sup" ? "공명 효율 / HP%" : el.ko + " 피해") +
+        " · 1코스트 " + (c.role === "sup" ? "HP% / 공격력%" : "공격력%") + "</p>" +
+      '<p><span class="wu-k">부옵 우선</span> ' +
+        (c.role === "sup"
+          ? "공명 효율(필요치까지) &gt; HP% = 방어력% &gt; 공격력%"
+          : "공명 효율(필요치까지) &gt; 치명타 피해 = 치명타 확률(75%까지) &gt; 공격력% &gt; 속성 피해") +
+      "</p>" +
+      '<p><span class="wu-k">목표 스탯</span> ' + esc(b.tg) + "</p>" +
+    "</div>";
+
+    if (b.team && b.team.length) {
+      html += '<div class="wu-block"><h3>추천 파티</h3><div class="wu-team">' +
+        b.team.map(function (n, i) { return '<span class="' + (i === 0 ? "first" : "") + '">' + esc(n) + "</span>"; }).join("") +
+        "</div><p style=\"margin-top:6px\"><span class=\"wu-k\">메인 딜러를 맨 앞에 두고, 2번에 서브 딜러·버퍼, 3번에 회복 서포터를 넣는 구성입니다.</span></p></div>";
+    } else {
+      html += '<div class="wu-block"><h3>추천 파티</h3><p>같은 속성 메인 딜러 + 버프 서브 딜러 + 회복 서포터 조합이 기본입니다. ' +
+        "파티 빌더 탭에서 3인을 직접 짜고 시너지를 확인하세요.</p></div>";
+    }
+
+    html += '<p class="wu-modal-foot">' + (c.b
+      ? "출처: WuWaBuild의 " + esc(c.en) + " 빌드 정리(2026-11-12 갱신)와 공식 공명자 소개를 대조했습니다. 무기·에코 이름은 글로벌 표기입니다."
+      : "이 공명자는 개별 빌드 문서를 확인하지 않아 " + esc(ROLE[c.role].ko) + " 역할 기준 범용 가이드를 보여 줍니다. 세부 수치는 커뮤니티 빌드 문서를 확인하세요.") +
+      "</p>";
+
+    document.getElementById("char-modal-body").innerHTML = html;
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    var card = document.getElementById("char-modal-card");
+    if (card && card.focus) card.focus();
+  };
+
+  window.closeChar = function () {
+    document.getElementById("char-modal").classList.remove("open");
+    document.body.style.overflow = "";
+  };
+
+  /* ----------------------------------------------------------- 파티 빌더 */
+  var party = LS.get("wu_party", []);
+  if (!Array.isArray(party)) party = [];
+  party = party.filter(function (id) { return !!BY_ID[id]; }).slice(0, 3);
+  var pickSlot = -1;
+
+  function saveParty() { LS.set("wu_party", party); }
+
+  function renderParty() {
+    var box = document.getElementById("party-slots");
+    var html = "";
+    for (var i = 0; i < 3; i++) {
+      var c = party[i] ? BY_ID[party[i]] : null;
+      if (c) {
+        var el = EL[c.el];
+        html += '<div class="wu-slot is-filled" style="--el:' + el.color + '">' +
+          '<span class="wu-mono" style="width:32px;height:32px;border-radius:50%;font-size:13px">' + esc(c.ko.charAt(0)) + "</span>" +
+          '<span class="wu-slot-body"><span class="wu-slot-no">SLOT ' + (i + 1) + "</span>" +
+          '<span class="wu-slot-name">' + esc(c.ko) + "</span>" +
+          '<span class="wu-slot-meta">' + el.ko + " · " + ROLE[c.role].short + " · " + c.tier + "</span></span>" +
+          '<button type="button" class="wu-slot-x" onclick="removeSlot(' + i + ')" aria-label="' + esc(c.ko) + ' 빼기">✕</button>' +
+        "</div>";
+      } else {
+        html += '<button type="button" class="wu-slot' + (pickSlot === i ? " is-picking" : "") + '" onclick="openPicker(' + i + ')">' +
+          '<span class="wu-slot-ghost">+</span>' +
+          '<span class="wu-slot-body"><span class="wu-slot-no">SLOT ' + (i + 1) + "</span>" +
+          '<span class="wu-slot-name">공명자 선택</span>' +
+          '<span class="wu-slot-meta">눌러서 도감에서 고르기</span></span>' +
+        "</button>";
+      }
+    }
+    box.innerHTML = html;
+
+    document.getElementById("party-count").textContent = party.length + " / 3";
+
+    var avg = 0;
+    if (party.length) {
+      party.forEach(function (id) { avg += TIER_VAL[BY_ID[id].tier]; });
+      avg = avg / party.length;
+      var tierTxt = avg >= 5.9 ? "T0" : avg >= 5.4 ? "T0.5" : avg >= 4.5 ? "T1~T1.5" : avg >= 3.5 ? "T2" : "T3 이하";
+      document.getElementById("party-tier").textContent = "평균 " + tierTxt;
+    } else {
+      document.getElementById("party-tier").textContent = "평균 티어 —";
+    }
+
+    renderSynergy();
+  }
+
+  function renderSynergy() {
+    var box = document.getElementById("party-synergy");
+    if (!party.length) {
+      box.innerHTML = '<div class="wu-syn"><b>안내</b><span>3인을 채우면 속성 구성·역할 균형·티어를 계산해 보여 줍니다.</span></div>';
+      return;
+    }
+    var els = {}, roles = { dps: 0, sub: 0, sup: 0 };
+    party.forEach(function (id) {
+      var c = BY_ID[id];
+      els[c.el] = (els[c.el] || 0) + 1;
+      roles[c.role] += 1;
+    });
+    var elKeys = Object.keys(els);
+    var elTxt = elKeys.map(function (k) { return EL[k].ko + " " + els[k]; }).join(" · ");
+    var msg;
+    if (elKeys.length === 1) msg = "한 속성 집중 — 해당 속성 저항 감소 버프가 있는 탑에서 가장 강합니다.";
+    else if (elKeys.length === 2) msg = "두 속성 — 한쪽에 저항 감소 버프가 걸려도 나머지로 대응할 수 있습니다.";
+    else msg = "세 속성 분산 — 저항 대응은 좋지만 속성 버프 효과는 약해집니다.";
+
+    var roleMsg;
+    if (roles.dps >= 1 && roles.sup >= 1) roleMsg = "딜러 + 서포터 골격이 갖춰졌습니다.";
+    else if (roles.dps === 0) roleMsg = "필드 피해를 맡을 메인 딜러가 없습니다.";
+    else roleMsg = "회복 서포터가 없어 장기전에서 불리합니다.";
+
+    var html = "";
+    html += '<div class="wu-syn"><b>속성</b><span>' + esc(elTxt) + " — " + esc(msg) + "</span></div>";
+    html += '<div class="wu-syn"><b>역할</b><span>메인 ' + roles.dps + " · 서브 " + roles.sub + " · 서포 " + roles.sup +
+      " — " + esc(roleMsg) + "</span></div>";
+    if (party.length === 3) {
+      var mains = party.filter(function (id) { return BY_ID[id].role === "dps"; });
+      var tip = mains.length === 1
+        ? "반주(아웃트로)는 메인 딜러가 필드에 들어가기 직전에 두 번 끊어 쓰면 버프가 겹칩니다."
+        : "딜러가 둘 이상이면 교대 딜(퀵스왑) 위주로 운용하고, 버프 지속 시간을 확인하세요.";
+      html += '<div class="wu-syn"><b>메모</b><span>' + esc(tip) + "</span></div>";
+    }
+    box.innerHTML = html;
+  }
+
+  window.openPicker = function (slot) {
+    pickSlot = slot;
+    var panel = document.getElementById("party-picker");
+    panel.hidden = false;
+    renderPicker("");
+    var q = document.getElementById("pick-q");
+    if (q) { q.value = ""; q.focus(); }
+    renderParty();
+  };
+
+  function renderPicker(q) {
+    var list = ROSTER.filter(function (c) { return matches(c, q); });
+    list.sort(function (a, b) { return TIER_VAL[b.tier] - TIER_VAL[a.tier]; });
+    var html = list.slice(0, 80).map(function (c) {
+      var inParty = party.indexOf(c.id) >= 0;
+      return '<button type="button" class="wu-pick' + (inParty ? " is-in" : "") + '" onclick="pickChar(\'' + c.id + '\')">' +
+        esc(c.ko) + ' <span class="mono" style="opacity:.6">' + c.tier + "</span></button>";
+    }).join("");
+    document.getElementById("pick-list").innerHTML = html ||
+      '<span style="font-size:11.5px;color:var(--text-3)">검색 결과가 없습니다.</span>';
+  }
+
+  window.renderPicker = renderPicker;
+
+  window.pickChar = function (id) {
+    if (!BY_ID[id]) return;
+    var exist = party.indexOf(id);
+    if (exist >= 0) { showToast(BY_ID[id].ko + "는 이미 파티에 있습니다."); return; }
+    if (pickSlot >= 0 && pickSlot < 3) party[pickSlot] = id;
+    else if (party.length < 3) party.push(id);
+    else party[2] = id;
+    saveParty();
+    pickSlot = -1;
+    document.getElementById("party-picker").hidden = true;
+    renderParty();
+  };
+
+  window.removeSlot = function (i) {
+    party.splice(i, 1);
+    saveParty();
+    renderParty();
+  };
+
+  window.clearParty = function () {
+    party = [];
+    saveParty();
+    document.getElementById("party-picker").hidden = true;
+    renderParty();
+    showToast("파티를 비웠습니다.");
+  };
+
+  window.applyPreset = function (i) {
+    var p = PRESETS[i];
+    if (!p) return;
+    party = p.ids.slice(0, 3);
+    saveParty();
+    document.getElementById("party-picker").hidden = true;
+    renderParty();
+    showToast(p.name + " 예시를 불러왔습니다.");
+  };
+
+  window.saveMemo = function (v) { LS.set("wu_memo", v); };
+
+  window.copyParty = function () {
+    if (!party.length) { showToast("파티가 비어 있습니다."); return; }
+    var lines = party.map(function (id, i) {
+      var c = BY_ID[id];
+      return (i + 1) + ". " + c.ko + " (" + EL[c.el].ko + " · " + ROLE[c.role].ko + " · " + c.tier + ")";
+    });
+    copyText("명조 파티 구성\n" + lines.join("\n"), "파티 구성을 복사했습니다.");
+  };
+
+  function renderPresets() {
+    document.getElementById("party-presets").innerHTML = PRESETS.map(function (p, i) {
+      return '<button type="button" class="wu-btn sm" onclick="applyPreset(' + i + ')">' + esc(p.name) + "</button>";
+    }).join("");
+  }
+
+  /* --------------------------------------------------------------- 루틴 */
+  var routineState = LS.get("wu_routine", {}) || {};
+
+  function kstShift(d) { return new Date(d.getTime() + 4 * 3600 * 1000); } /* KST 05:00 경계 */
+  function dayKey(d) {
+    var t = kstShift(d);
+    return t.getUTCFullYear() + "-" + (t.getUTCMonth() + 1) + "-" + t.getUTCDate();
+  }
+  function weekKey(d) {
+    var t = kstShift(d);
+    var day = (t.getUTCDay() + 6) % 7; /* 월요일 = 0 */
+    var monday = new Date(t.getTime() - day * 86400000);
+    return monday.getUTCFullYear() + "-W" + (monday.getUTCMonth() + 1) + "-" + monday.getUTCDate();
+  }
+  function syncRoutineWindows() {
+    var dk = dayKey(new Date()), wk = weekKey(new Date());
+    if (routineState._day !== dk) {
+      ROUTINE.forEach(function (g) {
+        if (g.group !== "일일") return;
+        g.items.forEach(function (it) { delete routineState[it.k]; });
+      });
+      routineState._day = dk;
+    }
+    if (routineState._week !== wk) {
+      ROUTINE.forEach(function (g) {
+        if (g.group !== "주간") return;
+        g.items.forEach(function (it) { delete routineState[it.k]; });
+      });
+      routineState._week = wk;
+    }
+    LS.set("wu_routine", routineState);
+  }
+
+  function renderRoutine() {
+    var html = "";
+    ROUTINE.forEach(function (g) {
+      html += '<div class="wu-checkgroup"><div class="wu-grouphead"><h3>' +
+        (g.group === "일일" ? "일일 · KST 05:00 초기화" : "주간 · 월요일 05:00 초기화") +
+        '</h3><button type="button" class="wu-reset" onclick="clearGroup(\'' + g.group + '\')">이 묶음 해제</button></div>';
+      g.items.forEach(function (it) {
+        var done = !!routineState[it.k];
+        html += '<label class="wu-check' + (done ? " is-done" : "") + '">' +
+          '<input type="checkbox" data-k="' + it.k + '"' + (done ? " checked" : "") + ' onchange="toggleRoutine(this)" />' +
+          "<span><b>" + esc(it.t) + "</b><span>" + esc(it.d) + "</span></span></label>";
+      });
+      html += "</div>";
+    });
+    document.getElementById("routine-list").innerHTML = html;
+    updateRoutineMeter();
+  }
+
+  function updateRoutineMeter() {
+    var all = [], done = 0;
+    ROUTINE.forEach(function (g) {
+      g.items.forEach(function (it) { all.push(it.k); if (routineState[it.k]) done += 1; });
+    });
+    var pct = all.length ? Math.round((done / all.length) * 100) : 0;
+    document.getElementById("routine-meter").textContent = done + " / " + all.length;
+    document.getElementById("routine-progress").textContent = pct + "%";
+    document.getElementById("routine-bar").style.width = pct + "%";
+  }
+
+  window.toggleRoutine = function (input) {
+    routineState[input.getAttribute("data-k")] = input.checked;
+    LS.set("wu_routine", routineState);
+    var label = input.closest(".wu-check");
+    if (label) label.classList.toggle("is-done", input.checked);
+    updateRoutineMeter();
+  };
+
+  window.clearGroup = function (group) {
+    ROUTINE.forEach(function (g) {
+      if (g.group !== group) return;
+      g.items.forEach(function (it) { delete routineState[it.k]; });
+    });
+    LS.set("wu_routine", routineState);
+    renderRoutine();
+    showToast(group + " 항목을 모두 풀었습니다.");
+  };
+
+  window.resetRoutine = function () {
+    routineState = { _day: dayKey(new Date()), _week: weekKey(new Date()) };
+    LS.set("wu_routine", routineState);
+    renderRoutine();
+    showToast("전체 체크를 해제했습니다.");
+  };
+
+  /* ------------------------------------------------------------- 리딤 코드 */
+  function renderCodes() {
+    var act = CODES_ACTIVE.map(function (c) {
+      return '<button type="button" class="wu-code" onclick="copyCode(\'' + c.code + '\')">' +
+        '<span class="wu-code-main"><b>' + esc(c.code) + "</b><span>" + esc(c.reward) + "</span></span>" +
+        '<span class="wu-code-badge">활성</span></button>';
+    }).join("");
+    document.getElementById("code-active").innerHTML = act ||
+      '<p class="wu-note">지금 활성 상태인 코드가 없습니다.</p>';
+
+    var exp = CODES_EXPIRED.map(function (c) {
+      return '<div class="wu-code is-dead">' +
+        '<span class="wu-code-main"><b>' + esc(c.code) + "</b><span>" + esc(c.note) + " · " + esc(c.until) + " 만료</span></span>" +
+        '<span class="wu-code-badge">만료</span></div>';
+    }).join("");
+    document.getElementById("code-expired").innerHTML = exp;
+    document.getElementById("tabcount-codes").textContent = String(CODES_ACTIVE.length);
+  }
+
+  window.copyCode = function (code) {
+    copyText(code, code + " 를 복사했습니다. 게임 → 터미널 → 설정 → 기타 설정 → 교환 코드에 붙여 넣으세요.");
+  };
+
+  /* ------------------------------------------------------------ 카운트다운 */
+  function kstFive(y, m, d) { return Date.UTC(y, m, d, 20) - 86400000; } /* KST 해당 날짜 05:00 */
+  function nextDaily(now) {
+    var kst = new Date(now.getTime() + 9 * 3600 * 1000);
+    var c = kstFive(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate());
+    if (c <= now.getTime()) c += 86400000;
+    return c;
+  }
+  function nextWeekly(now) {
+    var kst = new Date(now.getTime() + 9 * 3600 * 1000);
+    var day = (kst.getUTCDay() + 6) % 7; /* 월 = 0 */
+    var c = kstFive(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate()) - day * 86400000;
+    if (c <= now.getTime()) c += 7 * 86400000;
+    return c;
+  }
+  function fmtLeft(ms) {
+    if (ms <= 0) return "갱신됨";
+    var s = Math.floor(ms / 1000);
+    var d = Math.floor(s / 86400);
+    var h = Math.floor((s % 86400) / 3600);
+    var m = Math.floor((s % 3600) / 60);
+    var sec = s % 60;
+    if (d > 0) return d + "일 " + String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0") + ":" + String(sec).padStart(2, "0");
+    return String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0") + ":" + String(sec).padStart(2, "0");
+  }
+
+  var PHASE_END = new Date("2026-12-21T12:59:00+09:00").getTime();
+  var V40 = new Date("2026-12-22T12:00:00+09:00").getTime();
+  var TOWER_RESET = new Date("2027-01-04T05:00:00+09:00").getTime();
+  var WASTE_RESET = new Date("2026-12-21T05:00:00+09:00").getTime();
+
+  function tickClocks() {
+    var now = new Date();
+    var pairs = [
+      ["cd-daily", nextDaily(now) - now.getTime()],
+      ["cd-weekly", nextWeekly(now) - now.getTime()],
+      ["cd-phase", PHASE_END - now.getTime()],
+      ["cd-40", V40 - now.getTime()],
+      ["cd-tower", TOWER_RESET - now.getTime()],
+      ["cd-waste", WASTE_RESET - now.getTime()]
+    ];
+    pairs.forEach(function (p) {
+      var el = document.getElementById(p[0]);
+      if (el) el.textContent = fmtLeft(p[1]);
+    });
+    var hero = document.getElementById("hero-phase-timer");
+    if (hero) hero.textContent = fmtLeft(PHASE_END - now.getTime());
+  }
+
+  /* ------------------------------------------------------- 웨이브플레이트 */
+  window.calcPlate = function () {
+    var input = document.getElementById("plate-now");
+    var out = document.getElementById("plate-out");
+    var v = parseInt(input.value, 10);
+    if (isNaN(v) || v < 0) v = 0;
+    if (v > 240) v = 240;
+    if (v >= 240) {
+      out.innerHTML = "지금 가득입니다. 이후에는 <strong>웨이브플레이트 결정</strong>이 12분에 1개씩 최대 480까지 쌓입니다.";
+      return;
+    }
+    var need = 240 - v;
+    var mins = need * 6;
+    var h = Math.floor(mins / 60), m = mins % 60;
+    out.innerHTML = need + " 남음 → <strong>" + (h > 0 ? h + "시간 " : "") + m + "분</strong> 뒤 가득(" +
+      v + " + " + need + " = 240). 연성 도전 " + Math.floor(need / 40) + "회 또는 보스 " + Math.floor(need / 60) + "회분.";
+  };
+
+  /* ----------------------------------------------------------- 초기 실행 */
+  function boot() {
+    applyTheme(LS.get("wu_theme", "dark"));
+
+    renderFilterChips();
+    renderRoster();
+    renderElSummary();
+    renderPresets();
+    renderParty();
+    renderCodes();
+
+    var memo = LS.get("wu_memo", "");
+    if (memo) document.getElementById("party-memo").value = memo;
+
+    syncRoutineWindows();
+    renderRoutine();
+
+    document.getElementById("plate-now").value = LS.get("wu_plate", 0) || 0;
+    calcPlate();
+    document.getElementById("plate-now").addEventListener("change", function () {
+      LS.set("wu_plate", parseInt(this.value, 10) || 0);
+    });
+
+    tickClocks();
+    setInterval(tickClocks, 1000);
+
+    var hash = (location.hash || "").replace("#tab-", "");
+    if (hash === "roster" || hash === "tower" || hash === "routine" || hash === "codes") {
+      switchTab(hash);
+    } else {
+      switchTab("roster");
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        if (document.getElementById("char-modal").classList.contains("open")) closeChar();
+        else if (!document.getElementById("party-picker").hidden) {
+          document.getElementById("party-picker").hidden = true;
+          pickSlot = -1;
+          renderParty();
+        }
+      }
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+</body>
+</html>

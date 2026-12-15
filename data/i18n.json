@@ -1958,6 +1958,111 @@
       "en": "Replica teams",
       "zh-Hant": "複製隊伍"
     },
+    "nav.tft": {
+      "ko": "롤토체스",
+      "en": "Teamfight Tactics",
+      "zh-Hant": "聯盟戰棋"
+    },
+    "hub.tft.release": {
+      "ko": "패치 19.1",
+      "en": "Patch 19.1",
+      "zh-Hant": "19.1 版本"
+    },
+    "hub.tft.card": {
+      "ko": "메타 덱 9종 티어표 · 아이템 36종 조합 계산기 · 증강 티어",
+      "en": "9 meta deck tiers · 36-item combine calculator · augment tiers",
+      "zh-Hant": "9 套版本陣容梯度 · 36 件合成裝備計算器 · 強化梯度"
+    },
+    "hub.tft.genre": {
+      "ko": "오토배틀러 · 전략",
+      "en": "Auto battler · Strategy",
+      "zh-Hant": "自走棋 · 策略"
+    },
+    "hub.tft.mod.decks": {
+      "ko": "메타 덱 티어표",
+      "en": "Meta deck tiers",
+      "zh-Hant": "版本陣容梯度"
+    },
+    "hub.tft.mod.items": {
+      "ko": "아이템 조합 계산기",
+      "en": "Item combine calculator",
+      "zh-Hant": "裝備合成計算器"
+    },
+    "hub.tft.mod.aug": {
+      "ko": "증강 티어 · 팁",
+      "en": "Augment tiers & tips",
+      "zh-Hant": "強化梯度與技巧"
+    },
+    "nav.arc-raiders": {
+      "ko": "아크 레이더스",
+      "en": "ARC Raiders",
+      "zh-Hant": "ARC Raiders"
+    },
+    "hub.arc-raiders.release": {
+      "ko": "패치 2.10.0",
+      "en": "Patch 2.10.0",
+      "zh-Hant": "2.10.0 版本"
+    },
+    "hub.arc-raiders.card": {
+      "ko": "무기 26종 티어·비교표 · 출격 로드아웃 플래너 · 맵 7종·ARC 26종",
+      "en": "26-weapon tiers & compare · raid loadout planner · 7 maps, 26 ARC types",
+      "zh-Hant": "26 把武器梯度比較 · 出擊配裝規劃 · 7 張地圖與 26 種 ARC"
+    },
+    "hub.arc-raiders.genre": {
+      "ko": "익스트랙션 슈터",
+      "en": "Extraction shooter",
+      "zh-Hant": "撤離射擊"
+    },
+    "hub.arc-raiders.mod.weapons": {
+      "ko": "무기 · 장비 티어표",
+      "en": "Weapon & gear tiers",
+      "zh-Hant": "武器與裝備梯度"
+    },
+    "hub.arc-raiders.mod.planner": {
+      "ko": "로드아웃 플래너",
+      "en": "Loadout planner",
+      "zh-Hant": "配裝規劃"
+    },
+    "hub.arc-raiders.mod.maps": {
+      "ko": "맵 · ARC 약점",
+      "en": "Maps & ARC weaknesses",
+      "zh-Hant": "地圖與 ARC 弱點"
+    },
+    "nav.wuwa": {
+      "ko": "명조",
+      "en": "Wuthering Waves",
+      "zh-Hant": "鳴潮"
+    },
+    "hub.wuwa.release": {
+      "ko": "버전 3.8",
+      "en": "Version 3.8",
+      "zh-Hant": "3.8 版本"
+    },
+    "hub.wuwa.card": {
+      "ko": "공명자 61명 도감·티어 · 역경의 탑 파티 빌더 · 리딤 코드",
+      "en": "61-resonator codex & tiers · Tower party builder · redeem codes",
+      "zh-Hant": "61 名共鳴者圖鑑與梯度 · 逆境之塔隊伍配置 · 兌換碼"
+    },
+    "hub.wuwa.genre": {
+      "ko": "오픈월드 액션 RPG",
+      "en": "Open-world action RPG",
+      "zh-Hant": "開放世界動作 RPG"
+    },
+    "hub.wuwa.mod.roster": {
+      "ko": "공명자 도감 61명",
+      "en": "61-resonator codex",
+      "zh-Hant": "61 名共鳴者圖鑑"
+    },
+    "hub.wuwa.mod.tower": {
+      "ko": "역경의 탑 빌더",
+      "en": "Tower team builder",
+      "zh-Hant": "逆境之塔配置"
+    },
+    "hub.wuwa.mod.codes": {
+      "ko": "리딤 코드",
+      "en": "Redeem codes",
+      "zh-Hant": "兌換碼"
+    },
     "hub.tool.lol-aug.tag": {
       "ko": "LoL · 증바람",
       "en": "LoL · Mayhem",

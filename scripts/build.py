@@ -101,6 +101,43 @@ EXTRA_APPS = {
             ("hub.pokemon.mod.team", "#tab-team"),
         ],
     },
+    "tft": {
+        "lang": "ko", "sitemap": True, "label_key": "nav.tft",
+        "title_en": "Teamfight Tactics",
+        "release_note_key": "hub.tft.release",
+        "accent": "#eab308",
+        "mark": "TF",
+        # mods 의 #앵커는 site/extra/tft/index.html 의 탭 버튼 id 와 같아야 합니다.
+        "mods": [
+            ("hub.tft.mod.decks", "#tab-decks"),
+            ("hub.tft.mod.items", "#tab-items"),
+            ("hub.tft.mod.aug", "#tab-aug"),
+        ],
+    },
+    "arc-raiders": {
+        "lang": "ko", "sitemap": True, "label_key": "nav.arc-raiders",
+        "title_en": "ARC Raiders",
+        "release_note_key": "hub.arc-raiders.release",
+        "accent": "#f97316",
+        "mark": "AR",
+        "mods": [
+            ("hub.arc-raiders.mod.weapons", "#tab-weapons"),
+            ("hub.arc-raiders.mod.planner", "#tab-planner"),
+            ("hub.arc-raiders.mod.maps", "#tab-maps"),
+        ],
+    },
+    "wuwa": {
+        "lang": "ko", "sitemap": True, "label_key": "nav.wuwa",
+        "title_en": "Wuthering Waves",
+        "release_note_key": "hub.wuwa.release",
+        "accent": "#4fd3e0",
+        "mark": "W",
+        "mods": [
+            ("hub.wuwa.mod.roster", "#tab-roster"),
+            ("hub.wuwa.mod.tower", "#tab-tower"),
+            ("hub.wuwa.mod.codes", "#tab-codes"),
+        ],
+    },
 }
 
 # 허브 첫 화면에서 바로 눌러 들어가는 실전 도구. (i18n 키, 게임 slug 또는 None, href)

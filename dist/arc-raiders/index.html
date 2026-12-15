@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>아크 레이더스 무기 티어 · 로드아웃 플래너 | 맵·ARC 공략 2.10.0</title>
+<meta name="description" content="아크 레이더스(ARC Raiders) 2.10.0 기준 무기 26종 티어·비교표(사거리·클래스·탄약 필터), 출격 로드아웃 플래너와 체크리스트, 맵 7종 해금·탈출 정리, ARC 적 26종 약점 공략을 한 화면에 모았습니다." />
+<!-- NEXA 애드센스 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5619557886268899" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://goldmir-95.github.io/arc-raiders/">
+<link rel="alternate" hreflang="ko" href="https://goldmir-95.github.io/arc-raiders/">
+<link rel="alternate" hreflang="x-default" href="https://goldmir-95.github.io/arc-raiders/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NEXA">
+<meta property="og:title" content="아크 레이더스 무기 티어 · 로드아웃 플래너">
+<meta property="og:description" content="무기 26종 티어·비교표, 출격 로드아웃 플래너, 맵 7종과 ARC 26종 약점 공략. 2.10.0 기준.">
+<meta property="og:url" content="https://goldmir-95.github.io/arc-raiders/">
+<meta property="og:image" content="https://goldmir-95.github.io/assets/img/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0d10">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"NEXA 아크 레이더스 무기·로드아웃 허브","url":"https://goldmir-95.github.io/arc-raiders/","applicationCategory":"GameApplication","inLanguage":"ko","description":"아크 레이더스 2.10.0 기준 무기 26종 티어·비교표와 출격 로드아웃 플래너, 맵·ARC 적 공략을 한 화면에 모은 비공식 정보 허브입니다.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"NEXA","url":"https://goldmir-95.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NEXA","item":"https://goldmir-95.github.io/"},{"@type":"ListItem","position":2,"name":"아크 레이더스","item":"https://goldmir-95.github.io/arc-raiders/"}]}]}</script>
+<style>
+  /* ==========================================================================
+     아크 레이더스 허브 — NEXA 독립 앱 시트
+     러스트 벨트의 녹슨 철판 · 짙은 차콜 · 신호등 주황(ARC 스캐너 색에서 착안)
+     공통 뼈대(nx-top · nx-tabbar · nx-layout · nx-rail)는 nexa-chrome.css 를 그대로 씁니다.
+     ========================================================================== */
+  :root {
+    --bg: #0b0d10;
+    --bg-2: #0e1116;
+    --panel: #12161c;
+    --panel-2: #171c24;
+    --panel-3: #1e242e;
+    --line: rgba(255, 255, 255, 0.075);
+    --line-2: rgba(249, 115, 22, 0.34);
+    --text: #e8eaf0;
+    --text-2: #9aa4b4;
+    --text-3: #6c7686;
+    --gold: #f97316;
+    --gold-2: #ffb37a;
+    --gold-soft: rgba(249, 115, 22, 0.12);
+    --teal: #4ade80;
+    --teal-soft: rgba(74, 222, 128, 0.12);
+    --blue: #6aa9e9;
+    --blue-soft: rgba(106, 169, 233, 0.13);
+    --violet: #a98bf0;
+    --violet-soft: rgba(169, 139, 240, 0.13);
+    --red: #f0614f;
+    --red-soft: rgba(240, 97, 79, 0.13);
+    --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+  html[data-theme="light"] {
+    --bg: #f4f4f2; --bg-2: #ececea; --panel: #ffffff; --panel-2: #faf9f7; --panel-3: #f1efeb;
+    --line: rgba(20, 24, 32, 0.11); --line-2: rgba(180, 80, 20, 0.36);
+    --text: #14181f; --text-2: #4d5665; --text-3: #78818f;
+    --gold: #b4530c; --gold-2: #8a3d06; --gold-soft: rgba(180, 83, 12, 0.1);
+    --teal: #0f8a4c; --teal-soft: rgba(15, 138, 76, 0.1);
+    --blue: #1f68ac; --blue-soft: rgba(31, 104, 172, 0.1);
+    --violet: #6b46c1; --violet-soft: rgba(107, 70, 193, 0.1);
+    --red: #b3341f; --red-soft: rgba(179, 52, 31, 0.1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 14.5px;
+    line-height: 1.55;
+    background:
+      radial-gradient(880px 420px at 84% -12%, rgba(249, 115, 22, 0.11), transparent 62%),
+      radial-gradient(700px 340px at 2% 0%, rgba(106, 169, 233, 0.08), transparent 60%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--gold-2); }
+  h1, h2, h3, h4 { margin: 0; line-height: 1.28; letter-spacing: -0.02em; }
+  p { margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  img { display: block; max-width: 100%; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  input, select { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+  /* ------------------------------------------------ 상단 요약 배너 */
+  .strip-note { margin-top: 8px; font-size: 11.5px; color: var(--text-3); }
+
+  /* ------------------------------------------------ 공통 칩 · 필터 */
+  .fbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  .fgroup { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .fgroup > span.lb { font-size: 10.5px; font-weight: 800; letter-spacing: .06em; color: var(--text-3); margin-right: 2px; }
+  .chip {
+    padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line);
+    background: transparent; color: var(--text-2); font-size: 11.5px; font-weight: 700; white-space: nowrap;
+  }
+  .chip:hover { color: var(--text); border-color: var(--line-2); }
+  .chip[aria-pressed="true"] { color: var(--gold-2); border-color: var(--line-2); background: var(--gold-soft); }
+  .search { display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2); margin-left: auto; }
+  .search input { width: 168px; border: 0; background: transparent; outline: none; font-size: 12.5px; }
+  .search input::placeholder { color: var(--text-3); }
+  .count-note { font-size: 11px; color: var(--text-3); }
+  @media (max-width: 760px) { .search { margin-left: 0; width: 100%; } .search input { width: 100%; } }
+
+  /* ------------------------------------------------ 무기 표 */
+  .wthead, .wrow {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) 74px 56px 54px 52px 72px 72px 38px;
+    align-items: center; gap: 8px; padding: 8px 14px;
+  }
+  .wthead {
+    border-bottom: 1px solid var(--line); background: var(--panel-2);
+    font-size: 10px; font-weight: 800; letter-spacing: .05em; color: var(--text-3); text-transform: uppercase;
+  }
+  .wrow {
+    width: 100%; text-align: left; background: transparent;
+    border: 0; border-bottom: 1px solid var(--line); padding-block: 7px; cursor: pointer;
+  }
+  .wrow:last-child { border-bottom: 0; }
+  .wrow:hover { background: rgba(249, 115, 22, 0.055); }
+  .wrow:focus-visible { outline: 2px solid var(--line-2); outline-offset: -2px; }
+  .wrow .rk { font-size: 11px; color: var(--text-3); font-variant-numeric: tabular-nums; text-align: center; }
+  .wname { min-width: 0; }
+  .wname strong { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 800; }
+  .wname small { display: block; margin-top: 1px; font-size: 10.5px; color: var(--text-3); }
+  .rar { padding: 1px 6px; border-radius: 5px; font-size: 9.5px; font-weight: 800; letter-spacing: .02em; white-space: nowrap; }
+  .rar.c { background: rgba(255,255,255,.07); color: var(--text-2); }
+  .rar.u { background: var(--teal-soft); color: var(--teal); }
+  .rar.r { background: var(--blue-soft); color: var(--blue); }
+  .rar.e { background: var(--violet-soft); color: var(--violet); }
+  .rar.l { background: linear-gradient(150deg, #ffd39a, var(--gold)); color: #221104; }
+  html[data-theme="light"] .rar.l { color: #2a1503; }
+  .cell { font-size: 12px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+  .cell b { color: var(--text); font-weight: 700; }
+  .cell small { display: block; font-size: 9.5px; color: var(--text-3); }
+  .tierpair { display: flex; gap: 3px; }
+  .tt { display: grid; place-items: center; min-width: 26px; padding: 1px 4px; border-radius: 5px; font-size: 10.5px; font-weight: 800; }
+  .tt.s { background: linear-gradient(160deg, #ffd39a, var(--gold)); color: #221104; }
+  html[data-theme="light"] .tt.s { color: #2a1503; }
+  .tt.a { background: var(--gold-soft); color: var(--gold-2); border: 1px solid var(--line-2); }
+  .tt.b { background: var(--blue-soft); color: var(--blue); }
+  .tt.c { background: rgba(255,255,255,.06); color: var(--text-3); }
+  .tt.x { background: var(--red-soft); color: var(--red); }
+  .cmpbtn {
+    display: grid; place-items: center; width: 28px; height: 22px; border-radius: 6px;
+    border: 1px solid var(--line); background: var(--panel-2); color: var(--text-3);
+    font-size: 12px; font-weight: 800; line-height: 1;
+  }
+  .cmpbtn:hover { color: var(--gold-2); border-color: var(--line-2); }
+  .cmpbtn[aria-pressed="true"] { background: var(--gold-soft); border-color: var(--line-2); color: var(--gold-2); }
+  @media (max-width: 900px) {
+    .wthead, .wrow { grid-template-columns: 20px minmax(0,1fr) 52px 52px 72px 36px; }
+    .wthead .hide-m, .wrow .hide-m { display: none; }
+  }
+  @media (max-width: 560px) {
+    .wthead, .wrow { grid-template-columns: minmax(0,1fr) 68px 32px; }
+    .wthead .hide-s, .wrow .hide-s { display: none; }
+    .wthead .rk, .wrow .rk { display: none; }
+  }
+
+  /* ------------------------------------------------ 비교 트레이 */
+  .cmp-tray { padding: 10px 14px; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, var(--gold-soft), transparent); }
+  .cmp-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .cmp-head strong { font-size: 12.5px; }
+  .cmp-head .count-note { margin-left: auto; }
+  .cmp-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
+  .cmp-table th, .cmp-table td { padding: 5px 7px; border-top: 1px solid var(--line); text-align: left; }
+  .cmp-table thead th { border-top: 0; font-size: 10.5px; color: var(--text-3); font-weight: 800; }
+  .cmp-table td:first-child, .cmp-table th:first-child { color: var(--text-3); font-size: 11px; white-space: nowrap; }
+  .cmp-table td b { font-variant-numeric: tabular-nums; }
+  .cmp-empty { padding: 6px 0 2px; font-size: 11.5px; color: var(--text-3); }
+
+  /* ------------------------------------------------ 표 아래 각주 */
+  .note { margin: 0; padding: 9px 12px; border-radius: 10px; border: 1px dashed var(--line-2); font-size: 11.5px; line-height: 1.6; color: var(--text-3); }
+  .note a { color: var(--gold-2); }
+
+  /* ------------------------------------------------ 장비 표 */
+  .eq-row { display: grid; grid-template-columns: 108px 66px 66px 66px minmax(0,1fr); gap: 8px; align-items: center; padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 12px; }
+  .eq-row:last-child { border-bottom: 0; }
+  .eq-row.head { background: var(--panel-2); font-size: 10px; font-weight: 800; letter-spacing: .05em; color: var(--text-3); text-transform: uppercase; }
+  .eq-row b { font-size: 12.5px; }
+  .eq-row .val { font-variant-numeric: tabular-nums; color: var(--text-2); }
+  .eq-row .hintx { font-size: 11px; color: var(--text-3); }
+  @media (max-width: 640px) {
+    .eq-row { grid-template-columns: 92px 1fr; }
+    .eq-row .hide-m { display: none; }
+  }
+
+  /* ------------------------------------------------ 플래너 */
+  .pl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 620px) { .pl-grid { grid-template-columns: 1fr; } }
+  .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .field > span { font-size: 10.5px; font-weight: 800; letter-spacing: .05em; color: var(--text-3); text-transform: uppercase; }
+  .field select, .field input[type="number"] {
+    width: 100%; padding: 7px 8px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--panel-2); font-size: 12.5px;
+  }
+  .field select:focus, .field input:focus { outline: none; border-color: var(--line-2); }
+  .pl-sum { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
+  .pl-sum div { flex: 1 1 120px; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel-2); }
+  .pl-sum b { display: block; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--gold-2); }
+  .pl-sum span { font-size: 10px; color: var(--text-3); }
+  .warn { margin-top: 9px; padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(240, 97, 79, .4); background: var(--red-soft); color: var(--red); font-size: 11.5px; font-weight: 700; }
+  .warn[hidden] { display: none; }
+  .pl-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line-2);
+    background: var(--panel-2); color: var(--text); font-size: 12px; font-weight: 700;
+  }
+  .btn:hover { background: var(--panel-3); color: var(--text); }
+  .btn-accent { background: linear-gradient(160deg, #ffc38c, var(--gold)); border-color: transparent; color: #241204; }
+  .btn-accent:hover { color: #241204; filter: brightness(1.05); }
+  .qrow { display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 8px; align-items: center; margin-top: 8px; }
+  .qrow > span { font-size: 10.5px; font-weight: 800; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .qrow select { width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2); font-size: 12px; }
+  .saved { font-size: 10.5px; color: var(--text-3); }
+
+  /* ------------------------------------------------ 맵 */
+  .map-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 10px; padding: 12px 14px; }
+  .map-card { border: 1px solid var(--line); border-radius: 11px; overflow: hidden; background: var(--panel-2); }
+  .map-thumb { position: relative; height: 108px; background: var(--panel-3); }
+  .map-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .map-thumb .badge {
+    position: absolute; left: 8px; bottom: 8px; padding: 2px 7px; border-radius: 999px;
+    background: rgba(11, 13, 16, .82); color: var(--gold-2); font-size: 10px; font-weight: 800;
+    border: 1px solid var(--line-2); backdrop-filter: blur(4px);
+  }
+  .map-body { padding: 9px 10px 11px; }
+  .map-body strong { font-size: 13px; font-weight: 800; }
+  .map-body .sub { margin-top: 2px; font-size: 10.5px; color: var(--text-3); }
+  .map-body p { margin-top: 6px; font-size: 11.5px; line-height: 1.55; color: var(--text-2); }
+
+  /* ------------------------------------------------ ARC */
+  .arc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(272px, 1fr)); gap: 10px; padding: 12px 14px; }
+  .arc-card { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 9px; padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); }
+  .arc-card.ic { border-color: var(--line-2); background: linear-gradient(160deg, var(--gold-soft), transparent 70%), var(--panel-2); }
+  .arc-icon { width: 44px; height: 44px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel-3); padding: 3px; object-fit: contain; }
+  .arc-card h4 { display: flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 800; }
+  .arc-card .kind { font-size: 10px; color: var(--text-3); font-weight: 700; }
+  .arc-card dl { margin: 5px 0 0; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 2px 6px; font-size: 11px; }
+  .arc-card dt { color: var(--text-3); font-weight: 700; }
+  .arc-card dd { margin: 0; color: var(--text-2); line-height: 1.5; }
+  @media (max-width: 520px) { .arc-grid { grid-template-columns: 1fr; } }
+
+  /* ------------------------------------------------ 우측 패널 부품 */
+  .railkv { display: grid; gap: 0; }
+  .railkv > div { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 8px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 11.5px; }
+  .railkv > div:first-child { border-top: 0; padding-top: 0; }
+  .railkv dt { color: var(--text-3); font-weight: 700; }
+  .railkv dd { margin: 0; }
+  .railkv dd b { color: var(--gold-2); font-weight: 800; }
+  .rail-list { display: grid; gap: 5px; margin-top: 4px; }
+  .rail-list li { position: relative; padding-left: 11px; font-size: 11.5px; line-height: 1.55; color: var(--text-2); }
+  .rail-list li::before { content: ""; position: absolute; left: 2px; top: .58em; width: 3px; height: 3px; border-radius: 50%; background: var(--gold); }
+  .rail-load { display: grid; gap: 5px; margin: 6px 0 9px; }
+  .rail-load li { display: flex; align-items: baseline; gap: 6px; font-size: 11.5px; color: var(--text-2); }
+  .rail-load li b { flex: none; min-width: 52px; font-size: 10px; font-weight: 800; color: var(--text-3); letter-spacing: .04em; }
+  .divider { height: 1px; background: var(--line); margin: 9px 0; }
+
+  /* ------------------------------------------------ 모달 */
+  .modal { position: fixed; inset: 0; z-index: 80; display: none; padding: 20px; background: rgba(4, 6, 9, .76); backdrop-filter: blur(4px); overflow-y: auto; }
+  .modal.open { display: grid; place-items: start center; }
+  .modal-box { width: min(620px, 100%); margin: 22px 0; border-radius: 14px; border: 1px solid var(--line-2); background: var(--panel); overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .9); }
+  .m-head { display: flex; align-items: center; gap: 9px; padding: 13px 14px; border-bottom: 1px solid var(--line); background: linear-gradient(120deg, var(--gold-soft), transparent 72%); }
+  .m-head h3 { font-size: 17px; }
+  .m-head small { display: block; font-size: 11px; color: var(--text-3); font-weight: 600; }
+  .m-close { margin-left: auto; width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text-2); }
+  .m-body { padding: 12px 14px 15px; display: flex; flex-direction: column; gap: 11px; }
+  .m-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .m-stats div { padding: 7px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2); }
+  .m-stats span { display: block; font-size: 9.5px; color: var(--text-3); }
+  .m-stats b { font-size: 13px; font-variant-numeric: tabular-nums; }
+  .m-sub { font-size: 10.5px; font-weight: 800; letter-spacing: .06em; color: var(--text-3); text-transform: uppercase; }
+  .m-parts { display: grid; gap: 4px; }
+  .m-parts li { padding: 6px 9px; border-radius: 7px; border: 1px solid var(--line); background: var(--panel-2); font-size: 11.5px; color: var(--text-2); }
+  .m-slots { display: flex; flex-wrap: wrap; gap: 4px; }
+  .m-note { font-size: 11.5px; line-height: 1.6; color: var(--text-2); }
+  @media (max-width: 520px) { .m-stats { grid-template-columns: repeat(2, 1fr); } }
+
+  /* ------------------------------------------------ 푸터 */
+  .foot { border-top: 1px solid var(--line); background: var(--bg-2); padding: 20px 0 28px; }
+  .foot-inner { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; justify-content: space-between; }
+  .foot-brand { font-size: 12px; font-weight: 800; letter-spacing: .16em; color: var(--gold); }
+  .foot-note { margin-top: 5px; max-width: 640px; font-size: 11px; line-height: 1.62; color: var(--text-3); }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--text-2); }
+
+  .empty { padding: 24px 14px; text-align: center; color: var(--text-3); font-size: 12.5px; }
+</style>
+<link rel="stylesheet" href="/assets/css/nexa-chrome.css?v=bdac88d593">
+</head>
+<body>
+
+<a class="nx-skip" href="#main">본문으로 건너뛰기</a>
+<header class="nx-top">
+  <div class="nx-shell nx-top-inner">
+    <a class="nx-brand" href="/ko/" aria-label="NEXA 홈">
+      <span class="nx-brand-mark" aria-hidden="true">N</span>
+      <span class="nx-brand-site">NEXA</span>
+      <span class="nx-brand-sep" aria-hidden="true">/</span>
+      <span class="nx-brand-title">아크 레이더스</span>
+    </a>
+    <nav class="nx-games" id="nx-games" aria-label="주 메뉴"><a class="nx-games-home" href="/ko/">게임 목록</a><div class="nx-mega" data-nx-mega><button class="nx-mega-btn is-current" type="button" data-nx-mega-btn aria-expanded="false" aria-controls="nx-mega-panel"><span>전체 게임</span><span class="nx-mega-count" aria-hidden="true">14</span><span class="nx-mega-caret" aria-hidden="true">▾</span></button><div class="nx-mega-panel" id="nx-mega-panel" data-nx-mega-panel hidden><div class="nx-mega-grid"><details class="nx-mega-col" open><summary class="nx-mega-head"><span>전략 · 배틀</span><small>MOBA · 오토배틀러 · 대전</small></summary><ul class="nx-mega-list"><li><a href="/lol/">LoL · 증바람</a></li><li><a href="/pokemon/">포켓몬 챔피언스</a></li><li><a href="/tft/">롤토체스</a></li><li><a class="nx-mega-all" href="/ko/?genre=battle#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>오픈월드 · RPG</span><small>서브컬처 · 오픈월드 액션 RPG</small></summary><ul class="nx-mega-list"><li><a href="/silver-palace/">실버 팰리스</a></li><li><a href="/ko/ananta/">아난타</a></li><li><a href="/ko/palworld-mobile/">팰월드 모바일</a></li><li><a href="/wuwa/">명조</a></li><li><span class="nx-mega-soon">원신<small>순차 오픈 예정</small></span></li><li><span class="nx-mega-soon">붕괴: 스타레일<small>순차 오픈 예정</small></span></li><li><a class="nx-mega-all" href="/ko/?genre=rpg#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>슈터 · 액션</span><small>오픈월드 슈터 · 추출 슈터</small></summary><ul class="nx-mega-list"><li><a href="/ko/gta-6/">GTA 6</a></li><li><a href="/arc-raiders/" aria-current="page">아크 레이더스</a></li><li><a class="nx-mega-all" href="/ko/?genre=shooter#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>MMORPG · 로그라이크</span><small>MMORPG · 로그라이크 덱빌딩</small></summary><ul class="nx-mega-list"><li><a href="/ko/dednet/">PUBG: DED.NET</a></li><li><span class="nx-mega-soon">메이플스토리<small>순차 오픈 예정</small></span></li><li><span class="nx-mega-soon">슬레이 더 스파이어 2<small>순차 오픈 예정</small></span></li><li><a class="nx-mega-all" href="/ko/?genre=roguelike#games">전체 보기 →</a></li></ul></details></div><p class="nx-mega-foot"><a href="/ko/#games">장르별 전체 목록 →</a></p></div></div><a class="nx-quick" href="/silver-palace/">실버 팰리스</a><a class="nx-quick" href="/lol/">LoL</a><a class="nx-quick" href="/ko/ananta/">아난타</a><span class="nx-games-sep" aria-hidden="true"></span><a href="/ko/guides/">가이드</a><a href="/ko/about/">소개</a></nav>
+    <div class="nx-utils">
+      <span class="nx-chip nx-chip--data">2.10.0</span>
+      <button type="button" class="nx-icon-btn nx-nav-toggle" data-nx-nav-toggle
+              aria-expanded="false" aria-controls="nx-games" aria-label="메뉴"><span aria-hidden="true"></span></button>
+      <button type="button" class="nx-icon-btn" id="theme-btn" onclick="toggleTheme()" aria-label="밝은 테마로 전환">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="nx-tabbar">
+  <div class="nx-shell nx-tabbar-inner">
+    <div class="nx-tabs" role="tablist" aria-label="아크 레이더스 화면">
+      <button type="button" class="nx-tab" role="tab" id="tab-weapons" aria-selected="true" aria-controls="view-weapons" onclick="setTab('weapons')">무기 · 장비 <small>26종</small></button>
+      <button type="button" class="nx-tab" role="tab" id="tab-planner" aria-selected="false" aria-controls="view-planner" onclick="setTab('planner')">로드아웃 플래너 <small>체크리스트</small></button>
+      <button type="button" class="nx-tab" role="tab" id="tab-maps" aria-selected="false" aria-controls="view-maps" onclick="setTab('maps')">맵 · ARC <small>7맵 · 26종</small></button>
+    </div>
+    <span class="nx-tabbar-meta is-text mono">2.10.0 · 2026-12-15 기준</span>
+  </div>
+</div>
+
+<section class="nx-strip">
+  <div class="nx-shell nx-strip-inner">
+    <div>
+      <p class="nx-eyebrow">EXTRACTION SHOOTER · ARC RAIDERS</p>
+      <h1>아크 레이더스 <em>무기 · 로드아웃 허브</em></h1>
+      <p class="nx-lede">사거리·탄약·클래스로 거르는 무기 26종 비교표와, 출격 전에 그대로 짚는 로드아웃 체크리스트. 맵 7종 해금·탈출 정보와 ARC 26종 약점까지 한 화면에 모았습니다.</p>
+      <div class="nx-kpis">
+        <div><b>26</b><span>무기</span></div>
+        <div><b>7</b><span>맵</span></div>
+        <div><b>26</b><span>ARC 적</span></div>
+        <div><b>2.10.0</b><span>현재 버전</span></div>
+      </div>
+      <p class="strip-note">수치는 ARC Raiders 위키(무기·탄약·방패·증강 표) 기준, 티어는 2.9.0 기준 커뮤니티 집계입니다.</p>
+    </div>
+    <ul class="nx-strip-art" aria-label="게임 상태 요약">
+      <li><b>PC</b>스팀 · 에픽</li>
+      <li><b>PS5</b>Xbox X|S</li>
+      <li><b>30분</b>라운드</li>
+      <li class="is-live"><b class="live">휴전</b>PvE 로테이션</li>
+    </ul>
+  </div>
+</section>
+
+<div class="nx-shell nx-layout">
+  <main class="nx-main" id="main">
+
+    <!-- ============================ 무기 · 장비 ============================ -->
+    <section class="nx-panel" id="view-weapons" role="tabpanel" aria-labelledby="tab-weapons">
+      <div class="nx-card">
+        <div class="nx-ch">
+          <h2>무기 티어 · 비교표</h2>
+          <small>행을 누르면 상세 · 스탯 · 추천 파츠</small>
+          <span class="nx-sp count-note" id="wcount">26종</span>
+        </div>
+        <div class="fbar">
+          <div class="fgroup" id="f-range" role="group" aria-label="사거리 필터"></div>
+          <div class="fgroup" id="f-class" role="group" aria-label="클래스 필터"></div>
+          <div class="fgroup" id="f-ammo" role="group" aria-label="탄약 필터"></div>
+          <label class="search">
+            <span aria-hidden="true">⌕</span>
+            <input id="wq" type="search" placeholder="무기 이름 (anvil, 렌…) " aria-label="무기 검색" autocomplete="off">
+          </label>
+        </div>
+        <div class="cmp-tray" id="cmp-tray">
+          <div class="cmp-head">
+            <strong>무기 비교</strong>
+            <span class="count-note">행 오른쪽 ＋ 를 눌러 최대 3정까지 담습니다</span>
+            <button type="button" class="btn" onclick="clearCmp()" id="cmp-clear" hidden>비우기</button>
+          </div>
+          <p class="cmp-empty" id="cmp-empty">아직 담은 무기가 없습니다.</p>
+          <div id="cmp-body"></div>
+        </div>
+        <div class="wthead" aria-hidden="true">
+          <span class="rk">#</span><span>무기</span><span class="hide-m">클래스</span>
+          <span class="hide-s">탄약</span><span class="hide-m">피해</span><span class="hide-s">사거리</span>
+          <span class="hide-m">관통</span><span>PvE / PvP</span><span></span>
+        </div>
+        <div id="wrows"></div>
+        <div style="padding:11px 14px 13px">
+          <p class="note">피해·연사·탄창·사거리 숫자는 ARC Raiders 위키의 무기 표를 그대로 옮겼고, 관통 등급은 탄약 종류 규칙(경량 &lt; 산탄 &lt; 중형 &lt; 중량 &lt; 런처)에 따릅니다. <b>PvE/PvP 티어</b>는 2.9.0 기준 커뮤니티 집계(RATWATCH.GG·gamer-guides 등)를 종합한 값이라 매체마다 한 칸씩 다를 수 있습니다. 2.9.0은 명중 판정만 손봐 무기 피해·연사는 바뀌지 않았습니다.</p>
+        </div>
+      </div>
+
+      <div class="nx-card">
+        <div class="nx-ch">
+          <h2>방패 · 증강 · 퀵유즈</h2>
+          <small>무기는 탄만 있으면 되지만, 방패는 증강이 받쳐 줘야 합니다</small>
+        </div>
+        <div class="eq-row head" aria-hidden="true">
+          <span>방패</span><span>충전</span><span class="hide-m">경감</span><span class="hide-m">이속</span><span>호환 증강</span>
+        </div>
+        <div class="eq-row">
+          <b>Light Shield</b><span class="val">40</span><span class="val hide-m">40%</span><span class="val hide-m">없음</span>
+          <span class="hintx">모든 증강 · 무게 5.0 · 프리 로드아웃 기본 지급</span>
+        </div>
+        <div class="eq-row">
+          <b>Medium Shield</b><span class="val">70</span><span class="val hide-m">42.5%</span><span class="val hide-m">-5%</span>
+          <span class="hintx">Combat Mk.1·Mk.2, Tactical Mk.2, Looting Mk.3(Survivor) 등 · 무게 7.0</span>
+        </div>
+        <div class="eq-row">
+          <b>Heavy Shield</b><span class="val">80</span><span class="val hide-m">52.5%</span><span class="val hide-m">-15%</span>
+          <span class="hintx">Combat Mk.2·Mk.3(Aggressive), Tactical Mk.3(Defensive), Looting Mk.3(Safekeeper) · 무게 9.0</span>
+        </div>
+        <div class="eq-row" style="border-top:1px solid var(--line)">
+          <b>증강 핵심</b><span class="val hide-m"></span><span class="val hide-m"></span><span class="val hide-m"></span>
+          <span class="hintx">증강이 <b>무게 한도·인벤 칸수·방패 호환</b>을 정합니다. Looting Mk.1(한도 50·경량 전용)은 루팅형, Combat Mk.1(45·경량·중형)은 교전형. 탑사이드에서는 증강 교체 불가.</span>
+        </div>
+        <div class="eq-row">
+          <b>퀵유즈</b><span class="val hide-m"></span><span class="val hide-m"></span><span class="val hide-m"></span>
+          <span class="hintx">슬롯당 5개까지 스택. 밴디지·실드 리차저는 기본, 연막은 이탈용, 아드레날린·제세동기는 파티 생존용.</span>
+        </div>
+        <div style="padding:11px 14px 13px">
+          <p class="note">방패는 체력 추가가 아니라 <b>피해 경감</b>입니다. 충전이 1이라도 남아 있으면 들어오는 한 방은 똑같이 경감되고, 충전이 다 닳을 때마다 내구도가 20%씩 줄어 5번 완전 방전에 파손됩니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ 로드아웃 플래너 ============================ -->
+    <section class="nx-panel" id="view-planner" role="tabpanel" aria-labelledby="tab-planner" hidden>
+      <div class="nx-card">
+        <div class="nx-ch">
+          <h2>출격 로드아웃</h2>
+          <small>고르면 이 브라우저에 저장됩니다</small>
+          <span class="nx-sp saved" id="plan-saved"></span>
+        </div>
+        <div class="nx-cb">
+          <div class="pl-grid">
+            <label class="field"><span>증강</span><select id="pl-aug" onchange="onPlan()"></select></label>
+            <label class="field"><span>방패</span><select id="pl-shield" onchange="onPlan()"></select></label>
+            <label class="field"><span>주무기</span><select id="pl-w1" onchange="onPlan()"></select></label>
+            <label class="field"><span>보조무기</span><select id="pl-w2" onchange="onPlan()"></select></label>
+            <label class="field"><span>주무기 탄약 (발)</span><input id="pl-ammo" type="number" min="0" max="600" step="10" value="120" oninput="onPlan()"></label>
+            <label class="field"><span>퀵유즈 슬롯</span><select id="pl-q1" onchange="onPlan()"></select></label>
+            <label class="field"><span>퀵유즈 2</span><select id="pl-q2" onchange="onPlan()"></select></label>
+            <label class="field"><span>퀵유즈 3</span><select id="pl-q3" onchange="onPlan()"></select></label>
+            <label class="field"><span>퀵유즈 4</span><select id="pl-q4" onchange="onPlan()"></select></label>
+            <label class="field"><span>맵</span><select id="pl-map" onchange="onPlan()"></select></label>
+          </div>
+          <div class="pl-sum">
+            <div><b id="sum-ammo">—</b><span>탄약 무게 (참고)</span></div>
+            <div><b id="sum-limit">—</b><span>증강 무게 한도</span></div>
+            <div><b id="sum-shield">—</b><span>방패 충전 / 경감</span></div>
+            <div><b id="sum-slots">—</b><span>인벤토리 칸</span></div>
+          </div>
+          <p class="warn" id="pl-warn" hidden></p>
+          <div class="pl-actions">
+            <button type="button" class="btn btn-accent" onclick="applyBeginner()">초보 추천 세팅 불러오기</button>
+            <button type="button" class="btn" onclick="resetPlan()">플래너 초기화</button>
+          </div>
+          <p class="note" style="margin-top:10px">탄약 무게는 위키 표의 <b>1발 무게</b>(경량 0.017 · 중형 0.025 · 중량 0.05 · 산탄 0.085 · 에너지 0.3 · 런처 0.1)로 계산한 참고값입니다. 실제 무게 한도에는 무기·방패·도구·루팅품이 모두 포함되니, 한도의 60~70%만 탄약·장비로 쓰는 편이 안전합니다. 탄약 스택은 경량 100 · 중형 80 · 중량 60 · 산탄 20 · 에너지 5클립 · 런처 24발입니다.</p>
+        </div>
+      </div>
+
+      <div class="nx-card">
+        <div class="nx-ch">
+          <h2>출격 · 귀환 체크리스트</h2>
+          <small>스퍼란자에서 나가기 전에 위에서부터</small>
+          <button type="button" class="nx-reset nx-sp" onclick="resetChecks()">전체 초기화</button>
+        </div>
+        <div class="nx-cb">
+          <div class="nx-meter">
+            <div class="nx-meter-bar"><span id="chk-bar"></span></div>
+            <b id="chk-num">0 / 0</b>
+          </div>
+          <div id="chk-groups"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ 맵 · ARC ============================ -->
+    <section class="nx-panel" id="view-maps" role="tabpanel" aria-labelledby="tab-maps" hidden>
+      <div class="nx-card">
+        <div class="nx-ch">
+          <h2>맵 7종 · 해금과 탈출</h2>
+          <small>플레이 판수로 열립니다 · 라운드 최대 30분</small>
+        </div>
+        <div class="map-grid" id="map-grid"></div>
+        <div style="padding:0 14px 13px">
+          <p class="note">모든 맵은 <b>30분</b> 라운드이고, Spaceport는 Hidden Bunker 컨디션에서, Blue Gate는 Locked Gate 컨디션에서 40분으로 늘어납니다. 라운드 종료 시각까지 탑사이드에 남아 있으면 ARC Orbiter가 내려와 전원이 쓰러집니다.</p>
+        </div>
+      </div>
+
+      <div class="nx-card">
+        <div class="nx-ch">
+          <h2>ARC 적 공략</h2>
+          <small>스캐너 불빛 색으로 상태를 읽고, 약점부터</small>
+          <span class="nx-sp count-note" id="acount">26종</span>
+        </div>
+        <div class="fbar">
+          <div class="fgroup" id="f-arccat" role="group" aria-label="ARC 분류"></div>
+        </div>
+        <div class="arc-grid" id="arc-grid"></div>
+        <div style="padding:0 14px 13px">
+          <p class="note"><b>관통 규칙</b> — 무광 흰색(비장갑)은 모든 탄이 통하고, 광택 나는 진회색(장갑)은 중형 이상만 박힙니다. 무광 노란색 약점은 본체에 직접 피해가 들어가니 항상 최우선. 2.9.0부터 <b>피해를 입은 ARC는 스턴에 더 취약</b>해지고, 부위 파괴 연출·판정이 강해졌습니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="nx-rail" aria-label="버전 현황과 초보 로드아웃">
+    <div class="nx-card">
+      <div class="nx-ch"><h3>현재 버전 · 플랫폼</h3><span class="nx-sp"><span class="nx-tag nx-tag--ok">2.10.0</span></span></div>
+      <div class="nx-cb">
+        <dl class="railkv">
+          <div><dt>현재</dt><dd><b>2.10.0</b> · 2026-12-15 스토어 업데이트</dd></div>
+          <div><dt>최근 라이브</dt><dd>2.9.0 · 2026-12-08</dd></div>
+          <div><dt>플랫폼</dt><dd>PC(스팀·에픽) · PS5 · Xbox Series X|S · GeForce NOW</dd></div>
+          <div><dt>출시</dt><dd>2025-10-30 (1주년 2026-10-30)</dd></div>
+          <div><dt>라운드</dt><dd>최대 30분 · 1~3인 PvEvP</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="nx-card">
+      <div class="nx-ch"><h3>2.9.0 핵심</h3><span class="nx-sp">12-08</span></div>
+      <div class="nx-cb">
+        <ul class="rail-list">
+          <li><b>휴전(Ceasefire)</b> — 레이더끼리 피해를 줄 수 없고 ARC가 더 위험해집니다. 모든 맵에 붙는 메이저 컨디션이며 항상 한 맵에 켜져 있습니다.</li>
+          <li><b>스노우블라인드</b> — 펜돌라 패스 전용. 시야가 주변만 보이고 스톰 허트는 눈 속의 오버라이드 키로 개방.</li>
+          <li><b>파이어플라이</b> 하향 — 스폰 확률 감소(일부는 Wasp·Hornet으로 교체), 카니스터 명중 쉬움, 대신 불길 위 피해 증가.</li>
+          <li><b>퀸 · 마트리아크</b> — 다리 파괴가 본체 격파에 훨씬 크게 기여.</li>
+          <li><b>ARC 스턴</b> 시스템 개편 — 피해 입은 개체가 스턴에 더 취약.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="nx-card">
+      <div class="nx-ch"><h3>초보 추천 로드아웃</h3><span class="nx-sp">첫 10판</span></div>
+      <div class="nx-cb">
+        <ul class="rail-load">
+          <li><b>증강</b><span>Looting Mk.1 (한도 50 · 경량 방패 · 18칸)</span></li>
+          <li><b>방패</b><span>Light Shield (충전 40 · 경감 40% · 이속 패널티 없음)</span></li>
+          <li><b>주무기</b><span>Ferro (중량탄 40 피해 · 장갑 관통)</span></li>
+          <li><b>보조</b><span>Stitcher (경량탄 연사 · 근접 대응)</span></li>
+          <li><b>퀵유즈</b><span>밴디지 5 · 실드 리차저 5 · 연막</span></li>
+        </ul>
+        <p class="note" style="margin-bottom:9px">Ferro·Stitcher·Kettle은 블루프린트 없이 Gunsmith I에서 제작되니 잃어도 타격이 작습니다. 첫 판은 Dam Battlegrounds, 휴전 맵이 잡히면 ARC만 상대하며 연습하기 좋습니다.</p>
+        <button type="button" class="btn btn-accent" style="width:100%" onclick="applyBeginner(true)">플래너에 넣기</button>
+      </div>
+    </div>
+
+    <div class="nx-card">
+      <div class="nx-ch"><h3>이번 달 일정</h3><span class="nx-sp">12월</span></div>
+      <div class="nx-cb">
+        <dl class="railkv">
+          <div><dt>보상 패스</dt><dd>점멸하는 불꽃 무료 패스 <b>12-28 마감</b> (프리미엄 500 라이더 토큰은 기한 없음)</dd></div>
+          <div><dt>노마딕 엔보이</dt><dd>12-14 ~ 12-25, 매일 24시간 한정 딜 12종</dd></div>
+          <div><dt>매치메이킹</dt><dd>EU 콘솔 전용 콘솔 온리 크로스플레이 시범 운영</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="nx-card">
+      <div class="nx-ch"><h3>공식 링크</h3></div>
+      <ul class="nx-linklist" style="padding:6px 10px 10px">
+        <li><a href="https://arcraiders.com/" target="_blank" rel="noopener">공식 사이트 <span class="nx-sp">arcraiders.com</span></a></li>
+        <li><a href="https://arcraiders.com/news" target="_blank" rel="noopener">패치 노트 · 뉴스 <span class="nx-sp">news</span></a></li>
+        <li><a href="https://id.embark.games/arc-raiders/support" target="_blank" rel="noopener">고객지원(엠바크) <span class="nx-sp">help</span></a></li>
+        <li><a href="https://store.steampowered.com/app/1808500/ARC_Raiders/" target="_blank" rel="noopener">스팀 상점 <span class="nx-sp">steam</span></a></li>
+        <li><a href="https://arcraiders.wiki/" target="_blank" rel="noopener">커뮤니티 위키 <span class="nx-sp">wiki</span></a></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="nx-shell foot-inner">
+    <div>
+      <p class="foot-brand">NEXA</p>
+      <p class="foot-note">무기·탄약·방패·증강 수치는 ARC Raiders 위키 표(2.9.0 반영), 버전·컨디션·일정은 공식 패치 노트(2.9.0 · 2.10.0)를 근거로 정리했습니다. PvE/PvP 티어는 RATWATCH.GG·gamer-guides·SavyGames 등 커뮤니티 집계를 종합한 편집 판단이며, 매체마다 등급이 다릅니다. 게임 이미지는 ARC Raiders 위키(CC BY-SA 4.0) 썸네일을 사용했습니다. NEXA는 Embark Studios와 무관한 비공식 정보 사이트이고, 게임 이름과 상표는 각 권리자에게 있습니다.</p>
+    </div>
+    <ul class="foot-links">
+      <li><a href="/">NEXA 홈</a></li>
+      <li><a href="{BASE}/arc-raiders/">아크 레이더스 홈</a></li>
+      <li><a href="/lol/">LoL · 증바람</a></li>
+      <li><a href="/pokemon/">포켓몬 챔피언스</a></li>
+      <li><a href="/silver-palace/">실버 팰리스</a></li>
+      <li><a href="/ko/privacy/">개인정보처리방침</a></li>
+      <li><a href="/ko/contact/">문의</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box" id="modal-box"></div>
+</div>
+
+<script id="arc-data" type="application/json">{"weapons":[
+{"n":"Kettle","cls":"돌격소총","ammo":"light","rar":"Common","mode":"반자동","dmg":"8.5","rpm":"450","mag":"20","head":"21.25","range":42.8,"pvp":"B","pve":"C","slots":["Muzzle","Underbarrel","Light Magazine","Stock"],"note":"프리 로드아웃에 자주 나오는 기본 AR. 정확도는 좋지만 경량탄이라 장갑 상대 화력이 약합니다."},
+{"n":"Rattler","cls":"돌격소총","ammo":"medium","rar":"Common","mode":"완전자동","dmg":"9","rpm":"500","mag":"12","head":"18","range":56.2,"pvp":"C","pve":"B","slots":["Muzzle","Underbarrel","Stock"],"note":"중형탄 AR. 12발 탄창이 발목을 잡아 초탄 명중률과 짧은 교전에 강합니다. 4강·모드로 쓸 때 값이 오릅니다."},
+{"n":"Arpeggio","cls":"돌격소총","ammo":"medium","rar":"Common","mode":"3점사","dmg":"9.5","rpm":"284","mag":"24","head":"19","range":55.9,"pvp":"C","pve":"B","slots":["Muzzle","Underbarrel","Medium Magazine","Stock"],"note":"3점사 중형 AR. 점사 리듬에 익숙하면 중거리에서 안정적입니다."},
+{"n":"Tempest","cls":"돌격소총","ammo":"medium","rar":"Epic","mode":"완전자동","dmg":"10","rpm":"550","mag":"25","head":"15","range":55.9,"pvp":"S","pve":"B","slots":["Muzzle","Underbarrel","Medium Magazine"],"note":"반동이 억제된 25발 완전자동. PvP 중거리 교전의 기준점입니다."},
+{"n":"Bettina","cls":"돌격소총","ammo":"heavy","rar":"Epic","mode":"완전자동","dmg":"16","rpm":"273","mag":"22","head":"32","range":51.3,"pvp":"A","pve":"S","slots":["Muzzle","Underbarrel","Stock"],"note":"중량탄 AR. 레이더와 장갑 ARC를 한 총으로 상대하려는 판에 가장 무난합니다(1.29.0에서 피해 14→16 상향)."},
+{"n":"Ferro","cls":"전투소총","ammo":"heavy","rar":"Common","mode":"브레이크액션","dmg":"40","rpm":"20","mag":"1","head":"100","range":53.1,"pvp":"A","pve":"A","slots":["Muzzle","Underbarrel","Stock"],"note":"블루프린트 없이 만드는 중량탄 단발. 장갑 관통이 되면서 잃어도 거의 손해가 없는 가성비의 기준입니다."},
+{"n":"Stiletto","cls":"전투소총","ammo":"light","rar":"Uncommon","mode":"반자동","dmg":"19","rpm":"175","mag":"10","head":"34.2","range":null,"pvp":"B","pve":"C","slots":["Muzzle","Underbarrel","Stock"],"note":"Frozen Trail(2.0)에서 추가된 경량 반자동 전투소총. 10발·경량탄이라 장갑 상대보다 레이더 견제용에 가깝습니다."},
+{"n":"Renegade","cls":"전투소총","ammo":"medium","rar":"Rare","mode":"레버액션","dmg":"35","rpm":"45","mag":"8","head":"78.75","range":68.8,"pvp":"S","pve":"A","slots":["Muzzle","Medium Magazine","Stock"],"note":"장거리 레버액션. 헤드 배수가 커서 조준만 되면 저격총을 대체합니다."},
+{"n":"Aphelion","cls":"전투소총","ammo":"energy","rar":"Legendary","mode":"2점사","dmg":"25","rpm":"170","mag":"10","head":"50","range":76,"pvp":"B","pve":"A","slots":["Underbarrel","Stock"],"note":"에너지 2점사. 탄이 도탄해 벽 너머 견제가 되지만 근접 교전에서는 손해를 봅니다."},
+{"n":"Stitcher","cls":"SMG","ammo":"light","rar":"Common","mode":"완전자동","dmg":"6.5","rpm":"680","mag":"20","head":"11.375","range":42.1,"pvp":"A","pve":"C","slots":["Muzzle","Underbarrel","Light Magazine","Stock"],"note":"프리 로드아웃의 주력 SMG. 실내 교전과 보조무기로 여전히 1티어입니다."},
+{"n":"Canto","cls":"SMG","ammo":"medium","rar":"Rare","mode":"완전자동","dmg":"6.5","rpm":"850","mag":"18","head":"11.375","range":51,"pvp":"A","pve":"C","slots":["Muzzle","Underbarrel","Medium Magazine","Stock"],"note":"중형탄 SMG. 탄약 수급이 경량보다 무겁지만 판 후반까지 화력이 유지됩니다."},
+{"n":"Bobcat","cls":"SMG","ammo":"light","rar":"Epic","mode":"완전자동","dmg":"6","rpm":"1000","mag":"20","head":"12","range":44,"pvp":"S","pve":"C","slots":["Muzzle","Underbarrel","Light Magazine","Stock"],"note":"분당 1000발. 방 안에서 가장 빠르게 상대를 눕히는 SMG입니다. 장갑 ARC에는 거의 흠집만 냅니다."},
+{"n":"Il Toro","cls":"산탄총","ammo":"shotgun","rar":"Uncommon","mode":"펌프액션","dmg":"63","rpm":"38","mag":"5","head":"63","range":20,"pvp":"A","pve":"C","slots":["Shotgun Muzzle","Underbarrel","Shotgun Magazine","Stock"],"note":"한 발에 7×9 펠릿. 문턱 안쪽에서 한 방을 노리는 총입니다."},
+{"n":"Vulcano","cls":"산탄총","ammo":"shotgun","rar":"Epic","mode":"반자동","dmg":"49.5","rpm":"120","mag":"6","head":"49.5","range":26,"pvp":"S","pve":"C","slots":["Shotgun Muzzle","Underbarrel","Shotgun Magazine","Stock"],"note":"반자동 산탄. 방 하나를 정리하는 속도가 가장 빠릅니다. 거리 이탈이 시작되면 급격히 약해집니다."},
+{"n":"Dolabra","cls":"산탄총","ammo":"energy","rar":"Legendary","mode":"반자동(힙 / ADS 빔)","dmg":"50","rpm":"55 (ADS 37)","mag":"8","head":"50","range":null,"pvp":"S","pve":"A","slots":[],"note":"힙파이어 확산과 ADS 빔 두 가지 사격 모드. 에너지라 관통이 좋아 산탄 중 유일하게 ARC에도 쓸 만합니다. 업그레이드 불가."},
+{"n":"Hairpin","cls":"권총","ammo":"light","rar":"Common","mode":"슬라이드액션","dmg":"20","rpm":"54","mag":"8","head":"50","range":38.6,"pvp":"C","pve":"C","slots":["Light Magazine"],"note":"소음 위주의 초기 권총. 화력보다 은신·마무리용입니다."},
+{"n":"Burletta","cls":"권총","ammo":"light","rar":"Uncommon","mode":"반자동","dmg":"10","rpm":"500","mag":"12","head":"25","range":41.7,"pvp":"B","pve":"C","slots":["Muzzle","Light Magazine"],"note":"연사가 빠른 경량 권총. 탄창 모드와 함께 쓰면 보조 화력이 됩니다."},
+{"n":"Venator","cls":"권총","ammo":"medium","rar":"Rare","mode":"반자동","dmg":"16 (8×2)","rpm":"228","mag":"10","head":"32","range":48.4,"pvp":"A","pve":"B","slots":["Underbarrel","Medium Magazine"],"note":"한 번에 2발이 나가는 중형 권총. 근중거리에서 의외로 강합니다."},
+{"n":"Bantam","cls":"핸드캐논","ammo":"heavy","rar":"Uncommon","mode":"더블액션","dmg":"24","rpm":"200 (ADS 85)","mag":"8","head":"36","range":32.4,"pvp":"B","pve":"B","slots":[],"note":"Frozen Trail에서 추가된 중량 리볼버. 모드 슬롯은 없지만 중량탄 관통으로 값 대비 화력이 좋습니다."},
+{"n":"Anvil","cls":"핸드캐논","ammo":"heavy","rar":"Rare","mode":"싱글액션","dmg":"40","rpm":"40","mag":"6","head":"100","range":50.2,"pvp":"S","pve":"S","slots":["Muzzle"],"note":"피해 40·헤드 100, 게다가 중량탄. PvP·PvE 양쪽 S인 유일한 총이라 주무기든 보조든 한 자리를 차지합니다."},
+{"n":"Torrente","cls":"LMG","ammo":"medium","rar":"Rare","mode":"완전자동","dmg":"8","rpm":"800","mag":"60","head":"16","range":49.9,"pvp":"B","pve":"A","slots":["Muzzle","Medium Magazine","Stock"],"note":"60발(4강 90발) 지속사격. 보스전에서 재장전 없이 갈아 넣는 용도입니다."},
+{"n":"Osprey","cls":"저격소총","ammo":"medium","rar":"Rare","mode":"볼트액션","dmg":"45","rpm":"32","mag":"8","head":"90","range":80.3,"pvp":"A","pve":"B","slots":["Muzzle","Underbarrel","Medium Magazine","Stock"],"note":"게임 내 최장 사거리. 개활지에서 상대를 묶어 두는 역할입니다."},
+{"n":"Jupiter","cls":"저격소총","ammo":"energy","rar":"Legendary","mode":"볼트액션","dmg":"60","rpm":"22","mag":"5","head":"120","range":71.7,"pvp":"B","pve":"S","slots":[],"note":"에너지 저격. 2.0에서 장갑 상대 화력이 올랐고 약점 피해는 조금 줄었습니다. 큰 ARC 부위 파괴용."},
+{"n":"Rascal","cls":"특수","ammo":"launcher","rar":"Rare","mode":"브레이크액션","dmg":"75 (레이더 20)","rpm":"13.7","mag":"1","head":"25","range":28.3,"pvp":"✗","pve":"A","slots":[],"note":"ARC에 맞을 때만 폭발하는 유탄. 레이더 상대로는 사실상 무용이라 PvP 티어가 없습니다. 무게 4.0."},
+{"n":"Hullcracker","cls":"특수","ammo":"launcher","rar":"Epic","mode":"펌프액션","dmg":"100 (레이더 20)","rpm":"20.3","mag":"5","head":"25","range":38.9,"pvp":"✗","pve":"S","slots":["Underbarrel","Stock"],"note":"관통 2.5배, 5발 펌프. 퀸·마트리아크·프리깃 코어를 뜯는 표준 장비입니다. 무게 7.0."},
+{"n":"Equalizer","cls":"특수","ammo":"energy","rar":"Legendary","mode":"완전자동","dmg":"8","rpm":"600","mag":"50","head":"16","range":68.6,"pvp":"C","pve":"S","slots":[],"note":"장갑 관통 빔. ARC 상대로는 최상급이지만 레이더 상대로는 화력이 눕습니다."}
+],
+"arc":[
+{"n":"Wasp","k":"전투 드론 · 소형 비행","cat":"fs","icon":"7/7f","weak":"스러스터","tip":"2~5기 편대가 흔합니다. 스러스터를 부수면 추락하니 한 기씩 처리하세요.","drop":"경량탄 · Simple Gun Parts · Wasp Driver","xp":"파괴 +100 / 루팅 +200"},
+{"n":"Hornet","k":"전투 드론 · 소형 비행","cat":"fs","icon":"6/6d","weak":"후방 스러스터(비장갑)","tip":"공격음을 내면 회피 구르기. 중량탄을 떨어뜨리는 좋은 수급원입니다.","drop":"중형탄 · ARC Performance Steel · Hornet Driver","xp":"파괴 +150 / 루팅 +250"},
+{"n":"Firefly","k":"전투 드론 · 소형 비행","cat":"fs","icon":"c/c6","weak":"노란 카니스터","tip":"2.9.0에서 스폰이 줄고 카니스터·장갑이 부수기 쉬워졌습니다. 불길 위에 서 있으면 피해가 커집니다.","drop":"ARC Performance Steel · ARC Coolant · Firefly Burner","xp":"파괴 +150 / 루팅 +250"},
+{"n":"Snitch","k":"정찰 드론 · 소형 비행","cat":"fs","icon":"5/5e","weak":"스러스터","tip":"무장은 없지만 주변 ARC에 위치를 방송합니다. 증원 전에 최우선 제거.","drop":"ARC Synthetic Resin · Sensors · Snitch Scanner","xp":"파괴 +100 / 루팅 +200"},
+{"n":"Spotter","k":"정찰 드론 · 소형 비행","cat":"fs","icon":"c/ca","weak":"스러스터","tip":"Bombardier 포격을 유도합니다. 락온 전에 부수고, 이미 락온이면 수직 엄폐로 피하세요.","drop":"ARC Synthetic Resin · Sensors · Spotter Relay","xp":"파괴 +100 / 루팅 +200"},
+{"n":"ARC Reclaimer","k":"정찰 드론 · 소형 비행","cat":"fs","icon":"c/c2","weak":"레이더 툴로 교란","tip":"프리깃 진입용 수송 드론. 맞으면 실드를 펼치고, 레이더 툴로 쉽게 무력화됩니다.","drop":"경량·중형·중량·산탄탄","xp":"파괴 +0 / 루팅 +0"},
+{"n":"Rocketeer","k":"전투 드론 · 대형 비행","cat":"fl","icon":"1/17","weak":"스러스터 · 스캐너 위","tip":"개활지에서 마주치면 치명적. 스러스터를 부수거나 등 쪽 은색 카니스터, 울프팩 수류탄을 노리세요.","drop":"Electrical Components · ARC Circuitry · Rocketeer Driver · 런처탄","xp":"파괴 +500 / 루팅 +600(+스러스터 500)"},
+{"n":"Vaporizer","k":"전투 드론 · 대형 비행","cat":"fl","icon":"2/26","weak":"스러스터 · 스캐너 위","tip":"마트리아크식 에너지 실드를 씁니다. 아무 투척물이나 던져 실드를 빼고, 쿨다운 사이에 울프팩을 넣으세요.","drop":"Advanced ARC Powercell · 에너지 클립 · Vaporizer Regulator","xp":"파괴 +500 / 루팅 +600(+스러스터 500)"},
+{"n":"ARC Turbine","k":"호버 드론 · 대형 비행","cat":"fl","icon":"a/a2","weak":"착지 후 회전하는 약점","tip":"착지 전 지뢰를 깔고 폭격을 뿌립니다. 지뢰는 움직임 감지라 앉아서 멈추면 안전합니다.","drop":"Advanced ARC Powercell · 런처탄 · Turbine Compressor","xp":"파괴 +700 / 루팅 +700(+껍질 200)"},
+{"n":"Pop","k":"구형 · 지상 소형","cat":"gs","icon":"5/57","weak":"없음(즉폭)","tip":"어떤 무기로도 터집니다. 구르기로 폭발을 유인할 수 있고, 매복당하면 올라가서 피하세요.","drop":"ARC Coolant · Crude Explosives · Pop Trigger","xp":"파괴 +50 / 루팅 +100"},
+{"n":"Fireball","k":"구형 · 지상 소형","cat":"gs","icon":"c/cc","weak":"공격할 때 드러나는 흰 코어","tip":"중량탄 1발 또는 코어 노출 시 사격. 파괴 후 불길이 남으니 달리거나 구르세요.","drop":"Crude Explosives · ARC Coolant · Fireball Burner","xp":"파괴 +100 / 루팅 +200"},
+{"n":"Comet","k":"구형 · 지상 소형","cat":"gs","icon":"5/59","weak":"측면 장갑판(2.9.0에서 개별 파괴)","tip":"스캐너가 좋아져 멀리서도 먼저 봅니다. 중량탄·수류탄이 정답, 터지기 전에 옆으로 구르세요.","drop":"Crude Explosives · ARC Coolant · Comet Igniter","xp":"파괴 +100 / 루팅 +200"},
+{"n":"Surveyor","k":"구형 · 지상 소형","cat":"gs","icon":"b/b1","weak":"광선을 쏠 때 드러나는 코어","tip":"빠르게 도망갑니다. Hornet Driver·쇼스토퍼로 스턴을 걸고 폭발물로 마무리하세요.","drop":"Advanced ARC Powercell · ARC Circuitry · Surveyor Vault","xp":"파괴 +200 / 루팅 +300(+부위 100)"},
+{"n":"Tick","k":"육각형 · 지상 소형","cat":"gs","icon":"7/7c","weak":"어떤 무기든","tip":"달라붙으면 구르기로 떼어내세요. 2.9.0에서 시야·점프가 더 공격적으로 바뀌었습니다.","drop":"ARC Flex Rubber · Tick Pod","xp":"파괴 +50 / 루팅 +100"},
+{"n":"Shredder","k":"호버 드론 · 지상 소형","cat":"gs","icon":"b/b6","weak":"스러스터","tip":"2.9.0에서 실내 위주로 배치가 바뀌고 리븐 타이즈에서는 제거됐습니다. 신호하면 엄폐, 중량탄·Hullcracker가 편합니다.","drop":"Mechanical Components · Shredder Gyro","xp":"파괴 +200 / 루팅 +250"},
+{"n":"Skulker","k":"호버 드론 · 지상 소형","cat":"gs","icon":"6/63","weak":"스러스터","tip":"무리로 붙어 한 번에 3~7발을 쏩니다. 엄폐 이동을 끊지 말고 하나씩 끊으세요.","drop":"Advanced ARC Powercell · 중량탄 · Skulker Targeter","xp":"파괴 +200 / 루팅 +250"},
+{"n":"Turret","k":"터렛 · 지상 소형","cat":"gs","icon":"5/54","weak":"사격 직전 노출","tip":"사격을 유인해 엄폐 뒤로 숨으면 됩니다. 중량탄 두 발이면 정리됩니다.","drop":"경량탄 · ARC Synthetic Resin · ARC Thermo Lining","xp":"파괴 +100 / 루팅 +200"},
+{"n":"Sentinel","k":"터렛 · 지상 소형","cat":"gs","icon":"f/f1","weak":"팔의 노란 카니스터","tip":"저격 터렛. 붉은 빔이 붙으면 이미 조준된 상태, 노란 빔 4개가 모이면 사격 직전입니다. 엄폐 후 카니스터.","drop":"중량탄 · Advanced ARC Powercell · Sentinel Firing Core","xp":"파괴 +200 / 루팅 +300"},
+{"n":"Hydra","k":"터렛 · 지상 소형","cat":"gs","icon":"4/40","weak":"뒤쪽 약점 · 헤드","tip":"2.9.0에서 체력·장갑이 내려가고 연막 관통 버그가 고쳐졌습니다. Hullcracker나 광전식 은폐로 우회하세요.","drop":"경량탄 · ARC Powercell · ARC Alloy","xp":"파괴 +500 / 루팅 +500(+터렛 400)"},
+{"n":"Bastion","k":"육각형 · 지상 대형","cat":"gl","icon":"b/b8","weak":"다리 관절 · 후방 카니스터","tip":"느리지만 포신은 빨리 돕니다. 모퉁이로 유인해 다리 관절을 쏘고, Hornet Driver로 스턴을 걸면 무력합니다.","drop":"중형탄 · ARC Circuitry · Bastion Cell","xp":"파괴 +500 / 루팅 +250(부위)"},
+{"n":"Bombardier","k":"육각형 · 지상 대형","cat":"gl","icon":"0/07","weak":"다리 관절 · 후방 카니스터","tip":"Spotter를 먼저 부수면 시야가 줄어듭니다. 근접 충격파를 피하고 중량탄·Hullcracker로.","drop":"런처탄 · ARC Performance Steel · Bombardier Cell","xp":"파괴 +500 / 루팅 +300(부위)"},
+{"n":"Leaper","k":"사족 · 지상 대형","cat":"gl","icon":"2/2e","weak":"다리 관절 · 눈","tip":"들어갈 수 없는 문틀 뒤에서 다리·눈을 쏘는 게 정석. 폭발물과 스턴에 약합니다.","drop":"Advanced ARC Powercell · Leaper Pulse Unit","xp":"파괴 +500 / 루팅 +600(눈)"},
+{"n":"Bully","k":"사족 · 지상 대형","cat":"gl","icon":"0/04","weak":"머리 · 다리","tip":"닿을 수 없는 엄폐에 붙어 머리와 다리를 부수세요. 울프팩이 효과적입니다.","drop":"Bully Fragmenter · ARC Motion Core · 런처·산탄탄","xp":"루팅 +500(몸통·머리)"},
+{"n":"Queen","k":"거대 · 육각형","cat":"gg","icon":"3/3f","weak":"붉은 코어 · 다리 노란 약점","tip":"장갑판을 벗긴 뒤 코어. 2.9.0부터 다리 파괴가 본체 격파에 크게 기여하니 다리를 노리세요.","drop":"Advanced Electrical Components · Magnetic Accelerator · Queen Reactor","xp":"파괴 +1000 / 루팅 +1000(+부위 500)"},
+{"n":"Matriarch","k":"거대 · 육각형","cat":"gg","icon":"2/26","weak":"붉은 코어 · 다리 노란 약점","tip":"퀸과 같은 패턴. 주변 새끼 ARC를 정리한 뒤 다리→코어 순서로.","drop":"Advanced Electrical Components · Magnetic Accelerator · Matriarch Reactor","xp":"파괴 +1000 / 루팅 +1000(+부위 500)"},
+{"n":"ARC Frigate","k":"거대 · 채굴 드론","cat":"gg","icon":"0/04","weak":"코어(중앙·화물)","tip":"최소 3인(중앙부), 화물 해제는 2인. 광전식 은폐로 방어망을 피하고 Hullcracker·Deadline으로 코어를 뜯습니다.","drop":"ARC Data Module · Frigate Diagnostic Node · Frigate Inductor","xp":"루팅 +500"}
+],
+"maps":[
+{"n":"Dam Battlegrounds","ko":"댐 전장","rounds":0,"dur":"30분","img":"a/a6","alt":"댐 · 알칸타라 발전소","tip":"첫 판 맵. 추출 지점은 400m 안에 들어오면 HUD 상단에 뜨고, 시간이 지나면 하나씩 닫힙니다."},
+{"n":"Buried City","ko":"묻힌 도시","rounds":8,"dur":"30분","img":"8/80","alt":"모래에 묻힌 구시가지","tip":"좁은 골목과 광장. Bird City 컨디션이면 굴뚝에 새 떼가 모여 근처에 전리품이 몰립니다."},
+{"n":"Spaceport","ko":"스페이스포트","rounds":12,"dur":"30분 (Hidden Bunker 40분)","img":"a/aa","alt":"아케라 우주항","tip":"발사대와 격납고. Launch Tower Loot·Hidden Bunker 컨디션에서 40분으로 늘어납니다."},
+{"n":"The Blue Gate","file":"Blue_Gate","ko":"푸른 관문","rounds":18,"dur":"30분 (Locked Gate 40분)","img":"4/4f","alt":"산맥으로 통하는 관문","tip":"교회 비밀방은 버튼 4개를 다 눌러야 열립니다(2.10.0에서 안 열리던 버그 수정). Locked Gate면 40분."},
+{"n":"Riven Tides","ko":"리븐 타이즈","rounds":20,"dur":"30분","img":"1/11","alt":"버려진 해안 리조트","tip":"2.9.0에서 Shredder·Sentinel이 사라지고 하버·호텔 전리품과 Stacking Yard 퍼즐 보상이 올랐습니다. Cold Snap도 로테이션에 추가."},
+{"n":"Stella Montis","ko":"스텔라 몬티스","rounds":24,"dur":"30분","img":"9/93","alt":"설원의 연구 시설","tip":"마지막 보루라 불리는 연구 시설. 눈보라가 치면 시야가 크게 줄고 발소리가 묻힙니다."},
+{"n":"Pendola Pass","ko":"펜돌라 패스","rounds":25,"dur":"30분","img":"8/8b","alt":"정상 전망대","tip":"안전한 탈출은 Ballistic Gondola뿐 — 맵의 트랜시버를 켜서 곤돌라를 불러야 합니다. Snowblind는 이 맵 전용입니다."}
+]
+}</script>
+<script>
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById('arc-data').textContent);
+  var W = D.weapons, ARCS = D.arc, MAPS = D.maps;
+
+  var AMMO = {
+    light:    { label: '경량', pen: '매우 약함', w: 0.017, stack: 100 },
+    shotgun:  { label: '산탄', pen: '약함', w: 0.085, stack: 20 },
+    medium:   { label: '중형', pen: '보통', w: 0.025, stack: 80 },
+    heavy:    { label: '중량', pen: '강함', w: 0.05, stack: 60 },
+    energy:   { label: '에너지', pen: '강함+', w: 0.3, stack: 5 },
+    launcher: { label: '런처', pen: '매우 강함', w: 0.1, stack: 24 }
+  };
+  var ARC_CATS = [
+    { id: 'all', label: '전체' },
+    { id: 'fs', label: '소형 비행' },
+    { id: 'fl', label: '대형 비행' },
+    { id: 'gs', label: '지상 소형' },
+    { id: 'gl', label: '지상 대형' },
+    { id: 'gg', label: '거대' }
+  ];
+  var AUGS = [
+    { id: 'loot1', n: 'Looting Mk.1', limit: 50, slots: 18, shields: ['light'] },
+    { id: 'loot2', n: 'Looting Mk.2', limit: 60, slots: 22, shields: ['light'] },
+    { id: 'loot3s', n: 'Looting Mk.3 (Survivor)', limit: 80, slots: 20, shields: ['light', 'medium'] },
+    { id: 'loot3k', n: 'Looting Mk.3 (Safekeeper)', limit: 65, slots: 18, shields: ['light', 'medium', 'heavy'] },
+    { id: 'combat1', n: 'Combat Mk.1', limit: 45, slots: 16, shields: ['light', 'medium'] },
+    { id: 'combat2', n: 'Combat Mk.2', limit: 55, slots: 18, shields: ['light', 'medium', 'heavy'] },
+    { id: 'combat3', n: 'Combat Mk.3 (Aggressive)', limit: 65, slots: 18, shields: ['light', 'medium', 'heavy'] },
+    { id: 'tac2', n: 'Tactical Mk.2', limit: 45, slots: 17, shields: ['light', 'medium'] },
+    { id: 'tac3', n: 'Tactical Mk.3 (Defensive)', limit: 60, slots: 20, shields: ['light', 'medium', 'heavy'] },
+    { id: 'free', n: 'Free Loadout Augment', limit: 35, slots: 14, shields: ['light'] }
+  ];
+  var SHIELDS = [
+    { id: 'light', n: 'Light Shield', charge: 40, mit: '40%', w: 5.0 },
+    { id: 'medium', n: 'Medium Shield', charge: 70, mit: '42.5%', w: 7.0 },
+    { id: 'heavy', n: 'Heavy Shield', charge: 80, mit: '52.5%', w: 9.0 }
+  ];
+  var QUICK = ['밴디지', '실드 리차저', '연막 수류탄', '아드레날린 샷', '제세동기', '울프팩 수류탄', '시커 수류탄', '스냅 블라스트', '라이더 툴', '레이더 해치 키'];
+  var CHECKS = [
+    { g: '출격 전 (스퍼란자)', items: [
+      { k: 'aug', t: '증강 장착 확인', d: '무게 한도·방패 호환·인벤 칸이 여기서 정해집니다. 탑사이드에서는 교체 불가.' },
+      { k: 'shield', t: '방패 충전', d: '경량 40 · 중형 70 · 중량 80. 내구도가 닳았으면 워크숍에서 수리.' },
+      { k: 'ammo1', t: '주무기 탄약 지참', d: '경량 100 · 중형 80 · 중량 60 · 산탄 20 · 에너지 5클립 · 런처 24발이 한 스택.' },
+      { k: 'ammo2', t: '보조무기 탄약 따로', d: '탄약 종류가 다르면 무게와 칸을 따로 씁니다. 경량+중량 조합이 가장 흔합니다.' },
+      { k: 'meds', t: '밴디지 5 · 실드 리차저 5', d: '퀵유즈 슬롯당 5개까지 겹칩니다. 실드 리차저가 밴디지보다 먼저 떨어지는 판이 많습니다.' },
+      { k: 'nade', t: '연막 또는 수류탄 1종', d: '연막은 ARC 시야·레이더 추적을 끊는 이탈용. 울프팩은 대형 ARC 부위 파괴용.' },
+      { k: 'tool', t: '라이더 툴', d: 'ARC 프로브 개방·문 브리칭에 씁니다. 없으면 맵의 잠긴 방을 그냥 지나치게 됩니다.' },
+      { k: 'key', t: '레이더 해치 키', d: '있으면 타이머 없는 탈출구가 생깁니다. 개방 후 10~15초만 열려 있고 1명씩 들어갑니다.' },
+      { k: 'goal', t: '퀘스트·맵 컨디션 확인', d: '2.10.0부터 인게임 퀘스트가 현재 맵 우선으로 정렬됩니다. 컨디션 따라 탄·장비를 바꾸세요.' }
+    ]},
+    { g: '탑사이드', items: [
+      { k: 'scan', t: '스캐너 불빛 색 읽기', d: '파랑=순찰, 노랑=수색, 빨강=교전. 노랑에서 엄폐하면 대개 순찰로 돌아갑니다.' },
+      { k: 'snitch', t: 'Snitch·Spotter 먼저 제거', d: '증원 방송과 Bombardier 포격 유도를 끊습니다. 발견 즉시 쏘는 게 이득.' },
+      { k: 'weak', t: '약점 우선 사격', d: '무광 노란 부위 > 비장갑 흰색 > 장갑 회색. 장갑은 중형탄 이상만 박힙니다.' },
+      { k: 'ext', t: '추출 지점 400m 확인', d: 'HUD 상단에 뜨는 순간 위치와 마감 시간을 같이 보세요. 늦으면 해치 키가 유일한 답.' },
+      { k: 'cease', t: '휴전 여부 확인', d: 'Ceasefire면 레이더 간 피해가 없습니다. 대신 ARC가 세지니 탄과 수리 여유를 더 챙기세요.' },
+      { k: 'loot', t: 'ARC Alloy·Powercell·씨앗', d: 'ARC Alloy·Powercell은 ARC에서만, 씨앗은 셀레스트에게 주는 화폐입니다. 보이면 무조건.' }
+    ]},
+    { g: '탈출', items: [
+      { k: 'term', t: '터미널·버튼 조작', d: '카고 엘리베이터는 호출 후 약 45초. 그 소음이 ARC와 레이더를 부릅니다.' },
+      { k: 'down', t: '다운 상태에서도 조작', d: '쓰러져도 터미널·곤돌라 트랜시버는 조작됩니다. 마지막 1초까지 시도하세요.' },
+      { k: 'overtime', t: '종료 직전 조작으로 연장', d: '마감 직전에 터미널을 건드리면 추출이 취소되지 않고 한 번 더 기회가 생깁니다.' },
+      { k: 'gondola', t: '펜돌라 패스는 곤돌라', d: '트랜시버를 켜서 Ballistic Gondola를 불러야 안전 탈출. 붉은 패널을 브리칭해 타면 됩니다.' }
+    ]}
+  ];
+
+  var state = { tab: 'weapons', range: '전체', cls: '전체', ammo: '전체', q: '', cmp: [], arcCat: 'all' };
+
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function rarCls(r) { return r === 'Common' ? 'c' : r === 'Uncommon' ? 'u' : r === 'Rare' ? 'r' : r === 'Epic' ? 'e' : 'l'; }
+  function ttCls(t) { return t === 'S' ? 's' : t === 'A' ? 'a' : t === 'B' ? 'b' : t === 'C' ? 'c' : 'x'; }
+  function rangeOf(w) {
+    if (w.range == null) return { band: w.cls === '산탄총' ? '근거리' : w.cls === '특수' ? '근거리' : '중거리', text: '—' };
+    var r = w.range;
+    var band = r < 40 ? '근거리' : r < 60 ? '중거리' : '장거리';
+    return { band: band, text: String(r) };
+  }
+  function partsFor(w) {
+    var s = w.slots || [], out = [];
+    if (s.indexOf('Muzzle') >= 0) {
+      if (w.cls === '저격소총') out.push('머즐 · Extended Barrel II — 탄속 20%↑, 유효사거리 10%↑');
+      else out.push('머즐 · Muzzle Brake II — 수평·수직 반동 20% 감소');
+    }
+    if (s.indexOf('Shotgun Muzzle') >= 0) out.push('산탄 머즐 · Shotgun Choke II — 기본 확산 20% 감소');
+    if (s.indexOf('Underbarrel') >= 0) out.push('언더배럴 · Angled Grip I — 수평 반동 20% 감소');
+    if (s.indexOf('Light Magazine') >= 0) out.push('경량 탄창 · Extended Light Mag II — +10발');
+    if (s.indexOf('Medium Magazine') >= 0) out.push('중형 탄창 · Extended Medium Mag II — +8발');
+    if (s.indexOf('Shotgun Magazine') >= 0) out.push('산탄 탄창 · Extended Shotgun Mag II — +4발');
+    if (s.indexOf('Stock') >= 0) out.push('개머리판 · Padded Stock — 반동·분산 15~20% 감소(ADS 느려짐)');
+    if (!out.length) out.push('모드 슬롯 없음 — 업그레이드(I~IV)와 증폭으로만 성능을 올립니다');
+    return out.slice(0, 4);
+  }
+
+  /* ---------------- 무기 필터 · 표 ---------------- */
+  function buildFilters() {
+    var ranges = ['전체', '근거리', '중거리', '장거리'];
+    document.getElementById('f-range').innerHTML = '<span class="lb">사거리</span>' + ranges.map(function (r) {
+      return '<button type="button" class="chip" aria-pressed="' + (state.range === r) + '" onclick="setRange(\'' + r + '\')">' + r + '</button>';
+    }).join('');
+    var classes = ['전체', '돌격소총', '전투소총', 'SMG', '산탄총', '권총', '핸드캐논', 'LMG', '저격소총', '특수'];
+    document.getElementById('f-class').innerHTML = '<span class="lb">클래스</span>' + classes.map(function (c) {
+      return '<button type="button" class="chip" aria-pressed="' + (state.cls === c) + '" onclick="setClass(\'' + c + '\')">' + c + '</button>';
+    }).join('');
+    var ammos = ['전체', 'light', 'medium', 'heavy', 'shotgun', 'energy', 'launcher'];
+    document.getElementById('f-ammo').innerHTML = '<span class="lb">탄약</span>' + ammos.map(function (a) {
+      var label = a === '전체' ? '전체' : AMMO[a].label;
+      return '<button type="button" class="chip" aria-pressed="' + (state.ammo === a) + '" onclick="setAmmo(\'' + a + '\')">' + label + '</button>';
+    }).join('');
+  }
+
+  function filtered() {
+    var q = state.q.trim().toLowerCase();
+    return W.filter(function (w) {
+      if (state.cls !== '전체' && w.cls !== state.cls) return false;
+      if (state.ammo !== '전체' && w.ammo !== state.ammo) return false;
+      if (state.range !== '전체' && rangeOf(w).band !== state.range) return false;
+      if (q) {
+        var hay = (w.n + ' ' + w.cls + ' ' + AMMO[w.ammo].label + ' ' + w.note).toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderWeapons() {
+    var list = filtered();
+    document.getElementById('wcount').textContent = list.length + ' / ' + W.length + '종';
+    var box = document.getElementById('wrows');
+    if (!list.length) {
+      box.innerHTML = '<p class="empty">조건에 맞는 무기가 없습니다. 필터를 하나씩 풀어 보세요.</p>';
+      return;
+    }
+    box.innerHTML = list.map(function (w) {
+      var rg = rangeOf(w), idx = W.indexOf(w) + 1;
+      var on = state.cmp.indexOf(w.n) >= 0;
+      return '<div class="wrow" role="button" tabindex="0" data-n="' + esc(w.n) + '" onclick="openDetail(this.getAttribute(\'data-n\'))"'
+        + ' onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openDetail(this.getAttribute(\'data-n\'));}">'
+        + '<span class="rk">' + idx + '</span>'
+        + '<span class="wname"><strong>' + esc(w.n) + ' <span class="rar ' + rarCls(w.rar) + '">' + esc(w.rar) + '</span></strong>'
+        + '<small>' + esc(w.mode) + ' · 헤드 ' + esc(w.head) + ' · 탄창 ' + esc(w.mag) + '발</small></span>'
+        + '<span class="cell hide-m">' + esc(w.cls) + '</span>'
+        + '<span class="cell hide-s">' + AMMO[w.ammo].label + '</span>'
+        + '<span class="cell hide-m"><b>' + esc(w.dmg) + '</b></span>'
+        + '<span class="cell hide-s mono">' + rg.text + '</span>'
+        + '<span class="cell hide-m">' + AMMO[w.ammo].pen + '</span>'
+        + '<span class="tierpair"><span class="tt ' + ttCls(w.pve) + '" title="PvE">' + w.pve + '</span><span class="tt ' + ttCls(w.pvp) + '" title="PvP">' + w.pvp + '</span></span>'
+        + '<button type="button" class="cmpbtn" aria-pressed="' + on + '" aria-label="' + esc(w.n) + ' 비교에 담기"'
+        + ' onclick="event.stopPropagation();toggleCmp(\'' + w.n + '\')">' + (on ? '✓' : '＋') + '</button>'
+        + '</div>';
+    }).join('');
+  }
+
+  function renderCmp() {
+    var body = document.getElementById('cmp-body');
+    var empty = document.getElementById('cmp-empty');
+    var clear = document.getElementById('cmp-clear');
+    var picked = state.cmp.map(function (n) { return W.filter(function (w) { return w.n === n; })[0]; }).filter(Boolean);
+    clear.hidden = !picked.length;
+    if (!picked.length) {
+      empty.hidden = false; body.innerHTML = '';
+      return;
+    }
+    empty.hidden = true;
+    var rows = [
+      ['PvE · PvP', function (w) { return '<span class="tt ' + ttCls(w.pve) + '">' + w.pve + '</span> <span class="tt ' + ttCls(w.pvp) + '">' + w.pvp + '</span>'; }],
+      ['클래스', function (w) { return esc(w.cls); }],
+      ['탄약', function (w) { return AMMO[w.ammo].label + ' <small style="color:var(--text-3)">(' + AMMO[w.ammo].pen + ')</small>'; }],
+      ['피해', function (w) { return '<b>' + esc(w.dmg) + '</b>'; }],
+      ['연사', function (w) { return esc(w.rpm) + ' RPM'; }],
+      ['탄창', function (w) { return esc(w.mag) + '발'; }],
+      ['사거리', function (w) { var r = rangeOf(w); return r.text === '—' ? r.band : r.text; }],
+      ['모드 슬롯', function (w) { return w.slots.length ? w.slots.length + '개' : '없음'; }]
+    ];
+    var html = '<table class="cmp-table"><thead><tr><th>항목</th>'
+      + picked.map(function (w) { return '<th>' + esc(w.n) + '</th>'; }).join('') + '</tr></thead><tbody>'
+      + rows.map(function (r) {
+        return '<tr><td>' + r[0] + '</td>' + picked.map(function (w) { return '<td>' + r[1](w) + '</td>'; }).join('') + '</tr>';
+      }).join('')
+      + '</tbody></table>';
+    body.innerHTML = html;
+  }
+
+  function toggleCmp(n) {
+    var i = state.cmp.indexOf(n);
+    if (i >= 0) state.cmp.splice(i, 1);
+    else {
+      if (state.cmp.length >= 3) state.cmp.shift();
+      state.cmp.push(n);
+    }
+    renderWeapons(); renderCmp();
+  }
+  function clearCmp() { state.cmp = []; renderWeapons(); renderCmp(); }
+  function setRange(r) { state.range = r; buildFilters(); renderWeapons(); }
+  function setClass(c) { state.cls = c; buildFilters(); renderWeapons(); }
+  function setAmmo(a) { state.ammo = a; buildFilters(); renderWeapons(); }
+
+  /* ---------------- 상세 모달 ---------------- */
+  function openDetail(n) {
+    var w = W.filter(function (x) { return x.n === n; })[0];
+    if (!w) return;
+    var parts = partsFor(w);
+    var rg = rangeOf(w);
+    var h = '<div class="m-head">'
+      + '<div><h3 id="m-title">' + esc(w.n) + '</h3>'
+      + '<small>' + esc(w.cls) + ' · ' + AMMO[w.ammo].label + '탄 · ' + esc(w.rar) + '</small></div>'
+      + '<button type="button" class="m-close" onclick="closeModal()" aria-label="닫기">✕</button></div>'
+      + '<div class="m-body">'
+      + '<div class="m-stats">'
+      + '<div><span>피해</span><b>' + esc(w.dmg) + '</b></div>'
+      + '<div><span>연사</span><b>' + esc(w.rpm) + '</b></div>'
+      + '<div><span>탄창</span><b>' + esc(w.mag) + '</b></div>'
+      + '<div><span>사거리</span><b>' + (rg.text === '—' ? rg.band + ' 추정' : rg.text) + '</b></div>'
+      + '<div><span>헤드 피해</span><b>' + esc(w.head) + '</b></div>'
+      + '<div><span>관통</span><b style="font-size:11.5px">' + AMMO[w.ammo].pen + '</b></div>'
+      + '<div><span>PvE 티어</span><b><span class="tt ' + ttCls(w.pve) + '">' + w.pve + '</span></b></div>'
+      + '<div><span>PvP 티어</span><b><span class="tt ' + ttCls(w.pvp) + '">' + w.pvp + '</span></b></div>'
+      + '</div>'
+      + '<p class="m-note">' + esc(w.note) + '</p>'
+      + '<div><p class="m-sub">모드 슬롯</p><div class="m-slots" style="margin-top:5px">'
+      + (w.slots.length ? w.slots.map(function (s) { return '<span class="nx-tag">' + esc(s) + '</span>'; }).join('') : '<span class="nx-tag nx-tag--mute">없음</span>')
+      + '</div></div>'
+      + '<div><p class="m-sub">추천 파츠</p><ul class="m-parts" style="margin-top:5px">'
+      + parts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('')
+      + '</ul></div>'
+      + '<p class="note">소음을 줄이고 싶으면 머즐 슬롯에 Silencer II(소음 -40%)를, 반동보다 기동이 중요하면 개머리판에 Lightweight Stock(ADS 200%↑)을 씁니다. 파츠는 Gunsmith에서 만들고 자유롭게 탈착됩니다.</p>'
+      + '<button type="button" class="btn btn-accent" onclick="toggleCmp(\'' + w.n + '\');closeModal();setTab(\'weapons\')">비교에 담기</button>'
+      + '</div>';
+    document.getElementById('modal-box').innerHTML = h;
+    document.getElementById('modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  /* ---------------- 플래너 ---------------- */
+  var PLAN_KEY = 'nexa:arc:planner:v1';
+  var CHK_KEY = 'nexa:arc:checks:v1';
+  var plan = { aug: 'loot1', shield: 'light', w1: 'Ferro', w2: 'Stitcher', ammo: 120, q: ['밴디지', '실드 리차저', '연막 수류탄', '라이더 툴'], map: 'Dam Battlegrounds' };
+  var picks = {};
+
+  function fillSelects() {
+    var aug = document.getElementById('pl-aug');
+    aug.innerHTML = AUGS.map(function (a) { return '<option value="' + a.id + '">' + a.n + ' (한도 ' + a.limit + ')</option>'; }).join('');
+    var sh = document.getElementById('pl-shield');
+    sh.innerHTML = SHIELDS.map(function (s) { return '<option value="' + s.id + '">' + s.n + ' (충전 ' + s.charge + ')</option>'; }).join('');
+    var w1 = document.getElementById('pl-w1'), w2 = document.getElementById('pl-w2');
+    var opts = W.map(function (w) { return '<option value="' + w.n + '">' + w.n + ' · ' + w.cls + '</option>'; }).join('');
+    w1.innerHTML = opts; w2.innerHTML = opts;
+    ['pl-q1', 'pl-q2', 'pl-q3', 'pl-q4'].forEach(function (id, i) {
+      document.getElementById(id).innerHTML = '<option value="">—</option>' + QUICK.map(function (q) {
+        return '<option value="' + q + '">' + q + '</option>';
+      }).join('');
+    });
+    document.getElementById('pl-map').innerHTML = MAPS.map(function (m) { return '<option value="' + m.n + '">' + m.n + ' · ' + m.ko + '</option>'; }).join('');
+  }
+
+  function loadPlan() {
+    try {
+      var raw = localStorage.getItem(PLAN_KEY);
+      if (raw) {
+        var p = JSON.parse(raw);
+        if (p && typeof p === 'object') {
+          if (p.aug) plan.aug = p.aug;
+          if (p.shield) plan.shield = p.shield;
+          if (p.w1) plan.w1 = p.w1;
+          if (p.w2) plan.w2 = p.w2;
+          if (typeof p.ammo === 'number') plan.ammo = p.ammo;
+          if (Array.isArray(p.q)) plan.q = p.q;
+          if (p.map) plan.map = p.map;
+        }
+      }
+    } catch (e) {}
+  }
+
+  function applyPlanToForm() {
+    document.getElementById('pl-aug').value = plan.aug;
+    document.getElementById('pl-shield').value = plan.shield;
+    document.getElementById('pl-w1').value = plan.w1;
+    document.getElementById('pl-w2').value = plan.w2;
+    document.getElementById('pl-ammo').value = plan.ammo;
+    ['pl-q1', 'pl-q2', 'pl-q3', 'pl-q4'].forEach(function (id, i) {
+      document.getElementById(id).value = plan.q[i] || '';
+    });
+    document.getElementById('pl-map').value = plan.map;
+  }
+
+  function readForm() {
+    plan.aug = document.getElementById('pl-aug').value;
+    plan.shield = document.getElementById('pl-shield').value;
+    plan.w1 = document.getElementById('pl-w1').value;
+    plan.w2 = document.getElementById('pl-w2').value;
+    var a = parseInt(document.getElementById('pl-ammo').value, 10);
+    plan.ammo = isNaN(a) ? 0 : Math.max(0, Math.min(600, a));
+    plan.q = ['pl-q1', 'pl-q2', 'pl-q3', 'pl-q4'].map(function (id) { return document.getElementById(id).value; });
+    plan.map = document.getElementById('pl-map').value;
+  }
+
+  function onPlan() {
+    readForm();
+    try { localStorage.setItem(PLAN_KEY, JSON.stringify(plan)); } catch (e) {}
+    var s = document.getElementById('plan-saved');
+    s.textContent = '저장됨';
+    setTimeout(function () { s.textContent = ''; }, 1400);
+    renderPlanSum();
+  }
+
+  function renderPlanSum() {
+    var aug = AUGS.filter(function (a) { return a.id === plan.aug; })[0] || AUGS[0];
+    var sh = SHIELDS.filter(function (x) { return x.id === plan.shield; })[0] || SHIELDS[0];
+    var w1 = W.filter(function (w) { return w.n === plan.w1; })[0];
+    var w2 = W.filter(function (w) { return w.n === plan.w2; })[0];
+    var mainAmmo = w1 ? w1.ammo : 'light';
+    var weight = Math.round(plan.ammo * AMMO[mainAmmo].w * 100) / 100;
+    document.getElementById('sum-ammo').textContent = weight + ' / ' + AMMO[mainAmmo].label;
+    document.getElementById('sum-limit').textContent = aug.limit + '';
+    document.getElementById('sum-shield').textContent = sh.charge + ' · ' + sh.mit;
+    document.getElementById('sum-slots').textContent = aug.slots + '칸';
+    var warn = document.getElementById('pl-warn');
+    var bad = aug.shields.indexOf(plan.shield) < 0;
+    if (bad) {
+      warn.hidden = false;
+      warn.textContent = aug.n + '은(는) ' + sh.n + '와 호환되지 않습니다. 방패를 ' + aug.shields.map(function (id) { return SHIELDS.filter(function (x) { return x.id === id; })[0].n; }).join(' · ') + ' 중에서 고르세요.';
+    } else if (weight > aug.limit * 0.7) {
+      warn.hidden = false;
+      warn.textContent = '탄약 무게만 ' + weight + '. 무기·방패·도구까지 더하면 한도 ' + aug.limit + '에 근접합니다. 탄약을 줄이거나 증강을 올리세요.';
+    } else {
+      warn.hidden = true;
+    }
+  }
+  function resetPlan() {
+    plan = { aug: 'loot1', shield: 'light', w1: 'Ferro', w2: 'Stitcher', ammo: 120, q: ['밴디지', '실드 리차저', '연막 수류탄', '라이더 툴'], map: 'Dam Battlegrounds' };
+    try { localStorage.removeItem(PLAN_KEY); } catch (e) {}
+    applyPlanToForm(); renderPlanSum();
+  }
+  function applyBeginner(gotoPlanner) {
+    plan.aug = 'loot1'; plan.shield = 'light'; plan.w1 = 'Ferro'; plan.w2 = 'Stitcher';
+    plan.ammo = 120; plan.q = ['밴디지', '실드 리차저', '연막 수류탄', '라이더 툴']; plan.map = 'Dam Battlegrounds';
+    try { localStorage.setItem(PLAN_KEY, JSON.stringify(plan)); } catch (e) {}
+    applyPlanToForm(); renderPlanSum();
+    if (gotoPlanner) setTab('planner');
+  }
+
+  /* ---------------- 체크리스트 ---------------- */
+  function loadChecks() {
+    try {
+      var raw = localStorage.getItem(CHK_KEY);
+      if (raw) { var p = JSON.parse(raw); if (p && typeof p === 'object') picks = p; }
+    } catch (e) {}
+  }
+  function saveChecks() { try { localStorage.setItem(CHK_KEY, JSON.stringify(picks)); } catch (e) {} }
+
+  function renderChecks() {
+    var host = document.getElementById('chk-groups');
+    var html = '';
+    CHECKS.forEach(function (grp) {
+      html += '<p class="nx-check-head">' + esc(grp.g) + '</p><div class="nx-checklist">';
+      grp.items.forEach(function (it) {
+        var on = !!picks[it.k];
+        html += '<label class="nx-check' + (on ? ' is-done' : '') + '">'
+          + '<input type="checkbox" data-k="' + it.k + '"' + (on ? ' checked' : '') + ' onchange="toggleCheck(this)">'
+          + '<span class="nx-check-body"><strong>' + esc(it.t) + '</strong><span>' + esc(it.d) + '</span></span>'
+          + '</label>';
+      });
+      html += '</div>';
+    });
+    host.innerHTML = html;
+    updateMeter();
+  }
+  function toggleCheck(el) {
+    var k = el.getAttribute('data-k');
+    if (el.checked) picks[k] = true; else delete picks[k];
+    var lab = el.closest ? el.closest('.nx-check') : null;
+    if (lab) lab.classList.toggle('is-done', el.checked);
+    saveChecks(); updateMeter();
+  }
+  function updateMeter() {
+    var total = 0, done = 0;
+    CHECKS.forEach(function (g) { g.items.forEach(function (it) { total++; if (picks[it.k]) done++; }); });
+    var pct = total ? Math.round(done / total * 100) : 0;
+    document.getElementById('chk-bar').style.width = pct + '%';
+    document.getElementById('chk-num').textContent = done + ' / ' + total;
+  }
+  function resetChecks() { picks = {}; saveChecks(); renderChecks(); }
+
+  /* ---------------- 맵 · ARC ---------------- */
+  function renderMaps() {
+    document.getElementById('map-grid').innerHTML = MAPS.map(function (m) {
+      var unlock = m.rounds === 0 ? '해금 조건 없음' : m.rounds + '판 플레이 후 해금';
+      return '<article class="map-card">'
+        + '<div class="map-thumb">'
+        + '<img src="https://arcraiders.wiki/w/images/thumb/' + m.img + '/' + (m.file || m.n.replace(/ /g, '_')) + '.png/256px-' + (m.file || m.n.replace(/ /g, '_')) + '.png.webp"'
+        + ' alt="' + esc(m.n) + ' 맵" width="256" height="144" loading="lazy" decoding="async">'
+        + '<span class="badge">' + esc(m.ko) + '</span>'
+        + '</div>'
+        + '<div class="map-body"><strong>' + esc(m.n) + '</strong>'
+        + '<p class="sub">' + unlock + ' · ' + esc(m.dur) + '</p>'
+        + '<p>' + esc(m.tip) + '</p></div>'
+        + '</article>';
+    }).join('');
+  }
+
+  function renderArcCats() {
+    document.getElementById('f-arccat').innerHTML = ARC_CATS.map(function (c) {
+      return '<button type="button" class="chip" aria-pressed="' + (state.arcCat === c.id) + '" onclick="setArcCat(\'' + c.id + '\')">' + c.label + '</button>';
+    }).join('');
+  }
+  function setArcCat(id) { state.arcCat = id; renderArcCats(); renderArc(); }
+
+  function renderArc() {
+    var list = ARCS.filter(function (a) { return state.arcCat === 'all' || a.cat === state.arcCat; });
+    document.getElementById('acount').textContent = list.length + ' / ' + ARCS.length + '종';
+    document.getElementById('arc-grid').innerHTML = list.map(function (a) {
+      var ic = a.cat === 'gg' || a.cat === 'gl';
+      return '<article class="arc-card' + (ic ? ' ic' : '') + '">'
+        + '<img class="arc-icon" src="https://arcraiders.wiki/w/images/thumb/' + a.icon + '/Icon_ARC_' + a.n.replace(/ /g, '_').replace(/^ARC_/, '') + '.png/70px-Icon_ARC_' + a.n.replace(/ /g, '_').replace(/^ARC_/, '') + '.png.webp"'
+        + ' alt="' + esc(a.n) + '" width="44" height="44" loading="lazy" decoding="async">'
+        + '<div><h4>' + esc(a.n) + ' <span class="kind">' + esc(a.k) + '</span></h4>'
+        + '<dl><dt>약점</dt><dd>' + esc(a.weak) + '</dd>'
+        + '<dt>공략</dt><dd>' + esc(a.tip) + '</dd>'
+        + '<dt>드랍</dt><dd>' + esc(a.drop) + '</dd>'
+        + '<dt>경험치</dt><dd>' + esc(a.xp) + '</dd></dl></div>'
+        + '</article>';
+    }).join('');
+  }
+
+  /* ---------------- 탭 · 테마 ---------------- */
+  function setTab(name) {
+    state.tab = name;
+    ['weapons', 'planner', 'maps'].forEach(function (t) {
+      document.getElementById('view-' + t).hidden = t !== name;
+      document.getElementById('tab-' + t).setAttribute('aria-selected', String(t === name));
+    });
+    if (history.replaceState) history.replaceState(null, '', '#tab-' + name);
+    if (name === 'planner') { renderPlanSum(); }
+  }
+  function toggleTheme() {
+    var html = document.documentElement;
+    var next = html.dataset.theme === 'light' ? 'dark' : 'light';
+    html.dataset.theme = next;
+    try { localStorage.setItem('nexa:arc:theme', next); } catch (e) {}
+    document.getElementById('theme-btn').setAttribute('aria-label', next === 'light' ? '어두운 테마로 전환' : '밝은 테마로 전환');
+  }
+
+  /* ---------------- init ---------------- */
+  try {
+    var th = localStorage.getItem('nexa:arc:theme');
+    if (th) document.documentElement.dataset.theme = th;
+  } catch (e) {}
+
+  var qEl = document.getElementById('wq');
+  qEl.addEventListener('input', function (e) { state.q = e.target.value; renderWeapons(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+
+  buildFilters();
+  renderWeapons();
+  renderCmp();
+  fillSelects();
+  loadPlan();
+  applyPlanToForm();
+  renderPlanSum();
+  loadChecks();
+  renderChecks();
+  renderMaps();
+  renderArcCats();
+  renderArc();
+
+  var hash = (location.hash || '').replace('#', '');
+  if (hash === 'tab-planner') setTab('planner');
+  else if (hash === 'tab-maps') setTab('maps');
+  else setTab('weapons');
+
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash.indexOf('#tab-') === 0) window.scrollTo(0, 0);
+  window.addEventListener('hashchange', function () {
+    var h = (location.hash || '').replace('#', '');
+    if (h === 'tab-planner' || h === 'tab-maps' || h === 'tab-weapons') setTab(h.replace('tab-', ''));
+  });
+
+  window.setRange = setRange; window.setClass = setClass; window.setAmmo = setAmmo;
+  window.toggleCmp = toggleCmp; window.clearCmp = clearCmp;
+  window.openDetail = openDetail; window.closeModal = closeModal;
+  window.setTab = setTab; window.toggleTheme = toggleTheme;
+  window.onPlan = onPlan; window.resetPlan = resetPlan; window.applyBeginner = applyBeginner;
+  window.toggleCheck = toggleCheck; window.resetChecks = resetChecks;
+  window.setArcCat = setArcCat;
+})();
+</script>
+<script src="/assets/js/chrome.js?v=bdac88d593" defer></script>
+</body>
+</html>
