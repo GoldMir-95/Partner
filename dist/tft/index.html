@@ -244,7 +244,7 @@
   .foot-note { margin-top: 5px; max-width: 640px; font-size: 11.5px; color: var(--text-3); line-height: 1.6; }
   .foot-links { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--text-2); }
 </style>
-<link rel="stylesheet" href="/assets/css/nexa-chrome.css?v=bdac88d593">
+<link rel="stylesheet" href="/assets/css/nexa-chrome.css?v=a4b47de9aa">
 </head>
 <body>
 
@@ -912,7 +912,7 @@
   function renderCompPickers() {
     var html = D.components.map(function (c) {
       return '<button type="button" class="comp-btn" data-k="' + c.k + '" aria-pressed="false">' +
-        itemIco(c.s, c.n, '') + '<span>' + esc(c.n) + '</span></button>';
+        itemIco('tft_item_' + c.s, c.n, '') + '<span>' + esc(c.n) + '</span></button>';
     }).join('');
     var a = document.getElementById('comp-a'), b = document.getElementById('comp-b');
     a.innerHTML = html; b.innerHTML = html;
@@ -1176,6 +1176,6 @@
   });
 })();
 </script>
-<script src="/assets/js/chrome.js?v=bdac88d593" defer></script>
+<script src="/assets/js/chrome.js?v=a4b47de9aa" defer></script>
 </body>
 </html>

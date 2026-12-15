@@ -1904,6 +1904,14 @@
       switchTab("roster");
     }
 
+    /* 같은 페이지 안에서 #tab-... 링크를 눌러도 탭이 따라 움직이도록 */
+    window.addEventListener("hashchange", function () {
+      var h = (location.hash || "").replace("#tab-", "");
+      if ((h === "roster" || h === "tower" || h === "routine" || h === "codes") && h !== currentTab) {
+        switchTab(h);
+      }
+    });
+
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
         if (document.getElementById("char-modal").classList.contains("open")) closeChar();

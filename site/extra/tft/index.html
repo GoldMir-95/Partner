@@ -912,7 +912,7 @@
   function renderCompPickers() {
     var html = D.components.map(function (c) {
       return '<button type="button" class="comp-btn" data-k="' + c.k + '" aria-pressed="false">' +
-        itemIco(c.s, c.n, '') + '<span>' + esc(c.n) + '</span></button>';
+        itemIco('tft_item_' + c.s, c.n, '') + '<span>' + esc(c.n) + '</span></button>';
     }).join('');
     var a = document.getElementById('comp-a'), b = document.getElementById('comp-b');
     a.innerHTML = html; b.innerHTML = html;
