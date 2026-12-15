@@ -1646,6 +1646,9 @@ class Site:
         search = self.search_box(lang, variant="inline")
         tools = self.tools_section(lang)
         quick = self.quick_panel(lang)
+        # 순차 오픈 게임이 하나도 없으면(전 타이틀 허브 가동) 안내 문단도 넣지 않습니다.
+        genre_note = (f'<p class="genre-note" data-genre-note>{esc(self.P.get("hub.soon.note", lang))}</p>'
+                      if self.soon_items() else "")
         gsec = self.guides_section(
             lang, self.guides[:6], section_id="guides",
             title_key="hub.guides.title", sub_key="hub.guides.sub",
@@ -1680,7 +1683,7 @@ class Site:
     {genre_filter}
     <div class="genre-blocks" data-genre-blocks>{cards}
     </div>
-    <p class="genre-note" data-genre-note>{esc(self.P.get('hub.soon.note', lang))}</p>
+    {genre_note}
   </div>
 </section>
 {tools}
