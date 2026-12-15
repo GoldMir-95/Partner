@@ -126,7 +126,8 @@ code, kbd { font-family: var(--mono); font-size: 0.9em; }
 .nav-toggle-bars::before { top: -5px; }
 .nav-toggle-bars::after { top: 5px; }
 
-@media (max-width: 880px) {
+/* 주 메뉴가 7개로 늘어 1120px 폭에서 여유가 없어, 접는 기준을 1180px 로 올립니다. */
+@media (max-width: 1180px) {
   .nav-toggle { display: block; }
   .site-nav {
     display: none; position: absolute; left: 0; right: 0; top: 100%;
