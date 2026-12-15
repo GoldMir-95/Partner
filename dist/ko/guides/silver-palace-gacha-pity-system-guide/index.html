@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko" data-game="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실버 팰리스 뽑기·천장 구조 총정리 — 100·80·50과 상시·한정 배너 효율 (1.0) · NEXA</title>
+<meta name="description" content="실버 팰리스는 공연마다 천장이 다르고, 종류가 같은 공연끼리만 횟수가 이월됩니다. 한정 캐릭터 100회·한정 모티브 80회·상시 80회·초보자 50회, 5성 기본 확률 0.8%에 픽업 0.4%, 그리고 &#x27;빗나가도 픽업 카운터는 초기화되지 않는다&#x27;는 규칙까지 표로 정리했습니다.">
+<link rel="canonical" href="https://goldmir-95.github.io/ko/guides/silver-palace-gacha-pity-system-guide/">
+<link rel="alternate" hreflang="ko" href="https://goldmir-95.github.io/ko/guides/silver-palace-gacha-pity-system-guide/">
+<link rel="alternate" hreflang="en" href="https://goldmir-95.github.io/en/guides/silver-palace-gacha-pity-system-guide/">
+<link rel="alternate" hreflang="zh-Hant" href="https://goldmir-95.github.io/zh-hant/guides/silver-palace-gacha-pity-system-guide/">
+<link rel="alternate" hreflang="x-default" href="https://goldmir-95.github.io/en/guides/silver-palace-gacha-pity-system-guide/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NEXA">
+<meta property="og:title" content="실버 팰리스 뽑기·천장 구조 총정리 — 100·80·50과 상시·한정 배너 효율 (1.0) · NEXA">
+<meta property="og:description" content="실버 팰리스는 공연마다 천장이 다르고, 종류가 같은 공연끼리만 횟수가 이월됩니다. 한정 캐릭터 100회·한정 모티브 80회·상시 80회·초보자 50회, 5성 기본 확률 0.8%에 픽업 0.4%, 그리고 &#x27;빗나가도 픽업 카운터는 초기화되지 않는다&#x27;는 규칙까지 표로 정리했습니다.">
+<meta property="og:url" content="https://goldmir-95.github.io/ko/guides/silver-palace-gacha-pity-system-guide/">
+<meta property="og:image" content="https://goldmir-95.github.io/assets/img/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="실버 팰리스 뽑기·천장 구조 총정리 — 100·80·50과 상시·한정 배너 효율 (1.0) · NEXA">
+<meta name="twitter:description" content="실버 팰리스는 공연마다 천장이 다르고, 종류가 같은 공연끼리만 횟수가 이월됩니다. 한정 캐릭터 100회·한정 모티브 80회·상시 80회·초보자 50회, 5성 기본 확률 0.8%에 픽업 0.4%, 그리고 &#x27;빗나가도 픽업 카운터는 초기화되지 않는다&#x27;는 규칙까지 표로 정리했습니다.">
+<meta name="theme-color" content="#08090f">
+
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=12e1c5070d">
+<link rel="stylesheet" href="/assets/css/nexa-chrome.css?v=12e1c5070d">
+<link rel="alternate" type="application/rss+xml" title="NEXA" href="/feed.xml">
+<meta name="search-index" content="/assets/data/search-12e1c5070d.json">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"실버 팰리스 뽑기·천장 구조 총정리 — 100·80·50과 상시·한정 배너 효율 (1.0)","description":"실버 팰리스는 공연마다 천장이 다르고, 종류가 같은 공연끼리만 횟수가 이월됩니다. 한정 캐릭터 100회·한정 모티브 80회·상시 80회·초보자 50회, 5성 기본 확률 0.8%에 픽업 0.4%, 그리고 '빗나가도 픽업 카운터는 초기화되지 않는다'는 규칙까지 표로 정리했습니다.","url":"https://goldmir-95.github.io/ko/guides/silver-palace-gacha-pity-system-guide/","mainEntityOfPage":{"@type":"WebPage","@id":"https://goldmir-95.github.io/ko/guides/silver-palace-gacha-pity-system-guide/"},"inLanguage":"ko","datePublished":"2026-12-15","dateModified":"2026-12-15","author":{"@type":"Organization","name":"NEXA","url":"https://goldmir-95.github.io/ko/"},"publisher":{"@type":"Organization","name":"NEXA"},"isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"게임 목록","item":"https://goldmir-95.github.io/ko/"},{"@type":"ListItem","position":2,"name":"가이드","item":"https://goldmir-95.github.io/ko/guides/"},{"@type":"ListItem","position":3,"name":"실버 팰리스 뽑기·천장 구조 총정리 — 100·80·50과 상시·한정 배너 효율 (1.0)","item":"https://goldmir-95.github.io/ko/guides/silver-palace-gacha-pity-system-guide/"}]}]}</script>
+
+</head>
+<body data-lang="ko" data-page="guide" data-game="">
+<a class="nx-skip" href="#main">본문으로 건너뛰기</a>
+<header class="nx-top">
+  <div class="nx-shell nx-top-inner">
+    <a class="nx-brand" href="/ko/">
+      <span class="nx-brand-mark" aria-hidden="true">N</span>
+      <span class="nx-brand-site">NEXA</span>
+      <span class="nx-brand-sep" aria-hidden="true">/</span>
+      <span class="nx-brand-title">가이드</span>
+    </a>
+    <nav class="nx-games" id="nx-games" aria-label="주 메뉴"><a class="nx-games-home" href="/ko/">게임 목록</a><div class="nx-mega" data-nx-mega><button class="nx-mega-btn" type="button" data-nx-mega-btn aria-expanded="false" aria-controls="nx-mega-panel"><span>전체 게임</span><span class="nx-mega-count" aria-hidden="true">14</span><span class="nx-mega-caret" aria-hidden="true">▾</span></button><div class="nx-mega-panel" id="nx-mega-panel" data-nx-mega-panel hidden><div class="nx-mega-grid"><details class="nx-mega-col" open><summary class="nx-mega-head"><span>전략 · 배틀</span><small>MOBA · 오토배틀러 · 대전</small></summary><ul class="nx-mega-list"><li><a href="/lol/">LoL · 증바람</a></li><li><a href="/pokemon/">포켓몬 챔피언스</a></li><li><a href="/tft/">롤토체스</a></li><li><a class="nx-mega-all" href="/ko/?genre=battle#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>오픈월드 · RPG</span><small>서브컬처 · 오픈월드 액션 RPG</small></summary><ul class="nx-mega-list"><li><a href="/silver-palace/">실버 팰리스</a></li><li><a href="/ko/ananta/">아난타</a></li><li><a href="/ko/palworld-mobile/">팰월드 모바일</a></li><li><a href="/wuwa/">명조</a></li><li><span class="nx-mega-soon">원신<small>순차 오픈 예정</small></span></li><li><span class="nx-mega-soon">붕괴: 스타레일<small>순차 오픈 예정</small></span></li><li><a class="nx-mega-all" href="/ko/?genre=rpg#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>슈터 · 액션</span><small>오픈월드 슈터 · 추출 슈터</small></summary><ul class="nx-mega-list"><li><a href="/ko/gta-6/">GTA 6</a></li><li><a href="/arc-raiders/">아크 레이더스</a></li><li><a class="nx-mega-all" href="/ko/?genre=shooter#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>MMORPG · 로그라이크</span><small>MMORPG · 로그라이크 덱빌딩</small></summary><ul class="nx-mega-list"><li><a href="/ko/dednet/">PUBG: DED.NET</a></li><li><span class="nx-mega-soon">메이플스토리<small>순차 오픈 예정</small></span></li><li><span class="nx-mega-soon">슬레이 더 스파이어 2<small>순차 오픈 예정</small></span></li><li><a class="nx-mega-all" href="/ko/?genre=roguelike#games">전체 보기 →</a></li></ul></details></div><p class="nx-mega-foot"><a href="/ko/#games">장르별 전체 목록 →</a></p></div></div><a class="nx-quick" href="/silver-palace/">실버 팰리스</a><a class="nx-quick" href="/lol/">LoL</a><a class="nx-quick" href="/ko/ananta/">아난타</a><span class="nx-games-sep" aria-hidden="true"></span><a href="/ko/guides/" aria-current="page">가이드</a><a href="/ko/about/">소개</a></nav>
+    <div class="nx-utils">
+      <button class="nx-chip" type="button" data-search-open aria-label="검색">
+        <span aria-hidden="true">⌕</span>검색
+      </button>
+      <button class="nx-icon-btn nx-nav-toggle" type="button" data-nx-nav-toggle
+              aria-expanded="false" aria-controls="nx-games" aria-label="메뉴">
+        <span aria-hidden="true"></span>
+      </button>
+      <div class="nx-lang" role="group" aria-label="언어">
+        <a href="/ko/guides/silver-palace-gacha-pity-system-guide/" hreflang="ko" aria-current="true">한국어</a><a href="/en/guides/silver-palace-gacha-pity-system-guide/" hreflang="en">English</a><a href="/zh-hant/guides/silver-palace-gacha-pity-system-guide/" hreflang="zh-Hant">繁體中文</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="section guide-page">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/ko/">게임 목록</a><span>/</span><a href="/ko/guides/">가이드</a><span>/</span><span aria-current="page">실버 팰리스 뽑기·천장 구조 총정리 — 100·80·50과 상시·한정 배너 효율 (1.0)</span></nav>
+    <article class="guide">
+      <header class="guide-head">
+        <p class="eyebrow">가이드</p>
+        <h1>실버 팰리스 뽑기·천장 구조 총정리 — 100·80·50과 상시·한정 배너 효율 (1.0)</h1>
+        <p class="hero-sub">실버 팰리스는 공연마다 천장이 다르고, 종류가 같은 공연끼리만 횟수가 이월됩니다. 한정 캐릭터 100회·한정 모티브 80회·상시 80회·초보자 50회, 5성 기본 확률 0.8%에 픽업 0.4%, 그리고 &#x27;빗나가도 픽업 카운터는 초기화되지 않는다&#x27;는 규칙까지 표로 정리했습니다.</p>
+        <div class="guide-meta"><span>발행 <span class="mono">2026-12-15</span></span><span>수정 <span class="mono">2026-12-15</span></span><span>약 10분 분량</span></div>
+        <div class="meta-row" style="margin-top:.6rem"><span class="badge guide-tag">gacha</span><span class="badge guide-tag">천장</span><span class="badge guide-tag">공연·뽑기</span><span class="badge guide-tag">crystals</span></div>
+      </header>
+      <div class="guide-layout">
+        <aside class="card card-pad guide-toc">
+          <p class="guide-toc-title">이 글의 목차</p>
+          <ol><li><a href="#banner-map">공연 5종 — 재화와 천장이 모두 다릅니다</a></li><li><a href="#rates-and-5050">확률과 50/50 — 5성이 나와도 절반은 픽업이 아닙니다</a></li><li><a href="#pity-carry">천장 이월 — 같은 종류끼리만 넘어갑니다</a></li><li><a href="#cost-math">한 명 확정에 얼마가 드나</a></li><li><a href="#standard-vs-limited">상시와 한정, 어디에 쓸까</a></li><li><a href="#pull-plan">지금 시점의 뽑기 계획 (2026-12-15 기준)</a></li><li><a href="#open-questions">확인하지 못한 것</a></li></ol>
+          <p class="small muted" style="margin:.9rem 0 0">모든 수치에는 출처와 확인일을 붙입니다. 확인되지 않은 값은 비워 두고, 샘플은 샘플이라고 표시합니다.</p>
+        </aside>
+        <div class="guide-body prose">
+          <section class="guide-section" id="banner-map">
+  <h2>공연 5종 — 재화와 천장이 모두 다릅니다</h2>
+  <p>실버 팰리스의 뽑기는 「공연(Performance)」이라 부르고, 캐릭터 공연(레퍼토리)과 모티브 공연(모놀로그)이 따로 있습니다. 중요한 건 공연마다 쓰는 탄환이 다르고, 천장 횟수도 따로 쌓인다는 점입니다. 같은 재화로 아무 공연이나 돌릴 수 없으니, 결제·사용 전에 어떤 탄환이 필요한지 먼저 확인하세요.</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>공연</th><th>사용 탄환</th><th>확정 조건</th><th>결정 환산</th></tr></thead><tbody><tr><td>한정 캐릭터 공연 「개미의 복수」</td><td>판별 탄환</td><td>픽업 5성 100회 확정 (80회에 5성 1명 보장)</td><td>최대 16,000</td></tr><tr><td>한정 모티브 공연 「불타는 돌의 미스터리」</td><td>추리 탄환</td><td>픽업 5성 모티브 80회 확정</td><td>최대 12,800</td></tr><tr><td>상시 캐릭터 공연 「장막 너머」</td><td>시뮬레이션 탄환</td><td>5성 1명 80회 확정 (누적 200회에 상시 5성 선택)</td><td>최대 12,800</td></tr><tr><td>상시 모티브 공연 「숨은 페이지」</td><td>시뮬레이션 탄환</td><td>5성 모티브 80회 확정</td><td>최대 12,800</td></tr><tr><td>초보자 공연 「새로운 막이 오르다」</td><td>시뮬레이션 탄환 (10연차만)</td><td>50회 안에 5성 1명 확정</td><td>탄환 40개 (20% 할인)</td></tr></tbody></table></div>
+<div class="note-block">공연 이름과 탄환 이름은 1.0 인게임 표기를 따랐습니다. 5성 기본 확률 0.8%, 픽업 5성 0.4%, 4성 6%이고, 10회마다 4성 이상이 한 번은 나옵니다.</div>
+</section><section class="guide-section" id="rates-and-5050">
+  <h2>확률과 50/50 — 5성이 나와도 절반은 픽업이 아닙니다</h2>
+  <p>한정 캐릭터 공연에서 5성이 뜨면 그 절반은 픽업 캐릭터, 나머지 절반은 상시 풀의 5성입니다. 여기서 대부분의 뽑기 게임과 갈립니다. 실버 팰리스는 50/50에서 빗나가도 &#x27;다음 5성이 픽업 확정&#x27;이 되지 않고, 픽업 확정 카운터는 그대로 쌓입니다.</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>항목</th><th>값</th><th>메모</th></tr></thead><tbody><tr><td>5성 기본 확률</td><td>0.8%</td><td>픽업 캐릭터·모티브는 그중 0.4%</td></tr><tr><td>4성 기본 확률</td><td>6%</td><td>10연차마다 4성 이상 1개 확정</td></tr><tr><td>한정 캐릭터 누적 확률</td><td>1.4%</td><td>천장 포함. 5성 전체로는 1.63%</td></tr><tr><td>한정 모티브 누적 확률</td><td>1.5%</td><td>천장 포함. 5성 전체로는 1.75%</td></tr><tr><td>상시 공연 누적 확률</td><td>1.8%</td><td>80회 확정 반영</td></tr><tr><td>초보자 공연 누적 확률</td><td>2.4%</td><td>50회 확정 반영. 5성은 다섯 명 중 한 명</td></tr></tbody></table></div>
+<p>정리하면 이렇습니다. 80회째에 5성이 확정되지만 그게 픽업이 아닐 수 있고, 100회째에는 반드시 픽업이 나옵니다. 그래서 &#x27;한 캐릭터를 확정으로 갖는다&#x27;의 최악값은 100회입니다. 상시 5성이 먼저 나와도 100회 카운터는 줄지 않습니다.</p>
+<div class="note-block">확률은 공식 공연 화면의 &#x27;상세 보기&#x27;와 커뮤니티 정리(Prydwen·Game8·SPGG)를 대조한 값입니다. 확률 표기는 패치로 바뀔 수 있으니 인게임 상세 보기가 우선입니다.</div>
+</section><section class="guide-section" id="pity-carry">
+  <h2>천장 이월 — 같은 종류끼리만 넘어갑니다</h2>
+  <p>천장은 공연 종류별로 다섯 개가 따로 존재합니다. 한정 캐릭터 공연에서 쌓은 횟수는 다음 한정 캐릭터 공연으로 넘어가지만, 모티브 공연이나 상시 공연으로는 넘어가지 않습니다. 반대로 모티브 공연 횟수도 캐릭터 공연을 돕지 않습니다.</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>카운터</th><th>초기화 조건</th><th>이월</th></tr></thead><tbody><tr><td>한정 캐릭터 (80 5성 · 100 픽업)</td><td>픽업 캐릭터를 얻었을 때만</td><td>다음 한정 캐릭터 공연으로</td></tr><tr><td>한정 모티브 (80 픽업)</td><td>픽업 모티브를 얻었을 때만</td><td>다음 한정 모티브 공연으로</td></tr><tr><td>상시 캐릭터 (80)</td><td>5성이 나올 때마다</td><td>다음 상시 캐릭터 공연으로</td></tr><tr><td>상시 모티브 (80)</td><td>5성 모티브가 나올 때마다</td><td>다음 상시 모티브 공연으로</td></tr><tr><td>초보자 공연 (50)</td><td>50회를 다 쓰면 공연이 종료</td><td>없음</td></tr></tbody></table></div>
+<ul><li>천장 표기는 인게임 공연 화면에 &#x27;5성 캐릭터까지 남은 횟수&#x27;로 나옵니다. 100과 80이 따로 표시되므로, 남은 숫자를 보고 판단하면 됩니다.</li><li>다음 한정 캐릭터가 바뀌어도 누적 횟수는 이어집니다. 그래서 &#x27;이번엔 못 뽑았으니 다음에 마저 채운다&#x27;가 실제로 통하는 구조입니다.</li><li>버전 업데이트로 카운터가 초기화되는지는 아직 공식 공지가 없습니다. 큰 업데이트 전에는 남은 횟수를 캡처해 두면 안전합니다.</li></ul>
+</section><section class="guide-section" id="cost-math">
+  <h2>한 명 확정에 얼마가 드나</h2>
+  <p>뽑기 1회에 리액터 결정 160개, 10연차에 1,600개입니다. 100회 확정을 결정으로 환산하면 16,000개, 한정 모티브 80회는 12,800개입니다. 캐릭터와 전용 모티브를 둘 다 확정으로 가져가려면 두 공연을 따로 채워야 하므로 최대 28,800개가 됩니다.</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>목표</th><th>필요 뽑기</th><th>결정</th></tr></thead><tbody><tr><td>한정 캐릭터 1명 확정</td><td>100</td><td>16,000</td></tr><tr><td>한정 모티브 1개 확정</td><td>80</td><td>12,800</td></tr><tr><td>캐릭터 + 전용 모티브</td><td>180</td><td>28,800</td></tr><tr><td>초보자 공연 50회 완주</td><td>50</td><td>6,400 (탄환 40개)</td></tr></tbody></table></div>
+<p>현금 결제로 갈 때의 감을 잡기 위해 한국 스토어 가격을 보면, 태초의 돌 6,480개가 119,000원이고 1회 뽑기 기준 약 2,940원입니다. 첫 구매 보너스를 빼고 계산하면 100회에 약 29만 원, 80회에 약 23만 원입니다. 가격과 패키지 구성은 지역·시점에 따라 다르니 결제 화면에서 확인하세요.</p>
+<div class="note-block">무과금으로도 결정은 꾸준히 들어옵니다. 단계 계획 8단계에서만 800개(단계당 100개), 쿠폰 SILVERPALACE1214에서 1,600개, 도시 순찰·이벤트·탐험 보상이 더해집니다. 다만 100회를 채우려면 시간이 걸리므로, 지금 당장 확정이 필요한지부터 정하는 편이 좋습니다.</div>
+</section><section class="guide-section" id="standard-vs-limited">
+  <h2>상시와 한정, 어디에 쓸까</h2>
+  <div class="table-wrap"><table class="data"><thead><tr><th>상황</th><th>판단</th><th>이유</th></tr></thead><tbody><tr><td>시작 직후, 뽑을 캐릭터가 없음</td><td>초보자 공연 50회를 먼저</td><td>10연차 20% 할인으로 결정 6,400개에 5성 1명이 확정입니다. 같은 값으로 다른 공연에서 40회밖에 못 합니다.</td></tr><tr><td>한정 캐릭터가 마음에 듦</td><td>결정은 여기에만</td><td>한정은 기간이 끝나면 다음 재개까지 기다려야 하고, 누적 횟수는 다음 한정으로 이어집니다.</td></tr><tr><td>상시 5성이 필요함</td><td>시뮬레이션 탄환으로만</td><td>상시는 게임 안에서 탄환이 계속 나오고, 누적 200회에 상시 5성을 직접 고를 수 있습니다.</td></tr><tr><td>주력 캐릭터의 전용 모티브</td><td>캐릭터를 확보한 뒤에</td><td>모티브는 캐릭터의 기본 성능을 바꾸지 않고 올려 주는 쪽입니다. 캐릭터가 없으면 의미가 없습니다.</td></tr></tbody></table></div>
+<ul><li>결정은 한정 캐릭터 공연에만 쓰고, 상시·초보자는 게임이 주는 시뮬레이션 탄환으로 도는 것이 기본입니다.</li><li>100회를 채울 결정이 없는데 한정 캐릭터를 반쯤 뽑는 것은 가장 나쁜 소비입니다. 못 채우면 다음 한정으로 넘어가긴 하지만, 그만큼 다음 캐릭터를 늦게 갖게 됩니다.</li><li>한정 배너의 4성도 확률 UP 대상입니다. 4성이 나오면 그 배너의 4성 셋 중 하나일 확률이 절반이므로, 5성 확정 전에 팀에 쓸 4성이 붙는 경우가 많습니다.</li></ul>
+</section><section class="guide-section" id="pull-plan">
+  <h2>지금 시점의 뽑기 계획 (2026-12-15 기준)</h2>
+  <div class="table-wrap"><table class="data"><thead><tr><th>공연</th><th>기간</th><th>성격</th></tr></thead><tbody><tr><td>신데렐라 「개미의 복수」</td><td>2027-01-04까지</td><td>5성 연소 스킬 딜러. 광역 폭딜과 12초 지속 연소</td></tr><tr><td>붉은 장미 「핏빛 성상에 피어난 장미」</td><td>2027-01-04 시작 예정</td><td>5성 연소 스킬 서포터. 팀 피해 증폭·치명타 피해 지원</td></tr><tr><td>초보자 공연 「새로운 막이 오르다」</td><td>50회를 채우면 종료</td><td>상시 5성 다섯 명 중 한 명 확정</td></tr></tbody></table></div>
+<ul><li>지금 시작했다면 초보자 공연 50회를 먼저 채우세요. 그 안에 5성이 확정이라 팀의 중심이 하나 생깁니다.</li><li>신데렐라는 1월 4일에 내려갑니다. 100회를 채울 결정이 없다면, 지금 있는 결정만큼만 돌리고 남은 횟수를 다음 한정으로 넘기는 쪽이 낫습니다.</li><li>같은 연소 속성인 붉은 장미가 바로 뒤에 옵니다. 신데렐라를 이미 갖고 있다면 두 캐릭터가 같은 공명 게이지를 채워 화력이 겹칩니다.</li><li>전용 모티브는 주력 딜러 한 명에게만 고려하세요. 모티브 80회는 캐릭터 100회의 80%에 해당하는 값입니다.</li></ul>
+<div class="note-block">신데렐라 공연 종료 시각은 2027년 1월 4일 11:59(서버 시간)로 안내된 값입니다. 시차가 있는 서버는 인게임 공연 화면의 남은 시간을 기준으로 하세요.</div>
+</section><section class="guide-section" id="open-questions">
+  <h2>확인하지 못한 것</h2>
+  <ul><li>버전 업데이트 때 천장 누적이 초기화되는지에 대한 공식 공지는 아직 없습니다.</li><li>다음 한정 캐릭터의 성능과 공연 일정은 공식 공지가 나온 뒤에 적겠습니다.</li><li>현금 결제 단가는 스토어 정책과 환율에 따라 달라집니다. 위 금액은 한국 스토어 기준 참고값입니다.</li></ul>
+</section>
+          <section class="guide-section guide-faq" id="faq">
+  <h2>자주 묻는 질문</h2>
+    <div class="faq-item">
+      <h3>천장은 몇 회인가요?</h3>
+      <p>한정 캐릭터 100회(80회에 5성 1명 보장), 한정 모티브 80회, 상시 공연 80회, 초보자 공연 50회입니다.</p>
+    </div><div class="faq-item">
+      <h3>픽업이 아닌 5성이 나오면 어떻게 되나요?</h3>
+      <p>픽업 확정 카운터는 그대로 남습니다. 다음 5성이 자동으로 픽업이 되는 방식이 아니라, 100회를 채우면 픽업이 확정됩니다. 상시 5성이 먼저 나와도 남은 횟수는 줄지 않습니다.</p>
+    </div><div class="faq-item">
+      <h3>천장 횟수는 다음 배너로 넘어가나요?</h3>
+      <p>같은 종류끼리만 넘어갑니다. 한정 캐릭터는 다음 한정 캐릭터로, 한정 모티브는 다음 한정 모티브로 이어지고, 캐릭터와 모티브 사이에는 넘어가지 않습니다. 초보자 공연은 50회를 채우면 끝나고 이월되지 않습니다.</p>
+    </div><div class="faq-item">
+      <h3>캐릭터 한 명 확정에 리액터 결정이 얼마나 필요한가요?</h3>
+      <p>뽑기 1회 160개 기준으로 최악 100회이므로 16,000개입니다. 한정 모티브까지 함께 확정하려면 28,800개가 필요합니다.</p>
+    </div><div class="faq-item">
+      <h3>상시 공연에 결정을 써도 되나요?</h3>
+      <p>권하지 않습니다. 상시는 시뮬레이션 탄환이 게임 안에서 계속 나오고, 누적 200회에 상시 5성을 직접 고를 수 있습니다. 결정은 한정 캐릭터를 위해 남기세요.</p>
+    </div>
+</section>
+        </div>
+      </div>
+      <section class="card card-pad guide-sources">
+  <h2>출처와 확인일</h2>
+  <ul class="source-list"><li><a class="src-link" href="https://silverpalace.elementagames.com/ko-kr/" rel="noopener nofollow" target="_blank">실버 팰리스 공식 사이트 (한국어)</a><span class="small muted mono">2026-12-15</span></li><li><a class="src-link" href="https://silverpalace.elementagames.com/ko-kr/newsDetail?id=246" rel="noopener nofollow" target="_blank">공식 정식 출시 FAQ (2026-12-11)</a><span class="small muted mono">2026-12-15</span></li><li><a class="src-link" href="https://www.prydwen.gg/silver-palace/guides/gacha-guide" rel="noopener nofollow" target="_blank">Prydwen.gg 뽑기 가이드 (2026-12-14 갱신)</a><span class="small muted mono">2026-12-15</span></li><li><a class="src-link" href="https://game8.co/games/Silver-Palace/archives/642523" rel="noopener nofollow" target="_blank">Game8 뽑기 시스템 정리 — 확률·천장</a><span class="small muted mono">2026-12-15</span></li><li><a class="src-link" href="https://games.gg/silver-palace/guides/silver-palace-gacha-system/" rel="noopener nofollow" target="_blank">GAMES.GG 뽑기 구조 — 탄환별 천장과 비용</a><span class="small muted mono">2026-12-15</span></li><li><a class="src-link" href="https://silpal.gg/en/guides/spgg/gacha-pity-reroll/" rel="noopener nofollow" target="_blank">SPGG 천장·탄환·가격 정리</a><span class="small muted mono">2026-12-15</span></li><li><a class="src-link" href="https://allthings.how/silver-palace-gacha-guide-pity-shots-and-carry-over-on-every-banner/" rel="noopener nofollow" target="_blank">AllThingsHow — 5개 카운터와 4성 확률</a><span class="small muted mono">2026-12-15</span></li></ul>
+</section>
+    </article>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>이어 읽을 가이드</h2></div>
+    <div class="guide-grid">
+      <a class="card guide-card" href="/ko/guides/silver-palace-world-detective-combat/">
+        <div class="guide-card-top">
+          <span class="guide-game">실버 팰리스</span>
+          <span class="guide-min">약 7분 분량</span>
+        </div>
+        <h3 class="guide-card-title">실버 팰리스 세계관·탐정 추리·전투 시스템 총정리 (1.0 기준)</h3>
+        <p class="guide-card-summary">빅토리아풍 도시 실버니아와 LS(리퀴드 실버), 사건 파일로 단서를 맞추는 추리, 4인 교대와 공명·처형으로 돌아가는 전투까지. 2026년 12월 14일 출시된 1.0 「잿더미 신데렐라」의 공식 자료와 출시 FAQ로 확인한 범위만 정리했습니다.</p>
+        <div class="guide-card-foot">
+          <span class="mono">2026-12-15</span>
+          <span class="go">읽기 →</span>
+        </div>
+      </a>
+      <a class="card guide-card" href="/ko/guides/silver-palace-team-attributes-stamina/">
+        <div class="guide-card-top">
+          <span class="guide-game">실버 팰리스</span>
+          <span class="guide-min">약 6분 분량</span>
+        </div>
+        <h3 class="guide-card-title">실버 팰리스 속성·파티 편성·활력(스태미나)·천장 기초 가이드</h3>
+        <p class="guide-card-summary">7속성과 4역할, 4인 교대 파티의 기본 틀, 활력 240과 자유 시간 300, 뽑기 160 결정과 공연별 천장까지. 1.0에서 확인된 숫자만 모아 정리했습니다.</p>
+        <div class="guide-card-foot">
+          <span class="mono">2026-12-15</span>
+          <span class="go">읽기 →</span>
+        </div>
+      </a>
+      <a class="card guide-card" href="/ko/guides/silver-palace-reroll-banner-guide/">
+        <div class="guide-card-top">
+          <span class="guide-game">실버 팰리스</span>
+          <span class="guide-min">약 10분 분량</span>
+        </div>
+        <h3 class="guide-card-title">실버 팰리스 리세마라 방법과 뽑기 우선순위 총정리 (1.0 기준)</h3>
+        <p class="guide-card-summary">실버 팰리스 리세마라는 필수가 아닙니다. 초보자 공연 50회 안에 5성이 확정되고, 14일 접속만 해도 5성 신시아 2세와 전용 모티브가 무료로 들어옵니다. 그래도 처음부터 좋은 계정으로 시작하고 싶을 때를 위해 방법과 소요 시간, 공연별 천장, 누구를 노리고 언제 멈춰야 하는지를 출시 방송과 커뮤니티 자료로 확인한 범위에서 정리했습니다.</p>
+        <div class="guide-card-foot">
+          <span class="mono">2026-12-15</span>
+          <span class="go">읽기 →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-games-wrap">
+      <p class="footer-games-label">NEXA</p>
+      <ul class="footer-games"><li><a href="/ko/ananta/">아난타</a></li>
+        <li><a href="/ko/palworld-mobile/">팰월드 모바일</a></li>
+        <li><a href="/ko/dednet/">PUBG: DED.NET</a></li>
+        <li><a href="/ko/gta-6/">GTA 6</a></li>
+        <li><a href="/silver-palace/">실버 팰리스</a></li>
+        <li><a href="/lol/">LoL · 증바람</a></li>
+        <li><a href="/pokemon/">포켓몬 챔피언스</a></li>
+        <li><a href="/tft/">롤토체스</a></li>
+        <li><a href="/arc-raiders/">아크 레이더스</a></li>
+        <li><a href="/wuwa/">명조</a></li></ul>
+    </div>
+    <p class="footer-disclaimer">비공식 팬 사이트입니다. 각 게임의 개발사·퍼블리셔와 제휴하거나 승인을 받지 않았습니다. 게임 명칭과 상표는 각 권리자에게 있습니다.</p>
+    <p class="footer-policy">모든 수치에는 출처와 확인일을 붙입니다. 확인되지 않은 값은 비워 두고, 샘플은 샘플이라고 표시합니다.</p>
+    <ul class="footer-policy-links">
+      <li><a href="/ko/guides/">가이드</a></li>
+      <li><a href="/ko/about/">사이트 소개</a></li>
+      <li><a href="/ko/contact/">문의</a></li>
+      <li><a href="/ko/privacy/">개인정보처리방침</a></li>
+      <li><a href="/ko/terms/">이용약관</a></li>
+    </ul>
+    <ul class="footer-links">
+      <li><a href="/sitemap.xml">sitemap.xml</a></li>
+      <li><a href="/feed.xml">feed.xml</a></li>
+      <li><a href="/robots.txt">robots.txt</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="search-overlay" data-search-overlay hidden>
+  <div class="search-overlay-backdrop" data-search-close></div>
+  <div class="search-overlay-panel" role="dialog" aria-modal="true" aria-label="검색 결과">
+    <button class="search-overlay-close" type="button" data-search-close aria-label="검색 닫기">×</button>
+    <form class="quick-search quick-search--overlay" role="search" data-search-box autocomplete="off">
+      <label class="visually-hidden" for="q-overlay">검색</label>
+      <div class="quick-search-field">
+        <span class="quick-search-icon" aria-hidden="true">⌕</span>
+        <input id="q-overlay" type="search" name="q" data-search-input placeholder="게임·페이지 검색"
+               aria-label="검색" aria-expanded="false" aria-controls="q-overlay-results"
+               role="combobox" aria-autocomplete="list">
+        <button class="quick-search-clear" type="button" data-search-clear hidden aria-label="검색 닫기">×</button>
+      </div>
+      <p class="quick-search-hint">↑↓ 이동 · Enter 열기 · Esc 닫기</p>
+      <div class="quick-search-panel" data-search-panel>
+        <p class="quick-search-status" data-search-status hidden>검색 목록을 불러오는 중…</p>
+        <ul class="quick-search-list" id="q-overlay-results" role="listbox" aria-label="검색 결과" data-search-results></ul>
+        <p class="quick-search-empty" data-search-empty hidden>일치하는 게임·페이지가 없습니다.</p>
+      </div>
+    </form>
+  </div>
+</div>
+<script src="/assets/js/app.js?v=12e1c5070d" defer></script>
+<script src="/assets/js/chrome.js?v=12e1c5070d" defer></script>
+<script src="/assets/js/search.js?v=12e1c5070d" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5619557886268899" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -38,12 +38,36 @@
       <description>Released worldwide on 14 December 2026 at 12:00 KST. The four platforms, system requirements and install sizes, servers and account linking, what to do on day one, and what the launch gives you — from the official launch FAQ.</description>
     </item>
     <item>
+      <title>[Guide] Silver Palace gacha and pity explained: the 100, 80 and 50 guarantees, and which banner deserves your Crystals</title>
+      <link>https://goldmir-95.github.io/en/guides/silver-palace-gacha-pity-system-guide/</link>
+      <guid isPermaLink="false">guide-silver-palace-gacha-pity-system-guide</guid>
+      <pubDate>2026-12-15T09:00:00Z</pubDate>
+      <category>Guides</category>
+      <description>Silver Palace uses a different ceiling on every banner type, and pity only carries inside the same type. Limited characters at 100, limited Motives at 80, standard at 80, beginner at 50, a 0.8 percent 5-star base rate with 0.4 percent for the featured unit, and a rule most players get wrong: losing the 50/50 does not reset your featured counter.</description>
+    </item>
+    <item>
+      <title>[Guide] Silver Palace combat: all seven Resonance effects, the stun-to-Execution loop, and free-to-play teams</title>
+      <link>https://goldmir-95.github.io/en/guides/silver-palace-combat-reactions-team-guide/</link>
+      <guid isPermaLink="false">guide-silver-palace-combat-reactions-team-guide</guid>
+      <pubDate>2026-12-15T09:00:00Z</pubDate>
+      <category>Guides</category>
+      <description>Silver Palace has no element counter chart. Instead each Reactor attribute fills its own Resonance meter and fires one of seven effects, and every fight runs on four beats: build stun, break, Execute, exploit the Weakened window. Here is what each Resonance does and six four-person teams you can field without pulling.</description>
+    </item>
+    <item>
       <title>[Guide] Silver Palace characters at 1.0: all 20, with rarity, attribute, role and who is free</title>
       <link>https://goldmir-95.github.io/en/guides/silver-palace-characters-free/</link>
       <guid isPermaLink="false">guide-silver-palace-characters-free</guid>
       <pubDate>2026-12-15T09:00:00Z</pubDate>
       <category>Guides</category>
       <description>Every Silver Palace character at 1.0 in one table — rarity, attribute, role and how to get them. Detective, Cynthia II and Cordelia are free; Cinderella stays on a limited banner until 4 January 2027.</description>
+    </item>
+    <item>
+      <title>[Guide] Silver Palace early progression: what to do first and where your 240 Vitality should go</title>
+      <link>https://goldmir-95.github.io/en/guides/silver-palace-beginner-progression-guide/</link>
+      <guid isPermaLink="false">guide-silver-palace-beginner-progression-guide</guid>
+      <pubDate>2026-12-15T09:00:00Z</pubDate>
+      <category>Guides</category>
+      <description>A first-week order of operations for Silver Palace 1.0: unlock systems through the main story, raise Reputation with the eight-step Phase Plan, and spend Vitality on EXP first, Ounce second and your main team&#x27;s materials third. Invest in one team of four and keep Stabilisers and Reactor Crystals for later.</description>
     </item>
     <item>
       <title>[Guide] Three 2027 releases compared: ANANTA, Palworld Mobile and PUBG: DED.NET</title>
@@ -138,30 +162,6 @@
       <link>https://www.anantagame.com/news/official/20260827/41397_1312458.html</link>
       <guid isPermaLink="false">official_site:41397_1312458</guid>
       <pubDate>2026-08-27T00:00:00Z</pubDate>
-      <category>ANANTA</category>
-      <description></description>
-    </item>
-    <item>
-      <title>[ANANTA] January 15, 2027 confirmed, second city Chongxiao revealed</title>
-      <link>https://prtimes.jp/main/html/rd/p/000000668.000071247.html</link>
-      <guid isPermaLink="false">editorial:2026-08-26-release-date</guid>
-      <pubDate>2026-08-26T03:21:00Z</pubDate>
-      <category>ANANTA</category>
-      <description>NetEase announced a simultaneous PC (official client and Steam), PS5 and mobile release and showed Chongxiao for the first time; pre-registrations stood at 17 million across 110 countries.</description>
-    </item>
-    <item>
-      <title>[ANANTA] Gamescom ONL reveal</title>
-      <link>https://www.anantagame.com/</link>
-      <guid isPermaLink="false">editorial:2026-08-25-gamescom</guid>
-      <pubDate>2026-08-25T00:00:00Z</pubDate>
-      <category>ANANTA</category>
-      <description>ANANTA was shown at Gamescom Opening Night Live, where its release window was first given.</description>
-    </item>
-    <item>
-      <title>[ANANTA] Ananta | Gameplay Video</title>
-      <link>https://www.anantagame.com/news/preview/20251024/43186_1266859.html</link>
-      <guid isPermaLink="false">official_site:43186_1266859</guid>
-      <pubDate>2025-10-24T00:00:00Z</pubDate>
       <category>ANANTA</category>
       <description></description>
     </item>

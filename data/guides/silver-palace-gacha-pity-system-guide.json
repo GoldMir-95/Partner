@@ -1,0 +1,948 @@
+{
+  "slug": "silver-palace-gacha-pity-system-guide",
+  "game": null,
+  "published_at": "2026-12-15",
+  "updated_at": "2026-12-15",
+  "tags": [
+    "silver-palace",
+    "gacha",
+    "pity",
+    "banner",
+    "crystals"
+  ],
+  "title": {
+    "ko": "실버 팰리스 뽑기·천장 구조 총정리 — 100·80·50과 상시·한정 배너 효율 (1.0)",
+    "en": "Silver Palace gacha and pity explained: the 100, 80 and 50 guarantees, and which banner deserves your Crystals",
+    "zh-Hant": "《白銀之城》抽卡與保底完整解析 — 100、80、50 與常駐、限定公演的效率"
+  },
+  "summary": {
+    "ko": "실버 팰리스는 공연마다 천장이 다르고, 종류가 같은 공연끼리만 횟수가 이월됩니다. 한정 캐릭터 100회·한정 모티브 80회·상시 80회·초보자 50회, 5성 기본 확률 0.8%에 픽업 0.4%, 그리고 '빗나가도 픽업 카운터는 초기화되지 않는다'는 규칙까지 표로 정리했습니다.",
+    "en": "Silver Palace uses a different ceiling on every banner type, and pity only carries inside the same type. Limited characters at 100, limited Motives at 80, standard at 80, beginner at 50, a 0.8 percent 5-star base rate with 0.4 percent for the featured unit, and a rule most players get wrong: losing the 50/50 does not reset your featured counter.",
+    "zh-Hant": "《白銀之城》每種公演的保底不同，且只有同類型公演之間會繼承次數。限定角色 100 抽、限定 Motif 80 抽、常駐 80 抽、新手 50 抽，5 星基礎機率 0.8%、UP 0.4%，以及「歪了也不會重置 UP 計數」的規則，全部整理成表。"
+  },
+  "sections": [
+    {
+      "id": "banner-map",
+      "title": {
+        "ko": "공연 5종 — 재화와 천장이 모두 다릅니다",
+        "en": "Five banner types, five currencies of patience",
+        "zh-Hant": "五種公演：使用的票券與保底都不同"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "실버 팰리스의 뽑기는 「공연(Performance)」이라 부르고, 캐릭터 공연(레퍼토리)과 모티브 공연(모놀로그)이 따로 있습니다. 중요한 건 공연마다 쓰는 탄환이 다르고, 천장 횟수도 따로 쌓인다는 점입니다. 같은 재화로 아무 공연이나 돌릴 수 없으니, 결제·사용 전에 어떤 탄환이 필요한지 먼저 확인하세요.",
+            "en": "Silver Palace calls its banners Performances, split into Repertoires for characters and Monologues for Motives. What matters is that each type takes its own Shot and keeps its own pity counter, so the same currency cannot be spent anywhere you like. Check which Shot a banner wants before you buy anything.",
+            "zh-Hant": "《白銀之城》的抽卡稱為「公演」，分為角色公演（Repertoire）與 Motif 公演（Monologue）。重點是每種公演使用不同的彈，保底次數也各自累積，同一種貨幣不能隨便用在任何公演，購買前先確認需要哪種彈。"
+          }
+        },
+        {
+          "type": "table",
+          "head": [
+            {
+              "ko": "공연",
+              "en": "Banner",
+              "zh-Hant": "公演"
+            },
+            {
+              "ko": "사용 탄환",
+              "en": "Shot used",
+              "zh-Hant": "使用彈種"
+            },
+            {
+              "ko": "확정 조건",
+              "en": "Guarantee",
+              "zh-Hant": "保底條件"
+            },
+            {
+              "ko": "결정 환산",
+              "en": "Crystal equivalent",
+              "zh-Hant": "結晶換算"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "ko": "한정 캐릭터 공연 「개미의 복수」",
+                "en": "Limited Repertoire (The Ant's Revenge)",
+                "zh-Hant": "限定角色公演「螞蟻的復仇」"
+              },
+              {
+                "ko": "판별 탄환",
+                "en": "Judgement Shot",
+                "zh-Hant": "審判彈"
+              },
+              {
+                "ko": "픽업 5성 100회 확정 (80회에 5성 1명 보장)",
+                "en": "Featured 5-star within 100 (a 5-star is guaranteed at 80)",
+                "zh-Hant": "UP 5 星 100 抽保底（80 抽先保 5 星）"
+              },
+              {
+                "ko": "최대 16,000",
+                "en": "Up to 16,000",
+                "zh-Hant": "最多 16,000"
+              }
+            ],
+            [
+              {
+                "ko": "한정 모티브 공연 「불타는 돌의 미스터리」",
+                "en": "Limited Monologue (The Burning Stone Mystery)",
+                "zh-Hant": "限定 Motif 公演「燃燒之石的謎」"
+              },
+              {
+                "ko": "추리 탄환",
+                "en": "Deduction Shot",
+                "zh-Hant": "推理彈"
+              },
+              {
+                "ko": "픽업 5성 모티브 80회 확정",
+                "en": "Featured 5-star Motive within 80",
+                "zh-Hant": "UP 5 星 Motif 80 抽保底"
+              },
+              {
+                "ko": "최대 12,800",
+                "en": "Up to 12,800",
+                "zh-Hant": "最多 12,800"
+              }
+            ],
+            [
+              {
+                "ko": "상시 캐릭터 공연 「장막 너머」",
+                "en": "Standard Repertoire (Beyond the Curtain)",
+                "zh-Hant": "常駐角色公演「帷幕之外」"
+              },
+              {
+                "ko": "시뮬레이션 탄환",
+                "en": "Simulation Shot",
+                "zh-Hant": "模擬彈"
+              },
+              {
+                "ko": "5성 1명 80회 확정 (누적 200회에 상시 5성 선택)",
+                "en": "A 5-star within 80 (200 total pulls lets you pick a standard 5-star)",
+                "zh-Hant": "80 抽保 5 星（累積 200 抽可自選常駐 5 星）"
+              },
+              {
+                "ko": "최대 12,800",
+                "en": "Up to 12,800",
+                "zh-Hant": "最多 12,800"
+              }
+            ],
+            [
+              {
+                "ko": "상시 모티브 공연 「숨은 페이지」",
+                "en": "Standard Monologue (Hidden Pages)",
+                "zh-Hant": "常駐 Motif 公演「隱藏頁面」"
+              },
+              {
+                "ko": "시뮬레이션 탄환",
+                "en": "Simulation Shot",
+                "zh-Hant": "模擬彈"
+              },
+              {
+                "ko": "5성 모티브 80회 확정",
+                "en": "A 5-star Motive within 80",
+                "zh-Hant": "80 抽保 5 星 Motif"
+              },
+              {
+                "ko": "최대 12,800",
+                "en": "Up to 12,800",
+                "zh-Hant": "最多 12,800"
+              }
+            ],
+            [
+              {
+                "ko": "초보자 공연 「새로운 막이 오르다」",
+                "en": "Debut Performance (A New Curtain Rises)",
+                "zh-Hant": "新手公演「新的一幕升起」"
+              },
+              {
+                "ko": "시뮬레이션 탄환 (10연차만)",
+                "en": "Simulation Shot (ten-pulls only)",
+                "zh-Hant": "模擬彈（僅限十抽）"
+              },
+              {
+                "ko": "50회 안에 5성 1명 확정",
+                "en": "One 5-star within 50",
+                "zh-Hant": "50 抽內保 1 名 5 星"
+              },
+              {
+                "ko": "탄환 40개 (20% 할인)",
+                "en": "40 Shots (20 percent off)",
+                "zh-Hant": "40 個彈（八折）"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": {
+            "ko": "공연 이름과 탄환 이름은 1.0 인게임 표기를 따랐습니다. 5성 기본 확률 0.8%, 픽업 5성 0.4%, 4성 6%이고, 10회마다 4성 이상이 한 번은 나옵니다.",
+            "en": "Banner and Shot names follow the 1.0 in-game labels. Base rates are 0.8 percent for any 5-star, 0.4 percent for the featured 5-star and 6 percent for a 4-star, with at least one 4-star or better in every ten pulls.",
+            "zh-Hant": "公演與彈種名稱依 1.0 遊戲內標示。5 星基礎機率 0.8%、UP 5 星 0.4%、4 星 6%，每十抽保證至少一個 4 星以上。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rates-and-5050",
+      "title": {
+        "ko": "확률과 50/50 — 5성이 나와도 절반은 픽업이 아닙니다",
+        "en": "Rates and the 50/50",
+        "zh-Hant": "機率與 50/50"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "한정 캐릭터 공연에서 5성이 뜨면 그 절반은 픽업 캐릭터, 나머지 절반은 상시 풀의 5성입니다. 여기서 대부분의 뽑기 게임과 갈립니다. 실버 팰리스는 50/50에서 빗나가도 '다음 5성이 픽업 확정'이 되지 않고, 픽업 확정 카운터는 그대로 쌓입니다.",
+            "en": "When a 5-star appears on a limited character banner, half the time it is the featured character and half the time it comes from the standard pool. This is where Silver Palace departs from most gacha games: losing that roll does not make your next 5-star the featured one. Instead, your featured counter simply keeps climbing.",
+            "zh-Hant": "限定角色公演出 5 星時，一半是 UP 角色、一半是常駐池的 5 星。這裡與多數抽卡遊戲不同：歪了並不會讓下一個 5 星成為 UP，而是 UP 保底計數照樣繼續累積。"
+          }
+        },
+        {
+          "type": "table",
+          "head": [
+            {
+              "ko": "항목",
+              "en": "Item",
+              "zh-Hant": "項目"
+            },
+            {
+              "ko": "값",
+              "en": "Value",
+              "zh-Hant": "數值"
+            },
+            {
+              "ko": "메모",
+              "en": "Note",
+              "zh-Hant": "備註"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "ko": "5성 기본 확률",
+                "en": "5-star base rate",
+                "zh-Hant": "5 星基礎機率"
+              },
+              {
+                "ko": "0.8%",
+                "en": "0.8 percent",
+                "zh-Hant": "0.8%"
+              },
+              {
+                "ko": "픽업 캐릭터·모티브는 그중 0.4%",
+                "en": "Featured character or Motive sits at 0.4 percent of that",
+                "zh-Hant": "其中 UP 角色／Motif 為 0.4%"
+              }
+            ],
+            [
+              {
+                "ko": "4성 기본 확률",
+                "en": "4-star base rate",
+                "zh-Hant": "4 星基礎機率"
+              },
+              {
+                "ko": "6%",
+                "en": "6 percent",
+                "zh-Hant": "6%"
+              },
+              {
+                "ko": "10연차마다 4성 이상 1개 확정",
+                "en": "One 4-star or better guaranteed every ten pulls",
+                "zh-Hant": "每十抽保證一個 4 星以上"
+              }
+            ],
+            [
+              {
+                "ko": "한정 캐릭터 누적 확률",
+                "en": "Limited character cumulative",
+                "zh-Hant": "限定角色累積機率"
+              },
+              {
+                "ko": "1.4%",
+                "en": "1.4 percent",
+                "zh-Hant": "1.4%"
+              },
+              {
+                "ko": "천장 포함. 5성 전체로는 1.63%",
+                "en": "Including pity; 1.63 percent for any 5-star",
+                "zh-Hant": "含保底；任 5 星為 1.63%"
+              }
+            ],
+            [
+              {
+                "ko": "한정 모티브 누적 확률",
+                "en": "Limited Motive cumulative",
+                "zh-Hant": "限定 Motif 累積機率"
+              },
+              {
+                "ko": "1.5%",
+                "en": "1.5 percent",
+                "zh-Hant": "1.5%"
+              },
+              {
+                "ko": "천장 포함. 5성 전체로는 1.75%",
+                "en": "Including pity; 1.75 percent for any 5-star",
+                "zh-Hant": "含保底；任 5 星為 1.75%"
+              }
+            ],
+            [
+              {
+                "ko": "상시 공연 누적 확률",
+                "en": "Standard cumulative",
+                "zh-Hant": "常駐累積機率"
+              },
+              {
+                "ko": "1.8%",
+                "en": "1.8 percent",
+                "zh-Hant": "1.8%"
+              },
+              {
+                "ko": "80회 확정 반영",
+                "en": "Reflects the 80-pull guarantee",
+                "zh-Hant": "含 80 抽保底"
+              }
+            ],
+            [
+              {
+                "ko": "초보자 공연 누적 확률",
+                "en": "Debut cumulative",
+                "zh-Hant": "新手公演累積機率"
+              },
+              {
+                "ko": "2.4%",
+                "en": "2.4 percent",
+                "zh-Hant": "2.4%"
+              },
+              {
+                "ko": "50회 확정 반영. 5성은 다섯 명 중 한 명",
+                "en": "Reflects the 50-pull guarantee; the 5-star is one of five",
+                "zh-Hant": "含 50 抽保底；5 星為五人之一"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "정리하면 이렇습니다. 80회째에 5성이 확정되지만 그게 픽업이 아닐 수 있고, 100회째에는 반드시 픽업이 나옵니다. 그래서 '한 캐릭터를 확정으로 갖는다'의 최악값은 100회입니다. 상시 5성이 먼저 나와도 100회 카운터는 줄지 않습니다.",
+            "en": "The shape of it: a 5-star is forced at 80 pulls but may not be the featured one, and at 100 the featured unit is certain. So the worst case for locking in one character is 100 pulls, and an early standard 5-star never reduces that counter.",
+            "zh-Hant": "整理如下：第 80 抽必出 5 星，但不一定是 UP；第 100 抽一定是 UP。因此「保證拿到一名角色」的最壞情況是 100 抽，中途出常駐 5 星也不會減少 100 抽的計數。"
+          }
+        },
+        {
+          "type": "note",
+          "text": {
+            "ko": "확률은 공식 공연 화면의 '상세 보기'와 커뮤니티 정리(Prydwen·Game8·SPGG)를 대조한 값입니다. 확률 표기는 패치로 바뀔 수 있으니 인게임 상세 보기가 우선입니다.",
+            "en": "Rates were cross-checked between the in-game View Details panel and community records (Prydwen, Game8, SPGG). The in-game panel takes precedence if a patch changes anything.",
+            "zh-Hant": "機率已與遊戲內「詳細資訊」及社群整理（Prydwen、Game8、SPGG）交叉核對。若改版調整，以遊戲內詳細資訊為準。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pity-carry",
+      "title": {
+        "ko": "천장 이월 — 같은 종류끼리만 넘어갑니다",
+        "en": "Carry-over: only inside the same banner type",
+        "zh-Hant": "保底繼承：只在同類型公演之間"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "천장은 공연 종류별로 다섯 개가 따로 존재합니다. 한정 캐릭터 공연에서 쌓은 횟수는 다음 한정 캐릭터 공연으로 넘어가지만, 모티브 공연이나 상시 공연으로는 넘어가지 않습니다. 반대로 모티브 공연 횟수도 캐릭터 공연을 돕지 않습니다.",
+            "en": "Five counters exist, one per banner type. Pulls on a limited character banner follow you to the next limited character banner, but never into a Motive or standard banner, and Motive progress never helps a character banner.",
+            "zh-Hant": "保底共有五個，依公演類型分開。限定角色公演的次數會帶到下一個限定角色公演，但不會轉到 Motif 或常駐公演；Motif 的次數也不會幫助角色公演。"
+          }
+        },
+        {
+          "type": "table",
+          "head": [
+            {
+              "ko": "카운터",
+              "en": "Counter",
+              "zh-Hant": "計數"
+            },
+            {
+              "ko": "초기화 조건",
+              "en": "Resets when",
+              "zh-Hant": "重置條件"
+            },
+            {
+              "ko": "이월",
+              "en": "Carries",
+              "zh-Hant": "繼承"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "ko": "한정 캐릭터 (80 5성 · 100 픽업)",
+                "en": "Limited character (80 for a 5-star, 100 for the featured)",
+                "zh-Hant": "限定角色（80 抽 5 星、100 抽 UP）"
+              },
+              {
+                "ko": "픽업 캐릭터를 얻었을 때만",
+                "en": "Only when you obtain the featured character",
+                "zh-Hant": "僅在取得 UP 角色時"
+              },
+              {
+                "ko": "다음 한정 캐릭터 공연으로",
+                "en": "To the next limited character banner",
+                "zh-Hant": "到下一個限定角色公演"
+              }
+            ],
+            [
+              {
+                "ko": "한정 모티브 (80 픽업)",
+                "en": "Limited Motive (80 for the featured)",
+                "zh-Hant": "限定 Motif（80 抽 UP）"
+              },
+              {
+                "ko": "픽업 모티브를 얻었을 때만",
+                "en": "Only when you obtain the featured Motive",
+                "zh-Hant": "僅在取得 UP Motif 時"
+              },
+              {
+                "ko": "다음 한정 모티브 공연으로",
+                "en": "To the next limited Motive banner",
+                "zh-Hant": "到下一個限定 Motif 公演"
+              }
+            ],
+            [
+              {
+                "ko": "상시 캐릭터 (80)",
+                "en": "Standard character (80)",
+                "zh-Hant": "常駐角色（80）"
+              },
+              {
+                "ko": "5성이 나올 때마다",
+                "en": "On every 5-star",
+                "zh-Hant": "每次出 5 星"
+              },
+              {
+                "ko": "다음 상시 캐릭터 공연으로",
+                "en": "To the next standard character banner",
+                "zh-Hant": "到下一個常駐角色公演"
+              }
+            ],
+            [
+              {
+                "ko": "상시 모티브 (80)",
+                "en": "Standard Motive (80)",
+                "zh-Hant": "常駐 Motif（80）"
+              },
+              {
+                "ko": "5성 모티브가 나올 때마다",
+                "en": "On every 5-star Motive",
+                "zh-Hant": "每次出 5 星 Motif"
+              },
+              {
+                "ko": "다음 상시 모티브 공연으로",
+                "en": "To the next standard Motive banner",
+                "zh-Hant": "到下一個常駐 Motif 公演"
+              }
+            ],
+            [
+              {
+                "ko": "초보자 공연 (50)",
+                "en": "Debut Performance (50)",
+                "zh-Hant": "新手公演（50）"
+              },
+              {
+                "ko": "50회를 다 쓰면 공연이 종료",
+                "en": "The banner ends after 50 pulls",
+                "zh-Hant": "50 抽用完即結束"
+              },
+              {
+                "ko": "없음",
+                "en": "None",
+                "zh-Hant": "無"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "천장 표기는 인게임 공연 화면에 '5성 캐릭터까지 남은 횟수'로 나옵니다. 100과 80이 따로 표시되므로, 남은 숫자를 보고 판단하면 됩니다.",
+              "en": "The banner screen shows the remaining pulls to a 5-star directly, and the 80 and 100 lines appear separately, so you can judge from the number on screen.",
+              "zh-Hant": "公演畫面會直接顯示「距離 5 星角色剩餘次數」，80 與 100 分別標示，看數字判斷即可。"
+            },
+            {
+              "ko": "다음 한정 캐릭터가 바뀌어도 누적 횟수는 이어집니다. 그래서 '이번엔 못 뽑았으니 다음에 마저 채운다'가 실제로 통하는 구조입니다.",
+              "en": "When the next limited character arrives, progress continues, so banking a partial counter for the next featured unit genuinely works here.",
+              "zh-Hant": "下一個限定角色登場時次數會延續，因此「這次沒抽到，下次補完」在這裡真的可行。"
+            },
+            {
+              "ko": "버전 업데이트로 카운터가 초기화되는지는 아직 공식 공지가 없습니다. 큰 업데이트 전에는 남은 횟수를 캡처해 두면 안전합니다.",
+              "en": "Whether a major version resets the counters has not been announced. Before a big update, screenshotting your remaining count is a cheap safeguard.",
+              "zh-Hant": "大版本是否會重置計數尚無官方公告。大更新前先截圖剩餘次數比較保險。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cost-math",
+      "title": {
+        "ko": "한 명 확정에 얼마가 드나",
+        "en": "What one guaranteed character actually costs",
+        "zh-Hant": "保底一名角色要多少"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "뽑기 1회에 리액터 결정 160개, 10연차에 1,600개입니다. 100회 확정을 결정으로 환산하면 16,000개, 한정 모티브 80회는 12,800개입니다. 캐릭터와 전용 모티브를 둘 다 확정으로 가져가려면 두 공연을 따로 채워야 하므로 최대 28,800개가 됩니다.",
+            "en": "One pull costs 160 Reactor Crystals and ten cost 1,600. A 100-pull character guarantee is therefore 16,000 Crystals, and an 80-pull Motive is 12,800. Taking both the character and their signature Motive means filling two separate banners, up to 28,800 Crystals.",
+            "zh-Hant": "一抽 160 反應釜結晶、十抽 1,600。100 抽保底等於 16,000 結晶，限定 Motif 80 抽為 12,800。要把角色與專屬 Motif 都保底，得填滿兩個公演，最多 28,800 結晶。"
+          }
+        },
+        {
+          "type": "table",
+          "head": [
+            {
+              "ko": "목표",
+              "en": "Goal",
+              "zh-Hant": "目標"
+            },
+            {
+              "ko": "필요 뽑기",
+              "en": "Pulls",
+              "zh-Hant": "所需抽數"
+            },
+            {
+              "ko": "결정",
+              "en": "Crystals",
+              "zh-Hant": "結晶"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "ko": "한정 캐릭터 1명 확정",
+                "en": "One limited character",
+                "zh-Hant": "保底一名限定角色"
+              },
+              "100",
+              "16,000"
+            ],
+            [
+              {
+                "ko": "한정 모티브 1개 확정",
+                "en": "One limited Motive",
+                "zh-Hant": "保底一個限定 Motif"
+              },
+              "80",
+              "12,800"
+            ],
+            [
+              {
+                "ko": "캐릭터 + 전용 모티브",
+                "en": "Character plus signature Motive",
+                "zh-Hant": "角色＋專屬 Motif"
+              },
+              "180",
+              "28,800"
+            ],
+            [
+              {
+                "ko": "초보자 공연 50회 완주",
+                "en": "All 50 beginner pulls",
+                "zh-Hant": "新手公演 50 抽"
+              },
+              "50",
+              "6,400 (탄환 40개)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "현금 결제로 갈 때의 감을 잡기 위해 한국 스토어 가격을 보면, 태초의 돌 6,480개가 119,000원이고 1회 뽑기 기준 약 2,940원입니다. 첫 구매 보너스를 빼고 계산하면 100회에 약 29만 원, 80회에 약 23만 원입니다. 가격과 패키지 구성은 지역·시점에 따라 다르니 결제 화면에서 확인하세요.",
+            "en": "For a cash reference, the Korean store lists 6,480 Philosopher's Stones at 119,000 won, roughly 2,940 won per pull. Excluding the first-purchase bonus that is about 294,000 won for 100 pulls and 235,000 won for 80. Prices and pack contents vary by region and date, so check the store screen.",
+            "zh-Hant": "以韓國商店價格作參考：6,480 顆哲人之石為 119,000 韓元，平均一抽約 2,940 韓元。不含首購加成，100 抽約 29 萬韓元、80 抽約 23 萬韓元。價格與禮包內容依地區與時間而異，請以結帳畫面為準。"
+          }
+        },
+        {
+          "type": "note",
+          "text": {
+            "ko": "무과금으로도 결정은 꾸준히 들어옵니다. 단계 계획 8단계에서만 800개(단계당 100개), 쿠폰 SILVERPALACE1214에서 1,600개, 도시 순찰·이벤트·탐험 보상이 더해집니다. 다만 100회를 채우려면 시간이 걸리므로, 지금 당장 확정이 필요한지부터 정하는 편이 좋습니다.",
+            "en": "Free-to-play income adds up: 800 Crystals from the eight Phase Plan phases alone, 1,600 from coupon SILVERPALACE1214, plus City Roaming, events and exploration. Reaching 100 pulls still takes time, so decide first whether you need the guarantee right now.",
+            "zh-Hant": "無課也能穩定取得結晶：光是階段計畫八階段就有 800（每階段 100），兌換碼 SILVERPALACE1214 給 1,600，再加上城市漫遊、活動與探索獎勵。但湊滿 100 抽仍需時間，先判斷現在是否真的需要保底。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "standard-vs-limited",
+      "title": {
+        "ko": "상시와 한정, 어디에 쓸까",
+        "en": "Standard or limited: where the Crystals belong",
+        "zh-Hant": "常駐與限定：結晶該花在哪"
+      },
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            {
+              "ko": "상황",
+              "en": "Situation",
+              "zh-Hant": "情況"
+            },
+            {
+              "ko": "판단",
+              "en": "Call",
+              "zh-Hant": "判斷"
+            },
+            {
+              "ko": "이유",
+              "en": "Reason",
+              "zh-Hant": "理由"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "ko": "시작 직후, 뽑을 캐릭터가 없음",
+                "en": "Fresh account with no pulls made",
+                "zh-Hant": "剛開始，還沒抽過"
+              },
+              {
+                "ko": "초보자 공연 50회를 먼저",
+                "en": "Finish the 50 beginner pulls first",
+                "zh-Hant": "先抽完新手公演 50 抽"
+              },
+              {
+                "ko": "10연차 20% 할인으로 결정 6,400개에 5성 1명이 확정입니다. 같은 값으로 다른 공연에서 40회밖에 못 합니다.",
+                "en": "At a 20 percent discount that is one guaranteed 5-star for 6,400 Crystals, where the same money buys only 40 pulls elsewhere.",
+                "zh-Hant": "十抽八折讓 6,400 結晶就保一名 5 星，同樣的金額在其他公演只能抽 40 次。"
+              }
+            ],
+            [
+              {
+                "ko": "한정 캐릭터가 마음에 듦",
+                "en": "You want the limited character",
+                "zh-Hant": "想要限定角色"
+              },
+              {
+                "ko": "결정은 여기에만",
+                "en": "Crystals go here and nowhere else",
+                "zh-Hant": "結晶只花在這裡"
+              },
+              {
+                "ko": "한정은 기간이 끝나면 다음 재개까지 기다려야 하고, 누적 횟수는 다음 한정으로 이어집니다.",
+                "en": "Limited units leave when the banner ends, and their pity follows you to the next limited banner.",
+                "zh-Hant": "限定角色錯過就得等復刻，而次數會繼承到下一個限定公演。"
+              }
+            ],
+            [
+              {
+                "ko": "상시 5성이 필요함",
+                "en": "You need a standard 5-star",
+                "zh-Hant": "需要常駐 5 星"
+              },
+              {
+                "ko": "시뮬레이션 탄환으로만",
+                "en": "Simulation Shots only",
+                "zh-Hant": "只用模擬彈"
+              },
+              {
+                "ko": "상시는 게임 안에서 탄환이 계속 나오고, 누적 200회에 상시 5성을 직접 고를 수 있습니다.",
+                "en": "Shots keep coming through play, and 200 total pulls lets you choose the standard 5-star you want.",
+                "zh-Hant": "模擬彈會持續從遊戲中取得，累積 200 抽還能自選常駐 5 星。"
+              }
+            ],
+            [
+              {
+                "ko": "주력 캐릭터의 전용 모티브",
+                "en": "The signature Motive for your main carry",
+                "zh-Hant": "主力角色的專屬 Motif"
+              },
+              {
+                "ko": "캐릭터를 확보한 뒤에",
+                "en": "After the character is secured",
+                "zh-Hant": "先有角色再說"
+              },
+              {
+                "ko": "모티브는 캐릭터의 기본 성능을 바꾸지 않고 올려 주는 쪽입니다. 캐릭터가 없으면 의미가 없습니다.",
+                "en": "A Motive raises a character you already have; it does nothing without them.",
+                "zh-Hant": "Motif 是強化既有角色的裝備，沒有角色就沒有意義。"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "결정은 한정 캐릭터 공연에만 쓰고, 상시·초보자는 게임이 주는 시뮬레이션 탄환으로 도는 것이 기본입니다.",
+              "en": "The default is Crystals for limited character banners, Simulation Shots for standard and beginner banners.",
+              "zh-Hant": "基本原則是：結晶只給限定角色公演，常駐與新手用遊戲給的模擬彈。"
+            },
+            {
+              "ko": "100회를 채울 결정이 없는데 한정 캐릭터를 반쯤 뽑는 것은 가장 나쁜 소비입니다. 못 채우면 다음 한정으로 넘어가긴 하지만, 그만큼 다음 캐릭터를 늦게 갖게 됩니다.",
+              "en": "Half-pulling a limited character without the Crystals to reach 100 is the worst spend: the progress does carry over, but it delays the next character you actually want.",
+              "zh-Hant": "沒有湊滿 100 抽的結晶卻硬抽限定角色，是最糟的花法：次數雖然會繼承，但會讓你下一個真正想要的角色更晚到手。"
+            },
+            {
+              "ko": "한정 배너의 4성도 확률 UP 대상입니다. 4성이 나오면 그 배너의 4성 셋 중 하나일 확률이 절반이므로, 5성 확정 전에 팀에 쓸 4성이 붙는 경우가 많습니다.",
+              "en": "Limited banners also rate up three 4-stars: half of your 4-star results will be one of them, so a usable 4-star often arrives before the 5-star guarantee.",
+              "zh-Hant": "限定公演也有三名 4 星 UP：4 星結果有一半會是其中之一，因此常在 5 星保底前先補到可用的 4 星。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pull-plan",
+      "title": {
+        "ko": "지금 시점의 뽑기 계획 (2026-12-15 기준)",
+        "en": "A pull plan for right now (15 December 2026)",
+        "zh-Hant": "目前（2026-12-15）的抽卡規劃"
+      },
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            {
+              "ko": "공연",
+              "en": "Banner",
+              "zh-Hant": "公演"
+            },
+            {
+              "ko": "기간",
+              "en": "Window",
+              "zh-Hant": "期間"
+            },
+            {
+              "ko": "성격",
+              "en": "What it is",
+              "zh-Hant": "性質"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "ko": "신데렐라 「개미의 복수」",
+                "en": "Cinderella, The Ant's Revenge",
+                "zh-Hant": "Cinderella「螞蟻的復仇」"
+              },
+              {
+                "ko": "2027-01-04까지",
+                "en": "Until 4 January 2027",
+                "zh-Hant": "至 2027-01-04"
+              },
+              {
+                "ko": "5성 연소 스킬 딜러. 광역 폭딜과 12초 지속 연소",
+                "en": "5-star Ignis Skill Striker, area burst plus a 12-second burn",
+                "zh-Hant": "5 星燃燒技能輸出，範圍爆發加上 12 秒持續燃燒"
+              }
+            ],
+            [
+              {
+                "ko": "붉은 장미 「핏빛 성상에 피어난 장미」",
+                "en": "Red Rose, A Rose on the Bloodied Idol",
+                "zh-Hant": "Red Rose「血染聖像上綻放的玫瑰」"
+              },
+              {
+                "ko": "2027-01-04 시작 예정",
+                "en": "From 4 January 2027",
+                "zh-Hant": "預定 2027-01-04 開始"
+              },
+              {
+                "ko": "5성 연소 스킬 서포터. 팀 피해 증폭·치명타 피해 지원",
+                "en": "5-star Ignis Skill Support, buffing team damage and CRIT DMG",
+                "zh-Hant": "5 星燃燒技能輔助，提升隊伍傷害與暴擊傷害"
+              }
+            ],
+            [
+              {
+                "ko": "초보자 공연 「새로운 막이 오르다」",
+                "en": "Debut Performance, A New Curtain Rises",
+                "zh-Hant": "新手公演「新的一幕升起」"
+              },
+              {
+                "ko": "50회를 채우면 종료",
+                "en": "Ends at 50 pulls",
+                "zh-Hant": "50 抽用完即結束"
+              },
+              {
+                "ko": "상시 5성 다섯 명 중 한 명 확정",
+                "en": "One of five standard 5-stars, guaranteed",
+                "zh-Hant": "五名常駐 5 星中保一名"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "지금 시작했다면 초보자 공연 50회를 먼저 채우세요. 그 안에 5성이 확정이라 팀의 중심이 하나 생깁니다.",
+              "en": "If you started now, finish the 50 beginner pulls first; the guaranteed 5-star gives your team a centre.",
+              "zh-Hant": "現在開始的話，先抽完新手公演 50 抽，保底的 5 星會成為隊伍核心。"
+            },
+            {
+              "ko": "신데렐라는 1월 4일에 내려갑니다. 100회를 채울 결정이 없다면, 지금 있는 결정만큼만 돌리고 남은 횟수를 다음 한정으로 넘기는 쪽이 낫습니다.",
+              "en": "Cinderella leaves on 4 January. Without the Crystals for 100 pulls, spend what you hold and let the remainder carry to the next limited banner.",
+              "zh-Hant": "Cinderella 於 1 月 4 日下架。沒有 100 抽的結晶，就用手上的量抽，把剩餘次數留給下一個限定。"
+            },
+            {
+              "ko": "같은 연소 속성인 붉은 장미가 바로 뒤에 옵니다. 신데렐라를 이미 갖고 있다면 두 캐릭터가 같은 공명 게이지를 채워 화력이 겹칩니다.",
+              "en": "Red Rose follows immediately and shares the Ignis attribute, so if you already own Cinderella the two fill the same Resonance meter.",
+              "zh-Hant": "同為燃燒屬性的 Red Rose 緊接在後。若已有 Cinderella，兩人會共同填充同一條共鳴計量。"
+            },
+            {
+              "ko": "전용 모티브는 주력 딜러 한 명에게만 고려하세요. 모티브 80회는 캐릭터 100회의 80%에 해당하는 값입니다.",
+              "en": "Consider a signature Motive for one main carry only: its 80 pulls cost 80 percent of a 100-pull character.",
+              "zh-Hant": "專屬 Motif 只考慮給一名主力輸出：80 抽的代價相當於角色 100 抽的 80%。"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": {
+            "ko": "신데렐라 공연 종료 시각은 2027년 1월 4일 11:59(서버 시간)로 안내된 값입니다. 시차가 있는 서버는 인게임 공연 화면의 남은 시간을 기준으로 하세요.",
+            "en": "Cinderella's banner is listed as ending at 11:59 server time on 4 January 2027. On other regional servers, go by the countdown on the banner screen.",
+            "zh-Hant": "Cinderella 公演結束時間標示為 2027-01-04 11:59（伺服器時間）。其他時區伺服器請以公演畫面的剩餘時間為準。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "open-questions",
+      "title": {
+        "ko": "확인하지 못한 것",
+        "en": "What this guide could not verify",
+        "zh-Hant": "尚未確認的部分"
+      },
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "버전 업데이트 때 천장 누적이 초기화되는지에 대한 공식 공지는 아직 없습니다.",
+              "en": "No official notice yet says whether pity resets on a version update.",
+              "zh-Hant": "目前沒有官方公告說明版本更新是否重置保底。"
+            },
+            {
+              "ko": "다음 한정 캐릭터의 성능과 공연 일정은 공식 공지가 나온 뒤에 적겠습니다.",
+              "en": "The next limited character's kit and schedule will be written once the official notice lands.",
+              "zh-Hant": "下一個限定角色的性能與公演排程，待官方公告後補上。"
+            },
+            {
+              "ko": "현금 결제 단가는 스토어 정책과 환율에 따라 달라집니다. 위 금액은 한국 스토어 기준 참고값입니다.",
+              "en": "Cash prices move with store policy and exchange rates; the figures above are a Korean-store reference.",
+              "zh-Hant": "現金價格隨商店政策與匯率變動，上述金額為韓國商店參考值。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": {
+        "ko": "천장은 몇 회인가요?",
+        "en": "How many pulls is pity?",
+        "zh-Hant": "保底是幾抽？"
+      },
+      "a": {
+        "ko": "한정 캐릭터 100회(80회에 5성 1명 보장), 한정 모티브 80회, 상시 공연 80회, 초보자 공연 50회입니다.",
+        "en": "100 for a limited character (with a 5-star guaranteed at 80), 80 for a limited Motive, 80 for standard banners and 50 for the beginner banner.",
+        "zh-Hant": "限定角色 100 抽（80 抽先保 5 星）、限定 Motif 80 抽、常駐公演 80 抽、新手公演 50 抽。"
+      }
+    },
+    {
+      "q": {
+        "ko": "픽업이 아닌 5성이 나오면 어떻게 되나요?",
+        "en": "What happens if my 5-star is not the featured one?",
+        "zh-Hant": "歪到非 UP 的 5 星會怎樣？"
+      },
+      "a": {
+        "ko": "픽업 확정 카운터는 그대로 남습니다. 다음 5성이 자동으로 픽업이 되는 방식이 아니라, 100회를 채우면 픽업이 확정됩니다. 상시 5성이 먼저 나와도 남은 횟수는 줄지 않습니다.",
+        "en": "Your featured counter stays where it was. The next 5-star is not automatically the featured one; the featured unit is guaranteed once you reach 100. An early standard 5-star does not reduce the count.",
+        "zh-Hant": "UP 保底計數會保留。下一個 5 星不會自動變成 UP，而是滿 100 抽時保證 UP。先出常駐 5 星也不會減少次數。"
+      }
+    },
+    {
+      "q": {
+        "ko": "천장 횟수는 다음 배너로 넘어가나요?",
+        "en": "Does pity carry to the next banner?",
+        "zh-Hant": "保底次數會繼承到下一個公演嗎？"
+      },
+      "a": {
+        "ko": "같은 종류끼리만 넘어갑니다. 한정 캐릭터는 다음 한정 캐릭터로, 한정 모티브는 다음 한정 모티브로 이어지고, 캐릭터와 모티브 사이에는 넘어가지 않습니다. 초보자 공연은 50회를 채우면 끝나고 이월되지 않습니다.",
+        "en": "Only within the same type: limited character to the next limited character, limited Motive to the next limited Motive, and never between characters and Motives. The beginner banner ends at 50 and carries nothing.",
+        "zh-Hant": "只在同類型之間：限定角色接限定角色、限定 Motif 接限定 Motif，角色與 Motif 之間不互通。新手公演 50 抽用完即結束，不繼承。"
+      }
+    },
+    {
+      "q": {
+        "ko": "캐릭터 한 명 확정에 리액터 결정이 얼마나 필요한가요?",
+        "en": "How many Crystals guarantee one character?",
+        "zh-Hant": "保底一名角色需要多少結晶？"
+      },
+      "a": {
+        "ko": "뽑기 1회 160개 기준으로 최악 100회이므로 16,000개입니다. 한정 모티브까지 함께 확정하려면 28,800개가 필요합니다.",
+        "en": "At 160 Crystals a pull, the worst case of 100 pulls is 16,000. Adding a limited Motive brings it to 28,800.",
+        "zh-Hant": "一抽 160 結晶，最壞 100 抽為 16,000；若連限定 Motif 一起保底則需 28,800。"
+      }
+    },
+    {
+      "q": {
+        "ko": "상시 공연에 결정을 써도 되나요?",
+        "en": "Should I spend Crystals on the standard banner?",
+        "zh-Hant": "可以把結晶花在常駐公演嗎？"
+      },
+      "a": {
+        "ko": "권하지 않습니다. 상시는 시뮬레이션 탄환이 게임 안에서 계속 나오고, 누적 200회에 상시 5성을 직접 고를 수 있습니다. 결정은 한정 캐릭터를 위해 남기세요.",
+        "en": "Not recommended. Simulation Shots keep coming through play and 200 total pulls lets you choose a standard 5-star, so keep Crystals for limited characters.",
+        "zh-Hant": "不建議。模擬彈會持續從遊戲中取得，累積 200 抽還能自選常駐 5 星。結晶留給限定角色。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "실버 팰리스 공식 사이트 (한국어)",
+      "url": "https://silverpalace.elementagames.com/ko-kr/",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "공식 정식 출시 FAQ (2026-12-11)",
+      "url": "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=246",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "Prydwen.gg 뽑기 가이드 (2026-12-14 갱신)",
+      "url": "https://www.prydwen.gg/silver-palace/guides/gacha-guide",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "Game8 뽑기 시스템 정리 — 확률·천장",
+      "url": "https://game8.co/games/Silver-Palace/archives/642523",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "GAMES.GG 뽑기 구조 — 탄환별 천장과 비용",
+      "url": "https://games.gg/silver-palace/guides/silver-palace-gacha-system/",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "SPGG 천장·탄환·가격 정리",
+      "url": "https://silpal.gg/en/guides/spgg/gacha-pity-reroll/",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "AllThingsHow — 5개 카운터와 4성 확률",
+      "url": "https://allthings.how/silver-palace-gacha-guide-pity-shots-and-carry-over-on-every-banner/",
+      "verified_at": "2026-12-15"
+    }
+  ]
+}

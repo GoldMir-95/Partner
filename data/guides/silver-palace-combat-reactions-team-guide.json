@@ -1,0 +1,1001 @@
+{
+  "slug": "silver-palace-combat-reactions-team-guide",
+  "game": null,
+  "published_at": "2026-12-15",
+  "updated_at": "2026-12-15",
+  "tags": [
+    "silver-palace",
+    "combat",
+    "resonance",
+    "attributes",
+    "team"
+  ],
+  "title": {
+    "ko": "실버 팰리스 7속성 공명 반응 총정리 — 스턴·처형 루프와 무과금 4인 파티",
+    "en": "Silver Palace combat: all seven Resonance effects, the stun-to-Execution loop, and free-to-play teams",
+    "zh-Hant": "《白銀之城》七屬性共鳴反應總整理 — 暈眩、處決循環與無課四人隊伍"
+  },
+  "summary": {
+    "ko": "실버 팰리스에는 원소 상성표가 없습니다. 대신 속성마다 따로 쌓이는 공명 게이지와 일곱 가지 공명 효과가 있고, 전투는 '스턴 쌓기 → 격파 → 처형 → 약화' 네 박자로 돌아갑니다. 일곱 효과의 실제 동작과 무과금으로 맞출 수 있는 4인 파티 여섯 개를 정리했습니다.",
+    "en": "Silver Palace has no element counter chart. Instead each Reactor attribute fills its own Resonance meter and fires one of seven effects, and every fight runs on four beats: build stun, break, Execute, exploit the Weakened window. Here is what each Resonance does and six four-person teams you can field without pulling.",
+    "zh-Hant": "《白銀之城》沒有屬性相剋表。取而代之的是每種屬性各自累積的共鳴計量與七種共鳴效果，戰鬥以「累積暈眩 → 擊破 → 處決 → 弱化」四個節拍進行。以下整理七種效果的實際作用，以及六支不需抽卡即可組成的四人隊伍。"
+  },
+  "sections": [
+    {
+      "id": "combat-loop",
+      "title": {
+        "ko": "전투는 네 박자 — 스턴, 격파, 처형, 약화",
+        "en": "Four beats: stun, break, Execution, Weakened",
+        "zh-Hant": "戰鬥的四個節拍：暈眩、擊破、處決、弱化"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "파티는 4명이고 한 번에 한 명만 필드에 나옵니다. 교대 자체에는 제한이 없지만, 피해가 터지는 순간은 정해져 있습니다. 적 HP 바 아래 스턴 게이지가 가득 차면 적이 스턴 상태가 되고, 그때 처형(Execution)을 넣어야 가장 큰 피해가 나옵니다.",
+            "en": "A party holds four but only one fights at a time. Swapping is unrestricted; the damage windows are not. Fill the Stun gauge under the enemy's HP bar and it is Stunned, and that is when an Execution pays the most.",
+            "zh-Hant": "隊伍四人，但同時只有一人在場。換人沒有次數限制，但輸出時機是固定的：敵人血條下方的暈眩計量滿了就會進入暈眩，此時打出處決傷害最高。"
+          }
+        },
+        {
+          "type": "table",
+          "head": [
+            {
+              "ko": "단계",
+              "en": "Beat",
+              "zh-Hant": "階段"
+            },
+            {
+              "ko": "하는 일",
+              "en": "What happens",
+              "zh-Hant": "內容"
+            },
+            {
+              "ko": "관련 스탯",
+              "en": "Stat",
+              "zh-Hant": "相關素質"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "ko": "1. 스턴 쌓기",
+                "en": "1. Build stun",
+                "zh-Hant": "1. 累積暈眩"
+              },
+              {
+                "ko": "공격·패링·스킬로 스턴 게이지와 취약(Vulnerability)을 함께 올립니다.",
+                "en": "Attacks, parries and skills raise both the Stun gauge and the Vulnerability multiplier.",
+                "zh-Hant": "攻擊、格檔與技能同時提升暈眩計量與易傷倍率。"
+              },
+              {
+                "ko": "스턴 축적 보너스(Stun Buildup Bonus)",
+                "en": "Stun Buildup Bonus",
+                "zh-Hant": "暈眩累積加成"
+              }
+            ],
+            [
+              {
+                "ko": "2. 격파",
+                "en": "2. Break",
+                "zh-Hant": "2. 擊破"
+              },
+              {
+                "ko": "게이지가 차면 적이 스턴 상태가 되어 행동하지 못합니다. 스턴 중에 때리면 지속 시간이 늘어납니다.",
+                "en": "A full gauge leaves the enemy Stunned and unable to act, and hitting it extends the stun.",
+                "zh-Hant": "計量滿時敵人陷入暈眩、無法行動，攻擊可延長暈眩時間。"
+              },
+              {
+                "ko": "취약 최대 150%",
+                "en": "Vulnerability, up to 150 percent",
+                "zh-Hant": "易傷最高 150%"
+              }
+            ],
+            [
+              {
+                "ko": "3. 처형",
+                "en": "3. Execution",
+                "zh-Hant": "3. 處決"
+              },
+              {
+                "ko": "스턴 중에만 넣을 수 있는 마무리 일격입니다. 파티 전체 피해 증가와 실버드립을 함께 줍니다.",
+                "en": "The finisher, available only during a stun. It grants a party-wide damage boost and produces Silverdrip.",
+                "zh-Hant": "只能在暈眩期間打出的終結一擊，會給予全隊傷害加成並產生 Silverdrip。"
+              },
+              {
+                "ko": "공격력·치명타, 취약 배율",
+                "en": "ATK and CRIT, scaled by Vulnerability",
+                "zh-Hant": "攻擊力、暴擊，並乘上易傷倍率"
+              }
+            ],
+            [
+              {
+                "ko": "4. 약화",
+                "en": "4. Weakened",
+                "zh-Hant": "4. 弱化"
+              },
+              {
+                "ko": "처형 직후 짧게 열리는 구간입니다. 적 방어력이 낮아지고 공명이 빨리 쌓입니다.",
+                "en": "A short window right after the Execution: lower DEF and faster Resonance build-up.",
+                "zh-Hant": "處決後短暫開啟的區間：敵方防禦下降、共鳴累積更快。"
+              },
+              {
+                "ko": "파괴 활용(Break Exploit)",
+                "en": "Break Exploit",
+                "zh-Hant": "破壞利用"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "숙련된 플레이는 이 순서를 얼마나 빨리 돌리느냐로 갈립니다. 교대를 아껴 두었다가 격파 직전에 캐리를 올려 처형을 캐리가 넣고, 이어지는 약화 구간에 궁극기와 택티컬 어설트를 몰아넣는 것이 기본형입니다. 교대를 격파 전에 다 써 버리면 가장 큰 배율 구간에 쓸 자원이 남지 않습니다.",
+            "en": "Skill shows in how fast you cycle those beats. Hold your swaps, bring the carry in just before the gauge empties so the carry lands the Execution, then dump Ultimates and Tactical Assaults into the Weakened window. Burning every swap before the break leaves nothing for the biggest multiplier in the fight.",
+            "zh-Hant": "熟練度差在於循環這四個節拍的速度。留著換人，在計量將滿前換上主力由主力打出處決，再把終極技與戰術突擊灌進隨後的弱化區間。若在擊破前就把換人用完，最大倍率的區間就沒有資源可用。"
+          }
+        },
+        {
+          "type": "note",
+          "text": {
+            "ko": "스턴·공명·처형의 정의는 엘레멘타가 2026년 12월 11일 공개한 공식 「탐정의 현장 매뉴얼 I」을 따랐습니다. 패링이 스턴을 가장 효율적으로 쌓는다는 점은 커뮤니티 실전 정리에서 확인된 내용입니다.",
+            "en": "The definitions of stun, Resonance and Execution follow Elementa's official Detective's Field Manual I, published 11 December 2026. Parries being the most efficient stun source comes from community testing.",
+            "zh-Hant": "暈眩、共鳴與處決的定義依 Elementa 於 2026-12-11 公布的官方《偵探現場手冊 I》。格檔是效率最高的暈眩來源，則來自社群實測整理。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "seven-resonance",
+      "title": {
+        "ko": "7속성 공명 효과 — 이 게임의 '반응'은 속성별로 따로 터집니다",
+        "en": "The seven Resonance effects",
+        "zh-Hant": "七種屬性共鳴效果"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "캐릭터마다 리액터 속성이 하나씩 정해져 있고, 그 속성의 공격을 맞은 적에는 그 속성의 공명 게이지가 쌓입니다. 게이지가 가득 차면 그 속성만의 효과가 발동합니다. 중요한 것은 속성끼리 섞어서 터뜨리는 조합이 없다는 점입니다. 서로 다른 속성은 각자의 게이지를 반씩 채울 뿐입니다.",
+            "en": "Each character carries one Reactor attribute, and hitting an enemy with that attribute fills that attribute's Resonance meter on them. A full meter fires that attribute's own effect. Crucially, attributes do not combine: two different attributes simply fill two meters at half speed.",
+            "zh-Hant": "每名角色有單一 Reactor 屬性，用該屬性攻擊敵人會累積該屬性的共鳴計量。計量滿了就發動該屬性專屬效果。關鍵在於屬性之間不會組合觸發：不同屬性只是各自以一半速度累積兩條計量。"
+          }
+        },
+        {
+          "type": "table",
+          "head": [
+            {
+              "ko": "속성",
+              "en": "Attribute",
+              "zh-Hant": "屬性"
+            },
+            {
+              "ko": "공명 효과",
+              "en": "Resonance effect",
+              "zh-Hant": "共鳴效果"
+            },
+            {
+              "ko": "발동하면",
+              "en": "What it does",
+              "zh-Hant": "發動效果"
+            },
+            {
+              "ko": "범위",
+              "en": "Reach",
+              "zh-Hant": "範圍"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "ko": "연소 (Ignis)",
+                "en": "Ignis",
+                "zh-Hant": "燃燒（Ignis）"
+              },
+              {
+                "ko": "극열 (Extreme Heat)",
+                "en": "Extreme Heat",
+                "zh-Hant": "極熱"
+              },
+              {
+                "ko": "대상에 폭발 피해를 주고, 주변 적에게 한 번 더 광역 피해를 줍니다.",
+                "en": "An explosion on the target plus one extra hit of area damage around it.",
+                "zh-Hant": "對目標造成爆炸傷害，並對周圍敵人再造成一次範圍傷害。"
+              },
+              {
+                "ko": "광역",
+                "en": "Area",
+                "zh-Hant": "範圍"
+              }
+            ],
+            [
+              {
+                "ko": "응결 (Glacies)",
+                "en": "Glacies",
+                "zh-Hant": "凝結（Glacies）"
+              },
+              {
+                "ko": "영도 (Zero Degrees)",
+                "en": "Zero Degrees",
+                "zh-Hant": "零度"
+              },
+              {
+                "ko": "대상의 이동을 늦추고, 5회에 걸쳐 피해를 줍니다.",
+                "en": "Slows the target and deals damage five times over.",
+                "zh-Hant": "降低目標移動速度，並分五次造成傷害。"
+              },
+              {
+                "ko": "단일",
+                "en": "Single target",
+                "zh-Hant": "單體"
+              }
+            ],
+            [
+              {
+                "ko": "전격 (Fulmen)",
+                "en": "Fulmen",
+                "zh-Hant": "電擊（Fulmen）"
+              },
+              {
+                "ko": "초전도 (Superconductor)",
+                "en": "Superconductor",
+                "zh-Hant": "超導"
+              },
+              {
+                "ko": "대상이 과부하 상태가 되어, 맞을 때마다 추가 피해를 최대 5회 받습니다.",
+                "en": "The target is Overloaded and takes extra damage on each hit, up to five times.",
+                "zh-Hant": "目標進入超載狀態，每次受擊追加傷害，最多五次。"
+              },
+              {
+                "ko": "단일",
+                "en": "Single target",
+                "zh-Hant": "單體"
+              }
+            ],
+            [
+              {
+                "ko": "중력 (Gravitas)",
+                "en": "Gravitas",
+                "zh-Hant": "重力（Gravitas）"
+              },
+              {
+                "ko": "암흑성 (Dark Star)",
+                "en": "Dark Star",
+                "zh-Hant": "暗星"
+              },
+              {
+                "ko": "중력장이 생겨 적을 끌어모으고, 강한 광역 1회 뒤 1초간 지속 피해를 줍니다.",
+                "en": "A gravity field pulls enemies in, deals one heavy area hit, then ticks for a second.",
+                "zh-Hant": "產生重力場吸引敵人，先造成一次強力範圍傷害，再持續 1 秒。"
+              },
+              {
+                "ko": "광역",
+                "en": "Area",
+                "zh-Hant": "範圍"
+              }
+            ],
+            [
+              {
+                "ko": "방사 (Radiatio)",
+                "en": "Radiatio",
+                "zh-Hant": "放射（Radiatio）"
+              },
+              {
+                "ko": "붕괴 (Decay)",
+                "en": "Decay",
+                "zh-Hant": "崩壞"
+              },
+              {
+                "ko": "붕괴 영역이 생겨 주변 적에게 1초간 지속 피해를 줍니다.",
+                "en": "A decay zone ticks area damage for one second.",
+                "zh-Hant": "產生崩壞區域，對周圍敵人持續 1 秒造成傷害。"
+              },
+              {
+                "ko": "광역",
+                "en": "Area",
+                "zh-Hant": "範圍"
+              }
+            ],
+            [
+              {
+                "ko": "정화 (Alba)",
+                "en": "Alba",
+                "zh-Hant": "淨化（Alba）"
+              },
+              {
+                "ko": "정화 (Purification)",
+                "en": "Purification",
+                "zh-Hant": "淨化"
+              },
+              {
+                "ko": "대상을 중심으로 1초 간격으로 두 번 광역 피해를 줍니다.",
+                "en": "Two area hits centred on the target, one second apart.",
+                "zh-Hant": "以目標為中心，間隔 1 秒造成兩次範圍傷害。"
+              },
+              {
+                "ko": "광역",
+                "en": "Area",
+                "zh-Hant": "範圍"
+              }
+            ],
+            [
+              {
+                "ko": "부식 (Ferrugo)",
+                "en": "Ferrugo",
+                "zh-Hant": "腐蝕（Ferrugo）"
+              },
+              {
+                "ko": "붕해 (Disintegration)",
+                "en": "Disintegration",
+                "zh-Hant": "崩解"
+              },
+              {
+                "ko": "약한 피해를 3회 준 뒤 강한 피해 1회로 마무리합니다.",
+                "en": "Three weaker hits, then one heavy hit.",
+                "zh-Hant": "先造成三次較弱傷害，再以一次強力傷害收尾。"
+              },
+              {
+                "ko": "단일",
+                "en": "Single target",
+                "zh-Hant": "單體"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "여럿을 상대할 때는 연소·중력·방사·정화가 유리합니다. 네 효과 모두 대상 주변까지 피해가 닿습니다.",
+              "en": "Against groups, Ignis, Gravitas, Radiatio and Alba lead: all four reach beyond the target.",
+              "zh-Hant": "面對多數敵人時，燃燒、重力、放射、淨化較有利，這四種都會波及目標周圍。"
+            },
+            {
+              "ko": "단일 보스에는 응결·전격·부식이 맞습니다. 전격은 공격 횟수가 많은 캐릭터와 잘 맞고, 부식은 마지막 한 방이 무겁습니다.",
+              "en": "Against a single boss, Glacies, Fulmen and Ferrugo fit: Fulmen rewards a fast attacker, Ferrugo loads its damage into the final hit.",
+              "zh-Hant": "單體首領適合凝結、電擊、腐蝕：電擊吃攻擊次數，腐蝕的傷害集中在最後一擊。"
+            },
+            {
+              "ko": "공명은 적마다 따로 쌓입니다. 한 적에게 쌓은 게이지는 다음 적에게 넘어가지 않으므로, 잡몹 무리에 게이지를 아껴 두는 운용은 통하지 않습니다.",
+              "en": "Resonance is tracked per enemy; progress on one does not carry to the next, so hoarding a near-full meter for the next pack does not work.",
+              "zh-Hant": "共鳴依敵人分別累積，對一名敵人的計量不會帶到下一名，因此「留著快滿的計量給下一波」行不通。"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": {
+            "ko": "효과 이름과 동작은 공식 매뉴얼과 Prydwen·silverpalacemeta 정리를 대조했습니다. 전격 효과는 인게임 표기가 Superconductor, 매뉴얼이 Superconductivity로 같은 효과입니다.",
+            "en": "Effect names and behaviour were cross-checked between the official manual, Prydwen and silverpalacemeta. The Fulmen effect appears as Superconductor in game and Superconductivity in the manual; they are the same effect.",
+            "zh-Hant": "效果名稱與作用已與官方手冊、Prydwen 及 silverpalacemeta 交叉核對。電擊效果在遊戲內標示為 Superconductor、手冊寫 Superconductivity，為同一效果。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-counter",
+      "title": {
+        "ko": "상성표는 없습니다 — 그래서 속성을 섞으면 손해입니다",
+        "en": "There is no counter chart, so mixing attributes costs you",
+        "zh-Hant": "沒有相剋表，因此混屬性反而吃虧"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "실버 팰리스에는 물>불>풀 같은 상성 삼각형도, 속성을 맞춰 깨는 보호막도 확인되지 않았습니다. 속성은 '무엇을 이기는가'가 아니라 '어떤 공명 효과를 얼마나 자주 터뜨리는가'의 문제입니다. 그래서 파티를 짤 때 속성을 섞을 이유가 거의 없습니다.",
+            "en": "Silver Palace has no water-beats-fire triangle and no shield that breaks to a matching attribute. Attribute is not about what beats what; it is about which Resonance effect you fire and how often. That removes most reasons to mix.",
+            "zh-Hant": "《白銀之城》沒有水剋火之類的相剋三角，也沒有靠屬性對應打破的護盾。屬性不是「剋什麼」，而是「多常觸發哪種共鳴效果」，因此編隊時幾乎沒有混屬性的理由。"
+          }
+        },
+        {
+          "type": "table",
+          "head": [
+            {
+              "ko": "편성",
+              "en": "Setup",
+              "zh-Hant": "編成"
+            },
+            {
+              "ko": "공명 게이지",
+              "en": "Resonance meters",
+              "zh-Hant": "共鳴計量"
+            },
+            {
+              "ko": "결과",
+              "en": "Result",
+              "zh-Hant": "結果"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "ko": "같은 속성 3~4명",
+                "en": "Three or four of one attribute",
+                "zh-Hant": "同屬性 3～4 人"
+              },
+              {
+                "ko": "한 칸에 몰려 빨리 참",
+                "en": "One meter fills fast",
+                "zh-Hant": "集中在一條，快速累積"
+              },
+              {
+                "ko": "공명 효과를 자주 터뜨리고, 속성 한정 버프도 함께 받습니다",
+                "en": "Effects fire often, and attribute-specific buffs apply",
+                "zh-Hant": "共鳴效果常觸發，也能吃到屬性限定增益"
+              }
+            ],
+            [
+              {
+                "ko": "속성 2개를 반반 섞기",
+                "en": "Two attributes split evenly",
+                "zh-Hant": "兩種屬性各半"
+              },
+              {
+                "ko": "두 칸이 절반 속도로 참",
+                "en": "Two meters fill at half speed",
+                "zh-Hant": "兩條各以一半速度累積"
+              },
+              {
+                "ko": "어느 효과도 제때 안 터지고, 속성 버프 절반이 낭비됩니다",
+                "en": "Neither effect lands on time and half the attribute buffs are wasted",
+                "zh-Hant": "兩種效果都無法及時觸發，一半的屬性增益被浪費"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "예외는 무료 캐릭터입니다. 신시아 2세는 정화 속성이지만 조건 없이 팀 피해와 궁극기 충전을 올려 주기 때문에, 어떤 속성 파티에도 들어갑니다. 이렇게 '속성과 무관한 버프'를 가진 캐릭터 한 자리는 속성을 깨도 이득입니다.",
+            "en": "The exception is a free character: Cynthia II is Alba, yet her team damage and Ultimate-charge buffs carry no attribute condition, so she slots into any team. One slot given to an attribute-agnostic buffer is worth breaking the mono-attribute rule for.",
+            "zh-Hant": "例外是免費角色：Cynthia II 雖屬淨化，但她的隊伍傷害與終極技充能增益沒有屬性條件，因此能進任何隊伍。留一格給這種「與屬性無關的輔助」值得打破單屬性的原則。"
+          }
+        },
+        {
+          "type": "note",
+          "text": {
+            "ko": "보스의 '저항'을 속성으로 피한다는 설명도 커뮤니티에 있지만, 공식 자료에서는 상성·약점표를 확인하지 못했습니다. 인게임 적 도감의 저항 표기가 있으면 그것을 우선하세요.",
+            "en": "Some community posts mention dodging a boss's resistance by attribute, but no weakness or resistance chart appears in official material. If the in-game enemy database lists resistances, trust that instead.",
+            "zh-Hant": "社群中有「用屬性避開首領抗性」的說法，但官方資料未見相剋或弱點表。若遊戲內敵人圖鑑有抗性標示，請以其為準。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "team-shape",
+      "title": {
+        "ko": "파티 짜는 순서 — 캐리 먼저, 나머지는 캐리를 위해",
+        "en": "How to build a team: the carry first, the rest for the carry",
+        "zh-Hant": "編隊順序：先定輸出，其餘為輸出服務"
+      },
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "1) 캐리를 정합니다. 스킬 딜러(신데렐라·탐정)는 치명타로, 공명 딜러(렉스·벤담·알프)는 공명 피해로 딜이 나옵니다. 이 차이가 서포터 선택을 바꿉니다.",
+              "en": "1) Pick the carry. A Skill Striker such as Cinderella or the Detective scales through CRIT, while a Resonance Striker such as Rex, Bentham or Alf deals much of its damage through Resonance. That changes which supports matter.",
+              "zh-Hant": "1）先定輸出。技能型（Cinderella、Detective）靠暴擊，共鳴型（Rex、Bentham、Alf）靠共鳴傷害，這會決定輔助的選擇。"
+            },
+            {
+              "ko": "2) 서포터 셋을 캐리에 맞춥니다. 공명 딜러에게는 공명 치명타·속성 피해 증가가, 스킬 딜러에게는 팀 피해·치명타 피해 증가가 값어치를 합니다.",
+              "en": "2) Fit three supports to that carry: Resonance CRIT and attribute damage for a Resonance Striker, plain team damage and CRIT DMG for a Skill Striker.",
+              "zh-Hant": "2）依輸出搭配三名輔助：共鳴型吃共鳴暴擊與屬性傷害提升，技能型吃隊伍傷害與暴擊傷害提升。"
+            },
+            {
+              "ko": "3) 같은 속성으로 맞출 수 있으면 맞춥니다. 공명 게이지를 한 칸으로 모으는 것이 가장 큰 화력 상승입니다.",
+              "en": "3) Stay in one attribute where you can; concentrating the meter is the single largest damage gain.",
+              "zh-Hant": "3）能同屬性就同屬性，把共鳴計量集中在一條是最大的火力提升。"
+            },
+            {
+              "ko": "4) 촉매를 배분합니다. 팀 전체 파워 한도가 14이고 촉매마다 1·2·4를 쓰므로, 캐리에 3개, 서포터 둘에 2개씩, 마지막 한 명에 1개가 기본 배분입니다.",
+              "en": "4) Spend Catalysts. The team shares 14 Power, and Catalysts cost 1, 2 or 4, so the usual split is three on the carry, two each on two supports and one on the fourth.",
+              "zh-Hant": "4）分配催化劑。隊伍共用 14 功率，催化劑各耗 1、2、4，常見分配是主力 3 個、兩名輔助各 2 個、第四人 1 個。"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": {
+            "ko": "파티 버프는 대부분 50초 지속입니다. 교대 순서를 바꿔 버프를 미리 깔아 두고, 캐리가 나올 때 버프가 살아 있도록 맞추는 것이 핵심입니다.",
+            "en": "Most team buffs last 50 seconds, so the point of swap order is to lay them down early and have them alive when the carry takes the field.",
+            "zh-Hant": "多數隊伍增益持續 50 秒，換人順序的重點是提早鋪好增益，讓主力上場時還有效。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f2p-teams",
+      "title": {
+        "ko": "무과금·소과금 추천 4인 파티",
+        "en": "Four-person teams for free and low spenders",
+        "zh-Hant": "無課與微課的四人隊伍推薦"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "아래 팀은 뽑기 5성이 없어도 돌아가는 조합부터, 5성 한 명만 있으면 완성되는 조합 순으로 정리했습니다. 무료로 확보되는 캐릭터는 탐정(기본 5성), 신시아 2세(추론의 14일), 코델리아(사전예약·우편), 그리고 스토리에서 들어오는 로른·퍼소입니다.",
+            "en": "The comps below run from teams that need no pulled 5-star to teams that need exactly one. Characters every account can get are the Detective (starter 5-star), Cynthia II (Fortnight of Deduction), Cordelia (pre-registration mail), plus Lorin and Firtho from the story.",
+            "zh-Hant": "以下從「不需抽 5 星」到「只需一名 5 星」依序整理。人人可得的角色有 Detective（初始 5 星）、Cynthia II（推理的十四日）、Cordelia（事前預約信件），以及主線贈送的 Lorin 與 Firtho。"
+          }
+        },
+        {
+          "type": "table",
+          "head": [
+            {
+              "ko": "팀",
+              "en": "Team",
+              "zh-Hant": "隊伍"
+            },
+            {
+              "ko": "구성",
+              "en": "Line-up",
+              "zh-Hant": "成員"
+            },
+            {
+              "ko": "속성",
+              "en": "Attribute",
+              "zh-Hant": "屬性"
+            },
+            {
+              "ko": "강점",
+              "en": "Best at",
+              "zh-Hant": "強項"
+            },
+            {
+              "ko": "필요 5성",
+              "en": "5-star needed",
+              "zh-Hant": "所需 5 星"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "ko": "탐정 팀",
+                "en": "Detective team",
+                "zh-Hant": "偵探隊"
+              },
+              {
+                "ko": "탐정 · 수잔 · 신시아 2세 · 페시",
+                "en": "Detective, Susan, Cynthia II, Feys",
+                "zh-Hant": "Detective、Susan、Cynthia II、Feys"
+              },
+              {
+                "ko": "중력",
+                "en": "Gravitas",
+                "zh-Hant": "重力"
+              },
+              {
+                "ko": "다수를 한 곳에 모아 광역으로 정리",
+                "en": "Gathering groups and clearing them with area damage",
+                "zh-Hant": "聚集多數敵人並以範圍傷害清理"
+              },
+              {
+                "ko": "없음",
+                "en": "None",
+                "zh-Hant": "無"
+              }
+            ],
+            [
+              {
+                "ko": "알프 팀",
+                "en": "Alf team",
+                "zh-Hant": "Alf 隊"
+              },
+              {
+                "ko": "알프 · 코델리아 · 아르고스 · 페시",
+                "en": "Alf, Cordelia, Argos, Feys",
+                "zh-Hant": "Alf、Cordelia、Argos、Feys"
+              },
+              {
+                "ko": "연소",
+                "en": "Ignis",
+                "zh-Hant": "燃燒"
+              },
+              {
+                "ko": "극열 폭발로 무리 정리",
+                "en": "Extreme Heat explosions into packs",
+                "zh-Hant": "以極熱爆炸清理群怪"
+              },
+              {
+                "ko": "없음",
+                "en": "None",
+                "zh-Hant": "無"
+              }
+            ],
+            [
+              {
+                "ko": "벤담 팀",
+                "en": "Bentham team",
+                "zh-Hant": "Bentham 隊"
+              },
+              {
+                "ko": "벤담 · 아르고스 · 구시아 · 퍼소",
+                "en": "Bentham, Argos, Gucia, Firtho",
+                "zh-Hant": "Bentham、Argos、Gucia、Firtho"
+              },
+              {
+                "ko": "응결",
+                "en": "Glacies",
+                "zh-Hant": "凝結"
+              },
+              {
+                "ko": "단일 보스에 5회 피해를 겹쳐 넣기",
+                "en": "Stacking five-hit damage on one boss",
+                "zh-Hant": "對單體首領疊加五次傷害"
+              },
+              {
+                "ko": "없음",
+                "en": "None",
+                "zh-Hant": "無"
+              }
+            ],
+            [
+              {
+                "ko": "덜커덩 팀장 팀",
+                "en": "Captain Kaboom team",
+                "zh-Hant": "Captain Kaboom 隊"
+              },
+              {
+                "ko": "덜커덩 팀장 · 블루텅 · 퍼소 · 신시아 2세",
+                "en": "Captain Kaboom, Skink, Firtho, Cynthia II",
+                "zh-Hant": "Captain Kaboom、Skink、Firtho、Cynthia II"
+              },
+              {
+                "ko": "방사",
+                "en": "Radiatio",
+                "zh-Hant": "放射"
+              },
+              {
+                "ko": "무리를 빠르게 스턴시키기",
+                "en": "Stunning a group quickly",
+                "zh-Hant": "快速暈眩一群敵人"
+              },
+              {
+                "ko": "없음",
+                "en": "None",
+                "zh-Hant": "無"
+              }
+            ],
+            [
+              {
+                "ko": "렉스 팀",
+                "en": "Rex team",
+                "zh-Hant": "Rex 隊"
+              },
+              {
+                "ko": "렉스 · 그림 · 로른 · 구시아",
+                "en": "Rex, Grimm, Lorin, Gucia",
+                "zh-Hant": "Rex、Grimm、Lorin、Gucia"
+              },
+              {
+                "ko": "전격",
+                "en": "Fulmen",
+                "zh-Hant": "電擊"
+              },
+              {
+                "ko": "단단한 단일 대상 압박",
+                "en": "Pressure on one tough target",
+                "zh-Hant": "對單一硬目標施壓"
+              },
+              {
+                "ko": "렉스 (초보자 공연 가능)",
+                "en": "Rex (available from the beginner banner)",
+                "zh-Hant": "Rex（新手公演可取得）"
+              }
+            ],
+            [
+              {
+                "ko": "신데렐라 팀",
+                "en": "Cinderella team",
+                "zh-Hant": "Cinderella 隊"
+              },
+              {
+                "ko": "신데렐라 · 신시아 2세 · 아르고스 · 퍼소",
+                "en": "Cinderella, Cynthia II, Argos, Firtho",
+                "zh-Hant": "Cinderella、Cynthia II、Argos、Firtho"
+              },
+              {
+                "ko": "연소",
+                "en": "Ignis",
+                "zh-Hant": "燃燒"
+              },
+              {
+                "ko": "광역 폭딜과 12초 연소",
+                "en": "Area burst plus a 12-second burn",
+                "zh-Hant": "範圍爆發與 12 秒燃燒"
+              },
+              {
+                "ko": "신데렐라 (한정)",
+                "en": "Cinderella (limited)",
+                "zh-Hant": "Cinderella（限定）"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "탐정 팀이 가장 무난한 출발점입니다. 탐정과 신시아 2세가 무료이고, 수잔이 적을 끌어모아 중력장과 암흑성이 한 번에 여러 명을 때립니다.",
+              "en": "The Detective team is the safest start: two of the four are free, and Susan's pulls line enemies up for the gravity field and Dark Star.",
+              "zh-Hant": "偵探隊是最穩的起點：四人中兩名免費，Susan 負責聚怪，讓重力場與暗星一次打中多名敵人。"
+            },
+            {
+              "ko": "알프 팀은 뽑기 5성이 한 명도 없는 연소 파티입니다. 알프와 코델리아가 같은 공명 게이지를 채우고, 극열이 대상 주변까지 터집니다.",
+              "en": "The Alf team is a mono-Ignis party with no pulled 5-star: Alf and Cordelia fill one meter together and Extreme Heat splashes.",
+              "zh-Hant": "Alf 隊是完全不靠抽 5 星的燃燒隊：Alf 與 Cordelia 共用一條計量，極熱會波及周圍。"
+            },
+            {
+              "ko": "벤담 팀은 4성만으로 만드는 공명 파티입니다. 영도가 한 대상에게 5회 피해를 주고, 벤담의 패시브가 그 위에 피해를 더 얹습니다.",
+              "en": "The Bentham team builds a Resonance party out of 4-stars; Zero Degrees hits one target five times and Bentham's Passive adds instances on top.",
+              "zh-Hant": "Bentham 隊是四星組成的共鳴隊：零度對同一目標造成五次傷害，Bentham 的被動再加疊傷害。"
+            },
+            {
+              "ko": "그라티아가 있으면 벤담 팀의 퍼소 자리에 넣습니다. 보호막과 궁극기 충전이 붙고, 같은 응결이라 공명 게이지도 함께 채웁니다.",
+              "en": "If you pulled Gratia, she takes Firtho's slot on the Bentham team: shields plus Ultimate charge, and being Glacies she shares the meter.",
+              "zh-Hant": "若抽到 Gratia，可替換 Bentham 隊的 Firtho：提供護盾與終極技充能，且同為凝結能共用計量。"
+            },
+            {
+              "ko": "신데렐라를 뽑았다면 신데렐라 팀으로 바로 넘어가면 됩니다. 1월 4일 전에 확보했다면 그대로 주력으로 쓰세요.",
+              "en": "If you have Cinderella, move straight to her team and run it as your main while her banner is live.",
+              "zh-Hant": "若抽中 Cinderella，可直接改用她的隊伍，趁公演期間當主力使用。"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": {
+            "ko": "편성은 커뮤니티 팀 정리(Prydwen·silverpalacemeta)를 참고했고, 캐릭터 속성은 자체 DB와 대조했습니다. 보유 캐릭터가 다르면 역할만 맞춰 자리를 바꾸면 됩니다.",
+            "en": "Line-ups follow community team guides (Prydwen, silverpalacemeta) and attributes were checked against our character database. If you own different characters, swap by role.",
+            "zh-Hant": "編成參考社群隊伍整理（Prydwen、silverpalacemeta），角色屬性已與本站資料庫核對。角色不同時，只要按職責替換即可。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rotation",
+      "title": {
+        "ko": "실전 운용과 흔한 실수",
+        "en": "Running it in practice",
+        "zh-Hant": "實戰操作與常見失誤"
+      },
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "격파 직전에 캐리로 교대하세요. 처형 피해는 그 캐릭터의 공격력·치명타를 따르므로, 서포터가 게이지를 채우고 캐리가 마무리하는 것이 정석입니다.",
+              "en": "Swap to the carry just before the gauge empties. Execution scales with the finisher's ATK and CRIT, so let a support fill the gauge and the carry land the hit.",
+              "zh-Hant": "在計量將滿前換上主力。處決傷害看終結者的攻擊力與暴擊，因此由輔助累積、主力收尾最理想。"
+            },
+            {
+              "ko": "스턴 중에는 바로 처형하지 말고 몇 대 더 때려 취약을 올리세요. 취약은 최대 150%까지 오르고, 그만큼 처형이 강해집니다. 단, 곧 죽을 적에게는 미루지 마세요.",
+              "en": "During a stun, land a few more hits before the Execution to raise Vulnerability toward 150 percent, which makes the finisher hit harder. Do not delay on an enemy that is nearly dead.",
+              "zh-Hant": "暈眩期間先多打幾下提高易傷再處決，易傷最高 150%，處決也隨之更強。但對快死的敵人就別拖。"
+            },
+            {
+              "ko": "약화 구간에 궁극기와 택티컬 어설트를 몰아넣으세요. 적 방어력이 낮고 공명이 빨리 쌓이는 짧은 창입니다.",
+              "en": "Pour Ultimates and Tactical Assaults into the Weakened window: DEF is down and Resonance builds faster for a short time.",
+              "zh-Hant": "把終極技與戰術突擊灌進弱化區間：敵方防禦下降、共鳴累積更快，但時間很短。"
+            },
+            {
+              "ko": "공명 게이지를 반쯤 채운 채 다른 속성으로 바꾸지 마세요. 반쯤 찬 게이지는 아무 효과도 내지 않고, 그 시간만큼 딜이 사라집니다.",
+              "en": "Do not switch to another attribute with a meter half full; a half meter does nothing and the time is lost.",
+              "zh-Hant": "不要在計量半滿時換成其他屬性：半滿的計量不會觸發任何效果，等於浪費時間。"
+            },
+            {
+              "ko": "보스가 격파 저항 구간에 들어가면 스턴에 자원을 쓰지 말고 안전하게 딜만 넣으세요. 게이지가 거의 차지 않는 구간이 있습니다.",
+              "en": "When a boss enters a stagger-resistant phase, stop spending resources on stun and deal safe damage until it ends.",
+              "zh-Hant": "首領進入抗擊破階段時，別再為暈眩投入資源，改為安全輸出直到結束。"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            {
+              "ko": "증상",
+              "en": "Symptom",
+              "zh-Hant": "症狀"
+            },
+            {
+              "ko": "원인",
+              "en": "Cause",
+              "zh-Hant": "原因"
+            },
+            {
+              "ko": "해결",
+              "en": "Fix",
+              "zh-Hant": "解法"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "ko": "딜이 안 나온다",
+                "en": "Damage feels low",
+                "zh-Hant": "傷害打不出來"
+              },
+              {
+                "ko": "처형을 서포터가 넣고 있음",
+                "en": "A support is landing the Execution",
+                "zh-Hant": "由輔助打出處決"
+              },
+              {
+                "ko": "격파 직전 교대로 캐리가 처형",
+                "en": "Swap the carry in before the break",
+                "zh-Hant": "擊破前換上主力來處決"
+              }
+            ],
+            [
+              {
+                "ko": "공명이 거의 안 터진다",
+                "en": "Resonance almost never fires",
+                "zh-Hant": "共鳴幾乎不觸發"
+              },
+              {
+                "ko": "속성이 둘로 갈려 있음",
+                "en": "The team splits two attributes",
+                "zh-Hant": "隊伍分成兩種屬性"
+              },
+              {
+                "ko": "한 속성으로 맞추고 예외는 무조건 버프만",
+                "en": "Go mono-attribute; only break for unconditional buffs",
+                "zh-Hant": "改為單屬性，例外只留無條件增益角色"
+              }
+            ],
+            [
+              {
+                "ko": "스턴이 안 찬다",
+                "en": "The stun gauge crawls",
+                "zh-Hant": "暈眩計量不動"
+              },
+              {
+                "ko": "격파 역할이 없거나 패링을 안 함",
+                "en": "No breaker, or you are not parrying",
+                "zh-Hant": "沒有擊破角色，或沒有格檔"
+              },
+              {
+                "ko": "격파 캐릭터를 넣고 패링으로 게이지 쌓기",
+                "en": "Add a breaker and build with parries",
+                "zh-Hant": "放入擊破角色，用格檔累積"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-questions",
+      "title": {
+        "ko": "확인하지 못한 것",
+        "en": "What this guide could not verify",
+        "zh-Hant": "尚未確認的部分"
+      },
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "보스별 속성 저항 수치표는 공식 자료에서 확인하지 못했습니다.",
+              "en": "Per-boss attribute resistance values were not found in official material.",
+              "zh-Hant": "各首領的屬性抗性數值未在官方資料中確認。"
+            },
+            {
+              "ko": "공명 게이지가 정확히 몇 회 공격으로 차는지는 캐릭터·스킬에 따라 달라, 수치로 정리하지 않았습니다.",
+              "en": "How many hits a Resonance meter needs varies by character and skill, so no single figure is given here.",
+              "zh-Hant": "共鳴計量需要幾次攻擊因角色與技能而異，因此未列單一數字。"
+            },
+            {
+              "ko": "다음 버전에서 추가되는 캐릭터의 속성·공명 조합은 공식 공지 이후에 반영하겠습니다.",
+              "en": "Attributes and Resonance kits for characters added in the next version will be added once announced.",
+              "zh-Hant": "下一版本新增角色的屬性與共鳴組合，待官方公告後補上。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": {
+        "ko": "속성 상성이 있나요?",
+        "en": "Is there an element counter system?",
+        "zh-Hant": "有屬性相剋嗎？"
+      },
+      "a": {
+        "ko": "확인된 상성표는 없습니다. 속성은 서로를 이기고 지는 대신, 각자 따로 공명 게이지를 쌓아 고유 효과를 냅니다. 그래서 파티는 한 속성으로 모으는 편이 유리합니다.",
+        "en": "No counter chart has been confirmed. Attributes do not beat each other; each fills its own Resonance meter and fires its own effect, which is why concentrating one attribute pays.",
+        "zh-Hant": "目前沒有確認的相剋表。屬性之間不互相剋制，而是各自累積共鳴計量並發動專屬效果，因此集中單一屬性較有利。"
+      }
+    },
+    {
+      "q": {
+        "ko": "7속성은 각각 어떤 효과인가요?",
+        "en": "What does each of the seven attributes do?",
+        "zh-Hant": "七種屬性各是什麼效果？"
+      },
+      "a": {
+        "ko": "연소=극열(폭발+광역), 응결=영도(5회 피해), 전격=초전도(피격마다 추가 피해 5회), 중력=암흑성(중력장+지속 피해), 방사=붕괴(지속 영역), 정화=정화(2회 광역), 부식=붕해(3회 약한 피해+강한 1회)입니다.",
+        "en": "Ignis is Extreme Heat (explosion plus area hit), Glacies Zero Degrees (five hits), Fulmen Superconductor (extra damage on each hit, up to five), Gravitas Dark Star (gravity field plus damage over time), Radiatio Decay (a damage zone), Alba Purification (two area hits) and Ferrugo Disintegration (three weak hits then one heavy).",
+        "zh-Hant": "燃燒＝極熱（爆炸＋範圍）、凝結＝零度（五次傷害）、電擊＝超導（每次受擊追加傷害，最多五次）、重力＝暗星（重力場＋持續傷害）、放射＝崩壞（持續區域）、淨化＝淨化（兩次範圍）、腐蝕＝崩解（三次弱擊＋一次強擊）。"
+      }
+    },
+    {
+      "q": {
+        "ko": "무과금으로 쓸 만한 파티는 무엇인가요?",
+        "en": "Which team works without spending?",
+        "zh-Hant": "無課適合哪支隊伍？"
+      },
+      "a": {
+        "ko": "탐정·수잔·신시아 2세·페시(중력)가 가장 무난합니다. 알프·코델리아·아르고스·페시(연소)와 벤담·아르고스·구시아·퍼소(응결)도 뽑기 5성 없이 완성됩니다.",
+        "en": "Detective, Susan, Cynthia II and Feys on Gravitas is the safest. Alf, Cordelia, Argos and Feys on Ignis and Bentham, Argos, Gucia and Firtho on Glacies also need no pulled 5-star.",
+        "zh-Hant": "Detective、Susan、Cynthia II、Feys（重力）最穩。Alf、Cordelia、Argos、Feys（燃燒）與 Bentham、Argos、Gucia、Firtho（凝結）也都不需抽 5 星。"
+      }
+    },
+    {
+      "q": {
+        "ko": "처형은 누가 넣어야 하나요?",
+        "en": "Who should land the Execution?",
+        "zh-Hant": "處決該由誰打出？"
+      },
+      "a": {
+        "ko": "가장 잘 키운 딜러입니다. 처형 피해는 그 캐릭터의 공격력과 치명타를 따릅니다. 파티 전체 피해 증가는 누가 넣어도 똑같이 적용되므로, 게이지는 서포터가 채우고 처형만 캐리가 넣으면 됩니다.",
+        "en": "Your best-built damage dealer, because Execution scales with their ATK and CRIT. The party damage buff applies regardless of who lands it, so a support can fill the gauge and the carry takes the finisher.",
+        "zh-Hant": "由養成最好的輸出打。處決傷害看該角色的攻擊力與暴擊，而全隊傷害加成不論誰打出都相同，因此可由輔助累積、主力處決。"
+      }
+    },
+    {
+      "q": {
+        "ko": "파티에 속성을 꼭 맞춰야 하나요?",
+        "en": "Must every slot share one attribute?",
+        "zh-Hant": "隊伍一定要同屬性嗎？"
+      },
+      "a": {
+        "ko": "아니요. 맞추는 것이 기본이지만, 신시아 2세처럼 속성 조건 없이 팀 버프를 주는 캐릭터는 어디에나 넣을 수 있습니다. 속성 버프를 받지 못하는 손해보다 그 버프가 클 때만 자리를 바꾸세요.",
+        "en": "No. Mono-attribute is the default, but an unconditional buffer such as Cynthia II fits anywhere; break the rule only when that buff is worth more than the attribute bonus you lose.",
+        "zh-Hant": "不一定。同屬性是基本原則，但像 Cynthia II 這種無屬性條件的增益角色能放進任何隊伍；只有在該增益大於失去的屬性加成時才破例。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "실버 팰리스 공식 사이트 (한국어)",
+      "url": "https://silverpalace.elementagames.com/ko-kr/",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "공식 「탐정의 현장 매뉴얼 I」 전투 정리 (2026-12-11)",
+      "url": "https://www.silverpalacemeta.com/guides/combat",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "Prydwen.gg 전투 시스템 — 공명·스턴·처형",
+      "url": "https://www.prydwen.gg/silver-palace/guides/combat-system",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "Prydwen.gg 팀 편성 가이드",
+      "url": "https://www.prydwen.gg/silver-palace/guides/team-building-guide",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "silverpalacemeta 공명 시스템 정리",
+      "url": "https://www.silverpalacemeta.com/guides/resonance",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "silverpalacemeta 무과금 팀 7종",
+      "url": "https://www.silverpalacemeta.com/guides/team-building",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "Game8 최고 조합 가이드 (2026-12-14)",
+      "url": "https://game8.co/games/Silver-Palace/archives/649902",
+      "verified_at": "2026-12-15"
+    }
+  ]
+}
