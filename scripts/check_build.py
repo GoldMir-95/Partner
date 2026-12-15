@@ -582,6 +582,80 @@ def check_data(site: "builder.Site") -> None:
                 errors.append(f"{game.slug}: ko 캐릭터 카드 수 불일치")
 
 
+def check_track3(site: "builder.Site") -> None:
+    """통합 검색·상태 분리·대표 이미지·즐겨찾기 (P0 #01 / P1 #03 #06 #07 #08 #09)."""
+    hub_rel = site.html_rel(site.url("ko", None, "hub"))
+    hub = read(DIST / hub_rel)
+
+    # --- 검색 색인: 독립 허브까지 14개 타이틀 전부 + 하위 도구 ---
+    match = re.search(r'<meta name="search-index" content="([^"]+)">', hub)
+    if match:
+        path = DIST / strip_base(match.group(1)).lstrip("/")
+        if path.exists():
+            try:
+                entries = json.loads(read(path)).get("entries") or []
+            except json.JSONDecodeError:
+                entries = []
+            urls = {entry.get("url", "") for entry in entries}
+            for app in site.extra_app_urls():
+                if app["url"] not in urls:
+                    errors.append(f"검색 색인에 독립 허브 없음 → {app['url']}")
+                tool_urls = [u for u in urls if u.startswith(app["url"] + "#")]
+                if not tool_urls:
+                    errors.append(f"검색 색인에 {app['slug']} 하위 툴이 없음")
+            for entry in entries:
+                if not entry.get("cat"):
+                    errors.append(f"검색 색인 항목에 카테고리(cat) 없음 → {entry.get('url')}")
+                    break
+            if not any(entry.get("cat") == "related" for entry in entries):
+                pass  # 관련 게임은 검색어에 따라 클라이언트가 붙입니다
+
+    # --- 게임 상태 / 데이터 상태가 카드·출시 일정에 같이 ---
+    game_state_label = site.P.get("state.label.game", "ko")
+    data_state_label = site.P.get("state.label.data", "ko")
+    if game_state_label not in hub or data_state_label not in hub:
+        errors.append(f"{hub_rel}: 게임 상태·데이터 상태 라벨이 없음")
+    expected_cards = len(site.games) + len(site.extra_app_urls())
+    if hub.count('class="state-chip"') < expected_cards * 4:
+        errors.append(f"{hub_rel}: 상태 칩이 부족함 (카드 {expected_cards}개 × 2 + 출시 일정)")
+    rows = re.findall(r'<li class="release-row">(.*?)</li>', hub, re.S)
+    for index, row in enumerate(rows):
+        if 'class="state-chip"' not in row:
+            errors.append(f"{hub_rel}: 출시 일정 {index + 1}번째 줄에 상태 칩이 없음")
+
+    # --- 대표 이미지 (P1 #07) — data/apps.json 에 메타가 있는 타이틀과 registry 게임 ---
+    covered = [game.slug for game in site.games] + [slug for slug in builder.EXTRA_APPS if slug in site.apps_meta]
+    for slug in covered:
+        cover = site.cover_url(slug)
+        if not cover:
+            errors.append(f"대표 이미지 없음 → site/static/img/games/{slug}.webp")
+            continue
+        rel = strip_base(cover).lstrip("/")
+        if not (DIST / rel).exists():
+            errors.append(f"대표 이미지가 dist에 없음 → {cover}")
+        if cover not in hub:
+            errors.append(f"{hub_rel}: {slug} 카드에 대표 이미지가 없음")
+
+    # --- 즐겨찾기·최근 방문·퀵 패널 접기 (P1 #06 #08 #09) ---
+    for marker in ("data-hub-personal", "data-fav-list", "data-recent-list", "data-fav-toggle", "data-quick-expand"):
+        if marker not in hub:
+            errors.append(f"{hub_rel}: {marker} 없음")
+    favs = hub.count("data-fav-toggle=\"")
+    if favs < expected_cards:
+        errors.append(f"{hub_rel}: 즐겨찾기 버튼 {favs}개 (카드 {expected_cards}개)")
+    extras_hidden = hub.count('class="is-extra" hidden')
+    expected_hidden = max(0, len(builder.HUB_QUICK_LINKS) - builder.HUB_QUICK_VISIBLE)
+    if extras_hidden != expected_hidden:
+        errors.append(f"{hub_rel}: 접힌 바로가기 {extras_hidden}개 (기대 {expected_hidden}개)")
+
+    # --- 메인 카피 (P1 #07) ---
+    for lang in LANGS:
+        rel = site.html_rel(site.url(lang, None, "hub"))
+        raw = read(DIST / rel)
+        if site.P.get("hub.title_accent", lang) not in raw:
+            errors.append(f"{rel}: 메인 카피가 없음")
+
+
 def main() -> int:
     if not DIST.exists():
         print("dist/가 없습니다. 먼저 python3 scripts/build.py 를 실행하세요.", file=sys.stderr)
@@ -616,6 +690,7 @@ def main() -> int:
     check_robots_headers()
     check_verification_files()
     check_search_index(site)
+    check_track3(site)
     check_data(site)
 
     print(f"[check] 콘텐츠 페이지 {len(pages)}개 · HTML {len(list(DIST.rglob('*.html')))}개 · "

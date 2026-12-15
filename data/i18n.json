@@ -173,6 +173,16 @@
       "en": "MMORPG & roguelike deckbuilders",
       "zh-Hant": "MMORPG · Roguelike 牌組構築"
     },
+    "genre.tools": {
+      "ko": "도구 · 유틸리티",
+      "en": "Tools · Utilities",
+      "zh-Hant": "工具 · 實用"
+    },
+    "genre.tools.sub": {
+      "ko": "리딤 코드 · 게임 일정",
+      "en": "Redeem codes & game schedules",
+      "zh-Hant": "兌換碼 · 遊戲行程"
+    },
     "badge.soon": {
       "ko": "순차 오픈 예정",
       "en": "Rolling out",
@@ -369,9 +379,9 @@
       "zh-Hant": "NEXA — 各遊戲角色、計算器與地圖一站整合"
     },
     "meta.hub.desc": {
-      "ko": "아난타·팰월드 모바일·PUBG: DED.NET을 한 주소에서. 게임을 고르면 캐릭터 DB, 무기 피해 계산기, 지도 허브가 열립니다. 모든 수치에 출처와 확인일을 붙입니다.",
-      "en": "ANANTA, Palworld Mobile and PUBG: DED.NET in one place. Pick a game to open its character database, damage calculator and map hub. Every number carries a source and a verification date.",
-      "zh-Hant": "《無限大》、《幻獸帕魯 Mobile》與《PUBG: DED.NET》一站整合。選擇遊戲即可開啟角色資料庫、傷害計算器與地圖中心，所有數值皆附來源與確認日期。"
+      "ko": "리그 오브 레전드·포켓몬 챔피언스·롤토체스·실버 팰리스·원신·명조·붕괴: 스타레일·메이플스토리 등 14개 타이틀을 한 주소에서. 게임을 고르면 티어표·상성 계산기·도감·지도가 열립니다. 모든 수치에 출처와 확인일을 붙입니다.",
+      "en": "League of Legends, Pokémon Champions, Teamfight Tactics, Silver Palace, Genshin Impact, Wuthering Waves, Honkai: Star Rail, MapleStory and more — 14 titles in one place. Pick a game to open its tier lists, calculators, database and maps. Every number carries a source and a verification date.",
+      "zh-Hant": "《英雄聯盟》、《寶可夢冠軍》、《聯盟戰棋》、《白銀之城》、《原神》、《鳴潮》、《崩壞：星穹鐵道》、《新楓之谷》等 14 款作品一站整合。選擇遊戲即可開啟梯度表、相性計算器、圖鑑與地圖，所有數值皆附來源與確認日期。"
     },
     "meta.page.home": {
       "ko": "{game} 출시일·캐릭터·도구·지도",
@@ -404,9 +414,9 @@
       "zh-Hant": "整理 {game} 的上市時程、開發商、平台與附來源的確認事實；資料到位後角色資料庫、計算器與地圖將陸續開放。"
     },
     "hub.kicker": {
-      "ko": "게임 정보 허브 · 3개 언어 지원",
-      "en": "Game hub · in 3 languages",
-      "zh-Hant": "遊戲資訊站 · 3 種語言"
+      "ko": "게임 정보 허브 · 14개 타이틀 · 3개 언어",
+      "en": "Game hub · 14 titles · 3 languages",
+      "zh-Hant": "遊戲資訊站 · 14 款作品 · 3 種語言"
     },
     "hub.title": {
       "ko": "티어표 · 계산기 · 도감 · 지도",
@@ -414,14 +424,14 @@
       "zh-Hant": "梯度 · 計算器 · 圖鑑 · 地圖"
     },
     "hub.title_accent": {
-      "ko": "모든 게임을 한 주소에서",
-      "en": "Every game, one address",
-      "zh-Hant": "所有遊戲一站整合"
+      "ko": "플레이를 바꾸는 게임 데이터",
+      "en": "Game data that changes how you play",
+      "zh-Hant": "改變玩法的遊戲數據"
     },
     "hub.sub": {
-      "ko": "캐릭터 도감, 피해·상성 계산기, 티어표, 지도를 게임별로.",
-      "en": "Character DBs, damage and type calculators, tier tables and maps per game.",
-      "zh-Hant": "各遊戲的角色圖鑑、傷害與相性計算器、梯度表與地圖。"
+      "ko": "티어표부터 공략, 계산기까지. 지금 플레이하는 게임의 모든 정보를 찾아보세요.",
+      "en": "Tier lists, guides and calculators — everything about the game you are playing right now.",
+      "zh-Hant": "從梯度表到攻略與計算器，一次找到你正在玩的遊戲的所有資訊。"
     },
     "hub.stats.games": {
       "ko": "게임",
@@ -464,9 +474,9 @@
       "zh-Hant": "遊戲列表"
     },
     "hub.games.sub": {
-      "ko": "운영 중인 게임은 데이터 연결, 출시 전 게임은 확인된 정보만.",
-      "en": "Live games are data-connected; unreleased ones keep only confirmed facts.",
-      "zh-Hant": "營運中遊戲已接資料，未上市遊戲只收錄確認資訊。"
+      "ko": "게임 상태(출시 예정·정식 출시·사전예약)와 데이터 상태(사전 정보·연동 완료)를 나눠 표시합니다.",
+      "en": "Game status (upcoming, released, pre-registration) and data status (preview, live) are shown separately.",
+      "zh-Hant": "分開標示遊戲狀態（預定上市、正式上市、事前預約）與資料狀態（事前資訊、已連動）。"
     },
     "hub.card.release": {
       "ko": "출시",
@@ -714,9 +724,9 @@
       "zh-Hant": "籌備中"
     },
     "upcoming.badge": {
-      "ko": "COMING SOON",
+      "ko": "출시 전 정보",
       "en": "COMING SOON",
-      "zh-Hant": "即將推出"
+      "zh-Hant": "上市前資訊"
     },
     "upcoming.release_tbd": {
       "ko": "{year}년 예정 · 날짜 미정",
@@ -1725,8 +1735,8 @@
     },
     "hub.card.ko_only": {
       "ko": "한국어 허브",
-      "en": "Korean hub",
-      "zh-Hant": "韓語版"
+      "en": "In Korean",
+      "zh-Hant": "韓文版"
     },
     "hub.silver-palace.card": {
       "ko": "캐릭터 20명 도감 · 4인 파티 · 임무 검색 · 활력·천장",
@@ -1954,9 +1964,9 @@
       "zh-Hant": "上路 TOP 10"
     },
     "hub.pokemon.card": {
-      "ko": "18타입 상성 계산기 · 싱글 TOP 5 · 레플리카 팀 3종",
-      "en": "18-type calculator · singles TOP 5 · 3 replica teams",
-      "zh-Hant": "18 屬性相性計算器 · 單打 TOP 5 · 3 組複製隊伍"
+      "ko": "18타입 상성 계산기 · 싱글 TOP 10 · 배틀팀 4팀",
+      "en": "18-type calculator · singles TOP 10 · 4 battle teams",
+      "zh-Hant": "18 屬性相性計算器 · 單打 TOP 10 · 對戰隊伍 4 組"
     },
     "hub.pokemon.genre": {
       "ko": "배틀 시뮬레이션 · e스포츠",
@@ -1964,9 +1974,9 @@
       "zh-Hant": "對戰模擬 · 電競"
     },
     "hub.pokemon.mod.rank": {
-      "ko": "싱글 랭킹 TOP 5",
-      "en": "Singles TOP 5",
-      "zh-Hant": "單打排行 TOP 5"
+      "ko": "싱글 랭킹 TOP 10",
+      "en": "Singles TOP 10",
+      "zh-Hant": "單打排行 TOP 10"
     },
     "hub.pokemon.mod.type": {
       "ko": "18타입 상성",
@@ -1974,9 +1984,9 @@
       "zh-Hant": "屬性相性"
     },
     "hub.pokemon.mod.team": {
-      "ko": "레플리카 팀",
-      "en": "Replica teams",
-      "zh-Hant": "複製隊伍"
+      "ko": "배틀팀 4팀",
+      "en": "4 battle teams",
+      "zh-Hant": "對戰隊伍 4 組"
     },
     "nav.tft": {
       "ko": "롤토체스",
@@ -2193,6 +2203,16 @@
       "en": "Slay the Spire 2",
       "zh-Hant": "殺戮尖塔 2"
     },
+    "nav.codes": {
+      "ko": "리딤 코드",
+      "en": "Redeem codes",
+      "zh-Hant": "兌換碼"
+    },
+    "nav.calendar": {
+      "ko": "게임 캘린더",
+      "en": "Game calendar",
+      "zh-Hant": "遊戲行事曆"
+    },
     "hub.sts2.release": {
       "ko": "정식 v0.111.1 · 베타 v0.115.0",
       "en": "Stable v0.111.1 · Beta v0.115.0",
@@ -2222,6 +2242,66 @@
       "ko": "패치 타임라인",
       "en": "Patch timeline",
       "zh-Hant": "版本時間軸"
+    },
+    "hub.codes.note": {
+      "ko": "상시 갱신 · 2026-12-15 확인",
+      "en": "Kept current · checked 2026-12-15",
+      "zh-Hant": "持續更新 · 2026-12-15 確認"
+    },
+    "hub.codes.card": {
+      "ko": "게임 5종 활성 코드 35개 · 원클릭 복사 · 사용 완료 체크 · 만료 코드 분리",
+      "en": "35 live codes across 5 games · one-click copy · used marks · expired split",
+      "zh-Hant": "5 款遊戲 35 組有效兌換碼 · 一鍵複製 · 已用標記 · 過期分開"
+    },
+    "hub.codes.genre": {
+      "ko": "쿠폰 · 유틸리티",
+      "en": "Coupons · Utility",
+      "zh-Hant": "優惠碼 · 實用"
+    },
+    "hub.codes.mod.active": {
+      "ko": "활성 코드",
+      "en": "Live codes",
+      "zh-Hant": "有效兌換碼"
+    },
+    "hub.codes.mod.expired": {
+      "ko": "만료 코드",
+      "en": "Expired codes",
+      "zh-Hant": "過期兌換碼"
+    },
+    "hub.codes.mod.howto": {
+      "ko": "입력 방법",
+      "en": "How to redeem",
+      "zh-Hant": "輸入方式"
+    },
+    "hub.calendar.note": {
+      "ko": "매일 갱신 · 2026-12-15 확인",
+      "en": "Updated daily · checked 2026-12-15",
+      "zh-Hant": "每日更新 · 2026-12-15 確認"
+    },
+    "hub.calendar.card": {
+      "ko": "일정 22건 · 월간 달력 · 픽업·점검·코드 만료 · 내 시간대 환산",
+      "en": "22 events · monthly view · banners, maintenance, code expiry · local timezone",
+      "zh-Hant": "22 項行程 · 月曆 · 卡池、維護、兌換碼到期 · 自動換算本地時間"
+    },
+    "hub.calendar.genre": {
+      "ko": "일정 · 유틸리티",
+      "en": "Schedules · Utility",
+      "zh-Hant": "行程 · 實用"
+    },
+    "hub.calendar.mod.list": {
+      "ko": "일정 목록",
+      "en": "Event list",
+      "zh-Hant": "行程列表"
+    },
+    "hub.calendar.mod.month": {
+      "ko": "월간 달력",
+      "en": "Monthly view",
+      "zh-Hant": "月曆"
+    },
+    "hub.calendar.mod.info": {
+      "ko": "시간대·출처",
+      "en": "Timezones & sources",
+      "zh-Hant": "時區與來源"
     },
     "hub.tool.lol-aug.tag": {
       "ko": "LoL · 증바람",
@@ -2289,9 +2369,9 @@
       "zh-Hant": "寶可夢 · 排行"
     },
     "hub.tool.pkm-rank.title": {
-      "ko": "싱글 TOP 5 · 트레이너",
-      "en": "Singles TOP 5 & trainers",
-      "zh-Hant": "單打 TOP 5 與訓練家"
+      "ko": "싱글 TOP 10 · 트레이너",
+      "en": "Singles TOP 10 & trainers",
+      "zh-Hant": "單打 TOP 10 與訓練家"
     },
     "hub.tool.pkm-rank.desc": {
       "ko": "랭킹 · 트레이너 점수 · 활성 선물 마감.",
@@ -2482,6 +2562,181 @@
       "ko": "내용",
       "en": "Value",
       "zh-Hant": "內容"
+    },
+    "state.label.game": {
+      "ko": "게임 상태",
+      "en": "Game status",
+      "zh-Hant": "遊戲狀態"
+    },
+    "state.label.data": {
+      "ko": "데이터 상태",
+      "en": "Data status",
+      "zh-Hant": "資料狀態"
+    },
+    "state.game.live": {
+      "ko": "정식 출시",
+      "en": "Released",
+      "zh-Hant": "正式上市"
+    },
+    "state.game.upcoming": {
+      "ko": "출시 예정",
+      "en": "Upcoming",
+      "zh-Hant": "預定上市"
+    },
+    "state.game.prereg": {
+      "ko": "사전예약 중",
+      "en": "Pre-registration open",
+      "zh-Hant": "事前預約中"
+    },
+    "state.data.live": {
+      "ko": "데이터 연동 완료",
+      "en": "Live data linked",
+      "zh-Hant": "資料已連動"
+    },
+    "state.data.preview": {
+      "ko": "사전 정보 제공",
+      "en": "Preview data only",
+      "zh-Hant": "僅提供事前資訊"
+    },
+    "badge.new": {
+      "ko": "NEW",
+      "en": "NEW",
+      "zh-Hant": "NEW"
+    },
+    "badge.updated": {
+      "ko": "UPDATED",
+      "en": "UPDATED",
+      "zh-Hant": "UPDATED"
+    },
+    "search.cat.game": {
+      "ko": "게임",
+      "en": "Game",
+      "zh-Hant": "遊戲"
+    },
+    "search.cat.tool": {
+      "ko": "도구",
+      "en": "Tool",
+      "zh-Hant": "工具"
+    },
+    "search.cat.stats": {
+      "ko": "통계",
+      "en": "Stats",
+      "zh-Hant": "統計"
+    },
+    "search.cat.guide": {
+      "ko": "가이드",
+      "en": "Guide",
+      "zh-Hant": "攻略"
+    },
+    "search.cat.related": {
+      "ko": "관련 게임",
+      "en": "Related game",
+      "zh-Hant": "相關遊戲"
+    },
+    "search.recent": {
+      "ko": "최근 검색어",
+      "en": "Recent searches",
+      "zh-Hant": "最近搜尋"
+    },
+    "search.recent.clear": {
+      "ko": "전체 지우기",
+      "en": "Clear all",
+      "zh-Hant": "全部清除"
+    },
+    "search.popular": {
+      "ko": "인기 검색어",
+      "en": "Popular searches",
+      "zh-Hant": "熱門搜尋"
+    },
+    "search.pop.1": {
+      "ko": "롤 증바람",
+      "en": "LoL mayhem",
+      "zh-Hant": "LoL 大亂鬥"
+    },
+    "search.pop.2": {
+      "ko": "포켓몬 상성",
+      "en": "Pokémon type chart",
+      "zh-Hant": "寶可夢 相性"
+    },
+    "search.pop.3": {
+      "ko": "실버 팰리스",
+      "en": "Silver Palace",
+      "zh-Hant": "白銀之城"
+    },
+    "search.pop.4": {
+      "ko": "원신",
+      "en": "Genshin Impact",
+      "zh-Hant": "原神"
+    },
+    "search.pop.5": {
+      "ko": "무한대",
+      "en": "ANANTA",
+      "zh-Hant": "無限大"
+    },
+    "search.tip": {
+      "ko": "초성·영문·약칭 모두 됩니다 (예: ㄹ, lol, 증바람)",
+      "en": "Initials, English and short names all work (e.g. ㄹ, lol, mayhem)",
+      "zh-Hant": "初聲、英文與簡稱都支援（例：ㄹ、lol、大亂鬥）"
+    },
+    "hub.fav.title": {
+      "ko": "내 즐겨찾기",
+      "en": "My favorites",
+      "zh-Hant": "我的收藏"
+    },
+    "hub.fav.empty": {
+      "ko": "게임 카드의 ★를 누르면 여기에 모입니다.",
+      "en": "Press ★ on a game card to keep it here.",
+      "zh-Hant": "點選遊戲卡片的 ★ 即可收藏在此。"
+    },
+    "hub.fav.hint": {
+      "ko": "{n}개",
+      "en": "{n}",
+      "zh-Hant": "{n}"
+    },
+    "hub.fav.clear": {
+      "ko": "비우기",
+      "en": "Clear",
+      "zh-Hant": "清除"
+    },
+    "hub.recent.title": {
+      "ko": "최근 방문",
+      "en": "Recently visited",
+      "zh-Hant": "最近瀏覽"
+    },
+    "hub.recent.empty": {
+      "ko": "아직 방문한 게임이 없습니다.",
+      "en": "No visited games yet.",
+      "zh-Hant": "尚無瀏覽紀錄"
+    },
+    "hub.recent.clear": {
+      "ko": "기록 지우기",
+      "en": "Clear history",
+      "zh-Hant": "清除紀錄"
+    },
+    "hub.quick.expand": {
+      "ko": "나머지 {n}개 더 보기",
+      "en": "Show {n} more",
+      "zh-Hant": "顯示其餘 {n} 個"
+    },
+    "hub.quick.collapse": {
+      "ko": "접기",
+      "en": "Show less",
+      "zh-Hant": "收合"
+    },
+    "hub.card.fav": {
+      "ko": "즐겨찾기에 추가",
+      "en": "Add to favorites",
+      "zh-Hant": "加入收藏"
+    },
+    "hub.card.fav_on": {
+      "ko": "즐겨찾기에서 빼기",
+      "en": "Remove from favorites",
+      "zh-Hant": "取消收藏"
+    },
+    "hub.card.offline_note": {
+      "ko": "허브는 한국어로 제공됩니다.",
+      "en": "This hub is in Korean.",
+      "zh-Hant": "此專站以韓文提供。"
     }
   }
 }

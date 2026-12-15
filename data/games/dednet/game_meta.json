@@ -3,6 +3,10 @@
   "updated_at": "2026-12-03T08:20:00Z",
   "slug": "dednet",
   "status": "upcoming",
+  "states": {
+    "game": "upcoming",
+    "data": "preview"
+  },
   "titles": {
     "ko": "PUBG: DED.NET",
     "en": "PUBG: DED.NET",

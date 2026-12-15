@@ -3,6 +3,10 @@
   "updated_at": "2026-12-03T08:20:00Z",
   "slug": "palworld-mobile",
   "status": "upcoming",
+  "states": {
+    "game": "upcoming",
+    "data": "preview"
+  },
   "titles": {
     "ko": "팰월드 모바일",
     "en": "Palworld Mobile",

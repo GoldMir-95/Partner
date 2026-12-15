@@ -163,9 +163,15 @@
   .calc-sel .art { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 12px; background: radial-gradient(circle at 50% 40%, rgba(255,255,255,.14), transparent 70%); }
   .calc-sel img { width: 54px; height: 54px; object-fit: contain; }
   .calc-sel strong { display: block; font-size: 15px; }
+  .calc-sel .sub { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 600; color: var(--text-3); }
   .calc-sel .types { display: flex; gap: 4px; margin-top: 4px; }
-  .calc-picks { margin-left: auto; display: flex; gap: 6px; }
+  .calc-sel .art-none { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 12px; border: 1px dashed var(--line-2); background: var(--panel-2); color: var(--text-3); font-size: 18px; font-weight: 800; }
+  .calc-picks { margin-left: auto; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .calc-picks select { padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--panel-2); font-size: 12px; }
+  .calc-restore { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--gold); background: var(--gold-soft); color: var(--gold-2); font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+  .calc-restore::before { content: "↺"; font-size: 12px; }
+  .calc-restore:hover { background: var(--gold); color: #1a1300; }
+  html[data-theme="light"] .calc-restore:hover { color: #fff; }
   .counts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 12px 14px 4px; }
   .counts div { padding: 8px 10px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--panel-2); }
   .counts span { display: block; font-size: 10.5px; font-weight: 700; color: var(--text-3); }
@@ -308,7 +314,7 @@
   .foot-note { margin-top: 5px; max-width: 620px; font-size: 11.5px; color: var(--text-3); line-height: 1.65; }
   .foot-links { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--text-2); }
 </style>
-<link rel="stylesheet" href="/assets/css/nexa-chrome.css?v=544697a562">
+<link rel="stylesheet" href="/assets/css/nexa-chrome.css?v=32aee2cb4d">
 </head>
 <body>
 
@@ -321,7 +327,7 @@
       <span class="nx-brand-sep" aria-hidden="true">/</span>
       <span class="nx-brand-title">포켓몬 챔피언스</span>
     </a>
-    <nav class="nx-games" id="nx-games" aria-label="주 메뉴"><a class="nx-games-home" href="/ko/">게임 목록</a><div class="nx-mega" data-nx-mega><button class="nx-mega-btn is-current" type="button" data-nx-mega-btn aria-expanded="false" aria-controls="nx-mega-panel"><span>전체 게임</span><span class="nx-mega-count" aria-hidden="true">14</span><span class="nx-mega-caret" aria-hidden="true">▾</span></button><div class="nx-mega-panel" id="nx-mega-panel" data-nx-mega-panel hidden><div class="nx-mega-grid"><details class="nx-mega-col" open><summary class="nx-mega-head"><span>전략 · 배틀</span><small>MOBA · 오토배틀러 · 대전</small></summary><ul class="nx-mega-list"><li><a href="/lol/">LoL · 증바람</a></li><li><a href="/pokemon/" aria-current="page">포켓몬 챔피언스</a></li><li><a href="/tft/">롤토체스</a></li><li><a class="nx-mega-all" href="/ko/?genre=battle#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>오픈월드 · RPG</span><small>서브컬처 · 오픈월드 액션 RPG</small></summary><ul class="nx-mega-list"><li><a href="/silver-palace/">실버 팰리스</a></li><li><a href="/ko/ananta/">무한대(ANANTA)</a></li><li><a href="/ko/palworld-mobile/">팰월드 모바일</a></li><li><a href="/wuwa/">명조</a></li><li><a href="/genshin/">원신</a></li><li><a href="/starrail/">붕괴: 스타레일</a></li><li><a class="nx-mega-all" href="/ko/?genre=rpg#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>슈터 · 액션</span><small>오픈월드 슈터 · 추출 슈터</small></summary><ul class="nx-mega-list"><li><a href="/ko/gta-6/">GTA 6</a></li><li><a href="/arc-raiders/">아크 레이더스</a></li><li><a class="nx-mega-all" href="/ko/?genre=shooter#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>MMORPG · 로그라이크</span><small>MMORPG · 로그라이크 덱빌딩</small></summary><ul class="nx-mega-list"><li><a href="/ko/dednet/">PUBG: DED.NET</a></li><li><a href="/maplestory/">메이플스토리</a></li><li><a href="/sts2/">슬레이 더 스파이어 2</a></li><li><a class="nx-mega-all" href="/ko/?genre=roguelike#games">전체 보기 →</a></li></ul></details></div><p class="nx-mega-foot"><a href="/ko/#games">장르별 전체 목록 →</a></p></div></div><a class="nx-quick" href="/silver-palace/">실버 팰리스</a><a class="nx-quick" href="/lol/">LoL</a><a class="nx-quick" href="/ko/ananta/">무한대</a><span class="nx-games-sep" aria-hidden="true"></span><a href="/ko/guides/">가이드</a><a href="/ko/about/">소개</a></nav>
+    <nav class="nx-games" id="nx-games" aria-label="주 메뉴"><a class="nx-games-home" href="/ko/">게임 목록</a><div class="nx-mega" data-nx-mega><button class="nx-mega-btn is-current" type="button" data-nx-mega-btn aria-expanded="false" aria-controls="nx-mega-panel"><span>전체 게임</span><span class="nx-mega-count" aria-hidden="true">16</span><span class="nx-mega-caret" aria-hidden="true">▾</span></button><div class="nx-mega-panel" id="nx-mega-panel" data-nx-mega-panel hidden><div class="nx-mega-grid"><details class="nx-mega-col" open><summary class="nx-mega-head"><span>전략 · 배틀</span><small>MOBA · 오토배틀러 · 대전</small></summary><ul class="nx-mega-list"><li><a href="/lol/">LoL · 증바람</a></li><li><a href="/pokemon/" aria-current="page">포켓몬 챔피언스</a></li><li><a href="/tft/">롤토체스</a></li><li><a class="nx-mega-all" href="/ko/?genre=battle#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>오픈월드 · RPG</span><small>서브컬처 · 오픈월드 액션 RPG</small></summary><ul class="nx-mega-list"><li><a href="/silver-palace/">실버 팰리스</a></li><li><a href="/ko/ananta/">무한대(ANANTA)</a></li><li><a href="/ko/palworld-mobile/">팰월드 모바일</a></li><li><a href="/wuwa/">명조</a></li><li><a href="/genshin/">원신</a></li><li><a href="/starrail/">붕괴: 스타레일</a></li><li><a class="nx-mega-all" href="/ko/?genre=rpg#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>슈터 · 액션</span><small>오픈월드 슈터 · 추출 슈터</small></summary><ul class="nx-mega-list"><li><a href="/ko/gta-6/">GTA 6</a></li><li><a href="/arc-raiders/">아크 레이더스</a></li><li><a class="nx-mega-all" href="/ko/?genre=shooter#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>MMORPG · 로그라이크</span><small>MMORPG · 로그라이크 덱빌딩</small></summary><ul class="nx-mega-list"><li><a href="/ko/dednet/">PUBG: DED.NET</a></li><li><a href="/maplestory/">메이플스토리</a></li><li><a href="/sts2/">슬레이 더 스파이어 2</a></li><li><a class="nx-mega-all" href="/ko/?genre=roguelike#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>도구 · 유틸리티</span><small>리딤 코드 · 게임 일정</small></summary><ul class="nx-mega-list"><li><a href="/codes/">리딤 코드</a></li><li><a href="/calendar/">게임 캘린더</a></li><li><a class="nx-mega-all" href="/ko/?genre=tools#games">전체 보기 →</a></li></ul></details></div><p class="nx-mega-foot"><a href="/ko/#games">장르별 전체 목록 →</a></p></div></div><a class="nx-quick" href="/silver-palace/">실버 팰리스</a><a class="nx-quick" href="/lol/">LoL</a><a class="nx-quick" href="/ko/ananta/">무한대</a><span class="nx-games-sep" aria-hidden="true"></span><a href="/ko/guides/">가이드</a><a href="/ko/about/">소개</a></nav>
     <div class="nx-utils">
       <span class="nx-chip nx-chip--data">시즌 M-9 · 레귤 M-D</span>
       <button type="button" class="nx-icon-btn nx-nav-toggle" data-nx-nav-toggle
@@ -395,10 +401,11 @@
       <div class="card">
         <div class="calc-head">
           <div class="calc-sel">
-            <span class="art" id="calc-art-wrap"><img id="calc-art" alt="" width="54" height="54"></span>
-            <div><strong id="calc-name">—</strong><div class="types" id="calc-types"></div></div>
+            <span class="art" id="calc-art-wrap"><img id="calc-art" alt="" width="54" height="54"><span class="art-none" id="calc-art-none" hidden aria-hidden="true">＋</span></span>
+            <div><strong id="calc-name" aria-live="polite">—</strong><small class="sub" id="calc-sub"></small><div class="types" id="calc-types"></div></div>
           </div>
           <div class="calc-picks">
+            <button type="button" class="calc-restore" id="calc-restore" onclick="restoreMon()" hidden>기본 타입으로 복원</button>
             <select id="t1" onchange="setType(1,this.value)" aria-label="첫 번째 타입"></select>
             <select id="t2" onchange="setType(2,this.value)" aria-label="두 번째 타입"></select>
           </div>
@@ -659,7 +666,7 @@ const TYPES = D.types.map(t => t.ko);
 const COLOR = Object.fromEntries(D.types.map(t => [t.ko, t.color]));
 const STAT_LABEL = ['HP','공격','방어','특공','특방','스피드'];
 const MON = Object.fromEntries(D.mons.map(m => [m.k, m]));
-const state = { tab: 'rank', mode: 'single', sel: 'primarina', t1: '물', t2: '페어리' };
+const state = { tab: 'rank', mode: 'single', sel: 'primarina', t1: '물', t2: '페어리', custom: false };
 
 const ART = id => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
 const ICO = id => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
@@ -768,16 +775,60 @@ function multiplier(t1, t2) {
   });
   return out;
 }
+/* 타입만 직접 고른 상태의 제목: `불꽃 · 페어리 방어 상성` (단일 타입이면 `불꽃 방어 상성`) */
+function calcTitle(t1, t2) {
+  const a = (t1 && t1 !== '없음') ? t1 : '';
+  const b = (t2 && t2 !== '없음' && t2 !== a) ? t2 : '';
+  const name = b ? a + ' · ' + b : a;
+  return name ? name + ' 방어 상성' : '방어 상성';
+}
+/* 지금 타입 조합이 선택한 포켓몬의 원래 타입과 다르면 커스텀 타입 모드로 봅니다. */
+function syncCustomFlag() {
+  const m = MON[state.sel];
+  if (!m) { state.custom = true; return; }
+  state.custom = !(state.t1 === m.t[0] && (state.t2 || '없음') === (m.t[1] || '없음'));
+}
 function renderCalc() {
+  const hasMon = !state.custom && !!MON[state.sel];
   const mon = MON[state.sel] || MON[D.singles[0]];
   const artEl = document.getElementById('calc-art');
-  artEl.src = ART(mon.id);
-  artEl.setAttribute('data-ico', ICO(mon.id));
-  artEl.setAttribute('data-ph', placeholder(mon));
-  artEl.setAttribute('data-step', '0');
-  artEl.onerror = function () { onImgError(this); };
-  artEl.alt = mon.ko;
-  document.getElementById('calc-name').textContent = mon.ko + ' 방어 상성';
+  const artNone = document.getElementById('calc-art-none');
+  const nameEl = document.getElementById('calc-name');
+  const subEl = document.getElementById('calc-sub');
+  const restoreEl = document.getElementById('calc-restore');
+  if (hasMon) {
+    artEl.hidden = false;
+    if (artNone) artNone.hidden = true;
+    artEl.src = ART(mon.id);
+    artEl.setAttribute('data-ico', ICO(mon.id));
+    artEl.setAttribute('data-ph', placeholder(mon));
+    artEl.setAttribute('data-step', '0');
+    artEl.onerror = function () { onImgError(this); };
+    artEl.alt = mon.ko;
+    nameEl.textContent = mon.ko + ' 방어 상성';
+    if (subEl) subEl.textContent = mon.en || '';
+  } else {
+    /* 타입을 직접 바꾼 경우: 포켓몬 이름·이미지를 즉시 비우고 타입 배지만 남깁니다. */
+    if (artEl.getAttribute('src')) artEl.removeAttribute('src');
+    artEl.onerror = null;
+    artEl.alt = '';
+    artEl.hidden = true;
+    if (artNone) artNone.hidden = false;
+    nameEl.textContent = calcTitle(state.t1, state.t2);
+    if (subEl) subEl.textContent = '직접 설정한 타입 · 포켓몬 미지정';
+  }
+  if (restoreEl) {
+    const canRestore = !!state.custom && !!MON[state.sel];
+    restoreEl.hidden = !canRestore;
+    if (canRestore) {
+      const label = MON[state.sel].ko + ' 원래 타입으로 복원';
+      restoreEl.textContent = label;
+      restoreEl.setAttribute('aria-label', label);
+    } else {
+      restoreEl.textContent = '기본 타입으로 복원';
+      restoreEl.setAttribute('aria-label', '기본 타입으로 복원');
+    }
+  }
   document.getElementById('calc-types').innerHTML = [state.t1, state.t2].filter(t => t !== '없음').map(typeChip).join('');
 
   const t1 = document.getElementById('t1'), t2 = document.getElementById('t2');
@@ -807,13 +858,24 @@ function renderCalc() {
     : '<span class="hint">약점이 없습니다.</span>';
 
   document.querySelectorAll('#picker .pick').forEach(el => {
-    el.setAttribute('aria-pressed', String(el.getAttribute('data-k') === mon.k));
+    el.setAttribute('aria-pressed', String(hasMon && el.getAttribute('data-k') === mon.k));
   });
 }
 function setType(slot, value) {
   if (slot === 1) { state.t1 = value; if (state.t2 === state.t1) state.t2 = '없음'; }
   else state.t2 = value === state.t1 ? '없음' : value;
+  syncCustomFlag();
   renderCalc();
+}
+/* `누리레느 원래 타입으로 복원` — 직전 포켓몬의 타입·이름·이미지로 되돌립니다. */
+function restoreMon() {
+  const m = MON[state.sel];
+  if (!m) return;
+  state.custom = false;
+  state.t1 = m.t[0]; state.t2 = m.t[1] || '없음';
+  renderCalc();
+  const t1 = document.getElementById('t1');
+  if (t1 && t1.focus) { try { t1.focus(); } catch (e) {} }
 }
 
 /* ---------- quick weakness strip ---------- */
@@ -857,7 +919,7 @@ function renderDetail() {
 function selectMon(key) {
   const m = MON[key];
   if (!m) return;
-  state.sel = key; state.t1 = m.t[0]; state.t2 = m.t[1] || '없음';
+  state.sel = key; state.t1 = m.t[0]; state.t2 = m.t[1] || '없음'; state.custom = false;
   renderRank(); renderDetail(); renderCalc(); renderQuick();
 }
 function openCalc(key) { selectMon(key); setTab('type'); }
@@ -1012,7 +1074,7 @@ function toggleTheme() {
   const first = MON[D.singles[0]];
   state.sel = first.k; state.t1 = first.t[0]; state.t2 = first.t[1] || '없음';
   renderArena(); renderRank(); renderComm(); renderRisers();
-  renderCalc(); renderPicker(); renderDetail(); renderQuick();
+  renderPicker(); renderCalc(); renderDetail(); renderQuick();
   renderTables(); renderLandscape(); renderRating();
   renderTeams(); renderSources();
   const hash = location.hash.replace('#', '');
@@ -1034,6 +1096,6 @@ function toggleTheme() {
   });
 })();
 </script>
-<script src="/assets/js/chrome.js?v=544697a562" defer></script>
+<script src="/assets/js/chrome.js?v=32aee2cb4d" defer></script>
 </body>
 </html>

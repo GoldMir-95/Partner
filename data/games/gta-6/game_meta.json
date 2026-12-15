@@ -3,6 +3,10 @@
   "updated_at": "2026-12-15T00:00:00Z",
   "slug": "gta-6",
   "status": "active",
+  "states": {
+    "game": "live",
+    "data": "preview"
+  },
   "titles": {
     "ko": "GTA 6",
     "en": "Grand Theft Auto VI",

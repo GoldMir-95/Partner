@@ -41,6 +41,13 @@
         { "slug": "maplestory" },
         { "slug": "sts2" }
       ]
+    },
+    {
+      "id": "tools",
+      "games": [
+        { "slug": "codes" },
+        { "slug": "calendar" }
+      ]
     }
   ],
   "soon": {}

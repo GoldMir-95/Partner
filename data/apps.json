@@ -1,0 +1,1003 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-15",
+  "notice": "site/extra/ 독립 허브(EXTRA_APPS)의 검색·표시 메타. 이름(name)·검색 별칭(aliases)·하위 도구(tools)·게임/데이터 상태(states)·대표 이미지(image)를 여기서 관리합니다. 여기 없는 앱은 build.py 가 EXTRA_APPS 값으로 최소 정보만 만들어 냅니다(새 앱을 급히 붙일 때 빌드가 멈추지 않도록).",
+  "apps": {
+    "lol": {
+      "name": {
+        "ko": "리그 오브 레전드",
+        "en": "League of Legends",
+        "zh-Hant": "英雄聯盟"
+      },
+      "image": "img/games/lol.webp",
+      "states": {
+        "game": "live",
+        "data": "live"
+      },
+      "since": "2026-01-01",
+      "updated": "2026-12-15",
+      "aliases": [
+        "롤",
+        "lol",
+        "league of legends",
+        "리그오브레전드",
+        "리그 오브 레전드",
+        "증바람",
+        "아수라장",
+        "칼바람",
+        "무작위 총력전",
+        "aram",
+        "mayhem",
+        "라이엇",
+        "riot"
+      ],
+      "tools": [
+        {
+          "label": {
+            "ko": "증바람 3택 비교기",
+            "en": "Mayhem augment picker",
+            "zh-Hant": "大亂鬥強化三選一"
+          },
+          "href": "#tab-mayhem",
+          "cat": "tool",
+          "aliases": [
+            "증바람",
+            "증강 3택",
+            "3택",
+            "증바람 비교기",
+            "mayhem",
+            "아수라장",
+            "무작위 총력전",
+            "aram"
+          ]
+        },
+        {
+          "label": {
+            "ko": "증강 도감 83종",
+            "en": "Augment codex (83)",
+            "zh-Hant": "強化圖鑑 83 種"
+          },
+          "href": "#tab-augments",
+          "cat": "stats",
+          "aliases": [
+            "증강",
+            "증강 도감",
+            "증강체",
+            "augment",
+            "83종"
+          ]
+        },
+        {
+          "label": {
+            "ko": "탑 티어표 TOP 10",
+            "en": "Top lane tiers TOP 10",
+            "zh-Hant": "上路梯度 TOP 10"
+          },
+          "href": "#tab-solo",
+          "cat": "stats",
+          "aliases": [
+            "티어표",
+            "솔로랭크",
+            "탑",
+            "top",
+            "tier",
+            "챔피언 티어",
+            "랭크"
+          ]
+        }
+      ]
+    },
+    "pokemon": {
+      "name": {
+        "ko": "포켓몬 챔피언스",
+        "en": "Pokémon Champions",
+        "zh-Hant": "寶可夢冠軍"
+      },
+      "image": "img/games/pokemon.webp",
+      "states": {
+        "game": "live",
+        "data": "live"
+      },
+      "since": "2026-01-01",
+      "updated": "2026-12-15",
+      "aliases": [
+        "포켓몬",
+        "포켓몬 챔피언스",
+        "포챔스",
+        "포챔",
+        "pokemon",
+        "pokémon",
+        "champions",
+        "포켓몬스터"
+      ],
+      "tools": [
+        {
+          "label": {
+            "ko": "싱글 랭킹 TOP 10",
+            "en": "Singles ranking TOP 10",
+            "zh-Hant": "單打排行 TOP 10"
+          },
+          "href": "#tab-rank",
+          "cat": "stats",
+          "aliases": [
+            "랭킹",
+            "순위",
+            "사용률",
+            "rank",
+            "top 10",
+            "랭크배틀"
+          ]
+        },
+        {
+          "label": {
+            "ko": "18타입 상성 계산기",
+            "en": "18-type defence calculator",
+            "zh-Hant": "18 屬性相性計算器"
+          },
+          "href": "#tab-type",
+          "cat": "tool",
+          "aliases": [
+            "상성",
+            "타입",
+            "타입 상성",
+            "약점",
+            "type",
+            "상성표",
+            "계산기"
+          ]
+        },
+        {
+          "label": {
+            "ko": "사용률 표",
+            "en": "Usage tables",
+            "zh-Hant": "使用率表"
+          },
+          "href": "#tab-stat",
+          "cat": "stats",
+          "aliases": [
+            "사용률 표",
+            "도구",
+            "기술",
+            "usage",
+            "stat"
+          ]
+        },
+        {
+          "label": {
+            "ko": "배틀팀 4팀",
+            "en": "Battle teams (4)",
+            "zh-Hant": "對戰隊伍 4 組"
+          },
+          "href": "#tab-team",
+          "cat": "tool",
+          "aliases": [
+            "배틀팀",
+            "팀",
+            "파티",
+            "team",
+            "파티 빌더"
+          ]
+        }
+      ]
+    },
+    "tft": {
+      "name": {
+        "ko": "전략적 팀 전투",
+        "en": "Teamfight Tactics",
+        "zh-Hant": "聯盟戰棋"
+      },
+      "image": "img/games/tft.webp",
+      "states": {
+        "game": "live",
+        "data": "live"
+      },
+      "since": "2026-01-01",
+      "updated": "2026-12-02",
+      "aliases": [
+        "롤토체스",
+        "롤체",
+        "tft",
+        "teamfight tactics",
+        "전략적 팀 전투",
+        "팀파이트택틱스",
+        "오토배틀러"
+      ],
+      "tools": [
+        {
+          "label": {
+            "ko": "메타 덱 9종 티어표",
+            "en": "9 meta deck tiers",
+            "zh-Hant": "版本陣容梯度 9 套"
+          },
+          "href": "#tab-decks",
+          "cat": "stats",
+          "aliases": [
+            "덱",
+            "메타",
+            "덱 티어표",
+            "deck",
+            "meta",
+            "티어표"
+          ]
+        },
+        {
+          "label": {
+            "ko": "아이템 조합 36종 계산기",
+            "en": "36-item combine calculator",
+            "zh-Hant": "裝備合成計算器 36 件"
+          },
+          "href": "#tab-items",
+          "cat": "tool",
+          "aliases": [
+            "아이템",
+            "조합",
+            "템",
+            "item",
+            "계산기",
+            "조합표"
+          ]
+        },
+        {
+          "label": {
+            "ko": "증강 티어 · 팁",
+            "en": "Augment tiers & tips",
+            "zh-Hant": "強化梯度與技巧"
+          },
+          "href": "#tab-aug",
+          "cat": "stats",
+          "aliases": [
+            "증강",
+            "증강 티어",
+            "augment",
+            "팁"
+          ]
+        }
+      ]
+    },
+    "silver-palace": {
+      "name": {
+        "ko": "실버 팰리스",
+        "en": "Silver Palace",
+        "zh-Hant": "白銀之城"
+      },
+      "image": "img/games/silver-palace.webp",
+      "states": {
+        "game": "live",
+        "data": "live"
+      },
+      "since": "2026-12-14",
+      "aliases": [
+        "실버 팰리스",
+        "실팰",
+        "silver palace",
+        "silverpalace",
+        "실버팰리스",
+        "추리 게임"
+      ],
+      "tools": [
+        {
+          "label": {
+            "ko": "캐릭터 도감 20명",
+            "en": "20-character codex",
+            "zh-Hant": "角色圖鑑 20 名"
+          },
+          "href": "#tab-roster",
+          "cat": "tool",
+          "aliases": [
+            "캐릭터",
+            "도감",
+            "로스터",
+            "roster",
+            "캐릭터 도감"
+          ]
+        },
+        {
+          "label": {
+            "ko": "임무 검색 (초성·52건)",
+            "en": "Quest search (initials, 52)",
+            "zh-Hant": "任務搜尋（初聲·52 筆）"
+          },
+          "href": "#tab-search",
+          "cat": "tool",
+          "aliases": [
+            "임무",
+            "퀘스트",
+            "임무 검색",
+            "공략 검색",
+            "quest",
+            "막힘",
+            "초성"
+          ]
+        },
+        {
+          "label": {
+            "ko": "속성·상성 (보스 12)",
+            "en": "Elements & matchups (12 bosses)",
+            "zh-Hant": "屬性相性（首領 12）"
+          },
+          "href": "#tab-combat",
+          "cat": "stats",
+          "aliases": [
+            "속성",
+            "상성",
+            "보스",
+            "combat",
+            "파티 빌더"
+          ]
+        },
+        {
+          "label": {
+            "ko": "활력·천장 계산",
+            "en": "Stamina & pity",
+            "zh-Hant": "活力與保底"
+          },
+          "href": "#tab-routine",
+          "cat": "tool",
+          "aliases": [
+            "활력",
+            "천장",
+            "스태미나",
+            "stamina",
+            "pity",
+            "계산기"
+          ]
+        },
+        {
+          "label": {
+            "ko": "4자리 자물쇠·시계 반전",
+            "en": "Four-digit lock & clock mirror",
+            "zh-Hant": "四位鎖與時鐘鏡像"
+          },
+          "href": "#tab-cipher",
+          "cat": "tool",
+          "aliases": [
+            "자물쇠",
+            "암호",
+            "추리",
+            "시계",
+            "cipher",
+            "lock"
+          ]
+        },
+        {
+          "label": {
+            "ko": "1.0 루틴 (게이트 8)",
+            "en": "1.0 routine (8 gates)",
+            "zh-Hant": "1.0 例行（8 關卡）"
+          },
+          "href": "#tab-board",
+          "cat": "tool",
+          "aliases": [
+            "루틴",
+            "게이트",
+            "일일",
+            "숙제",
+            "routine"
+          ]
+        },
+        {
+          "label": {
+            "ko": "실버 팰리스 가이드",
+            "en": "Silver Palace guides",
+            "zh-Hant": "白銀之城攻略"
+          },
+          "href": "#tab-guides",
+          "cat": "guide",
+          "aliases": [
+            "가이드",
+            "공략",
+            "guide",
+            "초보"
+          ]
+        }
+      ]
+    },
+    "arc-raiders": {
+      "name": {
+        "ko": "아크 레이더스",
+        "en": "ARC Raiders",
+        "zh-Hant": "ARC Raiders"
+      },
+      "image": "img/games/arc-raiders.webp",
+      "states": {
+        "game": "live",
+        "data": "live"
+      },
+      "since": "2026-01-01",
+      "updated": "2026-12-08",
+      "aliases": [
+        "아크 레이더스",
+        "아크",
+        "arc raiders",
+        "arc",
+        "아크레이더스",
+        "추출 슈터"
+      ],
+      "tools": [
+        {
+          "label": {
+            "ko": "무기·장비 26종 티어",
+            "en": "26-weapon & gear tiers",
+            "zh-Hant": "26 把武器與裝備梯度"
+          },
+          "href": "#tab-weapons",
+          "cat": "stats",
+          "aliases": [
+            "무기",
+            "장비",
+            "티어표",
+            "weapon",
+            "tier",
+            "총"
+          ]
+        },
+        {
+          "label": {
+            "ko": "출격 로드아웃 플래너",
+            "en": "Raid loadout planner",
+            "zh-Hant": "出擊配裝規劃"
+          },
+          "href": "#tab-planner",
+          "cat": "tool",
+          "aliases": [
+            "로드아웃",
+            "플래너",
+            "출격",
+            "loadout",
+            "인벤토리",
+            "무게"
+          ]
+        },
+        {
+          "label": {
+            "ko": "맵 7종 · ARC 26종",
+            "en": "7 maps · 26 ARC types",
+            "zh-Hant": "7 張地圖 · 26 種 ARC"
+          },
+          "href": "#tab-maps",
+          "cat": "tool",
+          "aliases": [
+            "맵",
+            "지도",
+            "arc",
+            "약점",
+            "map"
+          ]
+        }
+      ]
+    },
+    "wuwa": {
+      "name": {
+        "ko": "명조",
+        "en": "Wuthering Waves",
+        "zh-Hant": "鳴潮"
+      },
+      "image": "img/games/wuwa.webp",
+      "states": {
+        "game": "live",
+        "data": "live"
+      },
+      "since": "2026-01-01",
+      "aliases": [
+        "명조",
+        "워더링 웨이브",
+        "wuwa",
+        "wuthering waves",
+        "명조 워더링 웨이브",
+        "공명자"
+      ],
+      "tools": [
+        {
+          "label": {
+            "ko": "공명자 도감 61명",
+            "en": "61-resonator codex",
+            "zh-Hant": "共鳴者圖鑑 61 名"
+          },
+          "href": "#tab-roster",
+          "cat": "tool",
+          "aliases": [
+            "공명자",
+            "도감",
+            "캐릭터",
+            "resonator",
+            "티어"
+          ]
+        },
+        {
+          "label": {
+            "ko": "역경의 탑 빌더",
+            "en": "Tower team builder",
+            "zh-Hant": "逆境之塔配置"
+          },
+          "href": "#tab-tower",
+          "cat": "tool",
+          "aliases": [
+            "역경의 탑",
+            "탑",
+            "tower",
+            "파티 빌더"
+          ]
+        },
+        {
+          "label": {
+            "ko": "파밍 루틴",
+            "en": "Farming routine",
+            "zh-Hant": "刷取例行事項"
+          },
+          "href": "#tab-routine",
+          "cat": "tool",
+          "aliases": [
+            "루틴",
+            "파밍",
+            "일일",
+            "주간",
+            "routine"
+          ]
+        },
+        {
+          "label": {
+            "ko": "리딤 코드",
+            "en": "Redeem codes",
+            "zh-Hant": "兌換碼"
+          },
+          "href": "#tab-codes",
+          "cat": "guide",
+          "aliases": [
+            "쿠폰",
+            "코드",
+            "리딤",
+            "redeem",
+            "codes"
+          ]
+        }
+      ]
+    },
+    "genshin": {
+      "name": {
+        "ko": "원신",
+        "en": "Genshin Impact",
+        "zh-Hant": "原神"
+      },
+      "image": "img/games/genshin.webp",
+      "states": {
+        "game": "live",
+        "data": "live"
+      },
+      "since": "2026-01-01",
+      "aliases": [
+        "원신",
+        "genshin",
+        "genshin impact",
+        "겐신",
+        "원소 반응"
+      ],
+      "tools": [
+        {
+          "label": {
+            "ko": "캐릭터 도감 50명",
+            "en": "50-character codex",
+            "zh-Hant": "角色圖鑑 50 名"
+          },
+          "href": "#tab-roster",
+          "cat": "tool",
+          "aliases": [
+            "캐릭터",
+            "도감",
+            "roster",
+            "티어"
+          ]
+        },
+        {
+          "label": {
+            "ko": "원소 반응 배율",
+            "en": "Elemental reaction multipliers",
+            "zh-Hant": "元素反應倍率"
+          },
+          "href": "#tab-reactions",
+          "cat": "stats",
+          "aliases": [
+            "원소",
+            "반응",
+            "배율",
+            "reaction",
+            "파티 빌더",
+            "공명"
+          ]
+        },
+        {
+          "label": {
+            "ko": "리딤 코드",
+            "en": "Redeem codes",
+            "zh-Hant": "兌換碼"
+          },
+          "href": "#tab-codes",
+          "cat": "guide",
+          "aliases": [
+            "쿠폰",
+            "코드",
+            "리딤",
+            "redeem",
+            "codes"
+          ]
+        }
+      ]
+    },
+    "starrail": {
+      "name": {
+        "ko": "붕괴: 스타레일",
+        "en": "Honkai: Star Rail",
+        "zh-Hant": "崩壞：星穹鐵道"
+      },
+      "image": "img/games/starrail.webp",
+      "states": {
+        "game": "live",
+        "data": "live"
+      },
+      "since": "2026-01-01",
+      "aliases": [
+        "붕괴 스타레일",
+        "붕스",
+        "스타레일",
+        "starrail",
+        "honkai star rail",
+        "hsr",
+        "붕괴"
+      ],
+      "tools": [
+        {
+          "label": {
+            "ko": "캐릭터 도감 69명",
+            "en": "69-character codex",
+            "zh-Hant": "角色圖鑑 69 名"
+          },
+          "href": "#tab-roster",
+          "cat": "tool",
+          "aliases": [
+            "캐릭터",
+            "도감",
+            "roster",
+            "티어"
+          ]
+        },
+        {
+          "label": {
+            "ko": "혼돈·허구·종말 빌더",
+            "en": "Chaos · Fiction · Shadow builder",
+            "zh-Hant": "混沌·虛構·末日配置"
+          },
+          "href": "#tab-endgame",
+          "cat": "tool",
+          "aliases": [
+            "혼돈",
+            "허구",
+            "종말",
+            "엔드게임",
+            "endgame",
+            "파티 빌더"
+          ]
+        },
+        {
+          "label": {
+            "ko": "리딤 코드",
+            "en": "Redeem codes",
+            "zh-Hant": "兌換碼"
+          },
+          "href": "#tab-codes",
+          "cat": "guide",
+          "aliases": [
+            "쿠폰",
+            "코드",
+            "리딤",
+            "redeem",
+            "codes"
+          ]
+        }
+      ]
+    },
+    "maplestory": {
+      "name": {
+        "ko": "메이플스토리",
+        "en": "MapleStory",
+        "zh-Hant": "新楓之谷"
+      },
+      "image": "img/games/maplestory.webp",
+      "states": {
+        "game": "live",
+        "data": "live"
+      },
+      "since": "2026-01-01",
+      "aliases": [
+        "메이플",
+        "메이플스토리",
+        "maplestory",
+        "메이플 스토리",
+        "코강",
+        "스타포스"
+      ],
+      "tools": [
+        {
+          "label": {
+            "ko": "직업 15개 코강",
+            "en": "15-job node builds",
+            "zh-Hant": "15 個職業核心"
+          },
+          "href": "#tab-jobs",
+          "cat": "guide",
+          "aliases": [
+            "직업",
+            "코강",
+            "HEXA",
+            "헥사",
+            "job",
+            "육차"
+          ]
+        },
+        {
+          "label": {
+            "ko": "주간 보스 결정석 계산기",
+            "en": "Weekly boss crystal calculator",
+            "zh-Hant": "週間 Boss 結晶石計算機"
+          },
+          "href": "#tab-boss",
+          "cat": "tool",
+          "aliases": [
+            "보스",
+            "결정석",
+            "주간 보스",
+            "boss",
+            "수익",
+            "계산기"
+          ]
+        },
+        {
+          "label": {
+            "ko": "스타포스 기대비용 계산기",
+            "en": "Star Force cost calculator",
+            "zh-Hant": "星力期望費用計算機"
+          },
+          "href": "#tab-starforce",
+          "cat": "tool",
+          "aliases": [
+            "스타포스",
+            "기대비용",
+            "강화",
+            "star force",
+            "meso",
+            "메소"
+          ]
+        }
+      ]
+    },
+    "sts2": {
+      "name": {
+        "ko": "슬레이 더 스파이어 2",
+        "en": "Slay the Spire 2",
+        "zh-Hant": "殺戮尖塔 2"
+      },
+      "image": "img/games/sts2.webp",
+      "states": {
+        "game": "live",
+        "data": "live"
+      },
+      "since": "2026-01-01",
+      "updated": "2026-12-11",
+      "aliases": [
+        "슬레이 더 스파이어 2",
+        "슬더스",
+        "슬더스2",
+        "슬레이 더 스파이어",
+        "sts2",
+        "slay the spire 2",
+        "스파이어"
+      ],
+      "tools": [
+        {
+          "label": {
+            "ko": "카드·유물 티어표 (6명)",
+            "en": "Card & relic tiers (6)",
+            "zh-Hant": "卡牌與遺物梯度（6 名）"
+          },
+          "href": "#tab-cards",
+          "cat": "stats",
+          "aliases": [
+            "카드",
+            "유물",
+            "티어표",
+            "card",
+            "relic",
+            "tier"
+          ]
+        },
+        {
+          "label": {
+            "ko": "덱 빌더 (아키타입)",
+            "en": "Deck builder (archetypes)",
+            "zh-Hant": "牌組構築（流派）"
+          },
+          "href": "#tab-builds",
+          "cat": "tool",
+          "aliases": [
+            "덱",
+            "덱 빌더",
+            "아키타입",
+            "deck",
+            "build"
+          ]
+        },
+        {
+          "label": {
+            "ko": "패치 타임라인",
+            "en": "Patch timeline",
+            "zh-Hant": "版本時間軸"
+          },
+          "href": "#tab-patch",
+          "cat": "guide",
+          "aliases": [
+            "패치",
+            "업데이트",
+            "타임라인",
+            "patch",
+            "0.115"
+          ]
+        }
+      ]
+    },
+    "codes": {
+      "name": {
+        "ko": "리딤 코드 센터",
+        "en": "Redeem Code Center",
+        "zh-Hant": "兌換碼中心"
+      },
+      "image": "img/games/codes.webp",
+      "states": {
+        "game": "live",
+        "data": "live"
+      },
+      "since": "2026-12-15",
+      "updated": "2026-12-15",
+      "aliases": [
+        "리딤 코드",
+        "리딤코드",
+        "쿠폰",
+        "쿠폰 코드",
+        "redeem codes",
+        "redeem code",
+        "리딤",
+        "기프트 코드",
+        "gift code",
+        "코드 만료",
+        "쿠폰 만료",
+        "gacha codes"
+      ],
+      "tools": [
+        {
+          "label": {
+            "ko": "활성 리딤 코드 35개",
+            "en": "35 live redeem codes",
+            "zh-Hant": "35 組有效兌換碼"
+          },
+          "href": "#tab-active",
+          "cat": "tool",
+          "aliases": [
+            "리딤 코드",
+            "활성 코드",
+            "쿠폰",
+            "redeem code",
+            "coupon",
+            "코드 복사"
+          ]
+        },
+        {
+          "label": {
+            "ko": "만료된 코드 기록",
+            "en": "Expired code archive",
+            "zh-Hant": "過期兌換碼紀錄"
+          },
+          "href": "#tab-expired",
+          "cat": "guide",
+          "aliases": [
+            "만료 코드",
+            "지난 코드",
+            "expired",
+            "만료"
+          ]
+        },
+        {
+          "label": {
+            "ko": "게임별 입력 방법",
+            "en": "How to redeem per game",
+            "zh-Hant": "各遊戲輸入方式"
+          },
+          "href": "#tab-howto",
+          "cat": "guide",
+          "aliases": [
+            "입력 방법",
+            "코드 입력",
+            "교환 방법",
+            "how to redeem",
+            "redeem page"
+          ]
+        }
+      ]
+    },
+    "calendar": {
+      "name": {
+        "ko": "게임 캘린더",
+        "en": "Game Calendar",
+        "zh-Hant": "遊戲行事曆"
+      },
+      "image": "img/games/calendar.webp",
+      "states": {
+        "game": "live",
+        "data": "live"
+      },
+      "since": "2026-12-15",
+      "updated": "2026-12-15",
+      "aliases": [
+        "게임 캘린더",
+        "게임 일정",
+        "패치 일정",
+        "점검 일정",
+        "픽업 종료",
+        "출시일",
+        "일정",
+        "calendar",
+        "schedule",
+        "패치",
+        "점검",
+        "banner end"
+      ],
+      "tools": [
+        {
+          "label": {
+            "ko": "일정 목록 22건",
+            "en": "22 upcoming events",
+            "zh-Hant": "22 項行程列表"
+          },
+          "href": "#tab-list",
+          "cat": "guide",
+          "aliases": [
+            "일정",
+            "일정 목록",
+            "패치 일정",
+            "점검 일정",
+            "픽업 종료",
+            "event list",
+            "schedule"
+          ]
+        },
+        {
+          "label": {
+            "ko": "월간 달력",
+            "en": "Monthly calendar",
+            "zh-Hant": "月曆"
+          },
+          "href": "#tab-month",
+          "cat": "tool",
+          "aliases": [
+            "월간 달력",
+            "달력",
+            "monthly",
+            "calendar view"
+          ]
+        },
+        {
+          "label": {
+            "ko": "시간대·출처 안내",
+            "en": "Timezones & sources",
+            "zh-Hant": "時區與來源"
+          },
+          "href": "#tab-info",
+          "cat": "guide",
+          "aliases": [
+            "시간대",
+            "KST",
+            "출처",
+            "timezone",
+            "구글 캘린더"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -121,6 +121,8 @@
   .kpis div { display: flex; align-items: baseline; gap: 6px; }
   .kpis b { font-size: 20px; font-weight: 800; color: var(--gold-2); font-variant-numeric: tabular-nums; }
   .kpis span { font-size: 11.5px; color: var(--text-3); }
+  .eval-note { margin-top: 11px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); font-size: 11.5px; line-height: 1.55; color: var(--text-2); max-width: 720px; }
+  .eval-note b { color: var(--gold-2); }
   .strip-art { display: flex; gap: 6px; }
   .strip-art li { position: relative; width: 52px; height: 52px; border-radius: 9px; overflow: hidden; border: 1px solid var(--line); background: var(--panel-2); flex: none; }
   .strip-art img { width: 100%; height: 100%; object-fit: cover; }
@@ -178,6 +180,8 @@
   @media (max-width: 700px) { .search { margin-left: 0; width: 100%; } .search input { width: 100%; } }
 
   .rows { display: flex; flex-direction: column; }
+  .rows-head { display: grid; grid-template-columns: 30px 44px minmax(0, 1.15fr) 46px 108px minmax(0, 1.25fr) minmax(0, .9fr); align-items: center; gap: 9px; padding: 6px 14px; border-bottom: 1px solid var(--line); font-size: 10.5px; font-weight: 700; color: var(--text-3); }
+  .rows-head .h-sc { color: var(--gold-2); }
   .row { display: grid; grid-template-columns: 30px 44px minmax(0, 1.15fr) 46px 108px minmax(0, 1.25fr) minmax(0, .9fr); align-items: center; gap: 9px; padding: 7px 14px; border-bottom: 1px solid var(--line); background: transparent; border-left: 0; border-right: 0; border-top: 0; text-align: left; width: 100%; }
   .row:last-child { border-bottom: 0; }
   .row:hover { background: rgba(200,170,110,.06); }
@@ -202,6 +206,8 @@
     .row { grid-template-columns: 22px 38px minmax(0,1fr) 40px 86px; }
     .row .mods, .row .augcell { display: none; }
     .row .pf { width: 34px; height: 34px; }
+    .rows-head { grid-template-columns: 22px 38px minmax(0,1fr) 40px 86px; }
+    .rows-head .h-mod, .rows-head .h-aug { display: none; }
   }
 
   /* augments */
@@ -436,7 +442,7 @@
   .slot-rank { margin-left: auto; margin-right: 6px; font-size: 9.5px; font-weight: 800; letter-spacing: .02em; color: var(--text-3); }
   .slot-rank.is-best { color: #17203a; background: linear-gradient(160deg, var(--gold-2), var(--gold)); padding: 1px 6px; border-radius: 999px; }
 </style>
-<link rel="stylesheet" href="/assets/css/nexa-chrome.css?v=544697a562">
+<link rel="stylesheet" href="/assets/css/nexa-chrome.css?v=32aee2cb4d">
 </head>
 <body>
 
@@ -449,7 +455,7 @@
       <span class="nx-brand-sep" aria-hidden="true">/</span>
       <span class="nx-brand-title">리그 오브 레전드</span>
     </a>
-    <nav class="nx-games" id="nx-games" aria-label="주 메뉴"><a class="nx-games-home" href="/ko/">게임 목록</a><div class="nx-mega" data-nx-mega><button class="nx-mega-btn" type="button" data-nx-mega-btn aria-expanded="false" aria-controls="nx-mega-panel"><span>전체 게임</span><span class="nx-mega-count" aria-hidden="true">14</span><span class="nx-mega-caret" aria-hidden="true">▾</span></button><div class="nx-mega-panel" id="nx-mega-panel" data-nx-mega-panel hidden><div class="nx-mega-grid"><details class="nx-mega-col" open><summary class="nx-mega-head"><span>전략 · 배틀</span><small>MOBA · 오토배틀러 · 대전</small></summary><ul class="nx-mega-list"><li><a href="/lol/" aria-current="page">LoL · 증바람</a></li><li><a href="/pokemon/">포켓몬 챔피언스</a></li><li><a href="/tft/">롤토체스</a></li><li><a class="nx-mega-all" href="/ko/?genre=battle#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>오픈월드 · RPG</span><small>서브컬처 · 오픈월드 액션 RPG</small></summary><ul class="nx-mega-list"><li><a href="/silver-palace/">실버 팰리스</a></li><li><a href="/ko/ananta/">무한대(ANANTA)</a></li><li><a href="/ko/palworld-mobile/">팰월드 모바일</a></li><li><a href="/wuwa/">명조</a></li><li><a href="/genshin/">원신</a></li><li><a href="/starrail/">붕괴: 스타레일</a></li><li><a class="nx-mega-all" href="/ko/?genre=rpg#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>슈터 · 액션</span><small>오픈월드 슈터 · 추출 슈터</small></summary><ul class="nx-mega-list"><li><a href="/ko/gta-6/">GTA 6</a></li><li><a href="/arc-raiders/">아크 레이더스</a></li><li><a class="nx-mega-all" href="/ko/?genre=shooter#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>MMORPG · 로그라이크</span><small>MMORPG · 로그라이크 덱빌딩</small></summary><ul class="nx-mega-list"><li><a href="/ko/dednet/">PUBG: DED.NET</a></li><li><a href="/maplestory/">메이플스토리</a></li><li><a href="/sts2/">슬레이 더 스파이어 2</a></li><li><a class="nx-mega-all" href="/ko/?genre=roguelike#games">전체 보기 →</a></li></ul></details></div><p class="nx-mega-foot"><a href="/ko/#games">장르별 전체 목록 →</a></p></div></div><a class="nx-quick" href="/silver-palace/">실버 팰리스</a><a class="nx-quick" href="/lol/" aria-current="page">LoL</a><a class="nx-quick" href="/ko/ananta/">무한대</a><span class="nx-games-sep" aria-hidden="true"></span><a href="/ko/guides/">가이드</a><a href="/ko/about/">소개</a></nav>
+    <nav class="nx-games" id="nx-games" aria-label="주 메뉴"><a class="nx-games-home" href="/ko/">게임 목록</a><div class="nx-mega" data-nx-mega><button class="nx-mega-btn" type="button" data-nx-mega-btn aria-expanded="false" aria-controls="nx-mega-panel"><span>전체 게임</span><span class="nx-mega-count" aria-hidden="true">16</span><span class="nx-mega-caret" aria-hidden="true">▾</span></button><div class="nx-mega-panel" id="nx-mega-panel" data-nx-mega-panel hidden><div class="nx-mega-grid"><details class="nx-mega-col" open><summary class="nx-mega-head"><span>전략 · 배틀</span><small>MOBA · 오토배틀러 · 대전</small></summary><ul class="nx-mega-list"><li><a href="/lol/" aria-current="page">LoL · 증바람</a></li><li><a href="/pokemon/">포켓몬 챔피언스</a></li><li><a href="/tft/">롤토체스</a></li><li><a class="nx-mega-all" href="/ko/?genre=battle#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>오픈월드 · RPG</span><small>서브컬처 · 오픈월드 액션 RPG</small></summary><ul class="nx-mega-list"><li><a href="/silver-palace/">실버 팰리스</a></li><li><a href="/ko/ananta/">무한대(ANANTA)</a></li><li><a href="/ko/palworld-mobile/">팰월드 모바일</a></li><li><a href="/wuwa/">명조</a></li><li><a href="/genshin/">원신</a></li><li><a href="/starrail/">붕괴: 스타레일</a></li><li><a class="nx-mega-all" href="/ko/?genre=rpg#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>슈터 · 액션</span><small>오픈월드 슈터 · 추출 슈터</small></summary><ul class="nx-mega-list"><li><a href="/ko/gta-6/">GTA 6</a></li><li><a href="/arc-raiders/">아크 레이더스</a></li><li><a class="nx-mega-all" href="/ko/?genre=shooter#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>MMORPG · 로그라이크</span><small>MMORPG · 로그라이크 덱빌딩</small></summary><ul class="nx-mega-list"><li><a href="/ko/dednet/">PUBG: DED.NET</a></li><li><a href="/maplestory/">메이플스토리</a></li><li><a href="/sts2/">슬레이 더 스파이어 2</a></li><li><a class="nx-mega-all" href="/ko/?genre=roguelike#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>도구 · 유틸리티</span><small>리딤 코드 · 게임 일정</small></summary><ul class="nx-mega-list"><li><a href="/codes/">리딤 코드</a></li><li><a href="/calendar/">게임 캘린더</a></li><li><a class="nx-mega-all" href="/ko/?genre=tools#games">전체 보기 →</a></li></ul></details></div><p class="nx-mega-foot"><a href="/ko/#games">장르별 전체 목록 →</a></p></div></div><a class="nx-quick" href="/silver-palace/">실버 팰리스</a><a class="nx-quick" href="/lol/" aria-current="page">LoL</a><a class="nx-quick" href="/ko/ananta/">무한대</a><span class="nx-games-sep" aria-hidden="true"></span><a href="/ko/guides/">가이드</a><a href="/ko/about/">소개</a></nav>
     <div class="nx-utils">
       <span class="nx-chip nx-chip--data">패치 26.24</span>
       <button type="button" class="nx-icon-btn nx-nav-toggle" data-nx-nav-toggle
@@ -475,13 +481,14 @@
     <div>
       <p class="eyebrow">증바람 · ARAM MAYHEM · 26.24</p>
       <h1>증바람 <em>티어 · 증강 3택</em></h1>
-      <p class="kpi-line">챔피언 12명 · 증강 <span id="kpi-augs">83</span>종 · 증강 등급·효과는 26.24 공식 표기 대조</p>
+      <p class="kpi-line">챔피언 12명 · 증강 <span id="kpi-augs">83</span>종 · 최고 추천 점수 <span id="kpi-score-inline">96점</span> · 등급·효과는 26.24 공식 표기 대조</p>
       <div class="kpis">
         <div><b>12</b><span>증바람 챔피언</span></div>
         <div><b id="kpi-aug-count">83</b><span>비교 가능 증강</span></div>
-        <div><b id="kpi-win">57.2%</b><span>최고 승률 · 12명 기준</span></div>
+        <div><b id="kpi-score">96점</b><span>최고 추천 점수 · 100점 만점</span></div>
         <div><b>26.24</b><span>패치</span></div>
       </div>
+      <p class="eval-note"><b>점수·티어는 NEXA 에디터 평가 값입니다(실경기 표본·공식 승률 아님).</b> 실제 경기 데이터 연동 시 승률·픽률·밴률이 별도 표기됩니다.</p>
     </div>
   </div>
 </section>
@@ -546,15 +553,15 @@
       <div class="card">
         <div class="card-head">
           <h2>증바람 티어표</h2>
-          <span class="hint">행을 누르면 상세 빌드</span>
+          <span class="hint">에디터 추천 티어 · NEXA 평가 점수 · 행을 누르면 상세 빌드</span>
         </div>
         <div class="filters">
           <div class="chips" id="role-filters" role="group" aria-label="역할 필터"></div>
           <label class="sortsel">
             <span>정렬</span>
             <select id="sort-select" onchange="setSort(this.value)" aria-label="순위 기준">
-              <option value="tier">편집 추천순 (티어 → 승률)</option>
-              <option value="win">승률순</option>
+              <option value="tier">에디터 추천순 (티어 → 추천 점수)</option>
+              <option value="score">추천 점수순</option>
             </select>
           </label>
           <label class="search">
@@ -562,7 +569,8 @@
             <input id="champ-filter" type="search" placeholder="챔피언 · 초성 · 영문 (ㅇㅅ, ㅈㅋㅅ, mundo)" aria-label="티어표 챔피언 검색" autocomplete="off">
           </label>
         </div>
-        <p class="table-note" id="table-note">챔피언 12명 기준 · 정렬: 편집 추천순(티어 → 승률) · 승률·티어는 NEXA 편집 값</p>
+        <p class="table-note" id="table-note">챔피언 12명 기준 · 정렬: 에디터 추천순(티어 → 추천 점수) · NEXA 평가 점수 = 추천 증강 상위 3개 점수 평균(100점 만점) · 실경기 승률 아님</p>
+        <div class="rows-head" aria-hidden="true"><span>#</span><span></span><span>챔피언</span><span>티어</span><span class="h-sc">NEXA 평가 점수</span><span class="h-mod">밸런스 보정</span><span class="h-aug">1순위 증강</span></div>
         <div class="rows" id="tier-rows"></div>
       </div>
     </section>
@@ -684,7 +692,7 @@
   <div class="nx-shell foot-inner">
     <div>
       <p class="foot-brand">NEXA</p>
-      <p class="foot-note">챔피언·스펠·아이템 이미지는 Riot Data Dragon(16.24.1)입니다. 증강 이름·등급·효과는 증바GG·ARAM Mayhem의 26.24 한국 서버 표기를 2026-12-15에 대조했고, 챔피언 승률·티어와 증강 추천 점수는 NEXA 편집 값(비공식)입니다. NEXA는 Riot Games와 무관한 비공식 정보 사이트이며, 게임 이름과 상표는 각 권리자에게 있습니다.</p>
+      <p class="foot-note">챔피언·스펠·아이템 이미지는 Riot Data Dragon(16.24.1)입니다. 증강 이름·등급·효과는 증바GG·ARAM Mayhem의 26.24 한국 서버 표기를 2026-12-15에 대조했습니다. 점수·티어는 NEXA 에디터 평가 값입니다(실경기 표본·공식 승률 아님). 실제 경기 데이터 연동 시 승률·픽률·밴률이 별도 표기됩니다. NEXA는 Riot Games와 무관한 비공식 정보 사이트이며, 게임 이름과 상표는 각 권리자에게 있습니다.</p>
     </div>
     <ul class="foot-links">
       <li><a href="/">NEXA 홈</a></li>
@@ -750,6 +758,22 @@
     return typeof v === 'number' ? v : null;
   }
   function gradeOf(score) { return score >= 94 ? 'S+' : score >= 88 ? 'S' : score >= 80 ? 'A' : 'B'; }
+  /* 챔피언 NEXA 평가 점수 — 이 챔피언과 잘 맞는 추천 증강 상위 3개의 점수 평균(100점 만점, 반올림).
+     실경기 승률이 아니라 NEXA 에디터가 매긴 증강 적합도에서 나온 값이다. */
+  function champScore(champ) {
+    if (!champ || !champ.augScores) return null;
+    var vals = [];
+    for (var name in champ.augScores) {
+      if (!Object.prototype.hasOwnProperty.call(champ.augScores, name)) continue;
+      if (typeof champ.augScores[name] === 'number') vals.push(champ.augScores[name]);
+    }
+    if (!vals.length) return null;
+    vals.sort(function (a, b) { return b - a; });
+    var top = vals.slice(0, 3);
+    var sum = 0;
+    for (var i = 0; i < top.length; i++) sum += top[i];
+    return Math.round(sum / top.length);
+  }
   function gradeClass(g) { return g === '프리즘' ? 'prism' : g === '골드' ? 'gold' : 'silver'; }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -1094,7 +1118,7 @@
     for (var i = 0; i < D.champs.length; i++) {
       var c = D.champs[i];
       html += '<li><button type="button" data-open-champ="' + esc(c.id) + '" onclick="openModal(\'' + c.id + '\', this)"'
-        + ' aria-label="' + esc(c.name) + ' ' + esc(c.tier) + ' 티어 상세 빌드" title="' + esc(c.name) + ' ' + esc(c.tier) + '">'
+        + ' aria-label="' + esc(c.name) + ' · 에디터 추천 ' + esc(c.tier) + ' 티어 · 상세 빌드" title="' + esc(c.name) + ' · 에디터 추천 ' + esc(c.tier) + ' 티어">'
         + '<img src="' + esc(c.square) + '" alt="" width="48" height="48" loading="lazy"><b>' + esc(c.tier) + '</b></button></li>';
     }
     document.getElementById('strip-art').innerHTML = html;
@@ -1129,12 +1153,14 @@
       return (state.role === '전체' || c.role === state.role) && hits(state.q, champCandidates(c));
     });
     list.sort(function (a, b) {
-      if (state.sort === 'win') return b.win - a.win;
-      return (tierRank(a.tier) - tierRank(b.tier)) || (b.win - a.win);
+      var d = (champScore(b) || 0) - (champScore(a) || 0);
+      if (state.sort === 'score') return d || (tierRank(a.tier) - tierRank(b.tier));
+      return (tierRank(a.tier) - tierRank(b.tier)) || d;
     });
 
     document.getElementById('table-note').textContent = '챔피언 ' + list.length + '/12명 표시 · 정렬: '
-      + (state.sort === 'win' ? '승률순' : '편집 추천순(티어 → 승률)') + ' · 승률·티어는 NEXA 편집 값(비공식)';
+      + (state.sort === 'score' ? '추천 점수순' : '에디터 추천순(티어 → 추천 점수)')
+      + ' · NEXA 평가 점수 = 추천 증강 상위 3개 점수 평균(100점 만점) · 실경기 승률 아님';
 
     var box = document.getElementById('tier-rows');
     if (!list.length) {
@@ -1144,12 +1170,13 @@
     var html = '';
     for (var i = 0; i < list.length; i++) {
       var c = list[i];
-      html += '<button type="button" class="row" data-open-champ="' + esc(c.id) + '" onclick="openModal(\'' + c.id + '\', this)" aria-label="' + esc(c.name) + ' 상세 빌드 열기">'
+      var sc = champScore(c);
+      html += '<button type="button" class="row" data-open-champ="' + esc(c.id) + '" onclick="openModal(\'' + c.id + '\', this)" aria-label="' + esc(c.name) + ' 상세 빌드 열기 · 에디터 추천 티어 ' + esc(c.tier) + ' · NEXA 평가 점수 ' + (sc == null ? '없음' : sc + '점') + '">'
         + '<span class="rk">' + (i + 1) + '</span>'
         + '<img class="pf" src="' + esc(c.square) + '" alt="" width="40" height="40" loading="lazy">'
-        + '<span class="nm"><strong>' + esc(c.name) + '</strong><small>' + esc(c.role) + ' · 픽률 ' + c.pick + '%</small></span>'
-        + '<span class="tier ' + (c.tier === 'S+' ? 'splus' : c.tier === 'S' ? 's' : 'a') + '">' + esc(c.tier) + '</span>'
-        + '<span class="wr"><b>' + c.win + '%</b><span class="bar is-teal"><i style="width:' + Math.min(100, (c.win - 48) * 10) + '%"></i></span></span>'
+        + '<span class="nm"><strong>' + esc(c.name) + '</strong><small>' + esc(c.role) + ' · 증강 ' + Object.keys(c.augScores || {}).length + '종 평가</small></span>'
+        + '<span class="tier ' + (c.tier === 'S+' ? 'splus' : c.tier === 'S' ? 's' : 'a') + '" title="에디터 추천 티어">' + esc(c.tier) + '</span>'
+        + '<span class="wr"><b>' + (sc == null ? '—' : sc + '점') + '</b><span class="bar is-teal"><i style="width:' + (sc == null ? 0 : Math.min(100, Math.max(0, (sc - 80) * 5))) + '%"></i></span></span>'
         + '<span class="mods">' + modChips(c.mod) + '</span>'
         + '<span class="augcell"><span class="aug-tag">' + esc(c.bestAug) + '</span></span>'
         + '</button>';
@@ -1226,7 +1253,8 @@
         + '<div class="cc-top"><img class="sq" src="' + esc(c.square) + '" alt="' + esc(c.name) + '" width="52" height="52">'
         + '<div><strong>' + esc(c.name) + '</strong><small>' + esc(c.title) + ' · ' + esc(c.role) + '</small></div>'
         + '<span class="tier ' + (c.tier === 'S+' ? 'splus' : c.tier === 'S' ? 's' : 'a') + '" style="margin-left:auto">' + esc(c.tier) + '</span></div>'
-        + '<div class="cc-stats"><div><b>' + c.win + '%</b><span>승률(편집)</span></div><div><b>' + c.pick + '%</b><span>픽률(편집)</span></div>'
+        + '<div class="cc-stats"><div><b>' + (champScore(c) == null ? '—' : champScore(c) + '점') + '</b><span>NEXA 평가 점수</span></div>'
+        + '<div><b>' + esc(c.tier) + '</b><span>에디터 추천 티어</span></div>'
         + '<div><b style="font-size:11.5px">' + esc(c.bestAug) + '</b><span>1순위 증강(편집)</span></div></div>'
         + '<div class="core">' + core + '</div>'
         + '<button type="button" class="btn btn-gold btn-wide" data-open-champ="' + esc(c.id) + '" onclick="openModal(\'' + c.id + '\', this)">상세 빌드 보기</button>'
@@ -1290,7 +1318,7 @@
       + '<img src="' + esc(c.splash) + '" alt="' + esc(c.name) + ' 스플래시" loading="lazy">'
       + '<button type="button" class="m-close" data-close="1" aria-label="닫기">✕</button>'
       + '<div class="m-title"><img src="' + esc(c.square) + '" alt="" width="46" height="46">'
-      + '<div><h3 id="m-title">' + esc(c.name) + '</h3><small>' + esc(c.title) + ' · ' + esc(c.role) + ' · ' + esc(c.tier) + ' 티어(편집)</small></div></div></div>'
+      + '<div><h3 id="m-title">' + esc(c.name) + '</h3><small>' + esc(c.title) + ' · ' + esc(c.role) + ' · ' + esc(c.tier) + ' · 에디터 추천 티어</small></div></div></div>'
       + '<div class="m-body"><div class="spells"><div class="spell"><img src="' + esc(c.passive.img) + '" alt="' + esc(c.passive.name) + '" width="38" height="38" loading="lazy"><b>P</b></div>'
       + spells + '<span class="spell-names">' + c.spells.map(function (x) { return esc(x.name); }).join(' · ') + '</span></div>'
       + '<div class="mod-grid"><div><span>가하는 피해</span><b>' + esc(c.mod.dealt) + '</b></div><div><span>받는 피해</span><b>' + esc(c.mod.taken) + '</b></div>'
@@ -1425,9 +1453,15 @@
     document.getElementById('kpi-augs').textContent = augCount;
     document.getElementById('kpi-aug-count').textContent = augCount;
     document.getElementById('tab-aug-count').textContent = augCount + '종';
-    var maxWin = 0;
-    for (var i = 0; i < D.champs.length; i++) maxWin = Math.max(maxWin, D.champs[i].win);
-    document.getElementById('kpi-win').textContent = maxWin + '%';
+    var maxScore = 0, maxName = '';
+    for (var i = 0; i < D.champs.length; i++) {
+      var s = champScore(D.champs[i]);
+      if (s != null && s > maxScore) { maxScore = s; maxName = D.champs[i].name; }
+    }
+    var kpiScoreText = maxScore ? maxScore + '점' : '—';
+    document.getElementById('kpi-score').textContent = kpiScoreText;
+    document.getElementById('kpi-score-inline').textContent = kpiScoreText;
+    document.getElementById('kpi-score').setAttribute('title', maxName ? '최고 추천 점수: ' + maxName + ' ' + maxScore + '점(100점 만점)' : '');
 
     document.getElementById('tablist').addEventListener('keydown', onTabKey);
     document.getElementById('modal').addEventListener('keydown', trapFocus);
@@ -1459,6 +1493,6 @@
   init();
 })();
 </script>
-<script src="/assets/js/chrome.js?v=544697a562" defer></script>
+<script src="/assets/js/chrome.js?v=32aee2cb4d" defer></script>
 </body>
 </html>

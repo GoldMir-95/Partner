@@ -61,6 +61,18 @@
       <xhtml:link rel="alternate" hreflang="x-default" href="https://goldmir-95.github.io/sts2/"/>
   </url>
   <url>
+    <loc>https://goldmir-95.github.io/codes/</loc>
+    <lastmod>2026-12-15</lastmod>
+      <xhtml:link rel="alternate" hreflang="ko" href="https://goldmir-95.github.io/codes/"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://goldmir-95.github.io/codes/"/>
+  </url>
+  <url>
+    <loc>https://goldmir-95.github.io/calendar/</loc>
+    <lastmod>2026-12-15</lastmod>
+      <xhtml:link rel="alternate" hreflang="ko" href="https://goldmir-95.github.io/calendar/"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://goldmir-95.github.io/calendar/"/>
+  </url>
+  <url>
     <loc>https://goldmir-95.github.io/ko/</loc>
     <lastmod>2026-12-15</lastmod>
       <xhtml:link rel="alternate" hreflang="ko" href="https://goldmir-95.github.io/ko/"/>

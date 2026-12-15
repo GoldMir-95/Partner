@@ -3,6 +3,10 @@
   "updated_at": "2026-12-03T08:20:00Z",
   "slug": "ananta",
   "status": "active",
+  "states": {
+    "game": "prereg",
+    "data": "preview"
+  },
   "data_policy": {
     "rule": "공식 확인 사실만 facts에 넣고, 확인되지 않은 값은 status=unconfirmed로 남긴다. 샘플 수치는 sample=true로 표시한다.",
     "sample_label": "샘플/테스트 데이터 (출시 후 자동 갱신 예정)"

@@ -11,6 +11,7 @@
 입력
     config.json                    사이트 주소·언어·분석/광고 ID
     data/registry.json             등록된 게임 목록(상태·모듈·테마·검색 키워드)
+    data/apps.json                 site/extra/ 독립 허브의 이름·별칭·도구·상태·대표 이미지
     data/i18n.json                 플랫폼 공통 UI 문구 (ko/en/zh-Hant)
     data/pages.json                정책·소개 페이지(about·contact·privacy·terms) 본문
     data/guides/*.json             가이드 글 한 편 = 파일 하나 (게임 연결·태그·섹션·출처)
@@ -63,9 +64,24 @@ EXTRA_DIR = SITE / "extra"
 
 # 검색 별칭 — 게임 제목과 따로, 사람들이 실제로 입력하는 이름을 검색 인덱스에 더합니다.
 # (예: 넷이즈 한국 공식 표기는 '무한대'라서 '무한대'로도 허브·계산기·지도가 잡혀야 합니다.)
+# 초성(ㄹ·ㅇㅅ)·띄어쓰기 무시·간단한 오타 보정은 static/js/search.js 가 처리하므로 여기엔
+# 사람들이 실제로 치는 '다른 이름'만 적습니다. 독립 허브(site/extra/)의 별칭은 data/apps.json 에 있습니다.
 GAME_SEARCH_ALIASES = {
-    "ananta": ["무한대", "무한대(ANANTA)", "무한대 아난타", "아난타", "ananta", "無限大"],
+    "ananta": ["무한대", "무한대(ANANTA)", "무한대 아난타", "아난타", "ananta", "無限大", "노바시티", "project mugen"],
+    "palworld-mobile": ["팰월드", "팰월드 모바일", "팰월드모바일", "palworld", "palworld mobile", "幻獸帕魯", "크래프톤"],
+    "dednet": ["데드넷", "배그", "pubg", "배틀그라운드", "dednet", "ded.net", "pubg ded.net", "로그라이트"],
+    "gta-6": ["gta", "gta6", "gta 6", "지타", "지티에이", "그타", "grand theft auto", "바이스시티", "vice city", "俠盜獵車手"],
 }
+
+# 게임별 대표 이미지 — site/static/img/games/<slug>.webp 한 장씩. 없으면 카드가 글자 타일로 물러납니다.
+COVER_DIR = "img/games"
+
+# 게임 상태(game) ≠ 데이터 상태(data). 두 값을 따로 적어 카드·출시 일정·상세가 같은 값을 쓰게 합니다.
+STATE_GAME_VALUES = ("live", "upcoming", "prereg")
+STATE_DATA_VALUES = ("live", "preview")
+# 카드의 NEW/UPDATED 배지 기준(일). since 는 허브·게임 공개일, updated 는 데이터를 마지막으로 손본 날.
+NEW_WINDOW_DAYS = 21
+UPDATED_WINDOW_DAYS = 2
 
 # NEXA 공통 틀을 쓰지 않고 site/extra/ 에 통째로 두는 독립 허브 앱.
 # build_extra() 가 dist/ 루트로 복사하며 {{ORIGIN}}·{{BASE}} 자리표시자를 실제 값으로 바꿉니다.
@@ -192,6 +208,32 @@ EXTRA_APPS = {
             ("hub.sts2.mod.patch", "#tab-patch"),
         ],
     },
+    # 플랫폼 도구 — 게임 타이틀이 아니라 NEXA 가 직접 굴리는 유틸리티 허브.
+    # 장르 묶음은 data/genres.json 의 "tools" 이고, 카드·검색 메타는 data/apps.json 에 있습니다.
+    "codes": {
+        "lang": "ko", "sitemap": True, "label_key": "nav.codes",
+        "title_en": "Redeem Code Center",
+        "release_note_key": "hub.codes.note",
+        "accent": "#3ddc97",
+        "mark": "RC",
+        "mods": [
+            ("hub.codes.mod.active", "#tab-active"),
+            ("hub.codes.mod.expired", "#tab-expired"),
+            ("hub.codes.mod.howto", "#tab-howto"),
+        ],
+    },
+    "calendar": {
+        "lang": "ko", "sitemap": True, "label_key": "nav.calendar",
+        "title_en": "Game Calendar",
+        "release_note_key": "hub.calendar.note",
+        "accent": "#7ba6ff",
+        "mark": "CAL",
+        "mods": [
+            ("hub.calendar.mod.list", "#tab-list"),
+            ("hub.calendar.mod.month", "#tab-month"),
+            ("hub.calendar.mod.info", "#tab-info"),
+        ],
+    },
 }
 
 # 허브 첫 화면에서 바로 눌러 들어가는 실전 도구. (i18n 키, 게임 slug 또는 None, href)
@@ -215,16 +257,19 @@ HUB_TOOLS = [
     ("ananta-chars", "ananta", "characters/"),
 ]
 
-# 허브 상단 검색창 아래 바로가기 칩. (i18n 키, 게임 slug 또는 None, href)
+# 허브 첫 화면 오른쪽 바로가기. (i18n 키, 게임 slug 또는 None, href)
+# 앞의 HUB_QUICK_VISIBLE 개만 펼친 채로 두고 나머지는 '더 보기' 뒤에 접어 둡니다 — 첫 화면에서
+# 게임 목록이 보이도록 세로 길이를 줄이는 것이 목적입니다(P1 #06).
+HUB_QUICK_VISIBLE = 5
 HUB_QUICK_LINKS = [
     ("lol-aug", "lol", "#tab-mayhem"),
     ("pkm-type", "pokemon", "#tab-type"),
     ("sp-roster", "silver-palace", "#tab-roster"),
-    ("sp-stamina", "silver-palace", "#tab-routine"),
     ("tft-items", "tft", "#tab-items"),
+    ("ananta-calc", "ananta", "tools/calculator/"),
+    ("sp-stamina", "silver-palace", "#tab-routine"),
     ("arc-loadout", "arc-raiders", "#tab-planner"),
     ("wuwa-tower", "wuwa", "#tab-tower"),
-    ("ananta-calc", "ananta", "tools/calculator/"),
     ("ananta-map", "ananta", "map/"),
 ]
 
@@ -309,6 +354,9 @@ PAGE_MODULE_FILE = {
 NAV_KEY = {"home": "nav.home", "characters": "nav.characters",
            "calculator": "nav.calculator", "map": "nav.map"}
 TOOL_KEY = {"characters": "tool.characters", "calculator": "tool.calculator", "map": "tool.map"}
+# 검색 드롭다운의 카테고리 배지 — 도감·터어표는 '통계', 계산기·지도는 '도구'.
+PAGE_CAT = {"characters": "stats", "calculator": "tool", "map": "tool"}
+PAGE_CAT_FALLBACK = "tool"
 
 RAW_STRING_KEYS = {"calc.formula.html", "map.roadmap.html"}
 OG_LOCALES = {"ko": "ko_KR", "en": "en_US", "zh-Hant": "zh_TW"}
@@ -382,6 +430,19 @@ def require_langs(value, languages: list[str], label: str) -> None:
         for lang in languages:
             if not value.get(lang):
                 die(f"{label}: {lang} 번역이 없습니다.")
+
+
+def dedupe_keys(text: str) -> str:
+    """검색 keys — registry 키워드와 별칭이 겹쳐도 한 번만 남김이나다(색인 크기 줄이기)."""
+    seen: set[str] = set()
+    out: list[str] = []
+    for part in str(text or "").split():
+        low = part.lower()
+        if low in seen:
+            continue
+        seen.add(low)
+        out.append(part)
+    return " ".join(out)
 
 
 def block_texts(block: dict) -> list:
@@ -672,6 +733,7 @@ class Game:
                 self.meta.get("publisher", "")] + self.keywords
         entries = [{
             "kind": "game",
+            "cat": "game",
             "title": name,
             "sub": tr(self.meta.get("card", {}).get("summary"), lang) or t(f"status.{self.status}", lang, self),
             "url": url_for(lang, self, "home"),
@@ -683,6 +745,7 @@ class Game:
                 continue
             entries.append({
                 "kind": "page",
+                "cat": PAGE_CAT.get(module, PAGE_CAT_FALLBACK),
                 "title": f"{name} · {t(NAV_KEY[module], lang, self)}",
                 "sub": t(f"{TOOL_KEY[module]}.desc", lang, self),
                 "url": url_for(lang, self, module),
@@ -695,6 +758,7 @@ class Game:
             person_name = tr(person.get("name"), lang)
             entries.append({
                 "kind": "character",
+                "cat": "character",
                 "title": person_name,
                 "sub": tr(person.get("role"), lang),
                 "url": url_for(lang, self, "characters") + f"#char-{person['id']}",
@@ -865,6 +929,8 @@ class Site:
         self.nav_quick = self.resolve_nav_quick()
 
         self.pages_data = load_json(DATA / "pages.json", label="data/pages.json")
+        # site/extra/ 독립 허브의 검색·표시 메타 (없으면 EXTRA_APPS 값으로 최소 정보만 만듭니다)
+        self.apps_meta: dict = load_json(DATA / "apps.json", optional=True).get("apps") or {}
         self.source_labels = load_json(DATA / "source-labels.json", optional=True).get("labels") or {}
         self.guides: list[Guide] = []
         if GUIDES_DIR.exists():
@@ -981,9 +1047,109 @@ class Site:
 
     def genre_label(self, genre_id: str, lang: str) -> str:
         return self.P.get(f"genre.{genre_id}", lang)
-
     def genre_sub(self, genre_id: str, lang: str) -> str:
         return self.P.get(f"genre.{genre_id}.sub", lang)
+
+    # ---------------- 독립 허브 메타 (data/apps.json) ---------------- #
+    def app_meta(self, slug: str) -> dict:
+        return self.apps_meta.get(slug) or {}
+
+    def app_label(self, slug: str, lang: str) -> str:
+        """상단 네비·카드에 쓰는 이름 — data/apps.json 의 name 이 있으면 그것을 씁니다."""
+        name = self.app_meta(slug).get("name")
+        if isinstance(name, dict) and tr(name, lang):
+            return tr(name, lang)
+        return self.P.get(EXTRA_APPS[slug].get("label_key", f"nav.{slug}"), lang)
+
+    def app_name_en(self, slug: str) -> str:
+        name = self.app_meta(slug).get("name")
+        if isinstance(name, dict) and name.get("en"):
+            return str(name["en"])
+        return EXTRA_APPS[slug].get("title_en", "")
+
+    def app_accent(self, slug: str) -> str:
+        return EXTRA_APPS[slug].get("accent", "#d9b779")
+
+    def cover_url(self, slug: str) -> str:
+        """게임별 대표 이미지 — site/static/img/games/<slug>.webp 가 있을 때만."""
+        if (SITE / "static" / COVER_DIR / f"{slug}.webp").is_file():
+            return self.asset_url(f"/assets/{COVER_DIR}/{slug}.webp")
+        return ""
+
+    # ---- 상태(게임 ≠ 데이터) ---- #
+    def _days_since(self, value: str) -> int | None:
+        """기준일에서 오늘(빌드 날짜)까지 지난 일수. 날짜가 아니면 None."""
+        text = str(value or "")[:10]
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+            return None
+        try:
+            then = datetime.strptime(text, "%Y-%m-%d").date()
+            today = datetime.strptime(str(self.build_date)[:10], "%Y-%m-%d").date()
+        except ValueError:
+            return None
+        return (today - then).days
+
+    def game_states(self, game: Game) -> tuple[str, str]:
+        """(게임 상태, 데이터 상태). game_meta.states 를 먼저 보고, 없으면 발매일·모듈로 정합니다."""
+        states = game.meta.get("states") or {}
+        game_state = states.get("game")
+        if game_state not in STATE_GAME_VALUES:
+            release = game.release_iso()
+            if game.status == "active" and release:
+                days = self._days_since(release)
+                if days is not None and days >= 0:
+                    game_state = "live"
+                elif (game.meta.get("preregistration") or {}).get("status") == "confirmed":
+                    game_state = "prereg"
+                else:
+                    game_state = "upcoming"
+            else:
+                game_state = "upcoming"
+        data_state = states.get("data")
+        if data_state not in STATE_DATA_VALUES:
+            data_state = "live" if any(m in game.modules for m in MODULES) else "preview"
+        return game_state, data_state
+
+    def app_states(self, slug: str) -> tuple[str, str]:
+        states = self.app_meta(slug).get("states") or {}
+        game_state = states.get("game") if states.get("game") in STATE_GAME_VALUES else "live"
+        data_state = states.get("data") if states.get("data") in STATE_DATA_VALUES else "live"
+        return game_state, data_state
+
+    def state_pair(self, game_state: str, data_state: str, lang: str, *, cls: str = "") -> str:
+        """게임 상태와 데이터 상태를 라벨과 함께 따로 보여 줍니다(카드·출시 일정·상세가 같은 값 사용)."""
+        cells = (
+            ("game", game_state, self.P.get("state.label.game", lang), self.P.get(f"state.game.{game_state}", lang)),
+            ("data", data_state, self.P.get("state.label.data", lang), self.P.get(f"state.data.{data_state}", lang)),
+        )
+        body = "".join(
+            f'<span class="state-chip" data-state="{esc(value)}" data-kind="{kind}">'
+            f'<i>{esc(label)}</i><b>{esc(text)}</b></span>'
+            for kind, value, label, text in cells
+        )
+        return f'<span class="state-pair{" " + cls if cls else ""}">{body}</span>'
+
+    def card_badge(self, since: str, updated: str) -> str:
+        """NEW / UPDATED 배지 — 공개 직후는 NEW, 최근에 데이터를 손봤으면 UPDATED."""
+        days_new = self._days_since(since)
+        if days_new is not None and 0 <= days_new <= NEW_WINDOW_DAYS:
+            return "new"
+        days_upd = self._days_since(updated)
+        if days_upd is not None and 0 <= days_upd <= UPDATED_WINDOW_DAYS:
+            return "updated"
+        return ""
+
+    def game_badge(self, game: Game) -> str:
+        return self.card_badge(game.release_iso(), str(game.meta.get("updated_at") or ""))
+
+    def app_badge(self, slug: str) -> str:
+        meta = self.app_meta(slug)
+        return self.card_badge(str(meta.get("since") or ""), str(meta.get("updated") or ""))
+
+    def badge_tag(self, kind: str, lang: str) -> str:
+        if not kind:
+            return ""
+        return f'<span class="card-badge card-badge--{esc(kind)}">{esc(self.P.get("badge." + kind, lang))}</span>'
 
     def t(self, key: str, lang: str, game: Game | None = None) -> str:
         if game is not None and game.S.has(key):
@@ -1327,6 +1493,11 @@ class Site:
             "SEARCH_EMPTY": esc(self.P.get("search.empty", lang) if self.P.has("search.empty") else self.P.get("hub.search.empty", lang)),
             "SEARCH_CLOSE": esc(self.P.get("search.close", lang)),
             "SEARCH_INDEX_URL": self.search_index_url(),
+            "SEARCH_POPULAR": "|".join(esc(self.P.get(f"search.pop.{n}", lang)) for n in range(1, 6)),
+            "SEARCH_RECENT_LABEL": esc(self.P.get("search.recent", lang)),
+            "SEARCH_POPULAR_LABEL": esc(self.P.get("search.popular", lang)),
+            "SEARCH_CLEAR_ALL": esc(self.P.get("search.recent.clear", lang)),
+            "SEARCH_TIP": esc(self.P.get("search.tip", lang)),
             "SKIP": esc(self.P.get("a11y.skip", lang)),
             "SUBNAV": self.subnav(lang, game, page) if game else "",
             "BREADCRUMB": self.breadcrumb(lang, game, page),
@@ -1402,8 +1573,14 @@ class Site:
         hint = esc(self.P.get("hub.search.hint" if variant == "inline" else "search.hint", lang))
         empty = esc(self.P.get("hub.search.empty" if variant == "inline" else "search.empty", lang)
                     if (variant == "inline" or self.P.has("search.empty")) else self.P.get("hub.search.empty", lang))
+        popular = "|".join(esc(self.P.get(f"search.pop.{n}", lang)) for n in range(1, 6))
         return f"""
-      <form class="quick-search quick-search--{variant}" role="search" data-search-box autocomplete="off">
+      <form class="quick-search quick-search--{variant}" role="search" data-search-box autocomplete="off"
+            data-popular="{popular}"
+            data-label-recent="{esc(self.P.get('search.recent', lang))}"
+            data-label-popular="{esc(self.P.get('search.popular', lang))}"
+            data-label-clear="{esc(self.P.get('search.recent.clear', lang))}"
+            data-label-tip="{esc(self.P.get('search.tip', lang))}">
         <label class="visually-hidden" for="q-{variant}">{label}</label>
         <div class="quick-search-field">
           <span class="quick-search-icon" aria-hidden="true">⌕</span>
@@ -1413,6 +1590,7 @@ class Site:
         </div>
         <p class="quick-search-hint">{hint}</p>
         <div class="quick-search-panel" data-search-panel hidden>
+          <div class="quick-search-chips" data-search-chips hidden></div>
           <p class="quick-search-status" data-search-status hidden>{esc(self.P.get("search.loading", lang))}</p>
           <ul class="quick-search-list" id="q-{variant}-results" role="listbox" aria-label="{esc(self.P.get('search.results', lang))}" data-search-results></ul>
           <p class="quick-search-empty" data-search-empty hidden>{empty}</p>
@@ -1420,6 +1598,28 @@ class Site:
       </form>"""
 
     # ---------------- 페이지: 허브 ---------------- #
+    def fav_button(self, slug: str, title: str, url: str, color: str, cover: str, lang: str) -> str:
+        """게임 카드의 별표 — localStorage 에 쌓이는 '내 즐겨찾기' 토글(P1 #08)."""
+        return (f'<button class="game-fav" type="button" data-fav-toggle="{esc(slug)}" '
+                f'data-fav-name="{esc(title)}" data-fav-url="{esc(url)}" '
+                f'data-fav-color="{esc(color)}" data-fav-img="{esc(cover)}" '
+                f'data-fav-label="{esc(self.P.get("hub.card.fav", lang))}" '
+                f'data-fav-label-on="{esc(self.P.get("hub.card.fav_on", lang))}" '
+                f'aria-pressed="false" aria-label="{esc(self.P.get("hub.card.fav", lang))}" '
+                f'title="{esc(self.P.get("hub.card.fav", lang))}">'
+                f'<span aria-hidden="true">★</span></button>')
+
+    def card_cover(self, cover: str, mark: str, color: str, tags: str) -> str:
+        """게임별 대표 이미지 — 없으면 테마 색 글자 타일로 물러납니다(P1 #07)."""
+        if cover:
+            inner = (f'<img src="{esc(cover)}" alt="" width="720" height="405" '
+                     'loading="lazy" decoding="async">')
+        else:
+            inner = f'<span class="game-mark" aria-hidden="true">{esc(mark)}</span>'
+        return (f'<span class="game-card-cover{"" if cover else " is-mark"}" '
+                f'style="--cover-accent:{esc(color)}">{inner}'
+                f'<span class="game-card-cover-tags">{tags}</span></span>')
+
     def game_card(self, game: Game, lang: str) -> str:
         accent = game.theme_value("accent", "#ff2e63")
         mark = game.theme_value("mark", game.slug[:1].upper())
@@ -1430,19 +1630,12 @@ class Site:
         genre_id = self.genre_of.get(game.slug, "")
         genre_chip = (f'<span class="nx-tag nx-tag--genre">{esc(self.genre_label(genre_id, lang))}</span>'
                       if genre_id else "")
-        if game.status == "active":
-            badge = f'<span class="badge active">{esc(self.t("badge.active", lang, game))}</span>'
+        game_state, data_state = self.game_states(game)
+        if game_state == "live" or release:
             release_line = f'{esc(self.t("hub.card.release", lang))} · {esc(release)}'
-            # 데이터 페이지(캐릭터·계산기·지도)가 없는 게임은 '데이터 연결됨' 대신 공개된 글 수를 보여줍니다.
-            has_data = any(m in game.modules for m in MODULES)
-            db_key = "hub.card.db_open" if has_data else "hub.card.guides_ready"
-            db = (f'<span class="status-dot{" is-on" if has_data else ""}">'
-                  f'{esc(self.t(db_key, lang))}</span>')
         else:
-            badge = f'<span class="badge upcoming">{esc(self.t("badge.upcoming", lang))}</span>'
             window = game.meta.get("release_window") or {}
-            release_line = tpl(self.t("upcoming.release_tbd", lang), year=window.get("year_start", "")) if window else release
-            db = f'<span class="status-dot">{esc(self.t("hub.card.db_soon", lang))}</span>'
+            release_line = tpl(self.t("upcoming.release_tbd", lang), year=window.get("year_start", "")) if window else ""
         mods = []
         for module in game.modules_active():
             mods.append(f'<span>{esc(self.t(NAV_KEY[module], lang, game))}</span>')
@@ -1451,29 +1644,33 @@ class Site:
                 mods.append(f'<span class="is-planned">{esc(self.t(NAV_KEY[module], lang, game))}</span>')
         cta = tr(game.meta.get("card", {}).get("cta"), lang) or self.t("hub.card.open", lang, game)
         summary = tr(game.meta.get("card", {}).get("summary"), lang)
+        url = self.url(lang, game, "home")
+        tags = genre_chip + self.badge_tag(self.game_badge(game), lang)
         return f"""
-      <a class="card game-card" href="{self.url(lang, game, "home")}" data-genre-card data-genre="{esc(genre_id)}" style="--card-accent:{esc(accent)}">
-        <div class="game-card-top">
-          <span class="game-mark" aria-hidden="true">{esc(mark)}</span>
-          <span class="game-card-topchips">{genre_chip}{badge}</span>
-        </div>
-        <h3 class="game-card-name">{esc(name)}{sub}</h3>
-        <p class="game-card-release">{release_line}</p>
-        <p class="game-card-summary">{esc(summary)}</p>
-        <div class="game-card-mods">{''.join(mods)}</div>
-        <div class="game-card-foot">
-          {db}
-          <span class="go">{esc(cta)} →</span>
-        </div>
-      </a>"""
+      <article class="card game-card" data-genre-card data-genre="{esc(genre_id)}" data-slug="{esc(game.slug)}" style="--card-accent:{esc(accent)}">
+        {self.fav_button(game.slug, name, url, accent, self.cover_url(game.slug), lang)}
+        <a class="game-card-main" href="{url}">
+          {self.card_cover(self.cover_url(game.slug), mark, accent, tags)}
+          <div class="game-card-text">
+            <h3 class="game-card-name">{esc(name)}{sub}</h3>
+            <p class="game-card-release">{release_line}</p>
+            <p class="game-card-summary">{esc(summary)}</p>
+            <div class="game-card-mods">{''.join(mods)}</div>
+            <div class="game-card-foot">
+              {self.state_pair(game_state, data_state, lang)}
+              <span class="go">{esc(cta)} →</span>
+            </div>
+          </div>
+        </a>
+      </article>"""
 
     def extra_game_card(self, slug: str, lang: str) -> str:
         """site/extra/ 독립 허브를 게임 그리드에 같은 모양으로 끼워 넣는 카드."""
         meta = EXTRA_APPS[slug]
-        accent = meta.get("accent", "#d9b779")
+        accent = self.app_accent(slug)
         mark = meta.get("mark", slug[:1].upper())
-        name = self.P.get(meta.get("label_key", f"nav.{slug}"), lang)
-        name_en = meta.get("title_en", "")
+        name = self.app_label(slug, lang)
+        name_en = self.app_name_en(slug)
         sub = "" if (lang == "en" or not name_en or name == name_en) else f"<small>{esc(name_en)}</small>"
         mods = "".join(f"<span>{esc(self.P.get(key, lang))}</span>" for key, _ in meta.get("mods", []))
         release = meta.get("release", "")
@@ -1484,21 +1681,29 @@ class Site:
         genre_id = self.genre_of.get(slug, "")
         genre_chip = (f'<span class="nx-tag nx-tag--genre">{esc(self.genre_label(genre_id, lang))}</span>'
                       if genre_id else "")
+        game_state, data_state = self.app_states(slug)
+        url = self.extra_app_href(slug)
+        tags = genre_chip + self.badge_tag(self.app_badge(slug), lang)
+        lang_note = (f'<span class="game-card-langnote">{esc(self.P.get("hub.card.offline_note", lang))}</span>'
+                     if lang != "ko" else "")
         return f"""
-      <a class="card game-card" href="{self.extra_app_href(slug)}" data-genre-card data-genre="{esc(genre_id)}" style="--card-accent:{esc(accent)}">
-        <div class="game-card-top">
-          <span class="game-mark" aria-hidden="true">{esc(mark)}</span>
-          <span class="game-card-topchips">{genre_chip}<span class="badge active">{esc(self.P.get('badge.active', lang))}</span></span>
-        </div>
-        <h3 class="game-card-name">{esc(name)}{sub}</h3>
-        <p class="game-card-release">{release_line}</p>
-        <p class="game-card-summary">{esc(self.P.get(f'hub.{slug}.card', lang))}</p>
-        <div class="game-card-mods">{mods}</div>
-        <div class="game-card-foot">
-          <span class="mono hub-card-lang">{esc(self.P.get('hub.card.ko_only', lang))}</span>
-          <span class="go">{esc(self.P.get('hub.extra.cta', lang))} →</span>
-        </div>
-      </a>"""
+      <article class="card game-card" data-genre-card data-genre="{esc(genre_id)}" data-slug="{esc(slug)}" style="--card-accent:{esc(accent)}">
+        {self.fav_button(slug, name, url, accent, self.cover_url(slug), lang)}
+        <a class="game-card-main" href="{url}">
+          {self.card_cover(self.cover_url(slug), mark, accent, tags)}
+          <div class="game-card-text">
+            <h3 class="game-card-name">{esc(name)}{sub}</h3>
+            <p class="game-card-release">{release_line}</p>
+            <p class="game-card-summary">{esc(self.P.get(f'hub.{slug}.card', lang))}</p>
+            {lang_note}
+            <div class="game-card-mods">{mods}</div>
+            <div class="game-card-foot">
+              {self.state_pair(game_state, data_state, lang)}
+              <span class="go">{esc(self.P.get('hub.extra.cta', lang))} →</span>
+            </div>
+          </div>
+        </a>
+      </article>"""
 
     def soon_card(self, item: dict, lang: str) -> str:
         """허브가 아직 없는 게임 — 링크 없는 카드로 장르 묶음 안에 자리만 집아 둡니다(404 링크 금지)."""
@@ -1507,16 +1712,19 @@ class Site:
         name = self.P.get(meta["name_key"], lang)
         name_en = self.P.get(meta["name_key"], "en")
         sub = "" if (lang == "en" or name == name_en) else f"<small>{esc(name_en)}</small>"
+        color = meta.get('accent', '#8b93a7')
         return f"""
-      <div class="card game-card game-card--soon" data-genre-card data-genre="{esc(genre_id)}" style="--card-accent:{esc(meta.get('accent', '#8b93a7'))}">
-        <div class="game-card-top">
-          <span class="game-mark" aria-hidden="true">{esc(meta.get('mark') or name[:1])}</span>
-          <span class="game-card-topchips"><span class="nx-tag nx-tag--genre">{esc(self.genre_label(genre_id, lang))}</span><span class="badge upcoming">{esc(self.P.get('badge.soon', lang))}</span></span>
-        </div>
-        <h3 class="game-card-name">{esc(name)}{sub}</h3>
-        <p class="game-card-summary">{esc(self.P.get('hub.soon.desc', lang))}</p>
-        <div class="game-card-foot">
-          <span class="status-dot">{esc(self.P.get('hub.card.db_soon', lang))}</span>
+      <div class="card game-card game-card--soon" data-genre-card data-genre="{esc(genre_id)}" style="--card-accent:{esc(color)}">
+        <div class="game-card-main">
+          {self.card_cover("", meta.get('mark') or name[:1], color, f'<span class="nx-tag nx-tag--genre">{esc(self.genre_label(genre_id, lang))}</span>')}
+          <div class="game-card-text">
+            <h3 class="game-card-name">{esc(name)}{sub}</h3>
+            <p class="game-card-summary">{esc(self.P.get('hub.soon.desc', lang))}</p>
+            <div class="game-card-foot">
+              {self.state_pair("upcoming", "preview", lang)}
+              <span class="go is-soon">{esc(self.P.get('badge.soon', lang))}</span>
+            </div>
+          </div>
         </div>
       </div>"""
 
@@ -1551,29 +1759,63 @@ class Site:
 </section>
 """
 
+    def personal_bar(self, lang: str) -> str:
+        """게임 목록 위의 '내 즐겨찾기' · '최근 방문' 바 — 내용은 static/js/hub.js 가 localStorage 로 그립니다."""
+        return f"""
+    <div class="hub-personal" data-hub-personal>
+      <section class="personal-block" data-fav-block>
+        <div class="personal-head">
+          <h3>{esc(self.P.get('hub.fav.title', lang))}<span class="personal-count" data-fav-count hidden></span></h3>
+          <button class="personal-clear" type="button" data-fav-clear hidden>{esc(self.P.get('hub.fav.clear', lang))}</button>
+        </div>
+        <p class="personal-empty" data-fav-empty>{esc(self.P.get('hub.fav.empty', lang))}</p>
+        <ul class="personal-list" data-fav-list></ul>
+      </section>
+      <section class="personal-block" data-recent-block hidden>
+        <div class="personal-head">
+          <h3>{esc(self.P.get('hub.recent.title', lang))}</h3>
+          <button class="personal-clear" type="button" data-recent-clear>{esc(self.P.get('hub.recent.clear', lang))}</button>
+        </div>
+        <p class="personal-empty" data-recent-empty hidden>{esc(self.P.get('hub.recent.empty', lang))}</p>
+        <ul class="personal-list" data-recent-list></ul>
+      </section>
+    </div>"""
+
     def quick_panel(self, lang: str) -> str:
-        """첫 화면 오른쪽에 붙는 퀵 툴 목록(OP.GG식 바로가기)."""
+        """첫 화면 오른쪽에 붙는 퀵 툴 목록(OP.GG식 바로가기).
+
+        앞의 HUB_QUICK_VISIBLE 개만 펼치고 나머지는 접어 두어(P1 #06) 첫 화면이
+        게임 목록까지 내려가게 합니다. 펼치기/접기는 static/js/hub.js 가 처리합니다.
+        """
         rows = []
         for index, (key, game_slug, href) in enumerate(HUB_QUICK_LINKS, start=1):
             if game_slug in EXTRA_APPS:
-                game_label = self.P.get(EXTRA_APPS[game_slug].get("label_key", f"nav.{game_slug}"), lang)
+                game_label = self.app_label(game_slug, lang)
             elif game_slug in self.by_slug:
                 game_label = self.by_slug[game_slug].title(lang)
             else:
                 game_label = ""
+            extra = " class=\"is-extra\" hidden" if index > HUB_QUICK_VISIBLE else ""
             rows.append(f"""
-        <li>
+        <li{extra}>
           <a href="{self.hub_tool_href(lang, game_slug, href)}">
             <span class="n mono">{index:02d}</span>
             <span class="t"><b>{esc(self.P.get(f'hub.tool.{key}.short', lang))}</b><small>{esc(game_label)}</small></span>
             <span class="g" aria-hidden="true">→</span>
           </a>
         </li>""")
+        hidden_count = max(0, len(HUB_QUICK_LINKS) - HUB_QUICK_VISIBLE)
+        expand = (f'<button class="hub-quick-expand" type="button" data-quick-expand '
+                  f'data-more="{esc(tpl(self.P.get("hub.quick.expand", lang), n=hidden_count))}" '
+                  f'data-less="{esc(self.P.get("hub.quick.collapse", lang))}" aria-expanded="false">'
+                  f'{esc(tpl(self.P.get("hub.quick.expand", lang), n=hidden_count))}'
+                  f'<span aria-hidden="true">▾</span></button>' if hidden_count else "")
         return f"""
       <aside class="card hub-quick-panel">
         <p class="hub-quick-title">{esc(self.P.get('hub.quick.title', lang))}</p>
-        <ul class="hub-quick-list">{''.join(rows)}
+        <ul class="hub-quick-list" data-quick-list>{''.join(rows)}
         </ul>
+        {expand}
         <a class="hub-quick-more" href="#tools">{esc(self.P.get('hub.quick.more', lang))} →</a>
       </aside>"""
 
@@ -1633,25 +1875,26 @@ class Site:
           </a>
           <span class="release-genre">{esc(g.genres(lang))}</span>
           <span class="release-date mono">{esc(g.release_display(lang) or '—')}</span>
-          <span class="badge {'active' if g.status == 'active' else 'upcoming'}">{esc(self.t('status.' + g.status, lang, g))}</span>
+          {self.state_pair(*self.game_states(g), lang, cls="state-pair--row")}
         </li>"""
             for g in self.games
         )
         for slug, meta in EXTRA_APPS.items():
             releases += f"""
         <li class="release-row">
-          <span class="release-dot" aria-hidden="true" style="background:{esc(meta.get('accent', '#d9b779'))}"></span>
+          <span class="release-dot" aria-hidden="true" style="background:{esc(self.app_accent(slug))}"></span>
           <a class="release-name" href="{self.extra_app_href(slug)}">
-            <strong>{esc(self.P.get(meta.get('label_key', f'nav.{slug}'), lang))}</strong>
-            <small>{esc(meta.get('title_en', ''))}</small>
+            <strong>{esc(self.app_label(slug, lang))}</strong>
+            <small>{esc(self.app_name_en(slug))}</small>
           </a>
           <span class="release-genre">{esc(self.P.get(f'hub.{slug}.genre', lang))}</span>
           <span class="release-date mono">{esc(self.P.get(meta['release_note_key'], lang) if meta.get('release_note_key') else (meta.get('release_note') or meta.get('release') or '—'))}</span>
-          <span class="badge active">{esc(self.t('status.active', lang))}</span>
+          {self.state_pair(*self.app_states(slug), lang, cls="state-pair--row")}
         </li>"""
         search = self.search_box(lang, variant="inline")
         tools = self.tools_section(lang)
         quick = self.quick_panel(lang)
+        personal = self.personal_bar(lang)
         # 순차 오픈 게임이 하나도 없으면(전 타이틀 허브 가동) 안내 문단도 넣지 않습니다.
         genre_note = (f'<p class="genre-note" data-genre-note>{esc(self.P.get("hub.soon.note", lang))}</p>'
                       if self.soon_items() else "")
@@ -1667,8 +1910,8 @@ class Site:
       <div class="hub-hero-copy">
         <p class="eyebrow">{esc(self.P.get('hub.kicker', lang))}</p>
         <h1><span class="h1-name">{esc(self.P.get('hub.title_accent', lang))}</span><span class="h1-line">{esc(self.P.get('hub.title', lang))}</span></h1>
-        <p class="hero-sub">{esc(self.P.get('hub.sub', lang))}</p>
         {search}
+        <p class="hero-sub">{esc(self.P.get('hub.sub', lang))}</p>
         <ul class="hub-stats">
           <li><strong>{game_total}</strong><span>{esc(self.P.get('hub.stats.games', lang))}</span></li>
           <li><strong>{pages_count}</strong><span>{esc(self.P.get('hub.stats.pages', lang))}</span></li>
@@ -1686,6 +1929,7 @@ class Site:
       <h2>{esc(self.P.get('hub.games.title', lang))}</h2>
       <p>{esc(self.P.get('hub.games.sub', lang))}</p>
     </div>
+    {personal}
     {genre_filter}
     <div class="genre-blocks" data-genre-blocks>{cards}
     </div>
@@ -1982,7 +2226,8 @@ class Site:
             else:
                 summary = esc(release_text) + ((" · " + esc(note)) if note else "")
             cards.append(self._card(esc(self.P.get("home.rail.status", lang)),
-                                    f'{big}<p class="nx-note" style="margin-top:9px">{summary}</p>'))
+                                    f'{big}<p class="nx-note" style="margin-top:9px">{summary}</p>'
+                                    f'{self.state_pair(*self.game_states(game), lang, cls="state-pair--rail")}'))
 
         rows = [
             (self.t("home.meta.release", lang, game), esc(game.release_display(lang))),
@@ -2055,7 +2300,10 @@ class Site:
       <p class="nx-lede">{esc(hero_sub)}</p>
       {self._kpi_cells(home, lang)}
     </div>
-    {self._strip_chips(game, lang, released, days)}
+    <div class="nx-strip-side">
+      {self._strip_chips(game, lang, released, days)}
+      {self.state_pair(*self.game_states(game), lang, cls="state-pair--strip")}
+    </div>
   </div>
 </section>
 """
@@ -2203,6 +2451,7 @@ class Site:
       <h1><span class="h1-name">{esc(name)}</span><span class="h1-line">{esc(tr(meta.get('tagline'), lang))}</span></h1>
       <p class="hero-sub">{esc(tr(meta.get('status_label'), lang))} · {esc(meta.get('developer', ''))}</p>
       <div class="meta-row">{platform_badges}</div>
+      {self.state_pair(*self.game_states(game), lang, cls="state-pair--hero")}
       <div class="notice" style="margin-top:1.4rem">
         <div><strong>{esc(self.t("upcoming.notice.title", lang, game))}</strong> — {esc(self.t("upcoming.notice.body", lang, game))}</div>
       </div>
@@ -3164,7 +3413,8 @@ class Site:
             for game, page, title, desc, body, jsonld in pages:
                 scripts = ""
                 if page == "hub":
-                    scripts = f'<script src="{self.asset_url("/assets/js/genre.js")}?v={self.build_id}" defer></script>'
+                    scripts = (f'<script src="{self.asset_url("/assets/js/genre.js")}?v={self.build_id}" defer></script>'
+                               f'\n<script src="{self.asset_url("/assets/js/hub.js")}?v={self.build_id}" defer></script>')
                 elif page == "home" and game.status == "active":
                     scripts = (f'<script>window.__RELEASE__ = {json.dumps({"iso": game.release_iso(), "liveLabel": self.t("home.countdown.live", lang, game)}, ensure_ascii=False)};</script>'
                                f'\n<script src="{self.asset_url("/assets/js/hub-tools.js")}?v={self.build_id}" defer></script>')
@@ -3485,47 +3735,127 @@ ul{{list-style:none;padding:0;display:flex;gap:1rem}} a{{color:{esc(game.theme_v
             "  X-Frame-Options: SAMEORIGIN\n"
         ))
 
+    def app_search_entries(self, slug: str, lang: str) -> list[dict]:
+        """독립 허브 한 개의 검색 항목 — 게임 한 건 + 하위 탭/도구 전부.
+
+        허브 자체는 한국어 화면이라 언어별로 같은 주소를 넣고 titles 만 번역합니다.
+        (영문 검색어로도 들어갈 수 있게 하는 것이 목적입니다.)
+        """
+        meta = self.app_meta(slug)
+        name = self.app_label(slug, lang)
+        name_en = self.app_name_en(slug)
+        url = self.extra_app_href(slug)
+        cover = self.cover_url(slug)
+        color = self.app_accent(slug)
+        genre = self.genre_of.get(slug, "")
+        nav_label = self.P.get(EXTRA_APPS[slug].get("label_key", f"nav.{slug}"), lang)
+        aliases = [str(a) for a in (meta.get("aliases") or [])]
+        card_key = f"hub.{slug}.card"
+        summary = self.P.get(card_key, lang) if self.P.has(card_key) else ""
+        game_state, data_state = self.app_states(slug)
+        state_text = (f'{self.P.get("state.game." + game_state, lang)} · '
+                      f'{self.P.get("state.data." + data_state, lang)}')
+        entries = [{
+            "kind": "game", "cat": "game", "title": name,
+            "sub": summary or state_text,
+            "url": url,
+            "badge": self.P.get("search.cat.game", lang),
+            "img": cover, "color": color, "genre": genre, "ui": "ko",
+            "related_badge": self.P.get("search.cat.related", lang),
+            "state": state_text,
+            "keys": dedupe_keys(" ".join(filter(None, [name, name_en, nav_label, slug, "hub", "허브"] + aliases))),
+        }]
+        for tool in meta.get("tools") or []:
+            title = tr(tool.get("label"), lang)
+            if not title:
+                continue
+            href = str(tool.get("href") or "")
+            if not href.startswith("#"):
+                continue
+            cat = str(tool.get("cat") or "tool")
+            entries.append({
+                "kind": "tool", "cat": cat, "title": title,
+                "sub": name,
+                "url": url + href,
+                "badge": self.P.get(f"search.cat.{cat}", lang),
+                "img": cover, "color": color, "genre": genre, "ui": "ko",
+                "keys": dedupe_keys(" ".join(filter(None, [title, name, name_en, slug]
+                                                   + aliases
+                                                   + [str(a) for a in (tool.get("aliases") or [])]))),
+            })
+        return entries
+
     def search_index(self) -> dict:
         entries = []
         for lang in self.languages:
             entries.append({
-                "kind": "hub", "lang": lang, "title": self.site_name,
+                "kind": "hub", "cat": "game", "lang": lang, "title": self.site_name,
                 "sub": self.P.get("site.tagline", lang), "url": self.url(lang, None, "hub"),
                 "badge": self.P.get("search.kind.hub", lang),
+                "img": "", "color": "#ff2e63", "genre": "",
                 "keys": " ".join(["gmeta", "넥사", self.site_name, "hub", "허브",
                                   "games", "게임 목록", "홈", "home"]),
             })
             for game in self.games:
                 aliases = " ".join(GAME_SEARCH_ALIASES.get(game.slug, []))
+                cover = self.cover_url(game.slug)
+                accent = game.theme_value("accent", "#ff2e63")
+                genre = self.genre_of.get(game.slug, "")
+                game_state, data_state = self.game_states(game)
                 for entry in game.search_entries(lang, self.url, self.t):
                     entry["lang"] = lang
+                    entry["img"] = cover
+                    entry["color"] = accent
+                    entry["genre"] = genre
+                    entry.setdefault("cat", "game")
+                    if entry["kind"] == "game":
+                        # 카드·출시 일정과 같은 상태 두 값을 검색 결과 부제로도 보여 줍니다.
+                        entry["badge"] = self.P.get(f"search.cat.game", lang)
+                        entry["related_badge"] = self.P.get("search.cat.related", lang)
+                        entry["state"] = f'{self.P.get("state.game." + game_state, lang)} · '\
+                                        f'{self.P.get("state.data." + data_state, lang)}'
+                    else:
+                        entry["badge"] = self.P.get(f"search.cat.{entry['cat']}", lang) \
+                            if entry["cat"] in ("game", "tool", "stats", "guide", "related") \
+                            else self.P.get("search.kind.character", lang)
                     if aliases:
                         entry["keys"] = " ".join(filter(None, [entry.get("keys", ""), aliases]))
+                    entry["keys"] = dedupe_keys(entry.get("keys", ""))
+                    entries.append(entry)
+            for slug in EXTRA_APPS:
+                for entry in self.app_search_entries(slug, lang):
+                    entry["lang"] = lang
                     entries.append(entry)
             for page_id in STATIC_PAGES:
                 if page_id == "guides":
                     title = self.P.get("guides.title", lang)
                     sub = self.P.get("guides.sub", lang)
                     keys = " ".join([title, "guide", "guides", "가이드", "指南", "how to", "공략"])
+                    cat = "guide"
                 else:
                     entry_data = (self.pages_data.get("pages") or {})[page_id]
                     label = f"data/pages.json pages.{page_id}"
                     title = multi(entry_data.get("title"), lang, label)
                     sub = multi(entry_data.get("summary"), lang, label)
                     keys = " ".join([title, page_id, self.site_name])
+                    cat = "guide"
                 entries.append({
-                    "kind": "page", "lang": lang, "title": title, "sub": sub,
+                    "kind": "page", "cat": cat, "lang": lang, "title": title, "sub": sub,
                     "url": self.static_url(lang, page_id),
-                    "badge": self.P.get("search.kind.page", lang), "keys": keys,
+                    "badge": self.P.get(f"search.cat.{cat}", lang), "keys": dedupe_keys(keys),
+                    "img": "", "color": "#8b93a7", "genre": "",
                 })
             for guide in self.guides:
                 game_name = self.by_slug[guide.game].title(lang) if guide.game else self.site_name
                 entries.append({
-                    "kind": "guide", "lang": lang, "title": guide.title(lang),
+                    "kind": "guide", "cat": "guide", "lang": lang, "title": guide.title(lang),
                     "sub": guide.summary(lang), "url": self.guide_url(lang, guide),
-                    "badge": self.P.get("guides.badge", lang),
-                    "keys": " ".join(filter(None, [guide.search_blob(lang), game_name,
-                                                   " ".join(guide.tags), "가이드", "guide", "指南"])),
+                    "badge": self.P.get("search.cat.guide", lang),
+                    "img": self.cover_url(guide.game) if guide.game else "",
+                    "color": self.by_slug[guide.game].theme_value("accent", "#ff2e63") if guide.game else "#8b93a7",
+                    "genre": self.genre_of.get(guide.game, "") if guide.game else "",
+                    "keys": dedupe_keys(" ".join(filter(None, [guide.search_blob(lang), game_name,
+                                                              " ".join(guide.tags), "가이드", "guide", "指南"]))),
                 })
         return {"generated_at": self.build_date, "build_id": self.build_id, "entries": entries}
 
@@ -3577,16 +3907,23 @@ ul{{list-style:none;padding:0;display:flex;gap:1rem}} a{{color:{esc(game.theme_v
         if not EXTRA_DIR.exists():
             return 0
         count = 0
+        # EXTRA_APPS 에 아직 등록되지 않은 폴더(다른 작업이 만드는 중인 허브)는 경고만 남기고 건너뜁니다.
+        # 등록하면 다음 빌드부터 자동으로 dist/ 루트에 올라갑니다.
+        skipped: set[str] = set()
         for path in sorted(EXTRA_DIR.rglob("*")):
             if not path.is_file():
                 continue
             rel = path.relative_to(EXTRA_DIR).as_posix()
+            top = rel.split("/")[0] if "/" in rel else ""
+            if top not in EXTRA_APPS:
+                if top not in skipped:
+                    print(f"[build] 안내: site/extra/{top}/ 는 EXTRA_APPS 에 없어 건너뜁니다 — 등록하면 함께 배포됩니다.")
+                    skipped.add(top)
+                continue
             text = path.read_text(encoding="utf-8")
             lang = self.default_lang
             if "{{NAV}}" in text:
                 slug = rel.split("/")[0]
-                if slug not in EXTRA_APPS:
-                    die(f"site/extra/{rel}: {{{{NAV}}}} 를 쓰려면 첫 폴더가 EXTRA_APPS 의 slug 여야 합니다.")
                 lang = EXTRA_APPS[slug].get("lang", self.default_lang)
                 text = text.replace("{{NAV}}", self.nav(lang, slug, None))
             if rel.endswith(".html"):

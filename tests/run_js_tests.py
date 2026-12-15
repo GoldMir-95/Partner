@@ -287,15 +287,19 @@ def run_map_filter() -> int:
 def run_search_filter() -> int:
     entries = [
         {"kind": "game", "lang": "ko", "title": "아난타", "sub": "2027-01-15 출시",
-         "url": "/ko/ananta/", "badge": "운영 중", "keys": "ananta 아난타 넷이즈 netease"},
+         "url": "/ko/ananta/", "badge": "운영 중", "cat": "game", "keys": "ananta 아난타 넷이즈 netease"},
         {"kind": "game", "lang": "en", "title": "ANANTA", "sub": "Launch 2027-01-15",
-         "url": "/en/ananta/", "badge": "Active", "keys": "ananta netease"},
+         "url": "/en/ananta/", "badge": "Active", "cat": "game", "keys": "ananta netease"},
+        {"kind": "game", "lang": "ko", "title": "포켓몬 챔피언스", "sub": "18타입 상성",
+         "url": "/pokemon/", "badge": "게임", "cat": "game", "keys": "포켓몬 포챔스 pokemon champions 상성 타입"},
+        {"kind": "game", "lang": "ko", "title": "실버 팰리스", "sub": "추리 어드벤처",
+         "url": "/silver-palace/", "badge": "게임", "cat": "game", "keys": "실팰 silver palace 실버팰리스"},
         {"kind": "character", "lang": "ko", "title": "캡틴", "sub": "주인공 · A.C.D. 특수 태스크포스 캡틴",
-         "url": "/ko/ananta/characters/#char-captain", "badge": "캐릭터", "keys": "captain 캡틴 A.C.D."},
+         "url": "/ko/ananta/characters/#char-captain", "badge": "캐릭터", "cat": "character", "keys": "captain 캡틴 A.C.D."},
         {"kind": "page", "lang": "ko", "title": "아난타 · 피해 계산기", "sub": "DPS와 TTK를 실시간 계산",
-         "url": "/ko/ananta/tools/calculator/", "badge": "페이지", "keys": "아난타 계산기 calculator dps"},
+         "url": "/ko/ananta/tools/calculator/", "badge": "도구", "cat": "tool", "keys": "아난타 계산기 calculator dps"},
         {"kind": "page", "lang": "ko", "title": "아난타 · 지도 허브", "sub": "노바시티 구역 필터",
-         "url": "/ko/ananta/map/", "badge": "페이지", "keys": "아난타 지도 map 노바시티"},
+         "url": "/ko/ananta/map/", "badge": "도구", "cat": "tool", "keys": "아난타 지도 map 노바시티"},
     ]
     setup = f"""
     {PRELUDE}
@@ -332,8 +336,80 @@ def run_search_filter() -> int:
     if not both or "/map/" not in both[0]["url"]:
         problems.append(f"두 토큰 AND 검색 오류: {both}")
 
+    # 초성·띄어쓰기 무시·오타 보정
+    chosung = search("ㅇㄴㅌ")
+    if not chosung or chosung[0]["title"] != "아난타":
+        problems.append(f"초성 'ㅇㄴㅌ' 결과 오류: {chosung}")
+    no_space = search("실버팰리스")
+    if not no_space or no_space[0]["title"] != "실버 팰리스":
+        problems.append(f"띄어쓰기 무시 검색 오류: {no_space}")
+    typo = search("포캣몬")
+    if not typo or not typo[0]["url"].startswith("/pokemon/"):
+        problems.append(f"오타 보정 검색 오류: {typo}")
+
     print(f"[js] search.js — '캡'→{captain[0]['title'] if captain else '없음'} · "
-          f"'계산기'→{calc[0]['title'] if calc else '없음'} · 두 토큰→{both[0]['title'] if both else '없음'}")
+          f"'계산기'→{calc[0]['title'] if calc else '없음'} · 두 토큰→{both[0]['title'] if both else '없음'} · "
+          f"'ㅇㄴㅌ'→{chosung[0]['title'] if chosung else '없음'} · '포캣몬'→{typo[0]['title'] if typo else '없음'}")
+    for problem in problems:
+        print(f"[js] 실패: {problem}", file=sys.stderr)
+    return 0 if not problems else 1
+
+
+def run_search_index() -> int:
+    """빌드된 실제 검색 인덱스로 약칭·초성·오타 입력을 확인합니다 (게임 14종 전부)."""
+    indexes = sorted((ROOT / "dist" / "assets" / "data").glob("search-*.json"))
+    if not indexes:
+        print("[js] 실패: dist/assets/data/search-*.json 이 없습니다 — build.py 를 먼저 실행하세요.",
+              file=sys.stderr)
+        return 1
+    entries = json.loads(indexes[-1].read_text(encoding="utf-8")).get("entries") or []
+    src = (JS / "search.js").read_text(encoding="utf-8")
+    ctx = quickjs.Context()
+    ctx.eval(PRELUDE)
+    ctx.eval('document.documentElement.getAttribute = function () { return "ko"; };')
+    ctx.eval(src)
+    ctx.eval(f"var entries = {json.dumps(entries, ensure_ascii=False)};")
+
+    def search(query, lang="ko"):
+        raw = ctx.eval(f'JSON.stringify(__MIRSEARCH__.filter(entries, {json.dumps(query, ensure_ascii=False)}, "{lang}"))')
+        return json.loads(raw)
+
+    # (검색어, 1위 결과 주소에 반드시 들어 있어야 하는 조각)
+    cases = [
+        ("롤", "/lol/"), ("LoL", "/lol/"), ("증바람", "/lol/"),
+        ("포켓몬", "/pokemon/"), ("포챔스", "/pokemon/"),
+        ("원신", "/genshin/"), ("실버 팰리스", "/silver-palace/"), ("실팰", "/silver-palace/"),
+        ("무한대", "/ananta/"), ("롤체", "/tft/"), ("슬더스", "/sts2/"), ("붕스", "/starrail/"),
+        ("메이플", "/maplestory/"), ("명조", "/wuwa/"), ("아크", "/arc-raiders/"), ("배그", "/dednet/"),
+        ("ㄹ", "/lol/"), ("ㅇㅅ", "/genshin/"), ("ㅁㅈ", "/wuwa/"), ("ㅍㅋㅁ", "/pokemon/"),
+        ("실버팰리스", "/silver-palace/"), ("포캣몬", "/pokemon/"),
+    ]
+    problems = []
+    for query, fragment in cases:
+        result = search(query)
+        if not result:
+            problems.append(f"'{query}' 결과 0건")
+        elif fragment not in result[0]["url"]:
+            problems.append(f"'{query}' 1위가 {result[0]['url']} (기대 {fragment})")
+    # 여러 단어 + 하위 도구
+    depth = search("포켓몬 상성")
+    if not any("/pokemon/#tab-type" in item["url"] for item in depth):
+        problems.append(f"'포켓몬 상성'에서 타입 상성 도구를 찾지 못함: {[i['url'] for i in depth]}")
+    tiers = search("티어표")
+    if not tiers:
+        problems.append("'티어표' 결과 0건")
+    # 영어 페이지에서도 독립 허브가 잡히는지
+    en = search("league", "en")
+    if not en or "/lol/" not in en[0]["url"]:
+        problems.append(f"영문 'league' 검색 오류: {[i['url'] for i in en[:3]]}")
+    # 카테고리 배지 값
+    badges = {item.get("cat") for item in search("계산기")}
+    if not badges & {"tool", "stats"}:
+        problems.append(f"검색 결과 카테고리 값이 없음: {badges}")
+
+    print(f"[js] search index — 항목 {len(entries)}건 · 검증 {len(cases)}개 검색어 · "
+          f"'롤'→{search('롤')[0]['title'] if search('롤') else '없음'} · "
+          f"'ㅍㅋㅁ'→{search('ㅍㅋㅁ')[0]['title'] if search('ㅍㅋㅁ') else '없음'}")
     for problem in problems:
         print(f"[js] 실패: {problem}", file=sys.stderr)
     return 0 if not problems else 1
@@ -408,8 +484,241 @@ def run_genre_filter() -> int:
     return 0 if not problems else 1
 
 
+def run_hub_personal() -> int:
+    """허브 개인화 — ★ 즐겨찾기 토글·목록·최근 방문 바 (P1 #08 #09)."""
+    setup = f"""
+    {PRELUDE}
+    var __click = null;
+    document.addEventListener = function (type, fn) {{ if (type === "click") __click = fn; }};
+    document.body = __mkEl("body", "");
+    document.body.hasAttribute = function () {{ return false; }};
+    function makeCard(slug, name, url, color) {{
+      var el = __mkEl("card_" + slug, "");
+      el.hasAttribute = function (k) {{ return this["attr_" + k] !== undefined; }};
+      el.setAttribute("data-slug", slug);
+      el.style = {{ getPropertyValue: function () {{ return color; }} }};
+      el.querySelector = function (sel) {{
+        if (sel === "a.game-card-main") {{ var a = __mkEl("a_" + slug, ""); a.getAttribute = function (k) {{ return k === "href" ? url : null; }}; return a; }}
+        if (sel === ".game-card-name") {{ var n = __mkEl("n_" + slug, ""); n.childNodes = [{{ textContent: name }}]; return n; }}
+        return null;
+      }};
+      return el;
+    }}
+    function makeButton(slug, name, url, color) {{
+      var b = __mkEl("btn_" + slug, "");
+      b.tagName = "BUTTON";
+      b.hasAttribute = function (k) {{ return this["attr_" + k] !== undefined; }};
+      b.setAttribute("data-fav-toggle", slug);
+      b.setAttribute("data-fav-name", name);
+      b.setAttribute("data-fav-url", url);
+      b.setAttribute("data-fav-color", color);
+      b.setAttribute("data-fav-img", "");
+      b.setAttribute("data-fav-label", "즐겨찾기에 추가");
+      b.setAttribute("data-fav-label-on", "즐겨찾기에서 빼기");
+      return b;
+    }}
+    var cards = [makeCard("lol", "리그 오브 레전드", "/lol/", "#c8aa6e"),
+                 makeCard("tft", "전략적 팀 전투", "/tft/", "#eab308")];
+    var buttons = [makeButton("lol", "리그 오브 레전드", "/lol/", "#c8aa6e"),
+                   makeButton("tft", "전략적 팀 전투", "/tft/", "#eab308")];
+    var favList = __mkEl("favList", "");
+    var favEmpty = __mkEl("favEmpty", ""); favEmpty.hidden = false;
+    var favCount = __mkEl("favCount", ""); favCount.hidden = true;
+    var favClear = __mkEl("favClear", ""); favClear.hidden = true;
+    var recentBlock = __mkEl("recentBlock", ""); recentBlock.hidden = true;
+    var recentList = __mkEl("recentList", "");
+    document.querySelectorAll = function (sel) {{
+      if (sel === "[data-slug]") return cards;
+      if (sel === "[data-fav-toggle]") return buttons;
+      return [];
+    }};
+    document.querySelector = function (sel) {{
+      if (sel === "[data-fav-list]") return favList;
+      if (sel === "[data-fav-empty]") return favEmpty;
+      if (sel === "[data-fav-count]") return favCount;
+      if (sel === "[data-fav-clear]") return favClear;
+      if (sel === "[data-recent-block]") return recentBlock;
+      if (sel === "[data-recent-list]") return recentList;
+      if (sel === "[data-fav-toggle=\\"lol\\"]") return buttons[0];
+      return null;
+    }};
+    window.localStorage.setItem("nexa:visited:v1", JSON.stringify([
+      {{ slug: "lol", title: "LoL", url: "/lol/", t: 1 }}, {{ slug: "tft", title: "TFT", url: "/tft/", t: 2 }}
+    ]));
+    """
+    src = (JS / "hub.js").read_text(encoding="utf-8")
+    ctx = quickjs.Context()
+    ctx.eval(setup)
+    ctx.eval(src)
+
+    problems = []
+    if not ctx.eval("recentBlock.hidden") is False:
+        problems.append("최근 방문 바가 보이지 않음")
+    if ctx.eval("recentList.children.length") != 2:
+        problems.append(f"최근 방문 칩 {ctx.eval('recentList.children.length')}개 (기대 2)")
+    if ctx.eval("favEmpty.hidden") is not False:
+        problems.append("즐겨찾기가 비었을 때 안내가 보이지 않음")
+
+    ctx.eval('__click({ target: buttons[0], preventDefault: function () {} });')
+    stored = json.loads(ctx.eval('window.localStorage.getItem("nexa:favs:v1")'))
+    if not stored or stored[0]["slug"] != "lol":
+        problems.append(f"★ 클릭 후 저장된 즐겨찾기 오류: {stored}")
+    if ctx.eval('buttons[0].getAttribute("aria-pressed")') != "true":
+        problems.append("★ 클릭 후 aria-pressed 가 true 가 아님")
+    if ctx.eval("favList.children.length") != 1 or ctx.eval("favEmpty.hidden") is not True:
+        problems.append("즐겨찾기 목록/안내 상태 오류")
+
+    ctx.eval('__click({ target: buttons[0], preventDefault: function () {} });')
+    stored = json.loads(ctx.eval('window.localStorage.getItem("nexa:favs:v1")'))
+    if stored:
+        problems.append(f"★ 다시 클릭해도 즐겨찾기가 지워지지 않음: {stored}")
+
+    print(f"[js] hub.js — 최근 방문 {ctx.eval('recentList.children.length')}건 · "
+          f"즐겨찾기 토글 {'OK' if not problems else '오류'}")
+    for problem in problems:
+        print(f"[js] 실패: {problem}", file=sys.stderr)
+    return 0 if not problems else 1
+
+
+def run_search_ui() -> int:
+    """검색창 비어 있을 때 최근/인기 검색어 칩과 결과 목록이 실제로 그려지는지 (P1 #10)."""
+    entries = [
+        {"kind": "game", "lang": "ko", "title": "리그 오브 레전드", "sub": "증강 3택 비교",
+         "url": "/lol/", "badge": "게임", "cat": "game", "keys": "롤 lol 증바람",
+         "img": "/assets/img/games/lol.webp", "color": "#c8aa6e", "state": "정식 출시 · 데이터 연동 완료"},
+        {"kind": "tool", "lang": "ko", "title": "증바람 3택 비교기", "sub": "리그 오브 레전드",
+         "url": "/lol/#tab-mayhem", "badge": "도구", "cat": "tool", "keys": "증바람 롤 lol"},
+    ]
+    setup = f"""
+    {PRELUDE}
+    document.documentElement.getAttribute = function () {{ return "ko"; }};
+    setTimeout = function (fn) {{ fn(); return 1; }};
+    clearTimeout = function () {{}};
+    window.fetch = function () {{
+      return Promise.resolve({{ ok: true, json: function () {{ return Promise.resolve({{ entries: ENTRY_DATA }}); }} }});
+    }};
+    var ENTRY_DATA = {json.dumps(entries, ensure_ascii=False)};
+    var input = __mkEl("q", ""); input.tagName = "INPUT";
+    var panel = __mkEl("panel", ""); panel.hidden = true;
+    var list = __mkEl("list", "");
+    var chips = __mkEl("chips", ""); chips.hidden = true;
+    var status = __mkEl("status", ""); status.hidden = true;
+    var empty = __mkEl("empty", ""); empty.hidden = true;
+    var clearBtn = __mkEl("clear", ""); clearBtn.hidden = true;
+    var root = __mkEl("root", "");
+    root.getAttribute = function (k) {{
+      if (k === "data-popular") return "롤 증바람|포켓몬 상성|실버 팰리스";
+      if (k === "data-label-recent") return "최근 검색어";
+      if (k === "data-label-popular") return "인기 검색어";
+      if (k === "data-label-clear") return "전체 지우기";
+      if (k === "data-label-tip") return "초성도 됩니다";
+      return null;
+    }};
+    root.contains = function () {{ return true; }};
+    root.querySelector = function (sel) {{
+      return {{"[data-search-input]": input, "[data-search-panel]": panel, "[data-search-results]": list,
+        "[data-search-chips]": chips, "[data-search-status]": status, "[data-search-empty]": empty,
+        "[data-search-clear]": clearBtn}}[sel] || null;
+    }};
+    document.querySelectorAll = function (sel) {{ return sel === "[data-search-box]" ? [root] : []; }};
+    window.localStorage.setItem("nexa:recent-search:v1", JSON.stringify(["실버 팰리스"]));
+    """
+    src = (JS / "search.js").read_text(encoding="utf-8")
+    ctx = quickjs.Context()
+    ctx.eval(setup)
+    ctx.eval(src)
+    for _ in range(20):
+        if not ctx.execute_pending_job():
+            break
+
+    problems = []
+    ctx.eval("input.value = ''; input._h.focus();")
+    for _ in range(20):
+        if not ctx.execute_pending_job():
+            break
+    chips_html = ctx.eval("chips.innerHTML")
+    for needle in ("최근 검색어", "실버 팰리스", "인기 검색어", "롤 증바람", "초성도 됩니다"):
+        if needle not in (chips_html or ""):
+            problems.append(f"칩 영역에 '{needle}' 없음")
+    if ctx.eval("list.children.length") < 1:
+        problems.append("비어 있을 때 기본 게임 목록이 없음")
+
+    ctx.eval("input.value = '증바람'; input._h.input();")
+    for _ in range(20):
+        if not ctx.execute_pending_job():
+            break
+    first = ctx.eval("list.children.length ? list.children[0].innerHTML : ''")
+    if "3택 비교기" not in (first or "") or "<mark>" not in (first or ""):
+        problems.append("'증바람' 검색 결과가 그려지지 않음")
+    if 'data-cat="tool"' not in (first or ""):
+        problems.append("결과 배지(카테고리)가 없음")
+    if "quick-result-thumb" not in (first or ""):
+        problems.append("결과 썸네일이 없음")
+
+    print(f"[js] search ui — 칩 {len(chips_html or '')}자 · '증바람' 결과 {'OK' if not problems else '오류'}")
+    for problem in problems:
+        print(f"[js] 실패: {problem}", file=sys.stderr)
+    return 0 if not problems else 1
+
+
+def run_visit_recorder() -> int:
+    """chrome.js — 독립 허브 방문은 '최근 방문'에 남기고, 멀티게임 허브 페이지는 남기지 않는다 (P1 #09)."""
+    src = (JS / "chrome.js").read_text(encoding="utf-8")
+    prelude = '''
+    var __store = {};
+    var window = globalThis;
+    window.localStorage = {
+      getItem: function (k) { return __store[k] === undefined ? null : __store[k]; },
+      setItem: function (k, v) { __store[k] = String(v); },
+      removeItem: function (k) { delete __store[k]; }
+    };
+    var __drop = function () {};
+    var document = {
+      body: { hasAttribute: function (n) { return __isBase; } },
+      querySelector: function (sel) {
+        if (sel === 'link[rel="canonical"]') return { getAttribute: function () { return __canonical; } };
+        if (sel === '.nx-brand-title') return { textContent: __brand };
+        return null;
+      },
+      querySelectorAll: function () { return []; },
+      addEventListener: __drop
+    };
+    '''
+    problems = []
+    cases = [
+        # (base 페이지인가, canonical, brand, hash, 기대 slug)
+        (False, "https://goldmir-95.github.io/lol/", "리그 오브 레전드", "#tab-augments", "lol"),
+        (False, "https://goldmir-95.github.io/wuwa/", "명조", "", "wuwa"),
+        (False, "https://goldmir-95.github.io/ko/", "게임 허브", "", None),
+        (True, "https://goldmir-95.github.io/ko/ananta/", "무한대(ANANTA)", "", None),
+    ]
+    for is_base, canonical, brand, hash, expected in cases:
+        ctx = quickjs.Context()
+        ctx.eval(
+            "var __isBase = " + ("true" if is_base else "false") + ";"
+            "var __canonical = %s; var __brand = %s; var location = {hash: %s};"
+            % (json.dumps(canonical), json.dumps(brand, ensure_ascii=False), json.dumps(hash))
+        )
+        ctx.eval(prelude)
+        ctx.eval(src)
+        raw = ctx.eval('__store["nexa:visited:v1"] || ""')
+        items = json.loads(raw) if raw else []
+        got = items[0]["slug"] if items else None
+        if got != expected:
+            problems.append(f"{canonical} → 기록 {got!r} (기대 {expected!r})")
+        elif expected and not items[0]["url"].startswith(canonical.replace("https://goldmir-95.github.io", "")):
+            problems.append(f"{canonical} 기록 주소 {items[0]['url']!r}")
+
+    print(f"[js] chrome.js — 방문 기록 {len(cases)}개 경우 확인")
+    for problem in problems:
+        print(f"[js] 실패: {problem}", file=sys.stderr)
+    return 0 if not problems else 1
+
+
 def main() -> int:
-    codes = [run_calculator(), run_characters_filter(), run_map_filter(), run_search_filter(), run_genre_filter()]
+    codes = [run_calculator(), run_characters_filter(), run_map_filter(), run_search_filter(),
+             run_genre_filter(), run_search_index(), run_hub_personal(), run_search_ui(),
+             run_visit_recorder()]
     if any(codes):
         print("[js] 일부 테스트 실패", file=sys.stderr)
         return 1
