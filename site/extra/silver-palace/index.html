@@ -134,17 +134,16 @@
   }
   .topbar-inner { display: flex; align-items: center; gap: 18px; min-height: 62px; }
 
-  .brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand { display: inline-flex; align-items: center; gap: 9px; min-width: 0; }
   .brand-mark {
     display: grid; place-items: center; width: 28px; height: 28px; flex: none;
     border-radius: 8px; border: 1px solid var(--gold-line);
     background: linear-gradient(150deg, rgba(216, 180, 108, 0.3), rgba(216, 180, 108, 0.06));
     color: var(--gold-2); font-size: 12px; font-weight: 800; letter-spacing: 0;
   }
-  .brand-meta { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
-  .brand-site { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-3); }
-  .brand-title { font-size: 14px; font-weight: 700; white-space: nowrap; }
-  .brand-title span { color: var(--text-3); font-weight: 500; }
+  .brand-site { font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-3); }
+  .brand-sep { color: var(--line-2); font-size: 12px; }
+  .brand-title { font-size: 14.5px; font-weight: 700; white-space: nowrap; letter-spacing: -0.01em; }
 
   .topnav { display: flex; align-items: center; gap: 2px; margin-left: 6px; }
   .topnav a {
@@ -240,7 +239,7 @@
 
   .hero h1 { font-size: clamp(27px, 4vw, 40px); letter-spacing: -0.035em; }
   .hero h1 em {
-    display: block; margin-top: 10px; font-style: normal;
+    display: block; margin-top: 12px; font-style: normal;
     font-size: clamp(14px, 1.9vw, 17px); font-weight: 600; letter-spacing: -0.01em; color: var(--text-2);
   }
   .hero-lead { margin-top: 16px; font-size: 14.5px; line-height: 1.75; color: var(--text-2); max-width: 58ch; }
@@ -449,6 +448,12 @@
   .empty p { margin: 0; font-size: 12.8px; line-height: 1.7; color: var(--text-2); max-width: 56ch; }
   .empty-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 
+  .empty--flush {
+    margin: 16px 0 0; padding: 16px 0 2px;
+    border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent;
+  }
+  .empty--flush p { max-width: 68ch; }
+
   /* 결과 목록 · 상세 */
   .master-detail { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr); gap: 14px; margin-top: 14px; align-items: start; }
   @media (max-width: 900px) { .master-detail { grid-template-columns: 1fr; } }
@@ -502,7 +507,18 @@
     border: 1px solid var(--line); background: var(--surface-2); font-size: 12.8px; line-height: 1.6;
   }
   .step-item:last-child { margin-bottom: 0; }
-  .step-item input[type="checkbox"] { margin: 3px 0 0; accent-color: var(--gold); flex: none; width: 14px; height: 14px; }
+  .step-item input[type="checkbox"] {
+    appearance: none; -webkit-appearance: none; position: relative;
+    margin: 2px 0 0; flex: none; width: 15px; height: 15px; border-radius: 4px;
+    border: 1px solid var(--line-2); background: var(--bg); cursor: pointer;
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .step-item input[type="checkbox"]:hover { border-color: var(--gold-line); }
+  .step-item input[type="checkbox"]:checked { background: var(--gold); border-color: var(--gold); }
+  .step-item input[type="checkbox"]:checked::after {
+    content: ""; position: absolute; left: 4px; top: 1px; width: 4px; height: 8px;
+    border: solid #1a1409; border-width: 0 2px 2px 0; transform: rotate(42deg);
+  }
   .step-item.done { opacity: .55; }
   .step-item.done > span { text-decoration: line-through; }
   .step-item strong { color: var(--text); }
@@ -659,10 +675,9 @@
   <div class="shell topbar-inner">
     <a class="brand" href="{{BASE}}/silver-palace/" aria-label="실버 팰리스 공략 허브">
       <span class="brand-mark" aria-hidden="true">G</span>
-      <span class="brand-meta">
-        <span class="brand-site">GMeta</span>
-        <span class="brand-title">실버 팰리스 <span>공략</span></span>
-      </span>
+      <span class="brand-site">GMeta</span>
+      <span class="brand-sep" aria-hidden="true">/</span>
+      <span class="brand-title">실버 팰리스</span>
     </a>
 
     <nav class="topnav" aria-label="실버 팰리스 허브 메뉴">
@@ -796,7 +811,7 @@
           <p class="head-label">Tools</p>
           <h2 style="margin-top:6px">실전 도구</h2>
         </div>
-        <p>탭을 바꾸면 같은 자리에서 도구가 바뀝니다.</p>
+        <p>임무 검색 · 추리 도구 · 속성 파티 · 활력 계산 · 1.0 루틴</p>
       </div>
 
       <div class="toptabs" role="tablist" aria-label="실버 팰리스 도구">
@@ -854,9 +869,8 @@
             <button type="button" class="chip" data-filter="uncompleted" onclick="setMissionFilter('uncompleted')">미완료만</button>
             <button type="button" class="chip" data-filter="fav" onclick="setMissionFilter('fav')">저장함</button>
           </div>
-        </div>
 
-        <div id="zero-published-box" class="empty" hidden>
+        <div id="zero-published-box" class="empty empty--flush" hidden>
           <span class="empty-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-inbox"></use></svg></span>
           <h3 id="empty-title">아직 정리된 임무가 없습니다</h3>
           <p id="empty-desc">
@@ -868,7 +882,9 @@
             <a class="btn btn--quiet btn--sm" href="{{BASE}}/ko/guides/silver-palace-world-detective-combat/">추리·전투 가이드</a>
             <a class="btn btn--quiet btn--sm" href="https://silverpalace.elementagames.com/ko-kr/newsDetail?id=246" target="_blank" rel="noopener noreferrer">정식 출시 FAQ</a>
           </div>
-        </div>
+                </div>
+
+</div>
 
         <div id="search-workspace" class="master-detail" hidden>
           <div>
