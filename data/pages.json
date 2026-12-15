@@ -1,0 +1,738 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-15",
+  "notice": "소개·문의·개인정보처리방침·이용약관 본문입니다. 문장 안의 {email} 은 config.json 의 contact_email 로 바뀝니다. 새 문단은 blocks 배열에 p·h3·note·list·table 중 하나로 넣으면 됩니다.",
+  "pages": {
+    "about": {
+      "title": {
+        "ko": "사이트 소개",
+        "en": "About GMeta",
+        "zh-Hant": "關於 GMeta"
+      },
+      "description": {
+        "ko": "GMeta는 신작 게임의 출시 정보·캐릭터 DB·피해 계산기·지도를 한 주소에 모으는 비공식 정보 사이트입니다. 편집 원칙과 운영 방식을 소개합니다.",
+        "en": "GMeta is an unofficial info site that puts release facts, character databases, damage calculators and maps for new games in one place. Here is how it is run and edited.",
+        "zh-Hant": "GMeta 是將新作遊戲的上市資訊、角色資料庫、傷害計算器與地圖集中於一個網址的非官方資訊站。以下說明編輯原則與營運方式。"
+      },
+      "summary": {
+        "ko": "게임 하나를 고르면 숫자와 지도가 따라오는 정보 사이트. 광고로 운영되는 개인 프로젝트입니다.",
+        "en": "An info site where picking a game brings the numbers and maps with it. A personal project, funded by advertising.",
+        "zh-Hant": "選一款遊戲，數值與地圖隨之而來的資訊站；由廣告支持的個人專案。"
+      },
+      "updated_at": "2026-12-15",
+      "sections": [
+        {
+          "id": "what-gmeta-is",
+          "title": {
+            "ko": "GMeta가 하는 일",
+            "en": "What GMeta does",
+            "zh-Hant": "GMeta 做的事"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ko": "GMeta는 신작 게임의 정보를 한 주소에 모으는 비공식 정보 사이트입니다. 게임을 하나 고르면 출시일과 플랫폼, 캐릭터 데이터베이스, 무기 피해 계산기, 지도 페이지가 같은 자리에 열립니다. 게임이 늘어도 주소 규칙과 도구의 위치가 그대로 유지되도록 처음부터 게임 단위로 구조를 나눴습니다.",
+                "en": "GMeta is an unofficial info site that gathers what is known about new games in one address. Pick a game and its release facts, platforms, character database, weapon damage calculator and map open in the same place. The structure was split per game from the start so that URLs and tool locations stay put as titles are added.",
+                "zh-Hant": "GMeta 是將新作遊戲資訊集中於一個網址的非官方資訊站。選擇一款遊戲，上市資訊、平台、角色資料庫、武器傷害計算器與地圖便在同一位置開啟。架構自始以遊戲為單位切分，新增作品時網址規則與工具位置維持不變。"
+              }
+            },
+            {
+              "type": "p",
+              "text": {
+                "ko": "지금은 아난타(ANANTA)의 데이터가 채워져 있고, 팰월드 모바일과 PUBG: DED.NET은 출시 전 확인된 정보만 모으고 있습니다. 데이터가 공개되는 대로 캐릭터 DB·계산기·지도가 차례로 열립니다.",
+                "en": "ANANTA currently has live data; Palworld Mobile and PUBG: DED.NET collect only confirmed pre-launch facts. As data is published, their character databases, calculators and maps open in turn.",
+                "zh-Hant": "目前《無限大》已填入資料，《幻獸帕魯 Mobile》與《PUBG: DED.NET》僅收集上市前已確認資訊。資料公開後，角色資料庫、計算器與地圖將陸續開放。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "how-it-is-edited",
+          "title": {
+            "ko": "편집 원칙",
+            "en": "How it is edited",
+            "zh-Hant": "編輯原則"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ko": "모든 수치와 일정에는 출처 링크와 확인일을 붙입니다. 공식 자료로 확인된 사실과 보도만 있는 정보는 화면에서 다른 배지로 구분하고, 확인되지 않은 값은 추정으로 채우지 않고 비워 둡니다.",
+                "en": "Every figure and date carries a source link and the date it was verified. Facts confirmed by official material and facts known only from press reports are labelled differently on the page, and unconfirmed values are left empty rather than filled with a guess.",
+                "zh-Hant": "所有數值與時程皆附來源連結與查核日期。官方資料確認的事實與僅見於報導的資訊以不同標籤區分；未確認的數值留空，不以推測填補。"
+              }
+            },
+            {
+              "type": "p",
+              "text": {
+                "ko": "게임이 공개하지 않은 전투 수치를 계산기에 넣어야 할 때는 가상의 샘플 값을 쓰고, 화면과 표에 샘플이라고 표시합니다. 정식 수치가 공개되면 그 값으로 교체합니다.",
+                "en": "Where a game has not published its combat numbers, the calculator runs on placeholder sample values, and both the page and its tables say so. Published values replace them when they arrive.",
+                "zh-Hant": "若遊戲尚未公布戰鬥數值，計算器會使用假設的範例值，並在頁面與表格中標示為範例；正式數值公布後即替換。"
+              }
+            },
+            {
+              "type": "p",
+              "text": {
+                "ko": "오류를 발견하면 문의 페이지로 알려 주세요. 근거 자료를 함께 보내 주시면 확인 후 우선적으로 고칩니다.",
+                "en": "If you find a mistake, tell us through the contact page. Send the evidence with it and we will check and fix it first.",
+                "zh-Hant": "若發現錯誤，請透過聯絡頁面告知。附上佐證資料者，我們會優先查證並修正。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "independence",
+          "title": {
+            "ko": "독립성과 권리",
+            "en": "Independence and rights",
+            "zh-Hant": "獨立性與權利"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ko": "GMeta는 개인이 운영하는 프로젝트이며, 어떤 게임 개발사·퍼블리셔와도 제휴하거나 승인을 받지 않았습니다. 게임 이름과 상표, 공식 이미지의 권리는 각 권리자에게 있습니다.",
+                "en": "GMeta is an individual project. It is not affiliated with, or endorsed by, any game developer or publisher. Game names, trademarks and official imagery belong to their respective owners.",
+                "zh-Hant": "GMeta 為個人專案，與任何遊戲開發商、發行商均無合作或授權關係。遊戲名稱、商標與官方影像之權利屬各自權利人所有。"
+              }
+            },
+            {
+              "type": "p",
+              "text": {
+                "ko": "사이트 운영과 글 작성에 드는 비용은 광고로 충당합니다. 광고는 콘텐츠와 분리해 표시하며, 광고주가 기사 내용을 정하지 않습니다.",
+                "en": "Advertising covers the cost of running the site and writing the articles. Ads are marked separately from content, and advertisers do not decide what the articles say.",
+                "zh-Hant": "網站營運與撰寫文章的成本由廣告支應。廣告與內容分開標示，廣告主不決定文章內容。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "languages",
+          "title": {
+            "ko": "세 가지 언어",
+            "en": "Three languages",
+            "zh-Hant": "三種語言"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ko": "한국어·영어·번체 중국어로 제공합니다. 중국 본토는 구글 서비스와 해외 결제가 제한되어 있어, 같은 언어권이면서 접근이 자유로운 대만·홍콩·화교권 독자를 번체 중국어 대상으로 삼았습니다.",
+                "en": "The site is published in Korean, English and Traditional Chinese. Because mainland China restricts Google services and cross-border payments, the Chinese edition targets Traditional Chinese readers in Taiwan, Hong Kong and Chinese-speaking communities elsewhere.",
+                "zh-Hant": "本站提供韓文、英文與繁體中文。由於中國大陸對 Google 服務與跨境付款有所限制，中文版以台灣、香港及海外華語讀者為對象。"
+              }
+            },
+            {
+              "type": "p",
+              "text": {
+                "ko": "한국어 표기 중 일부는 공식 번역이 아니라 임시 음차입니다. 공식 표기가 확인되면 그에 맞춰 고칩니다.",
+                "en": "Some Korean spellings are provisional transliterations rather than official localisations; they are corrected once an official spelling is confirmed.",
+                "zh-Hant": "部分韓文拼寫為暫定音譯，並非官方譯名；官方譯名確認後將據以修正。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "what-you-get",
+          "title": {
+            "ko": "사이트에서 할 수 있는 것",
+            "en": "What you can do here",
+            "zh-Hant": "可以在本站做的事"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "ko": "게임별 페이지에서 출시일·플랫폼·가격 모델·확인된 사실을 출처와 함께 확인",
+                  "en": "Check release dates, platforms, pricing model and confirmed facts per game, each with its source",
+                  "zh-Hant": "在遊戲頁面查看上市日、平台、收費模式與已確認事實，並附來源"
+                },
+                {
+                  "ko": "캐릭터 DB에서 공식 공개와 미확인 정보를 구분해 보고, 역할·무기로 필터링",
+                  "en": "Read the character database with official and unconfirmed entries kept apart, filtered by role and weapon",
+                  "zh-Hant": "在角色資料庫中分辨官方公開與未確認資訊，並依定位、武器篩選"
+                },
+                {
+                  "ko": "피해 계산기에서 기본 피해·연사력·치명타·방어력·저항을 넣어 DPS와 TTK 비교",
+                  "en": "Compare DPS and time-to-kill in the damage calculator from base damage, fire rate, crit, defense and resistance",
+                  "zh-Hant": "在傷害計算器輸入基礎傷害、射速、暴擊、防禦與抗性，比較 DPS 與 TTK"
+                },
+                {
+                  "ko": "지도 허브에서 구역·레이어로 마커를 걸러 보고 방문 표시를 브라우저에 저장",
+                  "en": "Filter markers by district and layer in the map hub, and keep visit marks in your browser",
+                  "zh-Hant": "在地圖中心依區域與層級篩選標記，並將造訪紀錄存於瀏覽器"
+                },
+                {
+                  "ko": "가이드에서 출시 전 준비물과 시스템을 순서대로 읽기",
+                  "en": "Read guides that walk through pre-launch preparation and game systems in order",
+                  "zh-Hant": "閱讀指南，依序了解上市前準備與遊戲系統"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "contact": {
+      "title": {
+        "ko": "문의",
+        "en": "Contact",
+        "zh-Hant": "聯絡我們"
+      },
+      "description": {
+        "ko": "GMeta에 정정 요청, 데이터 오류, 링크 문제, 제휴·보도 문의를 보내는 방법과 응답 기준을 안내합니다.",
+        "en": "How to send corrections, data errors, broken links or press and partnership questions to GMeta, and when to expect a reply.",
+        "zh-Hant": "向 GMeta 提出更正、資料錯誤、連結問題或合作與媒體洽詢的方式與回覆說明。"
+      },
+      "summary": {
+        "ko": "사이트 내용에 대한 문의는 이메일로 받습니다. 게임 계정·환불 문의는 각 게임사 고객센터로 보내 주세요.",
+        "en": "Questions about the site's content go to email. Game account and refund issues belong with the game's own support desk.",
+        "zh-Hant": "網站內容相關問題請以電子郵件聯絡；遊戲帳號與退款問題請洽各遊戲客服。"
+      },
+      "updated_at": "2026-12-15",
+      "sections": [
+        {
+          "id": "write-to-us",
+          "title": {
+            "ko": "보내는 곳",
+            "en": "Where to write",
+            "zh-Hant": "聯絡方式"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ko": "아래 주소로 메일을 보내 주세요. 제목에 문의 종류를 적어 주시면 확인이 빠릅니다.",
+                "en": "Send mail to the address below. Naming the kind of request in the subject line speeds up the check.",
+                "zh-Hant": "請寄信至下列信箱；在標題註明問題類型可加快處理。"
+              }
+            },
+            {
+              "type": "note",
+              "text": {
+                "ko": "문의 주소: {email}",
+                "en": "Contact address: {email}",
+                "zh-Hant": "聯絡信箱：{email}"
+              }
+            }
+          ]
+        },
+        {
+          "id": "what-to-send",
+          "title": {
+            "ko": "이런 내용을 보내 주세요",
+            "en": "What to send",
+            "zh-Hant": "適合來信的内容"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "ko": "정정 요청 — 잘못된 출시일·수치·캐릭터 정보와 그 근거가 되는 공식 링크",
+                  "en": "Corrections — a wrong release date, figure or character detail, plus the official link that shows it",
+                  "zh-Hant": "更正請求 — 錯誤的上市日、數值或角色資訊，以及佐證的官方連結"
+                },
+                {
+                  "ko": "깨진 링크·화면 오류 — 문제가 생긴 페이지 주소와 사용한 브라우저",
+                  "en": "Broken links or layout bugs — the page address and the browser you used",
+                  "zh-Hant": "失效連結或畫面錯誤 — 出問題的頁面網址與使用的瀏覽器"
+                },
+                {
+                  "ko": "권리 관련 요청 — 저작권·상표 문제가 있다고 판단되는 자료와 권리 관계",
+                  "en": "Rights requests — the material you believe raises a copyright or trademark issue, and how you are connected to it",
+                  "zh-Hant": "權利相關請求 — 您認為涉及著作權或商標的資料，以及權利關係說明"
+                },
+                {
+                  "ko": "보도·제휴 문의 — 매체명 또는 회사명과 원하는 내용",
+                  "en": "Press or partnership enquiries — your outlet or company and what you need",
+                  "zh-Hant": "媒體或合作洽詢 — 您的媒體／公司名稱與需求"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "not-here",
+          "title": {
+            "ko": "여기서 도울 수 없는 것",
+            "en": "What we cannot help with",
+            "zh-Hant": "無法協助的事項"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ko": "GMeta는 게임을 운영하지 않습니다. 게임 계정 복구, 결제 취소·환불, 제재 이의신청, 버그 제보는 각 게임의 공식 고객센터로 보내 주세요. 관련 문의는 게임사에 전달되지 않습니다.",
+                "en": "GMeta does not operate any game. Account recovery, payment cancellation and refunds, ban appeals and bug reports go to the game's official support desk; such messages are not forwarded to the developers.",
+                "zh-Hant": "GMeta 不營運任何遊戲。帳號復原、付款取消與退款、申訴解除處分、錯誤回報請洽各遊戲官方客服；此類訊息不會轉交遊戲公司。"
+              }
+            },
+            {
+              "type": "p",
+              "text": {
+                "ko": "확인되지 않은 정보를 추측으로 채워 달라는 요청, 데이터베이스 전체의 복제·재배포 요청은 받지 않습니다.",
+                "en": "We do not fill gaps with guesses on request, and we do not hand over the whole database for copying or redistribution.",
+                "zh-Hant": "我們不接受以推測填補未確認資訊的請求，也不提供整份資料庫的複製或再散布。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "reply-time",
+          "title": {
+            "ko": "응답 시간",
+            "en": "Reply time",
+            "zh-Hant": "回覆時間"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ko": "혼자 운영하는 사이트라 답장까지 영업일 기준 2~3일이 걸릴 수 있습니다. 정정 요청은 다른 문의보다 먼저 봅니다. 답장이 필요 없는 알림성 메일에는 회신하지 않을 수 있습니다.",
+                "en": "The site is run by one person, so a reply can take two to three business days. Corrections are read before other messages. Notices that need no answer may not get a reply.",
+                "zh-Hant": "本站由一人營運，回覆可能需要 2 至 3 個工作日。更正請求會優先處理；無需回覆的通知信可能不予回信。"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "title": {
+        "ko": "개인정보처리방침",
+        "en": "Privacy Policy",
+        "zh-Hant": "隱私權政策"
+      },
+      "description": {
+        "ko": "GMeta가 어떤 정보를 처리하고 어떤 정보를 처리하지 않는지, 쿠키·광고·브라우저 저장소 사용과 이용자의 선택권을 정리했습니다.",
+        "en": "What GMeta does and does not collect, how cookies, advertising and browser storage are used, and the choices you have.",
+        "zh-Hant": "說明 GMeta 處理與不處理哪些資訊、Cookie、廣告與瀏覽器儲存的使用方式，以及您的選擇權。"
+      },
+      "summary": {
+        "ko": "회원가입도, 뉴스레터도 없습니다. 직접 받는 개인정보는 문의 메일뿐이고, 지도 진행률은 이용자 브라우저에만 저장됩니다.",
+        "en": "No accounts, no newsletter. The only personal data we receive directly is what you send in an email; map progress stays in your own browser.",
+        "zh-Hant": "沒有會員註冊，也沒有電子報。我們直接收到的個人資料僅限您寄來的郵件；地圖進度只存在您的瀏覽器。"
+      },
+      "updated_at": "2026-12-15",
+      "sections": [
+        {
+          "id": "summary",
+          "title": {
+            "ko": "한눈에 보기",
+            "en": "At a glance",
+            "zh-Hant": "重點摘要"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "ko": "회원가입·로그인·뉴스레터가 없고, 이름·전화번호·주소를 받지 않습니다.",
+                  "en": "There is no sign-up, login or newsletter, and we do not ask for your name, phone number or address.",
+                  "zh-Hant": "本站沒有註冊、登入或電子報，也不索取姓名、電話或地址。"
+                },
+                {
+                  "ko": "직접 받는 개인정보는 이용자가 문의 메일로 보낸 내용과 주소뿐입니다.",
+                  "en": "The only personal data we receive directly is the address and contents of an email you choose to send.",
+                  "zh-Hant": "我們直接收到的個人資料，僅限您主動寄送的郵件地址與內容。"
+                },
+                {
+                  "ko": "지도 진행률은 브라우저 저장소에만 남고 서버로 전송되지 않습니다.",
+                  "en": "Map progress is kept in browser storage only and is not sent to a server.",
+                  "zh-Hant": "地圖進度僅存於瀏覽器儲存空間，不會傳送至伺服器。"
+                },
+                {
+                  "ko": "광고를 켜면 Google을 포함한 제3자가 쿠키를 사용해 광고를 게재할 수 있습니다.",
+                  "en": "If advertising is enabled, third parties including Google may use cookies to serve ads.",
+                  "zh-Hant": "若啟用廣告，包含 Google 在內的第三方可能使用 Cookie 放送廣告。"
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": {
+                "ko": "이 방침은 2026-12-15에 마지막으로 고쳤습니다. 내용이 바뀌면 이 페이지의 수정일을 갱신합니다.",
+                "en": "This policy was last changed on 2026-12-15. When it changes, the date on this page is updated.",
+                "zh-Hant": "本政策最後修改於 2026-12-15；內容變更時將更新本頁日期。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "what-we-collect",
+          "title": {
+            "ko": "처리하는 정보",
+            "en": "Information we process",
+            "zh-Hant": "我們處理的資訊"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ko": "GMeta는 정적 사이트로, 이용자 계정이나 데이터베이스에 개인정보를 저장하지 않습니다. 사이트가 직접 수집하는 정보는 없습니다.",
+                "en": "GMeta is a static site and does not store personal data in user accounts or a database. The site itself collects no personal information.",
+                "zh-Hant": "GMeta 為靜態網站，不以使用者帳號或資料庫儲存個人資料；網站本身不收集個人資訊。"
+              }
+            },
+            {
+              "type": "p",
+              "text": {
+                "ko": "다만 호스팅 제공자(GitHub Pages)는 서비스 운영·보안을 위해 접속 IP 주소, 브라우저 종류, 요청 시각 같은 접속 기록을 자체 정책에 따라 처리할 수 있습니다. 이 기록은 GMeta가 별도로 내려받아 보관하지 않습니다.",
+                "en": "The hosting provider (GitHub Pages) may process access logs — IP address, browser type, request time — under its own policy for operation and security. GMeta does not separately download or keep those logs.",
+                "zh-Hant": "託管服務商（GitHub Pages）可能依其政策處理 IP 位址、瀏覽器類型、請求時間等存取紀錄，用於營運與安全；GMeta 不會另行下載或保存這些紀錄。"
+              }
+            },
+            {
+              "type": "p",
+              "text": {
+                "ko": "문의 메일을 보내면 그 주소와 내용이 메일 서비스에 남고, 회신과 정정 처리 목적으로만 사용합니다. 다른 목적으로 쓰거나 제3자에게 판매하지 않습니다.",
+                "en": "If you send an email, the address and its contents remain in the mail service and are used only to reply and to handle the correction. They are not used for anything else or sold to third parties.",
+                "zh-Hant": "若您寄送郵件，該地址與內容會留存於郵件服務中，僅用於回覆與處理更正事宜，不用於其他目的，亦不出售給第三方。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cookies-ads",
+          "title": {
+            "ko": "쿠키와 광고",
+            "en": "Cookies and advertising",
+            "zh-Hant": "Cookie 與廣告"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ko": "GMeta는 자체적으로 쿠키를 설정하지 않습니다. 사이트 운영 비용을 위해 광고를 게재하며, 현재는 Google AdSense를 사용할 예정입니다.",
+                "en": "GMeta sets no cookies of its own. Advertising pays for the site, and Google AdSense is the intended provider.",
+                "zh-Hant": "GMeta 本身不設置 Cookie。本站以廣告支應營運成本，預計採用 Google AdSense。"
+              }
+            },
+            {
+              "type": "p",
+              "text": {
+                "ko": "Google을 포함한 제3자 공급업체는 쿠키를 사용해 이용자가 이 사이트나 다른 사이트를 이전에 방문한 기록에 기반한 광고를 게재할 수 있습니다. Google이 광고 쿠키를 사용함에 따라 Google과 그 파트너는 이 사이트 및 인터넷의 다른 사이트 방문 기록에 기반해 광고를 게재할 수 있습니다.",
+                "en": "Third-party vendors, including Google, may use cookies to serve ads based on your prior visits to this site or other sites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this and other sites on the internet.",
+                "zh-Hant": "包含 Google 在內的第三方供應商可能使用 Cookie，根據您先前造訪本站或其他網站的紀錄放送廣告。Google 使用廣告 Cookie 後，Google 及其合作夥伴可根據您造訪本站與網際網路其他網站的紀錄向您放送廣告。"
+              }
+            },
+            {
+              "type": "p",
+              "text": {
+                "ko": "개인 맞춤 광고는 Google 광고 설정(https://www.google.com/settings/ads)에서 끌 수 있고, 제3자 공급업체의 맞춤 광고 쿠키는 https://www.aboutads.info/choices/ 에서 해제할 수 있습니다. Google이 파트너 사이트의 정보를 사용하는 방식은 https://policies.google.com/technologies/partner-sites 에 설명되어 있습니다. 브라우저 설정에서 쿠키를 차단하거나 삭제해도 사이트의 정보 페이지는 그대로 볼 수 있습니다.",
+                "en": "You can opt out of personalised advertising in Google Ads Settings (https://www.google.com/settings/ads), and opt out of third-party vendors' use of cookies for personalised ads at https://www.aboutads.info/choices/. How Google uses information from partner sites is described at https://policies.google.com/technologies/partner-sites. Blocking or deleting cookies in your browser does not stop you reading the site's information pages.",
+                "zh-Hant": "您可在 Google 廣告設定（https://www.google.com/settings/ads）關閉個人化廣告，並於 https://www.aboutads.info/choices/ 退出第三方供應商的個人化廣告 Cookie。Google 如何使用合作網站資訊，請見 https://policies.google.com/technologies/partner-sites。即使在瀏覽器封鎖或刪除 Cookie，仍可閱讀本站資訊頁面。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "analytics-storage",
+          "title": {
+            "ko": "방문 통계와 브라우저 저장소",
+            "en": "Analytics and browser storage",
+            "zh-Hant": "流量統計與瀏覽器儲存"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ko": "방문 통계를 켜면 Google Analytics 또는 호스팅 제공자의 통계 도구로 페이지 조회 수 같은 집계 값만 확인합니다. 개인을 식별하는 데 쓰지 않습니다.",
+                "en": "If traffic measurement is enabled, Google Analytics or the host's own analytics is used to read aggregate figures such as page views. It is not used to identify individuals.",
+                "zh-Hant": "若啟用流量統計，會以 Google Analytics 或託管商的分析工具查看頁面瀏覽量等彙總數據，不用於識別個人。"
+              }
+            },
+            {
+              "type": "p",
+              "text": {
+                "ko": "지도 페이지에서 표시한 방문 체크는 이용자 브라우저의 로컬 저장소에 게임별로 저장됩니다(예: gmeta:ananta:visited:v1). 서버로 보내지 않으며, 브라우저 데이터를 지우면 함께 사라집니다.",
+                "en": "Visit marks on the map page are saved in your browser's local storage, per game (for example gmeta:ananta:visited:v1). They are never sent to a server and disappear when you clear your browser data.",
+                "zh-Hant": "地圖頁面的造訪標記依遊戲分別儲存於瀏覽器的本機儲存空間（例如 gmeta:ananta:visited:v1），不會傳送至伺服器，清除瀏覽器資料即消失。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "third-parties",
+          "title": {
+            "ko": "외부 링크와 제3자 서비스",
+            "en": "External links and third-party services",
+            "zh-Hant": "外部連結與第三方服務"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ko": "공식 사이트, 보도 자료, 스팀 페이지 같은 외부 링크를 누르면 그 사이트의 개인정보처리방침이 적용됩니다. GMeta는 그 사이트의 처리 방식을 통제하지 않습니다.",
+                "en": "Following a link to an official site, press release or Steam page puts you under that site's privacy policy. GMeta does not control how those sites handle data.",
+                "zh-Hant": "點選官方網站、新聞稿或 Steam 頁面等外部連結後，將適用該網站的隱私權政策；GMeta 無法控制這些網站的資料處理方式。"
+              }
+            },
+            {
+              "type": "p",
+              "text": {
+                "ko": "페이지에는 Google Fonts 같은 외부 글꼴이나 스크립트를 쓰지 않습니다. 광고를 켜는 경우에만 광고 스크립트가 외부에서 로드됩니다.",
+                "en": "Pages load no external fonts or scripts such as Google Fonts. Third-party code is fetched only when advertising is switched on.",
+                "zh-Hant": "頁面不使用 Google Fonts 等外部字型或腳本；僅在啟用廣告時才會載入外部廣告程式碼。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "children",
+          "title": {
+            "ko": "아동의 개인정보",
+            "en": "Children's privacy",
+            "zh-Hant": "兒童隱私"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ko": "이 사이트는 아동을 대상으로 하지 않으며, 만 14세 미만 이용자의 개인정보를 알면서 수집하지 않습니다. 보호자가 아동의 정보가 남아 있다고 판단하면 문의 주소로 알려 주세요. 확인 후 지웁니다.",
+                "en": "The site is not aimed at children and does not knowingly collect personal information from children under 14. If a guardian believes a child's information is present, they can write to the contact address and it will be removed after checking.",
+                "zh-Hant": "本站並非以兒童為對象，亦不會在知情下收集未滿 14 歲兒童的個人資料。若監護人認為留有兒童資訊，請寄信至聯絡信箱，經確認後將予刪除。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "your-choices",
+          "title": {
+            "ko": "이용자의 선택과 권리",
+            "en": "Your choices and rights",
+            "zh-Hant": "您的選擇與權利"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ko": "브라우저 설정에서 쿠키를 차단·삭제할 수 있고, 지도 진행률은 사이트의 초기화 버튼이나 브라우저 데이터 삭제로 지울 수 있습니다. 문의 메일로 보낸 내용의 열람·정정·삭제를 원하면 같은 주소로 요청해 주세요. 본인 확인이 가능한 범위에서 처리합니다.",
+                "en": "You can block or delete cookies in your browser, and clear map progress with the reset button on the map page or by clearing browser data. To view, correct or delete what you sent by email, write to the same address; requests are handled as far as identity can be confirmed.",
+                "zh-Hant": "您可在瀏覽器設定中封鎖或刪除 Cookie，並以地圖頁面的重設按鈕或清除瀏覽器資料來清除進度。若需查閱、更正或刪除您寄來的郵件內容，請寄信至同一信箱；我們將在可確認身分的範圍內處理。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "changes-contact",
+          "title": {
+            "ko": "방침 변경과 문의처",
+            "en": "Changes and contact",
+            "zh-Hant": "政策變更與聯絡窗口"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ko": "방침이 바뀌면 이 페이지를 고치고 위쪽 수정일을 갱신합니다. 중요한 변경은 사이트 첫 화면에서도 알립니다. 개인정보 처리에 관한 문의는 {email} 로 보내 주세요.",
+                "en": "When this policy changes, this page is edited and the date above is updated. Significant changes are also announced on the site's front page. Questions about how data is handled go to {email}.",
+                "zh-Hant": "政策變更時將修改本頁並更新上方日期；重大變更亦會於網站首頁公告。個人資料處理相關問題請寄至 {email}。"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": {
+        "ko": "이용약관",
+        "en": "Terms of Use",
+        "zh-Hant": "使用條款"
+      },
+      "description": {
+        "ko": "GMeta를 이용할 때 적용되는 조건 — 정보의 성격, 보증의 범위, 지식재산권, 금지 행위, 책임의 한계를 정리했습니다.",
+        "en": "The terms that apply when you use GMeta — the nature of the information, the scope of any warranty, intellectual property, prohibited use and limits of liability.",
+        "zh-Hant": "使用 GMeta 時適用的條款：資訊性質、保證範圍、智慧財產權、禁止行為與責任限制。"
+      },
+      "summary": {
+        "ko": "정보 제공 사이트입니다. 정확성을 위해 노력하지만 보증하지 않으며, 게임사와 무관한 비공식 사이트입니다.",
+        "en": "This is an information site. We work for accuracy but cannot warrant it, and the site is unofficial and unconnected to any game company.",
+        "zh-Hant": "本站為資訊提供網站，雖力求正確但不作保證，且為與遊戲公司無關的非官方網站。"
+      },
+      "updated_at": "2026-12-15",
+      "sections": [
+        {
+          "id": "acceptance",
+          "title": {
+            "ko": "약관의 적용",
+            "en": "Acceptance",
+            "zh-Hant": "條款適用"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ko": "GMeta를 방문하거나 내용을 이용하면 이 약관에 동의한 것으로 봅니다. 동의하지 않으면 이용을 중단해 주세요.",
+                "en": "By visiting GMeta or using its content you agree to these terms. If you do not agree, please stop using the site.",
+                "zh-Hant": "造訪或使用 GMeta 內容即視為同意本條款；如不同意，請停止使用。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "nature",
+          "title": {
+            "ko": "정보의 성격",
+            "en": "What the information is",
+            "zh-Hant": "資訊性質"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ko": "GMeta는 게임에 관한 정보를 정리해 보여 주는 비공식 사이트입니다. 게임을 판매하거나 서비스하지 않고, 어떤 개발사·퍼블리셔와도 제휴·후원·승인 관계가 없습니다.",
+                "en": "GMeta is an unofficial site that gathers and presents information about games. It does not sell or operate any game and has no partnership, sponsorship or endorsement relationship with any developer or publisher.",
+                "zh-Hant": "GMeta 為整理並呈現遊戲資訊的非官方網站，不販售或營運任何遊戲，與任何開發商、發行商均無合作、贊助或授權關係。"
+              }
+            },
+            {
+              "type": "p",
+              "text": {
+                "ko": "출시일·가격·플랫폼·전투 수치는 공개 자료를 옮긴 것이고, 게임사가 예고 없이 바꿀 수 있습니다. 계산기 결과는 입력값과 가정에 따른 추정치이며 게임의 실제 피해량과 다를 수 있습니다.",
+                "en": "Release dates, prices, platforms and combat figures are copied from published material and can change without notice. Calculator output is an estimate that follows your inputs and assumptions, and may differ from actual in-game damage.",
+                "zh-Hant": "上市日、價格、平台與戰鬥數值轉錄自公開資料，遊戲公司可能隨時變更。計算器結果為依輸入值與假設計算的估計，可能與遊戲實際傷害不同。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "no-warranty",
+          "title": {
+            "ko": "보증의 범위",
+            "en": "No warranty",
+            "zh-Hant": "保證範圍"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ko": "정보는 있는 그대로 제공됩니다. 정확성·완전성·최신성·특정 목적에의 적합성을 보증하지 않습니다. 출시일이나 수치를 근거로 구매·투자 결정을 내릴 때는 게임사의 공식 발표를 함께 확인해 주세요.",
+                "en": "The information is provided as is. We do not warrant its accuracy, completeness, currency or fitness for a particular purpose. Before buying or investing on the strength of a release date or a figure, check the game company's official announcement as well.",
+                "zh-Hant": "資訊以現狀提供，不保證其正確性、完整性、即時性或特定用途適用性。若要以上市日或數值作為購買、投資依據，請同時確認遊戲公司的官方公告。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ip",
+          "title": {
+            "ko": "지식재산권",
+            "en": "Intellectual property",
+            "zh-Hant": "智慧財產權"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ko": "게임 이름, 상표, 로고, 공식 이미지와 영상의 권리는 각 게임사와 권리자에게 있습니다. GMeta가 직접 쓴 설명과 편집한 데이터베이스 구성에는 GMeta의 편집 권리가 있습니다.",
+                "en": "Game names, trademarks, logos and official images or videos belong to the respective game companies and rights holders. The explanatory text GMeta writes and the way it structures its databases are GMeta's own editorial work.",
+                "zh-Hant": "遊戲名稱、商標、標誌與官方影像之權利屬各遊戲公司與權利人所有；GMeta 自行撰寫的說明文字與資料庫編排則屬 GMeta 的編輯成果。"
+              }
+            },
+            {
+              "type": "p",
+              "text": {
+                "ko": "짧게 인용할 때는 출처로 이 사이트 주소를 밝혀 주세요. 페이지 전체나 데이터베이스를 통째로 복제해 다른 사이트·앱·모델 학습 자료로 쓰는 것은 허용하지 않습니다.",
+                "en": "For short quotations, credit this site with its address. Copying whole pages or the database wholesale for another site, app or model-training corpus is not permitted.",
+                "zh-Hant": "短篇引用時請註明本站網址為出處；不得整頁或整份資料庫複製，用於其他網站、應用程式或模型訓練資料。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "acceptable-use",
+          "title": {
+            "ko": "금지 행위",
+            "en": "Prohibited use",
+            "zh-Hant": "禁止行為"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "ko": "사이트에 과도한 부하를 주는 자동 수집·요청 반복",
+                  "en": "Automated collection or repeated requests that load the site excessively",
+                  "zh-Hant": "對網站造成過度負荷的自動擷取或反覆請求"
+                },
+                {
+                  "ko": "사이트를 사칭하거나 GMeta 이름으로 오해를 일으키는 행위",
+                  "en": "Impersonating the site or using the GMeta name to mislead others",
+                  "zh-Hant": "冒充本站或以 GMeta 名義造成誤解"
+                },
+                {
+                  "ko": "광고·제휴 표시를 제거하거나 정보를 왜곡해 재배포하는 행위",
+                  "en": "Stripping ad or disclosure notices, or redistributing the information distorted",
+                  "zh-Hant": "移除廣告或揭露標示，或扭曲資訊後再散布"
+                },
+                {
+                  "ko": "법령을 위반하거나 타인의 권리를 침해하는 목적의 이용",
+                  "en": "Use that breaks the law or infringes another person's rights",
+                  "zh-Hant": "用於違法或侵害他人權利的行為"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ads-links",
+          "title": {
+            "ko": "광고와 외부 링크",
+            "en": "Advertising and external links",
+            "zh-Hant": "廣告與外部連結"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ko": "사이트에는 광고가 표시될 수 있고, 광고 내용은 광고주가 정합니다. GMeta는 광고된 제품·서비스의 품질이나 거래를 보증하지 않습니다. 외부 링크로 이동한 뒤의 거래와 책임은 해당 사이트와 이용자에게 있습니다.",
+                "en": "The site may show advertising, and advertisers decide what it says. GMeta does not vouch for the quality of advertised products or services or for any transaction. Once you follow an external link, the transaction and its risks are between you and that site.",
+                "zh-Hant": "本站可能顯示廣告，內容由廣告主決定；GMeta 不保證廣告商品或服務的品質與交易。點選外部連結後的交易與責任，由該網站與您自行承擔。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "liability",
+          "title": {
+            "ko": "책임의 한계",
+            "en": "Limits of liability",
+            "zh-Hant": "責任限制"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ko": "사이트 이용이나 이용 불가로 생긴 손해, 정보의 오류로 생긴 손해에 대해 GMeta는 고의 또는 중대한 과실이 없는 한 책임을 지지 않습니다. 사이트는 사전 예고 없이 내용이 바뀌거나 운영이 중단될 수 있습니다.",
+                "en": "GMeta is not liable for loss caused by using or being unable to use the site, or by errors in the information, except where the loss comes from intent or gross negligence. Content may change or the site may stop operating without notice.",
+                "zh-Hant": "除故意或重大過失外，GMeta 對因使用或無法使用本站、或因資訊錯誤所造成的損害不負責任。網站內容可能未經預告變更，營運亦可能中止。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "law-contact",
+          "title": {
+            "ko": "준거법과 문의",
+            "en": "Governing law and contact",
+            "zh-Hant": "準據法與聯絡"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ko": "이 약관은 대한민국 법령에 따릅니다. 약관이나 사이트 이용에 관한 문의는 {email} 로 보내 주세요. 약관이 바뀌면 이 페이지를 고치고 위쪽 수정일을 갱신합니다.",
+                "en": "These terms are governed by the laws of the Republic of Korea. Questions about them or about using the site go to {email}. When the terms change, this page is edited and the date above updated.",
+                "zh-Hant": "本條款依大韓民國法令解釋。關於條款或使用本站的問題請寄至 {email}。條款變更時將修改本頁並更新上方日期。"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

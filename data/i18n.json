@@ -1,0 +1,1492 @@
+{
+  "schema_version": "2.0.0",
+  "updated_at": "2026-12-03T08:20:00Z",
+  "languages": [
+    "ko",
+    "en",
+    "zh-Hant"
+  ],
+  "default_language": "en",
+  "strings": {
+    "site.name": {
+      "ko": "지메타",
+      "en": "GMeta",
+      "zh-Hant": "GMeta"
+    },
+    "site.tagline": {
+      "ko": "멀티게임 정보 허브 — 게임을 골라 캐릭터·계산기·지도로 바로",
+      "en": "Multi-game info hub — pick a game, then characters, calculators and maps",
+      "zh-Hant": "多遊戲資訊站 — 選擇遊戲，直達角色、計算器與地圖"
+    },
+    "site.title_suffix": {
+      "ko": "지메타",
+      "en": "GMeta",
+      "zh-Hant": "GMeta"
+    },
+    "lang.ko": {
+      "ko": "한국어",
+      "en": "한국어",
+      "zh-Hant": "한국어"
+    },
+    "lang.en": {
+      "ko": "English",
+      "en": "English",
+      "zh-Hant": "English"
+    },
+    "lang.zh-hant": {
+      "ko": "繁體中文",
+      "en": "繁體中文",
+      "zh-Hant": "繁體中文"
+    },
+    "nav.home": {
+      "ko": "게임 홈",
+      "en": "Game home",
+      "zh-Hant": "遊戲首頁"
+    },
+    "nav.characters": {
+      "ko": "캐릭터 DB",
+      "en": "Characters",
+      "zh-Hant": "角色資料庫"
+    },
+    "nav.calculator": {
+      "ko": "피해 계산기",
+      "en": "Damage Calculator",
+      "zh-Hant": "傷害計算器"
+    },
+    "nav.map": {
+      "ko": "지도 허브",
+      "en": "Map Hub",
+      "zh-Hant": "地圖中心"
+    },
+    "nav.menu": {
+      "ko": "메뉴",
+      "en": "Menu",
+      "zh-Hant": "選單"
+    },
+    "nav.label": {
+      "ko": "주 메뉴",
+      "en": "Main menu",
+      "zh-Hant": "主選單"
+    },
+    "nav.hub": {
+      "ko": "게임 목록",
+      "en": "Games",
+      "zh-Hant": "遊戲列表"
+    },
+    "nav.roadmap": {
+      "ko": "로드맵",
+      "en": "Roadmap",
+      "zh-Hant": "路線圖"
+    },
+    "nav.about": {
+      "ko": "플랫폼 소개",
+      "en": "About",
+      "zh-Hant": "平台介紹"
+    },
+    "a11y.skip": {
+      "ko": "본문으로 건너뛰기",
+      "en": "Skip to content",
+      "zh-Hant": "跳至主要內容"
+    },
+    "label.source": {
+      "ko": "출처",
+      "en": "Source",
+      "zh-Hant": "來源"
+    },
+    "label.verified_at": {
+      "ko": "확인일",
+      "en": "Verified",
+      "zh-Hant": "查核日"
+    },
+    "label.updated": {
+      "ko": "업데이트",
+      "en": "Updated",
+      "zh-Hant": "更新"
+    },
+    "label.status": {
+      "ko": "상태",
+      "en": "Status",
+      "zh-Hant": "狀態"
+    },
+    "label.language": {
+      "ko": "언어",
+      "en": "Language",
+      "zh-Hant": "語言"
+    },
+    "common.view_source": {
+      "ko": "원문 보기",
+      "en": "View source",
+      "zh-Hant": "查看原文"
+    },
+    "common.open": {
+      "ko": "열기",
+      "en": "Open",
+      "zh-Hant": "開啟"
+    },
+    "common.more": {
+      "ko": "더 보기",
+      "en": "See more",
+      "zh-Hant": "查看更多"
+    },
+    "common.unconfirmed": {
+      "ko": "미확인",
+      "en": "Unconfirmed",
+      "zh-Hant": "未確認"
+    },
+    "common.not_announced": {
+      "ko": "미공개",
+      "en": "Not announced",
+      "zh-Hant": "尚未公布"
+    },
+    "badge.sample": {
+      "ko": "샘플 데이터",
+      "en": "Sample data",
+      "zh-Hant": "範例資料"
+    },
+    "badge.sample_long": {
+      "ko": "샘플/테스트 데이터 (출시 후 자동 갱신 예정)",
+      "en": "Sample / test data (will be auto-updated after launch)",
+      "zh-Hant": "範例／測試資料（上市後將自動更新）"
+    },
+    "badge.official": {
+      "ko": "공식 공개",
+      "en": "Official",
+      "zh-Hant": "官方公開"
+    },
+    "badge.reported": {
+      "ko": "보도·팬 자료",
+      "en": "Reported only",
+      "zh-Hant": "媒體報導"
+    },
+    "badge.npc": {
+      "ko": "NPC",
+      "en": "NPC",
+      "zh-Hant": "NPC"
+    },
+    "badge.active": {
+      "ko": "운영 중",
+      "en": "Active",
+      "zh-Hant": "營運中"
+    },
+    "badge.upcoming": {
+      "ko": "출시 전",
+      "en": "Coming soon",
+      "zh-Hant": "上市前"
+    },
+    "badge.planned": {
+      "ko": "준비 중",
+      "en": "Planned",
+      "zh-Hant": "籌備中"
+    },
+    "badge.live": {
+      "ko": "출시",
+      "en": "Live",
+      "zh-Hant": "已上市"
+    },
+    "status.official_playable": {
+      "ko": "공식 공개",
+      "en": "Officially listed",
+      "zh-Hant": "官方公開"
+    },
+    "status.reported": {
+      "ko": "미확인 (보도만)",
+      "en": "Unconfirmed (press only)",
+      "zh-Hant": "未確認（僅媒體報導）"
+    },
+    "status.npc": {
+      "ko": "NPC",
+      "en": "NPC",
+      "zh-Hant": "NPC"
+    },
+    "status.unconfirmed": {
+      "ko": "미확인",
+      "en": "Unconfirmed",
+      "zh-Hant": "未確認"
+    },
+    "status.active": {
+      "ko": "운영 중 · 데이터 연결됨",
+      "en": "Active · data connected",
+      "zh-Hant": "營運中 · 資料已連結"
+    },
+    "status.upcoming": {
+      "ko": "출시 전 · 데이터 준비 중",
+      "en": "Coming soon · data pending",
+      "zh-Hant": "上市前 · 資料籌備中"
+    },
+    "meta.hub.title": {
+      "ko": "지메타 — 게임별 캐릭터·계산기·지도를 한 곳에서",
+      "en": "GMeta — characters, calculators and maps for every game",
+      "zh-Hant": "GMeta — 各遊戲角色、計算器與地圖一站整合"
+    },
+    "meta.hub.desc": {
+      "ko": "아난타·팰월드 모바일·PUBG: DED.NET을 한 주소에서. 게임을 고르면 캐릭터 DB, 무기 피해 계산기, 지도 허브가 열립니다. 모든 수치에 출처와 확인일을 붙입니다.",
+      "en": "ANANTA, Palworld Mobile and PUBG: DED.NET in one place. Pick a game to open its character database, damage calculator and map hub. Every number carries a source and a verification date.",
+      "zh-Hant": "《無限大》、《幻獸帕魯 Mobile》與《PUBG: DED.NET》一站整合。選擇遊戲即可開啟角色資料庫、傷害計算器與地圖中心，所有數值皆附來源與確認日期。"
+    },
+    "meta.page.home": {
+      "ko": "{game} 출시일·캐릭터·도구·지도",
+      "en": "{game} — release date, characters, tools and map",
+      "zh-Hant": "{game} 上市日、角色、工具與地圖"
+    },
+    "meta.page.characters": {
+      "ko": "{game} 캐릭터 DB — 공식 공개와 미확인 정보를 구분",
+      "en": "{game} character database — official and unconfirmed kept apart",
+      "zh-Hant": "{game} 角色資料庫 — 官方與未確認資訊分開整理"
+    },
+    "meta.page.calculator": {
+      "ko": "{game} 무기 피해·DPS·TTK 계산기",
+      "en": "{game} weapon damage, DPS and TTK calculator",
+      "zh-Hant": "{game} 武器傷害、DPS 與 TTK 計算器"
+    },
+    "meta.page.map": {
+      "ko": "{game} 지도 허브 — 구역·레이어 필터와 진행률",
+      "en": "{game} map hub — district and layer filters with progress",
+      "zh-Hant": "{game} 地圖中心 — 區域與層級篩選、進度紀錄"
+    },
+    "meta.upcoming.title": {
+      "ko": "{game} — 출시 전 확인된 정보와 소식",
+      "en": "{game} — what is confirmed before launch",
+      "zh-Hant": "{game} — 上市前已確認資訊"
+    },
+    "meta.upcoming.desc": {
+      "ko": "{game}의 출시 일정, 개발사, 플랫폼, 확인된 사실과 출처를 정리했습니다. 데이터가 들어오는 대로 캐릭터 DB·계산기·지도가 열립니다.",
+      "en": "Release schedule, developer, platforms and sourced facts for {game}. The character database, calculator and map open as data arrives.",
+      "zh-Hant": "整理 {game} 的上市時程、開發商、平台與附來源的確認事實；資料到位後角色資料庫、計算器與地圖將陸續開放。"
+    },
+    "hub.kicker": {
+      "ko": "MULTI-GAME HUB · 3개 언어",
+      "en": "MULTI-GAME HUB · 3 LANGUAGES",
+      "zh-Hant": "多遊戲資訊站 · 3 種語言"
+    },
+    "hub.title": {
+      "ko": "게임 하나를 고르면, 숫자와 지도가 따라옵니다.",
+      "en": "Pick a game. The numbers and maps follow.",
+      "zh-Hant": "選一款遊戲，數值與地圖隨之而來。"
+    },
+    "hub.title_accent": {
+      "ko": "모든 게임을 한 주소에서",
+      "en": "every game, one address",
+      "zh-Hant": "所有遊戲，一個網址"
+    },
+    "hub.sub": {
+      "ko": "op.gg처럼 게임만 바꿔 끼우는 구조입니다. 지금은 아난타가 열려 있고, 팰월드 모바일과 PUBG: DED.NET은 출시 전 정보부터 쌓고 있습니다.",
+      "en": "Built like op.gg: swap the game, keep the tools. ANANTA is live today; Palworld Mobile and PUBG: DED.NET are already collecting pre-launch facts.",
+      "zh-Hant": "像 op.gg 一樣只替換遊戲、工具不變。目前《無限大》已開放，《幻獸帕魯 Mobile》與《PUBG: DED.NET》正在累積上市前資訊。"
+    },
+    "hub.stats.games": {
+      "ko": "등록된 게임",
+      "en": "Games registered",
+      "zh-Hant": "已登錄遊戲"
+    },
+    "hub.stats.pages": {
+      "ko": "생성된 페이지",
+      "en": "Pages generated",
+      "zh-Hant": "已產生頁面"
+    },
+    "hub.stats.langs": {
+      "ko": "지원 언어",
+      "en": "Languages",
+      "zh-Hant": "支援語言"
+    },
+    "hub.search.label": {
+      "ko": "게임·페이지 빠른 검색",
+      "en": "Quick search across games and pages",
+      "zh-Hant": "遊戲與頁面快速搜尋"
+    },
+    "hub.search.placeholder": {
+      "ko": "게임, 캐릭터, 계산기… (예: 아난타 캡틴)",
+      "en": "Game, character, calculator… (e.g. ananta captain)",
+      "zh-Hant": "遊戲、角色、計算器…（例：無限大 Captain）"
+    },
+    "hub.search.hint": {
+      "ko": "입력하는 즉시 결과가 좁혀집니다. ↑↓로 이동, Enter로 열기.",
+      "en": "Results narrow as you type. Use ↑↓ to move, Enter to open.",
+      "zh-Hant": "輸入即時縮小結果，↑↓ 移動、Enter 開啟。"
+    },
+    "hub.search.empty": {
+      "ko": "일치하는 게임·페이지가 없습니다.",
+      "en": "No game or page matches.",
+      "zh-Hant": "沒有相符的遊戲或頁面。"
+    },
+    "hub.games.title": {
+      "ko": "게임 목록",
+      "en": "Games",
+      "zh-Hant": "遊戲列表"
+    },
+    "hub.games.sub": {
+      "ko": "운영 중인 게임은 데이터가 연결되어 있고, 출시 전 게임은 확인된 정보만 쌓아 둡니다.",
+      "en": "Live games have data connected; pre-launch games collect only confirmed facts.",
+      "zh-Hant": "營運中的遊戲已連結資料，上市前的遊戲只累積已確認資訊。"
+    },
+    "hub.card.release": {
+      "ko": "출시",
+      "en": "Release",
+      "zh-Hant": "上市"
+    },
+    "hub.card.modules": {
+      "ko": "열린 페이지",
+      "en": "Open pages",
+      "zh-Hant": "已開放頁面"
+    },
+    "hub.card.db_open": {
+      "ko": "데이터 연결됨",
+      "en": "Data connected",
+      "zh-Hant": "資料已連結"
+    },
+    "hub.card.db_soon": {
+      "ko": "데이터 준비 중",
+      "en": "Data pending",
+      "zh-Hant": "資料籌備中"
+    },
+    "hub.card.open": {
+      "ko": "열기",
+      "en": "Open",
+      "zh-Hant": "開啟"
+    },
+    "hub.card.planned": {
+      "ko": "출시 후 열림",
+      "en": "Opens at launch",
+      "zh-Hant": "上市後開放"
+    },
+    "hub.platform.title": {
+      "ko": "왜 멀티게임 허브인가",
+      "en": "Why a multi-game hub",
+      "zh-Hant": "為何採用多遊戲架構"
+    },
+    "hub.platform.sub": {
+      "ko": "게임이 늘어도 주소·검색·SEO가 깨지지 않도록 처음부터 게임 단위로 나눠 지었습니다.",
+      "en": "Built game-first so URLs, search and SEO keep working as titles are added.",
+      "zh-Hant": "從一開始就以遊戲為單位建置，新增作品時網址、搜尋與 SEO 不會崩壞。"
+    },
+    "hub.point.data.title": {
+      "ko": "게임은 데이터 폴더 하나",
+      "en": "A game is one data folder",
+      "zh-Hant": "一款遊戲就是一個資料夾"
+    },
+    "hub.point.data.desc": {
+      "ko": "data/games/<slug>/ 에 메타·캐릭터·무기·지도·소식을 넣고 registry.json에 한 줄 등록하면 페이지가 생성됩니다.",
+      "en": "Drop meta, characters, weapons, map and news into data/games/<slug>/, add one line to registry.json, and the pages build themselves.",
+      "zh-Hant": "將設定、角色、武器、地圖、消息放入 data/games/<slug>/，在 registry.json 加一行，頁面即自動產生。"
+    },
+    "hub.point.url.title": {
+      "ko": "주소는 게임별로 고정",
+      "en": "Stable per-game URLs",
+      "zh-Hant": "各遊戲固定網址"
+    },
+    "hub.point.url.desc": {
+      "ko": "/{언어}/{게임}/characters/ 처럼 규칙이 같아서, 새 게임도 같은 자리에서 같은 도구를 씁니다.",
+      "en": "Every title uses /{lang}/{game}/characters/ and friends, so the same tool sits in the same place.",
+      "zh-Hant": "所有作品都用 /{lang}/{game}/characters/ 等相同規則，工具位置一致。"
+    },
+    "hub.point.truth.title": {
+      "ko": "확인된 값만, 출처와 함께",
+      "en": "Confirmed values only, with sources",
+      "zh-Hant": "只放確認值，並附來源"
+    },
+    "hub.point.truth.desc": {
+      "ko": "모르는 값은 비워 두고, 샘플은 샘플이라고 표시합니다. 게임이 늘어도 이 규칙은 같습니다.",
+      "en": "Unknown values stay empty and samples are labelled. The rule holds for every game added.",
+      "zh-Hant": "未知數值留空，範例資料明確標示；新增作品也遵守同一規則。"
+    },
+    "hub.roadmap.title": {
+      "ko": "새 게임 추가 로드맵",
+      "en": "Roadmap for new games",
+      "zh-Hant": "新遊戲新增路線圖"
+    },
+    "hub.roadmap.sub": {
+      "ko": "세 단계면 끝입니다. 코드는 건드리지 않습니다.",
+      "en": "Three steps. No code changes.",
+      "zh-Hant": "三個步驟，無需改程式。"
+    },
+    "hub.roadmap.step1.title": {
+      "ko": "1. registry.json에 등록",
+      "en": "1. Register in registry.json",
+      "zh-Hant": "1. 登錄 registry.json"
+    },
+    "hub.roadmap.step1.desc": {
+      "ko": "slug·상태(active/upcoming)·모듈·테마 색만 적으면 목록과 검색에 자동으로 뜹니다.",
+      "en": "Add slug, status (active/upcoming), modules and theme colour; the game appears in the list and search.",
+      "zh-Hant": "填入 slug、狀態（active/upcoming）、模組與主題色，即自動出現在列表與搜尋中。"
+    },
+    "hub.roadmap.step2.title": {
+      "ko": "2. 데이터 폴더 채우기",
+      "en": "2. Fill the data folder",
+      "zh-Hant": "2. 填入資料夾"
+    },
+    "hub.roadmap.step2.desc": {
+      "ko": "game_meta.json은 필수, 캐릭터·무기·지도·소식은 해당 모듈을 켤 때만 필요합니다.",
+      "en": "game_meta.json is required; characters, weapons, map and news are needed only for the modules you enable.",
+      "zh-Hant": "game_meta.json 為必備；角色、武器、地圖、消息僅在啟用對應模組時需要。"
+    },
+    "hub.roadmap.step3.title": {
+      "ko": "3. 빌드·검사·배포",
+      "en": "3. Build, check, deploy",
+      "zh-Hant": "3. 建置、檢查、部署"
+    },
+    "hub.roadmap.step3.desc": {
+      "ko": "build.py --clean → check_build.py → push. 언어·hreflang·sitemap·검색 인덱스가 함께 갱신됩니다.",
+      "en": "build.py --clean → check_build.py → push. Languages, hreflang, sitemap and the search index update together.",
+      "zh-Hant": "build.py --clean → check_build.py → push，語言、hreflang、sitemap 與搜尋索引同步更新。"
+    },
+    "hub.roadmap.note": {
+      "ko": "지금 등록된 3개 게임이 이 구조의 첫 증거입니다: 아난타는 풀 데이터, 나머지 둘은 메타만으로 이미 랜딩 페이지가 서 있습니다.",
+      "en": "The three games here are the proof: ANANTA runs on full data, while the other two already stand on metadata alone.",
+      "zh-Hant": "現有三款遊戲就是證明：《無限大》使用完整資料，其餘兩款僅靠設定資料便已有專屬頁面。"
+    },
+    "search.open": {
+      "ko": "검색",
+      "en": "Search",
+      "zh-Hant": "搜尋"
+    },
+    "search.close": {
+      "ko": "검색 닫기",
+      "en": "Close search",
+      "zh-Hant": "關閉搜尋"
+    },
+    "search.placeholder": {
+      "ko": "게임·페이지 검색",
+      "en": "Search games and pages",
+      "zh-Hant": "搜尋遊戲與頁面"
+    },
+    "search.results": {
+      "ko": "검색 결과",
+      "en": "Search results",
+      "zh-Hant": "搜尋結果"
+    },
+    "search.count": {
+      "ko": "{n}건",
+      "en": "{n} results",
+      "zh-Hant": "{n} 筆"
+    },
+    "search.loading": {
+      "ko": "검색 목록을 불러오는 중…",
+      "en": "Loading search index…",
+      "zh-Hant": "正在載入搜尋索引…"
+    },
+    "search.hint": {
+      "ko": "↑↓ 이동 · Enter 열기 · Esc 닫기",
+      "en": "↑↓ move · Enter open · Esc close",
+      "zh-Hant": "↑↓ 移動 · Enter 開啟 · Esc 關閉"
+    },
+    "search.kind.game": {
+      "ko": "게임",
+      "en": "Game",
+      "zh-Hant": "遊戲"
+    },
+    "search.kind.page": {
+      "ko": "페이지",
+      "en": "Page",
+      "zh-Hant": "頁面"
+    },
+    "search.kind.character": {
+      "ko": "캐릭터",
+      "en": "Character",
+      "zh-Hant": "角色"
+    },
+    "search.kind.hub": {
+      "ko": "허브",
+      "en": "Hub",
+      "zh-Hant": "資訊站"
+    },
+    "game.breadcrumb.hub": {
+      "ko": "게임 목록",
+      "en": "Games",
+      "zh-Hant": "遊戲列表"
+    },
+    "game.switch": {
+      "ko": "게임 바꾸기",
+      "en": "Switch game",
+      "zh-Hant": "切換遊戲"
+    },
+    "game.back": {
+      "ko": "게임 목록으로",
+      "en": "Back to games",
+      "zh-Hant": "返回遊戲列表"
+    },
+    "game.release": {
+      "ko": "출시",
+      "en": "Release",
+      "zh-Hant": "上市"
+    },
+    "game.developer": {
+      "ko": "개발",
+      "en": "Developer",
+      "zh-Hant": "開發"
+    },
+    "game.publisher": {
+      "ko": "퍼블리셔",
+      "en": "Publisher",
+      "zh-Hant": "發行"
+    },
+    "game.platforms": {
+      "ko": "플랫폼",
+      "en": "Platforms",
+      "zh-Hant": "平台"
+    },
+    "game.genre": {
+      "ko": "장르",
+      "en": "Genre",
+      "zh-Hant": "類型"
+    },
+    "game.official_links": {
+      "ko": "공식 링크",
+      "en": "Official links",
+      "zh-Hant": "官方連結"
+    },
+    "game.db_open": {
+      "ko": "데이터 연결됨",
+      "en": "Data connected",
+      "zh-Hant": "資料已連結"
+    },
+    "game.db_pending": {
+      "ko": "데이터 준비 중",
+      "en": "Data pending",
+      "zh-Hant": "資料籌備中"
+    },
+    "game.tools.title": {
+      "ko": "이 게임의 도구",
+      "en": "Tools for this game",
+      "zh-Hant": "本遊戲工具"
+    },
+    "game.tools.sub": {
+      "ko": "다른 게임도 같은 자리에 같은 도구가 있습니다.",
+      "en": "Every game keeps the same tools in the same place.",
+      "zh-Hant": "其他遊戲也在相同位置提供相同工具。"
+    },
+    "game.tools.planned": {
+      "ko": "준비 중",
+      "en": "Planned",
+      "zh-Hant": "籌備中"
+    },
+    "upcoming.badge": {
+      "ko": "COMING SOON",
+      "en": "COMING SOON",
+      "zh-Hant": "即將推出"
+    },
+    "upcoming.release_tbd": {
+      "ko": "{year}년 예정 · 날짜 미정",
+      "en": "Expected {year} · date TBD",
+      "zh-Hant": "預計 {year} 年 · 日期未定"
+    },
+    "upcoming.notice.title": {
+      "ko": "아직 출시 전입니다",
+      "en": "Not out yet",
+      "zh-Hant": "尚未上市"
+    },
+    "upcoming.notice.body": {
+      "ko": "이 페이지는 공식 확인 사실과 출처만 모아 둡니다. 캐릭터 DB·계산기·지도는 데이터가 공개되는 대로 열립니다.",
+      "en": "This page collects confirmed facts and sources only. The character database, calculator and map open as data is published.",
+      "zh-Hant": "本頁僅整理官方確認事實與來源；角色資料庫、計算器與地圖將隨資料公開陸續開放。"
+    },
+    "upcoming.what.title": {
+      "ko": "지금까지 확인된 것",
+      "en": "What we know so far",
+      "zh-Hant": "目前已知"
+    },
+    "upcoming.what.sub": {
+      "ko": "보도와 공식 자료를 구분해 표시했습니다.",
+      "en": "Press reports and official material are marked separately.",
+      "zh-Hant": "媒體報導與官方資料分開標示。"
+    },
+    "upcoming.facts.title": {
+      "ko": "확인된 사실과 출처",
+      "en": "Confirmed facts and sources",
+      "zh-Hant": "確認事實與來源"
+    },
+    "upcoming.facts.sub": {
+      "ko": "모든 항목에 확인일과 원문 링크가 붙어 있습니다.",
+      "en": "Every item carries a verification date and a link to the source.",
+      "zh-Hant": "每項皆附確認日期與原始連結。"
+    },
+    "upcoming.timeline.title": {
+      "ko": "공개·테스트 타임라인",
+      "en": "Announcement and test timeline",
+      "zh-Hant": "公開與測試時程"
+    },
+    "upcoming.timeline.sub": {
+      "ko": "확인된 일정만 순서대로 적었습니다.",
+      "en": "Only confirmed dates, in order.",
+      "zh-Hant": "僅按序列出已確認的時程。"
+    },
+    "upcoming.modules.title": {
+      "ko": "출시 후 열릴 도구",
+      "en": "Tools opening at launch",
+      "zh-Hant": "上市後開放的工​​具"
+    },
+    "upcoming.modules.sub": {
+      "ko": "구조는 이미 만들어져 있고, 데이터만 채우면 됩니다.",
+      "en": "The structure exists already; only the data is missing.",
+      "zh-Hant": "架構已就緒，只缺資料。"
+    },
+    "upcoming.questions.title": {
+      "ko": "아직 모르는 것",
+      "en": "Still unknown",
+      "zh-Hant": "仍未確定"
+    },
+    "upcoming.questions.sub": {
+      "ko": "확인되지 않은 값은 채우지 않고 비워 둡니다.",
+      "en": "Unconfirmed values are left empty rather than guessed.",
+      "zh-Hant": "未確認的數值留空，不做推測。"
+    },
+    "upcoming.cta": {
+      "ko": "공식 사이트 보기",
+      "en": "Visit the official site",
+      "zh-Hant": "前往官方網站"
+    },
+    "upcoming.back": {
+      "ko": "다른 게임 보기",
+      "en": "See other games",
+      "zh-Hant": "查看其他遊戲"
+    },
+    "home.countdown.label": {
+      "ko": "출시까지",
+      "en": "Time to launch",
+      "zh-Hant": "距離上市"
+    },
+    "home.countdown.days": {
+      "ko": "일",
+      "en": "days",
+      "zh-Hant": "天"
+    },
+    "home.countdown.hours": {
+      "ko": "시간",
+      "en": "hrs",
+      "zh-Hant": "時"
+    },
+    "home.countdown.minutes": {
+      "ko": "분",
+      "en": "min",
+      "zh-Hant": "分"
+    },
+    "home.countdown.seconds": {
+      "ko": "초",
+      "en": "sec",
+      "zh-Hant": "秒"
+    },
+    "home.countdown.live": {
+      "ko": "출시!",
+      "en": "Live now",
+      "zh-Hant": "已上市"
+    },
+    "home.meta.release": {
+      "ko": "출시일",
+      "en": "Release",
+      "zh-Hant": "發售日"
+    },
+    "home.meta.platforms": {
+      "ko": "플랫폼",
+      "en": "Platforms",
+      "zh-Hant": "平台"
+    },
+    "home.meta.price": {
+      "ko": "가격",
+      "en": "Price",
+      "zh-Hant": "價格"
+    },
+    "home.meta.regions": {
+      "ko": "출시 지역",
+      "en": "Regions",
+      "zh-Hant": "上市地區"
+    },
+    "home.meta.developer": {
+      "ko": "개발·퍼블리싱",
+      "en": "Developer / Publisher",
+      "zh-Hant": "開發／發行"
+    },
+    "home.prereg.label": {
+      "ko": "글로벌 사전예약",
+      "en": "Global pre-registrations",
+      "zh-Hant": "全球事前登錄"
+    },
+    "home.prereg.note": {
+      "ko": "공식 카운터 기준 2026-11-09 04:28 UTC",
+      "en": "Official counter, 2026-11-09 04:28 UTC",
+      "zh-Hant": "官方計數器，2026-11-09 04:28 UTC"
+    },
+    "home.prereg.milestones": {
+      "ko": "사전예약 마일스톤",
+      "en": "Pre-registration milestones",
+      "zh-Hant": "事前登錄里程碑"
+    },
+    "home.prereg.rewards_unknown": {
+      "ko": "보상 내용 미공개",
+      "en": "Rewards not announced",
+      "zh-Hant": "獎勵內容未公布"
+    },
+    "home.features.title": {
+      "ko": "무엇이 다른가",
+      "en": "What makes it different",
+      "zh-Hant": "有什麼不同"
+    },
+    "home.features.sub": {
+      "ko": "공식적으로 확인된 사실만 담았습니다. 추정은 넣지 않았습니다.",
+      "en": "Only officially confirmed points. No estimates dressed up as facts.",
+      "zh-Hant": "僅收錄官方確認內容，未加入推測。"
+    },
+    "home.tools.title": {
+      "ko": "바로 쓰는 도구",
+      "en": "Tools, ready now",
+      "zh-Hant": "立即可用的工具"
+    },
+    "home.tools.sub": {
+      "ko": "출시 전에는 확인된 정보만, 출시 후에는 데이터 파이프라인이 자동으로 채웁니다.",
+      "en": "Confirmed facts before launch; the data pipeline fills the rest automatically afterwards.",
+      "zh-Hant": "上市前只放已確認資訊，上市後由資料管線自動補齊。"
+    },
+    "home.news.title": {
+      "ko": "최신 소식",
+      "en": "Latest news",
+      "zh-Hant": "最新消息"
+    },
+    "home.news.sub": {
+      "ko": "공식 사이트와 스팀 뉴스를 매일 자동 수집합니다.",
+      "en": "Collected daily from the official site and Steam news.",
+      "zh-Hant": "每日自動收集官網與 Steam 新聞。"
+    },
+    "home.news.empty": {
+      "ko": "아직 수집된 소식이 없습니다. 파이프라인이 첫 실행되면 여기에 표시됩니다.",
+      "en": "No news collected yet. Items appear here once the pipeline first runs.",
+      "zh-Hant": "尚無收集到的新聞，管線首次執行後會顯示於此。"
+    },
+    "home.news.type.news": {
+      "ko": "뉴스",
+      "en": "News",
+      "zh-Hant": "新聞"
+    },
+    "home.news.type.notice": {
+      "ko": "공지",
+      "en": "Notice",
+      "zh-Hant": "公告"
+    },
+    "home.news.type.patch": {
+      "ko": "패치",
+      "en": "Patch",
+      "zh-Hant": "更新"
+    },
+    "home.news.editorial": {
+      "ko": "편집부 정리",
+      "en": "Editorial",
+      "zh-Hant": "編輯整理"
+    },
+    "home.news.original_lang": {
+      "ko": "원문 {lang}",
+      "en": "Original: {lang}",
+      "zh-Hant": "原文：{lang}"
+    },
+    "home.facts.title": {
+      "ko": "확인된 핵심 사실과 출처",
+      "en": "Verified facts and sources",
+      "zh-Hant": "已確認重點與來源"
+    },
+    "home.facts.sub": {
+      "ko": "모든 항목에 확인일과 원문 링크를 붙였습니다. 확인되지 않은 값은 비워 두었습니다.",
+      "en": "Every item carries a verification date and a link to the original. Unknown values are left empty.",
+      "zh-Hant": "每項皆附查核日與原文連結，未確認的數值留空。"
+    },
+    "home.facts.col": {
+      "ko": "항목",
+      "en": "Item",
+      "zh-Hant": "項目"
+    },
+    "home.meta.price_value": {
+      "ko": "가격 미정 또는 무료 (게임별 표기)",
+      "en": "Free or TBD per game",
+      "zh-Hant": "價格依遊戲而異"
+    },
+    "home.meta.regions_value": {
+      "ko": "게임별 확인",
+      "en": "Per game",
+      "zh-Hant": "依遊戲確認"
+    },
+    "tool.characters.title": {
+      "ko": "캐릭터·세력 DB",
+      "en": "Characters & factions",
+      "zh-Hant": "角色與勢力"
+    },
+    "tool.characters.desc": {
+      "ko": "공식 공개와 미확인 정보를 구분해 정리했습니다. 역할·무기·상태로 필터링합니다.",
+      "en": "Official and unconfirmed entries kept apart, filterable by role, weapon and status.",
+      "zh-Hant": "官方與未確認資訊分開整理，可依角色、武器、狀態篩選。"
+    },
+    "tool.calculator.title": {
+      "ko": "무기·피해 계산기",
+      "en": "Weapon damage calculator",
+      "zh-Hant": "武器傷害計算器"
+    },
+    "tool.calculator.desc": {
+      "ko": "기본 피해·RPM·치명타·방어력·저항으로 DPS와 TTK를 실시간 계산·비교합니다.",
+      "en": "Base damage, RPM, crit, defense and resistance in — DPS and TTK out, compared live.",
+      "zh-Hant": "輸入基礎傷害、射速、暴擊、防禦與抗性，即時計算並比較 DPS 與 TTK。"
+    },
+    "tool.map.title": {
+      "ko": "지도 허브",
+      "en": "Map hub",
+      "zh-Hant": "地圖中心"
+    },
+    "tool.map.desc": {
+      "ko": "구역·레이어 필터와 마커 UI. 좌표 데이터를 연결하면 그대로 열립니다.",
+      "en": "District and layer filters with the marker UI, ready for coordinates.",
+      "zh-Hant": "區域與層級篩選及標記介面，接上座標即可使用。"
+    },
+    "characters.title": {
+      "ko": "캐릭터·세력 데이터베이스",
+      "en": "Character & faction database",
+      "zh-Hant": "角色與勢力資料庫"
+    },
+    "characters.sub": {
+      "ko": "공식 공개와 보도만 된 정보, NPC를 섞지 않고 나눠 두었습니다.",
+      "en": "Official profiles, press-only names and NPCs kept apart, not blended.",
+      "zh-Hant": "官方公開、僅媒體報導與 NPC 分開整理，不混為一談。"
+    },
+    "characters.filter.all": {
+      "ko": "전체",
+      "en": "All",
+      "zh-Hant": "全部"
+    },
+    "characters.filter.official": {
+      "ko": "공식 공개",
+      "en": "Official",
+      "zh-Hant": "官方公開"
+    },
+    "characters.filter.reported": {
+      "ko": "미확인",
+      "en": "Unconfirmed",
+      "zh-Hant": "未確認"
+    },
+    "characters.filter.npc": {
+      "ko": "NPC",
+      "en": "NPC",
+      "zh-Hant": "NPC"
+    },
+    "characters.filter.role": {
+      "ko": "역할",
+      "en": "Role",
+      "zh-Hant": "定位"
+    },
+    "characters.search": {
+      "ko": "이름·역할 검색",
+      "en": "Search name or role",
+      "zh-Hant": "搜尋名稱或定位"
+    },
+    "characters.count": {
+      "ko": "{n}명 표시",
+      "en": "{n} shown",
+      "zh-Hant": "顯示 {n} 名"
+    },
+    "characters.empty": {
+      "ko": "조건에 맞는 캐릭터가 없습니다.",
+      "en": "No characters match these filters.",
+      "zh-Hant": "沒有符合條件的角色。"
+    },
+    "characters.col.name": {
+      "ko": "이름",
+      "en": "Name",
+      "zh-Hant": "名稱"
+    },
+    "characters.col.role": {
+      "ko": "역할",
+      "en": "Role",
+      "zh-Hant": "定位"
+    },
+    "characters.col.weapon": {
+      "ko": "무기·전투 스타일",
+      "en": "Weapon / style",
+      "zh-Hant": "武器／戰鬥風格"
+    },
+    "characters.col.affiliation": {
+      "ko": "소속",
+      "en": "Affiliation",
+      "zh-Hant": "所屬"
+    },
+    "characters.col.status": {
+      "ko": "상태",
+      "en": "Status",
+      "zh-Hant": "狀態"
+    },
+    "characters.weapon_unknown": {
+      "ko": "공개 전",
+      "en": "Not shown",
+      "zh-Hant": "尚未公布"
+    },
+    "characters.note_title": {
+      "ko": "읽는 법",
+      "en": "How to read this",
+      "zh-Hant": "閱讀方式"
+    },
+    "characters.note": {
+      "ko": "‘공식 공개’는 공식 사이트에 프로필이 실린 인물, ‘미확인’은 보도·트레일러에 이름만 등장한 경우, ‘NPC’는 공식 지역 카드에 나온 인물입니다.",
+      "en": "“Official” means a profile on the official site; “Unconfirmed” means a name seen only in press or trailers; “NPC” marks people on official location cards.",
+      "zh-Hant": "「官方公開」為官網設有簡介者；「未確認」僅見於報導或預告；「NPC」為官方地區卡片中的人物。"
+    },
+    "characters.stats_note": {
+      "ko": "전투 수치·스킬 계수는 공개되는 즉시 자동 갱신 파이프라인이 채웁니다.",
+      "en": "Combat stats and skill multipliers are filled by the auto-update pipeline as they appear.",
+      "zh-Hant": "戰鬥數值與技能係數將由自動更新流程在公開後補上。"
+    },
+    "characters.localization_note": {
+      "ko": "한국어 표기는 임시 음차이며 공식 표기가 아닙니다.",
+      "en": "Korean spellings are provisional transliterations, not official localisation.",
+      "zh-Hant": "韓文拼寫為暫定音譯，並非官方譯名。"
+    },
+    "characters.playable_yes": {
+      "ko": "플레이 가능",
+      "en": "Playable",
+      "zh-Hant": "可操作"
+    },
+    "characters.playable_unknown": {
+      "ko": "플레이 가능 여부 미공지",
+      "en": "Playability not announced",
+      "zh-Hant": "是否可操作未公布"
+    },
+    "calc.title": {
+      "ko": "무기·피해 / TTK 계산기",
+      "en": "Weapon damage / TTK calculator",
+      "zh-Hant": "武器傷害／TTK 計算器"
+    },
+    "calc.sub": {
+      "ko": "기본 피해·연사력·치명타·방어력·저항을 넣으면 DPS와 처치 시간이 즉시 갱신됩니다.",
+      "en": "Enter base damage, RPM, crit, defense and resistance; DPS and time-to-kill update instantly.",
+      "zh-Hant": "輸入基礎傷害、射速、暴擊、防禦與抗性，DPS 與擊殺時間即時更新。"
+    },
+    "calc.sample_notice": {
+      "ko": "지금은 샘플 모드입니다. 아래 무기·수치는 계산기 동작을 보여주기 위한 가상 값이며, 게임의 실제 데이터가 아닙니다. 정식 수치는 출시 후 자동 갱신으로 교체됩니다.",
+      "en": "Sample mode. The weapons and numbers below are placeholder values that demonstrate the calculator; they are not real game data. Official values replace them via the auto-update pipeline after launch.",
+      "zh-Hant": "目前為範例模式。下方武器與數值僅為示意，並非遊戲實際資料；上市後由自動更新替換為正式數值。"
+    },
+    "calc.in.preset": {
+      "ko": "무기 프리셋",
+      "en": "Weapon preset",
+      "zh-Hant": "武器預設"
+    },
+    "calc.in.base_damage": {
+      "ko": "기본 피해 (1발)",
+      "en": "Base damage per shot",
+      "zh-Hant": "基礎傷害（每發）"
+    },
+    "calc.in.rpm": {
+      "ko": "연사력 (RPM)",
+      "en": "Fire rate (RPM)",
+      "zh-Hant": "射速（RPM）"
+    },
+    "calc.in.pellets": {
+      "ko": "1발당 탄수",
+      "en": "Pellets per shot",
+      "zh-Hant": "每發彈丸數"
+    },
+    "calc.in.target": {
+      "ko": "목표 프리셋",
+      "en": "Target preset",
+      "zh-Hant": "目標預設"
+    },
+    "calc.in.crit_rate": {
+      "ko": "치명타 확률 (%)",
+      "en": "Crit rate (%)",
+      "zh-Hant": "暴擊率（%）"
+    },
+    "calc.in.crit_mult": {
+      "ko": "치명타 배율 (x)",
+      "en": "Crit multiplier (x)",
+      "zh-Hant": "暴擊倍率（x）"
+    },
+    "calc.in.defense": {
+      "ko": "대상 방어력",
+      "en": "Target defense",
+      "zh-Hant": "目標防禦力"
+    },
+    "calc.in.defense_k": {
+      "ko": "방어 상수 K",
+      "en": "Defense constant K",
+      "zh-Hant": "防禦常數 K"
+    },
+    "calc.in.resistance": {
+      "ko": "저항 감쇄 (%)",
+      "en": "Resistance (%)",
+      "zh-Hant": "抗性減傷（%）"
+    },
+    "calc.in.target_hp": {
+      "ko": "목표 HP",
+      "en": "Target HP",
+      "zh-Hant": "目標 HP"
+    },
+    "calc.out.dps_raw": {
+      "ko": "비치명타 DPS",
+      "en": "Non-crit DPS",
+      "zh-Hant": "非暴擊 DPS"
+    },
+    "calc.out.dps_expected": {
+      "ko": "기대 DPS (치명타 반영)",
+      "en": "Expected DPS (crit included)",
+      "zh-Hant": "期望 DPS（含暴擊）"
+    },
+    "calc.out.dps_effective": {
+      "ko": "유효 DPS (방어·저항 반영)",
+      "en": "Effective DPS (after mitigation)",
+      "zh-Hant": "有效 DPS（計入防禦與抗性）"
+    },
+    "calc.out.ttk": {
+      "ko": "TTK (처치 시간)",
+      "en": "TTK (time to kill)",
+      "zh-Hant": "TTK（擊殺時間）"
+    },
+    "calc.out.stk": {
+      "ko": "필요 탄수",
+      "en": "Shots to kill",
+      "zh-Hant": "所需彈數"
+    },
+    "calc.out.mitigation": {
+      "ko": "피해 감소율",
+      "en": "Damage reduction",
+      "zh-Hant": "減傷率"
+    },
+    "calc.sec": {
+      "ko": "초",
+      "en": "s",
+      "zh-Hant": "秒"
+    },
+    "calc.compare.title": {
+      "ko": "프리셋 비교표",
+      "en": "Preset comparison",
+      "zh-Hant": "預設比較表"
+    },
+    "calc.compare.sub": {
+      "ko": "같은 입력값(방어력·저항·목표 HP)으로 모든 프리셋을 동시에 계산합니다.",
+      "en": "Every preset is computed against the same defense, resistance and target HP.",
+      "zh-Hant": "所有預設以相同的防禦、抗性與目標 HP 計算。"
+    },
+    "calc.compare.col.weapon": {
+      "ko": "무기",
+      "en": "Weapon",
+      "zh-Hant": "武器"
+    },
+    "calc.compare.col.base": {
+      "ko": "기본 피해",
+      "en": "Base",
+      "zh-Hant": "基礎傷害"
+    },
+    "calc.compare.col.rpm": {
+      "ko": "RPM",
+      "en": "RPM",
+      "zh-Hant": "RPM"
+    },
+    "calc.compare.col.crit": {
+      "ko": "치명타",
+      "en": "Crit",
+      "zh-Hant": "暴擊"
+    },
+    "calc.compare.col.dps": {
+      "ko": "유효 DPS",
+      "en": "Effective DPS",
+      "zh-Hant": "有效 DPS"
+    },
+    "calc.compare.col.ttk": {
+      "ko": "TTK",
+      "en": "TTK",
+      "zh-Hant": "TTK"
+    },
+    "calc.chart.title": {
+      "ko": "TTK 비교",
+      "en": "TTK comparison",
+      "zh-Hant": "TTK 比較"
+    },
+    "calc.chart.note": {
+      "ko": "짧을수록 좋습니다. 목표 HP 기준.",
+      "en": "Shorter is better, at the current target HP.",
+      "zh-Hant": "越短越好，以目前目標 HP 為準。"
+    },
+    "calc.formula.title": {
+      "ko": "계산식",
+      "en": "Formulas",
+      "zh-Hant": "計算式"
+    },
+    "calc.formula.html": {
+      "ko": "<ul><li>비치명타 DPS = 기본 피해 × (RPM ÷ 60)</li><li>기대 DPS = 기본 피해 × (1 + 치명타 확률 × (치명타 배율 − 1)) × (RPM ÷ 60)</li><li>피해 감소율 = 방어력 ÷ (방어력 + K)</li><li>유효 DPS = 기대 DPS × (1 − 피해 감소율) × (1 − 저항)</li><li>TTK = 목표 HP ÷ 유효 DPS, 필요 탄수 = ⌈목표 HP ÷ (기대 피해/발 × (1 − 감소율) × (1 − 저항))⌉</li></ul><p>방어 상수 K는 게임별 곡선을 맞추는 값입니다. 기본 1000은 임의의 샘플 기준이며, 공식 방어 공식이 공개되면 이 값만 바꾸면 됩니다.</p>",
+      "en": "<ul><li>Non-crit DPS = base damage × (RPM ÷ 60)</li><li>Expected DPS = base damage × (1 + crit rate × (crit multiplier − 1)) × (RPM ÷ 60)</li><li>Mitigation = defense ÷ (defense + K)</li><li>Effective DPS = expected DPS × (1 − mitigation) × (1 − resistance)</li><li>TTK = target HP ÷ effective DPS; shots = ⌈target HP ÷ (expected damage per shot × (1 − mitigation) × (1 − resistance))⌉</li></ul><p>The defense constant K shapes the mitigation curve. The default 1000 is a sample baseline; once the official defense formula is published, only this value needs changing.</p>",
+      "zh-Hant": "<ul><li>非暴擊 DPS = 基礎傷害 ×（RPM ÷ 60）</li><li>期望 DPS = 基礎傷害 ×（1 + 暴擊率 ×（暴擊倍率 − 1））×（RPM ÷ 60）</li><li>減傷率 = 防禦力 ÷（防禦力 + K）</li><li>有效 DPS = 期望 DPS ×（1 − 減傷率）×（1 − 抗性）</li><li>TTK = 目標 HP ÷ 有效 DPS；所需彈數 = ⌈目標 HP ÷（每發期望傷害 ×（1 − 減傷率）×（1 − 抗性））⌉</li></ul><p>防禦常數 K 用來擬合遊戲的減傷曲線，預設 1000 為範例基準；官方公式公布後只需調整此值。</p>"
+    },
+    "calc.reset": {
+      "ko": "기본값으로",
+      "en": "Reset",
+      "zh-Hant": "重設"
+    },
+    "calc.hint": {
+      "ko": "값을 바꾸면 표와 그래프가 즉시 다시 계산됩니다.",
+      "en": "Change any value and the table and chart recompute immediately.",
+      "zh-Hant": "修改任一數值，表格與圖表立即重算。"
+    },
+    "map.title": {
+      "ko": "지도 허브",
+      "en": "Map hub",
+      "zh-Hant": "地圖中心"
+    },
+    "map.sub": {
+      "ko": "구역·레이어 필터, 마커 범례, 진행률 저장까지 미리 붙여 두었습니다.",
+      "en": "District and layer filters, a marker legend and saved progress are already wired.",
+      "zh-Hant": "區域與層級篩選、標記圖例與進度儲存皆已就緒。"
+    },
+    "map.placeholder_notice": {
+      "ko": "지도 이미지와 마커는 배치 확인용 자리표시자입니다. 실제 지형·좌표는 출시 후 공개되며 자동 갱신 예정입니다.",
+      "en": "The map image and markers are placeholders for layout only. Real terrain and coordinates arrive after launch and update automatically.",
+      "zh-Hant": "地圖影像與標記僅供版面示意，實際地形與座標於上市後公布並自動更新。"
+    },
+    "map.layer.title": {
+      "ko": "레이어",
+      "en": "Layer",
+      "zh-Hant": "樓層"
+    },
+    "map.layer.all": {
+      "ko": "전체 레이어",
+      "en": "All layers",
+      "zh-Hant": "全部樓層"
+    },
+    "map.layer.ground": {
+      "ko": "지상",
+      "en": "Ground",
+      "zh-Hant": "地面"
+    },
+    "map.layer.sky": {
+      "ko": "고공",
+      "en": "Sky",
+      "zh-Hant": "高空"
+    },
+    "map.layer.underground": {
+      "ko": "지하",
+      "en": "Underground",
+      "zh-Hant": "地下"
+    },
+    "map.district.title": {
+      "ko": "구역",
+      "en": "Districts",
+      "zh-Hant": "分區"
+    },
+    "map.district.all": {
+      "ko": "전체 구역",
+      "en": "All districts",
+      "zh-Hant": "全部分區"
+    },
+    "map.legend.title": {
+      "ko": "마커 범례",
+      "en": "Marker legend",
+      "zh-Hant": "標記圖例"
+    },
+    "map.markers.title": {
+      "ko": "마커 목록",
+      "en": "Markers",
+      "zh-Hant": "標記列表"
+    },
+    "map.markers.empty": {
+      "ko": "이 조합에 해당하는 마커가 없습니다.",
+      "en": "No markers in this combination.",
+      "zh-Hant": "此組合沒有標記。"
+    },
+    "map.markers.placeholder": {
+      "ko": "자리표시자",
+      "en": "Placeholder",
+      "zh-Hant": "示意"
+    },
+    "map.progress.label": {
+      "ko": "방문 표시",
+      "en": "Mark as visited",
+      "zh-Hant": "標記為已造訪"
+    },
+    "map.progress.reset": {
+      "ko": "진행률 초기화",
+      "en": "Reset progress",
+      "zh-Hant": "重設進度"
+    },
+    "map.progress.count": {
+      "ko": "{done} / {total} 완료",
+      "en": "{done} / {total} done",
+      "zh-Hant": "已完成 {done} / {total}"
+    },
+    "map.progress.saved": {
+      "ko": "이 브라우저에만 저장됩니다 (계정 불필요).",
+      "en": "Saved in this browser only — no account needed.",
+      "zh-Hant": "僅儲存在此瀏覽器，無需帳號。"
+    },
+    "map.roadmap.title": {
+      "ko": "출시일 전환 계획",
+      "en": "Launch-day plan",
+      "zh-Hant": "上市切換計畫"
+    },
+    "map.roadmap.html": {
+      "ko": "<ol><li><strong>D-43 ~ D-25</strong> — 정보 페이지 발행, 데이터 스키마 확정 (지금)</li><li><strong>D-25 ~ D-7</strong> — 무기·장비 DB와 계산기 정식 수치 연동, 빌드 저장</li><li><strong>D-7 ~ D+30</strong> — 공식 지도·좌표 반영, 수집품·상점·사건 마커 오픈, 주간 패치 diff 공개</li></ol>",
+      "en": "<ol><li><strong>D-43 to D-25</strong> — publish info pages, lock the data schema (now)</li><li><strong>D-25 to D-7</strong> — connect real weapon and gear numbers to the calculator, add build saving</li><li><strong>D-7 to D+30</strong> — load official map and coordinates, open collectible, shop and event markers, publish weekly patch diffs</li></ol>",
+      "zh-Hant": "<ol><li><strong>D-43 至 D-25</strong> — 發布資訊頁、確定資料結構（現在）</li><li><strong>D-25 至 D-7</strong> — 串接正式武器與裝備數值、加入配裝儲存</li><li><strong>D-7 至 D+30</strong> — 套用官方地圖與座標、開放收集品／商店／事件標記、每週公開更新差異</li></ol>"
+    },
+    "footer.disclaimer": {
+      "ko": "비공식 팬 사이트입니다. 각 게임의 개발사·퍼블리셔와 제휴하거나 승인을 받지 않았습니다. 게임 명칭과 상표는 각 권리자에게 있습니다.",
+      "en": "Unofficial fan site. Not affiliated with or endorsed by any game developer or publisher. Game names and trademarks belong to their respective owners.",
+      "zh-Hant": "非官方粉絲網站，與各遊戲開發商、發行商無合作或授權關係；遊戲名稱與商標屬各自權利人所有。"
+    },
+    "footer.data_policy": {
+      "ko": "모든 수치에는 출처와 확인일을 붙입니다. 확인되지 않은 값은 비워 두고, 샘플은 샘플이라고 표시합니다.",
+      "en": "Every figure carries a source and a verification date. Unknown values stay empty; samples are labelled as samples.",
+      "zh-Hant": "所有數值皆附來源與查核日，未確認的值留空，範例一律標示為範例。"
+    },
+    "footer.built": {
+      "ko": "정적 사이트 · data/registry.json 과 data/games/* 기반 자동 빌드",
+      "en": "Static site · built from data/registry.json and data/games/*",
+      "zh-Hant": "靜態網站 · 由 data/registry.json 與 data/games/* 自動建置"
+    },
+    "notfound.title": {
+      "ko": "페이지를 찾을 수 없습니다",
+      "en": "Page not found",
+      "zh-Hant": "找不到頁面"
+    },
+    "notfound.sub": {
+      "ko": "주소가 바뀌었거나 아직 만들지 않은 페이지입니다.",
+      "en": "The address changed, or the page does not exist yet.",
+      "zh-Hant": "網址已變更，或頁面尚未建立。"
+    },
+    "notfound.cta": {
+      "ko": "홈으로",
+      "en": "Back home",
+      "zh-Hant": "回到首頁"
+    },
+    "notfound.games": {
+      "ko": "게임 목록 보기",
+      "en": "Browse games",
+      "zh-Hant": "瀏覽遊戲列表"
+    },
+    "site.title_line": {
+      "ko": "멀티게임 정보 허브 — 게임별 캐릭터·계산기·지도",
+      "en": "Multi-game hub — characters, calculators and maps",
+      "zh-Hant": "多遊戲資訊站 — 各遊戲角色、計算器與地圖"
+    },
+    "badge.confirmed": {
+      "ko": "공식 확인",
+      "en": "Confirmed",
+      "zh-Hant": "官方確認"
+    },
+    "nav.guides": {
+      "ko": "가이드",
+      "en": "Guides",
+      "zh-Hant": "指南"
+    },
+    "nav.about_page": {
+      "ko": "소개",
+      "en": "About",
+      "zh-Hant": "關於"
+    },
+    "nav.contact": {
+      "ko": "문의",
+      "en": "Contact",
+      "zh-Hant": "聯絡"
+    },
+    "footer.guides": {
+      "ko": "가이드",
+      "en": "Guides",
+      "zh-Hant": "指南"
+    },
+    "footer.about": {
+      "ko": "사이트 소개",
+      "en": "About",
+      "zh-Hant": "關於本站"
+    },
+    "footer.contact": {
+      "ko": "문의",
+      "en": "Contact",
+      "zh-Hant": "聯絡我們"
+    },
+    "footer.privacy": {
+      "ko": "개인정보처리방침",
+      "en": "Privacy Policy",
+      "zh-Hant": "隱私權政策"
+    },
+    "footer.terms": {
+      "ko": "이용약관",
+      "en": "Terms of Use",
+      "zh-Hant": "使用條款"
+    },
+    "guides.kicker": {
+      "ko": "GUIDES · 출시 전 준비와 시스템 해설",
+      "en": "GUIDES · PRE-LAUNCH PREP AND SYSTEMS EXPLAINED",
+      "zh-Hant": "GUIDES · 上市前準備與系統解說"
+    },
+    "guides.title": {
+      "ko": "가이드",
+      "en": "Guides",
+      "zh-Hant": "指南"
+    },
+    "guides.sub": {
+      "ko": "확인된 사실만으로 쓴 심층 가이드. 모든 글에 출처와 확인일이 붙습니다.",
+      "en": "In-depth guides written from confirmed facts only. Every article carries its sources and verification dates.",
+      "zh-Hant": "只以已確認事實撰寫的深度指南，每篇皆附來源與查核日期。"
+    },
+    "guides.note": {
+      "ko": "새 가이드는 data/guides/ 폴더에 JSON 파일 하나를 넣고 다시 빌드하면 세 언어 페이지가 함께 생성됩니다.",
+      "en": "To add a guide, drop one JSON file into data/guides/ and rebuild; the page appears in all three languages.",
+      "zh-Hant": "新增指南只需在 data/guides/ 放入一個 JSON 檔並重新建置，三種語言的頁面會同時產生。"
+    },
+    "guides.toc": {
+      "ko": "이 글의 목차",
+      "en": "In this guide",
+      "zh-Hant": "本篇目錄"
+    },
+    "guides.sources": {
+      "ko": "출처와 확인일",
+      "en": "Sources and verification dates",
+      "zh-Hant": "來源與查核日期"
+    },
+    "guides.related": {
+      "ko": "이어 읽을 가이드",
+      "en": "Read next",
+      "zh-Hant": "延伸閱讀"
+    },
+    "guides.faq": {
+      "ko": "자주 묻는 질문",
+      "en": "Frequently asked",
+      "zh-Hant": "常見問題"
+    },
+    "guides.min": {
+      "ko": "약 {n}분 분량",
+      "en": "{n} min read",
+      "zh-Hant": "約 {n} 分鐘"
+    },
+    "guides.published": {
+      "ko": "발행",
+      "en": "Published",
+      "zh-Hant": "發表"
+    },
+    "guides.updated": {
+      "ko": "수정",
+      "en": "Updated",
+      "zh-Hant": "更新"
+    },
+    "guides.badge": {
+      "ko": "가이드",
+      "en": "Guide",
+      "zh-Hant": "指南"
+    },
+    "guides.empty": {
+      "ko": "아직 공개된 가이드가 없습니다.",
+      "en": "No guides published yet.",
+      "zh-Hant": "尚無已發布的指南。"
+    },
+    "guides.read": {
+      "ko": "읽기",
+      "en": "Read",
+      "zh-Hant": "閱讀"
+    },
+    "guides.more": {
+      "ko": "가이드 전체 보기",
+      "en": "All guides",
+      "zh-Hant": "查看全部指南"
+    },
+    "meta.guides.desc": {
+      "ko": "아난타·팰월드 모바일·PUBG: DED.NET 가이드 모음. 출시일, 플랫폼, 전투·피해 계산, 캐릭터, 지도 이용법을 출처와 함께 정리했습니다.",
+      "en": "Guides for ANANTA, Palworld Mobile and PUBG: DED.NET — release dates, platforms, combat and damage maths, characters and maps, each with sources.",
+      "zh-Hant": "《無限大》、《幻獸帕魯 Mobile》與《PUBG: DED.NET》指南整理：上市日、平台、戰鬥與傷害計算、角色與地圖，皆附來源。"
+    },
+    "search.kind.guide": {
+      "ko": "가이드",
+      "en": "Guide",
+      "zh-Hant": "指南"
+    },
+    "hub.guides.title": {
+      "ko": "최신 가이드",
+      "en": "Latest guides",
+      "zh-Hant": "最新指南"
+    },
+    "hub.guides.sub": {
+      "ko": "출시 전에 읽어 두면 좋은 글. 추정을 빼고 확인된 사실만으로 썼습니다.",
+      "en": "Worth reading before launch — written from confirmed facts, with estimates left out.",
+      "zh-Hant": "上市前值得一讀，剔除推測、只寫已確認事實。"
+    },
+    "home.guides.title": {
+      "ko": "이 게임 가이드",
+      "en": "Guides for this game",
+      "zh-Hant": "本遊戲指南"
+    },
+    "home.guides.sub": {
+      "ko": "시스템·전투·준비물을 순서대로 읽도록 묶었습니다.",
+      "en": "Systems, combat and preparation, ordered for reading.",
+      "zh-Hant": "依序閱讀系統、戰鬥與準備事項。"
+    },
+    "contact.email_label": {
+      "ko": "문의 주소",
+      "en": "Contact address",
+      "zh-Hant": "聯絡信箱"
+    },
+    "contact.email_note": {
+      "ko": "게임 계정 문의·환불은 각 게임사 고객센터로 보내 주세요. 이 주소는 GMeta 사이트 내용에 대한 문의만 받습니다.",
+      "en": "For game account or refund issues, contact the game's own support desk. This address handles questions about GMeta's own content only.",
+      "zh-Hant": "遊戲帳號與退款問題請洽各遊戲客服；此信箱僅處理 GMeta 網站內容相關問題。"
+    },
+    "guide.tag.beginner": {
+      "ko": "입문",
+      "en": "Beginner",
+      "zh-Hant": "入門"
+    },
+    "guide.tag.start-here": {
+      "ko": "여기서 시작",
+      "en": "Start here",
+      "zh-Hant": "從這裡開始"
+    },
+    "guide.tag.characters": {
+      "ko": "캐릭터",
+      "en": "Characters",
+      "zh-Hant": "角色"
+    },
+    "guide.tag.factions": {
+      "ko": "세력",
+      "en": "Factions",
+      "zh-Hant": "勢力"
+    },
+    "guide.tag.combat": {
+      "ko": "전투",
+      "en": "Combat",
+      "zh-Hant": "戰鬥"
+    },
+    "guide.tag.calculator": {
+      "ko": "계산기",
+      "en": "Calculator",
+      "zh-Hant": "計算器"
+    },
+    "guide.tag.systems": {
+      "ko": "시스템",
+      "en": "Systems",
+      "zh-Hant": "系統"
+    },
+    "guide.tag.map": {
+      "ko": "지도",
+      "en": "Map",
+      "zh-Hant": "地圖"
+    },
+    "guide.tag.world": {
+      "ko": "세계관",
+      "en": "World",
+      "zh-Hant": "世界觀"
+    },
+    "guide.tag.terms": {
+      "ko": "용어",
+      "en": "Glossary",
+      "zh-Hant": "用語"
+    },
+    "guide.tag.pre-registration": {
+      "ko": "사전예약",
+      "en": "Pre-registration",
+      "zh-Hant": "事前登錄"
+    },
+    "guide.tag.release": {
+      "ko": "출시",
+      "en": "Release",
+      "zh-Hant": "上市"
+    },
+    "guide.tag.checklist": {
+      "ko": "체크리스트",
+      "en": "Checklist",
+      "zh-Hant": "檢查清單"
+    },
+    "guide.tag.comparison": {
+      "ko": "비교",
+      "en": "Comparison",
+      "zh-Hant": "比較"
+    },
+    "guide.tag.2027": {
+      "ko": "2027년",
+      "en": "2027",
+      "zh-Hant": "2027 年"
+    }
+  }
+}

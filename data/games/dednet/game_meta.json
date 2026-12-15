@@ -1,0 +1,241 @@
+{
+  "schema_version": "2.0.0",
+  "updated_at": "2026-12-03T08:20:00Z",
+  "slug": "dednet",
+  "status": "upcoming",
+  "titles": {
+    "ko": "PUBG: DED.NET",
+    "en": "PUBG: DED.NET",
+    "zh-Hant": "PUBG: DED.NET"
+  },
+  "title_romanized": "PUBG: DED.NET",
+  "status_label": {
+    "ko": "출시 전 · 2027년 예정 (날짜 미정)",
+    "en": "Pre-launch · expected 2027 (date TBD)",
+    "zh-Hant": "上市前 · 預計 2027 年（日期未定）"
+  },
+  "developer": "PUBG Madison (Krafton)",
+  "publisher": "Krafton",
+  "genres": [
+    {
+      "id": "fps",
+      "label": {
+        "ko": "멀티플레이 FPS",
+        "en": "Multiplayer FPS",
+        "zh-Hant": "多人 FPS"
+      }
+    },
+    {
+      "id": "roguelite",
+      "label": {
+        "ko": "로그라이트",
+        "en": "Roguelite",
+        "zh-Hant": "Roguelite"
+      }
+    },
+    {
+      "id": "console",
+      "label": {
+        "ko": "콘솔 우선",
+        "en": "Console first",
+        "zh-Hant": "主機優先"
+      }
+    }
+  ],
+  "platforms": [
+    {
+      "id": "pc",
+      "label": "PC"
+    },
+    {
+      "id": "ps5",
+      "label": "PS5"
+    },
+    {
+      "id": "xbox",
+      "label": "Xbox"
+    }
+  ],
+  "release_date": null,
+  "release_date_status": "reported",
+  "release_window": {
+    "year_start": 2027,
+    "year_end": 2027,
+    "precision": "year"
+  },
+  "release_note": {
+    "ko": "2026-08-25 Gamescom에서 공개되고 10월 클로즈드 베타를 거쳤습니다. 2027년 출시로 안내됐지만 날짜는 아직 없습니다.",
+    "en": "Revealed at Gamescom on 2026-08-25 and followed by an October closed beta. Slated for 2027 with no date yet.",
+    "zh-Hant": "2026-08-25 於 Gamescom 公開，10 月進行封閉測試，預定 2027 年推出但尚無日期。"
+  },
+  "tagline": {
+    "ko": "1990년대 대체 역사 'Cascadia'를 배경으로 한 FPS + 로그라이트",
+    "en": "An FPS plus roguelite set in Cascadia, an alternate-history 1990s",
+    "zh-Hant": "以架空 1990 年代「Cascadia」為舞台的 FPS 與 Roguelite"
+  },
+  "card": {
+    "summary": {
+      "ko": "2027년 예정 · 콘솔 우선 FPS 로그라이트 · 공식 DB 준비 중",
+      "en": "Expected 2027 · console-first FPS roguelite · database in preparation",
+      "zh-Hant": "預計 2027 年 · 主機優先 FPS Roguelite · 資料庫籌備中"
+    },
+    "cta": {
+      "ko": "출시 전 정보 보기",
+      "en": "See pre-launch info",
+      "zh-Hant": "查看上市前資訊"
+    }
+  },
+  "what_we_know": [
+    {
+      "label": {
+        "ko": "PUBG Madison이 개발하고 크래프톤이 퍼블리싱",
+        "en": "Developed by PUBG Madison, published by Krafton",
+        "zh-Hant": "由 PUBG Madison 開發、Krafton 發行"
+      },
+      "status": "confirmed",
+      "source_url": "https://ded.net/en",
+      "source_label": "ded.net"
+    },
+    {
+      "label": {
+        "ko": "60인 라스트 스쿼드, 2.5×2.5km 맵, 매치 사이에 덱을 고르는 로그라이트 구조",
+        "en": "60-player last squad on a 2.5×2.5 km map, with a deck built between matches",
+        "zh-Hant": "60 人最後小隊、2.5×2.5 公里地圖，並在對局之間構築牌組的 Roguelite 結構"
+      },
+      "status": "reported",
+      "source_url": "https://www.techradar.com/gaming/pubg-dednet-director-says-the-game-is-all-about-spreading-the-gospel-of-pubg-to-an-audience-that-hasnt-historically-connected-with-it",
+      "source_label": "TechRadar 2026-09-15"
+    },
+    {
+      "label": {
+        "ko": "콘솔 우선으로 PC·PS5·Xbox를 대상으로 함",
+        "en": "Console-first, targeting PC, PS5 and Xbox",
+        "zh-Hant": "主機優先，對應 PC、PS5、Xbox"
+      },
+      "status": "reported",
+      "source_url": "https://vgtimes.com/gaming-news/165390-multiplayer-shooter-pubg-dednet-officially-announced.html",
+      "source_label": "VGTimes 2026-08-25"
+    }
+  ],
+  "facts": [
+    {
+      "id": "announced",
+      "label": {
+        "ko": "2026-08-25 Gamescom ONL에서 공식 공개",
+        "en": "Officially revealed at Gamescom ONL on 2026-08-25",
+        "zh-Hant": "2026-08-25 於 Gamescom ONL 正式公開"
+      },
+      "source_url": "https://vgtimes.com/gaming-news/165390-multiplayer-shooter-pubg-dednet-officially-announced.html",
+      "source_label": "VGTimes 2026-08-25",
+      "verified_at": "2026-12-03"
+    },
+    {
+      "id": "cbt",
+      "label": {
+        "ko": "2026-10-09~12 클로즈드 베타 진행",
+        "en": "Closed beta ran 2026-10-09 to 10-12",
+        "zh-Hant": "2026-10-09 至 10-12 進行封閉測試"
+      },
+      "source_url": "https://vgtimes.com/gaming-news/165390-multiplayer-shooter-pubg-dednet-officially-announced.html",
+      "source_label": "VGTimes",
+      "verified_at": "2026-12-03"
+    },
+    {
+      "id": "schedule-2027",
+      "label": {
+        "ko": "2027년 출시 예정 — 정확한 날짜 없음",
+        "en": "Slated for 2027 — no exact date",
+        "zh-Hant": "預定 2027 年推出 — 尚無確切日期"
+      },
+      "source_url": "https://in.ign.com/ign-misc/276687/krafton-shares-updates-on-subnautica-2-and-pubg-dednet",
+      "source_label": "IGN India 2026-11-11",
+      "verified_at": "2026-12-03"
+    },
+    {
+      "id": "reception",
+      "label": {
+        "ko": "크래프톤 CEO가 Gamescom 반응 상위 2종 중 하나로 언급",
+        "en": "Krafton's CEO named it one of the two strongest Gamescom reactions",
+        "zh-Hant": "Krafton CEO 稱其為 Gamescom 反應最佳的兩款作品之一"
+      },
+      "source_url": "https://www.gamemeca.com/en/view.php?gid=1783260",
+      "source_label": "GameMeca 2026-11-10",
+      "verified_at": "2026-12-03"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-08-25",
+      "label": {
+        "ko": "Gamescom ONL 공개",
+        "en": "Revealed at Gamescom ONL",
+        "zh-Hant": "於 Gamescom ONL 公開"
+      },
+      "source_url": "https://vgtimes.com/gaming-news/165390-multiplayer-shooter-pubg-dednet-officially-announced.html"
+    },
+    {
+      "date": "2026-10-09",
+      "label": {
+        "ko": "클로즈드 베타 (10-12까지)",
+        "en": "Closed beta (through 10-12)",
+        "zh-Hant": "封閉測試（至 10-12）"
+      },
+      "source_url": "https://vgtimes.com/gaming-news/165390-multiplayer-shooter-pubg-dednet-officially-announced.html"
+    },
+    {
+      "date": "2027",
+      "label": {
+        "ko": "출시 예정 (날짜 미정)",
+        "en": "Expected launch (date TBD)",
+        "zh-Hant": "預計上市（日期未定）"
+      },
+      "source_url": null
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "date",
+      "label": {
+        "ko": "정확한 출시일",
+        "en": "Exact release date",
+        "zh-Hant": "確切上市日期"
+      },
+      "status": "unconfirmed"
+    },
+    {
+      "id": "price",
+      "label": {
+        "ko": "가격·수익 모델",
+        "en": "Price and monetisation",
+        "zh-Hant": "價格與收費模式"
+      },
+      "status": "unconfirmed"
+    },
+    {
+      "id": "platforms",
+      "label": {
+        "ko": "플랫폼별 출시 순서",
+        "en": "Platform rollout order",
+        "zh-Hant": "各平台上市順序"
+      },
+      "status": "unconfirmed"
+    },
+    {
+      "id": "korea",
+      "label": {
+        "ko": "국내 정식 서비스 형태",
+        "en": "Korean service details",
+        "zh-Hant": "韓國服務形式"
+      },
+      "status": "unconfirmed"
+    }
+  ],
+  "official_links": [
+    {
+      "type": "official_site",
+      "label": "ded.net",
+      "url": "https://ded.net/en",
+      "verified_at": "2026-12-03"
+    }
+  ]
+}

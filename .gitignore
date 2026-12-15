@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 수집 임시 파일
+data/games/*/*.tmp
+reports/diffs/*.tmp
+
+# 배포 결과물 dist/ 는 커밋합니다 (호스팅 빌드 없이 업로드하기 위해).
+# 로컬 미리보기 캐시만 제외:
+dist/**/*.map

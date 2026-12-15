@@ -1,0 +1,333 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-03T07:54:51Z",
+  "last_run": {
+    "started_at": "2026-12-03T07:54:51Z",
+    "finished_at": "2026-12-03T07:54:51Z",
+    "result": "changed",
+    "sources": [
+      {
+        "id": "steam_news",
+        "ok": true,
+        "items": 1
+      },
+      {
+        "id": "official_site",
+        "ok": true,
+        "items": 9
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "steam_news",
+      "kind": "feed",
+      "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=4814120&count=20&maxlength=1200&format=json",
+      "label": "Steam news — app 4814120",
+      "enabled": true,
+      "adapter": "steam_news"
+    },
+    {
+      "id": "official_site",
+      "kind": "html_index",
+      "url": "https://www.anantagame.com/",
+      "label": "anantagame.com",
+      "enabled": true,
+      "adapter": "official_site"
+    }
+  ],
+  "items": [
+    {
+      "id": "steam_news:1850460852997754",
+      "source": "steam_news",
+      "source_id": "1850460852997754",
+      "type": "news",
+      "lang": "ru",
+      "published_at": "2026-11-30T05:51:52Z",
+      "first_seen_at": "2026-12-03T07:54:51Z",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/PlayGround.ru - официальная группа/1850460852997754",
+      "title": "ANANTA набрала 27,5 миллиона предварительных регистраций - до следующей награды осталось совсем немного",
+      "display_title": {
+        "en": "ANANTA набрала 27,5 миллиона предварительных регистраций - до следующей награды осталось совсем немного",
+        "ko": "아난타 사전예약 2,750만 명 — 다음 보상까지 250만 명",
+        "zh-Hant": "《無限大》事前登錄達 2,750 萬人，距下一階段獎勵僅剩 250 萬"
+      },
+      "summary": {
+        "en": "Бесплатная ролевая игра с открытым миром ANANTA продолжает набирать популярность ещё до выхода. По данным официального сайта, количество предварительных регистраций достигло 27,5 миллиона. До следующей отметки, за которую разработчики подготовили дополнительные награды, осталось всего 2,5 миллиона участников. Темпы роста аудитории впечатляют: в августе 2026 года, во время gamescom, команда сообщал",
+        "ko": "공식 사이트 집계 기준 사전예약이 2,750만 명을 넘었다는 스팀 외부 포스트입니다. 다음 보상 마일스톤까지 250만 명이 남았습니다.",
+        "zh-Hant": "引述官網數據的 Steam 外部貼文，指出事前登錄已突破 2,750 萬人，距離下一階段獎勵還差 250 萬人。"
+      },
+      "source_label": "PlayGround.ru - официальная группа",
+      "auto": true,
+      "translated_by": "editor"
+    },
+    {
+      "id": "editorial:2026-11-19-netease-q3",
+      "source": "editorial",
+      "source_id": "2026-11-19-netease-q3",
+      "type": "news",
+      "lang": "en",
+      "published_at": "2026-11-19T00:00:00Z",
+      "first_seen_at": "2026-12-03T07:45:00Z",
+      "url": "https://knowitallnation.com/news/netease-q3-2026-games-revenue-ananta-january-15-where-winds-meet-100-million",
+      "title": "NetEase Q3 2026 results reconfirm ANANTA for January 15, 2027",
+      "display_title": {
+        "ko": "넷이즈 3분기 실적, 아난타 2027년 1월 15일 출시 재확인",
+        "en": "NetEase Q3 2026 results reconfirm ANANTA for January 15, 2027",
+        "zh-Hant": "網易第三季財報再次確認《無限大》2027 年 1 月 15 日上市"
+      },
+      "summary": {
+        "ko": "넷이즈 3분기 실적 발표(6-K)에서 멀티플랫폼 글로벌 출시일이 2027년 1월 15일로 다시 확인됐습니다.",
+        "en": "The Q3 filing restates a multiplatform global launch on January 15, 2027.",
+        "zh-Hant": "第三季申報文件再次確認 2027 年 1 月 15 日多平台全球上市。"
+      },
+      "editorial_note": true
+    },
+    {
+      "id": "editorial:2026-11-09-prereg",
+      "source": "editorial",
+      "source_id": "2026-11-09-prereg",
+      "type": "news",
+      "lang": "en",
+      "published_at": "2026-11-09T04:28:00Z",
+      "first_seen_at": "2026-12-03T07:45:00Z",
+      "url": "https://ananta.evergamer.com/",
+      "title": "Pre-registrations pass 26.45 million",
+      "display_title": {
+        "ko": "글로벌 사전예약 2,645만 명 돌파",
+        "en": "Pre-registrations pass 26.45 million",
+        "zh-Hant": "全球事前登錄突破 2,645 萬人"
+      },
+      "summary": {
+        "ko": "공식 사전예약 카운터가 26,450,491명을 기록했습니다(2026-11-09 04:28 UTC). 8월 1,700만에서 석 달 만에 약 950만 명이 늘었습니다.",
+        "en": "The official counter read 26,450,491 on 2026-11-09 04:28 UTC, up roughly 9.5 million from 17 million in August.",
+        "zh-Hant": "官方計數器顯示 26,450,491 人（2026-11-09 04:28 UTC），較 8 月的 1,700 萬增加約 950 萬。"
+      },
+      "editorial_note": true
+    },
+    {
+      "id": "official_site:41397_1313976",
+      "source": "official_site",
+      "source_id": "41397_1313976",
+      "type": "news",
+      "lang": "en",
+      "published_at": "2026-09-15T00:00:00Z",
+      "first_seen_at": "2026-12-03T07:54:51Z",
+      "url": "https://www.anantagame.com/news/official/20260915/41397_1313976.html",
+      "title": "Launch Date Trailer Repost Giveaway",
+      "display_title": {
+        "en": "Launch Date Trailer Repost Giveaway",
+        "ko": "출시일 트레일러 리포스트 이벤트 당첨자 발표",
+        "zh-Hant": "上市預告轉發活動得獎名單公布"
+      },
+      "summary": {},
+      "source_label": "anantagame.com",
+      "auto": true,
+      "translated_by": "editor"
+    },
+    {
+      "id": "official_site:41397_1312458",
+      "source": "official_site",
+      "source_id": "41397_1312458",
+      "type": "news",
+      "lang": "en",
+      "published_at": "2026-08-27T00:00:00Z",
+      "first_seen_at": "2026-12-03T07:54:51Z",
+      "url": "https://www.anantagame.com/news/official/20260827/41397_1312458.html",
+      "title": "ANANTA Adding DLSS 4.5",
+      "display_title": {
+        "en": "ANANTA Adding DLSS 4.5",
+        "ko": "아난타, DLSS 4.5 지원 추가",
+        "zh-Hant": "《無限大》加入 DLSS 4.5 支援"
+      },
+      "summary": {},
+      "source_label": "anantagame.com",
+      "auto": true,
+      "translated_by": "editor"
+    },
+    {
+      "id": "editorial:2026-08-26-release-date",
+      "source": "editorial",
+      "source_id": "2026-08-26-release-date",
+      "type": "news",
+      "lang": "ja",
+      "published_at": "2026-08-26T03:21:00Z",
+      "first_seen_at": "2026-12-03T07:45:00Z",
+      "url": "https://prtimes.jp/main/html/rd/p/000000668.000071247.html",
+      "title": "『無限大ANANTA』2027年1月15日に全世界同時リリース決定",
+      "display_title": {
+        "ko": "출시일 2027년 1월 15일 확정, 두 번째 도시 총샤오 공개",
+        "en": "January 15, 2027 confirmed, second city Chongxiao revealed",
+        "zh-Hant": "確認 2027 年 1 月 15 日上市，第二座城市重霄公開"
+      },
+      "summary": {
+        "ko": "넷이즈가 PC(공식 클라이언트·Steam)·PS5·모바일 동시 출시를 발표하고, 스토리 트레일러에서 총샤오(重霄)를 처음 공개했습니다. 사전예약은 110개국 1,700만 명.",
+        "en": "NetEase announced a simultaneous PC (official client and Steam), PS5 and mobile release and showed Chongxiao for the first time; pre-registrations stood at 17 million across 110 countries.",
+        "zh-Hant": "網易宣布 PC（官方客戶端與 Steam）、PS5、手機同步上市，並首度公開重霄；事前登錄達 110 國 1,700 萬人。"
+      },
+      "editorial_note": true
+    },
+    {
+      "id": "editorial:2026-08-25-gamescom",
+      "source": "editorial",
+      "source_id": "2026-08-25-gamescom",
+      "type": "news",
+      "lang": "en",
+      "published_at": "2026-08-25T00:00:00Z",
+      "first_seen_at": "2026-12-03T07:45:00Z",
+      "url": "https://www.anantagame.com/",
+      "title": "Gamescom ONL reveal",
+      "display_title": {
+        "ko": "게임스컴 ONL에서 아난타 공개",
+        "en": "Gamescom ONL reveal",
+        "zh-Hant": "Gamescom ONL 公開《無限大》"
+      },
+      "summary": {
+        "ko": "2026-08-25 게임스컴 오프닝 나이트 라이브에서 아난타가 공개되며 출시 시점이 처음 알려졌습니다.",
+        "en": "ANANTA was shown at Gamescom Opening Night Live, where its release window was first given.",
+        "zh-Hant": "《無限大》於 Gamescom Opening Night Live 公開，首次揭露上市時程。"
+      },
+      "editorial_note": true
+    },
+    {
+      "id": "official_site:43186_1266859",
+      "source": "official_site",
+      "source_id": "43186_1266859",
+      "type": "news",
+      "lang": "en",
+      "published_at": "2025-10-24T00:00:00Z",
+      "first_seen_at": "2026-12-03T07:54:51Z",
+      "url": "https://www.anantagame.com/news/preview/20251024/43186_1266859.html",
+      "title": "Ananta | Gameplay Video",
+      "display_title": {
+        "en": "Ananta | Gameplay Video",
+        "ko": "게임플레이 영상 (프리뷰)",
+        "zh-Hant": "實機遊玩影片（預覽）"
+      },
+      "summary": {},
+      "source_label": "anantagame.com",
+      "auto": true,
+      "translated_by": "editor"
+    },
+    {
+      "id": "official_site:43186_1266782",
+      "source": "official_site",
+      "source_id": "43186_1266782",
+      "type": "news",
+      "lang": "en",
+      "published_at": "2025-10-24T00:00:00Z",
+      "first_seen_at": "2026-12-03T07:54:51Z",
+      "url": "https://www.anantagame.com/news/preview/20251024/43186_1266782.html",
+      "title": "ANANTA | Gameplay Trailer",
+      "display_title": {
+        "en": "ANANTA | Gameplay Trailer",
+        "ko": "게임플레이 트레일러 (프리뷰)",
+        "zh-Hant": "實機遊玩預告（預覽）"
+      },
+      "summary": {},
+      "source_label": "anantagame.com",
+      "auto": true,
+      "translated_by": "editor"
+    },
+    {
+      "id": "official_site:41397_1261256",
+      "source": "official_site",
+      "source_id": "41397_1261256",
+      "type": "news",
+      "lang": "en",
+      "published_at": "2025-09-24T00:00:00Z",
+      "first_seen_at": "2026-12-03T07:54:51Z",
+      "url": "https://www.anantagame.com/news/official/20250924/41397_1261256.html",
+      "title": "ANANTA | Gameplay Video",
+      "display_title": {
+        "en": "ANANTA | Gameplay Video",
+        "ko": "게임플레이 영상 공개",
+        "zh-Hant": "實機遊玩影片公開"
+      },
+      "summary": {},
+      "source_label": "anantagame.com",
+      "auto": true,
+      "translated_by": "editor"
+    },
+    {
+      "id": "official_site:41397_1260743",
+      "source": "official_site",
+      "source_id": "41397_1260743",
+      "type": "news",
+      "lang": "en",
+      "published_at": "2025-09-23T00:00:00Z",
+      "first_seen_at": "2026-12-03T07:54:51Z",
+      "url": "https://www.anantagame.com/news/official/20250923/41397_1260743.html",
+      "title": "ANANTA | Gameplay Trailer",
+      "display_title": {
+        "en": "ANANTA | Gameplay Trailer",
+        "ko": "게임플레이 트레일러 공개",
+        "zh-Hant": "實機遊玩預告公開"
+      },
+      "summary": {},
+      "source_label": "anantagame.com",
+      "auto": true,
+      "translated_by": "editor"
+    },
+    {
+      "id": "official_site:41397_1208692",
+      "source": "official_site",
+      "source_id": "41397_1208692",
+      "type": "news",
+      "lang": "en",
+      "published_at": "2025-01-22T00:00:00Z",
+      "first_seen_at": "2026-12-03T07:54:51Z",
+      "url": "https://www.anantagame.com/news/official/20250122/41397_1208692.html",
+      "title": "Cheers to the Spring Festival",
+      "display_title": {
+        "en": "Cheers to the Spring Festival",
+        "ko": "춘절 인사 영상",
+        "zh-Hant": "春節問候影片"
+      },
+      "summary": {},
+      "source_label": "anantagame.com",
+      "auto": true,
+      "translated_by": "editor"
+    },
+    {
+      "id": "official_site:41397_1203538",
+      "source": "official_site",
+      "source_id": "41397_1203538",
+      "type": "news",
+      "lang": "en",
+      "published_at": "2024-12-31T00:00:00Z",
+      "first_seen_at": "2026-12-03T07:54:51Z",
+      "url": "https://www.anantagame.com/news/official/20241231/41397_1203538.html",
+      "title": "HAPPY NEW YEAR!",
+      "display_title": {
+        "en": "HAPPY NEW YEAR!",
+        "ko": "새해 인사",
+        "zh-Hant": "新年快樂"
+      },
+      "summary": {},
+      "source_label": "anantagame.com",
+      "auto": true,
+      "translated_by": "editor"
+    },
+    {
+      "id": "official_site:41400_1202278",
+      "source": "official_site",
+      "source_id": "41400_1202278",
+      "type": "news",
+      "lang": "en",
+      "published_at": "2024-12-25T00:00:00Z",
+      "first_seen_at": "2026-12-03T07:54:51Z",
+      "url": "https://www.anantagame.com/news/activity/20241225/41400_1202278.html",
+      "title": "Merry ANANTA!",
+      "display_title": {
+        "en": "Merry ANANTA!",
+        "ko": "메리 아난타",
+        "zh-Hant": "Merry ANANTA"
+      },
+      "summary": {},
+      "source_label": "anantagame.com",
+      "auto": true,
+      "translated_by": "editor"
+    }
+  ]
+}

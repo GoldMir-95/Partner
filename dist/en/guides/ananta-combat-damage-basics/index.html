@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" data-game="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANANTA combat maths: DPS, TTK, defense — and how to use the calculator · GMeta</title>
+<meta name="description" content="With no official damage formula published yet, here is what our calculator computes and what it deliberately does not.">
+<link rel="canonical" href="https://goldmir-95.github.io/Partner/en/guides/ananta-combat-damage-basics/">
+<link rel="alternate" hreflang="ko" href="https://goldmir-95.github.io/Partner/ko/guides/ananta-combat-damage-basics/">
+<link rel="alternate" hreflang="en" href="https://goldmir-95.github.io/Partner/en/guides/ananta-combat-damage-basics/">
+<link rel="alternate" hreflang="zh-Hant" href="https://goldmir-95.github.io/Partner/zh-hant/guides/ananta-combat-damage-basics/">
+<link rel="alternate" hreflang="x-default" href="https://goldmir-95.github.io/Partner/en/guides/ananta-combat-damage-basics/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GMeta">
+<meta property="og:title" content="ANANTA combat maths: DPS, TTK, defense — and how to use the calculator · GMeta">
+<meta property="og:description" content="With no official damage formula published yet, here is what our calculator computes and what it deliberately does not.">
+<meta property="og:url" content="https://goldmir-95.github.io/Partner/en/guides/ananta-combat-damage-basics/">
+<meta property="og:image" content="https://goldmir-95.github.io/Partner/assets/img/og.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ANANTA combat maths: DPS, TTK, defense — and how to use the calculator · GMeta">
+<meta name="twitter:description" content="With no official damage formula published yet, here is what our calculator computes and what it deliberately does not.">
+<meta name="theme-color" content="#08090f">
+
+<link rel="icon" href="/Partner/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/Partner/assets/css/style.css?v=1881b67ac1">
+<link rel="alternate" type="application/rss+xml" title="GMeta" href="/Partner/feed.xml">
+<meta name="search-index" content="/Partner/assets/data/search-1881b67ac1.json">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"ANANTA combat maths: DPS, TTK, defense — and how to use the calculator","description":"With no official damage formula published yet, here is what our calculator computes and what it deliberately does not.","url":"https://goldmir-95.github.io/Partner/en/guides/ananta-combat-damage-basics/","mainEntityOfPage":{"@type":"WebPage","@id":"https://goldmir-95.github.io/Partner/en/guides/ananta-combat-damage-basics/"},"inLanguage":"en","datePublished":"2026-12-15","dateModified":"2026-12-15","author":{"@type":"Organization","name":"GMeta","url":"https://goldmir-95.github.io/Partner/en/"},"publisher":{"@type":"Organization","name":"GMeta"},"isAccessibleForFree":true,"about":{"@type":"VideoGame","name":"ANANTA","url":"https://goldmir-95.github.io/Partner/en/ananta/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Games","item":"https://goldmir-95.github.io/Partner/en/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://goldmir-95.github.io/Partner/en/guides/"},{"@type":"ListItem","position":3,"name":"ANANTA combat maths: DPS, TTK, defense — and how to use the calculator","item":"https://goldmir-95.github.io/Partner/en/guides/ananta-combat-damage-basics/"}]}]}</script>
+
+</head>
+<body data-lang="en" data-page="guide" data-game="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/Partner/en/">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <span class="brand-text">GMeta</span>
+    </a>
+    <button class="search-trigger" type="button" data-search-open aria-label="Search">
+      <span class="search-trigger-icon" aria-hidden="true">⌕</span>
+      <span class="search-trigger-text">Search</span>
+      <kbd class="search-trigger-key" aria-hidden="true">/</kbd>
+    </button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="visually-hidden">Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main menu">
+      <ul>
+        <li><a class="nav-link" href="/Partner/en/">Games</a></li>
+        <li><a class="nav-link" href="/Partner/en/guides/" aria-current="page">Guides</a></li>
+        <li><a class="nav-link" href="/Partner/en/#roadmap">Roadmap</a></li>
+        <li><a class="nav-link" href="/Partner/en/about/">About</a></li>
+      </ul>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <a href="/Partner/ko/guides/ananta-combat-damage-basics/" hreflang="ko">한국어</a><a href="/Partner/en/guides/ananta-combat-damage-basics/" hreflang="en" aria-current="true">English</a><a href="/Partner/zh-hant/guides/ananta-combat-damage-basics/" hreflang="zh-Hant">繁體中文</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="section guide-page">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/Partner/en/">Games</a><span>/</span><a href="/Partner/en/guides/">Guides</a><span>/</span><span aria-current="page">ANANTA combat maths: DPS, TTK, defense — and how to use the calculator</span></nav>
+    <article class="guide">
+      <header class="guide-head">
+        <p class="eyebrow">Guide · ANANTA</p>
+        <h1>ANANTA combat maths: DPS, TTK, defense — and how to use the calculator</h1>
+        <p class="hero-sub">With no official damage formula published yet, here is what our calculator computes and what it deliberately does not.</p>
+        <div class="guide-meta"><span>Published <span class="mono">2026-12-15</span></span><span>Updated <span class="mono">2026-12-15</span></span><span>4 min read</span><a href="/Partner/en/ananta/">ANANTA</a></div>
+        <div class="meta-row" style="margin-top:.6rem"><span class="badge">Combat</span><span class="badge">Calculator</span><span class="badge">Systems</span></div>
+      </header>
+      <div class="guide-layout">
+        <aside class="card card-pad guide-toc">
+          <p class="guide-toc-title">In this guide</p>
+          <ol><li><a href="#what-the-numbers-mean">Four numbers, in plain terms</a></li><li><a href="#using-the-calculator">Using the calculator</a></li><li><a href="#defense-constant">What the defense constant K is</a></li><li><a href="#sample-mode">It is in sample mode today</a></li><li><a href="#what-it-cannot-tell-you">What the calculator cannot tell you</a></li></ol>
+          <p class="small muted" style="margin:.9rem 0 0">Every figure carries a source and a verification date. Unknown values stay empty; samples are labelled as samples.</p>
+        </aside>
+        <div class="guide-body prose">
+          <section class="guide-section" id="what-the-numbers-mean">
+  <h2>Four numbers, in plain terms</h2>
+  <p>DPS is damage dealt in one second. TTK, time to kill, is how long it takes to take a target&#x27;s health to zero, and shots-to-kill counts the rounds needed to drop it. Damage reduction is the share of damage that defense strips away.</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>Output</th><th>How it is worked out</th></tr></thead><tbody><tr><td>Non-crit DPS</td><td>base damage × (fire rate ÷ 60)</td></tr><tr><td>Expected DPS</td><td>non-crit DPS × (1 + crit rate × (crit multiplier − 1))</td></tr><tr><td>Damage reduction</td><td>defense ÷ (defense + K)</td></tr><tr><td>Effective DPS</td><td>expected DPS × (1 − reduction) × (1 − resistance)</td></tr><tr><td>TTK</td><td>target HP ÷ effective DPS</td></tr></tbody></table></div>
+<div class="note-block">This is how the GMeta calculator works. ANANTA has not published an official damage formula; if one appears, only the calculator needs to be changed to match it.</div>
+</section><section class="guide-section" id="using-the-calculator">
+  <h2>Using the calculator</h2>
+  <ol><li>Pick a weapon preset. Changing it swaps in that weapon&#x27;s base damage, fire rate and crit values.</li><li>Check base damage per shot, pellets per shot and fire rate in RPM. For spread weapons, raising the pellet count is reflected automatically.</li><li>Enter crit rate as a percentage, the crit multiplier and the defense constant K. Leaving the defaults is fine at first.</li><li>Choose a target preset and check its defense, resistance and HP. Switching the target recomputes TTK and shots to kill.</li><li>Read the comparison table and TTK chart below to see every preset under the same conditions.</li></ol>
+<p>Everything recomputes as you type. To undo a change, press the reset button to restore the starting values.</p>
+</section><section class="guide-section" id="defense-constant">
+  <h2>What the defense constant K is</h2>
+  <p>Every game curves the way defense cuts damage differently. K sets the steepness of that curve: when defense equals K, damage is exactly halved. The default 1000 in the calculator is an arbitrary baseline, not ANANTA&#x27;s official value.</p>
+<p>Read calculator output as a comparison under a stated assumption. Ranking presets against each other is meaningful because they share the same K, but quoting an absolute damage figure is premature.</p>
+</section><section class="guide-section" id="sample-mode">
+  <h2>It is in sample mode today</h2>
+  <p>ANANTA has not published combat numbers. The weapons and values in the default presets are placeholder data that demonstrate how the calculator behaves, labelled as sample at the top of the page. They say nothing about real weapon performance.</p>
+<p>When real numbers arrive, the auto-update pipeline replaces the values and the sample label disappears with them. Until then, treat the calculator as practice for the tool itself.</p>
+</section><section class="guide-section" id="what-it-cannot-tell-you">
+  <h2>What the calculator cannot tell you</h2>
+  <ul><li>Skill multipliers and element or matchup bonuses — not public, so not modelled.</li><li>Movement and handling — accuracy, range, dodging and swinging change real fight times.</li><li>Enemy behaviour — the maths assumes a target that stands still.</li><li>Growth systems such as gear upgrades or inscriptions — nothing has been published.</li></ul>
+<p>The calculator exists to compare options under identical conditions instead of by feel. Final judgement will be made again with real combat data after launch.</p>
+</section>
+          <section class="guide-section guide-faq" id="faq">
+  <h2>Frequently asked</h2>
+    <div class="faq-item">
+      <h3>Can I trust the calculator&#x27;s numbers?</h3>
+      <p>Use it to rank presets against each other, not as absolute figures. The values are placeholders today and the game&#x27;s official damage formula is unpublished.</p>
+    </div><div class="faq-item">
+      <h3>What changes if I alter K?</h3>
+      <p>A larger K makes defense matter less; a smaller K makes defense cut more damage. TTK and effective DPS move with it.</p>
+    </div><div class="faq-item">
+      <h3>Is a shorter TTK always better?</h3>
+      <p>No. The calculator assumes hits, so range, dodging and handling are missing, and a fast weapon that burns ammo cannot be judged only by the same yardstick as a heavy single shot. Use the comparison table as a starting point.</p>
+    </div><div class="faq-item">
+      <h3>When do the sample weapons disappear?</h3>
+      <p>When the game publishes real numbers, the auto-update pipeline swaps them in and removes the sample label. Until then it is there to check the calculator&#x27;s behaviour.</p>
+    </div>
+</section>
+        </div>
+      </div>
+      <section class="card card-pad guide-sources">
+  <h2>Sources and verification dates</h2>
+  <ul class="source-list"><li><a class="src-link" href="https://goldmir-95.github.io/Partner/ko/ananta/tools/calculator/" rel="noopener nofollow" target="_blank">GMeta 계산기 — 계산식 페이지</a><span class="small muted mono">2026-12-15</span></li><li><a class="src-link" href="https://www.anantagame.com/" rel="noopener nofollow" target="_blank">anantagame.com — 공식 사이트</a><span class="small muted mono">2026-12-15</span></li></ul>
+</section>
+    </article>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>Read next</h2></div>
+    <div class="guide-grid">
+      <a class="card guide-card" href="/Partner/en/guides/ananta-preregistration-guide/">
+        <div class="guide-card-top">
+          <span class="guide-game">ANANTA</span>
+          <span class="guide-min">4 min read</span>
+        </div>
+        <h3 class="guide-card-title">ANANTA pre-registration: where the numbers stand, and how to prepare</h3>
+        <p class="guide-card-summary">How to read a pre-registration count above 26 million, why the milestone rewards are blank, and what to prepare before launch.</p>
+        <div class="guide-card-foot">
+          <span class="mono">2026-12-15</span>
+          <span class="go">Read →</span>
+        </div>
+      </a>
+      <a class="card guide-card" href="/Partner/en/guides/ananta-nova-city-map-guide/">
+        <div class="guide-card-top">
+          <span class="guide-game">ANANTA</span>
+          <span class="guide-min">3 min read</span>
+        </div>
+        <h3 class="guide-card-title">ANANTA&#x27;s world: Nova City and Chongxiao, only what is confirmed</h3>
+        <p class="guide-card-summary">Which parts of the two cities are officially confirmed and which are press reports, and how to use the map hub today.</p>
+        <div class="guide-card-foot">
+          <span class="mono">2026-12-15</span>
+          <span class="go">Read →</span>
+        </div>
+      </a>
+      <a class="card guide-card" href="/Partner/en/guides/ananta-characters-explained/">
+        <div class="guide-card-top">
+          <span class="guide-game">ANANTA</span>
+          <span class="guide-min">4 min read</span>
+        </div>
+        <h3 class="guide-card-title">Reading the ANANTA roster: six official profiles, eight reported names, two NPCs</h3>
+        <p class="guide-card-summary">The six profiles on the official site separated from names that only appear in press, so you can tell what to rely on before launch and what to hold back.</p>
+        <div class="guide-card-foot">
+          <span class="mono">2026-12-15</span>
+          <span class="go">Read →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-games-wrap">
+      <p class="footer-games-label">GMeta</p>
+      <ul class="footer-games"><li><a href="/Partner/en/ananta/">ANANTA</a></li>
+        <li><a href="/Partner/en/palworld-mobile/">Palworld Mobile</a></li>
+        <li><a href="/Partner/en/dednet/">PUBG: DED.NET</a></li></ul>
+    </div>
+    <p class="footer-disclaimer">Unofficial fan site. Not affiliated with or endorsed by any game developer or publisher. Game names and trademarks belong to their respective owners.</p>
+    <p class="footer-policy">Every figure carries a source and a verification date. Unknown values stay empty; samples are labelled as samples.</p>
+    <p class="footer-built">Static site · built from data/registry.json and data/games/* · 2026-12-15</p>
+    <ul class="footer-policy-links">
+      <li><a href="/Partner/en/guides/">Guides</a></li>
+      <li><a href="/Partner/en/about/">About</a></li>
+      <li><a href="/Partner/en/contact/">Contact</a></li>
+      <li><a href="/Partner/en/privacy/">Privacy Policy</a></li>
+      <li><a href="/Partner/en/terms/">Terms of Use</a></li>
+    </ul>
+    <ul class="footer-links">
+      <li><a href="/Partner/sitemap.xml">sitemap.xml</a></li>
+      <li><a href="/Partner/feed.xml">feed.xml</a></li>
+      <li><a href="/Partner/robots.txt">robots.txt</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="search-overlay" data-search-overlay hidden>
+  <div class="search-overlay-backdrop" data-search-close></div>
+  <div class="search-overlay-panel" role="dialog" aria-modal="true" aria-label="Search results">
+    <button class="search-overlay-close" type="button" data-search-close aria-label="Close search">×</button>
+    <form class="quick-search quick-search--overlay" role="search" data-search-box autocomplete="off">
+      <label class="visually-hidden" for="q-overlay">Search</label>
+      <div class="quick-search-field">
+        <span class="quick-search-icon" aria-hidden="true">⌕</span>
+        <input id="q-overlay" type="search" name="q" data-search-input placeholder="Search games and pages"
+               aria-label="Search" aria-expanded="false" aria-controls="q-overlay-results"
+               role="combobox" aria-autocomplete="list">
+        <button class="quick-search-clear" type="button" data-search-clear hidden aria-label="Close search">×</button>
+      </div>
+      <p class="quick-search-hint">↑↓ move · Enter open · Esc close</p>
+      <div class="quick-search-panel" data-search-panel>
+        <p class="quick-search-status" data-search-status hidden>Loading search index…</p>
+        <ul class="quick-search-list" id="q-overlay-results" role="listbox" aria-label="Search results" data-search-results></ul>
+        <p class="quick-search-empty" data-search-empty hidden>No game or page matches.</p>
+      </div>
+    </form>
+  </div>
+</div>
+<script src="/Partner/assets/js/app.js?v=1881b67ac1" defer></script>
+<script src="/Partner/assets/js/search.js?v=1881b67ac1" defer></script>
+
+</body>
+</html>

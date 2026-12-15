@@ -1,0 +1,266 @@
+{
+  "slug": "ananta-nova-city-map-guide",
+  "game": "ananta",
+  "published_at": "2026-12-15",
+  "updated_at": "2026-12-15",
+  "tags": ["map", "world", "terms"],
+  "title": {
+    "ko": "아난타의 무대 — 노바시티와 총샤오, 확인된 구역만",
+    "en": "ANANTA's world: Nova City and Chongxiao, only what is confirmed",
+    "zh-Hant": "《無限大》的舞台：Nova City 與重霄，只列已確認區域"
+  },
+  "summary": {
+    "ko": "두 도시와 구역 중 어디까지가 공식 확인이고 어디부터가 보도인지, 지도 허브를 지금 어떻게 쓸 수 있는지 정리했습니다.",
+    "en": "Which parts of the two cities are officially confirmed and which are press reports, and how to use the map hub today.",
+    "zh-Hant": "兩座城市與各區域中哪些屬官方確認、哪些屬媒體報導，以及目前如何使用地圖中心。"
+  },
+  "sections": [
+    {
+      "id": "two-cities",
+      "title": {
+        "ko": "도시 두 곳",
+        "en": "Two cities",
+        "zh-Hant": "兩座城市"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "아난타의 무대는 도시입니다. 본편의 중심은 노바시티(Nova City)이고, 2026년 8월 26일 스토리 트레일러에서 두 번째 주요 도시 총샤오(重霄)가 처음 공개됐습니다. 총샤오에는 용치 마을(Longqi Village)이 속해 있고, 잉롱이 이곳과 연결된 인물로 소개됩니다.",
+            "en": "ANANTA is set in cities. Nova City is the centre of the main story, and a second major city, Chongxiao (重霄), was first shown in the story trailer of August 26, 2026. Longqi Village sits inside Chongxiao, and Yinglong is introduced as a figure tied to it.",
+            "zh-Hant": "《無限大》以城市為舞台。本篇核心為 Nova City，第二座主要城市「重霄」於 2026 年 8 月 26 日故事預告中首次公開。重霄境內有龍栖村，Yinglong 為與之相關的人物。"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "두 도시가 어떤 방식으로 오가는지, 도시 사이 이동에 걸리는 시간이 얼마인지는 공개되지 않았습니다. 오픈월드라는 장르 설명만 확인된 상태입니다.",
+            "en": "How the two cities connect, and how long travel between them takes, has not been published. Only the open-world genre description is confirmed.",
+            "zh-Hant": "兩座城市如何往返、移動所需時間均未公開，目前僅確認其為開放世界類型。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "districts",
+      "title": {
+        "ko": "구역 — 확인과 보도",
+        "en": "Districts: confirmed and reported",
+        "zh-Hant": "區域：確認與報導之分"
+      },
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            {"ko": "도시", "en": "City", "zh-Hant": "城市"},
+            {"ko": "구역", "en": "District", "zh-Hant": "區域"},
+            {"ko": "상태", "en": "Status", "zh-Hant": "狀態"}
+          ],
+          "rows": [
+            [
+              {"ko": "노바시티", "en": "Nova City", "zh-Hant": "Nova City"},
+              {"ko": "다운타운", "en": "Downtown", "zh-Hant": "Downtown"},
+              {"ko": "공식 지역 카드에서 확인", "en": "Confirmed on an official location card", "zh-Hant": "官方地區卡片確認"}
+            ],
+            [
+              {"ko": "노바시티", "en": "Nova City", "zh-Hant": "Nova City"},
+              {"ko": "주거 구역", "en": "Residential district", "zh-Hant": "住宅區"},
+              {"ko": "보도만 있음", "en": "Reported only", "zh-Hant": "僅媒體報導"}
+            ],
+            [
+              {"ko": "노바시티", "en": "Nova City", "zh-Hant": "Nova City"},
+              {"ko": "금융 구역", "en": "Financial district", "zh-Hant": "金融區"},
+              {"ko": "보도만 있음", "en": "Reported only", "zh-Hant": "僅媒體報導"}
+            ],
+            [
+              {"ko": "노바시티", "en": "Nova City", "zh-Hant": "Nova City"},
+              {"ko": "유흥 구역", "en": "Nightlife strip", "zh-Hant": "夜生活區"},
+              {"ko": "보도만 있음", "en": "Reported only", "zh-Hant": "僅媒體報導"}
+            ],
+            [
+              {"ko": "총샤오", "en": "Chongxiao", "zh-Hant": "重霄"},
+              {"ko": "용치 마을", "en": "Longqi Village", "zh-Hant": "龍栖村"},
+              {"ko": "공식 트레일러·지역 소개에서 확인", "en": "Confirmed in the official trailer and location notes", "zh-Hant": "官方預告與地區介紹確認"}
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "다운타운과 용치 마을 외의 구역은 보도 단계입니다. 이름이 그럴듯하게 돌고 있어도 공식 자료에서 확인되기 전에는 확정으로 쓰지 않습니다.",
+            "en": "Outside Downtown and Longqi Village, the districts are at the reporting stage. However plausible a name sounds in circulation, it is not written as fact before it appears in official material.",
+            "zh-Hant": "除 Downtown 與龍栖村外，其餘區域仍屬報導階段。即使名稱流傳得再合理，在官方資料確認前均不視為既定事實。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "using-the-map-hub",
+      "title": {
+        "ko": "지도 허브 지금 쓰는 법",
+        "en": "Using the map hub today",
+        "zh-Hant": "目前使用地圖中心的方法"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "GMeta의 지도 허브는 실제 지형이 아니라 배치를 확인하기 위한 화면입니다. 지도 그림과 마커는 자리표시자이고, 좌표는 출시 후 공개되는 대로 연결됩니다.",
+            "en": "The map hub on GMeta is a layout check, not real terrain. The map image and markers are placeholders; coordinates are connected as they are published after launch.",
+            "zh-Hant": "GMeta 的地圖中心是確認版面配置的畫面，並非實際地形；地圖底圖與標記為示意，座標將於上市後隨公開資料接上。"
+          }
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "구역 선택 — 도시·구역으로 마커와 목록을 좁힙니다.",
+              "en": "District filter — narrow the markers and the list by city and district.",
+              "zh-Hant": "區域篩選 — 依城市與區域縮小標記與列表範圍。"
+            },
+            {
+              "ko": "레이어 버튼 — 지상·고공·지하로 나눠 봅니다. 현재 분류는 구조 예시입니다.",
+              "en": "Layer buttons — split the view into ground, sky and underground. The categories are structural examples for now.",
+              "zh-Hant": "層級按鈕 — 分為地面、高空、地下檢視；目前分類僅為結構示例。"
+            },
+            {
+              "ko": "방문 표시 — 체크한 항목은 이 브라우저에만 저장됩니다. 계정이 필요 없습니다.",
+              "en": "Visit marks — ticks are saved in this browser only, with no account needed.",
+              "zh-Hant": "造訪標記 — 勾選項目僅存於此瀏覽器，無需帳號。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "words",
+      "title": {
+        "ko": "지도에서 만날 단어",
+        "en": "Words you meet on the map",
+        "zh-Hant": "地圖上會遇到的詞"
+      },
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "A.C.D. — 플레이어가 속한 특수 태스크포스. 캡틴이 이끕니다.",
+              "en": "A.C.D. — the special task force the player joins, led by the Captain.",
+              "zh-Hant": "A.C.D. — 玩家所屬的特殊任務部隊，由隊長帶領。"
+            },
+            {
+              "ko": "Chaos — 도시에 나타나는 위협. 트래픽을 마비시키는 개체가 트레일러에 등장했습니다.",
+              "en": "Chaos — the threat the city faces; a trailer showed an entity stalling traffic.",
+              "zh-Hant": "Chaos — 城市面臨的威脅；預告中出現造成交通癱瘓的個體。"
+            },
+            {
+              "ko": "NCCA — 리치가 소속된 기관. 조직의 성격은 아직 설명되지 않았습니다.",
+              "en": "NCCA — the body Richie is tied to; its remit is not explained yet.",
+              "zh-Hant": "NCCA — Richie 所屬的機構，其性質尚未說明。"
+            },
+            {
+              "ko": "Lingyun — 잉롱이 21대 디렉터로 있는 조직.",
+              "en": "Lingyun — the body whose 21st director is Yinglong.",
+              "zh-Hant": "Lingyun — Yinglong 擔任第 21 任總監的組織。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "launch-day-plan",
+      "title": {
+        "ko": "출시일 이후 이 화면에 일어날 일",
+        "en": "What happens to this page after launch",
+        "zh-Hant": "上市後這個頁面會發生什麼"
+      },
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            {
+              "ko": "공식 지도와 좌표가 공개되면 자리표시자를 교체합니다.",
+              "en": "Official maps and coordinates replace the placeholders once published.",
+              "zh-Hant": "官方地圖與座標公開後，將替換現有示意內容。"
+            },
+            {
+              "ko": "수집품·상점·사건 마커를 붙이고, 구역별로 걸러 볼 수 있게 유지합니다.",
+              "en": "Collectible, shop and event markers are added and stay filterable by district.",
+              "zh-Hant": "加入收集品、商店、事件標記，並維持可依區域篩選。"
+            },
+            {
+              "ko": "패치로 구역이 바뀌면 주간 단위로 차이를 반영합니다.",
+              "en": "District changes from patches are reflected week by week.",
+              "zh-Hant": "改版造成區域變更時，將以每週為單位反映差異。"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "출시 후 직접 확인한 좌표나 마커가 있다면 문의 페이지로 알려 주세요. 근거 화면을 함께 보내 주시면 검토 후 반영합니다.",
+            "en": "If you confirm coordinates or markers after launch, send them through the contact page with a screenshot; they are checked and added.",
+            "zh-Hant": "上市後若您確認了座標或標記，請連同截圖透過聯絡頁面提供，經查核後將予收錄。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "location-cards",
+      "title": {
+        "ko": "지역 카드가 보여 주는 것",
+        "en": "What the location cards actually show",
+        "zh-Hant": "地區卡片實際呈現的內容"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "아난타의 공식 지역 카드는 장소와 인물을 한 명씩 붙여 소개합니다. 노바시티 다운타운 카드에는 빅터가, 총샤오 용치 마을 카드에는 무술 인물 티에샨이 함께 나옵니다. 지역 소식이 인물과 묶여 들어오는 구조라, 새 구역이 공개될 때는 그 구역의 인물이 함께 드러나는 경우가 많습니다.",
+            "en": "ANANTA's official location cards introduce a place with one figure attached. Victor appears on the Nova City Downtown card, and the martial-arts figure Tie Shan on the Longqi Village card in Chongxiao. Because district news arrives tied to a person, a new district is often revealed together with someone who lives there.",
+            "zh-Hant": "《無限大》的官方地區卡片會將地點與一位人物一同介紹：Nova City 的 Downtown 卡片中介紹 Victor，重霄龍栖村卡片中介紹武術人物 Tie Shan。區域資訊常與人物綁定出現，因此新區域公開時，往往也會同時揭露該地的人物。"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "그래서 이 사이트에서는 구역과 인물을 따로 기록하되, 같은 출처에서 나왔는지 표시해 둡니다. 지도에서 새 지역을 보게 되면 캐릭터 DB의 'NPC' 항목도 함께 확인해 보세요.",
+            "en": "That is why districts and people are recorded separately here, with a note of whether they share one source. When a new district appears on the map, check the NPC entries in the character database as well.",
+            "zh-Hant": "因此本站將區域與人物分開記錄，並標示是否出自同一來源。若地圖上出現新區域，也請一併查看角色資料庫中的 NPC 條目。"
+          }
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": {
+        "ko": "지도 그림이 실제 게임 지도인가요?",
+        "en": "Is the map picture the real in-game map?",
+        "zh-Hant": "地圖圖示是遊戲實際地圖嗎？"
+      },
+      "a": {
+        "ko": "아닙니다. 배치를 확인하기 위한 자리표시자이고, 실제 지형과 좌표는 출시 후 공개되는 대로 교체합니다.",
+        "en": "No. It is a placeholder for checking layout; real terrain and coordinates replace it as they are published after launch.",
+        "zh-Hant": "不是。此為確認版面配置的示意圖，實際地形與座標將於上市後公開並替換。"
+      }
+    },
+    {
+      "q": {
+        "ko": "구역 이름은 어디서 확인한 것인가요?",
+        "en": "Where do the district names come from?",
+        "zh-Hant": "區域名稱的來源是？"
+      },
+      "a": {
+        "ko": "다운타운은 공식 지역 카드에서 확인되고, 주거·금융·유흥 구역은 보도에만 나온 이름입니다. 그래서 상태를 나눠 표시합니다.",
+        "en": "Downtown is confirmed on an official location card; the residential, financial and nightlife names appear only in press reports. That is why their status is shown separately.",
+        "zh-Hant": "Downtown 由官方地區卡片確認；住宅區、金融區、夜生活區僅見於報導，因此分開標示狀態。"
+      }
+    }
+  ],
+  "sources": [
+    {"label": "PR TIMES 2026-08-26 — 총샤오 최초 공개", "url": "https://prtimes.jp/main/html/rd/p/000000668.000071247.html", "verified_at": "2026-12-15"},
+    {"label": "anantagame.com — 공식 사이트", "url": "https://www.anantagame.com/", "verified_at": "2026-12-15"}
+  ]
+}

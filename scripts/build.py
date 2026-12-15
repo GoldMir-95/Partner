@@ -1,0 +1,2773 @@
+#!/usr/bin/env python3
+"""GMeta — 멀티게임 정보 플랫폼 정적 빌더.
+
+게임을 플러그인처럼 끼워 넣는 구조입니다. 표준 라이브러리만 사용하며 `npm install`이 필요 없습니다.
+
+    python3 scripts/build.py            # dist/ 생성
+    python3 scripts/build.py --clean    # dist/ 비우고 새로 생성
+    SITE_ORIGIN=https://example.com python3 scripts/build.py
+    SITE_BASE_PATH=/gmeta-hub python3 scripts/build.py --clean   # 서브패스 배포
+
+입력
+    config.json                    사이트 주소·언어·분석/광고 ID
+    data/registry.json             등록된 게임 목록(상태·모듈·테마·검색 키워드)
+    data/i18n.json                 플랫폼 공통 UI 문구 (ko/en/zh-Hant)
+    data/pages.json                정책·소개 페이지(about·contact·privacy·terms) 본문
+    data/guides/*.json             가이드 글 한 편 = 파일 하나 (게임 연결·태그·섹션·출처)
+    data/games/<slug>/game_meta.json   게임 메타 (필수)
+    data/games/<slug>/i18n.json        게임 전용 문구 (선택, 플랫폼 문구를 덮어씀)
+    data/games/<slug>/characters.json  캐릭터 DB   (characters 모듈)
+    data/games/<slug>/weapons.json     무기 데이터 (calculator 모듈, 없으면 weapons_sample.json)
+    data/games/<slug>/locations.json   지도 데이터 (map 모듈)
+    data/games/<slug>/updates.json     소식·수집 소스
+    site/templates/base.html       페이지 껍데기
+    site/static/                   css, js, img
+
+출력
+    dist/{lang}/                                  멀티게임 허브
+    dist/{lang}/{game}/                           게임 랜딩 (active=풀 허브, upcoming=출시 전 안내)
+    dist/{lang}/{game}/characters/                캐릭터 DB
+    dist/{lang}/{game}/tools/calculator/           피해 계산기
+    dist/{lang}/{game}/map/                       지도 허브
+    dist/{lang}/guides/                           가이드 목록
+    dist/{lang}/guides/{slug}/                    가이드 글
+    dist/{lang}/about/ · contact/ · privacy/ · terms/   소개·문의·개인정보처리방침·이용약관
+    dist/{game}/                                  언어 자동 선택 바로가기
+    dist/sitemap.xml · robots.txt · feed.xml · 404.html · _headers · ads.txt · .nojekyll
+    dist/assets/data/search.json                  통합 검색 인덱스
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import html
+import json
+import math
+import os
+import re
+import shutil
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+GAMES_DIR = DATA / "games"
+GUIDES_DIR = DATA / "guides"
+SITE = ROOT / "site"
+DIST = ROOT / "dist"
+
+# 게임과 무관한 플랫폼 페이지: id -> 언어 루트 기준 경로
+STATIC_PAGES = {
+    "guides": "guides/",
+    "about": "about/",
+    "contact": "contact/",
+    "privacy": "privacy/",
+    "terms": "terms/",
+}
+GOOGLE_ADS_TXT_AUTHORITY = "f08c47fec0942fa0"
+
+# page id -> 하위 경로 (게임 루트 기준)
+PAGES = {
+    "home": "",
+    "characters": "characters/",
+    "calculator": "tools/calculator/",
+    "map": "map/",
+}
+MODULES = ["characters", "calculator", "map"]  # home은 항상 생성
+PAGE_MODULE_FILE = {
+    "characters": "characters.json",
+    "calculator": "weapons.json",
+    "map": "locations.json",
+}
+NAV_KEY = {"home": "nav.home", "characters": "nav.characters",
+           "calculator": "nav.calculator", "map": "nav.map"}
+TOOL_KEY = {"characters": "tool.characters", "calculator": "tool.calculator", "map": "tool.map"}
+
+RAW_STRING_KEYS = {"calc.formula.html", "map.roadmap.html"}
+OG_LOCALES = {"ko": "ko_KR", "en": "en_US", "zh-Hant": "zh_TW"}
+HTML_LANGS = {"ko": "ko", "en": "en", "zh-Hant": "zh-Hant"}
+
+
+# --------------------------------------------------------------------------- #
+# 기반 유틸
+# --------------------------------------------------------------------------- #
+def load_json(path: Path, *, optional: bool = False, label: str = "") -> dict:
+    try:
+        with path.open(encoding="utf-8") as fh:
+            return json.load(fh)
+    except FileNotFoundError:
+        if optional:
+            return {}
+        die(f"데이터 파일을 찾을 수 없습니다: {label or path.relative_to(ROOT)}")
+    except json.JSONDecodeError as exc:
+        die(f"JSON 문법 오류 — {label or path.relative_to(ROOT)}: {exc}")
+    return {}
+
+
+def die(message: str) -> None:
+    print(f"[build] 오류: {message}", file=sys.stderr)
+    raise SystemExit(1)
+
+
+def warn(message: str) -> None:
+    print(f"[build] 경고: {message}", file=sys.stderr)
+
+
+def esc(value) -> str:
+    return html.escape(str(value if value is not None else ""), quote=True)
+
+
+def tr(value, lang: str) -> str:
+    """{ko,en,zh-Hant} 사전이면 해당 언어를, 문자열이면 그대로 돌려줍니다."""
+    if isinstance(value, dict):
+        if lang in value:
+            return value[lang]
+        if "en" in value:
+            return value["en"]
+        for v in value.values():
+            return v
+        return ""
+    return "" if value is None else str(value)
+
+
+def tpl(template: str, **values) -> str:
+    out = template
+    for key, value in values.items():
+        out = out.replace("{" + key + "}", str(value))
+    return out
+
+
+def multi(value, lang: str, label: str) -> str:
+    """{ko,en,zh-Hant} 사전에서 해당 언어만 꺼냅니다. 비어 있으면 빌드를 멈춥니다."""
+    if isinstance(value, dict):
+        text = value.get(lang)
+        if not text:
+            die(f"{label}: {lang} 번역이 없습니다.")
+        return str(text)
+    if value is None:
+        return ""
+    return str(value)
+
+
+def require_langs(value, languages: list[str], label: str) -> None:
+    """사전이면 모든 언어가 채워져 있는지 확인합니다(문자열은 통과)."""
+    if isinstance(value, dict):
+        for lang in languages:
+            if not value.get(lang):
+                die(f"{label}: {lang} 번역이 없습니다.")
+
+
+def block_texts(block: dict) -> list:
+    """블록 하나에 들어 있는 모든 다국어 값(검증·읽기 시간 계산용)."""
+    values: list = []
+    if not isinstance(block, dict):
+        return values
+    if "text" in block:
+        values.append(block["text"])
+    for item in block.get("items", []) or []:
+        values.append(item)
+    for cell in block.get("head", []) or []:
+        values.append(cell)
+    for row in block.get("rows", []) or []:
+        for cell in row:
+            values.append(cell)
+    return values
+
+
+def render_blocks(blocks: list, lang: str, label: str) -> str:
+    """가이드·정책 페이지가 함께 쓰는 작은 본문 블록 렌더러.
+
+    블록 타입: p · h3 · note · ul/ol(list) · table
+    """
+    out: list[str] = []
+    for index, block in enumerate(blocks):
+        where = f"{label} blocks[{index}]"
+        if not isinstance(block, dict):
+            die(f"{where}: 객체가 아닙니다.")
+        kind = block.get("type")
+        if kind == "p":
+            out.append(f"<p>{esc(multi(block.get('text'), lang, where))}</p>")
+        elif kind == "h3":
+            out.append(f"<h3>{esc(multi(block.get('text'), lang, where))}</h3>")
+        elif kind == "note":
+            out.append(f'<div class="note-block">{esc(multi(block.get("text"), lang, where))}</div>')
+        elif kind in ("list", "ul", "ol"):
+            ordered = kind == "ol" or bool(block.get("ordered"))
+            tag = "ol" if ordered else "ul"
+            items = block.get("items") or []
+            if not items:
+                die(f"{where}: list 에 items 가 없습니다.")
+            body = "".join(f"<li>{esc(multi(item, lang, where))}</li>" for item in items)
+            out.append(f"<{tag}>{body}</{tag}>")
+        elif kind == "table":
+            head = block.get("head") or []
+            rows = block.get("rows") or []
+            if not head or not rows:
+                die(f"{where}: table 에 head/rows 가 필요합니다.")
+            head_html = "".join(f"<th>{esc(multi(cell, lang, where))}</th>" for cell in head)
+            rows_html = "".join(
+                "<tr>" + "".join(f"<td>{esc(multi(cell, lang, where))}</td>" for cell in row) + "</tr>"
+                for row in rows
+            )
+            out.append('<div class="table-wrap"><table class="data"><thead><tr>'
+                       + head_html + "</tr></thead><tbody>" + rows_html + "</tbody></table></div>")
+        else:
+            die(f"{where}: 알 수 없는 블록 type {kind!r} — p, h3, note, list, table 만 씁니다.")
+    return "\n".join(out)
+
+
+def text_length(value) -> int:
+    if isinstance(value, dict):
+        return sum(len(str(v)) for v in value.values() if v)
+    return len(str(value or ""))
+
+
+def reading_minutes(value, lang: str) -> int:
+    """언어별 글자 수로 대략적인 읽기 시간(분)을 계산합니다."""
+    per_minute = {"ko": 480, "en": 1050, "zh-Hant": 620}.get(lang, 900)
+    return max(1, round(text_length(value) / per_minute))
+
+
+def fmt_int(n) -> str:
+    try:
+        return f"{int(n):,}"
+    except (TypeError, ValueError):
+        return "—"
+
+
+def fmt_num(value, decimals: int = 2) -> str:
+    if value is None:
+        return "—"
+    number = round(float(value), decimals)
+    if decimals == 0:
+        return f"{int(number):,}"
+    return f"{number:,}"
+
+
+def slugify_lang(lang: str) -> str:
+    return {"zh-Hant": "zh-hant"}.get(lang, lang.lower())
+
+
+def normalize_base_path(value: str | None) -> str:
+    """서브패스 배포용 접두사. '' 또는 '/gmeta-hub' 형태로 정리합니다."""
+    text = (value or "").strip()
+    if not text or text == "/":
+        return ""
+    if "://" in text:
+        die(f"base_path 는 경로만 넣으세요 (예: /gmeta-hub). 지금: {text!r}")
+    if not text.startswith("/"):
+        text = "/" + text
+    return text.rstrip("/")
+
+
+def build_id(paths: list[Path]) -> str:
+    digest = hashlib.sha1()
+    for path in sorted(paths):
+        digest.update(str(path.relative_to(ROOT)).encode())
+        digest.update(path.read_bytes())
+    return digest.hexdigest()[:10]
+
+
+# --------------------------------------------------------------------------- #
+# 다국어 문자열
+# --------------------------------------------------------------------------- #
+class Strings:
+    """여러 문구 파일을 우선순위대로 합칩니다(뒤 파일이 앞 파일을 덮어씀)."""
+
+    def __init__(self, payloads: list[dict], languages: list[str]):
+        self.languages = languages
+        self.raw: dict[str, dict] = {}
+        for payload in payloads:
+            self.raw.update(payload.get("strings", {}))
+
+    def has(self, key: str) -> bool:
+        return key in self.raw
+
+    def get(self, key: str, lang: str) -> str:
+        entry = self.raw.get(key)
+        if entry is None:
+            die(f"i18n 키가 없습니다: {key}")
+        text = tr(entry, lang)
+        if not text:
+            die(f"i18n 번역이 비어 있습니다: {key} ({lang})")
+        return text
+
+    def raw_value(self, key: str, lang: str) -> str:
+        if key not in RAW_STRING_KEYS:
+            die(f"{key}는 raw 허용 목록에 없습니다.")
+        return self.get(key, lang)
+
+    def validate(self, label: str) -> list[str]:
+        problems = []
+        for key, entry in self.raw.items():
+            if not isinstance(entry, dict):
+                problems.append(f"{label}: {key} — 사전이 아님")
+                continue
+            for lang in self.languages:
+                if not entry.get(lang):
+                    problems.append(f"{label}: {key} — {lang} 번역 없음")
+        return problems
+
+
+# --------------------------------------------------------------------------- #
+# 게임 (플러그인 단위)
+# --------------------------------------------------------------------------- #
+class Game:
+    def __init__(self, entry: dict, platform_languages: list[str]):
+        self.slug: str = entry["slug"]
+        self.status: str = entry.get("status", "upcoming")
+        self.order: int = entry.get("order", 99)
+        self.modules: list[str] = list(entry.get("modules", ["home"]))
+        self.theme: dict = entry.get("theme", {})
+        self.keywords: list[str] = entry.get("search_keywords", [])
+        self.dir = ROOT / entry["data_dir"]
+
+        self.meta = load_json(self.dir / "game_meta.json", label=f"data/games/{self.slug}/game_meta.json")
+        self.i18n_payload = load_json(self.dir / "i18n.json", optional=True)
+
+        self.characters = load_json(self.dir / "characters.json", optional=True)
+        self.locations = load_json(self.dir / "locations.json", optional=True)
+        self.updates = load_json(self.dir / "updates.json", optional=True)
+        weapons_path = self.dir / "weapons.json"
+        if weapons_path.exists():
+            self.weapons = load_json(weapons_path)
+            self.weapons_source = "weapons.json"
+        else:
+            self.weapons = load_json(self.dir / "weapons_sample.json", optional=True)
+            self.weapons_source = "weapons_sample.json"
+
+        self.S = Strings([self.i18n_payload], platform_languages)
+
+        if not self.meta:
+            die(f"data/games/{self.slug}/game_meta.json 이 비어 있습니다.")
+
+    # ---- 표시값 ---- #
+    def title(self, lang: str) -> str:
+        return tr(self.meta.get("titles"), lang) or self.slug
+
+    def title_en(self) -> str:
+        return tr(self.meta.get("titles"), "en")
+
+    def release_display(self, lang: str) -> str:
+        display = self.meta.get("release_date_display")
+        if display:
+            return tr(display, lang)
+        window = self.meta.get("release_window") or {}
+        if window.get("year_start"):
+            year = window["year_start"]
+            if window.get("year_end") and window["year_end"] != year:
+                return f"{year}–{window['year_end']}"
+            return str(year)
+        return ""
+
+    def release_iso(self) -> str:
+        return self.meta.get("release_date") or ""
+
+    def genres(self, lang: str) -> str:
+        out = []
+        for genre in self.meta.get("genres", []):
+            out.append(tr(genre.get("label"), lang) if isinstance(genre, dict) else str(genre))
+        return ", ".join(g for g in out if g)
+
+    def theme_value(self, key: str, fallback: str) -> str:
+        return self.theme.get(key) or fallback
+
+    def modules_active(self) -> list[str]:
+        return ["home"] + [m for m in MODULES if m in self.modules]
+
+    def has_weapons_data(self) -> bool:
+        return bool(self.weapons.get("weapons"))
+
+    # ---- 검증 ---- #
+    def validate(self) -> list[str]:
+        warnings: list[str] = []
+        if self.status not in ("active", "upcoming"):
+            die(f"{self.slug}: status 는 active 또는 upcoming 이어야 합니다 (지금: {self.status!r})")
+        unknown = [m for m in self.modules if m not in ["home"] + MODULES]
+        if unknown:
+            die(f"{self.slug}: 알 수 없는 모듈 {unknown} — 사용 가능: home, {', '.join(MODULES)}")
+
+        for module in MODULES:
+            if module not in self.modules:
+                continue
+            if module == "calculator":
+                if not self.has_weapons_data():
+                    die(f"{self.slug}: calculator 모듈을 켰지만 data/games/{self.slug}/weapons(.json|_sample.json) 에 무기 데이터가 없습니다.")
+                continue
+            path = self.dir / PAGE_MODULE_FILE[module]
+            if not path.exists():
+                die(f"{self.slug}: {module} 모듈을 켰지만 {path.relative_to(ROOT)} 가 없습니다.")
+
+        if self.meta.get("slug") and self.meta["slug"] != self.slug:
+            die(f"{self.slug}: game_meta.json 의 slug({self.meta['slug']})가 registry와 다릅니다.")
+
+        if self.status == "active":
+            release = self.release_iso()
+            if not release:
+                die(f"{self.slug}: active 게임은 game_meta.release_date 가 필요합니다.")
+            try:
+                datetime.fromisoformat(release.replace("Z", "+00:00"))
+            except ValueError:
+                die(f"{self.slug}: release_date 형식이 올바르지 않습니다: {release!r}")
+
+        for fact in self.meta.get("facts", []):
+            if not fact.get("source_url"):
+                warnings.append(f"{self.slug}: fact {fact.get('id')} — source_url 없음")
+            if not fact.get("verified_at"):
+                warnings.append(f"{self.slug}: fact {fact.get('id')} — verified_at 없음")
+
+        legend = self.characters.get("status_legend", {})
+        for person in self.characters.get("characters", []):
+            if legend and person.get("status") not in legend:
+                die(f"{self.slug}/characters.json: {person.get('id')} 의 status가 status_legend에 없습니다.")
+            if not person.get("source_url"):
+                warnings.append(f"{self.slug}: character {person.get('id')} — source_url 없음")
+
+        for item in self.updates.get("items", []):
+            if not item.get("url"):
+                warnings.append(f"{self.slug}: update {item.get('id')} — url 없음")
+
+        for weapon in self.weapons.get("weapons", []):
+            if not weapon.get("sample") and self.weapons_source == "weapons_sample.json":
+                warnings.append(f"{self.slug}: weapon {weapon.get('id')} — sample 플래그 없음(샘플 파일)")
+
+        problems = self.S.validate(f"data/games/{self.slug}/i18n.json")
+        if problems:
+            die("게임 문구 검증 실패:\n  - " + "\n  - ".join(problems[:20]))
+        return warnings
+
+    # ---- 검색 인덱스 ---- #
+    def search_entries(self, lang: str, url_for, t) -> list[dict]:
+        name = self.title(lang)
+        status_label = t(f"badge.{self.status}", lang, self)
+        keys = [name, self.title_en(), self.slug, self.meta.get("developer", ""),
+                self.meta.get("publisher", "")] + self.keywords
+        entries = [{
+            "kind": "game",
+            "title": name,
+            "sub": tr(self.meta.get("card", {}).get("summary"), lang) or t(f"status.{self.status}", lang, self),
+            "url": url_for(lang, self, "home"),
+            "badge": status_label,
+            "keys": " ".join(k for k in keys if k),
+        }]
+        for module in MODULES:
+            if module not in self.modules:
+                continue
+            entries.append({
+                "kind": "page",
+                "title": f"{name} · {t(NAV_KEY[module], lang, self)}",
+                "sub": t(f"{TOOL_KEY[module]}.desc", lang, self),
+                "url": url_for(lang, self, module),
+                "badge": t("search.kind.page", lang, self),
+                "keys": " ".join(k for k in [name, t(NAV_KEY[module], lang, self),
+                                             t(f"{TOOL_KEY[module]}.title", lang, self),
+                                             module] + self.keywords if k),
+            })
+        for person in self.characters.get("characters", []):
+            person_name = tr(person.get("name"), lang)
+            entries.append({
+                "kind": "character",
+                "title": person_name,
+                "sub": tr(person.get("role"), lang),
+                "url": url_for(lang, self, "characters") + f"#char-{person['id']}",
+                "badge": t("search.kind.character", lang, self),
+                "keys": " ".join(filter(None, [
+                    person_name, tr(person.get("name"), "en"), tr(person.get("name"), "ko"),
+                    tr(person.get("role"), lang), person.get("affiliation", ""),
+                    tr(person.get("weapon"), lang), name,
+                ])),
+            })
+        return entries
+
+
+# --------------------------------------------------------------------------- #
+# 가이드 (글 한 편 = JSON 파일 하나)
+# --------------------------------------------------------------------------- #
+class Guide:
+    """data/guides/<slug>.json 하나를 읽어 한 편의 글로 다룹니다.
+
+    새 글은 파일을 하나 더 넣고 다시 빌드하면 됩니다(코드 수정 없음).
+    """
+
+    def __init__(self, path: Path, languages: list[str], game_slugs: set[str]):
+        self.path = path
+        self.languages = languages
+        label = f"data/guides/{path.name}"
+        payload = load_json(path, label=label)
+        if not isinstance(payload, dict) or not payload:
+            die(f"{label}: 내용이 비어 있습니다.")
+        self.data = payload
+        self.slug = str(payload.get("slug") or "")
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", self.slug):
+            die(f"{label}: slug 는 소문자·숫자·하이픈만 쓸 수 있습니다 (지금: {self.slug!r})")
+        if self.slug != path.stem:
+            die(f"{label}: 파일 이름과 slug({self.slug})가 다릅니다.")
+        self.game = payload.get("game") or None
+        if self.game and self.game not in game_slugs:
+            die(f"{label}: game({self.game})이 registry.json 에 없습니다.")
+        self.published_at = str(payload.get("published_at") or "")
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", self.published_at):
+            die(f"{label}: published_at 은 YYYY-MM-DD 형식이어야 합니다.")
+        self.updated_at = str(payload.get("updated_at") or self.published_at)
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", self.updated_at):
+            die(f"{label}: updated_at 은 YYYY-MM-DD 형식이어야 합니다.")
+        self.tags = [str(t) for t in (payload.get("tags") or [])]
+        self.sections = payload.get("sections") or []
+        self.faq = payload.get("faq") or []
+        self.sources = payload.get("sources") or []
+        self._label = label
+
+    # ---- 표시값 ---- #
+    def title(self, lang: str) -> str:
+        return multi(self.data.get("title"), lang, f"{self._label} title")
+
+    def summary(self, lang: str) -> str:
+        return multi(self.data.get("summary"), lang, f"{self._label} summary")
+
+    def minutes(self, lang: str) -> int:
+        return reading_minutes(self.body_texts(lang), lang)
+
+    def body_texts(self, lang: str) -> list:
+        """한 언어의 본문 글자 수를 세기 위한 문자열 목록."""
+        raw: list = [self.data.get("title"), self.data.get("summary")]
+        for section in self.sections:
+            raw.append(section.get("title"))
+            for block in section.get("blocks", []):
+                raw.extend(block_texts(block))
+        for item in self.faq:
+            raw.append(item.get("q"))
+            raw.append(item.get("a"))
+        texts = []
+        for value in raw:
+            if isinstance(value, dict):
+                texts.append(value.get(lang) or "")
+            elif value:
+                texts.append(str(value))
+        return texts
+
+    def search_blob(self, lang: str) -> str:
+        return " ".join(filter(None, [self.title(lang), " ".join(self.tags),
+                                     self.data.get("title", {}).get("en", "")]))
+
+    # ---- 검증 ---- #
+    def validate(self) -> list[str]:
+        warnings: list[str] = []
+        label = self._label
+        for key in ("title", "summary"):
+            if not isinstance(self.data.get(key), dict):
+                die(f"{label}: {key} 는 {{ko,en,zh-Hant}} 사전이어야 합니다.")
+            require_langs(self.data.get(key), self.languages, f"{label} {key}")
+        if not self.sections:
+            die(f"{label}: sections 가 비어 있습니다.")
+        ids: set[str] = set()
+        for index, section in enumerate(self.sections):
+            where = f"{label} sections[{index}]"
+            section_id = str(section.get("id") or "")
+            if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", section_id):
+                die(f"{where}: id 는 소문자·숫자·하이픈만 쓸 수 있습니다 (지금: {section_id!r})")
+            if section_id in ids:
+                die(f"{where}: section id 중복 — {section_id}")
+            ids.add(section_id)
+            if not section.get("title"):
+                die(f"{where}: title 이 없습니다.")
+            require_langs(section.get("title"), self.languages, f"{where} title")
+            blocks = section.get("blocks") or []
+            if not blocks:
+                die(f"{where}: blocks 가 비어 있습니다.")
+            for block in blocks:
+                for value in block_texts(block):
+                    require_langs(value, self.languages, f"{where} block")
+        for index, item in enumerate(self.faq):
+            require_langs(item.get("q"), self.languages, f"{label} faq[{index}] q")
+            require_langs(item.get("a"), self.languages, f"{label} faq[{index}] a")
+        for index, source in enumerate(self.sources):
+            if not source.get("url"):
+                die(f"{label} sources[{index}]: url 이 없습니다.")
+            if not source.get("verified_at"):
+                warnings.append(f"{label} sources[{index}]: verified_at 없음")
+        if not self.sources:
+            warnings.append(f"{label}: sources 가 없습니다 — 근거 링크를 넣어 주세요.")
+        return warnings
+
+
+# --------------------------------------------------------------------------- #
+# 사이트
+# --------------------------------------------------------------------------- #
+class Site:
+    def __init__(self, origin: str, base_path: str | None = None):
+        self.config = load_json(ROOT / "config.json")
+        self.registry = load_json(ROOT / self.config.get("registry_path", "data/registry.json"))
+        self.languages: list[str] = self.config.get("languages", ["ko", "en", "zh-Hant"])
+        self.default_lang: str = self.config.get("default_language", "en")
+        self.slugs: dict[str, str] = self.config.get("lang_slugs", {})
+        self.site_name = self.config.get("site_name", "GMeta")
+        self.origin = origin.rstrip("/")
+        self.base_path = normalize_base_path(
+            base_path if base_path is not None else
+            (os.environ["SITE_BASE_PATH"] if "SITE_BASE_PATH" in os.environ
+             else self.config.get("base_path"))
+        )
+        self.contact_email = (self.config.get("contact_email") or "").strip()
+        self.build_date = os.environ.get("BUILD_DATE") or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+        self.platform_payload = load_json(DATA / "i18n.json")
+        self.P = Strings([self.platform_payload], self.languages)
+
+        entries = self.registry.get("games", [])
+        if not entries:
+            die("data/registry.json 에 게임이 하나도 없습니다.")
+        self.games: list[Game] = [Game(e, self.languages) for e in entries]
+        seen: set[str] = set()
+        for game in self.games:
+            if game.slug in seen:
+                die(f"registry.json: slug 중복 — {game.slug}")
+            seen.add(game.slug)
+        self.games.sort(key=lambda g: g.order)
+        self.default_game = self.registry.get("default_game") or self.games[0].slug
+        if self.default_game not in seen:
+            die(f"registry.json: default_game({self.default_game})이 등록된 게임이 아닙니다.")
+        self.by_slug = {g.slug: g for g in self.games}
+
+        self.pages_data = load_json(DATA / "pages.json", label="data/pages.json")
+        self.guides: list[Guide] = []
+        if GUIDES_DIR.exists():
+            for path in sorted(GUIDES_DIR.glob("*.json")):
+                self.guides.append(Guide(path, self.languages, set(self.by_slug)))
+        guide_slugs: set[str] = set()
+        for guide in self.guides:
+            if guide.slug in guide_slugs:
+                die(f"data/guides: slug 중복 — {guide.slug}")
+            guide_slugs.add(guide.slug)
+        self.guides.sort(key=lambda g: (g.published_at, g.slug), reverse=True)
+
+        assets = list((SITE / "static").rglob("*")) + list(DATA.rglob("*.json")) + [ROOT / "config.json"]
+        self.build_id = build_id([p for p in assets if p.is_file()])
+        self.template = (SITE / "templates" / "base.html").read_text(encoding="utf-8")
+        self.warnings: list[str] = []
+
+    # ---------------- 경로 ---------------- #
+    def slug(self, lang: str) -> str:
+        return self.slugs.get(lang, slugify_lang(lang))
+
+    def site_url(self, lang: str, path: str = "") -> str:
+        """언어 루트 기준 내부 주소. base_path(서브패스 배포)를 앞에 붙입니다."""
+        return f"{self.base_path}/{self.slug(lang)}/{path}"
+
+    def url(self, lang: str, game: Game | None, page: str) -> str:
+        if page == "hub" or game is None:
+            return self.site_url(lang)
+        return self.site_url(lang, f"{game.slug}/" + PAGES[page])
+
+    def static_url(self, lang: str, page_id: str) -> str:
+        return self.site_url(lang, STATIC_PAGES[page_id])
+
+    def guide_url(self, lang: str, guide: Guide) -> str:
+        return self.site_url(lang, f"guides/{guide.slug}/")
+
+    def asset_url(self, path: str) -> str:
+        return f"{self.base_path}/{path.lstrip('/')}"
+
+    def url_by_lang(self, build) -> dict[str, str]:
+        return {lang: build(lang) for lang in self.languages}
+
+    def abs_url(self, lang: str, game: Game | None, page: str) -> str:
+        return f"{self.origin}{self.url(lang, game, page)}"
+
+    def t(self, key: str, lang: str, game: Game | None = None) -> str:
+        if game is not None and game.S.has(key):
+            return game.S.get(key, lang)
+        return self.P.get(key, lang)
+
+    def t_opt(self, key: str, lang: str, game: Game | None = None) -> str | None:
+        if game is not None and game.S.has(key):
+            return game.S.get(key, lang)
+        if self.P.has(key):
+            return self.P.get(key, lang)
+        return None
+
+    # ---------------- 검증 ---------------- #
+    def validate(self) -> None:
+        problems = self.P.validate("data/i18n.json")
+        if problems:
+            die("플랫폼 문구 검증 실패:\n  - " + "\n  - ".join(problems[:20]))
+        for lang in self.languages:
+            if lang not in self.slugs:
+                die(f"config.json: lang_slugs 에 {lang} 이 없습니다.")
+        if self.default_lang not in self.languages:
+            die("config.json: default_language 가 languages 안에 없습니다.")
+        for game in self.games:
+            self.warnings.extend(game.validate())
+        self.validate_policy_pages()
+        for guide in self.guides:
+            self.warnings.extend(guide.validate())
+
+    def validate_policy_pages(self) -> None:
+        """애드센스 심사를 위해 항상 있어야 하는 페이지(소개·문의·개인정보·약관)."""
+        pages = self.pages_data.get("pages") or {}
+        for page_id in ("about", "contact", "privacy", "terms"):
+            entry = pages.get(page_id)
+            if not entry:
+                die(f"data/pages.json: pages.{page_id} 가 없습니다.")
+            label = f"data/pages.json pages.{page_id}"
+            for key in ("title", "description", "summary"):
+                if not entry.get(key):
+                    die(f"{label}: {key} 가 없습니다.")
+                require_langs(entry.get(key), self.languages, f"{label} {key}")
+            sections = entry.get("sections") or []
+            if not sections:
+                die(f"{label}: sections 가 비어 있습니다.")
+            ids: set[str] = set()
+            for index, section in enumerate(sections):
+                where = f"{label} sections[{index}]"
+                section_id = str(section.get("id") or "")
+                if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", section_id):
+                    die(f"{where}: id 를 소문자·숫자·하이픈으로 지정하세요 (지금: {section_id!r})")
+                if section_id in ids:
+                    die(f"{where}: section id 중복 — {section_id}")
+                ids.add(section_id)
+                require_langs(section.get("title"), self.languages, f"{where} title")
+                blocks = section.get("blocks") or []
+                if not blocks:
+                    die(f"{where}: blocks 가 비어 있습니다.")
+                for block in blocks:
+                    for value in block_texts(block):
+                        require_langs(value, self.languages, f"{where} block")
+        if "{email}" in json.dumps(self.pages_data, ensure_ascii=False) and not self.contact_email:
+            die("data/pages.json 이 {email} 자리표시자를 쓰지만 config.json 의 contact_email 이 비어 있습니다.")
+
+    # ---------------- 공통 조각 ---------------- #
+    def nav(self, lang: str, page: str) -> str:
+        items = [
+            ("nav.hub", self.url(lang, None, "hub"), page == "hub"),
+            ("nav.guides", self.static_url(lang, "guides"), page in ("guides", "guide")),
+            ("nav.roadmap", self.url(lang, None, "hub") + "#roadmap", False),
+            ("nav.about_page", self.static_url(lang, "about"), page == "about"),
+        ]
+        out = []
+        for key, href, current in items:
+            attr = ' aria-current="page"' if current else ""
+            out.append(f'<li><a class="nav-link" href="{href}"{attr}>{esc(self.P.get(key, lang))}</a></li>')
+        return "\n        ".join(out)
+
+    def lang_switch(self, url_by_lang: dict[str, str], lang: str) -> str:
+        out = []
+        for other in self.languages:
+            current = ' aria-current="true"' if other == lang else ""
+            label = self.P.get(f"lang.{other.lower()}", lang)
+            out.append(f'<a href="{url_by_lang[other]}" hreflang="{other}"{current}>{esc(label)}</a>')
+        return "".join(out)
+
+    def hreflang_links(self, url_by_lang: dict[str, str]) -> str:
+        lines = [f'<link rel="alternate" hreflang="{lang}" href="{self.origin}{url_by_lang[lang]}">'
+                 for lang in self.languages]
+        lines.append(f'<link rel="alternate" hreflang="x-default" '
+                     f'href="{self.origin}{url_by_lang[self.default_lang]}">')
+        return "\n".join(lines)
+
+    def subnav(self, lang: str, game: Game, page: str) -> str:
+        tabs = []
+        for module in game.modules_active():
+            href = self.url(lang, game, module)
+            current = ' aria-current="page"' if module == page else ""
+            tabs.append(f'<a class="tab" href="{href}"{current}>{esc(self.t(NAV_KEY[module], lang, game))}</a>')
+        for module in MODULES:
+            if module in game.modules:
+                continue
+            tabs.append(
+                f'<span class="tab is-planned">{esc(self.t(NAV_KEY[module], lang, game))}'
+                f'<em>{esc(self.t("badge.planned", lang, game))}</em></span>'
+            )
+        back = f'<a class="tab tab--back" href="{self.url(lang, None, "hub")}">← {esc(self.t("game.back", lang, game))}</a>'
+        return (f'<div class="subnav-wrap"><div class="wrap subnav" role="navigation" '
+                f'aria-label="{esc(self.t("game.switch", lang, game))}">'
+                f'<div class="tab-list">{"".join(tabs)}</div>{back}</div></div>')
+
+    def breadcrumb(self, lang: str, game: Game | None, page: str) -> str:
+        if game is None:
+            return ""
+        parts = [f'<a href="{self.url(lang, None, "hub")}">{esc(self.t("game.breadcrumb.hub", lang, game))}</a>',
+                 f'<a href="{self.url(lang, game, "home")}">{esc(game.title(lang))}</a>']
+        if page != "home":
+            parts.append(f'<span aria-current="page">{esc(self.t(NAV_KEY[page], lang, game))}</span>')
+        return f'<nav class="breadcrumb" aria-label="Breadcrumb">{"<span>/</span>".join(parts)}</nav>'
+
+    def theme_css(self, game: Game | None) -> str:
+        if game is None:
+            return ""
+        accent = game.theme_value("accent", "#ff2e63")
+        soft = game.theme_value("accent_soft", "rgba(255,46,99,.14)")
+        line = game.theme_value("accent_line", "rgba(255,46,99,.32)")
+        gradient = game.theme_value("gradient", "linear-gradient(140deg,#ff2e63,#7a1030)")
+        return (f"<style>:root{{--accent:{accent};--accent-soft:{soft};"
+                f"--accent-line:{line};--accent-gradient:{gradient};}}</style>")
+
+    def footer_links(self, game: Game | None) -> str:
+        links = []
+        if game is None:
+            return (f'<li><a href="{self.asset_url("sitemap.xml")}">sitemap.xml</a></li>\n      '
+                    f'<li><a href="{self.asset_url("feed.xml")}">feed.xml</a></li>\n      '
+                    f'<li><a href="{self.asset_url("robots.txt")}">robots.txt</a></li>')
+        meta = game.meta
+        for link in meta.get("official_links", [])[:4]:
+            links.append(
+                f'<li><a href="{esc(link["url"])}" rel="noopener nofollow" target="_blank">'
+                f"{esc(link['label'])}</a></li>"
+            )
+        return "\n      ".join(links)
+
+    def footer_policy_links(self, lang: str) -> str:
+        """푸터에서 언어별로 항상 열리는 정책·소개 링크 (애드센스 심사 요건)."""
+        items = [
+            ("footer.guides", self.static_url(lang, "guides")),
+            ("footer.about", self.static_url(lang, "about")),
+            ("footer.contact", self.static_url(lang, "contact")),
+            ("footer.privacy", self.static_url(lang, "privacy")),
+            ("footer.terms", self.static_url(lang, "terms")),
+        ]
+        return "\n      ".join(
+            f'<li><a href="{href}">{esc(self.P.get(key, lang))}</a></li>' for key, href in items
+        )
+
+    def footer_games(self, lang: str) -> str:
+        return "\n        ".join(
+            f'<li><a href="{self.url(lang, g, "home")}">{esc(g.title(lang))}</a></li>'
+            for g in self.games
+        )
+
+    def render_page(self, *, lang: str, game: Game | None, page: str, title: str, description: str,
+                    body: str, scripts: str = "", jsonld: dict | None = None,
+                    noindex: bool = False, urls: dict[str, str] | None = None) -> str:
+        if not title or not description:
+            die(f"{page}: title/description 이 비었습니다.")
+        urls = urls or self.url_by_lang(lambda other: self.url(other, game, page))
+        canonical = f"{self.origin}{urls[lang]}"
+        og_image = self.config.get("og_image_path", "/assets/img/og.png")
+        values = {
+            "HTML_LANG": HTML_LANGS.get(lang, lang),
+            "LANG": lang,
+            "LANG_SLUG": self.slug(lang),
+            "BASE": self.base_path,
+            "GAME_SLUG": game.slug if game else "",
+            "GAME_NAME": esc(game.title(lang)) if game else "",
+            "PAGE_ID": page,
+            "TITLE": esc(title),
+            "DESC": esc(description),
+            "CANONICAL": canonical,
+            "HREFLANG": self.hreflang_links(urls),
+            "SITE_NAME": esc(self.site_name),
+            "OG_IMAGE": f"{self.origin}{self.asset_url(og_image)}",
+            "OG_LOCALE": OG_LOCALES.get(lang, "en_US"),
+            "NAV": self.nav(lang, page),
+            "NAV_MENU": esc(self.P.get("nav.menu", lang)),
+            "NAV_LABEL": esc(self.P.get("nav.label", lang)),
+            "LANG_LABEL": esc(self.P.get("label.language", lang)),
+            "LANG_SWITCH": self.lang_switch(urls, lang),
+            "SEARCH_LABEL": esc(self.P.get("search.open", lang)),
+            "SEARCH_PLACEHOLDER": esc(self.P.get("search.placeholder", lang)),
+            "SEARCH_HINT": esc(self.P.get("search.hint", lang)),
+            "SEARCH_RESULTS_LABEL": esc(self.P.get("search.results", lang)),
+            "SEARCH_LOADING": esc(self.P.get("search.loading", lang)),
+            "SEARCH_EMPTY": esc(self.P.get("search.empty", lang) if self.P.has("search.empty") else self.P.get("hub.search.empty", lang)),
+            "SEARCH_CLOSE": esc(self.P.get("search.close", lang)),
+            "SEARCH_INDEX_URL": self.search_index_url(),
+            "SKIP": esc(self.P.get("a11y.skip", lang)),
+            "SUBNAV": self.subnav(lang, game, page) if game else "",
+            "BREADCRUMB": self.breadcrumb(lang, game, page),
+            "THEME_CSS": self.theme_css(game),
+            "BODY": body,
+            "SCRIPTS": scripts,
+            "FOOTER_DISCLAIMER": esc(self.P.get("footer.disclaimer", lang)),
+            "FOOTER_POLICY": esc(self.P.get("footer.data_policy", lang)),
+            "FOOTER_BUILT": esc(self.P.get("footer.built", lang)),
+            "FOOTER_LINKS": self.footer_links(game),
+            "FOOTER_POLICY_LINKS": self.footer_policy_links(lang),
+            "CONTACT_EMAIL": esc(self.contact_email),
+            "FOOTER_GAMES": self.footer_games(lang),
+            "BUILD_ID": self.build_id,
+            "BUILD_DATE": self.build_date,
+            "JSONLD": self.jsonld_tag(jsonld) if jsonld else "",
+            "VERIFY": self.verify_tags(),
+            "NOINDEX": '<meta name="robots" content="noindex,follow">' if noindex else "",
+        }
+        out = self.template
+        for key, value in values.items():
+            out = out.replace("{{" + key + "}}", value)
+        leftover = re.findall(r"\{\{[A-Za-z_]+\}\}", out)
+        if leftover:
+            die(f"base.html에 채우지 못한 자리표시자가 있습니다: {sorted(set(leftover))}")
+        return out
+
+    def verify_tags(self) -> str:
+        verification = self.config.get("verification", {}) or {}
+        tags = []
+        if verification.get("google"):
+            tags.append(f'<meta name="google-site-verification" content="{esc(verification["google"])}">')
+        if verification.get("naver"):
+            tags.append(f'<meta name="naver-site-verification" content="{esc(verification["naver"])}">')
+        if verification.get("bing"):
+            tags.append(f'<meta name="msvalidate.01" content="{esc(verification["bing"])}">')
+        return "\n".join(tags)
+
+    def jsonld_tag(self, payload: dict) -> str:
+        data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+        return f'<script type="application/ld+json">{data}</script>'
+
+    def analytics_snippet(self) -> str:
+        bits = []
+        analytics = self.config.get("analytics", {})
+        ga4 = (analytics.get("ga4_id") or "").strip()
+        if ga4:
+            bits.append(
+                '<script async src="https://www.googletagmanager.com/gtag/js?id=' + esc(ga4) + '"></script>\n'
+                "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+                "gtag('js',new Date());gtag('config','" + esc(ga4) + "');</script>"
+            )
+        cf = (analytics.get("cloudflare_token") or "").strip()
+        if cf:
+            bits.append(
+                '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
+                f'data-cf-beacon=\'{{"token":"{esc(cf)}"}}\'></script>'
+            )
+        ads = self.config.get("adsense", {})
+        client = (ads.get("client") or "").strip()
+        if ads.get("enabled") and client:
+            bits.append(
+                '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
+                f'?client={esc(client)}" crossorigin="anonymous"></script>'
+            )
+        return "\n".join(bits)
+
+    # ---------------- 검색 ---------------- #
+    def search_box(self, lang: str, *, variant: str) -> str:
+        placeholder = esc(self.P.get("hub.search.placeholder" if variant == "inline" else "search.placeholder", lang))
+        label = esc(self.P.get("hub.search.label" if variant == "inline" else "search.open", lang))
+        hint = esc(self.P.get("hub.search.hint" if variant == "inline" else "search.hint", lang))
+        empty = esc(self.P.get("hub.search.empty" if variant == "inline" else "search.empty", lang)
+                    if (variant == "inline" or self.P.has("search.empty")) else self.P.get("hub.search.empty", lang))
+        return f"""
+      <form class="quick-search quick-search--{variant}" role="search" data-search-box autocomplete="off">
+        <label class="visually-hidden" for="q-{variant}">{label}</label>
+        <div class="quick-search-field">
+          <span class="quick-search-icon" aria-hidden="true">⌕</span>
+          <input id="q-{variant}" type="search" name="q" data-search-input placeholder="{placeholder}"
+                 aria-label="{label}" aria-expanded="false" aria-controls="q-{variant}-results" role="combobox" aria-autocomplete="list">
+          <button class="quick-search-clear" type="button" data-search-clear hidden aria-label="{esc(self.P.get('search.close', lang))}">×</button>
+        </div>
+        <p class="quick-search-hint">{hint}</p>
+        <div class="quick-search-panel" data-search-panel hidden>
+          <p class="quick-search-status" data-search-status hidden>{esc(self.P.get("search.loading", lang))}</p>
+          <ul class="quick-search-list" id="q-{variant}-results" role="listbox" aria-label="{esc(self.P.get('search.results', lang))}" data-search-results></ul>
+          <p class="quick-search-empty" data-search-empty hidden>{empty}</p>
+        </div>
+      </form>"""
+
+    # ---------------- 페이지: 허브 ---------------- #
+    def game_card(self, game: Game, lang: str, pages_count: int) -> str:
+        accent = game.theme_value("accent", "#ff2e63")
+        mark = game.theme_value("mark", game.slug[:1].upper())
+        name = game.title(lang)
+        name_en = game.title_en()
+        sub = "" if (lang == "en" or name == name_en) else f"<small>{esc(name_en)}</small>"
+        release = game.release_display(lang)
+        if game.status == "active":
+            badge = f'<span class="badge active">{esc(self.t("badge.active", lang))}</span>'
+            release_line = f'{esc(self.t("hub.card.release", lang))} · {esc(release)}'
+            db = f'<span class="status-dot is-on">{esc(self.t("hub.card.db_open", lang))}</span>'
+        else:
+            badge = f'<span class="badge upcoming">{esc(self.t("badge.upcoming", lang))}</span>'
+            window = game.meta.get("release_window") or {}
+            release_line = tpl(self.t("upcoming.release_tbd", lang), year=window.get("year_start", "")) if window else release
+            db = f'<span class="status-dot">{esc(self.t("hub.card.db_soon", lang))}</span>'
+        mods = []
+        for module in game.modules_active():
+            mods.append(f'<span>{esc(self.t(NAV_KEY[module], lang, game))}</span>')
+        for module in MODULES:
+            if game.status == "upcoming" and module not in game.modules:
+                mods.append(f'<span class="is-planned">{esc(self.t(NAV_KEY[module], lang, game))}</span>')
+        cta = tr(game.meta.get("card", {}).get("cta"), lang) or self.t("hub.card.open", lang, game)
+        summary = tr(game.meta.get("card", {}).get("summary"), lang)
+        return f"""
+      <a class="card game-card" href="{self.url(lang, game, "home")}" style="--card-accent:{esc(accent)}">
+        <div class="game-card-top">
+          <span class="game-mark" aria-hidden="true">{esc(mark)}</span>
+          {badge}
+        </div>
+        <h3 class="game-card-name">{esc(name)}{sub}</h3>
+        <p class="game-card-release">{release_line}</p>
+        <p class="game-card-summary">{esc(summary)}</p>
+        <div class="game-card-mods">{''.join(mods)}</div>
+        <div class="game-card-foot">
+          {db}
+          <span class="go">{esc(cta)} →</span>
+        </div>
+      </a>"""
+
+    def hub_body(self, lang: str) -> str:
+        pages_per_game = sum(len(g.modules_active()) for g in self.games)
+        pages_count = pages_per_game * len(self.languages) + len(self.languages)
+        cards = "".join(self.game_card(g, lang, pages_count) for g in self.games)
+        points = "".join(
+            f"""
+      <article class="card feature-card">
+        <h3><span class="feature-icon" aria-hidden="true">{glyph}</span>{esc(self.P.get(f'hub.point.{key}.title', lang))}</h3>
+        <p>{esc(self.P.get(f'hub.point.{key}.desc', lang))}</p>
+      </article>"""
+            for key, glyph in (("data", "◈"), ("url", "⌁"), ("truth", "✓"))
+        )
+        steps = "".join(
+            f"""
+      <li class="road-step">
+        <span class="road-num" aria-hidden="true">{i}</span>
+        <div>
+          <h3>{esc(self.P.get(f'hub.roadmap.step{i}.title', lang))}</h3>
+          <p>{esc(self.P.get(f'hub.roadmap.step{i}.desc', lang))}</p>
+        </div>
+      </li>"""
+            for i in (1, 2, 3)
+        )
+        timeline = "".join(
+            f"""
+        <li class="road-game">
+          <span class="road-game-dot" style="background:{esc(g.theme_value('accent', '#ff2e63'))}"></span>
+          <span class="road-game-name">{esc(g.title(lang))}</span>
+          <span class="road-game-status">{esc(self.t('status.' + g.status, lang, g))}</span>
+          <span class="road-game-date mono">{esc(g.release_display(lang) or '—')}</span>
+        </li>"""
+            for g in self.games
+        )
+        search = self.search_box(lang, variant="inline")
+        gsec = self.guides_section(
+            lang, self.guides[:3], section_id="guides",
+            title_key="hub.guides.title", sub_key="hub.guides.sub",
+            more_href=self.static_url(lang, "guides"),
+        )
+        return f"""
+<section class="hero hero--hub">
+  <div class="wrap">
+    <p class="eyebrow">{esc(self.P.get('hub.kicker', lang))}</p>
+    <h1><span class="h1-name">{esc(self.P.get('hub.title_accent', lang))}</span><span class="h1-line">{esc(self.P.get('hub.title', lang))}</span></h1>
+    <p class="hero-sub">{esc(self.P.get('hub.sub', lang))}</p>
+    {search}
+    <ul class="hub-stats">
+      <li><strong>{len(self.games)}</strong><span>{esc(self.P.get('hub.stats.games', lang))}</span></li>
+      <li><strong>{pages_count}</strong><span>{esc(self.P.get('hub.stats.pages', lang))}</span></li>
+      <li><strong>{len(self.languages)}</strong><span>{esc(self.P.get('hub.stats.langs', lang))}</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="games">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{esc(self.P.get('hub.games.title', lang))}</h2>
+      <p>{esc(self.P.get('hub.games.sub', lang))}</p>
+    </div>
+    <div class="game-grid">{cards}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="platform">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{esc(self.P.get('hub.platform.title', lang))}</h2>
+      <p>{esc(self.P.get('hub.platform.sub', lang))}</p>
+    </div>
+    <div class="grid grid-3">{points}
+    </div>
+  </div>
+</section>
+{gsec}
+
+<section class="section" id="roadmap">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{esc(self.P.get('hub.roadmap.title', lang))}</h2>
+      <p>{esc(self.P.get('hub.roadmap.sub', lang))}</p>
+    </div>
+    <div class="roadmap-layout">
+      <ol class="roadmap-steps">{steps}
+      </ol>
+      <div class="card card-pad">
+        <h3 style="font-size:.95rem">{esc(self.P.get('hub.games.title', lang))} · {esc(self.P.get('label.status', lang))}</h3>
+        <ul class="road-games">{timeline}
+        </ul>
+        <p class="small muted" style="margin:.9rem 0 0">{esc(self.P.get('hub.roadmap.note', lang))}</p>
+      </div>
+    </div>
+  </div>
+</section>
+"""
+
+    # ---------------- 페이지: 액티브 게임 홈 ---------------- #
+    def game_home_body(self, game: Game, lang: str) -> str:
+        meta = game.meta
+        name = game.title(lang)
+        release_display = game.release_display(lang)
+        release_iso = game.release_iso()
+
+        kicker = self.t_opt("home.kicker", lang, game) or (
+            f"{release_display} · " + " · ".join(p["label"] for p in meta.get("platforms", []))).strip(" ·")
+        title_name = self.t_opt("home.title_name", lang, game) or name
+        title_line = self.t_opt("home.title", lang, game) or tr(meta.get("tagline"), lang)
+        hero_sub = self.t_opt("home.sub", lang, game) or tr(meta.get("card", {}).get("summary"), lang)
+        countdown_note = self.t_opt("home.countdown.note", lang, game) or tr(meta.get("release_time_note"), lang)
+
+        initial = {"days": "--", "hours": "--", "minutes": "--", "seconds": "--"}
+        try:
+            target = datetime.fromisoformat(release_iso.replace("Z", "+00:00"))
+            total = int((target - datetime.now(timezone.utc)).total_seconds())
+            if total > 0:
+                initial = {
+                    "days": str(total // 86400),
+                    "hours": f"{(total % 86400) // 3600:02d}",
+                    "minutes": f"{(total % 3600) // 60:02d}",
+                    "seconds": f"{total % 60:02d}",
+                }
+        except ValueError:
+            pass
+        tiles = "".join(
+            '<div class="countdown-tile">'
+            f'<div class="countdown-num" data-unit="{unit}">{initial[unit]}</div>'
+            f'<div class="countdown-unit">{esc(self.t(f"home.countdown.{unit}", lang, game))}</div>'
+            "</div>"
+            for unit in ("days", "hours", "minutes", "seconds")
+        )
+        countdown = (
+            '<div class="countdown card" data-countdown>'
+            f'<p class="countdown-label">{esc(self.t("home.countdown.label", lang, game))}</p>'
+            f'<p class="countdown-date">{esc(release_display)}</p>'
+            f'<div class="countdown-tiles">{tiles}</div>'
+            f'<p class="countdown-note">{esc(countdown_note)}</p>'
+            "</div>"
+        )
+
+        platform_badges = "".join(
+            f'<span class="badge">{esc(p["label"])}</span>' for p in meta.get("platforms", [])
+        )
+
+        price_value = self.t_opt("home.meta.price_value", lang, game) or ""
+        regions_value = self.t_opt("home.meta.regions_value", lang, game) or ""
+        meta_rows = [
+            ("home.meta.release", release_display),
+            ("home.meta.price", price_value),
+            ("home.meta.regions", regions_value),
+            ("home.meta.developer", f'{meta.get("developer", "")} / {meta.get("publisher", "")}'),
+        ]
+        meta_list = '<ul class="meta-list">' + "".join(
+            f'<li><span class="k">{esc(self.t(k, lang, game))}</span><span class="v">{esc(v)}</span></li>'
+            for k, v in meta_rows if v
+        ) + "</ul>"
+
+        prereg = meta.get("preregistration", {})
+        def milestone_label(target: int) -> str:
+            if lang == "ko":
+                return f"{fmt_int(target // 10000)}만"
+            if lang == "zh-Hant":
+                return f"{fmt_int(target // 10000)}萬"
+            return f"{target / 1_000_000:.0f}M"
+
+        milestones = "".join(
+            f'<li class="{"reached" if m.get("reached") else ""}">{milestone_label(m["target"])}</li>'
+            for m in prereg.get("milestones", [])
+        )
+        prereg_card = ""
+        if prereg:
+            prereg_card = (
+                '<div class="card card-pad" style="margin-top:1rem">'
+                '<div class="prereg-strip" style="margin-top:0;padding-top:0;border-top:0">'
+                f'<span class="prereg-num">{fmt_int(prereg.get("count", 0))}</span>'
+                f'<span class="prereg-label">{esc(self.t("home.prereg.label", lang, game))}</span>'
+                "</div>"
+                f'<p class="small muted" style="margin:.35rem 0 0">{esc(self.t("home.prereg.note", lang, game))}</p>'
+                f'<ul class="milestones" aria-label="{esc(self.t("home.prereg.milestones", lang, game))}">{milestones}</ul>'
+                f'<p class="small" style="color:var(--muted-2);margin:.4rem 0 0">{esc(self.t("home.prereg.rewards_unknown", lang, game))}</p>'
+                "</div>"
+            )
+
+        hero = f"""
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      {self.breadcrumb(lang, game, "home")}
+      <p class="eyebrow">{esc(kicker)}</p>
+      <h1><span class="h1-name">{esc(title_name)}</span><span class="h1-line">{esc(title_line)}</span></h1>
+      <p class="hero-sub">{esc(hero_sub)}</p>
+      <div class="hero-cta">
+        <a class="btn btn--primary" href="{self.url(lang, game, "calculator") if "calculator" in game.modules else self.url(lang, game, "characters")}">{esc(self.t("nav.calculator" if "calculator" in game.modules else "nav.characters", lang, game))}</a>
+        <a class="btn" href="{self.url(lang, game, "characters") if "characters" in game.modules else self.url(lang, game, "home")}">{esc(self.t("nav.characters", lang, game))}</a>
+        {'<a class="btn btn--ghost" href="' + self.url(lang, game, "map") + '">' + esc(self.t("nav.map", lang, game)) + "</a>" if "map" in game.modules else ""}
+      </div>
+      <div class="meta-row" style="margin-top:1.4rem">
+        {platform_badges}
+        <span class="badge live">F2P</span>
+      </div>
+    </div>
+    <div>
+      {countdown}
+      {meta_list}
+      {prereg_card}
+    </div>
+  </div>
+</section>
+"""
+
+        features = ""
+        feature_cards = [(key, glyph) for key, glyph in (("free", "✦"), ("nogacha", "◈"), ("switch", "⇄"), ("launch", "◎"))
+                         if game.S.has(f"feature.{key}.title") and game.S.has(f"feature.{key}.desc")]
+        if feature_cards:
+            cards = "".join(
+                f"""
+      <article class="card feature-card">
+        <h3><span class="feature-icon" aria-hidden="true">{glyph}</span>{esc(self.t(f"feature.{key}.title", lang, game))}</h3>
+        <p>{esc(self.t(f"feature.{key}.desc", lang, game))}</p>
+      </article>"""
+                for key, glyph in feature_cards
+            )
+            features = f"""
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{esc(self.t("home.features.title", lang, game))}</h2>
+      <p>{esc(self.t("home.features.sub", lang, game))}</p>
+    </div>
+    <div class="grid grid-4">{cards}
+    </div>
+  </div>
+</section>
+"""
+
+        tool_cards = "".join(
+            f"""
+      <a class="card tool-card" href="{self.url(lang, game, module)}">
+        <div class="tool-tag">{esc(self.t(NAV_KEY[module], lang, game))}</div>
+        <h3>{esc(self.t(f"{TOOL_KEY[module]}.title", lang, game))}</h3>
+        <p>{esc(self.t(f"{TOOL_KEY[module]}.desc", lang, game))}</p>
+        <span class="go">{esc(self.t("common.open", lang, game))} →</span>
+      </a>"""
+            for module in MODULES if module in game.modules
+        )
+
+        items = sorted(game.updates.get("items", []), key=lambda i: i.get("published_at", ""), reverse=True)[:6]
+        if items:
+            news_block = '<div class="news-list">' + "".join(self.news_item(item, lang, game) for item in items) + "</div>"
+        else:
+            news_block = f'<p class="muted">{esc(self.t("home.news.empty", lang, game))}</p>'
+
+        game_guides = self.guides_for(game.slug)[:3]
+        gsec = self.guides_section(
+            lang, game_guides, section_id="guides",
+            title_key="home.guides.title", sub_key="home.guides.sub",
+            more_href=self.static_url(lang, "guides"),
+        )
+
+        facts_rows = "".join(
+            f"""
+          <tr>
+            <td>{esc(tr(fact.get("label"), lang))}</td>
+            <td><a class="src-link" href="{esc(fact.get("source_url"))}" rel="noopener nofollow" target="_blank">{esc(fact.get("source_label", "source"))}</a></td>
+            <td class="nowrap mono">{esc(fact.get("verified_at", ""))}</td>
+          </tr>"""
+            for fact in meta.get("facts", [])
+        )
+
+        return hero + features + f"""
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{esc(self.t("home.tools.title", lang, game))}</h2>
+      <p>{esc(self.t("home.tools.sub", lang, game))}</p>
+    </div>
+    <div class="grid grid-3">{tool_cards}
+    </div>
+  </div>
+</section>
+{gsec}
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{esc(self.t("home.news.title", lang, game))}</h2>
+      <p>{esc(self.t("home.news.sub", lang, game))}</p>
+    </div>
+    {news_block}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{esc(self.t("home.facts.title", lang, game))}</h2>
+      <p>{esc(self.t("home.facts.sub", lang, game))}</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr>
+            <th>{esc(self.t("home.facts.col", lang, game))}</th>
+            <th>{esc(self.t("label.source", lang, game))}</th>
+            <th>{esc(self.t("label.verified_at", lang, game))}</th>
+          </tr>
+        </thead>
+        <tbody>{facts_rows}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+"""
+
+    def news_item(self, item: dict, lang: str, game: Game) -> str:
+        date = (item.get("published_at") or "")[:10]
+        title = tr(item.get("display_title") or item.get("title"), lang) or item.get("title", "")
+        summary = tr(item.get("summary"), lang)
+        kind = item.get("type") if item.get("type") in ("news", "notice", "patch") else "news"
+        type_label = self.t(f"home.news.type.{kind}", lang, game)
+        if item.get("source") == "editorial":
+            source_label = self.t("home.news.editorial", lang, game)
+        else:
+            source_label = item.get("source_label") or item.get("source", "")
+        original_lang = item.get("lang", "")
+        lang_note = ""
+        if original_lang and original_lang != "en" and original_lang != lang[:2]:
+            lang_note = f'<span class="small muted">{esc(self.t("home.news.original_lang", lang, game).replace("{lang}", original_lang))}</span>'
+        return f"""
+      <article class="card news-item">
+        <div class="news-date">{esc(date)}</div>
+        <div>
+          <h3 class="news-title"><a href="{esc(item.get('url'))}" rel="noopener nofollow" target="_blank">{esc(title)}</a></h3>
+          <p class="news-summary">{esc(summary)}</p>
+          <div class="news-meta">
+            <span class="badge">{esc(type_label)}</span>
+            <span class="small muted">{esc(source_label)}</span>
+            {lang_note}
+          </div>
+        </div>
+      </article>"""
+
+    # ---------------- 페이지: 출시 전 게임 ---------------- #
+    def upcoming_body(self, game: Game, lang: str) -> str:
+        meta = game.meta
+        name = game.title(lang)
+        window = meta.get("release_window") or {}
+        release = tpl(self.t("upcoming.release_tbd", lang, game), year=window.get("year_start", "")) if window else meta.get("release_note", "")
+        platform_badges = "".join(
+            f'<span class="badge">{esc(p["label"])}</span>' for p in meta.get("platforms", [])
+        )
+        official = (meta.get("official_links") or [{}])[0].get("url", "")
+
+        what = "".join(
+            f"""
+        <li class="know-item">
+          <span class="badge {'official' if item.get('status') == 'confirmed' else 'reported'}">
+            {esc(self.t('badge.confirmed' if item.get('status') == 'confirmed' else 'badge.reported', lang, game))}
+          </span>
+          <div>
+            <p class="know-label">{esc(tr(item.get('label'), lang))}</p>
+            {f'<a class="src-link" href="{esc(item.get("source_url"))}" rel="noopener nofollow" target="_blank">{esc(item.get("source_label", "source"))}</a>' if item.get('source_url') else ''}
+          </div>
+        </li>"""
+            for item in meta.get("what_we_know", [])
+        )
+
+        facts_rows = "".join(
+            f"""
+          <tr>
+            <td>{esc(tr(fact.get("label"), lang))}</td>
+            <td><a class="src-link" href="{esc(fact.get("source_url"))}" rel="noopener nofollow" target="_blank">{esc(fact.get("source_label", "source"))}</a></td>
+            <td class="nowrap mono">{esc(fact.get("verified_at", ""))}</td>
+          </tr>"""
+            for fact in meta.get("facts", [])
+        )
+
+        timeline = "".join(
+            f"""
+        <li class="timeline-item">
+          <span class="timeline-date mono">{esc(entry.get('date', ''))}</span>
+          <span class="timeline-label">{esc(tr(entry.get('label'), lang))}</span>
+          {f'<a class="src-link" href="{esc(entry.get("source_url"))}" rel="noopener nofollow" target="_blank">{esc(self.t("label.source", lang, game))}</a>' if entry.get('source_url') else ''}
+        </li>"""
+            for entry in meta.get("timeline", [])
+        )
+
+        planned = "".join(
+            f"""
+      <article class="card tool-card is-planned">
+        <div class="tool-tag">{esc(self.t("game.tools.planned", lang, game))} · {esc(self.t(NAV_KEY[module], lang, game))}</div>
+        <h3>{esc(self.t(f"{TOOL_KEY[module]}.title", lang, game))}</h3>
+        <p>{esc(self.t(f"{TOOL_KEY[module]}.desc", lang, game))}</p>
+      </article>"""
+            for module in MODULES
+        )
+
+        questions = "".join(
+            f'<li><span class="badge">{esc(self.t("status.unconfirmed", lang, game))}</span>{esc(tr(q.get("label"), lang))}</li>'
+            for q in meta.get("open_questions", [])
+        )
+
+        official_links = "".join(
+            f'<li><a class="src-link" href="{esc(link["url"])}" rel="noopener nofollow" target="_blank">'
+            f'{esc(link["label"])}</a><span class="small muted">{esc(link.get("verified_at", ""))}</span></li>'
+            for link in meta.get("official_links", [])
+        )
+
+        return f"""
+<section class="hero hero--upcoming">
+  <div class="wrap hero-grid">
+    <div>
+      {self.breadcrumb(lang, game, "home")}
+      <p class="eyebrow">{esc(self.t("upcoming.badge", lang, game))}</p>
+      <h1><span class="h1-name">{esc(name)}</span><span class="h1-line">{esc(tr(meta.get('tagline'), lang))}</span></h1>
+      <p class="hero-sub">{esc(tr(meta.get('status_label'), lang))} · {esc(meta.get('developer', ''))}</p>
+      <div class="meta-row">{platform_badges}</div>
+      <div class="notice" style="margin-top:1.4rem">
+        <div><strong>{esc(self.t("upcoming.notice.title", lang, game))}</strong> — {esc(self.t("upcoming.notice.body", lang, game))}</div>
+      </div>
+      <div class="hero-cta">
+        {f'<a class="btn btn--primary" href="{esc(official)}" rel="noopener nofollow" target="_blank">{esc(self.t("upcoming.cta", lang, game))} ↗</a>' if official else ''}
+        <a class="btn" href="{self.url(lang, None, "hub")}">{esc(self.t("upcoming.back", lang, game))}</a>
+      </div>
+    </div>
+    <div>
+      <div class="card card-pad">
+        <p class="countdown-label">{esc(self.t("game.release", lang, game))}</p>
+        <p class="upcoming-release">{esc(release)}</p>
+        <p class="small muted" style="margin:.4rem 0 1rem">{esc(tr(meta.get('release_note'), lang))}</p>
+        <ul class="meta-list">
+          <li><span class="k">{esc(self.t('game.developer', lang, game))}</span><span class="v">{esc(meta.get('developer', '—'))}</span></li>
+          <li><span class="k">{esc(self.t('game.publisher', lang, game))}</span><span class="v">{esc(meta.get('publisher', '—'))}</span></li>
+          <li><span class="k">{esc(self.t('game.genre', lang, game))}</span><span class="v">{esc(game.genres(lang) or '—')}</span></li>
+          <li><span class="k">{esc(self.t('game.platforms', lang, game))}</span><span class="v">{esc(', '.join(p['label'] for p in meta.get('platforms', [])) or '—')}</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{esc(self.t("upcoming.what.title", lang, game))}</h2>
+      <p>{esc(self.t("upcoming.what.sub", lang, game))}</p>
+    </div>
+    <ul class="know-list">{what}
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{esc(self.t("upcoming.timeline.title", lang, game))}</h2>
+      <p>{esc(self.t("upcoming.timeline.sub", lang, game))}</p>
+    </div>
+    <ol class="timeline">{timeline}
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{esc(self.t("upcoming.facts.title", lang, game))}</h2>
+      <p>{esc(self.t("upcoming.facts.sub", lang, game))}</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr>
+            <th>{esc(self.t("home.facts.col", lang, game))}</th>
+            <th>{esc(self.t("label.source", lang, game))}</th>
+            <th>{esc(self.t("label.verified_at", lang, game))}</th>
+          </tr>
+        </thead>
+        <tbody>{facts_rows}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{esc(self.t("upcoming.modules.title", lang, game))}</h2>
+      <p>{esc(self.t("upcoming.modules.sub", lang, game))}</p>
+    </div>
+    <div class="grid grid-3">{planned}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{esc(self.t("upcoming.questions.title", lang, game))}</h2>
+      <p>{esc(self.t("upcoming.questions.sub", lang, game))}</p>
+    </div>
+    <ul class="question-list">{questions}
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="card card-pad">
+      <h2 style="font-size:1.05rem">{esc(self.t("game.official_links", lang, game))}</h2>
+      <ul class="official-links">
+        {official_links}
+      </ul>
+    </div>
+  </div>
+</section>
+"""
+
+    # ---------------- 페이지: 캐릭터 ---------------- #
+    def characters_body(self, game: Game, lang: str) -> str:
+        chars = game.characters
+        legend = chars.get("status_legend", {})
+        people = chars.get("characters", [])
+        filters = [("all", self.t("characters.filter.all", lang, game), len(people))]
+        for status_key in ("official_playable", "reported", "npc"):
+            count = sum(1 for c in people if c.get("status") == status_key)
+            filters.append((status_key, self.t(f"characters.filter.{self._filter_key(status_key)}", lang, game), count))
+        chips = "".join(
+            f'<button class="chip" type="button" data-status-filter="{key}" aria-pressed="{"true" if key == "all" else "false"}">'
+            f"{esc(label)} {count}</button>"
+            for key, label, count in filters
+        )
+        cards = "".join(self.character_card(person, lang, game) for person in people)
+        total_note = f'{len(people)}'
+        return f"""
+<section class="section">
+  <div class="wrap">
+    {self.breadcrumb(lang, game, "characters")}
+    <div class="section-head">
+      <h1>{esc(self.t("characters.title", lang, game))} <span class="h1-count">{total_note}</span></h1>
+      <p>{esc(self.t("characters.sub", lang, game))}</p>
+    </div>
+    <div class="notice notice--info" style="margin-bottom:1.25rem">
+      <div><strong>{esc(self.t("characters.note_title", lang, game))}</strong> — {esc(self.t("characters.note", lang, game))}</div>
+    </div>
+    <div class="filters">
+      {chips}
+      <input class="search-input" type="search" data-char-search placeholder="{esc(self.t("characters.search", lang, game))}" aria-label="{esc(self.t("characters.search", lang, game))}">
+      <span class="filter-count" data-char-count data-template="{esc(self.t("characters.count", lang, game))}"></span>
+    </div>
+    <div class="char-grid">{cards}
+    </div>
+    <p class="char-empty" data-char-empty hidden>{esc(self.t("characters.empty", lang, game))}</p>
+    <p class="small muted" style="margin-top:1.25rem">{esc(self.t("characters.stats_note", lang, game))}</p>
+  </div>
+</section>
+"""
+
+    @staticmethod
+    def _filter_key(status: str) -> str:
+        return {"official_playable": "official", "reported": "reported", "npc": "npc"}.get(status, status)
+
+    def character_card(self, person: dict, lang: str, game: Game) -> str:
+        status = person.get("status", "reported")
+        badge_class = {"official_playable": "official", "reported": "reported", "npc": "npc"}.get(status, "")
+        badge_label = self.t(f"characters.filter.{self._filter_key(status)}", lang, game)
+        name = tr(person.get("name"), lang)
+        name_en = tr(person.get("name"), "en")
+        sub = "" if (lang == "en" or name == name_en) else f"<small>{esc(name_en)}</small>"
+        weapon = tr(person.get("weapon"), lang) or self.t("characters.weapon_unknown", lang, game)
+        playable = person.get("playable")
+        play_badge = ""
+        if playable is True:
+            play_badge = f'<span class="badge official">{esc(self.t("characters.playable_yes", lang, game))}</span>'
+        elif playable is None:
+            play_badge = f'<span class="badge reported">{esc(self.t("characters.playable_unknown", lang, game))}</span>'
+        note = tr(person.get("name_note"), lang)
+        search_blob = " ".join(
+            filter(None, [tr(person.get("name"), "en"), name, tr(person.get("role"), lang),
+                          person.get("affiliation", ""), weapon, tr(person.get("weapon"), "en")])
+        ).lower()
+        return f"""
+      <article class="card char-card" id="char-{esc(person['id'])}" data-char-card data-status="{esc(status)}" data-search="{esc(search_blob)}">
+        <div class="char-top">
+          <h3 class="char-name">{esc(name)}{sub}</h3>
+          <span class="badge {badge_class}">{esc(badge_label)}</span>
+        </div>
+        <p class="char-role">{esc(tr(person.get("role"), lang))}</p>
+        <div class="char-row"><span class="k">{esc(self.t("characters.col.affiliation", lang, game))}</span><span>{esc(person.get("affiliation", "—"))}</span></div>
+        <div class="char-row"><span class="k">{esc(self.t("characters.col.weapon", lang, game))}</span><span>{esc(weapon)}</span></div>
+        {f'<p class="char-note">{esc(note)}</p>' if note else ""}
+        <div class="char-foot">
+          {play_badge}
+          <span>{esc(person.get("verified_at", ""))}</span>
+          <a class="src-link" href="{esc(person.get("source_url") or (game.meta.get("official_links") or [{}])[0].get("url", "#"))}" rel="noopener nofollow" target="_blank">{esc(self.t("common.view_source", lang, game))}</a>
+        </div>
+      </article>"""
+
+    # ---------------- 페이지: 계산기 ---------------- #
+    def calculator_body(self, game: Game, lang: str) -> str:
+        w = game.weapons
+        weapons = w.get("weapons", [])
+        targets = w.get("targets", [])
+        k_default = w.get("formula", {}).get("defense_constant_default", 1000)
+        first_w = weapons[0] if weapons else {"id": "", "base_damage": 0, "rpm": 0, "crit_rate": 0, "crit_multiplier": 1, "pellet_count": 1}
+        first_t = targets[0] if targets else {"hp": 1, "defense": 0, "resistance": 0}
+
+        preset_options = "".join(
+            f'<option value="{esc(x["id"])}">{esc(tr(x.get("name"), lang))}</option>' for x in weapons
+        )
+        target_options = "".join(
+            f'<option value="{esc(t["id"])}">{esc(tr(t.get("name"), lang))}</option>' for t in targets
+        )
+
+        def field(label_key, input_id, value, step="1", minimum="0", extra=""):
+            return (
+                '<div class="field">'
+                f'<label for="{input_id}">{esc(self.t(label_key, lang, game))}</label>'
+                f'<input id="{input_id}" type="number" inputmode="decimal" value="{value}" step="{step}" min="{minimum}"{extra}>'
+                "</div>"
+            )
+
+        unit = self.t("calc.sec", lang, game)
+        shared = {
+            "defense": first_t.get("defense", 0),
+            "k": k_default,
+            "resistance": first_t.get("resistance", 0),
+            "hp": first_t.get("hp", 1),
+        }
+
+        def stats_for(weapon: dict) -> dict:
+            return compute_stats(
+                base=weapon.get("base_damage", 0), pellets=weapon.get("pellet_count", 1),
+                rpm=weapon.get("rpm", 0), crit_rate=weapon.get("crit_rate", 0),
+                crit_mult=weapon.get("crit_multiplier", 1), **shared,
+            )
+
+        active = stats_for(first_w)
+        output_values = {
+            "out-effective": fmt_num(active["eff_dps"]),
+            "out-ttk": fmt_num(active["ttk"]) + (f" {unit}" if active["ttk"] is not None else ""),
+            "out-expected": fmt_num(active["expected_dps"]),
+            "out-noncrit": fmt_num(active["non_crit_dps"]),
+            "out-shots": fmt_num(active["shots"], 0),
+            "out-mitigation": f'{active["mitigation"] * 100:.1f}%',
+        }
+        outputs = [
+            ("out-effective", "calc.out.dps_effective", True),
+            ("out-ttk", "calc.out.ttk", True),
+            ("out-expected", "calc.out.dps_expected", False),
+            ("out-noncrit", "calc.out.dps_raw", False),
+            ("out-shots", "calc.out.stk", False),
+            ("out-mitigation", "calc.out.mitigation", False),
+        ]
+        output_html = "".join(
+            f'<div class="output{" primary" if primary else ""}"><div class="k">{esc(self.t(key_out, lang, game))}</div>'
+            f'<div class="v"><span id="{oid}">{esc(output_values[oid])}</span></div></div>'
+            for oid, key_out, primary in outputs
+        )
+
+        preset_stats = [(weapon, stats_for(weapon)) for weapon in weapons]
+        max_ttk = max([s["ttk"] for _, s in preset_stats if s["ttk"] is not None] or [0])
+        preset_rows, chart_rows = [], []
+        for weapon, stat in preset_stats:
+            is_active = weapon.get("id") == first_w.get("id")
+            preset_rows.append(
+                f"\n          <tr{' class=\"is-active\"' if is_active else ''}>"
+                f"<td>{esc(tr(weapon.get('name'), lang))}</td>"
+                f'<td class="num">{fmt_int(weapon.get("base_damage", 0) * weapon.get("pellet_count", 1))}</td>'
+                f'<td class="num">{fmt_int(weapon.get("rpm", 0))}</td>'
+                f'<td class="num">{round(weapon.get("crit_rate", 0) * 100)}% / {weapon.get("crit_multiplier", 1):.1f}x</td>'
+                f'<td class="num">{fmt_num(stat["eff_dps"])}</td>'
+                f'<td class="num">{fmt_num(stat["ttk"]) + (" " + unit if stat["ttk"] is not None else "")}</td>'
+                "</tr>"
+            )
+            width = max(2.0, (stat["ttk"] / max_ttk) * 100) if (stat["ttk"] is not None and max_ttk) else 0
+            chart_rows.append(
+                f"\n          <div class=\"chart-row{' is-active' if is_active else ''}\">"
+                f'<span class="chart-label">{esc(tr(weapon.get("name"), lang))}</span>'
+                f'<span class="chart-track"><span class="chart-bar" style="width:{width:.1f}%"></span></span>'
+                f'<span class="chart-value">{esc(fmt_num(stat["ttk"]) + (" " + unit if stat["ttk"] is not None else ""))}</span>'
+                "</div>"
+            )
+
+        sample_label = (tr(w.get("sample_label"), lang) if isinstance(w.get("sample_label"), dict)
+                        else self.t("badge.sample_long", lang, game))
+        sample_notice = self.t_opt("calc.sample_notice", lang, game) or ""
+
+        calc_payload = {
+            "defenseConstant": k_default,
+            "unit": unit,
+            "activeId": first_w.get("id", ""),
+            "weapons": [
+                {
+                    "id": x["id"],
+                    "name": tr(x.get("name"), lang),
+                    "base": x.get("base_damage", 0),
+                    "pellets": x.get("pellet_count", 1),
+                    "rpm": x.get("rpm", 0),
+                    "critRate": x.get("crit_rate", 0),
+                    "critMult": x.get("crit_multiplier", 1),
+                }
+                for x in weapons
+            ],
+            "targets": [
+                {"id": t["id"], "name": tr(t.get("name"), lang), "hp": t.get("hp", 1),
+                 "defense": t.get("defense", 0), "resistance": t.get("resistance", 0)}
+                for t in targets
+            ],
+        }
+
+        return f"""
+<section class="section">
+  <div class="wrap">
+    {self.breadcrumb(lang, game, "calculator")}
+    <div class="section-head">
+      <h1>{esc(self.t("calc.title", lang, game))} <span class="h1-count">{esc(game.title(lang))}</span></h1>
+      <p>{esc(self.t("calc.sub", lang, game))}</p>
+    </div>
+    <div class="notice" style="margin-bottom:1.25rem">
+      <div><strong>{esc(sample_label)}</strong><br>{esc(sample_notice)}</div>
+    </div>
+
+    <div class="calc-layout">
+      <form class="card card-pad" id="calc-form" onsubmit="return false">
+        <div class="field">
+          <label for="in-preset">{esc(self.t("calc.in.preset", lang, game))}</label>
+          <select id="in-preset">{preset_options}</select>
+        </div>
+        <div class="field-pair">
+          {field("calc.in.base_damage", "in-base", first_w.get("base_damage", 0), step="0.1")}
+          {field("calc.in.pellets", "in-pellets", first_w.get("pellet_count", 1))}
+        </div>
+        <div class="field-pair">
+          {field("calc.in.rpm", "in-rpm", first_w.get("rpm", 0), step="1")}
+          {field("calc.in.crit_rate", "in-crit-rate", round(first_w.get("crit_rate", 0) * 100, 1), step="0.1", minimum="0")}
+        </div>
+        <div class="field-pair">
+          {field("calc.in.crit_mult", "in-crit-mult", first_w.get("crit_multiplier", 1), step="0.05", minimum="1")}
+          {field("calc.in.defense_k", "in-k", k_default, step="10", minimum="1")}
+        </div>
+        <hr style="border:0;border-top:1px solid var(--border);margin:1rem 0">
+        <div class="field">
+          <label for="in-target">{esc(self.t("calc.in.target", lang, game))}</label>
+          <select id="in-target">{target_options}</select>
+        </div>
+        <div class="field-pair">
+          {field("calc.in.defense", "in-defense", first_t.get("defense", 0), step="10")}
+          {field("calc.in.resistance", "in-resistance", round(first_t.get("resistance", 0) * 100, 1), step="0.5")}
+        </div>
+        {field("calc.in.target_hp", "in-hp", first_t.get("hp", 1), step="100", minimum="1")}
+        <div class="meta-row" style="margin-top:.4rem">
+          <button class="btn" type="button" id="btn-reset">{esc(self.t("calc.reset", lang, game))}</button>
+        </div>
+      </form>
+
+      <div>
+        <div class="output-grid">{output_html}</div>
+        <p class="small muted" style="margin:.7rem 0 0">{esc(self.t("calc.hint", lang, game))}</p>
+
+        <div class="card card-pad" style="margin-top:1.25rem">
+          <h2 style="font-size:1.05rem">{esc(self.t("calc.chart.title", lang, game))}</h2>
+          <p class="small muted" style="margin-top:-.3rem">{esc(self.t("calc.chart.note", lang, game))}</p>
+          <div class="chart" id="chart">{''.join(chart_rows)}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:2.5rem">
+      <h2>{esc(self.t("calc.compare.title", lang, game))}</h2>
+      <p>{esc(self.t("calc.compare.sub", lang, game))}</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr>
+            <th>{esc(self.t("calc.compare.col.weapon", lang, game))}</th>
+            <th class="num">{esc(self.t("calc.compare.col.base", lang, game))}</th>
+            <th class="num">{esc(self.t("calc.compare.col.rpm", lang, game))}</th>
+            <th class="num">{esc(self.t("calc.compare.col.crit", lang, game))}</th>
+            <th class="num">{esc(self.t("calc.compare.col.dps", lang, game))}</th>
+            <th class="num">{esc(self.t("calc.compare.col.ttk", lang, game))}</th>
+          </tr>
+        </thead>
+        <tbody id="compare-body">{''.join(preset_rows)}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card card-pad" style="margin-top:1.5rem">
+      <h2 style="font-size:1.05rem">{esc(self.t("calc.formula.title", lang, game))}</h2>
+      <div class="formula">{self.t("calc.formula.html", lang, game) if game.S.has("calc.formula.html") else self.P.raw_value("calc.formula.html", lang)}</div>
+    </div>
+  </div>
+</section>
+<script>window.__CALC__ = {json.dumps(calc_payload, ensure_ascii=False)};</script>
+"""
+
+    # ---------------- 페이지: 지도 ---------------- #
+    def map_body(self, game: Game, lang: str) -> str:
+        loc = game.locations
+        districts = []
+        for city in loc.get("cities", []):
+            for district in city.get("districts", []):
+                districts.append((district["id"], f'{tr(city.get("name"), lang)} · {tr(district.get("name"), lang)}'))
+        district_options = f'<option value="all">{esc(self.t("map.district.all", lang, game))}</option>' + "".join(
+            f'<option value="{esc(did)}">{esc(label)}</option>' for did, label in districts
+        )
+        district_map = {did: label for did, label in districts}
+
+        layers = loc.get("layers", [])
+        layer_buttons = (
+            f'<button class="chip" type="button" data-layer-filter="all" aria-pressed="true">'
+            f'{esc(self.t("map.layer.all", lang, game))}</button>'
+        ) + "".join(
+            f'<button class="chip" type="button" data-layer-filter="{esc(layer["id"])}" aria-pressed="false">'
+            f'{esc(tr(layer.get("label"), lang))}</button>'
+            for layer in layers
+        )
+        layer_map = {layer["id"]: tr(layer.get("label"), lang) for layer in layers}
+
+        types = loc.get("marker_types", [])
+        legend = "".join(
+            f'<li><span class="legend-dot" style="background:{esc(t.get("color", "#888"))}"></span>{esc(tr(t.get("label"), lang))}</li>'
+            for t in types
+        )
+        type_map = {t["id"]: t for t in types}
+
+        markers = loc.get("markers", [])
+        pins = "".join(
+            f'<button class="map-pin" type="button" data-marker-id="{esc(m["id"])}" '
+            f'data-district="{esc(m["district"])}" data-layer="{esc(m["layer"])}" '
+            f'style="left:{m["x"]}%;top:{m["y"]}%;background:{esc(type_map.get(m["type"], {}).get("color", "#888"))}" '
+            f'aria-label="{esc(tr(m.get("name"), lang))}" title="{esc(tr(m.get("name"), lang))}"></button>'
+            for m in markers
+        )
+
+        marker_items = "".join(
+            f"""
+        <li class="marker-item" data-marker-item="{esc(m["id"])}" data-district="{esc(m["district"])}" data-layer="{esc(m["layer"])}">
+          <span class="dot" style="background:{esc(type_map.get(m["type"], {}).get("color", "#888"))}"></span>
+          <span class="name">{esc(tr(m.get("name"), lang))}</span>
+          <span class="where">{esc(district_map.get(m["district"], ""))} · {esc(layer_map.get(m["layer"], ""))}</span>
+          <input type="checkbox" aria-label="{esc(self.t("map.progress.label", lang, game))}">
+        </li>"""
+            for m in markers
+        )
+
+        blob_layout = {
+            "downtown": (6, 10, 28, 34), "residential": (38, 8, 26, 30),
+            "financial": (10, 52, 32, 34), "nightlife": (46, 44, 20, 42),
+            "longqi-village": (70, 12, 26, 32), "temple-district": (72, 52, 24, 32),
+        }
+        blobs = ""
+        for city in loc.get("cities", []):
+            for district in city.get("districts", []):
+                box = blob_layout.get(district["id"])
+                if not box:
+                    continue
+                x, y, width, height = box
+                blobs += (
+                    f'<div class="map-blob" style="left:{x}%;top:{y}%;width:{width}%;height:{height}%">'
+                    f'<span>{esc(tr(district.get("name"), lang))}</span></div>'
+                )
+
+        sample_label = (tr(loc.get("sample_label"), lang) if isinstance(loc.get("sample_label"), dict)
+                        else self.t("badge.sample_long", lang, game))
+        placeholder_note = self.t_opt("map.placeholder_notice", lang, game) or self.t("map.sub", lang, game)
+        roadmap_html = self.t("map.roadmap.html", lang, game) if game.S.has("map.roadmap.html") else self.P.raw_value("map.roadmap.html", lang)
+
+        return f"""
+<section class="section">
+  <div class="wrap">
+    {self.breadcrumb(lang, game, "map")}
+    <div class="section-head">
+      <h1>{esc(self.t("map.title", lang, game))}</h1>
+      <p>{esc(self.t("map.sub", lang, game))}</p>
+    </div>
+    <div class="notice" style="margin-bottom:1.25rem">
+      <div><strong>{esc(sample_label)}</strong> — {esc(placeholder_note)}</div>
+    </div>
+
+    <div class="map-layout">
+      <div class="card" style="padding:.6rem">
+        <div class="map-stage" role="group" aria-label="{esc(self.t("map.title", lang, game))}">
+          {blobs}
+          {pins}
+        </div>
+        <p class="small muted" style="margin:.7rem .4rem .2rem">{esc(self.t("map.markers.placeholder", lang, game))} · {esc(sample_label)}</p>
+      </div>
+
+      <aside>
+        <div class="card card-pad">
+          <div class="field">
+            <label for="in-district">{esc(self.t("map.district.title", lang, game))}</label>
+            <select id="in-district" data-filter-district>{district_options}</select>
+          </div>
+          <div class="field" style="margin-bottom:.4rem">
+            <span class="k small muted">{esc(self.t("map.layer.title", lang, game))}</span>
+            <div class="layer-tabs" style="margin-top:.35rem">{layer_buttons}</div>
+          </div>
+        </div>
+
+        <div class="card card-pad" style="margin-top:1rem">
+          <h2 style="font-size:.95rem">{esc(self.t("map.legend.title", lang, game))}</h2>
+          <ul class="map-legend">{legend}</ul>
+        </div>
+
+        <div class="card card-pad" style="margin-top:1rem">
+          <h2 style="font-size:.95rem">{esc(self.t("map.markers.title", lang, game))}</h2>
+          <div class="progress-bar"><span data-progress-bar style="width:0%"></span></div>
+          <p class="small muted" data-progress-text data-template="{esc(self.t("map.progress.count", lang, game))}">{esc(self.t("map.progress.count", lang, game).replace("{done}", "0").replace("{total}", str(len(markers))))}</p>
+          <ul class="marker-list" style="list-style:none;padding:0;margin:.4rem 0 0">{marker_items}
+          </ul>
+          <p class="small muted" data-map-empty hidden style="margin:.6rem 0 0">{esc(self.t("map.markers.empty", lang, game))}</p>
+          <p class="small" style="color:var(--muted-2);margin:.5rem 0 .6rem">{esc(self.t("map.progress.saved", lang, game))}</p>
+          <button class="btn" type="button" data-progress-reset>{esc(self.t("map.progress.reset", lang, game))}</button>
+        </div>
+      </aside>
+    </div>
+
+    <div class="card card-pad" style="margin-top:1.5rem">
+      <h2 style="font-size:1.05rem">{esc(self.t("map.roadmap.title", lang, game))}</h2>
+      <div class="formula">{roadmap_html}</div>
+    </div>
+  </div>
+</section>
+<script>window.__MAP__ = {json.dumps({"storageKey": f"gmeta:{game.slug}:visited:v1"}, ensure_ascii=False)};</script>
+"""
+
+    # ---------------- 가이드·정책 페이지 ---------------- #
+    def guides_for(self, game_slug: str | None) -> list[Guide]:
+        if game_slug is None:
+            return list(self.guides)
+        return [guide for guide in self.guides if guide.game == game_slug]
+
+    def guide_tag_label(self, tag: str, lang: str) -> str:
+        key = f"guide.tag.{tag}"
+        if self.P.has(key):
+            return self.P.get(key, lang)
+        return tag.replace("-", " ")
+
+    def guide_card(self, guide: Guide, lang: str) -> str:
+        game_name = ""
+        if guide.game and guide.game in self.by_slug:
+            game_name = self.by_slug[guide.game].title(lang)
+        badge = (f'<span class="guide-game">{esc(game_name)}</span>' if game_name
+                 else f'<span class="guide-game is-platform">{esc(self.site_name)}</span>')
+        return f"""
+      <a class="card guide-card" href="{self.guide_url(lang, guide)}">
+        <div class="guide-card-top">
+          {badge}
+          <span class="guide-min">{esc(tpl(self.P.get('guides.min', lang), n=guide.minutes(lang)))}</span>
+        </div>
+        <h3 class="guide-card-title">{esc(guide.title(lang))}</h3>
+        <p class="guide-card-summary">{esc(guide.summary(lang))}</p>
+        <div class="guide-card-foot">
+          <span class="mono">{esc(guide.published_at)}</span>
+          <span class="go">{esc(self.P.get('guides.read', lang))} →</span>
+        </div>
+      </a>"""
+
+    def guides_section(self, lang: str, guides: list[Guide], *, section_id: str,
+                       title_key: str, sub_key: str, more_href: str | None = None) -> str:
+        if not guides:
+            return ""
+        cards = "".join(self.guide_card(guide, lang) for guide in guides)
+        more = (f'\n      <p class="section-more"><a class="btn" href="{more_href}">'
+                f'{esc(self.P.get("guides.more", lang))}</a></p>') if more_href else ""
+        return f"""
+<section class="section" id="{esc(section_id)}">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{esc(self.P.get(title_key, lang))}</h2>
+      <p>{esc(self.P.get(sub_key, lang))}</p>
+    </div>
+    <div class="guide-grid">{cards}
+    </div>{more}
+  </div>
+</section>"""
+
+    def guide_index_body(self, lang: str) -> str:
+        cards = "".join(self.guide_card(guide, lang) for guide in self.guides)
+        empty = "" if self.guides else f'<p class="muted">{esc(self.P.get("guides.empty", lang))}</p>'
+        by_game = "".join(
+            f'<li><a href="{self.url(lang, game, "home")}">{esc(game.title(lang))}</a>'
+            f'<span>{len(self.guides_for(game.slug))}</span></li>'
+            for game in self.games
+        )
+        return f"""
+<section class="hero hero--hub">
+  <div class="wrap">
+    <p class="eyebrow">{esc(self.P.get('guides.kicker', lang))}</p>
+    <h1><span class="h1-name">{esc(self.P.get('guides.title', lang))}</span><span class="h1-line">{esc(self.P.get('guides.sub', lang))}</span></h1>
+    <ul class="guide-stats">{by_game}</ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="guide-grid">{cards}
+    </div>
+    {empty}
+    <p class="small muted" style="margin-top:1.5rem">{esc(self.P.get('guides.note', lang))}</p>
+  </div>
+</section>
+"""
+
+    def guide_body(self, guide: Guide, lang: str) -> str:
+        game = self.by_slug.get(guide.game) if guide.game else None
+        hub = self.static_url(lang, "guides")
+        crumbs = [f'<a href="{self.url(lang, None, "hub")}">{esc(self.P.get("game.breadcrumb.hub", lang))}</a>',
+                  f'<a href="{hub}">{esc(self.P.get("guides.title", lang))}</a>',
+                  f'<span aria-current="page">{esc(guide.title(lang))}</span>']
+        crumb_html = f'<nav class="breadcrumb" aria-label="Breadcrumb">{"<span>/</span>".join(crumbs)}</nav>'
+
+        eyebrow = self.P.get("guides.badge", lang)
+        if game is not None:
+            eyebrow = f'{eyebrow} · {game.title(lang)}'
+        game_link = (f'<a href="{self.url(lang, game, "home")}">{esc(game.title(lang))}</a>' if game else "")
+
+        toc = "".join(
+            f'<li><a href="#{esc(section["id"])}">{esc(multi(section.get("title"), lang, guide._label))}</a></li>'
+            for section in guide.sections
+        )
+        body_sections = "".join(
+            f'<section class="guide-section" id="{esc(section["id"])}">\n  <h2>{esc(multi(section.get("title"), lang, guide._label))}</h2>\n'
+            f'  {render_blocks(section.get("blocks", []), lang, f"{guide._label} {section["id"]}")}\n</section>'
+            for section in guide.sections
+        )
+
+        faq = ""
+        if guide.faq:
+            rows = "".join(
+                f'<div class="faq-item">\n      <h3>{esc(multi(item.get("q"), lang, guide._label))}</h3>\n'
+                f'      <p>{esc(multi(item.get("a"), lang, guide._label))}</p>\n    </div>'
+                for item in guide.faq
+            )
+            faq = (f'<section class="guide-section guide-faq" id="faq">\n'
+                   f'  <h2>{esc(self.P.get("guides.faq", lang))}</h2>\n    {rows}\n</section>')
+
+        sources = "".join(
+            f'<li><a class="src-link" href="{esc(source["url"])}" rel="noopener nofollow" target="_blank">'
+            f'{esc(source.get("label", source["url"]))}</a>'
+            f'<span class="small muted mono">{esc(source.get("verified_at", ""))}</span></li>'
+            for source in guide.sources
+        )
+        source_block = ""
+        if sources:
+            source_block = (f'<section class="card card-pad guide-sources">\n'
+                            f'  <h2>{esc(self.P.get("guides.sources", lang))}</h2>\n'
+                            f'  <ul class="source-list">{sources}</ul>\n</section>')
+
+        related = [g for g in self.guides_for(guide.game) if g.slug != guide.slug][:3]
+        related_block = ""
+        if related:
+            cards = "".join(self.guide_card(other, lang) for other in related)
+            related_block = (f'\n<section class="section">\n  <div class="wrap">\n'
+                             f'    <div class="section-head"><h2>{esc(self.P.get("guides.related", lang))}</h2></div>\n'
+                             f'    <div class="guide-grid">{cards}\n    </div>\n  </div>\n</section>')
+
+        meta_bits = [
+            f'<span>{esc(self.P.get("guides.published", lang))} <span class="mono">{esc(guide.published_at)}</span></span>',
+            f'<span>{esc(self.P.get("guides.updated", lang))} <span class="mono">{esc(guide.updated_at)}</span></span>',
+            f'<span>{esc(tpl(self.P.get("guides.min", lang), n=guide.minutes(lang)))}</span>',
+        ]
+        if game_link:
+            meta_bits.append(game_link)
+        tags = "".join(
+            f'<span class="badge">{esc(self.guide_tag_label(tag, lang))}</span>' for tag in guide.tags
+        )
+
+        return f"""
+<section class="section guide-page">
+  <div class="wrap">
+    {crumb_html}
+    <article class="guide">
+      <header class="guide-head">
+        <p class="eyebrow">{esc(eyebrow)}</p>
+        <h1>{esc(guide.title(lang))}</h1>
+        <p class="hero-sub">{esc(guide.summary(lang))}</p>
+        <div class="guide-meta">{''.join(meta_bits)}</div>
+        <div class="meta-row" style="margin-top:.6rem">{tags}</div>
+      </header>
+      <div class="guide-layout">
+        <aside class="card card-pad guide-toc">
+          <p class="guide-toc-title">{esc(self.P.get("guides.toc", lang))}</p>
+          <ol>{toc}</ol>
+          <p class="small muted" style="margin:.9rem 0 0">{esc(self.P.get("footer.data_policy", lang))}</p>
+        </aside>
+        <div class="guide-body prose">
+          {body_sections}
+          {faq}
+        </div>
+      </div>
+      {source_block}
+    </article>
+  </div>
+</section>{related_block}
+"""
+
+    def static_body(self, page_id: str, lang: str) -> str:
+        pages = self.pages_data.get("pages") or {}
+        entry = pages[page_id]
+        label = f"data/pages.json pages.{page_id}"
+        sections = "".join(
+            f'<section class="guide-section" id="{esc(section["id"])}">\n'
+            f'  <h2>{esc(multi(section.get("title"), lang, label))}</h2>\n'
+            f'  {render_blocks(section.get("blocks", []), lang, f"{label} {section["id"]}")}\n</section>'
+            for section in entry.get("sections", [])
+        )
+        updated = str(entry.get("updated_at") or self.build_date)
+        crumbs = [f'<a href="{self.url(lang, None, "hub")}">{esc(self.P.get("game.breadcrumb.hub", lang))}</a>',
+                  f'<span aria-current="page">{esc(multi(entry.get("title"), lang, label))}</span>']
+        crumb_html = f'<nav class="breadcrumb" aria-label="Breadcrumb">{"<span>/</span>".join(crumbs)}</nav>'
+        contact = ""
+        if page_id == "contact" and self.contact_email:
+            contact = (f'<div class="card card-pad contact-card">\n'
+                       f'  <p class="guide-toc-title">{esc(self.P.get("contact.email_label", lang))}</p>\n'
+                       f'  <p><a class="btn btn--primary" href="mailto:{esc(self.contact_email)}">'
+                       f'{esc(self.contact_email)}</a></p>\n'
+                       f'  <p class="small muted" style="margin:.6rem 0 0">{esc(self.P.get("contact.email_note", lang))}</p>\n'
+                       f'</div>')
+        body = f"""
+<section class="section guide-page">
+  <div class="wrap">
+    {crumb_html}
+    <article class="guide prose" style="max-width:none">
+      <header class="guide-head">
+        <p class="eyebrow">{esc(self.site_name)}</p>
+        <h1>{esc(multi(entry.get("title"), lang, label))}</h1>
+        <p class="hero-sub">{esc(multi(entry.get("summary"), lang, label))}</p>
+        <div class="guide-meta">
+          <span>{esc(self.P.get("guides.updated", lang))} <span class="mono">{esc(updated)}</span></span>
+        </div>
+      </header>
+      {sections}
+      {contact}
+    </article>
+  </div>
+</section>
+"""
+        return body.replace("{email}", self.contact_email)
+
+    def guide_jsonld(self, guide: Guide, lang: str) -> dict:
+        game = self.by_slug.get(guide.game) if guide.game else None
+        url = f"{self.origin}{self.guide_url(lang, guide)}"
+        items = [
+            {"@type": "ListItem", "position": 1, "name": self.P.get("game.breadcrumb.hub", lang),
+             "item": f"{self.origin}{self.url(lang, None, 'hub')}"},
+            {"@type": "ListItem", "position": 2, "name": self.P.get("guides.title", lang),
+             "item": f"{self.origin}{self.static_url(lang, 'guides')}"},
+            {"@type": "ListItem", "position": 3, "name": guide.title(lang), "item": url},
+        ]
+        article = {
+            "@type": "Article",
+            "headline": guide.title(lang)[:110],
+            "description": guide.summary(lang),
+            "url": url,
+            "mainEntityOfPage": {"@type": "WebPage", "@id": url},
+            "inLanguage": HTML_LANGS.get(lang, lang),
+            "datePublished": guide.published_at,
+            "dateModified": guide.updated_at,
+            "author": {"@type": "Organization", "name": self.site_name,
+                       "url": f"{self.origin}{self.url(lang, None, 'hub')}"},
+            "publisher": {"@type": "Organization", "name": self.site_name},
+            "isAccessibleForFree": True,
+        }
+        if game is not None:
+            article["about"] = {"@type": "VideoGame", "name": game.title(lang),
+                               "url": f"{self.origin}{self.url(lang, game, 'home')}"}
+        return {"@context": "https://schema.org",
+                "@graph": [article, {"@type": "BreadcrumbList", "itemListElement": items}]}
+
+    def guide_index_jsonld(self, lang: str) -> dict:
+        return {
+            "@context": "https://schema.org",
+            "@graph": [
+                {"@type": "CollectionPage",
+                 "name": self.P.get("guides.title", lang),
+                 "description": self.P.get("meta.guides.desc", lang),
+                 "url": f"{self.origin}{self.static_url(lang, 'guides')}",
+                 "inLanguage": HTML_LANGS.get(lang, lang)},
+                {"@type": "ItemList",
+                 "numberOfItems": len(self.guides),
+                 "itemListElement": [
+                     {"@type": "ListItem", "position": index, "name": guide.title(lang),
+                      "url": f"{self.origin}{self.guide_url(lang, guide)}"}
+                     for index, guide in enumerate(self.guides, start=1)
+                 ]},
+            ],
+        }
+
+    def static_jsonld(self, page_id: str, lang: str) -> dict:
+        pages = self.pages_data.get("pages") or {}
+        entry = pages[page_id]
+        label = f"data/pages.json pages.{page_id}"
+        url = f"{self.origin}{self.static_url(lang, page_id)}"
+        return {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": multi(entry.get("title"), lang, label),
+            "description": multi(entry.get("description"), lang, label),
+            "url": url,
+            "inLanguage": HTML_LANGS.get(lang, lang),
+            "isPartOf": {"@type": "WebSite", "name": self.site_name,
+                         "url": f"{self.origin}{self.url(lang, None, 'hub')}"},
+        }
+
+    # ---------------- JSON-LD ---------------- #
+    def hub_jsonld(self, lang: str) -> dict:
+        return {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "WebSite",
+                    "name": self.site_name,
+                    "url": self.abs_url(lang, None, "hub"),
+                    "inLanguage": HTML_LANGS.get(lang, lang),
+                    "description": self.P.get("meta.hub.desc", lang),
+                    "potentialAction": {
+                        "@type": "SearchAction",
+                        "target": self.abs_url(lang, None, "hub") + "?q={search_term_string}",
+                        "query-input": "required name=search_term_string",
+                    },
+                },
+                {
+                    "@type": "ItemList",
+                    "name": self.P.get("hub.games.title", lang),
+                    "numberOfItems": len(self.games),
+                    "itemListElement": [
+                        {
+                            "@type": "ListItem",
+                            "position": index,
+                            "name": game.title(lang),
+                            "url": self.abs_url(lang, game, "home"),
+                        }
+                        for index, game in enumerate(self.games, start=1)
+                    ],
+                },
+            ],
+        }
+
+    def game_jsonld(self, game: Game, lang: str, page: str) -> dict:
+        meta = game.meta
+        release = meta.get("release_date")
+        video_game = {
+            "@type": "VideoGame",
+            "name": game.title(lang),
+            "alternateName": [game.title_en()] if game.title_en() != game.title(lang) else [],
+            "url": self.abs_url(lang, game, page),
+            "description": self.page_description(game, page, lang),
+            "applicationCategory": "Game",
+            "inLanguage": self.languages,
+            "publisher": {"@type": "Organization", "name": meta.get("publisher", "")},
+            "author": {"@type": "Organization", "name": meta.get("developer", "")},
+            "gamePlatform": [p.get("label", "") for p in meta.get("platforms", [])],
+        }
+        if release:
+            video_game["releaseDate"] = release[:10]
+        items = [
+            {"@type": "ListItem", "position": 1, "name": self.P.get("nav.hub", lang),
+             "item": self.abs_url(lang, None, "hub")},
+            {"@type": "ListItem", "position": 2, "name": game.title(lang),
+             "item": self.abs_url(lang, game, "home")},
+        ]
+        if page != "home":
+            items.append({"@type": "ListItem", "position": 3, "name": self.t(NAV_KEY[page], lang, game),
+                          "item": self.abs_url(lang, game, page)})
+        return {
+            "@context": "https://schema.org",
+            "@graph": [
+                video_game,
+                {"@type": "BreadcrumbList", "itemListElement": items},
+            ],
+        }
+
+    # ---------------- 메타 ---------------- #
+    def page_title(self, game: Game | None, page: str, lang: str) -> str:
+        if game is None:
+            return f"{self.site_name} · {self.P.get('site.title_line', lang)}"
+        name = game.title(lang)
+        if game.status == "upcoming" and page == "home":
+            title = tpl(self.P.get("meta.upcoming.title", lang), game=name)
+        else:
+            title = (game.S.get(f"meta.game.{page}.title", lang) if game.S.has(f"meta.game.{page}.title")
+                     else tpl(self.P.get(f"meta.page.{page}", lang), game=name))
+        return f"{title} · {self.site_name}"
+
+    def page_description(self, game: Game | None, page: str, lang: str) -> str:
+        if game is None:
+            return self.P.get("meta.hub.desc", lang)
+        name = game.title(lang)
+        if game.status == "upcoming" and page == "home":
+            return tpl(self.P.get("meta.upcoming.desc", lang), game=name)
+        if game.S.has(f"meta.game.{page}.desc"):
+            return game.S.get(f"meta.game.{page}.desc", lang)
+        return tpl(self.P.get(f"meta.page.{page}", lang), game=name)
+
+    # ---------------- 파일 생성 ---------------- #
+    def write(self, rel: str, content: str) -> None:
+        path = DIST / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if not content.endswith("\n"):
+            content += "\n"
+        path.write_text(content, encoding="utf-8")
+
+    def html_rel(self, url: str) -> str:
+        """내부 주소를 dist/ 안의 파일 경로로 바꿉니다(base_path 접두사 제거)."""
+        path = url
+        if self.base_path and path.startswith(self.base_path):
+            path = path[len(self.base_path):]
+        path = path.strip("/")
+        return path + "/index.html" if path else "index.html"
+
+    def build_pages(self) -> int:
+        count = 0
+        analytics = self.analytics_snippet()
+        for lang in self.languages:
+            pages: list[tuple[Game | None, str, str, str, str, dict]] = [
+                (None, "hub", self.page_title(None, "hub", lang), self.page_description(None, "hub", lang),
+                 self.hub_body(lang), self.hub_jsonld(lang)),
+            ]
+            for game in self.games:
+                pages.append((game, "home", self.page_title(game, "home", lang), self.page_description(game, "home", lang),
+                              self.game_home_body(game, lang) if game.status == "active" else self.upcoming_body(game, lang),
+                              self.game_jsonld(game, lang, "home")))
+                if "characters" in game.modules:
+                    pages.append((game, "characters", self.page_title(game, "characters", lang),
+                                  self.page_description(game, "characters", lang), self.characters_body(game, lang),
+                                  self.game_jsonld(game, lang, "characters")))
+                if "calculator" in game.modules:
+                    pages.append((game, "calculator", self.page_title(game, "calculator", lang),
+                                  self.page_description(game, "calculator", lang), self.calculator_body(game, lang),
+                                  self.game_jsonld(game, lang, "calculator")))
+                if "map" in game.modules:
+                    pages.append((game, "map", self.page_title(game, "map", lang),
+                                  self.page_description(game, "map", lang), self.map_body(game, lang),
+                                  self.game_jsonld(game, lang, "map")))
+
+            for game, page, title, desc, body, jsonld in pages:
+                scripts = ""
+                if page == "home" and game.status == "active":
+                    scripts = (f'<script>window.__RELEASE__ = {json.dumps({"iso": game.release_iso(), "liveLabel": self.t("home.countdown.live", lang, game)}, ensure_ascii=False)};</script>')
+                elif page == "characters":
+                    scripts = f'<script src="{self.asset_url("/assets/js/characters.js")}?v={self.build_id}" defer></script>'
+                elif page == "calculator":
+                    scripts = f'<script src="{self.asset_url("/assets/js/calculator.js")}?v={self.build_id}" defer></script>'
+                elif page == "map":
+                    scripts = f'<script src="{self.asset_url("/assets/js/map.js")}?v={self.build_id}" defer></script>'
+                if analytics:
+                    scripts = (scripts + "\n" + analytics).strip()
+                html_out = self.render_page(lang=lang, game=game, page=page, title=title,
+                                            description=desc, body=body, scripts=scripts, jsonld=jsonld)
+                self.write(self.html_rel(self.url(lang, game, page)), html_out)
+                count += 1
+        return count
+
+    def build_static_pages(self) -> int:
+        """가이드 허브·가이드 글·소개·문의·개인정보처리방침·이용약관."""
+        count = 0
+        analytics = self.analytics_snippet()
+        pages_data = self.pages_data.get("pages") or {}
+        for lang in self.languages:
+            for page_id in STATIC_PAGES:
+                urls = self.url_by_lang(lambda other, pid=page_id: self.static_url(other, pid))
+                if page_id == "guides":
+                    title = f"{self.P.get('guides.title', lang)} · {self.site_name}"
+                    desc = self.P.get("meta.guides.desc", lang)
+                    body = self.guide_index_body(lang)
+                    jsonld = self.guide_index_jsonld(lang)
+                else:
+                    entry = pages_data[page_id]
+                    label = f"data/pages.json pages.{page_id}"
+                    title = f"{multi(entry.get('title'), lang, label)} · {self.site_name}"
+                    desc = multi(entry.get("description"), lang, label)
+                    body = self.static_body(page_id, lang)
+                    jsonld = self.static_jsonld(page_id, lang)
+                scripts = analytics or ""
+                html_out = self.render_page(lang=lang, game=None, page=page_id, title=title,
+                                            description=desc, body=body, scripts=scripts,
+                                            jsonld=jsonld, urls=urls)
+                self.write(self.html_rel(urls[lang]), html_out)
+                count += 1
+
+            for guide in self.guides:
+                urls = self.url_by_lang(lambda other, g=guide: self.guide_url(other, g))
+                scripts = analytics or ""
+                html_out = self.render_page(lang=lang, game=None, page="guide",
+                                            title=f"{guide.title(lang)} · {self.site_name}",
+                                            description=guide.summary(lang), body=self.guide_body(guide, lang),
+                                            scripts=scripts, jsonld=self.guide_jsonld(guide, lang), urls=urls)
+                self.write(self.html_rel(urls[lang]), html_out)
+                count += 1
+        return count
+
+    def build_root(self) -> None:
+        """`/` — 브라우저 언어로 /ko/ · /en/ · /zh-hant/ 로 보냅니다."""
+        links = "".join(
+            f'<li><a href="{self.url(lang, None, "hub")}" hreflang="{lang}">'
+            f'{esc(self.P.get("lang." + lang.lower(), lang))}</a></li>'
+            for lang in self.languages
+        )
+        map_js = ", ".join(f'"{lang}":"{self.url(lang, None, "hub")}"' for lang in self.languages)
+        root_urls = self.url_by_lang(lambda other: self.url(other, None, "hub"))
+        root = f"""<!DOCTYPE html>
+<html lang="{HTML_LANGS.get(self.default_lang, self.default_lang)}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(self.site_name)}</title>
+<meta name="description" content="{esc(self.P.get("meta.hub.desc", self.default_lang))}">
+<meta name="robots" content="noindex,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{esc(self.site_name)}">
+<meta property="og:description" content="{esc(self.P.get("meta.hub.desc", self.default_lang))}">
+<meta property="og:image" content="{self.origin}{self.asset_url(self.config.get("og_image_path", "/assets/img/og.png"))}">
+<meta property="og:url" content="{self.abs_url(self.default_lang, None, "hub")}">
+<link rel="canonical" href="{self.abs_url(self.default_lang, None, "hub")}">
+<noscript><meta http-equiv="refresh" content="0; url={self.url(self.default_lang, None, "hub")}"></noscript>
+{self.hreflang_links(root_urls)}
+<style>body{{margin:0;background:#08090f;color:#e9edf7;font:16px/1.6 -apple-system,"Noto Sans KR",sans-serif;display:grid;place-items:center;min-height:100vh}}
+ul{{list-style:none;padding:0;display:flex;gap:1rem}} a{{color:#ff2e63;text-decoration:none;font-weight:700}}</style>
+</head>
+<body>
+<main>
+<h1>{esc(self.site_name)}</h1>
+<ul>{links}</ul>
+</main>
+<script>var m=navigator.language||"en",s={json.dumps(self.languages)},t=s.filter(function(x){{return m.toLowerCase().indexOf(x.toLowerCase().slice(0,2))===0}})[0]||"{self.default_lang}";var u={{{map_js}}}[t]||"{self.url(self.default_lang, None, "hub")}";if(location.pathname==="{self.base_path}/"||location.pathname==="{self.base_path}")location.replace(u);</script>
+</body>
+</html>
+"""
+        self.write("index.html", root)
+
+    def build_game_shortcuts(self) -> int:
+        """`/{slug}` — 언어를 고르지 않고 게임 이름만으로 들어오는 짧은 주소."""
+        count = 0
+        for game in self.games:
+            target_map = ", ".join(f'"{lang}":"{self.url(lang, game, "home")}"' for lang in self.languages)
+            game_urls = self.url_by_lang(lambda other, g=game: self.url(other, g, "home"))
+            links = "".join(
+                f'<li><a href="{self.url(lang, game, "home")}" hreflang="{lang}">'
+                f'{esc(self.P.get("lang." + lang.lower(), lang))}</a></li>'
+                for lang in self.languages
+            )
+            page = f"""<!DOCTYPE html>
+<html lang="{HTML_LANGS.get(self.default_lang, self.default_lang)}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(game.title(self.default_lang))} · {esc(self.site_name)}</title>
+<meta name="description" content="{esc(self.page_description(game, "home", self.default_lang))}">
+<meta name="robots" content="noindex,follow">
+<noscript><meta http-equiv="refresh" content="0; url={self.url(self.default_lang, game, "home")}"></noscript>
+<link rel="canonical" href="{self.abs_url(self.default_lang, game, "home")}">
+{self.hreflang_links(game_urls)}
+<style>body{{margin:0;background:#08090f;color:#e9edf7;font:16px/1.6 -apple-system,"Noto Sans KR",sans-serif;display:grid;place-items:center;min-height:100vh}}
+ul{{list-style:none;padding:0;display:flex;gap:1rem}} a{{color:{esc(game.theme_value('accent', '#ff2e63'))};text-decoration:none;font-weight:700}}</style>
+</head>
+<body>
+<main>
+<h1>{esc(game.title(self.default_lang))}</h1>
+<ul>{links}</ul>
+</main>
+<script>var m=navigator.language||"en",s={json.dumps(self.languages)},t=s.filter(function(x){{return m.toLowerCase().indexOf(x.toLowerCase().slice(0,2))===0}})[0]||"{self.default_lang}";var u={{{target_map}}}[t]||"{self.url(self.default_lang, game, "home")}";location.replace(u);</script>
+</body>
+</html>
+"""
+            self.write(self.html_rel("/" + game.slug + "/"), page)
+            count += 1
+        return count
+
+    def url_groups(self) -> list[dict[str, str]]:
+        """같은 페이지의 언어별 주소 묶음 — sitemap·검증이 공유하는 단일 출처."""
+        groups = [self.url_by_lang(lambda lang: self.url(lang, None, "hub"))]
+        for game in self.games:
+            for module in game.modules_active():
+                groups.append(self.url_by_lang(lambda lang, g=game, m=module: self.url(lang, g, m)))
+        for page_id in STATIC_PAGES:
+            groups.append(self.url_by_lang(lambda lang, pid=page_id: self.static_url(lang, pid)))
+        for guide in self.guides:
+            groups.append(self.url_by_lang(lambda lang, g=guide: self.guide_url(lang, g)))
+        return groups
+
+    def build_sitemap(self) -> None:
+        entries = []
+        for group in self.url_groups():
+            alternates = "".join(
+                f'\n      <xhtml:link rel="alternate" hreflang="{other}" href="{self.origin}{group[other]}"/>'
+                for other in self.languages
+            )
+            alternates += (f'\n      <xhtml:link rel="alternate" hreflang="x-default" '
+                           f'href="{self.origin}{group[self.default_lang]}"/>')
+            for lang in self.languages:
+                entries.append(
+                    f"  <url>\n    <loc>{self.origin}{group[lang]}</loc>\n"
+                    f"    <lastmod>{self.build_date}</lastmod>"
+                    f"{alternates}\n  </url>"
+                )
+        xml = (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+            + "\n".join(entries) + "\n</urlset>"
+        )
+        self.write("sitemap.xml", xml)
+
+    def build_robots(self) -> None:
+        self.write("robots.txt",
+                   f"User-agent: *\nAllow: /\n\nSitemap: {self.origin}{self.base_path}/sitemap.xml\n")
+
+    def build_ads_txt(self) -> None:
+        """ads.txt — config.json 의 adsense.client 가 채워지면 실제 레코드를 씁니다.
+
+        주의: ads.txt 는 도메인 루트(https://도메인/ads.txt)에서만 효력이 있습니다.
+        서브패스(예: /Partner/)에 배포하면 이 파일은 참고용이며,
+        애드센스 승인 뒤에는 루트 도메인에 같은 내용을 두어야 합니다.
+        """
+        ads = self.config.get("adsense", {}) or {}
+        client = (ads.get("client") or "").strip()
+        if ads.get("enabled") and client:
+            publisher = client
+            if publisher.startswith("ca-"):
+                publisher = publisher[3:]
+            if re.fullmatch(r"pub-\d{16}", publisher):
+                self.write("ads.txt", 
+                           f"google.com, {publisher}, DIRECT, {GOOGLE_ADS_TXT_AUTHORITY}\n")
+                return
+            warn(f"adsense.client 형식이 이상합니다: {client!r} — ads.txt 는 주석 상태로 둡니다.")
+        self.write("ads.txt", (
+            "# GMeta — ads.txt\n"
+            "# config.json 의 adsense.client(예: ca-pub-0000000000000000)를 넣고\n"
+            "# adsense.enabled 를 true 로 바꾸면 이 파일이\n"
+            f"#   google.com, pub-<16 digits>, DIRECT, {GOOGLE_ADS_TXT_AUTHORITY}\n"
+            "# 로 자동 생성됩니다. 광고 승인 전에는 주석만 있는 상태가 정상입니다.\n"
+            "# ads.txt 는 도메인 루트(/ads.txt)에서만 효력이 있습니다.\n"
+        ))
+
+    def build_nojekyll(self) -> None:
+        """GitHub Pages 가 Jekyll 처리를 거치지 않도록 빈 표지 파일을 만듭니다."""
+        (DIST / ".nojekyll").write_text("", encoding="utf-8")
+
+    def build_feed(self) -> None:
+        items = []
+        for game in self.games:
+            for item in game.updates.get("items", []):
+                title = f"[{game.title(self.default_lang)}] " + (
+                    item.get("display_title", {}).get(self.default_lang) or item.get("title", ""))
+                desc = ((item.get("summary") or {}).get(self.default_lang)
+                        or (item.get("summary") or {}).get("en") or "")
+                items.append({
+                    "published": item.get("published_at", ""),
+                    "title": title,
+                    "link": item.get("url", self.origin),
+                    "guid": item.get("id"),
+                    "category": game.title(self.default_lang),
+                    "desc": desc,
+                })
+        for guide in self.guides:
+            published = guide.published_at
+            items.append({
+                "published": f"{published}T09:00:00Z",
+                "title": f"[{self.P.get('guides.badge', self.default_lang)}] {guide.title(self.default_lang)}",
+                "link": f"{self.origin}{self.guide_url(self.default_lang, guide)}",
+                "guid": f"guide-{guide.slug}",
+                "category": (self.by_slug[guide.game].title(self.default_lang)
+                             if guide.game else self.P.get("guides.title", self.default_lang)),
+                "desc": guide.summary(self.default_lang),
+            })
+        items.sort(key=lambda entry: entry["published"], reverse=True)
+        entries = []
+        for entry in items[:20]:
+            entries.append(
+                "    <item>\n"
+                f"      <title>{esc(entry['title'])}</title>\n"
+                f"      <link>{esc(entry['link'])}</link>\n"
+                f"      <guid isPermaLink=\"false\">{esc(entry['guid'])}</guid>\n"
+                f"      <pubDate>{esc(entry['published'])}</pubDate>\n"
+                f"      <category>{esc(entry['category'])}</category>\n"
+                f"      <description>{esc(entry['desc'])}</description>\n"
+                "    </item>"
+            )
+        xml = (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<rss version="2.0"><channel>\n'
+            f"    <title>{esc(self.site_name)}</title>\n"
+            f"    <link>{self.origin}{self.url(self.default_lang, None, 'hub')}</link>\n"
+            f"    <description>{esc(self.P.get('meta.hub.desc', self.default_lang))}</description>\n"
+            f"    <language>{self.default_lang}</language>\n"
+            f"    <lastBuildDate>{self.build_date}</lastBuildDate>\n"
+            + "\n".join(entries) + "\n</channel></rss>"
+        )
+        self.write("feed.xml", xml)
+
+    def build_404(self) -> None:
+        lang = self.default_lang
+        game_links = "".join(
+            f'<li><a href="{self.url(lang, game, "home")}">{esc(game.title(lang))}</a></li>' for game in self.games
+        )
+        body = f"""
+<div class="center-page">
+  <div class="wrap">
+    <p class="eyebrow">404</p>
+    <h1>{esc(self.P.get("notfound.title", lang))}</h1>
+    <p>{esc(self.P.get("notfound.sub", lang))}</p>
+    <p style="margin-top:1.5rem"><a class="btn btn--primary" href="{self.url(lang, None, "hub")}">{esc(self.P.get("notfound.cta", lang))}</a></p>
+    <ul class="notfound-games">{game_links}</ul>
+  </div>
+</div>"""
+        jsonld = {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": self.P.get("notfound.title", lang),
+            "description": self.P.get("notfound.sub", lang),
+        }
+        self.write("404.html", self.render_page(
+            lang=lang, game=None, page="hub", title=f"404 · {self.site_name}",
+            description=self.P.get("notfound.sub", lang), body=body, jsonld=jsonld, noindex=True))
+
+    def build_headers(self) -> None:
+        self.write("_headers", (
+            "/assets/data/*\n  Cache-Control: public, max-age=300\n"
+            "/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n"
+            "/*\n  X-Content-Type-Options: nosniff\n"
+            "  Referrer-Policy: strict-origin-when-cross-origin\n"
+            "  X-Frame-Options: SAMEORIGIN\n"
+        ))
+
+    def search_index(self) -> dict:
+        entries = []
+        for lang in self.languages:
+            entries.append({
+                "kind": "hub", "lang": lang, "title": self.site_name,
+                "sub": self.P.get("site.tagline", lang), "url": self.url(lang, None, "hub"),
+                "badge": self.P.get("search.kind.hub", lang),
+                "keys": " ".join(["gmeta", "지메타", self.site_name, "hub", "허브",
+                                  "games", "게임 목록", "홈", "home"]),
+            })
+            for game in self.games:
+                for entry in game.search_entries(lang, self.url, self.t):
+                    entry["lang"] = lang
+                    entries.append(entry)
+            for page_id in STATIC_PAGES:
+                if page_id == "guides":
+                    title = self.P.get("guides.title", lang)
+                    sub = self.P.get("guides.sub", lang)
+                    keys = " ".join([title, "guide", "guides", "가이드", "指南", "how to", "공략"])
+                else:
+                    entry_data = (self.pages_data.get("pages") or {})[page_id]
+                    label = f"data/pages.json pages.{page_id}"
+                    title = multi(entry_data.get("title"), lang, label)
+                    sub = multi(entry_data.get("summary"), lang, label)
+                    keys = " ".join([title, page_id, self.site_name])
+                entries.append({
+                    "kind": "page", "lang": lang, "title": title, "sub": sub,
+                    "url": self.static_url(lang, page_id),
+                    "badge": self.P.get("search.kind.page", lang), "keys": keys,
+                })
+            for guide in self.guides:
+                game_name = self.by_slug[guide.game].title(lang) if guide.game else self.site_name
+                entries.append({
+                    "kind": "guide", "lang": lang, "title": guide.title(lang),
+                    "sub": guide.summary(lang), "url": self.guide_url(lang, guide),
+                    "badge": self.P.get("guides.badge", lang),
+                    "keys": " ".join(filter(None, [guide.search_blob(lang), game_name,
+                                                   " ".join(guide.tags), "가이드", "guide", "指南"])),
+                })
+        return {"generated_at": self.build_date, "build_id": self.build_id, "entries": entries}
+
+    def search_index_url(self) -> str:
+        return self.asset_url(f"/assets/data/search-{self.build_id}.json")
+
+    def build_search_index(self) -> None:
+        path = self.search_index_url()
+        if self.base_path and path.startswith(self.base_path):
+            path = path[len(self.base_path):]
+        self.write(path.lstrip("/"),
+                   json.dumps(self.search_index(), ensure_ascii=False, separators=(",", ":")))
+
+    def copy_static(self) -> int:
+        src = SITE / "static"
+        dst = DIST / "assets"
+        if dst.exists():
+            shutil.rmtree(dst)
+        shutil.copytree(src, dst)
+        return sum(1 for p in dst.rglob("*") if p.is_file())
+
+
+# --------------------------------------------------------------------------- #
+# 계산기 수식 (site/static/js/calculator.js 와 동일)
+# --------------------------------------------------------------------------- #
+def compute_stats(*, base: float, pellets: int = 1, rpm: float, crit_rate: float,
+                  crit_mult: float, defense: float, k: float, resistance: float,
+                  hp: float) -> dict:
+    dmg = float(base) * int(pellets or 1)
+    crit_factor = 1 + float(crit_rate) * (float(crit_mult) - 1)
+    mitigation = float(defense) / (float(defense) + float(k)) if (float(defense) + float(k)) else 0.0
+    non_crit_dps = dmg * (float(rpm) / 60)
+    expected_dps = non_crit_dps * crit_factor
+    mult = (1 - mitigation) * (1 - float(resistance))
+    eff_per_shot = dmg * crit_factor * mult
+    eff_dps = expected_dps * mult
+    ttk = hp / eff_dps if eff_dps > 0 else None
+    shots = math.ceil(hp / eff_per_shot) if eff_per_shot > 0 else None
+    return {"mitigation": mitigation, "non_crit_dps": non_crit_dps, "expected_dps": expected_dps,
+            "eff_dps": eff_dps, "ttk": ttk, "shots": shots}
+
+
+# --------------------------------------------------------------------------- #
+# 진입점
+# --------------------------------------------------------------------------- #
+def main() -> int:
+    parser = argparse.ArgumentParser(description="GMeta 멀티게임 정적 사이트 빌드")
+    parser.add_argument("--clean", action="store_true", help="dist/를 지우고 새로 만듭니다")
+    parser.add_argument("--origin", default=None, help="사이트 주소 (config.json의 site_origin 덮어쓰기)")
+    parser.add_argument("--base-path", default=None,
+                        help="서브패스 배포용 경로 (예: /Partner). 환경변수 SITE_BASE_PATH 보다 우선합니다")
+    args = parser.parse_args()
+
+    config = load_json(ROOT / "config.json")
+    origin = args.origin or os.environ.get("SITE_ORIGIN") or config.get("site_origin") or ""
+    if not origin:
+        die("config.json의 site_origin을 채워 주세요.")
+    if origin.endswith("/"):
+        origin = origin.rstrip("/")
+
+    site = Site(origin, args.base_path)
+    site.validate()
+
+    if args.clean and DIST.exists():
+        shutil.rmtree(DIST)
+    DIST.mkdir(parents=True, exist_ok=True)
+
+    pages = site.build_pages()
+    static_pages = site.build_static_pages()
+    site.build_root()
+    shortcuts = site.build_game_shortcuts()
+    site.build_sitemap()
+    site.build_robots()
+    site.build_feed()
+    site.build_404()
+    site.build_headers()
+    site.build_ads_txt()
+    site.build_nojekyll()
+    assets = site.copy_static()
+    site.build_search_index()
+
+    files = sum(1 for p in DIST.rglob("*") if p.is_file())
+    print(f"[build] 완료 — 콘텐츠 페이지 {pages}개 (게임 {len(site.games)} × 언어 {len(site.languages)}), "
+          f"가이드·정책 페이지 {static_pages}개 (가이드 {len(site.guides)}편 × 언어 {len(site.languages)} + 정책 5종), "
+          f"바로가기 {shortcuts}개, 파일 {files}개, 에셋 {assets}개 → dist/")
+    print(f"[build] 기준 주소 {site.origin}{site.base_path or '/'} · build id {site.build_id} · {site.build_date}")
+    for game in site.games:
+        print(f"[build]   · /{{lang}}/{game.slug}/ — {game.status}, 모듈 {', '.join(game.modules_active())}")
+    for guide in site.guides:
+        print(f"[build]   · /{{lang}}/guides/{guide.slug}/ — {guide.published_at}, "
+              f"게임 {guide.game or '플랫폼'}")
+    for warning in site.warnings:
+        print(f"[build] 경고: {warning}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

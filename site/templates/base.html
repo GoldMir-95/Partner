@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="{{HTML_LANG}}" data-game="{{GAME_SLUG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<link rel="canonical" href="{{CANONICAL}}">
+{{HREFLANG}}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{SITE_NAME}}">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:url" content="{{CANONICAL}}">
+<meta property="og:image" content="{{OG_IMAGE}}">
+<meta property="og:locale" content="{{OG_LOCALE}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{TITLE}}">
+<meta name="twitter:description" content="{{DESC}}">
+<meta name="theme-color" content="#08090f">
+{{NOINDEX}}
+<link rel="icon" href="{{BASE}}/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{BASE}}/assets/css/style.css?v={{BUILD_ID}}">
+<link rel="alternate" type="application/rss+xml" title="{{SITE_NAME}}" href="{{BASE}}/feed.xml">
+<meta name="search-index" content="{{SEARCH_INDEX_URL}}">
+{{THEME_CSS}}
+{{JSONLD}}
+{{VERIFY}}
+</head>
+<body data-lang="{{LANG}}" data-page="{{PAGE_ID}}" data-game="{{GAME_SLUG}}">
+<a class="skip" href="#main">{{SKIP}}</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{BASE}}/{{LANG_SLUG}}/">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <span class="brand-text">{{SITE_NAME}}</span>
+    </a>
+    <button class="search-trigger" type="button" data-search-open aria-label="{{SEARCH_LABEL}}">
+      <span class="search-trigger-icon" aria-hidden="true">⌕</span>
+      <span class="search-trigger-text">{{SEARCH_LABEL}}</span>
+      <kbd class="search-trigger-key" aria-hidden="true">/</kbd>
+    </button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="visually-hidden">{{NAV_MENU}}</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="{{NAV_LABEL}}">
+      <ul>
+        {{NAV}}
+      </ul>
+      <div class="lang-switch" role="group" aria-label="{{LANG_LABEL}}">
+        {{LANG_SWITCH}}
+      </div>
+    </nav>
+  </div>
+</header>
+{{SUBNAV}}
+<main id="main">
+{{BODY}}
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-games-wrap">
+      <p class="footer-games-label">{{SITE_NAME}}</p>
+      <ul class="footer-games">{{FOOTER_GAMES}}</ul>
+    </div>
+    <p class="footer-disclaimer">{{FOOTER_DISCLAIMER}}</p>
+    <p class="footer-policy">{{FOOTER_POLICY}}</p>
+    <p class="footer-built">{{FOOTER_BUILT}} · {{BUILD_DATE}}</p>
+    <ul class="footer-policy-links">
+      {{FOOTER_POLICY_LINKS}}
+    </ul>
+    <ul class="footer-links">
+      {{FOOTER_LINKS}}
+    </ul>
+  </div>
+</footer>
+<div class="search-overlay" data-search-overlay hidden>
+  <div class="search-overlay-backdrop" data-search-close></div>
+  <div class="search-overlay-panel" role="dialog" aria-modal="true" aria-label="{{SEARCH_RESULTS_LABEL}}">
+    <button class="search-overlay-close" type="button" data-search-close aria-label="{{SEARCH_CLOSE}}">×</button>
+    <form class="quick-search quick-search--overlay" role="search" data-search-box autocomplete="off">
+      <label class="visually-hidden" for="q-overlay">{{SEARCH_LABEL}}</label>
+      <div class="quick-search-field">
+        <span class="quick-search-icon" aria-hidden="true">⌕</span>
+        <input id="q-overlay" type="search" name="q" data-search-input placeholder="{{SEARCH_PLACEHOLDER}}"
+               aria-label="{{SEARCH_LABEL}}" aria-expanded="false" aria-controls="q-overlay-results"
+               role="combobox" aria-autocomplete="list">
+        <button class="quick-search-clear" type="button" data-search-clear hidden aria-label="{{SEARCH_CLOSE}}">×</button>
+      </div>
+      <p class="quick-search-hint">{{SEARCH_HINT}}</p>
+      <div class="quick-search-panel" data-search-panel>
+        <p class="quick-search-status" data-search-status hidden>{{SEARCH_LOADING}}</p>
+        <ul class="quick-search-list" id="q-overlay-results" role="listbox" aria-label="{{SEARCH_RESULTS_LABEL}}" data-search-results></ul>
+        <p class="quick-search-empty" data-search-empty hidden>{{SEARCH_EMPTY}}</p>
+      </div>
+    </form>
+  </div>
+</div>
+<script src="{{BASE}}/assets/js/app.js?v={{BUILD_ID}}" defer></script>
+<script src="{{BASE}}/assets/js/search.js?v={{BUILD_ID}}" defer></script>
+{{SCRIPTS}}
+</body>
+</html>

@@ -1,0 +1,4 @@
+# 개발용 검증 도구 — 배포물에는 포함되지 않습니다.
+#   pip install -r tests/requirements-dev.txt
+#   python3 tests/run_js_tests.py
+quickjs>=1.19

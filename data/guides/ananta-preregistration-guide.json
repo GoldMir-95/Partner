@@ -1,0 +1,276 @@
+{
+  "slug": "ananta-preregistration-guide",
+  "game": "ananta",
+  "published_at": "2026-12-15",
+  "updated_at": "2026-12-15",
+  "tags": ["pre-registration", "release", "checklist"],
+  "title": {
+    "ko": "아난타 사전예약 현황과 출시 전 준비",
+    "en": "ANANTA pre-registration: where the numbers stand, and how to prepare",
+    "zh-Hant": "《無限大》事前登錄現況與上市前準備"
+  },
+  "summary": {
+    "ko": "2,645만 명이 넘는 사전예약 수치를 어떻게 읽어야 하는지, 마일스톤 보상이 왜 비어 있는지, 출시 전에 무엇을 준비해야 하는지 정리했습니다.",
+    "en": "How to read a pre-registration count above 26 million, why the milestone rewards are blank, and what to prepare before launch.",
+    "zh-Hant": "如何解讀逾 2,645 萬人的事前登錄數字、里程碑獎勵為何留空，以及上市前該準備什麼。"
+  },
+  "sections": [
+    {
+      "id": "where-the-numbers-stand",
+      "title": {
+        "ko": "지금 숫자",
+        "en": "Where the numbers stand",
+        "zh-Hant": "目前數字"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "아난타의 글로벌 사전예약은 2026년 11월 9일 04:28 UTC 기준 26,450,491명입니다. 공식 카운터에 찍힌 값이고, 그 이전 기록은 2026년 8월 26일 1,700만 명(110개국)입니다. 세 달 남짓에 약 945만 명이 더해진 셈입니다.",
+            "en": "Global pre-registrations for ANANTA stood at 26,450,491 as of 04:28 UTC on November 9, 2026, on the official counter. The previous marker was 17 million across 110 countries on August 26, 2026 — roughly 9.45 million added in about three months.",
+            "zh-Hant": "截至 2026 年 11 月 9 日 04:28 UTC，全球事前登錄人數為 26,450,491 人，為官方計數器數值；先前紀錄為 2026 年 8 月 26 日的 1,700 萬人（110 個國家），約三個月增加 945 萬人。"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "이 숫자는 관심도의 크기를 보여 주는 지표이지, 출시 후 실제 이용자 수를 뜻하지 않습니다. 사전예약은 무료이고 여러 계정으로 참여할 수도 있어 실제 인원과 차이가 납니다.",
+            "en": "The figure measures interest, not the number of people who will play after launch. Pre-registration is free and can be done from more than one account, so it differs from a real headcount.",
+            "zh-Hant": "此數字反映關注度，並不等於上市後的實際玩家數。事前登錄免費且可透過多個帳號參加，與實際人數會有落差。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "milestones",
+      "title": {
+        "ko": "마일스톤과 보상",
+        "en": "Milestones and rewards",
+        "zh-Hant": "里程碑與獎勵"
+      },
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            {"ko": "목표", "en": "Target", "zh-Hant": "目標"},
+            {"ko": "상태", "en": "Status", "zh-Hant": "狀態"},
+            {"ko": "보상", "en": "Reward", "zh-Hant": "獎勵"}
+          ],
+          "rows": [
+            [
+              {"ko": "1,500만", "en": "15 million", "zh-Hant": "1,500 萬"},
+              {"ko": "달성", "en": "Reached", "zh-Hant": "已達成"},
+              {"ko": "미공개", "en": "Not announced", "zh-Hant": "未公布"}
+            ],
+            [
+              {"ko": "2,000만", "en": "20 million", "zh-Hant": "2,000 萬"},
+              {"ko": "달성", "en": "Reached", "zh-Hant": "已達成"},
+              {"ko": "미공개", "en": "Not announced", "zh-Hant": "未公布"}
+            ],
+            [
+              {"ko": "2,500만", "en": "25 million", "zh-Hant": "2,500 萬"},
+              {"ko": "달성", "en": "Reached", "zh-Hant": "已達成"},
+              {"ko": "미공개", "en": "Not announced", "zh-Hant": "未公布"}
+            ],
+            [
+              {"ko": "3,000만", "en": "30 million", "zh-Hant": "3,000 萬"},
+              {"ko": "미달", "en": "Not reached", "zh-Hant": "未達成"},
+              {"ko": "미공개", "en": "Not announced", "zh-Hant": "未公布"}
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "세 단계가 이미 달성됐지만, 각 단계의 보상 내용은 공식 발표가 확인되지 않아 비워 두었습니다. 사전예약을 했다면 어느 시점에 무엇을 받는지, 어떤 플랫폼 계정으로 받는지 반드시 공지에서 확인하세요.",
+            "en": "Three tiers are already met, but the contents of each reward are left blank because no official announcement was confirmed. If you have pre-registered, check the notice for what you receive, when, and which platform account it lands on.",
+            "zh-Hant": "已有三個階段達標，但各階段獎勵內容因未見官方公告而留空。若已完成事前登錄，請務必於公告確認可獲得什麼、何時發放，以及發放至哪個平台帳號。"
+          }
+        },
+        {
+          "type": "note",
+          "text": {
+            "ko": "마일스톤 숫자를 채우기 위한 봇·중복 계정 참여는 약관 위반이 될 수 있고, 보상 지급이 취소될 수 있습니다.",
+            "en": "Bots or duplicate accounts used to push the milestone count can break the terms of service, and rewards can be withdrawn.",
+            "zh-Hant": "以機器人或重複帳號衝高里程碑可能違反服務條款，並導致獎勵被取消。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "before-you-register",
+      "title": {
+        "ko": "사전예약 전에 정할 것",
+        "en": "Decide before you register",
+        "zh-Hant": "登錄前先決定的事"
+      },
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            {
+              "ko": "플랫폼 — PC(공식 클라이언트·Steam), PS5, iOS, Android가 같은 날 시작합니다. 계정 연동 여부는 미확인이므로 한 곳을 주력으로 정하는 편이 안전합니다.",
+              "en": "Platform — PC (official client and Steam), PS5, iOS and Android start the same day. Account linking is unconfirmed, so it is safer to choose one main platform.",
+              "zh-Hant": "平台 — PC（官方客戶端與 Steam）、PS5、iOS、Android 同日開始；帳號連動尚未確認，建議先選定一個主力平台。"
+            },
+            {
+              "ko": "지역 — 전세계 동시 출시로 안내됐고 중국 판호도 취득한 것으로 보도됐습니다. 다만 한국어 서비스 형태는 별도 공지가 없습니다.",
+              "en": "Region — announced as a simultaneous worldwide launch, with a Chinese licence reported as obtained. No separate notice on the Korean service exists yet.",
+              "zh-Hant": "地區 — 宣布為全球同步上市，並有報導稱已取得中國版號；惟韓國服務形式尚無另行公告。"
+            },
+            {
+              "ko": "기기 — 사양과 설치 용량이 공개되지 않았으니, 지금 쓰는 기기로 충분한지 판단할 근거가 아직 없습니다.",
+              "en": "Device — with specs and install size unpublished, there is no basis yet for judging whether your current hardware is enough.",
+              "zh-Hant": "裝置 — 配備需求與安裝容量尚未公布，目前仍無依據判斷現有裝置是否足夠。"
+            },
+            {
+              "ko": "결제 — 무료 플레이라 사전 결제는 필요 없습니다. 유료 상품이 공개되면 그때 비교하세요.",
+              "en": "Payment — free to play, so no purchase is needed in advance. Compare paid items when they are announced.",
+              "zh-Hant": "付款 — 免費遊玩，無需預先付費；付費商品公布後再比較即可。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-to-verify",
+      "title": {
+        "ko": "숫자를 직접 확인하는 방법",
+        "en": "How to check the numbers yourself",
+        "zh-Hant": "自行查證數字的方法"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "사전예약 수치는 공식 카운터에서 가장 정확합니다. 날짜와 시각을 함께 적어 두면 나중에 비교하기 쉽습니다. 큰 발표가 있을 때는 PR TIMES 보도자료와 넷이즈 실적 자료에 같은 내용이 실리므로, 두 곳을 교차 확인하면 오보를 걸러낼 수 있습니다.",
+            "en": "The official counter is the most accurate source for the count; note the date and time with it so you can compare later. Around major announcements the same figures appear in PR TIMES releases and NetEase's results, so checking both cross-filters bad reporting.",
+            "zh-Hant": "官方計數器是最準確的來源；連同日期與時間一併記錄，方便日後比較。重大發表時，PR TIMES 新聞稿與網易財報會刊載相同內容，交互查證可過濾錯誤報導。"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "이 사이트의 아난타 홈에도 마지막 확인 시각과 함께 수치를 적어 두고, 새 값이 확인되면 갱신합니다.",
+            "en": "The ANANTA home page here also carries the figure with its last verification time, and is updated when a new value is confirmed.",
+            "zh-Hant": "本站《無限大》首頁亦標示數值與最後查核時間，確認新數值後將更新。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "what-is-unclear",
+      "title": {
+        "ko": "아직 분명하지 않은 것",
+        "en": "What remains unclear",
+        "zh-Hant": "仍不清楚的部分"
+      },
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "마일스톤 보상의 내용과 지급 시점",
+              "en": "What the milestone rewards are, and when they are granted",
+              "zh-Hant": "里程碑獎勵內容與發放時機"
+            },
+            {
+              "ko": "출시 시각과 사전 다운로드 일정",
+              "en": "Launch hour and any pre-load schedule",
+              "zh-Hant": "上市時刻與預先下載時程"
+            },
+            {
+              "ko": "크로스플레이·크로스세이브 지원 여부",
+              "en": "Whether crossplay and cross-save are supported",
+              "zh-Hant": "是否支援跨平台連線與存檔"
+            },
+            {
+              "ko": "한국어 음성·자막 지원 범위",
+              "en": "The extent of Korean voice and subtitle support",
+              "zh-Hant": "韓文語音與字幕支援範圍"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "이 항목들은 확인되는 대로 이 글과 게임 페이지를 함께 갱신합니다.",
+            "en": "Each of these updates both this article and the game page as soon as it is confirmed.",
+            "zh-Hant": "上述項目一經確認，將同時更新本文與遊戲頁面。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "how-fast-it-moves",
+      "title": {
+        "ko": "숫자가 얼마나 빨리 움직이는가",
+        "en": "How fast the number moves",
+        "zh-Hant": "數字變動的速度"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "2026년 8월 26일 1,700만에서 11월 9일 2,645만까지 75일 동안 약 945만 명이 늘었습니다. 단순 산술로는 하루 평균 12만 명꼴입니다. 사전예약 카운터는 실시간으로 올라가기 때문에, 숫자를 인용할 때는 언제 찍은 값인지 함께 밝혀야 의미가 있습니다.",
+            "en": "Between 17 million on August 26, 2026 and 26.45 million on November 9, about 9.45 million were added in 75 days — an average of roughly 120,000 a day in simple arithmetic. The counter rises continuously, so a figure means little without the moment it was taken.",
+            "zh-Hant": "從 2026 年 8 月 26 日的 1,700 萬到 11 月 9 日的 2,645 萬，75 天內約增加 945 萬人，簡單平均約每日 12 萬人。計數器持續上升，引用數字時必須同時說明取樣時間才有意義。"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "이 글과 게임 페이지에는 마지막 확인 시각을 함께 적습니다. 사전예약 마일스톤은 보상이 공개되는 시점에 가장 크게 움직이므로, 보상 발표가 나면 수치와 함께 다시 확인하는 편이 좋습니다.",
+            "en": "This article and the game page note the last verification time alongside the figure. Pre-registration milestones move most when rewards are revealed, so re-check the count together with any reward announcement.",
+            "zh-Hant": "本文與遊戲頁面會同時記載最後查核時間。事前登錄里程碑通常在獎勵公開時波動最大，獎勵公告出現時建議連同數字一併重新確認。"
+          }
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": {
+        "ko": "지금 사전예약하면 무엇을 받나요?",
+        "en": "What do I get for pre-registering now?",
+        "zh-Hant": "現在完成事前登錄可以拿到什麼？"
+      },
+      "a": {
+        "ko": "보상 내용은 아직 공개되지 않았습니다. 1,500만·2,000만·2,500만 단계가 달성된 상태지만 각 단계 보상은 발표되지 않아 비워 두었습니다.",
+        "en": "The rewards are not published yet. The 15, 20 and 25 million tiers are met, but their contents have not been announced, so they are left blank here.",
+        "zh-Hant": "獎勵內容尚未公布。1,500 萬、2,000 萬、2,500 萬階段已達成，但各階段獎勵未宣布，因此留空。"
+      }
+    },
+    {
+      "q": {
+        "ko": "사전예약을 안 하면 출시일에 못 하나요?",
+        "en": "Can I still play at launch without pre-registering?",
+        "zh-Hant": "沒有事前登錄，上市時就不能玩嗎？"
+      },
+      "a": {
+        "ko": "무료 플레이 게임으로 안내되어 있고, 사전예약이 이용 조건이라는 공지는 확인되지 않았습니다. 사전예약은 보상과 알림을 받기 위한 절차로 보는 편이 맞습니다.",
+        "en": "It is announced as free to play, and no notice makes pre-registration a condition of play. It is better understood as a route to rewards and notifications.",
+        "zh-Hant": "官方宣布為免費遊玩，未見以事前登錄作為遊玩條件的公告；事前登錄宜視為取得獎勵與通知的程序。"
+      }
+    },
+    {
+      "q": {
+        "ko": "사전예약 수치는 믿을 수 있나요?",
+        "en": "Can the pre-registration count be trusted?",
+        "zh-Hant": "事前登錄數字可信嗎？"
+      },
+      "a": {
+        "ko": "공식 카운터 값이라 회사가 발표한 숫자입니다. 다만 무료 참여라 중복 계정이 섞일 수 있어 실제 인원과는 차이가 있습니다.",
+        "en": "It comes from the official counter, so it is the company's own figure. Registration is free and duplicate accounts can be involved, so it differs from a real headcount.",
+        "zh-Hant": "數值來自官方計數器，為公司本身公布的數字；惟登錄免費、可能有重複帳號，與實際人數存在落差。"
+      }
+    }
+  ],
+  "sources": [
+    {"label": "공식 사전예약 카운터", "url": "https://ananta.evergamer.com/", "verified_at": "2026-12-15"},
+    {"label": "PR TIMES 2026-08-26 — 1,700만·110개국", "url": "https://prtimes.jp/main/html/rd/p/000000668.000071247.html", "verified_at": "2026-12-15"},
+    {"label": "NetEase Q3 2026 실적", "url": "https://quartr.com/events/netease-inc-9999-q3-2026_3gmsRewd", "verified_at": "2026-12-15"},
+    {"label": "PocketGamer.biz — 사전예약 1,700만 돌파 시점 보도", "url": "https://www.pocketgamer.biz/ananta-sets-january-2027-launch-date-as-pre-registration-passes-17m/", "verified_at": "2026-12-15"}
+  ]
+}

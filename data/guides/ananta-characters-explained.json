@@ -1,0 +1,284 @@
+{
+  "slug": "ananta-characters-explained",
+  "game": "ananta",
+  "published_at": "2026-12-15",
+  "updated_at": "2026-12-15",
+  "tags": ["characters", "factions"],
+  "title": {
+    "ko": "아난타 캐릭터 읽는 법 — 공식 6명, 보도 8명, NPC 2명",
+    "en": "Reading the ANANTA roster: six official profiles, eight reported names, two NPCs",
+    "zh-Hant": "讀懂《無限大》角色：官方 6 人、媒體報導 8 人、NPC 2 人"
+  },
+  "summary": {
+    "ko": "공식 사이트에 실린 6명과 보도에만 등장하는 이름을 섞지 않고 나눠, 출시 전에 무엇을 믿고 무엇을 보류해야 하는지 정리했습니다.",
+    "en": "The six profiles on the official site separated from names that only appear in press, so you can tell what to rely on before launch and what to hold back.",
+    "zh-Hant": "將官網刊載的 6 人與僅見於報導的名字分開整理，說明上市前哪些可採信、哪些應保留。"
+  },
+  "sections": [
+    {
+      "id": "official-six",
+      "title": {
+        "ko": "공식 사이트에 실린 6명",
+        "en": "The six on the official site",
+        "zh-Hant": "官網刊載的 6 人"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "아난타 공식 사이트의 캐릭터 탭에는 6명의 프로필이 게재되어 있습니다. 이 6명은 공식 소개가 있는 인물이라는 뜻이고, 출시 시점의 전체 플레이어블 목록과 같다는 뜻은 아닙니다.",
+            "en": "Six profiles are published on the character tab of the official ANANTA site. That means these six have an official introduction — not that they are the whole playable roster at launch.",
+            "zh-Hant": "《無限大》官網角色頁刊有 6 份簡介，代表這 6 人有官方介紹，並不代表他們就是上市時的全部可操作角色。"
+          }
+        },
+        {
+          "type": "table",
+          "head": [
+            {"ko": "이름", "en": "Name", "zh-Hant": "名稱"},
+            {"ko": "소속", "en": "Affiliation", "zh-Hant": "所屬"},
+            {"ko": "역할과 전투 스타일", "en": "Role and combat style", "zh-Hant": "定位與戰鬥風格"}
+          ],
+          "rows": [
+            [
+              {"ko": "캡틴", "en": "Captain", "zh-Hant": "Captain"},
+              {"ko": "A.C.D.", "en": "A.C.D.", "zh-Hant": "A.C.D."},
+              {"ko": "주인공. 촉수형 기관을 전투와 이동(스윙)에 함께 사용", "en": "Protagonist. Tentacle-like appendages for combat and for swinging movement", "zh-Hant": "主角。觸手狀機構同時用於戰鬥與擺盪移動"}
+            ],
+            [
+              {"ko": "시예", "en": "Shi Ye", "zh-Hant": "Shi Ye"},
+              {"ko": "A.C.D.", "en": "A.C.D.", "zh-Hant": "A.C.D."},
+              {"ko": "캡틴의 어린 시절 친구. 자금과 장비를 대는 쪽. 전투 스타일은 아직 공개되지 않음", "en": "The Captain's childhood friend, who bankrolls the operation and supplies gadgets. Combat style not shown yet", "zh-Hant": "隊長的兒時好友，提供資金與裝備；戰鬥風格尚未公布"}
+            ],
+            [
+              {"ko": "태피", "en": "Taffy", "zh-Hant": "Taffy"},
+              {"ko": "A.C.D. / Yeet Squad", "en": "A.C.D. / Yeet Squad", "zh-Hant": "A.C.D. / Yeet Squad"},
+              {"ko": "오토바이 배달원이자 Yeet Squad 창립 멤버. 오토바이로 싸움", "en": "Motorbike courier and founding member of the Yeet Squad. Fights with her motorbike", "zh-Hant": "機車外送員、Yeet Squad 創始成員，以機車戰鬥"}
+            ],
+            [
+              {"ko": "리치", "en": "Richie", "zh-Hant": "Richie"},
+              {"ko": "A.C.D. / NCCA", "en": "A.C.D. / NCCA", "zh-Hant": "A.C.D. / NCCA"},
+              {"ko": "순찰관. 주먹으로 체포하고 차량을 징발해 전투에 사용", "en": "Patrol officer. Makes arrests with her fists and commandeers vehicles in combat", "zh-Hant": "巡邏官，以拳頭逮人，並徵用車輛作戰"}
+            ],
+            [
+              {"ko": "잉롱(웨이 잉롱)", "en": "Wei Yinglong", "zh-Hant": "Wei Yinglong"},
+              {"ko": "Lingyun", "en": "Lingyun", "zh-Hant": "Lingyun"},
+              {"ko": "Lingyun의 21대 디렉터. 총샤오 용치 마을과 연결. 무기 미공개", "en": "The 21st director of Lingyun, tied to Longqi Village in Chongxiao. Weapon not shown", "zh-Hant": "Lingyun 第 21 任總監，與重霄龍栖村相關；武器未公布"}
+            ],
+            [
+              {"ko": "시모어", "en": "Seymour", "zh-Hant": "Seymour"},
+              {"ko": "독립", "en": "Independent", "zh-Hant": "獨立"},
+              {"ko": "RV에 사는 가면 쓴 해커. 신호 추적, 해킹과 로봇 거미 장비를 씀", "en": "A masked hacker living in an RV, tracking signals with hacking and robot-spider gadgets", "zh-Hant": "住在露營車裡的面具駭客，以駭客技術與機械蜘蛛裝備追蹤訊號"}
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": {
+            "ko": "표의 내용은 공식 사이트 프로필과 공식 지역 카드에서 확인된 범위만 옮겼습니다. 수치형 스탯(공격력·체력·스킬 계수)은 아직 공개되지 않았습니다.",
+            "en": "The table copies only what the official site profiles and official location cards state. Numeric stats — attack, HP, skill multipliers — are not public yet.",
+            "zh-Hant": "表格內容僅轉錄官網簡介與官方地區卡片所載範圍；數值型能力（攻擊力、生命值、技能係數）尚未公開。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reported-names",
+      "title": {
+        "ko": "보도에만 등장하는 이름 8명",
+        "en": "Eight names that appear only in press",
+        "zh-Hant": "僅見於報導的 8 個名字"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "아래 이름들은 보도·트레일러·팬 자료에서 확인되지만 공식 프로필이 없습니다. 출시 로스터에 포함되는지 확정되지 않았으므로, 이 사이트에서는 '미확인' 배지로 따로 표시합니다.",
+            "en": "These names appear in press, trailers and fan material but have no official profile. Whether they are in the launch roster is unconfirmed, so the site labels them as unconfirmed and keeps them apart.",
+            "zh-Hant": "以下名字見於報導、預告與粉絲資料，但沒有官方簡介。是否納入上市陣容尚未確定，本站以「未確認」標籤另行標示。"
+          }
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "아이린 — Dream Garden 메이드카페 매니저, 무술 (보도)",
+              "en": "Aileen — manager of the Dream Garden maid cafe, martial arts (reported)",
+              "zh-Hant": "Aileen — Dream Garden 女僕咖啡廳店長，武術（媒體報導）"
+            },
+            {
+              "ko": "앨런 — 부유한 학생이자 파트타임 모델, 하이테크 아이스 요요 (보도)",
+              "en": "Alan — a wealthy student and part-time model, high-tech ice yo-yos (reported)",
+              "zh-Hant": "Alan — 富裕學生兼職模特兒，高科技冰上溜溜球（媒體報導）"
+            },
+            {
+              "ko": "밴시 — 그래피티 아티스트, 페인트볼 미니건과 페인트통 수류탄 (보도)",
+              "en": "Bansy — graffiti artist, paintball minigun and paint-can grenades (reported)",
+              "zh-Hant": "Bansy — 塗鴉藝術家，彩彈機槍與油漆桶手榴彈（媒體報導）"
+            },
+            {
+              "ko": "딜라 — 백발의 수수께끼 여성, 클레이모어와 초자연 능력 (보도)",
+              "en": "Dila — a mysterious white-haired woman, claymore and supernatural powers (reported)",
+              "zh-Hant": "Dila — 神秘白髮女性，大劍與超自然能力（媒體報導）"
+            },
+            {
+              "ko": "라이카이아 — 여우족, 노바시티 총리 겸 NCCA 디렉터, 양손 창 (보도)",
+              "en": "Lykaia — fox woman, Prime Minister of Nova City and NCCA director, two-handed spear (reported)",
+              "zh-Hant": "Lykaia — 狐族，Nova City 總理兼 NCCA 總監，雙手長槍（媒體報導）"
+            },
+            {
+              "ko": "메카니카(메그) — 기계를 살아 움직이게 하는 엔지니어, 이능력으로 기계 조종 (보도)",
+              "en": "Mechanika (Meg) — an engineer who brings machines to life, animating them with an Esper ability (reported)",
+              "zh-Hant": "Mechanika（Meg）— 讓機械活起來的工程師，以異能驅動機械（媒體報導）"
+            },
+            {
+              "ko": "미미코 — 안경 쓴 스트리머, 태피의 친구 (보도)",
+              "en": "Mimiko — a glasses-wearing streamer and friend of Taffy (reported)",
+              "zh-Hant": "Mimiko — 戴眼鏡的實況主，Taffy 的朋友（媒體報導）"
+            },
+            {
+              "ko": "링고 — DPA에서 일하는 고등학생 (보도)",
+              "en": "Ringo — a high schooler working for the DPA (reported)",
+              "zh-Hant": "Ringo — 在 DPA 工作的高中生（媒體報導）"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "npc-layer",
+      "title": {
+        "ko": "NPC로 소개된 인물",
+        "en": "Figures introduced as NPCs",
+        "zh-Hant": "以 NPC 身分介紹的人物"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "빅터는 노바시티 다운타운 지역 카드에, 티에샨은 용치 마을의 무술 인물로 공식 지역 카드에 소개됐습니다. 둘 다 플레이어블이 아니라 지역 소개용 인물로, 캐릭터 DB에서 NPC로 분류합니다.",
+            "en": "Victor appears on the Downtown card for Nova City, and Tie Shan as a martial-arts figure of Longqi Village on the official location card. Neither is presented as playable; both are filed as NPCs in the database.",
+            "zh-Hant": "Victor 見於 Nova City 的 Downtown 地區卡片，Tie Shan 則以龍栖村的武術人物見於官方地區卡片。兩者皆非可操作角色，資料庫中歸為 NPC。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "factions",
+      "title": {
+        "ko": "소속과 세력",
+        "en": "Affiliations and factions",
+        "zh-Hant": "所屬與勢力"
+      },
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "A.C.D. — 플레이어가 속한 특수 태스크포스. 캡틴이 이끕니다.",
+              "en": "A.C.D. — the special task force the player joins, led by the Captain.",
+              "zh-Hant": "A.C.D. — 玩家所屬的特殊任務部隊，由隊長帶領。"
+            },
+            {
+              "ko": "NCCA — 리치가 소속된 기관으로 등장합니다. 라이카이아가 디렉터로 보도됐습니다. 조직의 성격은 아직 설명되지 않았습니다.",
+              "en": "NCCA — the body Richie is tied to; Lykaia is reported as its director. What the organisation does has not been explained.",
+              "zh-Hant": "NCCA — Richie 所屬的機構，據報導由 Lykaia 擔任總監；其組織性質尚未說明。"
+            },
+            {
+              "ko": "Lingyun — 잉롱이 21대 디렉터로 있는 조직.",
+              "en": "Lingyun — the body whose 21st director is Yinglong.",
+              "zh-Hant": "Lingyun — Yinglong 擔任第 21 任總監的組織。"
+            },
+            {
+              "ko": "Yeet Squad — 태피가 창립 멤버로 소개된 배달원 조직.",
+              "en": "Yeet Squad — a courier crew Taffy is introduced as a founding member of.",
+              "zh-Hant": "Yeet Squad — Taffy 為創始成員的外送團隊。"
+            },
+            {
+              "ko": "DPA — 링고가 일한다고 보도된 기관. 공식 설명은 없습니다.",
+              "en": "DPA — the organisation Ringo is reported to work for. No official description yet.",
+              "zh-Hant": "DPA — 據報導 Ringo 任職的機構，尚無官方說明。"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "이 밖에 도시에 나타나는 위협을 'Chaos'라고 부릅니다. 트레일러에는 교통을 마비시키는 개체가 등장했습니다. 세력 간 관계나 적대 구도는 아직 공개된 바가 없습니다.",
+            "en": "The threat the city faces is called Chaos; trailer footage showed an entity stalling traffic. How the factions relate to each other, and who is hostile to whom, has not been published.",
+            "zh-Hant": "城市面临的威脅被稱為「Chaos」，預告中出現造成交通癱瘓的個體。各勢力之間的關係與敵對結構尚未公開。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reading-the-database",
+      "title": {
+        "ko": "캐릭터 DB를 읽는 방법",
+        "en": "How to read the character database",
+        "zh-Hant": "如何閱讀角色資料庫"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "GMeta의 캐릭터 DB는 세 가지 배지로 나뉩니다. '공식 공개'는 공식 사이트에 프로필이 있는 인물, '미확인'은 보도·트레일러에 이름만 등장한 인물, 'NPC'는 공식 지역 카드에 나온 인물입니다. 배지를 누르면 그 분류만 남고, 검색창에 이름이나 역할을 넣으면 목록이 바로 좁혀집니다.",
+            "en": "The database splits entries into three badges: Official for people with a profile on the official site, Unconfirmed for names seen only in press or trailers, and NPC for figures on official location cards. Pressing a badge leaves only that group, and typing a name or role in the search box narrows the list at once.",
+            "zh-Hant": "資料庫以三種標籤區分：官方公開（官網設有簡介）、未確認（僅見於報導或預告的名字）、NPC（官方地區卡片中的人物）。點選標籤只顯示該分類，於搜尋框輸入名稱或定位即可立即篩選。"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "한국어 이름 중 일부는 공식 표기가 아니라 임시 음차입니다. 공식 번역이 나오면 그 표기로 고칩니다. 영어 이름을 함께 적어 두어 원문으로 검색해도 찾을 수 있게 했습니다.",
+            "en": "Some Korean names are provisional transliterations rather than official localisations; they are corrected when an official translation appears. English names sit alongside so that searching in the original spelling also finds the entry.",
+            "zh-Hant": "部分韓文名稱為暫定音譯，並非官方譯名，官方翻譯出現後將據以修正。條目中同時保留英文名，方便以原文拼寫搜尋。"
+          }
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": {
+        "ko": "캐릭터를 뽑기로 얻나요?",
+        "en": "Are characters obtained through gacha?",
+        "zh-Hant": "角色是靠抽卡取得嗎？"
+      },
+      "a": {
+        "ko": "캐릭터 가챠가 없다는 설명이 여러 매체에 보도됐습니다. 다만 공식 사이트 본문에는 아직 명시되지 않아 보도 기준 정보로 표시합니다.",
+        "en": "Multiple outlets report there is no character gacha. The official site does not state it in its own copy yet, so it stays labelled as press-reported.",
+        "zh-Hant": "多家媒體報導沒有角色轉蛋；惟官網本文尚未明載，本站仍標示為媒體報導資訊。"
+      }
+    },
+    {
+      "q": {
+        "ko": "공식 사이트에 없는 캐릭터는 출시 때 안 나오나요?",
+        "en": "Does a name missing from the official site mean it will not be in the game?",
+        "zh-Hant": "官網沒有的人氣角色，上市時就不會出現嗎？"
+      },
+      "a": {
+        "ko": "그렇다고 단정할 수 없습니다. 공식 프로필이 없다는 것은 소개가 아직 없다는 뜻이고, 출시 로스터에 없다는 발표도 없습니다. 그래서 '미확인'으로만 표시합니다.",
+        "en": "No. Having no official profile means no introduction has been published, not that the character is out of the launch roster — no such announcement exists either way. That is why they are marked unconfirmed.",
+        "zh-Hant": "不能斷定。沒有官方簡介代表尚未介紹，並未宣布不在上市陣容中；因此僅標示為「未確認」。"
+      }
+    },
+    {
+      "q": {
+        "ko": "한국어 이름은 공식 표기인가요?",
+        "en": "Are the Korean names official?",
+        "zh-Hant": "韓文名稱是官方譯名嗎？"
+      },
+      "a": {
+        "ko": "아닙니다. 공식 중문·한국어 표기가 공개되지 않아 임시 음차를 쓰고 있고, 공식 표기가 나오면 그에 맞춰 고칩니다.",
+        "en": "No. With no official Chinese or Korean localisation published, provisional transliterations are used and corrected once official spellings appear.",
+        "zh-Hant": "不是。官方中文與韓文譯名尚未公布，暫用音譯；官方譯名出現後將據以修正。"
+      }
+    }
+  ],
+  "sources": [
+    {"label": "anantagame.com — 캐릭터 탭", "url": "https://www.anantagame.com/", "verified_at": "2026-12-15"},
+    {"label": "PR TIMES 2026-08-26 — 캐릭터·도시 공개", "url": "https://prtimes.jp/main/html/rd/p/000000668.000071247.html", "verified_at": "2026-12-15"},
+    {"label": "Gamers Together 2026-11-09 — 캐릭터 정리", "url": "https://gamerstogether.cz/en/ananta-characters/", "verified_at": "2026-12-15"},
+    {"label": "Wikipedia — ANANTA", "url": "https://en.wikipedia.org/wiki/ANANTA", "verified_at": "2026-12-15"}
+  ]
+}

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-game="ananta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>無限大 武器傷害、DPS 與 TTK 計算器 · GMeta</title>
+<meta name="description" content="《無限大》武器傷害、DPS 與 TTK 計算器。輸入基礎傷害、射速、暴擊、防禦與抗性即時比較；正式資料接上前為範例模式。">
+<link rel="canonical" href="https://goldmir-95.github.io/Partner/zh-hant/ananta/tools/calculator/">
+<link rel="alternate" hreflang="ko" href="https://goldmir-95.github.io/Partner/ko/ananta/tools/calculator/">
+<link rel="alternate" hreflang="en" href="https://goldmir-95.github.io/Partner/en/ananta/tools/calculator/">
+<link rel="alternate" hreflang="zh-Hant" href="https://goldmir-95.github.io/Partner/zh-hant/ananta/tools/calculator/">
+<link rel="alternate" hreflang="x-default" href="https://goldmir-95.github.io/Partner/en/ananta/tools/calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GMeta">
+<meta property="og:title" content="無限大 武器傷害、DPS 與 TTK 計算器 · GMeta">
+<meta property="og:description" content="《無限大》武器傷害、DPS 與 TTK 計算器。輸入基礎傷害、射速、暴擊、防禦與抗性即時比較；正式資料接上前為範例模式。">
+<meta property="og:url" content="https://goldmir-95.github.io/Partner/zh-hant/ananta/tools/calculator/">
+<meta property="og:image" content="https://goldmir-95.github.io/Partner/assets/img/og.png">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="無限大 武器傷害、DPS 與 TTK 計算器 · GMeta">
+<meta name="twitter:description" content="《無限大》武器傷害、DPS 與 TTK 計算器。輸入基礎傷害、射速、暴擊、防禦與抗性即時比較；正式資料接上前為範例模式。">
+<meta name="theme-color" content="#08090f">
+
+<link rel="icon" href="/Partner/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/Partner/assets/css/style.css?v=1881b67ac1">
+<link rel="alternate" type="application/rss+xml" title="GMeta" href="/Partner/feed.xml">
+<meta name="search-index" content="/Partner/assets/data/search-1881b67ac1.json">
+<style>:root{--accent:#ff2e63;--accent-soft:rgba(255, 46, 99, 0.14);--accent-line:rgba(255, 46, 99, 0.32);--accent-gradient:linear-gradient(140deg, #ff2e63, #7a1030);}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"無限大","alternateName":["ANANTA"],"url":"https://goldmir-95.github.io/Partner/zh-hant/ananta/tools/calculator/","description":"《無限大》武器傷害、DPS 與 TTK 計算器。輸入基礎傷害、射速、暴擊、防禦與抗性即時比較；正式資料接上前為範例模式。","applicationCategory":"Game","inLanguage":["ko","en","zh-Hant"],"publisher":{"@type":"Organization","name":"NetEase Games"},"author":{"@type":"Organization","name":"Naked Rain"},"gamePlatform":["PC","Steam","PS5","iOS","Android"],"releaseDate":"2027-01-15"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"遊戲列表","item":"https://goldmir-95.github.io/Partner/zh-hant/"},{"@type":"ListItem","position":2,"name":"無限大","item":"https://goldmir-95.github.io/Partner/zh-hant/ananta/"},{"@type":"ListItem","position":3,"name":"傷害計算器","item":"https://goldmir-95.github.io/Partner/zh-hant/ananta/tools/calculator/"}]}]}</script>
+
+</head>
+<body data-lang="zh-Hant" data-page="calculator" data-game="ananta">
+<a class="skip" href="#main">跳至主要內容</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/Partner/zh-hant/">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <span class="brand-text">GMeta</span>
+    </a>
+    <button class="search-trigger" type="button" data-search-open aria-label="搜尋">
+      <span class="search-trigger-icon" aria-hidden="true">⌕</span>
+      <span class="search-trigger-text">搜尋</span>
+      <kbd class="search-trigger-key" aria-hidden="true">/</kbd>
+    </button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="visually-hidden">選單</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="主選單">
+      <ul>
+        <li><a class="nav-link" href="/Partner/zh-hant/">遊戲列表</a></li>
+        <li><a class="nav-link" href="/Partner/zh-hant/guides/">指南</a></li>
+        <li><a class="nav-link" href="/Partner/zh-hant/#roadmap">路線圖</a></li>
+        <li><a class="nav-link" href="/Partner/zh-hant/about/">關於</a></li>
+      </ul>
+      <div class="lang-switch" role="group" aria-label="語言">
+        <a href="/Partner/ko/ananta/tools/calculator/" hreflang="ko">한국어</a><a href="/Partner/en/ananta/tools/calculator/" hreflang="en">English</a><a href="/Partner/zh-hant/ananta/tools/calculator/" hreflang="zh-Hant" aria-current="true">繁體中文</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<div class="subnav-wrap"><div class="wrap subnav" role="navigation" aria-label="切換遊戲"><div class="tab-list"><a class="tab" href="/Partner/zh-hant/ananta/">遊戲首頁</a><a class="tab" href="/Partner/zh-hant/ananta/characters/">角色資料庫</a><a class="tab" href="/Partner/zh-hant/ananta/tools/calculator/" aria-current="page">傷害計算器</a><a class="tab" href="/Partner/zh-hant/ananta/map/">地圖中心</a></div><a class="tab tab--back" href="/Partner/zh-hant/">← 返回遊戲列表</a></div></div>
+<main id="main">
+
+<section class="section">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/Partner/zh-hant/">遊戲列表</a><span>/</span><a href="/Partner/zh-hant/ananta/">無限大</a><span>/</span><span aria-current="page">傷害計算器</span></nav>
+    <div class="section-head">
+      <h1>武器傷害／TTK 計算器 <span class="h1-count">無限大</span></h1>
+      <p>輸入基礎傷害、射速、暴擊、防禦與抗性，DPS 與擊殺時間即時更新。</p>
+    </div>
+    <div class="notice" style="margin-bottom:1.25rem">
+      <div><strong>範例／測試資料（上市後自動更新）</strong><br>目前為範例模式，下列武器與數值僅供展示計算器功能，並非遊戲實際資料；上市後將由自動更新流程替換為正式數值。</div>
+    </div>
+
+    <div class="calc-layout">
+      <form class="card card-pad" id="calc-form" onsubmit="return false">
+        <div class="field">
+          <label for="in-preset">武器預設</label>
+          <select id="in-preset"><option value="sample-ar-01">範例突擊步槍 A</option><option value="sample-smg-01">範例衝鋒槍 B</option><option value="sample-dmr-01">範例精準步槍 C</option><option value="sample-sg-01">範例霰彈槍 D</option><option value="sample-hc-01">範例手砲 E</option><option value="sample-lmg-01">範例輕機槍 F</option></select>
+        </div>
+        <div class="field-pair">
+          <div class="field"><label for="in-base">基礎傷害（每發）</label><input id="in-base" type="number" inputmode="decimal" value="42" step="0.1" min="0"></div>
+          <div class="field"><label for="in-pellets">每發彈丸數</label><input id="in-pellets" type="number" inputmode="decimal" value="1" step="1" min="0"></div>
+        </div>
+        <div class="field-pair">
+          <div class="field"><label for="in-rpm">射速（RPM）</label><input id="in-rpm" type="number" inputmode="decimal" value="600" step="1" min="0"></div>
+          <div class="field"><label for="in-crit-rate">暴擊率（%）</label><input id="in-crit-rate" type="number" inputmode="decimal" value="15.0" step="0.1" min="0"></div>
+        </div>
+        <div class="field-pair">
+          <div class="field"><label for="in-crit-mult">暴擊倍率（x）</label><input id="in-crit-mult" type="number" inputmode="decimal" value="1.6" step="0.05" min="1"></div>
+          <div class="field"><label for="in-k">防禦常數 K</label><input id="in-k" type="number" inputmode="decimal" value="1000" step="10" min="1"></div>
+        </div>
+        <hr style="border:0;border-top:1px solid var(--border);margin:1rem 0">
+        <div class="field">
+          <label for="in-target">目標預設</label>
+          <select id="in-target"><option value="sample-dummy">範例訓練假人</option><option value="sample-elite">範例精英敵人</option></select>
+        </div>
+        <div class="field-pair">
+          <div class="field"><label for="in-defense">目標防禦力</label><input id="in-defense" type="number" inputmode="decimal" value="300" step="10" min="0"></div>
+          <div class="field"><label for="in-resistance">抗性減傷（%）</label><input id="in-resistance" type="number" inputmode="decimal" value="10.0" step="0.5" min="0"></div>
+        </div>
+        <div class="field"><label for="in-hp">目標 HP</label><input id="in-hp" type="number" inputmode="decimal" value="12000" step="100" min="1"></div>
+        <div class="meta-row" style="margin-top:.4rem">
+          <button class="btn" type="button" id="btn-reset">重設</button>
+        </div>
+      </form>
+
+      <div>
+        <div class="output-grid"><div class="output primary"><div class="k">有效 DPS（計入防禦與抗性）</div><div class="v"><span id="out-effective">316.94</span></div></div><div class="output primary"><div class="k">TTK（擊殺時間）</div><div class="v"><span id="out-ttk">37.86 秒</span></div></div><div class="output"><div class="k">期望 DPS（含暴擊）</div><div class="v"><span id="out-expected">457.8</span></div></div><div class="output"><div class="k">非暴擊 DPS</div><div class="v"><span id="out-noncrit">420.0</span></div></div><div class="output"><div class="k">所需彈數</div><div class="v"><span id="out-shots">379</span></div></div><div class="output"><div class="k">減傷率</div><div class="v"><span id="out-mitigation">23.1%</span></div></div></div>
+        <p class="small muted" style="margin:.7rem 0 0">變更任一數值，表格與圖表立即重算。</p>
+
+        <div class="card card-pad" style="margin-top:1.25rem">
+          <h2 style="font-size:1.05rem">TTK 比較</h2>
+          <p class="small muted" style="margin-top:-.3rem">越短越好，以目前目標 HP 為準。</p>
+          <div class="chart" id="chart">
+          <div class="chart-row is-active"><span class="chart-label">範例突擊步槍 A</span><span class="chart-track"><span class="chart-bar" style="width:59.1%"></span></span><span class="chart-value">37.86 秒</span></div>
+          <div class="chart-row"><span class="chart-label">範例衝鋒槍 B</span><span class="chart-track"><span class="chart-bar" style="width:66.1%"></span></span><span class="chart-value">42.33 秒</span></div>
+          <div class="chart-row"><span class="chart-label">範例精準步槍 C</span><span class="chart-track"><span class="chart-bar" style="width:60.1%"></span></span><span class="chart-value">38.52 秒</span></div>
+          <div class="chart-row"><span class="chart-label">範例霰彈槍 D</span><span class="chart-track"><span class="chart-bar" style="width:100.0%"></span></span><span class="chart-value">64.06 秒</span></div>
+          <div class="chart-row"><span class="chart-label">範例手砲 E</span><span class="chart-track"><span class="chart-bar" style="width:98.2%"></span></span><span class="chart-value">62.92 秒</span></div>
+          <div class="chart-row"><span class="chart-label">範例輕機槍 F</span><span class="chart-track"><span class="chart-bar" style="width:54.8%"></span></span><span class="chart-value">35.09 秒</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:2.5rem">
+      <h2>預設比較表</h2>
+      <p>所有預設以相同的防禦、抗性與目標 HP 計算。</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr>
+            <th>武器</th>
+            <th class="num">基礎傷害</th>
+            <th class="num">RPM</th>
+            <th class="num">暴擊</th>
+            <th class="num">有效 DPS</th>
+            <th class="num">TTK</th>
+          </tr>
+        </thead>
+        <tbody id="compare-body">
+          <tr class="is-active"><td>範例突擊步槍 A</td><td class="num">42</td><td class="num">600</td><td class="num">15% / 1.6x</td><td class="num">316.94</td><td class="num">37.86 秒</td></tr>
+          <tr><td>範例衝鋒槍 B</td><td class="num">26</td><td class="num">900</td><td class="num">10% / 1.5x</td><td class="num">283.5</td><td class="num">42.33 秒</td></tr>
+          <tr><td>範例精準步槍 C</td><td class="num">120</td><td class="num">180</td><td class="num">25% / 2.0x</td><td class="num">311.54</td><td class="num">38.52 秒</td></tr>
+          <tr><td>範例霰彈槍 D</td><td class="num">176</td><td class="num">90</td><td class="num">5% / 1.5x</td><td class="num">187.34</td><td class="num">64.06 秒</td></tr>
+          <tr><td>範例手砲 E</td><td class="num">95</td><td class="num">150</td><td class="num">20% / 1.8x</td><td class="num">190.73</td><td class="num">62.92 秒</td></tr>
+          <tr><td>範例輕機槍 F</td><td class="num">38</td><td class="num">750</td><td class="num">8% / 1.5x</td><td class="num">342.0</td><td class="num">35.09 秒</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card card-pad" style="margin-top:1.5rem">
+      <h2 style="font-size:1.05rem">計算式</h2>
+      <div class="formula"><ul><li>非暴擊 DPS = 基礎傷害 ×（RPM ÷ 60）</li><li>期望 DPS = 基礎傷害 ×（1 + 暴擊率 ×（暴擊倍率 − 1））×（RPM ÷ 60）</li><li>減傷率 = 防禦力 ÷（防禦力 + K）</li><li>有效 DPS = 期望 DPS ×（1 − 減傷率）×（1 − 抗性）</li><li>TTK = 目標 HP ÷ 有效 DPS；所需彈數 = ⌈目標 HP ÷（每發期望傷害 ×（1 − 減傷率）×（1 − 抗性））⌉</li></ul><p>防禦常數 K 用來擬合遊戲的減傷曲線，預設 1000 為範例基準；官方公式公布後只需調整此值。</p></div>
+    </div>
+  </div>
+</section>
+<script>window.__CALC__ = {"defenseConstant": 1000, "unit": "秒", "activeId": "sample-ar-01", "weapons": [{"id": "sample-ar-01", "name": "範例突擊步槍 A", "base": 42, "pellets": 1, "rpm": 600, "critRate": 0.15, "critMult": 1.6}, {"id": "sample-smg-01", "name": "範例衝鋒槍 B", "base": 26, "pellets": 1, "rpm": 900, "critRate": 0.1, "critMult": 1.5}, {"id": "sample-dmr-01", "name": "範例精準步槍 C", "base": 120, "pellets": 1, "rpm": 180, "critRate": 0.25, "critMult": 2.0}, {"id": "sample-sg-01", "name": "範例霰彈槍 D", "base": 22, "pellets": 8, "rpm": 90, "critRate": 0.05, "critMult": 1.5}, {"id": "sample-hc-01", "name": "範例手砲 E", "base": 95, "pellets": 1, "rpm": 150, "critRate": 0.2, "critMult": 1.8}, {"id": "sample-lmg-01", "name": "範例輕機槍 F", "base": 38, "pellets": 1, "rpm": 750, "critRate": 0.08, "critMult": 1.5}], "targets": [{"id": "sample-dummy", "name": "範例訓練假人", "hp": 12000, "defense": 300, "resistance": 0.1}, {"id": "sample-elite", "name": "範例精英敵人", "hp": 45000, "defense": 800, "resistance": 0.25}]};</script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-games-wrap">
+      <p class="footer-games-label">GMeta</p>
+      <ul class="footer-games"><li><a href="/Partner/zh-hant/ananta/">無限大</a></li>
+        <li><a href="/Partner/zh-hant/palworld-mobile/">幻獸帕魯 Mobile</a></li>
+        <li><a href="/Partner/zh-hant/dednet/">PUBG: DED.NET</a></li></ul>
+    </div>
+    <p class="footer-disclaimer">非官方粉絲網站，與各遊戲開發商、發行商無合作或授權關係；遊戲名稱與商標屬各自權利人所有。</p>
+    <p class="footer-policy">所有數值皆附來源與查核日，未確認的值留空，範例一律標示為範例。</p>
+    <p class="footer-built">靜態網站 · 由 data/registry.json 與 data/games/* 自動建置 · 2026-12-15</p>
+    <ul class="footer-policy-links">
+      <li><a href="/Partner/zh-hant/guides/">指南</a></li>
+      <li><a href="/Partner/zh-hant/about/">關於本站</a></li>
+      <li><a href="/Partner/zh-hant/contact/">聯絡我們</a></li>
+      <li><a href="/Partner/zh-hant/privacy/">隱私權政策</a></li>
+      <li><a href="/Partner/zh-hant/terms/">使用條款</a></li>
+    </ul>
+    <ul class="footer-links">
+      <li><a href="https://www.anantagame.com/" rel="noopener nofollow" target="_blank">anantagame.com</a></li>
+      <li><a href="https://store.steampowered.com/app/4814120/" rel="noopener nofollow" target="_blank">Steam (app 4814120)</a></li>
+      <li><a href="https://prtimes.jp/main/html/rd/p/000000668.000071247.html" rel="noopener nofollow" target="_blank">PR TIMES — 2027-01-15 announcement</a></li>
+      <li><a href="https://quartr.com/events/netease-inc-9999-q3-2026_3gmsRewd" rel="noopener nofollow" target="_blank">NetEase Q3 2026 results (2026-11-19)</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="search-overlay" data-search-overlay hidden>
+  <div class="search-overlay-backdrop" data-search-close></div>
+  <div class="search-overlay-panel" role="dialog" aria-modal="true" aria-label="搜尋結果">
+    <button class="search-overlay-close" type="button" data-search-close aria-label="關閉搜尋">×</button>
+    <form class="quick-search quick-search--overlay" role="search" data-search-box autocomplete="off">
+      <label class="visually-hidden" for="q-overlay">搜尋</label>
+      <div class="quick-search-field">
+        <span class="quick-search-icon" aria-hidden="true">⌕</span>
+        <input id="q-overlay" type="search" name="q" data-search-input placeholder="搜尋遊戲與頁面"
+               aria-label="搜尋" aria-expanded="false" aria-controls="q-overlay-results"
+               role="combobox" aria-autocomplete="list">
+        <button class="quick-search-clear" type="button" data-search-clear hidden aria-label="關閉搜尋">×</button>
+      </div>
+      <p class="quick-search-hint">↑↓ 移動 · Enter 開啟 · Esc 關閉</p>
+      <div class="quick-search-panel" data-search-panel>
+        <p class="quick-search-status" data-search-status hidden>正在載入搜尋索引…</p>
+        <ul class="quick-search-list" id="q-overlay-results" role="listbox" aria-label="搜尋結果" data-search-results></ul>
+        <p class="quick-search-empty" data-search-empty hidden>沒有相符的遊戲或頁面。</p>
+      </div>
+    </form>
+  </div>
+</div>
+<script src="/Partner/assets/js/app.js?v=1881b67ac1" defer></script>
+<script src="/Partner/assets/js/search.js?v=1881b67ac1" defer></script>
+<script src="/Partner/assets/js/calculator.js?v=1881b67ac1" defer></script>
+</body>
+</html>

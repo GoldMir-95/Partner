@@ -1,0 +1,250 @@
+{
+  "slug": "new-releases-2027",
+  "game": null,
+  "published_at": "2026-12-15",
+  "updated_at": "2026-12-15",
+  "tags": ["comparison", "2027", "release"],
+  "title": {
+    "ko": "2027년 신작 셋 비교 — 아난타 · 팰월드 모바일 · PUBG: DED.NET",
+    "en": "Three 2027 releases compared: ANANTA, Palworld Mobile and PUBG: DED.NET",
+    "zh-Hant": "2027 年三款新作比較：《無限大》、《幻獸帕魯 Mobile》、《PUBG: DED.NET》"
+  },
+  "summary": {
+    "ko": "같은 해에 겹친 세 게임을 플랫폼·장르·확인된 정보의 양으로 나란히 놓고, 무엇을 근거로 고를 수 있는지 정리했습니다.",
+    "en": "Three games landing in the same year, lined up by platform, genre and how much is actually confirmed — and what you can base a choice on.",
+    "zh-Hant": "將同年登場的三款作品依平台、類型與已確認資訊量並列比較，說明可依據什麼來選擇。"
+  },
+  "sections": [
+    {
+      "id": "three-in-one-year",
+      "title": {
+        "ko": "한 해에 셋",
+        "en": "Three in one year",
+        "zh-Hant": "同一年三款"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "GMeta에 등록된 세 게임이 모두 2027년을 향하고 있습니다. 아난타는 2027년 1월 15일로 날짜가 확정됐고, 팰월드 모바일과 PUBG: DED.NET은 2027년으로만 안내된 상태입니다. 확실한 정도가 다르므로, 세 게임을 같은 무게로 비교하면 판단을 그르치기 쉽습니다.",
+            "en": "All three games registered on GMeta point at 2027. ANANTA has a fixed date, January 15, 2027; Palworld Mobile and PUBG: DED.NET are announced only as 2027. The certainty differs, so weighing all three equally easily leads to a bad call.",
+            "zh-Hant": "GMeta 收錄的三款作品都以 2027 年為目標。《無限大》已確定為 2027 年 1 月 15 日，《幻獸帕魯 Mobile》與《PUBG: DED.NET》僅公布為 2027 年。確定程度不同，若以相同權重比較容易誤判。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ananta",
+      "title": {
+        "ko": "아난타 — 날짜가 확정된 쪽",
+        "en": "ANANTA: the one with a date",
+        "zh-Hant": "《無限大》：日期已確定"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "넷이즈·Naked Rain의 도시 오픈월드 액션 RPG로, 2027년 1월 15일 PC·PS5·iOS·Android에 전세계 동시 출시됩니다. 무료 플레이이고 캐릭터 가챠가 없다는 설명이 보도됐습니다. 세 게임 중 공개된 정보가 가장 많아, 지금 캐릭터·도시·과금 구조까지 확인할 수 있는 유일한 작품입니다.",
+            "en": "NetEase and Naked Rain's urban open-world action RPG launches worldwide on January 15, 2027 for PC, PS5, iOS and Android. It is free to play, with no character gacha reported. It has the most published information of the three — the only one where characters, cities and monetisation can be checked today.",
+            "zh-Hant": "網易與 Naked Rain 的城市開放世界動作 RPG，2027 年 1 月 15 日於 PC、PS5、iOS、Android 全球同步上市。免費遊玩，據報導沒有角色轉蛋。三款中公開資訊最多，也是目前唯一能確認角色、城市與收費結構的作品。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "palworld-mobile",
+      "title": {
+        "ko": "팰월드 모바일 — 이름이 비슷한 두 게임",
+        "en": "Palworld Mobile: two games, similar names",
+        "zh-Hant": "《幻獸帕魯 Mobile》：名稱相近的兩款遊戲"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "크래프톤(PUBG Studios)이 원작 팰월드 IP로 만드는 모바일 게임입니다. 2026년 11월 10일 실적 발표에서 2027년 라인업에 포함됐고, 2026년 말 클로즈드 베타 후 2027년 정식 출시라는 보도가 나왔습니다. 공식 사이트와 고객지원 센터가 한국어를 포함해 운영 중입니다.",
+            "en": "A mobile game built on the Palworld IP by Krafton (PUBG Studios). It entered Krafton's 2027 line-up in the November 10, 2026 earnings call, and reports describe a closed beta by late 2026 with a full launch in 2027. The official site and support centre are live, Korean included.",
+            "zh-Hant": "由 Krafton（PUBG Studios）以《幻獸帕魯》IP 打造的手機遊戲。2026 年 11 月 10 日財報中列入 2027 年陣容，並有報導稱 2026 年底進行封測、2027 年正式上市。官方網站與客服中心已上線，含韓文。"
+          }
+        },
+        {
+          "type": "note",
+          "text": {
+            "ko": "가레나가 한국에서 준비하는 '팰월드 온라인'과는 다른 게임입니다. 이름이 비슷해 검색에서 섞이기 쉬우니, 기사 날짜와 개발사를 함께 확인하세요.",
+            "en": "This is not the same game as 'Palworld Online', which Garena is preparing for Korea. The names are easy to confuse in search results — check the article date and the developer together.",
+            "zh-Hant": "本作與 Garena 在韓國籌備的《幻獸帕魯 Online》並非同一款遊戲。名稱相近，搜尋時容易混淆，請同時確認報導日期與開發商。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dednet",
+      "title": {
+        "ko": "PUBG: DED.NET — 콘솔 우선 FPS",
+        "en": "PUBG: DED.NET: console-first FPS",
+        "zh-Hant": "《PUBG: DED.NET》：主機優先 FPS"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "PUBG Madison이 개발하고 크래프톤이 퍼블리싱합니다. 1990년대 대체 역사 'Cascadia'를 배경으로 한 FPS에 로그라이트를 얹은 구조로, 매치 사이에 덱을 고르는 방식이 보도됐습니다. 60인 라스트 스쿼드, 2.5×2.5km 맵이라는 설명도 함께 전해졌습니다.",
+            "en": "Developed by PUBG Madison and published by Krafton. It is an FPS set in Cascadia, an alternate-history 1990s, with roguelite layers — reports describe picking a deck between matches. A 60-player last squad on a 2.5×2.5 km map is also reported.",
+            "zh-Hant": "由 PUBG Madison 開發、Krafton 發行。以架空 1990 年代「Cascadia」為舞台，結合 FPS 與 Roguelite；據報導在對局之間構築牌組，並為 60 人最後小隊、2.5×2.5 公里地圖。"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "2026년 8월 25일 Gamescom에서 공개됐고, 10월 9일부터 12일까지 클로즈드 베타를 진행했습니다. 크래프톤 CEO가 Gamescom 반응이 좋았던 두 작품 중 하나로 언급했다는 보도도 있습니다. 콘솔 우선으로 PC·PS5·Xbox를 대상으로 하지만, 플랫폼별 출시 순서는 아직 없습니다.",
+            "en": "It was revealed at Gamescom on August 25, 2026, with a closed beta from October 9 to 12. Krafton's CEO is reported to have named it one of the two strongest Gamescom reactions. It is console-first, targeting PC, PS5 and Xbox, but the platform rollout order is not set.",
+            "zh-Hant": "2026 年 8 月 25 日於 Gamescom 公開，10 月 9 日至 12 日進行封測。有報導稱 Krafton CEO 將其列為 Gamescom 反應最佳的兩款作品之一。以主機優先對應 PC、PS5、Xbox，惟各平台上市順序尚未公布。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "side-by-side",
+      "title": {
+        "ko": "나란히 놓고 보기",
+        "en": "Side by side",
+        "zh-Hant": "並列比較"
+      },
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            {"ko": "항목", "en": "Item", "zh-Hant": "項目"},
+            {"ko": "아난타", "en": "ANANTA", "zh-Hant": "《無限大》"},
+            {"ko": "팰월드 모바일", "en": "Palworld Mobile", "zh-Hant": "《幻獸帕魯 Mobile》"},
+            {"ko": "PUBG: DED.NET", "en": "PUBG: DED.NET", "zh-Hant": "《PUBG: DED.NET》"}
+          ],
+          "rows": [
+            [
+              {"ko": "개발·퍼블리싱", "en": "Developer / publisher", "zh-Hant": "開發／發行"},
+              {"ko": "Naked Rain / 넷이즈", "en": "Naked Rain / NetEase", "zh-Hant": "Naked Rain／網易"},
+              {"ko": "PUBG Studios / 크래프톤", "en": "PUBG Studios / Krafton", "zh-Hant": "PUBG Studios／Krafton"},
+              {"ko": "PUBG Madison / 크래프톤", "en": "PUBG Madison / Krafton", "zh-Hant": "PUBG Madison／Krafton"}
+            ],
+            [
+              {"ko": "일정", "en": "Schedule", "zh-Hant": "時程"},
+              {"ko": "2027-01-15 확정", "en": "2027-01-15, confirmed", "zh-Hant": "2027-01-15 已確定"},
+              {"ko": "2027년 (날짜 미정)", "en": "2027, date TBD", "zh-Hant": "2027 年（日期未定）"},
+              {"ko": "2027년 (날짜 미정)", "en": "2027, date TBD", "zh-Hant": "2027 年（日期未定）"}
+            ],
+            [
+              {"ko": "플랫폼", "en": "Platforms", "zh-Hant": "平台"},
+              {"ko": "PC·PS5·iOS·Android", "en": "PC, PS5, iOS, Android", "zh-Hant": "PC、PS5、iOS、Android"},
+              {"ko": "모바일", "en": "Mobile", "zh-Hant": "手機"},
+              {"ko": "PC·PS5·Xbox", "en": "PC, PS5, Xbox", "zh-Hant": "PC、PS5、Xbox"}
+            ],
+            [
+              {"ko": "장르", "en": "Genre", "zh-Hant": "類型"},
+              {"ko": "도시 오픈월드 액션 RPG", "en": "Urban open-world action RPG", "zh-Hant": "城市開放世界動作 RPG"},
+              {"ko": "팰 수집·생존", "en": "Creature collection and survival", "zh-Hant": "幻獸收集與生存"},
+              {"ko": "FPS + 로그라이트", "en": "FPS plus roguelite", "zh-Hant": "FPS 與 Roguelite"}
+            ],
+            [
+              {"ko": "과금", "en": "Monetisation", "zh-Hant": "收費"},
+              {"ko": "무료 플레이(꾸미기 중심 보도)", "en": "Free to play, cosmetics reported", "zh-Hant": "免費遊玩（據報導以外觀為主）"},
+              {"ko": "미공개", "en": "Not announced", "zh-Hant": "未公布"},
+              {"ko": "미공개", "en": "Not announced", "zh-Hant": "未公布"}
+            ],
+            [
+              {"ko": "정보 공개 정도", "en": "How much is public", "zh-Hant": "資訊公開程度"},
+              {"ko": "많음 — 캐릭터·도시·사전예약", "en": "High — characters, cities, pre-registration", "zh-Hant": "多 — 角色、城市、事前登錄"},
+              {"ko": "적음 — 라인업·사이트만", "en": "Low — line-up and site only", "zh-Hant": "少 — 僅陣容與官網"},
+              {"ko": "중간 — 공개·CBT·구조 보도", "en": "Medium — reveal, CBT, structure reported", "zh-Hant": "中 — 公開、封測、結構報導"}
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-to-choose",
+      "title": {
+        "ko": "무엇으로 고를까",
+        "en": "What to choose on",
+        "zh-Hant": "依什麼來選"
+      },
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "플랫폼이 먼저다 — 폰만 있다면 팰월드 모바일과 아난타 모바일이, 콘솔이 있다면 아난타와 DED.NET이 선택지에 들어옵니다.",
+              "en": "Platform first — phone only puts Palworld Mobile and ANANTA's mobile build in play; a console puts ANANTA and DED.NET in play.",
+              "zh-Hant": "先看平台 — 只有手機時可考慮《幻獸帕魯 Mobile》與《無限大》手遊版；有主機時則為《無限大》與《DED.NET》。"
+            },
+            {
+              "ko": "장르가 갈린다 — 도시 탐험·캐릭터 수집(아난타), 생존·수집(팰월드 모바일), 경쟁 FPS( DED.NET)은 겹치는 부분이 적습니다.",
+              "en": "Genre splits them — city exploration and characters (ANANTA), survival and collection (Palworld Mobile), competitive FPS (DED.NET) overlap little.",
+              "zh-Hant": "類型差異明顯 — 城市探索與角色（《無限大》）、生存與收集（《幻獸帕魯 Mobile》）、競技 FPS（《DED.NET》）重疊不多。"
+            },
+            {
+              "ko": "정보의 확실성은 다르다 — 지금 계획을 세우려면 날짜가 확정된 아난타가 기준점이 됩니다.",
+              "en": "Certainty differs — for planning now, ANANTA with its fixed date is the reference point.",
+              "zh-Hant": "確定程度不同 — 若要現在規劃，日期已定的《無限大》可作為基準。"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "세 게임 모두 이 사이트에 페이지가 있고, 새 정보가 확인되면 각 페이지와 이 글이 함께 갱신됩니다. 한 게임을 정했다면 그 게임 페이지를 즐겨찾기에 두는 편이 가장 빠릅니다.",
+            "en": "All three have pages on this site; when new information is confirmed, those pages and this article are updated together. Once you have picked one, bookmarking its page is the fastest route.",
+            "zh-Hant": "三款在本站皆有頁面；確認新資訊時，各頁面與本文將同步更新。若已選定一款，將其頁面加入書籤最為便利。"
+          }
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": {
+        "ko": "세 게임을 다 사야 하나요?",
+        "en": "Do I have to buy all three?",
+        "zh-Hant": "三款都要買嗎？"
+      },
+      "a": {
+        "ko": "아난타는 무료 플레이로 안내됐고, 나머지 둘의 과금 방식은 공개되지 않았습니다. 구매 계획을 세우려면 먼저 가격·모델 발표를 확인해야 합니다.",
+        "en": "ANANTA is announced as free to play; monetisation for the other two is unpublished. Any purchase plan has to wait for price and model announcements.",
+        "zh-Hant": "《無限大》已宣布免費遊玩，其餘兩款收費方式尚未公布；若打算購買，需先確認價格與收費模式的公告。"
+      }
+    },
+    {
+      "q": {
+        "ko": "PUBG: DED.NET은 한국에서도 서비스되나요?",
+        "en": "Will PUBG: DED.NET be available in Korea?",
+        "zh-Hant": "《PUBG: DED.NET》韓國也會營運嗎？"
+      },
+      "a": {
+        "ko": "국내 정식 서비스 형태는 확인되지 않았습니다. 지역·플랫폼 출시 순서가 공개되면 이 글과 게임 페이지에 반영합니다.",
+        "en": "The Korean service details are unconfirmed. When regional and platform rollout order is published, it is reflected here and on the game page.",
+        "zh-Hant": "韓國正式服務形式尚未確認；地區與平台上市順序公布後，將更新本文與遊戲頁面。"
+      }
+    },
+    {
+      "q": {
+        "ko": "팰월드 모바일과 팰월드 온라인은 같은 게임인가요?",
+        "en": "Are Palworld Mobile and Palworld Online the same game?",
+        "zh-Hant": "《幻獸帕魯 Mobile》與《幻獸帕魯 Online》是同一款嗎？"
+      },
+      "a": {
+        "ko": "다릅니다. 팰월드 모바일은 크래프톤(PUBG Studios)이 만들고, 팰월드 온라인은 가레나가 한국에서 준비하는 별개 게임입니다.",
+        "en": "No. Palworld Mobile is made by Krafton (PUBG Studios); Palworld Online is a separate game Garena is preparing for Korea.",
+        "zh-Hant": "不同。《幻獸帕魯 Mobile》由 Krafton（PUBG Studios）開發，《幻獸帕魯 Online》則為 Garena 在韓國籌備的另一款遊戲。"
+      }
+    }
+  ],
+  "sources": [
+    {"label": "PR TIMES 2026-08-26 — 아난타 일정", "url": "https://prtimes.jp/main/html/rd/p/000000668.000071247.html", "verified_at": "2026-12-15"},
+    {"label": "ded.net — 공식 사이트", "url": "https://ded.net/en", "verified_at": "2026-12-15"},
+    {"label": "VGTimes 2026-08-25 — DED.NET 공개·CBT", "url": "https://vgtimes.com/gaming-news/165390-multiplayer-shooter-pubg-dednet-officially-announced.html", "verified_at": "2026-12-15"},
+    {"label": "IGN India 2026-11-11 — 2027 일정", "url": "https://in.ign.com/ign-misc/276687/krafton-shares-updates-on-subnautica-2-and-pubg-dednet", "verified_at": "2026-12-15"},
+    {"label": "GameMeca 2026-11-10 — 크래프톤 실적·반응", "url": "https://www.gamemeca.com/en/view.php?gid=1783260", "verified_at": "2026-12-15"},
+    {"label": "palworldm.com — 공식 사이트", "url": "https://palworldm.com/ko", "verified_at": "2026-12-15"},
+    {"label": "This Is Game SEA 2026-12-01 — 팰월드 모바일 CBT 보도", "url": "https://thisisgamesea.com/game/palworld-mobile-plans-closed-beta-by-december-2026-full-launch-expected-in-2027/", "verified_at": "2026-12-15"},
+    {"label": "PocketGamer.biz — 팰월드 온라인과의 구분", "url": "https://www.pocketgamer.biz/palworld-online-opens-for-pre-registration-in-south-korea/", "verified_at": "2026-12-15"}
+  ]
+}

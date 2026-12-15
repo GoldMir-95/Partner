@@ -1,0 +1,248 @@
+{
+  "schema_version": "2.0.0",
+  "updated_at": "2026-12-03T08:20:00Z",
+  "slug": "palworld-mobile",
+  "status": "upcoming",
+  "titles": {
+    "ko": "팰월드 모바일",
+    "en": "Palworld Mobile",
+    "zh-Hant": "幻獸帕魯 Mobile"
+  },
+  "title_romanized": "Palworld Mobile",
+  "status_label": {
+    "ko": "출시 전 · 2027년 예정",
+    "en": "Pre-launch · expected 2027",
+    "zh-Hant": "上市前 · 預計 2027 年"
+  },
+  "developer": "Krafton (PUBG Studios)",
+  "publisher": "Krafton",
+  "genres": [
+    {
+      "id": "creature",
+      "label": {
+        "ko": "팰 수집",
+        "en": "Creature collection",
+        "zh-Hant": "幻獸收集"
+      }
+    },
+    {
+      "id": "survival",
+      "label": {
+        "ko": "오픈월드 생존",
+        "en": "Open-world survival",
+        "zh-Hant": "開放世界生存"
+      }
+    },
+    {
+      "id": "mobile",
+      "label": {
+        "ko": "모바일",
+        "en": "Mobile",
+        "zh-Hant": "手機"
+      }
+    }
+  ],
+  "platforms": [
+    {
+      "id": "mobile",
+      "label": "Mobile"
+    }
+  ],
+  "release_date": null,
+  "release_date_status": "reported",
+  "release_window": {
+    "year_start": 2027,
+    "year_end": 2027,
+    "precision": "year"
+  },
+  "release_note": {
+    "ko": "크래프톤이 2026-11-10 실적 발표에서 2027년 출시 라인업에 포함했습니다. 정확한 날짜와 출시 지역은 아직 공지되지 않았습니다.",
+    "en": "Krafton listed the game in its 2027 line-up on 2026-11-10. No exact date or launch regions have been announced.",
+    "zh-Hant": "Krafton 於 2026-11-10 財報中將其列入 2027 年上市陣容，確切日期與上市地區尚未公布。"
+  },
+  "tagline": {
+    "ko": "원작 팰월드를 모바일로 — 크래프톤이 만드는 모바일 전용 팰 수집·생존 게임",
+    "en": "Palworld on mobile — Krafton's touch-first take on creature collecting and survival",
+    "zh-Hant": "將《幻獸帕魯》帶到手機 — Krafton 打造的觸控向幻獸收集與生存遊戲"
+  },
+  "card": {
+    "summary": {
+      "ko": "2027년 예정 · 크래프톤(PUBG Studios) 모바일 · 공식 DB 준비 중",
+      "en": "Expected 2027 · Krafton (PUBG Studios) mobile · database in preparation",
+      "zh-Hant": "預計 2027 年 · Krafton（PUBG Studios）手遊 · 資料庫籌備中"
+    },
+    "cta": {
+      "ko": "출시 전 정보 보기",
+      "en": "See pre-launch info",
+      "zh-Hant": "查看上市前資訊"
+    }
+  },
+  "what_we_know": [
+    {
+      "label": {
+        "ko": "크래프톤(PUBG Studios)이 원작 팰월드 IP로 만드는 모바일 게임",
+        "en": "A mobile game built on the Palworld IP by Krafton (PUBG Studios)",
+        "zh-Hant": "由 Krafton（PUBG Studios）以《幻獸帕魯》IP 打造的手遊"
+      },
+      "status": "reported",
+      "source_url": "https://palworldm.com/ko",
+      "source_label": "palworldm.com"
+    },
+    {
+      "label": {
+        "ko": "모바일 전용으로 손에 맞춘 조작과 '팰 스킬' 중심 전투를 소개",
+        "en": "Marketed around touch-optimised controls and skill-based pal combat",
+        "zh-Hant": "主打觸控操作與以幻獸技能為核心的戰鬥"
+      },
+      "status": "reported",
+      "source_url": "https://palworldm.com/ko",
+      "source_label": "palworldm.com"
+    },
+    {
+      "label": {
+        "ko": "가레나의 '팰월드 온라인'과는 다른 게임 — 혼동 주의",
+        "en": "A different game from Garena's 'Palworld Online' — do not confuse the two",
+        "zh-Hant": "與 Garena 的《幻獸帕魯 Online》並非同一款遊戲"
+      },
+      "status": "confirmed",
+      "source_url": "https://www.pocketgamer.biz/palworld-online-opens-for-pre-registration-in-south-korea/",
+      "source_label": "PocketGamer.biz"
+    }
+  ],
+  "facts": [
+    {
+      "id": "lineup-2027",
+      "label": {
+        "ko": "2026-11-10 실적 발표에서 2027년 출시 라인업에 포함",
+        "en": "Included in the 2027 line-up during the 2026-11-10 earnings call",
+        "zh-Hant": "2026-11-10 財報中列入 2027 年上市陣容"
+      },
+      "source_url": "https://www.gamemeca.com/en/view.php?gid=1783260",
+      "source_label": "GameMeca 2026-11-10",
+      "verified_at": "2026-12-03"
+    },
+    {
+      "id": "cbt-2026",
+      "label": {
+        "ko": "2026년 말 CBT, 정식 출시는 2027년 — 투자설명자료 인용 보도",
+        "en": "CBT by late 2026, full launch in 2027 — reported from investor materials",
+        "zh-Hant": "2026 年底 CBT、2027 年正式上市（引述投資說明資料）"
+      },
+      "source_url": "https://thisisgamesea.com/game/palworld-mobile-plans-closed-beta-by-december-2026-full-launch-expected-in-2027/",
+      "source_label": "This Is Game SEA 2026-12-01",
+      "verified_at": "2026-12-03"
+    },
+    {
+      "id": "official-site",
+      "label": {
+        "ko": "공식 사이트·고객지원 센터 운영 중 (한국어 포함)",
+        "en": "Official site and support centre are live, Korean included",
+        "zh-Hant": "官方網站與客服中心已上線（含韓文）"
+      },
+      "source_url": "https://palworldm.com/ko",
+      "source_label": "palworldm.com",
+      "verified_at": "2026-12-03"
+    },
+    {
+      "id": "distinct-from-online",
+      "label": {
+        "ko": "가레나의 '팰월드 온라인'(한국 한정)과 별개 게임",
+        "en": "Separate from Garena's Korea-only 'Palworld Online'",
+        "zh-Hant": "與 Garena 韓國限定的《幻獸帕魯 Online》為不同作品"
+      },
+      "source_url": "https://www.pocketgamer.biz/palworld-online-opens-for-pre-registration-in-south-korea/",
+      "source_label": "PocketGamer.biz 2026-09-03",
+      "verified_at": "2026-12-03"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-11-10",
+      "label": {
+        "ko": "크래프톤 실적 발표 — 2027년 라인업에 이름을 올림",
+        "en": "Krafton earnings — added to the 2027 line-up",
+        "zh-Hant": "Krafton 財報 — 列入 2027 年陣容"
+      },
+      "source_url": "https://www.gamemeca.com/en/view.php?gid=1783260"
+    },
+    {
+      "date": "2026-12-01",
+      "label": {
+        "ko": "2026년 말 CBT, 2027년 정식 출시 보도",
+        "en": "Reported: CBT by late 2026, full launch in 2027",
+        "zh-Hant": "報導：2026 年底 CBT、2027 年正式上市"
+      },
+      "source_url": "https://thisisgamesea.com/game/palworld-mobile-plans-closed-beta-by-december-2026-full-launch-expected-in-2027/"
+    },
+    {
+      "date": "2027",
+      "label": {
+        "ko": "출시 예정 (정확한 날짜 미정)",
+        "en": "Expected launch (exact date TBD)",
+        "zh-Hant": "預計上市（日期未定）"
+      },
+      "source_url": null
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "date",
+      "label": {
+        "ko": "정확한 출시일",
+        "en": "Exact release date",
+        "zh-Hant": "確切上市日期"
+      },
+      "status": "unconfirmed"
+    },
+    {
+      "id": "cbt",
+      "label": {
+        "ko": "CBT 일정·지역",
+        "en": "CBT schedule and regions",
+        "zh-Hant": "CBT 時程與地區"
+      },
+      "status": "unconfirmed"
+    },
+    {
+      "id": "platforms",
+      "label": {
+        "ko": "플랫폼 범위 (iOS/Android 확정 여부)",
+        "en": "Platform scope (iOS/Android confirmed?)",
+        "zh-Hant": "平台範圍（是否 iOS／Android）"
+      },
+      "status": "unconfirmed"
+    },
+    {
+      "id": "monetization",
+      "label": {
+        "ko": "수익 모델",
+        "en": "Monetisation model",
+        "zh-Hant": "收費模式"
+      },
+      "status": "unconfirmed"
+    },
+    {
+      "id": "regions",
+      "label": {
+        "ko": "한국·중화권 동시 출시 여부",
+        "en": "Simultaneous Korea / Greater China launch?",
+        "zh-Hant": "韓國與大中華區是否同步上市"
+      },
+      "status": "unconfirmed"
+    }
+  ],
+  "official_links": [
+    {
+      "type": "official_site",
+      "label": "palworldm.com",
+      "url": "https://palworldm.com/ko",
+      "verified_at": "2026-12-03"
+    },
+    {
+      "type": "support",
+      "label": "support.palworldm.com",
+      "url": "https://support.palworldm.com/hc/ko",
+      "verified_at": "2026-12-03"
+    }
+  ]
+}

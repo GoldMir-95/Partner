@@ -1,0 +1,311 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-03T07:45:00Z",
+  "sample_mode": true,
+  "notice": {
+    "ko": "지도 배경은 레이아웃 확인용 자리표시자이고, 마커는 전부 가상 좌표입니다. 실제 지형·좌표는 출시 후 공개되며 파이프라인이 채웁니다.",
+    "en": "The map background is a layout placeholder and every marker uses invented coordinates. Real terrain and coordinates arrive after launch through the pipeline.",
+    "zh-Hant": "地圖底圖僅供版面示意，所有標記皆為虛構座標；實際地形與座標於上市後由管線補上。"
+  },
+  "cities": [
+    {
+      "id": "nova-city",
+      "name": {
+        "ko": "노바시티",
+        "en": "Nova City",
+        "zh-Hant": "Nova City"
+      },
+      "status": "confirmed",
+      "districts": [
+        {
+          "id": "downtown",
+          "name": {
+            "ko": "다운타운",
+            "en": "Downtown",
+            "zh-Hant": "Downtown"
+          },
+          "status": "confirmed",
+          "source_url": "https://anantapedia.com/en/characters/ananta-characters/"
+        },
+        {
+          "id": "residential",
+          "name": {
+            "ko": "주거 구역",
+            "en": "Residential district",
+            "zh-Hant": "住宅區"
+          },
+          "status": "reported",
+          "source_url": null
+        },
+        {
+          "id": "financial",
+          "name": {
+            "ko": "금융 구역",
+            "en": "Financial district",
+            "zh-Hant": "金融區"
+          },
+          "status": "reported",
+          "source_url": null
+        },
+        {
+          "id": "nightlife",
+          "name": {
+            "ko": "유흥 구역",
+            "en": "Nightlife strip",
+            "zh-Hant": "夜生活區"
+          },
+          "status": "reported",
+          "source_url": null
+        }
+      ]
+    },
+    {
+      "id": "chongxiao",
+      "name": {
+        "ko": "총샤오",
+        "en": "Chongxiao",
+        "zh-Hant": "重霄"
+      },
+      "status": "confirmed",
+      "districts": [
+        {
+          "id": "longqi-village",
+          "name": {
+            "ko": "용치 마을",
+            "en": "Longqi Village",
+            "zh-Hant": "龍栖村"
+          },
+          "status": "confirmed",
+          "source_url": "https://www.anantagame.com/"
+        },
+        {
+          "id": "temple-district",
+          "name": {
+            "ko": "사원 구역 (임시 명칭)",
+            "en": "Temple district (working name)",
+            "zh-Hant": "寺廟區（暫稱）"
+          },
+          "status": "reported",
+          "source_url": null
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "id": "ground",
+      "label": {
+        "ko": "지상",
+        "en": "Ground",
+        "zh-Hant": "地面"
+      }
+    },
+    {
+      "id": "sky",
+      "label": {
+        "ko": "고공",
+        "en": "Sky",
+        "zh-Hant": "高空"
+      }
+    },
+    {
+      "id": "underground",
+      "label": {
+        "ko": "지하",
+        "en": "Underground",
+        "zh-Hant": "地下"
+      }
+    }
+  ],
+  "marker_types": [
+    {
+      "id": "collectible",
+      "label": {
+        "ko": "수집품",
+        "en": "Collectible",
+        "zh-Hant": "收集品"
+      },
+      "color": "#ffd166"
+    },
+    {
+      "id": "shop",
+      "label": {
+        "ko": "상점",
+        "en": "Shop",
+        "zh-Hant": "商店"
+      },
+      "color": "#4cc9f0"
+    },
+    {
+      "id": "vehicle",
+      "label": {
+        "ko": "차량",
+        "en": "Vehicle",
+        "zh-Hant": "車輛"
+      },
+      "color": "#a78bfa"
+    },
+    {
+      "id": "quest",
+      "label": {
+        "ko": "사건",
+        "en": "Event",
+        "zh-Hant": "事件"
+      },
+      "color": "#f72585"
+    },
+    {
+      "id": "boss",
+      "label": {
+        "ko": "보스",
+        "en": "Boss",
+        "zh-Hant": "首領"
+      },
+      "color": "#ef4444"
+    },
+    {
+      "id": "npc",
+      "label": {
+        "ko": "NPC",
+        "en": "NPC",
+        "zh-Hant": "NPC"
+      },
+      "color": "#34d399"
+    }
+  ],
+  "markers": [
+    {
+      "id": "ph-01",
+      "sample": true,
+      "placeholder": true,
+      "name": {
+        "ko": "자리표시자 01",
+        "en": "Placeholder 01",
+        "zh-Hant": "示意 01"
+      },
+      "city": "nova-city",
+      "district": "downtown",
+      "layer": "ground",
+      "type": "collectible",
+      "x": 18,
+      "y": 26
+    },
+    {
+      "id": "ph-02",
+      "sample": true,
+      "placeholder": true,
+      "name": {
+        "ko": "자리표시자 02",
+        "en": "Placeholder 02",
+        "zh-Hant": "示意 02"
+      },
+      "city": "nova-city",
+      "district": "downtown",
+      "layer": "ground",
+      "type": "shop",
+      "x": 26,
+      "y": 38
+    },
+    {
+      "id": "ph-03",
+      "sample": true,
+      "placeholder": true,
+      "name": {
+        "ko": "자리표시자 03",
+        "en": "Placeholder 03",
+        "zh-Hant": "示意 03"
+      },
+      "city": "nova-city",
+      "district": "residential",
+      "layer": "ground",
+      "type": "vehicle",
+      "x": 50,
+      "y": 24
+    },
+    {
+      "id": "ph-04",
+      "sample": true,
+      "placeholder": true,
+      "name": {
+        "ko": "자리표시자 04",
+        "en": "Placeholder 04",
+        "zh-Hant": "示意 04"
+      },
+      "city": "nova-city",
+      "district": "financial",
+      "layer": "sky",
+      "type": "quest",
+      "x": 24,
+      "y": 66
+    },
+    {
+      "id": "ph-05",
+      "sample": true,
+      "placeholder": true,
+      "name": {
+        "ko": "자리표시자 05",
+        "en": "Placeholder 05",
+        "zh-Hant": "示意 05"
+      },
+      "city": "nova-city",
+      "district": "nightlife",
+      "layer": "ground",
+      "type": "npc",
+      "x": 56,
+      "y": 62
+    },
+    {
+      "id": "ph-06",
+      "sample": true,
+      "placeholder": true,
+      "name": {
+        "ko": "자리표시자 06",
+        "en": "Placeholder 06",
+        "zh-Hant": "示意 06"
+      },
+      "city": "nova-city",
+      "district": "financial",
+      "layer": "underground",
+      "type": "boss",
+      "x": 32,
+      "y": 78
+    },
+    {
+      "id": "ph-07",
+      "sample": true,
+      "placeholder": true,
+      "name": {
+        "ko": "자리표시자 07",
+        "en": "Placeholder 07",
+        "zh-Hant": "示意 07"
+      },
+      "city": "chongxiao",
+      "district": "longqi-village",
+      "layer": "ground",
+      "type": "collectible",
+      "x": 82,
+      "y": 28
+    },
+    {
+      "id": "ph-08",
+      "sample": true,
+      "placeholder": true,
+      "name": {
+        "ko": "자리표시자 08",
+        "en": "Placeholder 08",
+        "zh-Hant": "示意 08"
+      },
+      "city": "chongxiao",
+      "district": "temple-district",
+      "layer": "ground",
+      "type": "npc",
+      "x": 84,
+      "y": 66
+    }
+  ],
+  "launch_behaviour": {
+    "ko": "출시일에 공식 지도 좌표가 공개되면 data/map_markers.json을 추가하고, 이 파일의 markers를 그대로 대체합니다. 화면 코드는 수정할 필요가 없습니다.",
+    "en": "When official coordinates appear on launch day, add data/map_markers.json and replace markers here; no page code changes.",
+    "zh-Hant": "上市日官方座標公布後，新增 data/map_markers.json 並取代此處 markers，頁面程式無需修改。"
+  }
+}

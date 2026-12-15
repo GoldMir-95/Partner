@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-03T07:45:00Z",
+  "sample_mode": true,
+  "sample_label": {
+    "ko": "샘플/테스트 데이터 (출시 후 자동 갱신 예정)",
+    "en": "Sample / test data (auto-updated after launch)",
+    "zh-Hant": "範例／測試資料（上市後自動更新）"
+  },
+  "notice": {
+    "ko": "이 파일의 무기명·계열·속성·수치는 계산기 동작을 보여주기 위한 가상 값입니다. 게임의 실제 데이터가 아니며 공식 수치가 공개되면 이 파일을 교체하면 사이트 전체에 반영됩니다.",
+    "en": "Weapon names, categories, attributes and numbers here are invented placeholder values that demonstrate the calculator. They are not real game data; replace this file when official numbers appear and the whole site follows.",
+    "zh-Hant": "本檔的武器名稱、分類、屬性與數值皆為示範用虛構值，並非遊戲實際資料；官方數值公布後替換本檔即可全站更新。"
+  },
+  "schema_note": {
+    "ko": "출시 후 이 스키마 그대로 data/weapons.json에 공식 수치를 채우고, weapons_sample.json 대신 읽도록 build.py의 SOURCE를 바꾸면 됩니다.",
+    "en": "After launch, fill the same schema into data/weapons.json with official numbers and point build.py at it instead of the sample file.",
+    "zh-Hant": "上市後以相同結構將官方數值寫入 data/weapons.json，並讓 build.py 改讀該檔即可。"
+  },
+  "formula": {
+    "defense_constant_default": 1000,
+    "defense_constant_note": {
+      "ko": "피해 감소율 = 방어력 ÷ (방어력 + K). K는 방어력이 1000일 때 감소율 50%가 되는 기준값입니다. 공식 방어 공식이 공개되면 이 값을 바꾸세요.",
+      "en": "Mitigation = defense ÷ (defense + K). With K = 1000 a defense of 1000 halves incoming damage. Replace K when the official formula is published.",
+      "zh-Hant": "減傷率 = 防禦力 ÷（防禦力 + K）。K = 1000 時，防禦 1000 可減半傷害。官方公式公布後請調整。"
+    },
+    "crit_model": "expected",
+    "crit_model_note": {
+      "ko": "기대 피해 = 기본 피해 × (1 + 치명타 확률 × (치명타 배율 − 1)). 확률 기대값 모델이며, 실제 게임의 치명타 판정 방식은 공개되지 않았습니다.",
+      "en": "Expected damage = base × (1 + crit rate × (crit multiplier − 1)). A probability-expectation model; the game's actual crit resolution is not public.",
+      "zh-Hant": "期望傷害 = 基礎傷害 ×（1 + 暴擊率 ×（暴擊倍率 − 1））。採機率期望模型，遊戲實際暴擊判定方式尚未公開。"
+    }
+  },
+  "attributes": [
+    { "id": "attr_1", "label": { "ko": "속성 1", "en": "Attribute 1", "zh-Hant": "屬性 1" } },
+    { "id": "attr_2", "label": { "ko": "속성 2", "en": "Attribute 2", "zh-Hant": "屬性 2" } },
+    { "id": "attr_3", "label": { "ko": "속성 3", "en": "Attribute 3", "zh-Hant": "屬性 3" } },
+    { "id": "attr_4", "label": { "ko": "속성 4", "en": "Attribute 4", "zh-Hant": "屬性 4" } },
+    { "id": "attr_5", "label": { "ko": "속성 5", "en": "Attribute 5", "zh-Hant": "屬性 5" } },
+    { "id": "attr_6", "label": { "ko": "속성 6", "en": "Attribute 6", "zh-Hant": "屬性 6" } }
+  ],
+  "categories": [
+    { "id": "ar", "label": { "ko": "돌격소총", "en": "Assault rifle", "zh-Hant": "突擊步槍" } },
+    { "id": "smg", "label": { "ko": "기관단총", "en": "SMG", "zh-Hant": "衝鋒槍" } },
+    { "id": "dmr", "label": { "ko": "지정사수소총", "en": "Marksman rifle", "zh-Hant": "精準射手步槍" } },
+    { "id": "shotgun", "label": { "ko": "산탄총", "en": "Shotgun", "zh-Hant": "霰彈槍" } },
+    { "id": "handcannon", "label": { "ko": "핸드캐넌", "en": "Hand cannon", "zh-Hant": "手砲" } },
+    { "id": "lmg", "label": { "ko": "경기관총", "en": "LMG", "zh-Hant": "輕機槍" } },
+    { "id": "melee", "label": { "ko": "근접", "en": "Melee", "zh-Hant": "近戰" } }
+  ],
+  "weapons": [
+    {
+      "id": "sample-ar-01",
+      "sample": true,
+      "name": { "ko": "샘플 돌격소총 A", "en": "Sample AR A", "zh-Hant": "範例突擊步槍 A" },
+      "category": "ar",
+      "attribute": "attr_1",
+      "base_damage": 42,
+      "pellet_count": 1,
+      "rpm": 600,
+      "crit_rate": 0.15,
+      "crit_multiplier": 1.6,
+      "source_url": null,
+      "verified_at": null
+    },
+    {
+      "id": "sample-smg-01",
+      "sample": true,
+      "name": { "ko": "샘플 기관단총 B", "en": "Sample SMG B", "zh-Hant": "範例衝鋒槍 B" },
+      "category": "smg",
+      "attribute": "attr_2",
+      "base_damage": 26,
+      "pellet_count": 1,
+      "rpm": 900,
+      "crit_rate": 0.10,
+      "crit_multiplier": 1.5,
+      "source_url": null,
+      "verified_at": null
+    },
+    {
+      "id": "sample-dmr-01",
+      "sample": true,
+      "name": { "ko": "샘플 지정사수소총 C", "en": "Sample DMR C", "zh-Hant": "範例精準步槍 C" },
+      "category": "dmr",
+      "attribute": "attr_3",
+      "base_damage": 120,
+      "pellet_count": 1,
+      "rpm": 180,
+      "crit_rate": 0.25,
+      "crit_multiplier": 2.0,
+      "source_url": null,
+      "verified_at": null
+    },
+    {
+      "id": "sample-sg-01",
+      "sample": true,
+      "name": { "ko": "샘플 산탄총 D", "en": "Sample Shotgun D", "zh-Hant": "範例霰彈槍 D" },
+      "category": "shotgun",
+      "attribute": "attr_4",
+      "base_damage": 22,
+      "pellet_count": 8,
+      "rpm": 90,
+      "crit_rate": 0.05,
+      "crit_multiplier": 1.5,
+      "source_url": null,
+      "verified_at": null
+    },
+    {
+      "id": "sample-hc-01",
+      "sample": true,
+      "name": { "ko": "샘플 핸드캐넌 E", "en": "Sample Hand Cannon E", "zh-Hant": "範例手砲 E" },
+      "category": "handcannon",
+      "attribute": "attr_5",
+      "base_damage": 95,
+      "pellet_count": 1,
+      "rpm": 150,
+      "crit_rate": 0.20,
+      "crit_multiplier": 1.8,
+      "source_url": null,
+      "verified_at": null
+    },
+    {
+      "id": "sample-lmg-01",
+      "sample": true,
+      "name": { "ko": "샘플 경기관총 F", "en": "Sample LMG F", "zh-Hant": "範例輕機槍 F" },
+      "category": "lmg",
+      "attribute": "attr_6",
+      "base_damage": 38,
+      "pellet_count": 1,
+      "rpm": 750,
+      "crit_rate": 0.08,
+      "crit_multiplier": 1.5,
+      "source_url": null,
+      "verified_at": null
+    }
+  ],
+  "targets": [
+    {
+      "id": "sample-dummy",
+      "sample": true,
+      "name": { "ko": "샘플 훈련 더미", "en": "Sample training dummy", "zh-Hant": "範例訓練假人" },
+      "hp": 12000,
+      "defense": 300,
+      "resistance": 0.10
+    },
+    {
+      "id": "sample-elite",
+      "sample": true,
+      "name": { "ko": "샘플 정예 적", "en": "Sample elite enemy", "zh-Hant": "範例精英敵人" },
+      "hp": 45000,
+      "defense": 800,
+      "resistance": 0.25
+    }
+  ]
+}

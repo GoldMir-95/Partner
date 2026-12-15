@@ -1,0 +1,228 @@
+{
+  "slug": "ananta-beginner-guide",
+  "game": "ananta",
+  "published_at": "2026-12-15",
+  "updated_at": "2026-12-15",
+  "tags": ["beginner", "start-here"],
+  "title": {
+    "ko": "아난타(ANANTA) 초보자 가이드 — 시작 전에 알아 둘 것",
+    "en": "ANANTA beginner guide: what to know before you start",
+    "zh-Hant": "《無限大》新手指南：開始前該知道的事"
+  },
+  "summary": {
+    "ko": "출시일·플랫폼·과금 방식·캐릭터 획득 구조까지, 2027년 1월 15일 전에 확인해야 할 것들을 공식 자료 기준으로 정리했습니다.",
+    "en": "Release date, platforms, monetisation and how characters are earned — the points worth settling before January 15, 2027, taken from official material.",
+    "zh-Hant": "從上市日、平台、收費方式到角色取得結構，以官方資料整理 2027 年 1 月 15 日前該掌握的重點。"
+  },
+  "sections": [
+    {
+      "id": "what-ananta-is",
+      "title": {
+        "ko": "어떤 게임인가",
+        "en": "What kind of game it is",
+        "zh-Hant": "這是什麼樣的遊戲"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "아난타는 넷이즈 게임즈가 퍼블리싱하고 Naked Rain이 개발하는 도시 오픈월드 액션 RPG입니다. 개발 단계에서는 '프로젝트 뮤겐(Project Mugen)'이라는 이름으로 알려졌고, 지금은 아난타로 확정됐습니다. 도시를 무대로 삼아 거리를 오가며 사건을 해결하는 구조이고, 플레이어는 도시 안에서 특수 태스크포스에 속해 움직입니다.",
+            "en": "ANANTA is an urban open-world action RPG published by NetEase Games and developed by Naked Rain. It was known during development as Project Mugen before the current name was settled. The city is the stage: you move through its streets and take on incidents, as part of a special task force operating inside it.",
+            "zh-Hant": "《無限大》是由網易遊戲發行、Naked Rain 開發的城市開放世界動作 RPG。開發階段曾以「Project Mugen」為名，現已定名《無限大》。以城市為舞台，玩家將在街道間移動、處理事件，並隸屬於城中的特殊任務部隊。"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "기본 이용료는 무료입니다. PC(공식 클라이언트와 Steam), PlayStation 5, iOS, Android에서 같은 날 시작하며, 중국을 포함한 전 세계 동시 출시로 안내됐습니다. 콘솔·PC·모바일을 한 계정으로 넘나드는지(크로스플레이·크로스세이브)는 아직 공식 발표가 없습니다.",
+            "en": "It is free to play. PC (the official client and Steam), PlayStation 5, iOS and Android start on the same day, announced as a simultaneous worldwide launch that includes China. Whether one account carries across console, PC and mobile — crossplay and cross-save — has not been announced.",
+            "zh-Hant": "基本遊玩免費。PC（官方客戶端與 Steam）、PlayStation 5、iOS 與 Android 同日開始，並宣布為包含中國在內的全球同步上市。是否以同一帳號跨主機、PC 與手機使用（跨平台連線與存檔），官方尚未公布。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "release-and-platforms",
+      "title": {
+        "ko": "출시일과 플랫폼",
+        "en": "Release date and platforms",
+        "zh-Hant": "上市日與平台"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "출시일은 2027년 1월 15일입니다. 2026년 8월 26일 공식 발표로 확정됐고, 2026년 11월 19일 넷이즈 3분기 실적 자료에서 같은 날짜가 다시 확인됐습니다. 날짜는 두 번 확인된 값이지만, 출시 시각(시간대)과 사전 다운로드 일정은 아직 발표되지 않았습니다.",
+            "en": "The release date is January 15, 2027. It was confirmed in the official announcement of August 26, 2026 and reconfirmed in NetEase's Q3 2026 results on November 19, 2026. The date has been confirmed twice, but the launch hour and any pre-load schedule have not been announced.",
+            "zh-Hant": "上市日為 2027 年 1 月 15 日，於 2026 年 8 月 26 日官方發表時確定，並在 2026 年 11 月 19 日網易第三季財報中再次確認。日期歷經兩次確認，但上市時刻與預先下載時程尚未公布。"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "PC는 공식 클라이언트와 Steam 두 경로가 있고, Steam 상점 페이지(앱 4814120)가 열려 있습니다. PS5와 모바일(iOS·Android)도 같은 날 대상입니다. 최소·권장 사양과 설치 용량은 아직 공개되지 않았으니, 지금 기기를 바꿀 계획이라면 그 발표를 기다리는 편이 안전합니다.",
+            "en": "On PC there are two routes — the official client and Steam, where the store page (app 4814120) is already live. PS5 and mobile (iOS and Android) are targeted for the same day. Minimum and recommended specs and the install size are not public yet, so if you are planning a hardware change, waiting for that announcement is the safer call.",
+            "zh-Hant": "PC 有官方客戶端與 Steam 兩條途徑，Steam 商店頁（app 4814120）已開放。PS5 與手機（iOS、Android）同為同日對象。最低／建議配備與安裝容量尚未公開，若正打算更換設備，建議等官方公布後再決定。"
+          }
+        },
+        {
+          "type": "note",
+          "text": {
+            "ko": "확인된 것: 2027-01-15, PC·PS5·iOS·Android, 전세계 동시(중국 포함), 무료 플레이. 확인되지 않은 것: 출시 시각, 사양, 용량, 크로스세이브, 음성·자막 언어.",
+            "en": "Confirmed: 2027-01-15; PC, PS5, iOS and Android; worldwide including China; free to play. Not confirmed: launch hour, system specs, install size, cross-save, voice and text languages.",
+            "zh-Hant": "已確認：2027-01-15；PC、PS5、iOS、Android；全球同步（含中國）；免費遊玩。未確認：上市時刻、配備需求、容量、跨平台存檔、語音與字幕語言。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "how-characters-work",
+      "title": {
+        "ko": "캐릭터는 어떻게 얻는가",
+        "en": "How you get characters",
+        "zh-Hant": "角色如何取得"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "아난타는 캐릭터 뽑기(가챠)가 없는 구조로 알려져 있습니다. 여러 매체와 팬 사이트가 개발진의 설명을 인용해 '모든 캐릭터를 플레이로 얻는다'고 전했고, 수익은 코스튬·차량·하우징 같은 꾸미기 요소에서 나온다고 보도됐습니다. 다만 이 내용은 아직 공식 사이트 본문에 그대로 적혀 있지는 않아, 보도 기준 정보로 표시해 두고 있습니다.",
+            "en": "ANANTA is reported to have no character gacha. Several outlets and fan sites quoting the developers say every character is earned by playing, with revenue coming from cosmetics — outfits, vehicles, housing. That wording does not yet appear in the official site's own copy, so we keep it labelled as press-reported.",
+            "zh-Hant": "據報導，《無限大》沒有角色轉蛋機制。多家媒體與粉絲網站引用開發團隊說法，稱所有角色皆透過遊玩取得，營收來自造型、車輛、住宅等外觀要素。惟此說法尚未見於官網本文，本站仍標示為媒體報導。"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "실제로 어떤 캐릭터가 출시 시점에 플레이 가능한지는 공개되지 않았습니다. 공식 사이트 캐릭터 탭에는 6명의 프로필이 실려 있지만, 그 6명이 그대로 출시 로스터라는 뜻은 아닙니다. 보도·트레일러에만 등장한 이름들은 출시 포함이 확정되지 않은 상태로 따로 모아 두었습니다.",
+            "en": "Which characters will actually be playable at launch has not been published. Six profiles sit on the official character tab, but that does not mean those six are the launch roster. Names seen only in press or trailers are kept separately, with no confirmed place at launch.",
+            "zh-Hant": "上市時實際可操作的角色尚未公布。官網角色頁刊有 6 份簡介，但不代表這 6 人就是上市陣容。僅見於報導或預告的名字另行整理，尚未確認是否納入上市。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "before-launch-checklist",
+      "title": {
+        "ko": "출시 전 체크리스트",
+        "en": "Before launch: a checklist",
+        "zh-Hant": "上市前檢查清單"
+      },
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "공식 사전예약에 참여하고, 보상 공지가 나오면 조건을 확인한다 (2026년 12월 기준 보상 내용은 미공개).",
+              "en": "Join the official pre-registration and, when reward notices appear, check the conditions — as of December 2026 the rewards are unannounced.",
+              "zh-Hant": "參加官方事前登錄，並在獎勵公告出現時確認條件（截至 2026 年 12 月獎勵內容尚未公布）。"
+            },
+            {
+              "ko": "플레이할 플랫폼을 먼저 정한다. PC·PS5·모바일이 같은 날 시작하지만 계정 연동 여부는 미확인이다.",
+              "en": "Decide the platform first. PC, PS5 and mobile start the same day, but account linking is unconfirmed.",
+              "zh-Hant": "先決定要玩的平台。PC、PS5 與手機會同日開始，但帳號連動尚未確認。"
+            },
+            {
+              "ko": "기기 용량을 미리 비워 둔다. 설치 용량이 공개되지 않아 필요한 여유 공간을 알 수 없다.",
+              "en": "Free up storage in advance. With no published install size, the space you need is unknown.",
+              "zh-Hant": "預先清出裝置空間。由於安裝容量未公布，所需空間仍不確定。"
+            },
+            {
+              "ko": "공식 사이트·Steam 상점 페이지를 즐겨찾기에 두고 변경을 직접 확인한다.",
+              "en": "Bookmark the official site and the Steam page so you see changes first-hand.",
+              "zh-Hant": "將官網與 Steam 商店頁加入書籤，親自確認變更。"
+            },
+            {
+              "ko": "출시일에 맞춰 볼 정보는 GMeta의 캐릭터 DB·계산기·지도 페이지에 미리 모아 두었다.",
+              "en": "The character database, calculator and map pages on GMeta are already in place for launch day.",
+              "zh-Hant": "GMeta 的角色資料庫、計算器與地圖頁面已為上市日準備就緒。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-we-dont-know",
+      "title": {
+        "ko": "아직 모르는 것",
+        "en": "What is still unknown",
+        "zh-Hant": "仍未確定的事"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "출시 로스터, 최소·권장 사양, 설치 용량, 음성·자막 지원 언어, 크로스플레이·크로스세이브 — 이 다섯 가지는 공식 발표가 확인되지 않아 비워 두었습니다. 커뮤니티에 숫자가 돌더라도 출처가 공식 자료가 아니면 이 사이트에는 넣지 않습니다.",
+            "en": "Launch roster, minimum and recommended specs, install size, voice and text languages, and crossplay or cross-save — these five have no confirmed official announcement, so they are left empty. Numbers circulating in communities are not added here unless their source is official.",
+            "zh-Hant": "上市陣容、最低／建議配備、安裝容量、語音與字幕語言、跨平台連線與存檔，這五項因未見官方確認而留空。社群流傳的數字若來源非官方，本站不予收錄。"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "확인이 되면 이 글과 게임 페이지의 수정일을 함께 갱신합니다. 틀린 내용을 발견하면 문의 페이지로 알려 주세요.",
+            "en": "When any of these is confirmed, this article and the game page are updated together. If something here is wrong, tell us through the contact page.",
+            "zh-Hant": "一旦確認，將同時更新本文與遊戲頁面的日期。若發現錯誤，請透過聯絡頁面告知。"
+          }
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": {
+        "ko": "아난타는 무료인가요?",
+        "en": "Is ANANTA free?",
+        "zh-Hant": "《無限大》是免費嗎？"
+      },
+      "a": {
+        "ko": "네. PC·PS5·모바일 모두 기본 무료로 안내됐고, 과금은 꾸미기 요소 중심으로 보도됐습니다.",
+        "en": "Yes. It is announced as free to play on PC, PS5 and mobile, with cosmetic-focused monetisation reported.",
+        "zh-Hant": "是。PC、PS5 與手機皆宣布基本免費，據報導收費以外觀要素為主。"
+      }
+    },
+    {
+      "q": {
+        "ko": "캐릭터를 뽑기로 사야 하나요?",
+        "en": "Do I have to pull for characters?",
+        "zh-Hant": "角色需要用抽的嗎？"
+      },
+      "a": {
+        "ko": "캐릭터 가챠가 없다는 설명이 여러 매체에 보도됐습니다. 공식 사이트 본문에는 아직 명시되지 않아 보도 기준 정보로 보고 있습니다.",
+        "en": "Multiple outlets report there is no character gacha. The official site does not state it in its own copy yet, so we treat it as press-reported.",
+        "zh-Hant": "多家媒體報導沒有角色轉蛋，惟官網本文尚未明載，本站視為媒體報導資訊。"
+      }
+    },
+    {
+      "q": {
+        "ko": "한국에서도 같은 날 출시되나요?",
+        "en": "Does Korea get it on the same day?",
+        "zh-Hant": "韓國也同日上市嗎？"
+      },
+      "a": {
+        "ko": "공식 발표는 전세계 동시 출시이며 중국을 포함한다고 안내했습니다. 한국어 서비스 형태는 별도 공지가 확인되지 않았습니다.",
+        "en": "The official announcement describes a simultaneous worldwide launch that includes China. No separate notice on the Korean service has been confirmed.",
+        "zh-Hant": "官方發表為包含中國在內的全球同步上市；韓國服務形式尚無另行公告。"
+      }
+    },
+    {
+      "q": {
+        "ko": "사전 다운로드는 언제 시작되나요?",
+        "en": "When does pre-load start?",
+        "zh-Hant": "何時開始預先下載？"
+      },
+      "a": {
+        "ko": "아직 발표되지 않았습니다. 출시 시각과 함께 공지될 가능성이 크므로, 날짜가 가까워지면 공식 사이트와 Steam 페이지를 확인하세요.",
+        "en": "It has not been announced. It will most likely arrive with the launch hour, so check the official site and Steam page as the date approaches.",
+        "zh-Hant": "尚未公布。很可能與上市時刻一同公告，接近日期時請確認官網與 Steam 頁面。"
+      }
+    }
+  ],
+  "sources": [
+    {"label": "anantagame.com — 공식 사이트", "url": "https://www.anantagame.com/", "verified_at": "2026-12-15"},
+    {"label": "PR TIMES 2026-08-26 — 2027-01-15 발표", "url": "https://prtimes.jp/main/html/rd/p/000000668.000071247.html", "verified_at": "2026-12-15"},
+    {"label": "Steam — app 4814120", "url": "https://store.steampowered.com/app/4814120/", "verified_at": "2026-12-15"},
+    {"label": "NetEase Q3 2026 실적 — 일정 재확인", "url": "https://quartr.com/events/netease-inc-9999-q3-2026_3gmsRewd", "verified_at": "2026-12-15"},
+    {"label": "Gamers Together 2026-11-09 — 과금 구조 보도", "url": "https://gamerstogether.cz/en/ananta-characters/", "verified_at": "2026-12-15"}
+  ]
+}
