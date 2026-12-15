@@ -971,9 +971,9 @@
         "zh-Hant": "Cinderella、Tinsley、Cynthia II、Gratia"
        },
        {
-        "ko": "연소 2 · 정화 1 · 응결 1",
-        "en": "Ignis 2, Alba 1, Glacies 1",
-        "zh-Hant": "燃燒 2、淨化 1、凝結 1"
+        "ko": "연소 1 · 정화 2 · 응결 1",
+        "en": "Ignis 1, Alba 2, Glacies 1",
+        "zh-Hant": "燃燒 1、淨化 2、凝結 1"
        },
        {
         "ko": "신시아 2세 기습기로 몰이·표식 → 틴슬리로 게이지 → 신데렐라 담금질 상태에서 필살기·처형.",
@@ -998,9 +998,9 @@
         "zh-Hant": "Bentham、Argos、Tinsley、Gratia"
        },
        {
-        "ko": "응결 2 · 정화 1 · 응결(생존) 1",
-        "en": "Glacies 3 with Tinsley on Alba",
-        "zh-Hant": "凝結 3（含生存），Tinsley 為淨化"
+        "ko": "응결 3 · 정화 1",
+        "en": "Glacies 3, Alba 1",
+        "zh-Hant": "凝結 3、淨化 1"
        },
        {
         "ko": "아르고스 거품 6칸 → 스킬 적중 → 벤담 교대로 규칙 필드 안에서 자금을 유동 자산으로 순환 → 처형 직전 이성적 의사결정.",
@@ -1225,7 +1225,7 @@
        "zh-Hant": "護盾的價值在「換人後仍存在」。Gratia 的護盾覆蓋全隊且換人後保留，危險階段前先鋪好再切回輸出。"
       },
       {
-       "ko": "정화 게이지가 남아 있을 때 교대하면 손해입니다. 게이지가 0에 가까운 상태에서 교대해야 기습기 합류가 낭비되지 않습니다.",
+       "ko": "리액터 에너지가 거의 찬 상태에서 교대하면 손해입니다. 게이지가 0에 가까운 상태에서 교대해야 기습기 합류가 낭비되지 않습니다.",
        "en": "Do not swap while reactor energy is nearly full — swap near empty so the Assault entry is not wasted.",
        "zh-Hant": "反應爐能量接近滿時換人會吃虧；應在接近 0 時換，才不浪費突襲技入場。"
       },

@@ -967,7 +967,7 @@
         '</p>';
     }
     if (list.length) {
-      if (sub) sub.textContent = (picked ? "관심 게임 우선 · " : "") + "7일 안 " + list.length + "건 · 마감 빠른 순";
+      if (sub) sub.textContent = (picked ? (data.fallback ? "관심 게임 0건 · 전체에서 " : "관심 게임 우선 · ") : "") + "7일 안 " + list.length + "건 · 마감 빠른 순";
       box.innerHTML = scopeNote + '<ul class="nx-dotlist">' + list.map(function (ev) {
         var fact = firstFact(ev.note);
         var hint = WEEK_HINTS[ev.t] || "";
