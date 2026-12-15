@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-game="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《白銀之城》裝備配置 — Motive、Implement、Epiphany 優先順序與無課養成（1.0） · NEXA</title>
+<meta name="description" content="《白銀之城》的裝備沒有隨機詞條可刷。同名、同稀有度、同等級的 Implement 能力值完全相同，真正要決定的只有「穿哪一套四件」。因此養成順序是：先選套裝，再到能通關的最高危機等級重刷，並把盎司優先投在四件套的強化上。文中整理 Motive、Implement、Epiphany、觸媒四層規則與無課投資順序。">
+<link rel="canonical" href="https://goldmir-95.github.io/zh-hant/guides/silver-palace-equipment-build-guide/">
+<link rel="alternate" hreflang="ko" href="https://goldmir-95.github.io/ko/guides/silver-palace-equipment-build-guide/">
+<link rel="alternate" hreflang="en" href="https://goldmir-95.github.io/en/guides/silver-palace-equipment-build-guide/">
+<link rel="alternate" hreflang="zh-Hant" href="https://goldmir-95.github.io/zh-hant/guides/silver-palace-equipment-build-guide/">
+<link rel="alternate" hreflang="x-default" href="https://goldmir-95.github.io/en/guides/silver-palace-equipment-build-guide/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NEXA">
+<meta property="og:title" content="《白銀之城》裝備配置 — Motive、Implement、Epiphany 優先順序與無課養成（1.0） · NEXA">
+<meta property="og:description" content="《白銀之城》的裝備沒有隨機詞條可刷。同名、同稀有度、同等級的 Implement 能力值完全相同，真正要決定的只有「穿哪一套四件」。因此養成順序是：先選套裝，再到能通關的最高危機等級重刷，並把盎司優先投在四件套的強化上。文中整理 Motive、Implement、Epiphany、觸媒四層規則與無課投資順序。">
+<meta property="og:url" content="https://goldmir-95.github.io/zh-hant/guides/silver-palace-equipment-build-guide/">
+<meta property="og:image" content="https://goldmir-95.github.io/assets/img/og.png">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="《白銀之城》裝備配置 — Motive、Implement、Epiphany 優先順序與無課養成（1.0） · NEXA">
+<meta name="twitter:description" content="《白銀之城》的裝備沒有隨機詞條可刷。同名、同稀有度、同等級的 Implement 能力值完全相同，真正要決定的只有「穿哪一套四件」。因此養成順序是：先選套裝，再到能通關的最高危機等級重刷，並把盎司優先投在四件套的強化上。文中整理 Motive、Implement、Epiphany、觸媒四層規則與無課投資順序。">
+<meta name="theme-color" content="#08090f">
+
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=e51500527e">
+<link rel="stylesheet" href="/assets/css/nexa-chrome.css?v=e51500527e">
+<link rel="alternate" type="application/rss+xml" title="NEXA" href="/feed.xml">
+<meta name="search-index" content="/assets/data/search-e51500527e.json">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"《白銀之城》裝備配置 — Motive、Implement、Epiphany 優先順序與無課養成（1.0）","description":"《白銀之城》的裝備沒有隨機詞條可刷。同名、同稀有度、同等級的 Implement 能力值完全相同，真正要決定的只有「穿哪一套四件」。因此養成順序是：先選套裝，再到能通關的最高危機等級重刷，並把盎司優先投在四件套的強化上。文中整理 Motive、Implement、Epiphany、觸媒四層規則與無課投資順序。","url":"https://goldmir-95.github.io/zh-hant/guides/silver-palace-equipment-build-guide/","mainEntityOfPage":{"@type":"WebPage","@id":"https://goldmir-95.github.io/zh-hant/guides/silver-palace-equipment-build-guide/"},"inLanguage":"zh-Hant","datePublished":"2026-12-15","dateModified":"2026-12-15","author":{"@type":"Organization","name":"NEXA","url":"https://goldmir-95.github.io/zh-hant/"},"publisher":{"@type":"Organization","name":"NEXA"},"isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"遊戲列表","item":"https://goldmir-95.github.io/zh-hant/"},{"@type":"ListItem","position":2,"name":"指南","item":"https://goldmir-95.github.io/zh-hant/guides/"},{"@type":"ListItem","position":3,"name":"《白銀之城》裝備配置 — Motive、Implement、Epiphany 優先順序與無課養成（1.0）","item":"https://goldmir-95.github.io/zh-hant/guides/silver-palace-equipment-build-guide/"}]}]}</script>
+
+</head>
+<body data-lang="zh-Hant" data-page="guide" data-game="">
+<a class="nx-skip" href="#main">跳至主要內容</a>
+<header class="nx-top">
+  <div class="nx-shell nx-top-inner">
+    <a class="nx-brand" href="/zh-hant/">
+      <span class="nx-brand-mark" aria-hidden="true">N</span>
+      <span class="nx-brand-site">NEXA</span>
+      <span class="nx-brand-sep" aria-hidden="true">/</span>
+      <span class="nx-brand-title">指南</span>
+    </a>
+    <nav class="nx-games" id="nx-games" aria-label="主選單"><a class="nx-games-home" href="/zh-hant/">遊戲列表</a><div class="nx-mega" data-nx-mega><button class="nx-mega-btn" type="button" data-nx-mega-btn aria-expanded="false" aria-controls="nx-mega-panel"><span>全部遊戲</span><span class="nx-mega-count" aria-hidden="true">14</span><span class="nx-mega-caret" aria-hidden="true">▾</span></button><div class="nx-mega-panel" id="nx-mega-panel" data-nx-mega-panel hidden><div class="nx-mega-grid"><details class="nx-mega-col" open><summary class="nx-mega-head"><span>策略 · 對戰</span><small>MOBA · 自走棋 · 對戰</small></summary><ul class="nx-mega-list"><li><a href="/lol/">LoL · 大亂鬥</a></li><li><a href="/pokemon/">寶可夢冠軍</a></li><li><a href="/tft/">聯盟戰棋</a></li><li><a class="nx-mega-all" href="/zh-hant/?genre=battle#games">查看全部 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>開放世界 · RPG</span><small>二次元 · 開放世界動作 RPG</small></summary><ul class="nx-mega-list"><li><a href="/silver-palace/">白銀之城</a></li><li><a href="/zh-hant/ananta/">無限大</a></li><li><a href="/zh-hant/palworld-mobile/">幻獸帕魯 Mobile</a></li><li><a href="/wuwa/">鳴潮</a></li><li><a href="/genshin/">原神</a></li><li><a href="/starrail/">崩壞：星穹鐵道</a></li><li><a class="nx-mega-all" href="/zh-hant/?genre=rpg#games">查看全部 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>射擊 · 動作</span><small>開放世界 · 撤離射擊</small></summary><ul class="nx-mega-list"><li><a href="/zh-hant/gta-6/">GTA 6</a></li><li><a href="/arc-raiders/">ARC Raiders</a></li><li><a class="nx-mega-all" href="/zh-hant/?genre=shooter#games">查看全部 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>MMORPG · Roguelike</span><small>MMORPG · Roguelike 牌組構築</small></summary><ul class="nx-mega-list"><li><a href="/zh-hant/dednet/">PUBG: DED.NET</a></li><li><a href="/maplestory/">新楓之谷</a></li><li><a href="/sts2/">殺戮尖塔 2</a></li><li><a class="nx-mega-all" href="/zh-hant/?genre=roguelike#games">查看全部 →</a></li></ul></details></div><p class="nx-mega-foot"><a href="/zh-hant/#games">依類型看全部 →</a></p></div></div><a class="nx-quick" href="/silver-palace/">白銀之城</a><a class="nx-quick" href="/lol/">LoL</a><a class="nx-quick" href="/zh-hant/ananta/">無限大</a><span class="nx-games-sep" aria-hidden="true"></span><a href="/zh-hant/guides/" aria-current="page">指南</a><a href="/zh-hant/about/">關於</a></nav>
+    <div class="nx-utils">
+      <button class="nx-chip" type="button" data-search-open aria-label="搜尋">
+        <span aria-hidden="true">⌕</span>搜尋
+      </button>
+      <button class="nx-icon-btn nx-nav-toggle" type="button" data-nx-nav-toggle
+              aria-expanded="false" aria-controls="nx-games" aria-label="選單">
+        <span aria-hidden="true"></span>
+      </button>
+      <div class="nx-lang" role="group" aria-label="語言">
+        <a href="/ko/guides/silver-palace-equipment-build-guide/" hreflang="ko">한국어</a><a href="/en/guides/silver-palace-equipment-build-guide/" hreflang="en">English</a><a href="/zh-hant/guides/silver-palace-equipment-build-guide/" hreflang="zh-Hant" aria-current="true">繁體中文</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="section guide-page">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/zh-hant/">遊戲列表</a><span>/</span><a href="/zh-hant/guides/">指南</a><span>/</span><span aria-current="page">《白銀之城》裝備配置 — Motive、Implement、Epiphany 優先順序與無課養成（1.0）</span></nav>
+    <article class="guide">
+      <header class="guide-head">
+        <p class="eyebrow">指南</p>
+        <h1>《白銀之城》裝備配置 — Motive、Implement、Epiphany 優先順序與無課養成（1.0）</h1>
+        <p class="hero-sub">《白銀之城》的裝備沒有隨機詞條可刷。同名、同稀有度、同等級的 Implement 能力值完全相同，真正要決定的只有「穿哪一套四件」。因此養成順序是：先選套裝，再到能通關的最高危機等級重刷，並把盎司優先投在四件套的強化上。文中整理 Motive、Implement、Epiphany、觸媒四層規則與無課投資順序。</p>
+        <div class="guide-meta"><span>發表 <span class="mono">2026-12-15</span></span><span>更新 <span class="mono">2026-12-15</span></span><span>約 11 分鐘</span></div>
+        <div class="meta-row" style="margin-top:.6rem"><span class="badge guide-tag">equipment</span><span class="badge guide-tag">implements</span><span class="badge guide-tag">epiphany</span><span class="badge guide-tag">motive</span></div>
+      </header>
+      <div class="guide-layout">
+        <aside class="card card-pad guide-toc">
+          <p class="guide-toc-title">本篇目錄</p>
+          <ol><li><a href="#four-layers">四層裝備，彼此不能替代</a></li><li><a href="#implements">Implement：四件套才是重點，強化靠重複品</a></li><li><a href="#farm-map">哪個關卡掉哪套</a></li><li><a href="#set-choice">依角色定位選套裝</a></li><li><a href="#epiphany">Epiphany：一本書，唯一的隨機處</a></li><li><a href="#motive">Motive：身分比稀有度重要</a></li><li><a href="#catalysts">觸媒：以全隊編預算的一層</a></li><li><a href="#f2p-plan">無課與小課的投資順序</a></li><li><a href="#open-questions">尚未確認的部分</a></li></ol>
+          <p class="small muted" style="margin:.9rem 0 0">所有數值皆附來源與查核日，未確認的值留空，範例一律標示為範例。</p>
+        </aside>
+        <div class="guide-body prose">
+          <section class="guide-section" id="four-layers">
+  <h2>四層裝備，彼此不能替代</h2>
+  <div class="table-wrap"><table class="data"><thead><tr><th>層</th><th>格數</th><th>是什麼</th><th>隨機要素</th></tr></thead><tbody><tr><td>Motive</td><td>1</td><td>武器，需身分（Identity）相符才會啟用被動。</td><td>無；重複品用於共鳴 R1～R5。</td></tr><tr><td>Implement</td><td>4</td><td>頭、頸、副武器、飾品四格為一套；副武器只是能力值部件，不是第二把武器。</td><td>無；同套裝、同稀有度、同等級能力值相同。</td></tr><tr><td>Epiphany</td><td>1</td><td>一本書：兩條固定主能力值與一個專屬效果。</td><td>有，但僅限附加效果（Ending Effect）詞條。</td></tr><tr><td>觸媒</td><td>3</td><td>裝在角色自身的反應爐，換人時的戰術突襲會觸發。</td><td>無；改以全隊共用的功率上限編列預算。</td></tr></tbody></table></div>
+<p>四層不能互相替代。Motive 再好，Implement 四件不齊就沒有套裝效果；四件齊了但沒有 Epiphany，等於整整少一層主能力值。要按格補齊，而不是集中在一處。</p>
+<div class="note-block">四層共通一條規則：角色等級必須不低於裝備等級。40 級的 Motive 對 38 級角色毫無作用。</div>
+</section><section class="guide-section" id="implements">
+  <h2>Implement：四件套才是重點，強化靠重複品</h2>
+  <p>Implement 就是這款遊戲的「聖痕」位置。四格必須同套裝才會啟動套裝效果，且沒有兩件套效果。能力值由名稱、稀有度、等級完全固定，重複掉落完全一樣。因此不存在「刷更好的詞條」，只有「刷對的套裝、對的等級」。</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>部位</th><th>第一能力值（5 星・70 級）</th><th>第二能力值</th></tr></thead><tbody><tr><td>頭</td><td>HP 1,764＋攻擊 324</td><td>依套裝固定（例：攻擊 +30%）</td></tr><tr><td>頸</td><td>攻擊 325</td><td>攻擊、HP 或防禦百分比，最高 30%</td></tr><tr><td>副武器</td><td>HP 1,764</td><td>屬性傷害、終極充能效率、破防傷害或攻擊%，依套裝而定</td></tr><tr><td>飾品</td><td>防禦 248</td><td>暴擊率、暴擊傷害、共鳴暴擊或治療加成，依套裝而定</td></tr></tbody></table></div>
+<ul><li>等級只有 20、40、60、70 四種，掉落時即固定、無法升級。所以 20 級套裝到 40 級要重刷，60 級再刷一次。</li><li>稀有度為灰→綠→藍→紫→金（Masterwork）五階，只放大數值。同等級下紫件正好是綠件的兩倍。</li><li>強化（Improve Implement）消耗同套裝、同稀有度、同等級的部件一件加上 10,000 盎司，使第二能力值升一階，最多 5 階，滿階即翻倍。單件 50,000 盎司，四件共 200,000。</li><li>共 16 套，其中少數沒有四件套效果，選套裝前務必讀效果文。</li></ul>
+<div class="note-block">Implement 在危機等級 2 開放：聲望 20 時在 S.T.A.T.S. 二樓鏡子開始「精神突破 I」（狼人首領「暴食」），通關後危機等級提升，才能在議程的關卡刷取。</div>
+</section><section class="guide-section" id="farm-map">
+  <h2>哪個關卡掉哪套</h2>
+  <p>Implement 來自議程的「Implement 整備」關卡。每個關卡混掉兩套，每場 30 活力，因此要挑會掉目標套裝的關卡，否則一半的場次會白打。表上的首領抗性也可用來決定該帶什麼屬性的隊伍。</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>關卡</th><th>首領／抗性</th><th>掉落套裝（兩套）</th></tr></thead><tbody><tr><td>狼王之獵</td><td>吞噬者「暴食」／電擊</td><td>Embers and Flame、Cogs of the City</td></tr><tr><td>督察</td><td>Rex・督察／電擊</td><td>Hey, Jack、The Hunter and the Hunted</td></tr><tr><td>叛亂</td><td>不良三人組／電擊</td><td>To Serve and Protect、Elitism</td></tr><tr><td>落石砲擊</td><td>武器走私者「銅指」／腐蝕</td><td>Queen&#x27;s Divine Right、Illusion of Life</td></tr><tr><td>外部挑戰</td><td>長劍專家／腐蝕</td><td>City Grime Alliance、Retainer&#x27;s Code</td></tr><tr><td>騎士長槍</td><td>勳章騎士／淨化</td><td>The Pre-Argent Light、Hippocratic Oath</td></tr><tr><td>流動燈火</td><td>公路掠奪者「Avius」／燃燒</td><td>Centuries of Wisdom、Séance Whispers</td></tr><tr><td>逃亡者的計謀</td><td>外籍重犯「Tailbreak」／腐蝕</td><td>Flora and Fate、Born With a Silver Spoon</td></tr></tbody></table></div>
+<ul><li>最重要的規則是「在能通關的最高危機等級刷」。危機等級決定掉落等級，低等級湊好的套裝到 40、60、70 級都要整套重做。</li><li>有一個數字主宰前期開銷：四件強化要 200,000 盎司，再加 Motive 與 Epiphany 強化，盎司一定最先見底。先把角色與 Motive 等級拉起來，套裝強化只投在主力的四件。</li></ul>
+<div class="note-block">關卡消耗依 1.0 遊戲內標示為 30 活力。上市前資料有寫 40 的，可能是改版調整或資料過舊，以進場畫面標示為準。</div>
+</section><section class="guide-section" id="set-choice">
+  <h2>依角色定位選套裝</h2>
+  <div class="table-wrap"><table class="data"><thead><tr><th>定位</th><th>套裝</th><th>四件套效果</th><th>常見使用者</th></tr></thead><tbody><tr><td>暴擊輸出</td><td>Embers and Flame</td><td>使用終極技後 20 秒暴擊傷害 +48%，飾品帶暴擊率。</td><td>偵探、灰姑娘、Cordelia</td></tr><tr><td>共鳴輸出</td><td>To Serve and Protect</td><td>共鳴暴擊倍率 +28.8%，共鳴暴擊超過 50% 時再疊一次同值。</td><td>Rex</td></tr><tr><td>共鳴輸出（替代）</td><td>Illusion of Life</td><td>造成傷害後 16 秒共鳴暴擊倍率 +13.5%，可疊 3 層。</td><td>Bentham、Alf</td></tr><tr><td>暴擊隊輔助</td><td>The Pre-Argent Light</td><td>終極充能效率達 125% 以上時，使用戰術突襲給全隊暴擊傷害 +20.2%。</td><td>紅薔薇、Skink、Susan</td></tr><tr><td>通用輔助</td><td>Born With a Silver Spoon</td><td>使用終極技時全隊攻擊 +12%（50 秒）。</td><td>各類輔助</td></tr><tr><td>治療與護盾</td><td>Hippocratic Oath</td><td>治療時全隊攻擊 +7%；使用終極技後全隊終極充能效率 +7%。</td><td>Firtho、Gratia</td></tr><tr><td>破防</td><td>Cogs of the City</td><td>破防運用 +220，達 500 以上時破防傷害 +8.4%。</td><td>Tinsley、Captain Kaboom、Lorin</td></tr><tr><td>共鳴隊輔助</td><td>Séance Whispers</td><td>終極充能效率 125% 以上時，使用戰術突襲給全隊共鳴暴擊倍率 +20.2%。</td><td>Argos、Grimm、Morgane</td></tr></tbody></table></div>
+<ul><li>選套裝要看條件而非數字。上面兩套輔助套裝都要求「終極充能效率 125% 以上」，達不到就算穿了四件也不會啟動。</li><li>計算上同一個全隊增益不會由兩人疊加，因此把不同增益套裝分給隊友，比疊同一套更划算。</li><li>無課不要廣鋪套裝。四件套效果佔大部分價值，先把一名主輸出的套裝完成，再換下一個角色。</li></ul>
+</section><section class="guide-section" id="epiphany">
+  <h2>Epiphany：一本書，唯一的隨機處</h2>
+  <p>Epiphany 是 Implement 套裝之外的第五格。每本書有兩條固定主能力值與專屬效果，稀有度五階、等級同樣固定為 20、40、60、70。20 級的書不會長成 60 級，所以書也要「在對的等級重刷」。</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>定位</th><th>想要的主能力值</th><th>例子</th></tr></thead><tbody><tr><td>輸出</td><td>攻擊 +24% 或傷害加成 +18%</td><td>灰姑娘、偵探、Rex、Bentham、Alf、Lorin</td></tr><tr><td>增益</td><td>終極充能效率 +30%</td><td>紅薔薇、Cynthia II、Firtho、Grimm、Gucia、Susan</td></tr><tr><td>治療與防禦</td><td>HP +24%</td><td>Argos、Gratia、Morgane、Feys</td></tr><tr><td>破防</td><td>破防運用（Cordelia +100、Tinsley +130）</td><td>Cordelia、Tinsley</td></tr></tbody></table></div>
+<ul><li>完成（Perfection）餵入同名牌的副本，隨機提升三條可升詞條之一，費用 1,000、不會失敗。Epiphany 是唯一需要囤重複品的裝備，主輸出用的書每本都要留。</li><li>附加效果（Ending Effect）最多四條。素描墨水隨機抽一條，客製墨水只抽對指定角色有用的詞條。抽到已有的詞條會升一階，最多 5 階（技能等級詞條 3 階）。</li><li>覆蓋已強化的詞條會清掉階數，所以「先隨便塞、之後再換」最虧。先決定要哪條再抽。</li><li>書的來源有 Hilbert&#x27;s Hotel 每週獎勵、Implement 整備關卡與地圖首領。Argent Docks 的 Epiphany 檔案館可用 1,000 命運碎片直接買指定書名，不必把缺的那本交給運氣。</li><li>附加效果一條的價值不小：計算上四條目標詞條全滿，輸出可達 1.85～2.5 倍。反之把墨水花在非主力身上，幾乎收不回來。</li></ul>
+<div class="note-block">墨水成本各處記載不同：有以分解裝備得到的 600 個 surplus 素材買素描墨水的說法，也有測試伺服器「墨水 1 個＋10,000 盎司」的紀錄。不論哪一種，原則都是只花在主力的書上。</div>
+</section><section class="guide-section" id="motive">
+  <h2>Motive：身分比稀有度重要</h2>
+  <ul><li>Motive 分稀有（3 星）、史詩（4 星）、傳說（5 星）。能力值差距不小，但被動需身分相符才啟動，4 星勝過 5 星的情況確實存在。不能只看稀有度。</li><li>養成方式與角色相同：用經驗素材升到 80，滿 80 時進行「謎題解析（Enigma Resolution）」再提升基礎能力值，史詩與傳說還會解鎖新立繪。</li><li>重複品用「共鳴（Resonate）」從 R1 升到 R5。例如 Formalism Mystery 由戰術突襲後的攻擊 17.5%、暈眩累積 73.5%，升到 20%、84%。重複品是升級素材，不是垃圾。</li><li>Motive 來自「獨白（Monologue）」卡池：限定用推理彈、常駐用模擬彈。5 星 80 抽內保底、4 星 10 抽內保底。</li><li>無課不要把彈藥先花在武器池。主線、階段計畫與任務已會給好幾把 4 星，只要身分相符，沒有 5 星也能打首領。</li></ul>
+<div class="note-block">Motive 經驗來自每日「Motive 分析」關卡（30 活力）。角色經驗與 Motive 經驗是不同素材，只刷一邊會讓另一邊變成瓶頸。</div>
+</section><section class="guide-section" id="catalysts">
+  <h2>觸媒：以全隊編預算的一層</h2>
+  <p>觸媒不是共用裝備，而是裝在各角色自己的反應爐，該角色使用戰術突襲時發動。每人三格，消耗 1→2→4，填滿一座反應爐為 7。全隊功率上限隨危機等級提升，上限 14 時正好能填滿兩座。</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>預算分配</th><th>功率</th><th>何時使用</th></tr></thead><tbody><tr><td>一人滿爐＋兩人各一格</td><td>7 + 1 + 1 = 9</td><td>前期上限低時：主輸出填滿，其餘各一格。</td></tr><tr><td>兩人滿爐</td><td>7 + 7 = 14</td><td>上限 14：填滿主輸出與關鍵輔助。</td></tr><tr><td>四人各一至兩格</td><td>3 × 4 + 1 = 13</td><td>頻繁換人的隊伍，弱化窗口四人輪流放戰術突襲。</td></tr></tbody></table></div>
+<ul><li>觸媒按屬性分家族，如 Jovian（重力）、Thundercall（電擊）、Scorch（燃燒），設計為「起始→增幅→全隊收益」，正確做法是把同一家族分散給隊友。</li><li>同一觸媒全隊只生效一次，裝在兩人身上等於浪費一格。</li><li>觸媒來自精神突破考驗、任務、探索、精英掉落與謎題獎勵，不是有專屬刷取循環的資源。</li></ul>
+</section><section class="guide-section" id="f2p-plan">
+  <h2>無課與小課的投資順序</h2>
+  <div class="table-wrap"><table class="data"><thead><tr><th>順序</th><th>該做的事</th><th>成本</th><th>獲得</th></tr></thead><tbody><tr><td>1</td><td>先把主輸出升到 80 級</td><td>經驗素材＋突破素材</td><td>打好在所有裝備的門檻；角色等級低於裝備等級就無法裝備。</td></tr><tr><td>2</td><td>升 Motive 等級（即使是身分相符的 4 星）</td><td>Motive 經驗（30 活力）</td><td>基礎能力值大幅提升，單格投資效率最高。</td></tr><tr><td>3</td><td>在目前最高危機等級湊齊主力四件套</td><td>每場關卡 30 活力</td><td>啟動四件套效果，這佔裝備價值的大部分。</td></tr><tr><td>4</td><td>強化那四件（從飾品開始）</td><td>同套裝同稀有度同等級部件＋每階 10,000 盎司，共 5 階</td><td>四件共 200,000 盎司，模擬計算輸出提升 23～27%。</td></tr><tr><td>5</td><td>設定主力書的四條目標詞條並開始抽</td><td>墨水＋盎司或 surplus 素材</td><td>四條完成時輸出達 1.85～2.5 倍（計算值）。</td></tr><tr><td>6</td><td>接著整理輔助套裝與觸媒</td><td>活力＋盎司</td><td>輔助套裝需達到終極充能效率 125% 才會生效。</td></tr><tr><td>7</td><td>Epiphany 完成（Perfection）放最後</td><td>同書重複品＋1,000 費用，約 250,000 盎司</td><td>計算約 4～7%，所以放到最後。</td></tr></tbody></table></div>
+<ul><li>不要在低危機等級湊裝備與強化。等級固定，40、60、70 都要重做，花掉的盎司也回不來。先用階段計畫免費給的裝備撐著，提升危機等級後再開始刷。</li><li>武器池與角色池用不同彈藥，把推理彈花在限定 Motive 上會讓限定角色保底更遠。無課先花在角色。</li><li>沒有兩件套效果，各穿兩件在本作毫無作用。湊不出四件時，寧可空著，把資源投在等級與 Motive。</li><li>四人都至少裝一格觸媒。每次換人都會觸發進場角色的觸媒，空的反應爐等於丟掉一次爆發。</li></ul>
+</section><section class="guide-section" id="open-questions">
+  <h2>尚未確認的部分</h2>
+  <ul><li>Implement 最高等級看起來是 70（Prydwen、Game8 與 1.0 遊戲內數值一致），但部分上市前資料提到 80 級掉落。以遊戲內強化畫面的上限為準。</li><li>附加效果墨水成本各處不同（600 surplus 素材，或墨水 1 個＋10,000 盎司），單次抽取的實際總成本請以遊戲內介面為準。</li><li>兩份資料都指 16 套，但沒有四件套效果的套裝清單尚未完全整理。</li><li>觸媒種類各處統計為 17～21 種，官方未公布 1.0 總數。</li><li>成本與百分比數據混有模擬器與測試伺服器資料，實際增幅依隊伍與敵人而異。</li></ul>
+<div class="note-block">本文對照了 2026-12-15 確認的 Prydwen、Game8、1.0 遊戲內資料整理與社群配裝計算，改版後會連同更新日期修訂。</div>
+</section>
+          <section class="guide-section guide-faq" id="faq">
+  <h2>常見問題</h2>
+    <div class="faq-item">
+      <h3>裝備有隨機詞條嗎？</h3>
+      <p>Implement 沒有。同名、同稀有度、同等級能力值完全相同。隨機只存在於 Epiphany 的附加詞條，而重複抽到同一條會升階，最高值是可達成的。</p>
+    </div><div class="faq-item">
+      <h3>套裝要到哪裡刷？</h3>
+      <p>議程的 Implement 整備關卡，每場 30 活力，每個關卡固定掉兩套。挑會掉目標套裝的關卡，例如 Embers and Flame 在狼王之獵、Hippocratic Oath 在騎士長槍。</p>
+    </div><div class="faq-item">
+      <h3>無課的盎司該先花在哪？</h3>
+      <p>強化主力 Implement 四件：合計 200,000 盎司換取約 23～27% 輸出。其次是主力 Method 9→10 級，Epiphany 完成只有 4～7%，放最後。</p>
+    </div><div class="faq-item">
+      <h3>4 星 Motive 可能比 5 星好嗎？</h3>
+      <p>有可能。Motive 被動需身分相符才啟動，身分不對的 5 星可能輸給身分相符的 4 星。先看身分與被動文，再看稀有度。</p>
+    </div><div class="faq-item">
+      <h3>輔助套裝效果沒有啟動。</h3>
+      <p>先看條件：The Pre-Argent Light 與 Séance Whispers 都要求終極充能效率 125% 以上。副武器帶該詞條，四件齊通常能達標，不足就要從別處補。</p>
+    </div><div class="faq-item">
+      <h3>觸媒該怎麼分配？</h3>
+      <p>格位消耗 1、2、4，填滿一人為 7。全隊上限 14 就填滿兩人；9～13 則填滿主輸出、其餘各一格。同一觸媒全隊只生效一次。</p>
+    </div>
+</section>
+        </div>
+      </div>
+      <section class="card card-pad guide-sources">
+  <h2>來源與查核日期</h2>
+  <ul class="source-list"><li><a class="src-link" href="https://www.prydwen.gg/silver-palace/guides/implements-guide" rel="noopener nofollow" target="_blank">Prydwen.gg Implements 가이드 (2026-12-08) — 슬롯별 주능력치·강화</a><span class="small muted mono">2026-12-15</span></li><li><a class="src-link" href="https://www.prydwen.gg/silver-palace/guides/epiphanies-guide" rel="noopener nofollow" target="_blank">Prydwen.gg Epiphanies 가이드 — 완성·부가 효과 규칙</a><span class="small muted mono">2026-12-15</span></li><li><a class="src-link" href="https://www.prydwen.gg/silver-palace/guides/motives-guide" rel="noopener nofollow" target="_blank">Prydwen.gg Motives 가이드 — 등급·정체성 패시브</a><span class="small muted mono">2026-12-15</span></li><li><a class="src-link" href="https://www.prydwen.gg/silver-palace/guides/character-progression-guide" rel="noopener nofollow" target="_blank">Prydwen.gg 캐릭터 성장 가이드 — 레벨·메서드·장비</a><span class="small muted mono">2026-12-15</span></li><li><a class="src-link" href="https://game8.co/games/Silver-Palace/archives/651064" rel="noopener nofollow" target="_blank">Game8 전체 임플리먼트 목록 (2026-12-15 갱신) — 세트 효과·게이트</a><span class="small muted mono">2026-12-15</span></li><li><a class="src-link" href="https://game8.co/games/Silver-Palace/archives/651081" rel="noopener nofollow" target="_blank">Game8 퀸즈 디바인 라이트 세트 페이지 — 해금 조건</a><span class="small muted mono">2026-12-15</span></li><li><a class="src-link" href="https://game8.co/games/Silver-Palace/archives/651005" rel="noopener nofollow" target="_blank">Game8 모티브 획득·천장 (5성 80회, 4성 10회)</a><span class="small muted mono">2026-12-15</span></li><li><a class="src-link" href="https://tooltip.gg/silver-palace/gauntlets/" rel="noopener nofollow" target="_blank">Tooltip.gg 게이트 목록 (2026-12-14 확인) — 임플리먼트 정비 8종</a><span class="small muted mono">2026-12-15</span></li><li><a class="src-link" href="https://www.silverpalacebuild.com/guides/gearing-guide" rel="noopener nofollow" target="_blank">SilverPalaceBuild 장비 가이드 (2026-12-14) — 세트·에피파니·어덴덤</a><span class="small muted mono">2026-12-15</span></li><li><a class="src-link" href="https://hakosilverpalace.com/gear-guide" rel="noopener nofollow" target="_blank">Hako 장비 가이드 — 강화 순서와 비용 계산</a><span class="small muted mono">2026-12-15</span></li><li><a class="src-link" href="https://www.silverpalacemeta.com/guides/equipment" rel="noopener nofollow" target="_blank">Silver Palace Meta 장비 시스템 — 촉매 파워 한도</a><span class="small muted mono">2026-12-15</span></li><li><a class="src-link" href="https://silverpalace.elementagames.com/ko-kr/" rel="noopener nofollow" target="_blank">《白銀之城》官方網站（韓文）</a><span class="small muted mono">2026-12-15</span></li></ul>
+</section>
+    </article>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>延伸閱讀</h2></div>
+    <div class="guide-grid">
+      <a class="card guide-card" href="/zh-hant/guides/silver-palace-world-detective-combat/">
+        <div class="guide-card-top">
+          <span class="guide-game">白銀之城</span>
+          <span class="guide-min">約 4 分鐘</span>
+        </div>
+        <h3 class="guide-card-title">《白銀之城》世界觀、偵探推理與戰鬥系統總整理（以 1.0 版本為準）</h3>
+        <p class="guide-card-summary">從維多利亞風格城市白銀城與 LS（液態銀）、透過案件檔案拼湊線索的推理，到以 4 人輪替與共鳴·處刑運作的戰鬥。本篇僅整理了透過 2026 年 12 月 14 日發布的 1.0「灰燼仙蒂瑞拉」官方資料與發布 FAQ 所確認的內容範圍。</p>
+        <div class="guide-card-foot">
+          <span class="mono">2026-12-15</span>
+          <span class="go">閱讀 →</span>
+        </div>
+      </a>
+      <a class="card guide-card" href="/zh-hant/guides/silver-palace-team-attributes-stamina/">
+        <div class="guide-card-top">
+          <span class="guide-game">白銀之城</span>
+          <span class="guide-min">約 4 分鐘</span>
+        </div>
+        <h3 class="guide-card-title">《白銀之城》屬性、隊伍編成、活力（體力）與保底基礎指南</h3>
+        <p class="guide-card-summary">包含 7 種屬性與 4 種職責、4 人輪替隊伍的基本架構、活力 240 與自由時間 300、轉蛋 160 結晶以及各公演保底。僅彙整並整理了 1.0 中確認的數字。</p>
+        <div class="guide-card-foot">
+          <span class="mono">2026-12-15</span>
+          <span class="go">閱讀 →</span>
+        </div>
+      </a>
+      <a class="card guide-card" href="/zh-hant/guides/silver-palace-reroll-banner-guide/">
+        <div class="guide-card-top">
+          <span class="guide-game">白銀之城</span>
+          <span class="guide-min">約 5 分鐘</span>
+        </div>
+        <h3 class="guide-card-title">《白銀之城》首抽指南：新手表演目標、保底與收手時機（1.0）</h3>
+        <p class="guide-card-summary">《白銀之城》並非必須進行首抽。新手表演 50 次內必得 5 星角色，且只需登入 14 天即可免費獲得 5 星角色辛西亞二世及其專屬物。若想以更強的帳號開局，本文根據上市直播與社群資料，整理了首抽方法、所需時間、各表演保底機制以及推薦目標。</p>
+        <div class="guide-card-foot">
+          <span class="mono">2026-12-15</span>
+          <span class="go">閱讀 →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<section class="nx-comments" aria-labelledby="nx-comments-title">
+  <div class="nx-comments-inner">
+    <div class="nx-comments-head">
+      <h2 class="nx-comments-title" id="nx-comments-title"><span class="nx-comments-dot" aria-hidden="true"></span>社群討論與攻略回報</h2>
+      <p class="nx-comments-desc">配裝、覺醒與刷取心得，或數值勘誤，都歡迎寫在 GitHub Discussions，登入 GitHub 即可參與。</p>
+    </div>
+    <div class="nx-comments-body">
+      <script src="https://giscus.app/client.js"
+              data-repo="GoldMir-95/goldmir-95.github.io"
+              data-repo-id="R_kgDOWTwN6g"
+              data-category="General"
+              data-category-id="DIC_kwDOWTwN6s4DNiDc"
+              data-mapping="pathname"
+              data-strict="0"
+              data-reactions-enabled="1"
+              data-emit-metadata="0"
+              data-input-position="top"
+              data-theme="dark"
+              data-lang="zh-TW"
+              data-loading="lazy"
+              crossorigin="anonymous"
+              async></script>
+    </div>
+    <p class="nx-comments-foot">留言依本頁網址歸入對應的 GitHub Discussions 討論串。 <a href="https://github.com/GoldMir-95/goldmir-95.github.io/discussions" rel="noopener nofollow" target="_blank">在 GitHub 開啟討論</a></p>
+  </div>
+</section>
+<script>
+(function () {
+  var ORIGIN = "https://giscus.app";
+  function currentTheme() {
+    var t = document.documentElement.dataset.theme;
+    if (t === "light" || t === "dark") return t;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  }
+  function sync() {
+    var box = document.querySelector(".nx-comments-body");
+    var frame = box && box.querySelector("iframe.giscus-frame");
+    if (!frame || !frame.contentWindow) return;
+    try { frame.contentWindow.postMessage({ giscus: { setConfig: { theme: currentTheme() } } }, ORIGIN); } catch (e) {}
+  }
+  var queued = false;
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    setTimeout(function () { queued = false; sync(); }, 60);
+  }
+  try {
+    new MutationObserver(function (records) {
+      for (var i = 0; i < records.length; i++) {
+        if (records[i].attributeName === "data-theme") { schedule(); return; }
+      }
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    var box = document.querySelector(".nx-comments-body");
+    if (box) new MutationObserver(schedule).observe(box, { childList: true });
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(prefers-color-scheme: light)");
+      if (mq.addEventListener) mq.addEventListener("change", schedule);
+    }
+  } catch (e) {}
+  window.addEventListener("load", schedule);
+  schedule();
+  setTimeout(schedule, 1500);
+})();
+</script>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-games-wrap">
+      <p class="footer-games-label">NEXA</p>
+      <ul class="footer-games"><li><a href="/zh-hant/ananta/">無限大</a></li>
+        <li><a href="/zh-hant/palworld-mobile/">幻獸帕魯 Mobile</a></li>
+        <li><a href="/zh-hant/dednet/">PUBG: DED.NET</a></li>
+        <li><a href="/zh-hant/gta-6/">俠盜獵車手 VI</a></li>
+        <li><a href="/silver-palace/">白銀之城</a></li>
+        <li><a href="/lol/">LoL · 大亂鬥</a></li>
+        <li><a href="/pokemon/">寶可夢冠軍</a></li>
+        <li><a href="/tft/">聯盟戰棋</a></li>
+        <li><a href="/arc-raiders/">ARC Raiders</a></li>
+        <li><a href="/wuwa/">鳴潮</a></li>
+        <li><a href="/genshin/">原神</a></li>
+        <li><a href="/starrail/">崩壞：星穹鐵道</a></li>
+        <li><a href="/maplestory/">新楓之谷</a></li>
+        <li><a href="/sts2/">殺戮尖塔 2</a></li></ul>
+    </div>
+    <p class="footer-disclaimer">非官方粉絲網站，與各遊戲開發商、發行商無合作或授權關係；遊戲名稱與商標屬各自權利人所有。</p>
+    <p class="footer-policy">所有數值皆附來源與查核日，未確認的值留空，範例一律標示為範例。</p>
+    <ul class="footer-policy-links">
+      <li><a href="/zh-hant/guides/">指南</a></li>
+      <li><a href="/zh-hant/about/">關於本站</a></li>
+      <li><a href="/zh-hant/contact/">聯絡我們</a></li>
+      <li><a href="/zh-hant/privacy/">隱私權政策</a></li>
+      <li><a href="/zh-hant/terms/">使用條款</a></li>
+    </ul>
+    <ul class="footer-links">
+      <li><a href="/sitemap.xml">sitemap.xml</a></li>
+      <li><a href="/feed.xml">feed.xml</a></li>
+      <li><a href="/robots.txt">robots.txt</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="search-overlay" data-search-overlay hidden>
+  <div class="search-overlay-backdrop" data-search-close></div>
+  <div class="search-overlay-panel" role="dialog" aria-modal="true" aria-label="搜尋結果">
+    <button class="search-overlay-close" type="button" data-search-close aria-label="關閉搜尋">×</button>
+    <form class="quick-search quick-search--overlay" role="search" data-search-box autocomplete="off">
+      <label class="visually-hidden" for="q-overlay">搜尋</label>
+      <div class="quick-search-field">
+        <span class="quick-search-icon" aria-hidden="true">⌕</span>
+        <input id="q-overlay" type="search" name="q" data-search-input placeholder="搜尋遊戲與頁面"
+               aria-label="搜尋" aria-expanded="false" aria-controls="q-overlay-results"
+               role="combobox" aria-autocomplete="list">
+        <button class="quick-search-clear" type="button" data-search-clear hidden aria-label="關閉搜尋">×</button>
+      </div>
+      <p class="quick-search-hint">↑↓ 移動 · Enter 開啟 · Esc 關閉</p>
+      <div class="quick-search-panel" data-search-panel>
+        <p class="quick-search-status" data-search-status hidden>正在載入搜尋索引…</p>
+        <ul class="quick-search-list" id="q-overlay-results" role="listbox" aria-label="搜尋結果" data-search-results></ul>
+        <p class="quick-search-empty" data-search-empty hidden>沒有相符的遊戲或頁面。</p>
+      </div>
+    </form>
+  </div>
+</div>
+<script src="/assets/js/app.js?v=e51500527e" defer></script>
+<script src="/assets/js/chrome.js?v=e51500527e" defer></script>
+<script src="/assets/js/search.js?v=e51500527e" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5619557886268899" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -138,6 +138,54 @@ EXTRA_APPS = {
             ("hub.wuwa.mod.codes", "#tab-codes"),
         ],
     },
+    "genshin": {
+        "lang": "ko", "sitemap": True, "label_key": "nav.genshin",
+        "title_en": "Genshin Impact",
+        "release_note_key": "hub.genshin.release",
+        "accent": "#60a5fa",
+        "mark": "G",
+        "mods": [
+            ("hub.genshin.mod.roster", "#tab-roster"),
+            ("hub.genshin.mod.reactions", "#tab-reactions"),
+            ("hub.genshin.mod.codes", "#tab-codes"),
+        ],
+    },
+    "starrail": {
+        "lang": "ko", "sitemap": True, "label_key": "nav.starrail",
+        "title_en": "Honkai: Star Rail",
+        "release_note_key": "hub.starrail.release",
+        "accent": "#d9b45a",
+        "mark": "SR",
+        "mods": [
+            ("hub.starrail.mod.roster", "#tab-roster"),
+            ("hub.starrail.mod.endgame", "#tab-endgame"),
+            ("hub.starrail.mod.codes", "#tab-codes"),
+        ],
+    },
+    "maplestory": {
+        "lang": "ko", "sitemap": True, "label_key": "nav.maplestory",
+        "title_en": "MapleStory",
+        "release_note_key": "hub.maplestory.release",
+        "accent": "#f0a83c",
+        "mark": "M",
+        "mods": [
+            ("hub.maplestory.mod.jobs", "#tab-jobs"),
+            ("hub.maplestory.mod.boss", "#tab-boss"),
+            ("hub.maplestory.mod.starforce", "#tab-starforce"),
+        ],
+    },
+    "sts2": {
+        "lang": "ko", "sitemap": True, "label_key": "nav.sts2",
+        "title_en": "Slay the Spire 2",
+        "release_note_key": "hub.sts2.release",
+        "accent": "#e3a03c",
+        "mark": "S2",
+        "mods": [
+            ("hub.sts2.mod.cards", "#tab-cards"),
+            ("hub.sts2.mod.builds", "#tab-builds"),
+            ("hub.sts2.mod.patch", "#tab-patch"),
+        ],
+    },
 }
 
 # 허브 첫 화면에서 바로 눌러 들어가는 실전 도구. (i18n 키, 게임 slug 또는 None, href)

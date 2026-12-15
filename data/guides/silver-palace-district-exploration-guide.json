@@ -1,0 +1,1076 @@
+{
+  "slug": "silver-palace-district-exploration-guide",
+  "game": null,
+  "published_at": "2026-12-15",
+  "updated_at": "2026-12-15",
+  "tags": [
+    "silver-palace",
+    "exploration",
+    "map",
+    "silvernia",
+    "puzzles",
+    "chests"
+  ],
+  "title": {
+    "ko": "실버 팰리스 실버니아 탐험 — 구역별 보상·퍼즐·숨은 상자 동선 (1.0)",
+    "en": "Silver Palace exploration: every Silvernia district, its puzzles and the hidden chests (1.0)",
+    "zh-Hant": "《白銀之城》希爾維尼亞探索 — 各區獎勵、謎題與隱藏寶箱路線（1.0）"
+  },
+  "summary": {
+    "ko": "실버니아 12개 구역과 하수도에는 상자·퍼즐·전투·유실물·수집품을 합쳐 1,044개 지점이 있고, 전부 정리하면 리액터 결정 7,045개가 나옵니다. 요령은 세 가지입니다. 첫날은 이동 거점만 열고, 결정이 많이 나오는 구역부터 한 곳씩 비우고, 상자는 눈높이가 아니라 머리 위와 지하까지 확인하는 것. 퍼즐 8종의 푸는 법과 상자 종류별 특징, 하루 20분 동선까지 정리했습니다.",
+    "en": "Silvernia's 12 districts and its sewers hold 1,044 points across chests, puzzles, fights, lost packages and collectibles, worth 7,045 Reactor Crystals when cleared. Three habits do most of the work: open travel points on day one, empty districts one at a time starting with the richest, and check above and below eye level for chests. This guide covers all eight puzzle types, what each chest kind looks like, and a 20-minute daily route.",
+    "zh-Hant": "希爾維尼亞 12 個區域與地下水道共有 1,044 個點位（寶箱、謎題、戰鬥、遺失包裹、收藏品），全部清完可得 7,045 反應爐結晶。訣竅有三：第一天只開傳送點、從結晶最多的區域開始逐區清空、找寶箱要往上看也往下看。文中整理了 8 種謎題解法、各類寶箱特徵與每日 20 分鐘路線。"
+  },
+  "sections": [
+    {
+      "id": "what-exploration-pays",
+      "title": {
+        "ko": "탐험으로 나오는 것 — 결정 7,045개",
+        "en": "What exploration actually pays",
+        "zh-Hant": "探索到底給什麼"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "실버니아는 12개 구역과 하수도로 나뉘고, 지도 기준으로 상자·퍼즐·전투·의뢰·유실물·수집품을 합쳐 1,044개 지점이 있습니다. 상자와 퍼즐, 전투, 의뢰에서 6,545개, 유실물을 배달하고 받는 보상으로 500개, 합계 리액터 결정 7,045개입니다. 10연차 한 번이 1,600개이니 도시 하나를 다 훑으면 뽑기 네 번 반이 나오는 셈입니다.",
+            "en": "Silvernia splits into 12 districts and the sewers, and one map's count puts 1,044 points there across chests, puzzles, fights, commissions, lost packages and collectibles. Chests, puzzles, fights and commissions pay 6,545 Reactor Crystals, handing in lost packages pays 500 more, for 7,045 in total. A ten-pull costs 1,600, so clearing the city is worth about four and a half ten-pulls.",
+            "zh-Hant": "希爾維尼亞分為 12 個區域與地下水道，依某份地圖統計總共 1,044 個點位（寶箱、謎題、戰鬥、委託、遺失包裹、收藏品）。寶箱、謎題、戰鬥、委託給 6,545 顆結晶，交付遺失包裹再給 500 顆，合計 7,045 顆。十抽需 1,600 顆，等於把城市清完約有四點五次十抽。"
+          }
+        },
+        {
+          "type": "table",
+          "head": [
+            {
+              "ko": "구역",
+              "en": "District",
+              "zh-Hant": "區域"
+            },
+            {
+              "ko": "결정",
+              "en": "Crystals",
+              "zh-Hant": "結晶"
+            },
+            {
+              "ko": "상자",
+              "en": "Chests",
+              "zh-Hant": "寶箱"
+            },
+            {
+              "ko": "퍼즐",
+              "en": "Puzzles",
+              "zh-Hant": "謎題"
+            },
+            {
+              "ko": "전투",
+              "en": "Fights",
+              "zh-Hant": "戰鬥"
+            },
+            {
+              "ko": "유실물",
+              "en": "Lost packages",
+              "zh-Hant": "遺失包裹"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "ko": "센트럴 토로이드",
+                "en": "Central Toroid",
+                "zh-Hant": "中央環"
+              },
+              "600",
+              "44",
+              "20",
+              "7",
+              "15"
+            ],
+            [
+              {
+                "ko": "퍼스트 크라운",
+                "en": "First Crown",
+                "zh-Hant": "第一王冠"
+              },
+              "570",
+              "46",
+              "13",
+              "9",
+              "10"
+            ],
+            [
+              {
+                "ko": "펠릭스",
+                "en": "Felix",
+                "zh-Hant": "Felix"
+              },
+              "560",
+              "38",
+              "15",
+              "9",
+              "15"
+            ],
+            [
+              {
+                "ko": "노스 처치 쿼터",
+                "en": "North Church Quarter",
+                "zh-Hant": "北教堂區"
+              },
+              "545",
+              "43",
+              "16",
+              "8",
+              "18"
+            ],
+            [
+              {
+                "ko": "메도우",
+                "en": "Meadow",
+                "zh-Hant": "草原"
+              },
+              "545",
+              "38",
+              "13",
+              "6",
+              "11"
+            ],
+            [
+              {
+                "ko": "브리지헤드",
+                "en": "Bridgehead",
+                "zh-Hant": "橋頭"
+              },
+              "505",
+              "32",
+              "13",
+              "6",
+              "8"
+            ],
+            [
+              {
+                "ko": "리버사이드",
+                "en": "Riverside",
+                "zh-Hant": "河畔"
+              },
+              "495",
+              "38",
+              "13",
+              "4",
+              "16"
+            ],
+            [
+              {
+                "ko": "사우스 처치 쿼터",
+                "en": "South Church Quarter",
+                "zh-Hant": "南教堂區"
+              },
+              "480",
+              "42",
+              "14",
+              "5",
+              "12"
+            ],
+            [
+              {
+                "ko": "파이낸스 쿼터",
+                "en": "Finance Quarter",
+                "zh-Hant": "金融區"
+              },
+              "390",
+              "25",
+              "13",
+              "12",
+              "10"
+            ],
+            [
+              {
+                "ko": "UMI 지부",
+                "en": "UMI Branch Quarter",
+                "zh-Hant": "UMI 分部"
+              },
+              "365",
+              "27",
+              "10",
+              "6",
+              "10"
+            ],
+            [
+              {
+                "ko": "부티크",
+                "en": "Boutique",
+                "zh-Hant": "精品區"
+              },
+              "355",
+              "24",
+              "10",
+              "4",
+              "10"
+            ],
+            [
+              {
+                "ko": "센티널",
+                "en": "Sentinel",
+                "zh-Hant": "哨兵"
+              },
+              "355",
+              "28",
+              "9",
+              "3",
+              "10"
+            ],
+            [
+              {
+                "ko": "하수도",
+                "en": "Sewers",
+                "zh-Hant": "地下水道"
+              },
+              "780",
+              "59",
+              "21",
+              "9",
+              "3"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": {
+            "ko": "위 수치는 2026-12-14 확인된 지도 데이터 기준이고, 구역별 결정 합계 6,545개에 유실물 배달 보상 500개를 더해 7,045개가 됩니다. 지도마다 집계 기준이 달라서 전체 지점 수는 사이트에 따라 1,000~2,300개로 다르게 표시됩니다. 게임 안 탐험도 패널의 구역별 퍼센트가 실제 기준입니다.",
+            "en": "These figures come from map data checked on 14 December 2026; the districts sum to 6,545 Crystals and lost-package hand-ins add 500 for 7,045. Counting conventions differ between maps, which is why other sites list between 1,000 and 2,300 total points. In game, the per-district percentage in the exploration panel is the real measure.",
+            "zh-Hant": "以上為 2026-12-14 確認的地圖資料，各區結晶合計 6,545，加上遺失包裹交付獎勵 500，共 7,045。各網站統計標準不同，總點位會在 1,000～2,300 之間變動；遊戲內探索面板的各區百分比才是實際基準。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "route-order",
+      "title": {
+        "ko": "어느 구역부터 돌까 — 순서와 이유",
+        "en": "Which district first, and why",
+        "zh-Hant": "該從哪一區開始"
+      },
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "첫날은 이동 거점만 엽니다. 리프트웨이·서킷웨이·스트랜딘 플로우웨이와 코그니토 핀을 지나가며 찍어 두면 이후 모든 이동이 짧아집니다. 길에 놓인 것은 줍되, 일부러 돌아가지는 마세요.",
+              "en": "On day one, open travel points and nothing else: tag Liftways, Circuitways, Strandean Flowways and Cognito Pins as you pass and every later trip gets shorter. Pick up what lies on the path but do not detour for it.",
+              "zh-Hant": "第一天只開移動點：路過就登錄升降梯、環路、Strandean 水道與 Cognito Pin，之後每趟都更短。順路的東西就撿，但不要特地繞路。"
+            },
+            {
+              "ko": "그다음은 결정이 많이 나오는 구역부터 한 곳씩 완전히 비웁니다. 센트럴 토로이드(600) → 퍼스트 크라운(570) → 펠릭스(560) → 노스 처치 쿼터·메도우(545) 순입니다. 초반 배너가 열려 있을 때 뽑기를 더 일찍 당길 수 있습니다.",
+              "en": "Then empty districts one at a time, richest first: Central Toroid (600), First Crown (570), Felix (560), then North Church Quarter and Meadow (545). That pulls your gacha earlier while the first banners are still running.",
+              "zh-Hant": "接著從結晶最多的區域開始，一區一區清空：中央環（600）→ 第一王冠（570）→ Felix（560）→ 北教堂區、草原（545）。這樣能在首波卡池期間更早累積抽數。"
+            },
+            {
+              "ko": "스토리가 보내 준 구역은 그날 바로 훑으세요. 이미 그 자리에 있고, 거리 모양이 머리에 남아 있을 때가 가장 빠릅니다.",
+              "en": "If the story drops you in a district, clear it that day. You are already there and the streets are fresh in your head.",
+              "zh-Hant": "主線把妳帶到哪一區，就當天順手掃一遍，因為人已在那裡、街道印象也最新。"
+            },
+            {
+              "ko": "하수도는 결정 780개로 한 구역 중 최대지만, 상자 59개·퍼즐 21개·코그니토 핀 15개가 미로처럼 얽혀 있습니다. 이동 거점을 먼저 다 찍고 들어가세요. 안 그러면 같은 길을 네 번 걷습니다.",
+              "en": "The sewers pay the most of any single area at 780 Crystals, but 59 chests, 21 puzzles and 15 Cognito Pins are tangled in a maze. Open its travel points first or you will walk the same corridor four times.",
+              "zh-Hant": "地下水道單區結晶最多（780），但 59 個寶箱、21 個謎題、15 個 Cognito Pin 像迷宮一樣交纏。先把傳送點全開再進去，否則同一條路要走四次。"
+            },
+            {
+              "ko": "부티크·센티널·UMI 지부는 355~365개로 가장 적습니다. 뽑기 급하지 않다면 마지막에 남겨 두고, 이벤트나 일일 동선에서 지나갈 때 조금씩 처리해도 됩니다.",
+              "en": "Boutique, Sentinel and UMI Branch Quarter are the poorest at 355 to 365. If you are not short on pulls, leave them last and chip away when dailies or events take you past them.",
+              "zh-Hant": "精品區、哨兵、UMI 分部最少，只有 355～365。不急著抽的話可以留到最後，日常或活動路過時慢慢處理。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-to-find",
+      "title": {
+        "ko": "무엇을 찾게 되나 — 상자·퍼즐·수집품",
+        "en": "What you are actually looking for",
+        "zh-Hant": "到底在找什麼"
+      },
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            {
+              "ko": "종류",
+              "en": "Kind",
+              "zh-Hant": "種類"
+            },
+            {
+              "ko": "개수",
+              "en": "Count",
+              "zh-Hant": "數量"
+            },
+            {
+              "ko": "찾는 법",
+              "en": "How to spot it",
+              "zh-Hant": "辨識方式"
+            },
+            {
+              "ko": "요령",
+              "en": "Tip",
+              "zh-Hant": "要點"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "ko": "일반 상자 (Treasure Chest)",
+                "en": "Treasure Chest",
+                "zh-Hant": "普通寶箱"
+              },
+              "193",
+              {
+                "ko": "가장 흔합니다. 길가·골목·계단 아래에 그냥 놓여 있습니다.",
+                "en": "The common one, sitting in the open along streets, alleys and under stairs.",
+                "zh-Hant": "最常見，直接擺在路邊、巷弄或階梯下。"
+              },
+              {
+                "ko": "지나가며 줍습니다.",
+                "en": "Pick up in passing.",
+                "zh-Hant": "路過就撿。"
+              }
+            ],
+            [
+              {
+                "ko": "고급 상자 (Fine Chest)",
+                "en": "Fine Chest",
+                "zh-Hant": "精緻寶箱"
+              },
+              "125",
+              {
+                "ko": "일반보다 값이 좋습니다. 퍼즐 보상으로도 자주 나옵니다.",
+                "en": "Pays better, and often comes as the reward for a puzzle.",
+                "zh-Hant": "價值更高，也常作為謎題獎勵。"
+              },
+              {
+                "ko": "퍼즐·전투 지점과 같이 처리합니다.",
+                "en": "Handle alongside puzzles and fights.",
+                "zh-Hant": "與謎題、戰鬥點一起處理。"
+              }
+            ],
+            [
+              {
+                "ko": "호화 상자 (Luxury Chest)",
+                "en": "Luxury Chest",
+                "zh-Hant": "豪華寶箱"
+              },
+              "34",
+              {
+                "ko": "도시에 34개뿐인 최고 등급입니다. 퍼스트 크라운과 센트럴 토로이드에 각 3개로 가장 많습니다.",
+                "en": "Only 34 in the whole city and the best tier, concentrated in First Crown and Central Toroid with three each.",
+                "zh-Hant": "全城僅 34 個、等級最高，第一王冠與中央環各 3 個最多。"
+              },
+              {
+                "ko": "지도에서 이름으로만 필터해 따로 도는 것이 좋습니다.",
+                "en": "Filter the map to this name alone and run them as a set.",
+                "zh-Hant": "在地圖上只篩選這個名稱，單獨跑一輪。"
+              }
+            ],
+            [
+              {
+                "ko": "우편함 (Postbox)",
+                "en": "Postbox",
+                "zh-Hant": "郵筒"
+              },
+              "64",
+              {
+                "ko": "상자처럼 생기지 않았는데 결정을 줍니다. 거리 우편함이 그대로 보상입니다.",
+                "en": "They do not look like chests but pay Crystals; a street postbox is a reward in itself.",
+                "zh-Hant": "外觀不像寶箱卻會給結晶；街上的郵筒本身就是獎勵。"
+              },
+              {
+                "ko": "거리에서 우편함을 보면 열어 보세요.",
+                "en": "Open every postbox you pass.",
+                "zh-Hant": "路上看到郵筒就開。"
+              }
+            ],
+            [
+              {
+                "ko": "축제 상자 (Festive Chest)",
+                "en": "Festive Chest",
+                "zh-Hant": "節慶寶箱"
+              },
+              "30",
+              {
+                "ko": "거리 위 높은 곳에 매달려 있습니다. 지도는 위에서 본 그림이라 높이를 알려 주지 않습니다.",
+                "en": "Thirty of them hang high above the streets, and a top-down map never says how high.",
+                "zh-Hant": "30 個吊在街道高處，俯視地圖看不出高度。"
+              },
+              {
+                "ko": "지붕·발코니·아치를 올려다보세요.",
+                "en": "Look up at roofs, balconies and arches.",
+                "zh-Hant": "抬頭看屋頂、陽台與拱門。"
+              }
+            ],
+            [
+              {
+                "ko": "금고 (Safe)",
+                "en": "Safe",
+                "zh-Hant": "保險箱"
+              },
+              "35",
+              {
+                "ko": "그냥 열리는 금고 35개와, 네 자리 암호를 넣어야 하는 퍼즐 금고 31개가 따로 있습니다.",
+                "en": "Thirty-five open on their own; a separate 31 are puzzles that want a four-digit code.",
+                "zh-Hant": "35 個可直接打開，另有 31 個需要四位數密碼的謎題保險箱。"
+              },
+              {
+                "ko": "암호는 주변 쪽지·간판에 적혀 있습니다.",
+                "en": "The code is written on a note or sign nearby.",
+                "zh-Hant": "密碼寫在附近的紙條或招牌上。"
+              }
+            ],
+            [
+              {
+                "ko": "유실물 (Lost Package)",
+                "en": "Lost Package",
+                "zh-Hant": "遺失包裹"
+              },
+              "148",
+              {
+                "ko": "거리에 떨어진 소포입니다. 모아서 배달하면 10단계 보상이 열리고, 단계마다 결정 50개씩 총 500개입니다.",
+                "en": "Parcels lying in the street. Handing them in runs a 10-step ladder worth 50 Crystals each, 500 in all.",
+                "zh-Hant": "散落街頭的包裹。收集後交付可開啟 10 階段獎勵，每階 50 顆、共 500 顆。"
+              },
+              {
+                "ko": "노스 처치 18개, 리버사이드 16개가 가장 많습니다.",
+                "en": "North Church Quarter holds 18 and Riverside 16, the most.",
+                "zh-Hant": "北教堂區 18 個、河畔 16 個最多。"
+              }
+            ],
+            [
+              {
+                "ko": "코그니토 핀 (Cognito Pin)",
+                "en": "Cognito Pin",
+                "zh-Hant": "Cognito Pin"
+              },
+              "35",
+              {
+                "ko": "구역을 잇는 이동 거점입니다. 하수도에만 15개가 몰려 있습니다.",
+                "en": "Travel nodes between districts, with 15 of them packed into the sewers.",
+                "zh-Hant": "連接各區的移動點，其中 15 個集中在地下水道。"
+              },
+              {
+                "ko": "보이는 즉시 찍으세요. 나중 이동이 전부 짧아집니다.",
+                "en": "Tag each on sight; every later trip shortens.",
+                "zh-Hant": "看到就登錄，之後每趟移動都變短。"
+              }
+            ],
+            [
+              {
+                "ko": "회화·축음기 (Painting·Phonograph)",
+                "en": "Paintings and Phonographs",
+                "zh-Hant": "畫作與留聲機"
+              },
+              "21·16",
+              {
+                "ko": "지도에는 표시되지만 게임의 100% 집계에는 들어가지 않는 수집품입니다. 도시 분위기를 채우는 쪽입니다.",
+                "en": "Marked on the map but outside the game's 100% count; they fill in the city's texture.",
+                "zh-Hant": "地圖有標示但不列入遊戲 100% 統計的收藏品，屬於補完城市氛圍的部分。"
+              },
+              {
+                "ko": "퍼스트 크라운·리버사이드에 많습니다.",
+                "en": "Mostly in First Crown and Riverside.",
+                "zh-Hant": "多在第一王冠與河畔。"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "100% 집계에 들어가는 것은 코그니토 핀, 종류별 상자와 우편함, 유실물, 각종 도시 과제, 그리고 길에서 우연히 듣는 「거리 소문」입니다. 회화와 축음기는 지도에는 있지만 집계에서 빠집니다. 그래서 100%를 노릴 때는 소문을 들으러 사람들 사이를 한 번씩 지나가야 합니다.",
+            "en": "The game's 100% count takes Cognito Pins, chests by kind, postboxes, lost packages, each kind of city task, and Streetside Gossip you overhear. Paintings and phonographs appear on maps but do not count. So a 100% run means walking through crowds once to catch the gossip.",
+            "zh-Hant": "列入 100% 統計的項目有：Cognito Pin、各類寶箱與郵筒、遺失包裹、各種城市任務，以及路上偶然聽到的「街頭傳聞」。畫作與留聲機有標示但不計入。因此衝 100% 時，得在人群中走一趟聽傳聞。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "puzzles",
+      "title": {
+        "ko": "퍼즐 8종 — 보고 푸는 법",
+        "en": "The eight puzzle types and how to solve them",
+        "zh-Hant": "八種謎題與解法"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "도시에 퍼즐이 180개 있고, 전부 합치면 리액터 결정 1,490개입니다. 금고 암호 퍼즐만 빼고 전부 실버-키네시스로 물건을 집고 옮겨서 풉니다. 집기는 잡고 있으면 끌어오고, 놓으면 밀어냅니다.",
+            "en": "The city holds 180 puzzles worth 1,490 Reactor Crystals in total. Every one except the code safes is solved with Silver-Kinesis, which pulls an object while you hold and pushes it when you release.",
+            "zh-Hant": "城中共有 180 個謎題，合計 1,490 顆結晶。除了密碼保險箱以外，全部都用 Silver-Kinesis 抓取與移動物件來解：按住會拉近、放開會推開。"
+          }
+        },
+        {
+          "type": "table",
+          "head": [
+            {
+              "ko": "퍼즐",
+              "en": "Puzzle",
+              "zh-Hant": "謎題"
+            },
+            {
+              "ko": "개수",
+              "en": "Count",
+              "zh-Hant": "數量"
+            },
+            {
+              "ko": "이렇게 생겼습니다",
+              "en": "What it looks like",
+              "zh-Hant": "外觀特徵"
+            },
+            {
+              "ko": "푸는 법",
+              "en": "Solution",
+              "zh-Hant": "解法"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "ko": "월본 미로 (Wallborne Maze)",
+                "en": "Wallborne Maze",
+                "zh-Hant": "牆中迷宮"
+              },
+              "38",
+              {
+                "ko": "홈이 파인 벽판, 그 위에 공과 작은 자동인형.",
+                "en": "A grooved wall board with balls and a small automaton on top.",
+                "zh-Hant": "帶凹槽的壁板，上面有球與小自動人偶。"
+              },
+              {
+                "ko": "실버-키네시스로 공을 홈 따라 표시된 지점까지 끌고 갑니다. 빨간 공에 닿으면 실패합니다.",
+                "en": "Guide the ball along the grooves to the marked spot; touching a red ball fails it.",
+                "zh-Hant": "用 Silver-Kinesis 把球沿凹槽帶到指定點，碰到紅球即失敗。"
+              }
+            ],
+            [
+              {
+                "ko": "그리드 셧다운 (Grid Shutdown)",
+                "en": "Grid Shutdown",
+                "zh-Hant": "電網關閉"
+              },
+              "34",
+              {
+                "ko": "전기 울타리 뒤의 상자, 근처에 빛나는 큐브.",
+                "en": "A chest behind an electric fence with a glowing cube nearby.",
+                "zh-Hant": "電網後的寶箱，附近有發光方塊。"
+              },
+              {
+                "ko": "큐브(전류가 흐르는 코어)를 울타리 앞 받침대에 올리면 전류가 끊기고 상자가 열립니다.",
+                "en": "Put the Electrified Core on the base in front of the fence: the current stops and the chest opens.",
+                "zh-Hant": "把帶電核心放上電網前的底座，電流中斷後寶箱開啟。"
+              }
+            ],
+            [
+              {
+                "ko": "도전자의 금고 (Challenger's Lockbox)",
+                "en": "Challenger's Lockbox",
+                "zh-Hant": "挑戰者的保險箱"
+              },
+              "31",
+              {
+                "ko": "다이얼 네 개가 달린 자물쇠.",
+                "en": "A lock with four dials.",
+                "zh-Hant": "四個轉盤的鎖。"
+              },
+              {
+                "ko": "옆에 있는 쪽지·간판에서 네 자리를 찾아 맞춥니다. 예: 리버사이드 0421, 메도우 4869, 퍼스트 크라운 0009.",
+                "en": "Read the four digits from the note or sign beside it and set the dials. Examples: Riverside 0421, Meadow 4869, First Crown 0009.",
+                "zh-Hant": "從旁邊的紙條或招牌找出四位數並轉到對應位置。例如河畔 0421、草原 4869、第一王冠 0009。"
+              }
+            ],
+            [
+              {
+                "ko": "전력 게이트 해제 (Mislocked Electric Gate Override)",
+                "en": "Mislocked Electric Gate Override",
+                "zh-Hant": "電動門解鎖"
+              },
+              "24",
+              {
+                "ko": "닫힌 전기 게이트와 옆의 빈 받침대.",
+                "en": "A shut electric gate with an empty base beside it.",
+                "zh-Hant": "關閉的電動門與一旁的空底座。"
+              },
+              {
+                "ko": "코어를 받침대에 올려 회로를 완성하면 문이 열립니다. 하수도에 12개로 가장 많습니다.",
+                "en": "Place a core on the base to complete the circuit and the gate opens; 12 are in the sewers.",
+                "zh-Hant": "把核心放上底座接通電路，門就會開；地下水道有 12 個最多。"
+              }
+            ],
+            [
+              {
+                "ko": "거리 복원 (Streetscape Recreation)",
+                "en": "Streetscape Recreation",
+                "zh-Hant": "街景復原"
+              },
+              "17",
+              {
+                "ko": "정리병에 걸린 메이드가 어질러진 거리 옆에 서 있습니다.",
+                "en": "The Perfectionist Maid standing by a street that is out of order.",
+                "zh-Hant": "有潔癖的女僕站在凌亂的街道旁。"
+              },
+              {
+                "ko": "메이드가 보여 주는 옛 사진과 거리를 비교해, 제자리에 없는 물건을 찾아 실버-키네시스로 돌려놓습니다.",
+                "en": "Compare her old photograph with the street, find what does not belong, and put each object back with Silver-Kinesis.",
+                "zh-Hant": "對照女僕給的舊照片，找出不在原位的物件，用 Silver-Kinesis 放回。"
+              }
+            ],
+            [
+              {
+                "ko": "스피노트로드 재가동 (Spinotrode Reactivation)",
+                "en": "Spinotrode Reactivation",
+                "zh-Hant": "迴旋管重啟"
+              },
+              "16",
+              {
+                "ko": "브래킷에 매달린 둥근 장치들, 아래 판에 로마 숫자.",
+                "en": "Round devices hung from brackets, each plate underneath marked with a Roman numeral.",
+                "zh-Hant": "掛在支架上的圓形裝置，下方板子標著羅馬數字。"
+              },
+              {
+                "ko": "볼타셀을 장치에 꽂아 전원을 넣고, 아래 숫자 순서대로 켭니다. 순서가 틀리면 보호 장치가 다시 돕니다.",
+                "en": "Seat Voltacells to restore power, then switch them on in the numbered order; a wrong order resets the protection.",
+                "zh-Hant": "裝上 Voltacell 恢復供電，再依下方數字順序啟動；順序錯會讓保護機制重新啟動。"
+              }
+            ],
+            [
+              {
+                "ko": "조명 재교정 (Lighting Recalibration)",
+                "en": "Lighting Recalibration",
+                "zh-Hant": "燈光校正"
+              },
+              "13",
+              {
+                "ko": "제자리를 비추는 램프와, 고장 난 램프들.",
+                "en": "A lamp shining on its pedestal and faulty ones around it.",
+                "zh-Hant": "正常照向底座的燈，與周圍故障的燈。"
+              },
+              {
+                "ko": "프레넬 리액터를 정상 램프 옆으로 옮겨 빛을 받게 하고, 그 빛줄기가 고장 난 램프에 닿도록 맞춥니다.",
+                "en": "Move the Fresnel Reactor beside a working lamp so it catches the light, then aim the beam at the faulty fixture.",
+                "zh-Hant": "把 Fresnel 反應器移到正常燈旁受光，再讓光束照到故障燈具。"
+              }
+            ],
+            [
+              {
+                "ko": "폐허 복원 (Ruins Restoration)",
+                "en": "Ruins Restoration",
+                "zh-Hant": "廢墟修復"
+              },
+              "7",
+              {
+                "ko": "비어 있는 액자가 있는 낡은 벽, 주변에 흩어진 조각.",
+                "en": "An old wall with an empty frame and shards scattered around it.",
+                "zh-Hant": "有空洞框的舊牆，四散著碎片。"
+              },
+              {
+                "ko": "주변의 조각을 모아 액자에 하나씩 끼워 넣습니다. 노스·사우스 처치 쿼터에 몰려 있습니다.",
+                "en": "Gather the shards and fit each back into the frame; most are in the two Church Quarters.",
+                "zh-Hant": "收集碎片一一嵌回框內；多集中於南北教堂區。"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "퍼즐은 종류별로 도는 것보다 구역별로 도는 것이 빠릅니다. 한 종류만 찾아 도시를 가로지르면 이동만 하다 끝납니다. 거점 근처부터 처리하고, 같은 동네의 상자·전투와 묶어 한 바퀴로 끝내세요. 하나가 안 풀리면 그 자리에서 붙잡지 말고 표시만 해 두고 다음 구역을 돈 뒤, 같은 계열의 쉬운 것을 하나 풀고 돌아오면 대개 보입니다.",
+            "en": "Take puzzles by district, not by type: crossing the city for one kind is all travel and no solving. Start near a travel point and bundle the same neighbourhood's chests and fights into one loop. If one resists, do not sit on it; mark it, finish the district, solve an easier one of the same family, and come back.",
+            "zh-Hant": "謎題要按區域跑，不要按種類跑：為了單一種類橫越城市，時間全花在移動上。從傳送點附近開始，把同一個街區的寶箱與戰鬥串成一趟。若有一個卡住，別死守，先標記、跑完本區、解一個同類的簡單題再回來，通常就看出來了。"
+          }
+        },
+        {
+          "type": "note",
+          "text": {
+            "ko": "금고 암호는 31개 전부 지도 사이트에 정리되어 있고, 인게임에서는 주변 쪽지·간판이 힌트입니다. 위에 적은 세 개는 그중 확인된 예시입니다. 암호는 패치로 바뀌지 않는 고정값으로 보이지만, 1.0에서 재확인된 값인지는 사이트별 확인 시점에 따라 다릅니다.",
+            "en": "All 31 safe codes are catalogued on map sites, and in game the note or sign beside each safe is the hint. The three above are confirmed examples. Codes appear to be fixed rather than patched, but whether each was re-checked on 1.0 depends on the site's verification date.",
+            "zh-Hant": "31 個保險箱密碼都已整理在地圖網站上，遊戲內則是靠旁邊的紙條與招牌提示。上面三個是已確認的例子。密碼看起來是固定值、不會隨改版變動，但是否在 1.0 重新確認過，取決於各網站的確認日期。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hidden-rewards",
+      "title": {
+        "ko": "숨은 보상 — 안 보이는 것을 찾는 요령",
+        "en": "Hidden rewards: finding what does not show",
+        "zh-Hant": "隱藏獎勵：找出看不見的東西"
+      },
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "높이를 의심하세요. 지도는 위에서 본 그림이라 상자가 거리·지붕·지하 중 어디에 있는지 알려 주지 않습니다. 지점에 서서 아무것도 안 보이면 머리 위와 발밑을 보고, 그래도 없으면 다른 길로 다시 접근하세요.",
+              "en": "Suspect height. A top-down map does not say whether a chest is on the street, a roof or a cellar. Stand on the point and see nothing, then look up and down; if it is still missing, approach by another route.",
+              "zh-Hant": "先懷疑高度。俯視地圖不會告訴你寶箱在街上、屋頂還是地下室。站在點上什麼都看不到時，先往上看、往下看，再換一條路接近。"
+            },
+            {
+              "ko": "텅 빈 방은 텅 비어 있지 않습니다. 방이 이상하게 비어 보이면 탐정 도구인 리빌러 라이트를 켜세요. 숨은 표식·단서·상자가 드러납니다.",
+              "en": "An empty room is rarely empty. When a room looks suspiciously bare, switch on the Revealer Light and hidden marks, clues and the odd chest appear.",
+              "zh-Hant": "空房間通常不空。房間看起來異常空曠時打開 Revealer Light，隱藏的標記、線索甚至寶箱會浮現。"
+            },
+            {
+              "ko": "상자는 멀리서도 열립니다. 실버-키네시스는 물건을 집는 도구지만 상자에도 통합니다. 울타리나 낭떠러지 건너에 있는 상자는 직접 갈 필요가 없습니다.",
+              "en": "Chests open at range. Silver-Kinesis is a grabbing tool and it works on chests, so one behind a fence or across a gap does not need a detour.",
+              "zh-Hant": "寶箱可以遠距開啟。Silver-Kinesis 是抓取工具，對寶箱也有效，柵欄後或對岸的寶箱不必特地繞過去。"
+            },
+            {
+              "ko": "우편함과 축제 상자를 따로 보세요. 우편함 64개는 상자처럼 안 생겼는데 결정을 주고, 축제 상자 30개는 거리 위 높은 곳에 매달려 있습니다. 둘 다 100% 집계에 들어갑니다.",
+              "en": "Watch for postboxes and Festive Chests. The 64 postboxes do not look like chests but pay Crystals, and 30 Festive Chests hang high above the streets. Both count toward 100%.",
+              "zh-Hant": "留意郵筒與節慶寶箱。64 個郵筒外觀不像寶箱卻給結晶，30 個節慶寶箱吊在街道高處。兩者都計入院內 100%。"
+            },
+            {
+              "ko": "발견한 것은 그 자리에서 표시하세요. 나중에 몰아서 하면 이미 연 상자를 다시 열러 가는 헛걸음이 생깁니다. 표시한 뒤 「찾은 것 숨기기」를 켜면 남은 지점만 지도에 남습니다.",
+              "en": "Mark each find on the spot. Batching it later produces wasted trips to chests you already opened, and hiding found points leaves only what is left on the map.",
+              "zh-Hant": "發現就當場標記。事後一次補會白跑已開過的寶箱；標記後開啟「隱藏已找到」只留未完成點位。"
+            },
+            {
+              "ko": "구역 퍼센트는 분기별로 따로 셉니다. 지도 화면의 진행 패널에서 구역별 퍼센트를 보고, 거의 다 찬 곳을 한 저녁 더 써서 마무리하는 편이 효율적입니다.",
+              "en": "Progress is tracked per quarter, not per street. Read the map's progress panel, then spend one more evening on whichever district is nearly done rather than spreading thin.",
+              "zh-Hant": "進度按街區分別計算。看地圖進度面板，把還差一點的區域再用一個晚上收尾，比到處平均用力有效。"
+            },
+            {
+              "ko": "지도 사이트의 「결정 루트」를 쓰세요. 거점에서 출발해 결정을 주는 상자·퍼즐·전투를 순서대로 이어 주고, 이미 찾은 것은 빼고 그려 줍니다. 뽑기가 급할 때 가장 빠른 길입니다.",
+              "en": "Use a map site's crystal route: it strings the Crystals-paying chests, puzzles and fights into an order from a travel point and leaves out what you already found. That is the fastest line when you need pulls.",
+              "zh-Hant": "善用地圖網站的「結晶路線」：從傳送點出發，把給結晶的寶箱、謎題、戰鬥依序串起，並排除已找到的點。缺抽數時這是最快的路。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily-route",
+      "title": {
+        "ko": "하루 20분 탐험 동선",
+        "en": "A 20-minute daily exploration loop",
+        "zh-Hant": "每日 20 分鐘探索路線"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "일일 과제는 어젠다의 도시 순찰에 모여 있고, 스텝 20·40·60·80·100에서 보상 상자가 열립니다. 접속(20) + 활력 150 소모(60) + 궁극기 3회(20)가 정확히 100이라, 전투만 해도 그날 몫은 채워집니다. 탐험은 여기에 얹는 것이지, 따로 시간을 크게 내야 하는 일이 아닙니다.",
+            "en": "Dailies sit under City Roaming in the Agenda, with chests at 20, 40, 60, 80 and 100 Steps. Logging in (20) plus 150 Vitality (60) plus three Ultimates (20) is exactly 100, so combat alone fills the day. Exploration rides on top of that rather than demanding its own block of time.",
+            "zh-Hant": "每日任務集中在議程的「城市漫遊」，20、40、60、80、100 步各開獎勵箱。登入（20）＋消耗 150 活力（60）＋終極技三次（20）正好 100 步，只打戰鬥就能補滿當天。探索是加在上面的，不需要另外撥一大段時間。"
+          }
+        },
+        {
+          "type": "table",
+          "head": [
+            {
+              "ko": "순서",
+              "en": "Step",
+              "zh-Hant": "順序"
+            },
+            {
+              "ko": "할 일",
+              "en": "What to do",
+              "zh-Hant": "該做的事"
+            },
+            {
+              "ko": "왜 이 순서인가",
+              "en": "Why this order",
+              "zh-Hant": "為何如此"
+            }
+          ],
+          "rows": [
+            [
+              "1",
+              {
+                "ko": "오늘의 구역 하나를 정하고 그 구역 거점으로 이동",
+                "en": "Pick today's district and travel to one of its points",
+                "zh-Hant": "選定今天的區域，傳送到該區一個點"
+              },
+              {
+                "ko": "여러 구역을 오가면 이동만 하다 끝납니다.",
+                "en": "Hopping between districts is all travel and no progress.",
+                "zh-Hant": "跨區亂跑只會把時間花在移動。"
+              }
+            ],
+            [
+              "2",
+              {
+                "ko": "전투·퍼즐부터 (시간과 집중을 쓰는 것)",
+                "en": "Fights and puzzles first",
+                "zh-Hant": "先打戰鬥與謎題"
+              },
+              {
+                "ko": "집중력이 남아 있을 때 처리해야 하고, 도중에 상자도 같이 나옵니다.",
+                "en": "They need attention, and chests come along the way anyway.",
+                "zh-Hant": "需要專注力，且途中也會順帶開箱。"
+              }
+            ],
+            [
+              "3",
+              {
+                "ko": "상자 루트로 결정 회수",
+                "en": "Chest route for Crystals",
+                "zh-Hant": "走寶箱路線收結晶"
+              },
+              {
+                "ko": "퍼즐 동선에서 빠진 상자를 여기서 줍습니다.",
+                "en": "This sweeps the chests the puzzle loop skipped.",
+                "zh-Hant": "補收謎題動線漏掉的寶箱。"
+              }
+            ],
+            [
+              "4",
+              {
+                "ko": "유실물·수집품 마무리 (찾은 것 숨기기 켜기)",
+                "en": "Lost packages and collectibles last, with found points hidden",
+                "zh-Hant": "最後收遺失包裹與收藏品（開啟隱藏已找到）"
+              },
+              {
+                "ko": "남은 지점이 적을 때가 가장 빨리 돕니다.",
+                "en": "Fastest when few points remain.",
+                "zh-Hant": "剩餘點位少時效率最高。"
+              }
+            ],
+            [
+              "5",
+              {
+                "ko": "구역 퍼센트 확인하고 다음 구역 예약",
+                "en": "Check the district percentage and queue the next one",
+                "zh-Hant": "確認區域百分比並排定下一區"
+              },
+              {
+                "ko": "거의 찬 구역을 먼저 끝내면 성취가 빨리 옵니다.",
+                "en": "Finishing a nearly-done district pays off sooner.",
+                "zh-Hant": "先收掉快完成的區域，回報更快。"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "의뢰도 같이 챙기세요. 의뢰는 명성을 주고, 명성 20에서 정신 돌파 승급 시험이 걸립니다. 스토리만 밀면 여기서 벽에 부딪힙니다. 시빅 위원회 게시판의 현상금 의뢰는 B~S 등급으로 매시간 갱신되어 새 팀을 시험하기에도 좋습니다.",
+              "en": "Do commissions too: they give Reputation, and a Mental Breakthrough trial waits at Reputation 20. Pushing only the story hits that wall. The Civic Commissions Board posts B to S rank bounties that refresh hourly, which doubles as a way to test a new team.",
+              "zh-Hant": "委託也要做：委託給聲望，而聲望 20 有一道精神突破考驗。只推主線會卡在那裡。市民委託看板的懸賞分 B～S 級、每小時更新，也適合測試新隊伍。"
+            },
+            {
+              "ko": "코루프팅 타이드처럼 제한 시간이 있는 과제는 따로 표시해 두세요. 어두운 가시를 건드리면 적이 쏟아지고, 시간 안에 최대한 처치해야 합니다. 딜이 부족한 초반에는 이 과제만 모아서 나중에 도는 편이 낫습니다.",
+              "en": "Flag timed tasks such as Corrupting Tide separately: touching the dark spike pours out enemies and you kill as many as you can before the timer ends. Early on, when damage is short, save these for a later sweep.",
+              "zh-Hant": "像「侵蝕潮」這種限時任務要另外標記：碰到黑色尖刺會湧出敵人，要在時間內盡量擊殺。前期輸出不足時，先集中起來之後再跑。"
+            },
+            {
+              "ko": "고양이 탈출(Feline Breakout)은 쫓지 마세요. 달려들면 도망가고, 발자국을 따라가다 고양이가 진정될 때까지 기다린 뒤 잡아야 합니다.",
+              "en": "Do not chase the Feline Breakout cat: rush it and it bolts. Follow the paw prints, let it settle, then grab it.",
+              "zh-Hant": "「貓咪脫逃」不要追：一衝上去牠就逃，要沿腳印跟、等牠安定後再抓。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "getting-around",
+      "title": {
+        "ko": "이동 — 실버니아는 넓고 세로로 길다",
+        "en": "Getting around a tall, wide city",
+        "zh-Hant": "移動：城市又寬又高"
+      },
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "리프트웨이는 위로 쏘아 올려 주고, 서킷웨이와 스트랜딘 플로우웨이는 한 번 열면 도시를 가로질러 태워 줍니다. 이 세 가지가 탐험의 실제 이동 수단입니다.",
+              "en": "Liftways launch you upward, and Circuitways and Strandean Flowways carry you across the city once unlocked. These three are the real transport of exploration.",
+              "zh-Hant": "升降梯把人往上送，環路與 Strandean 水道一旦開啟就能橫越城市。這三者才是探索的實際交通工具。"
+            },
+            {
+              "ko": "코그니토 핀은 구역 간 이동 거점입니다. 지도 집계로는 35개이고 하수도에만 15개가 몰려 있어, 하나하나가 값어치가 큽니다. 지나가며 반드시 찍으세요.",
+              "en": "Cognito Pins are the inter-district travel nodes, only 35 in the city, so each one is worth a lot. Tag everyone you pass.",
+              "zh-Hant": "Cognito Pin 是跨區移動點，全城僅 35 個，每一個都很值錢，路過務必登錄。"
+            },
+            {
+              "ko": "페가수스 탈것은 승마 스킬 트리로 강화합니다. 큰 노드가 기술을 열고 작은 노드가 그 기술을 올립니다. 순서는 비행(In flight) → 속도 강화 2개 → 고삐 선회(Rein Turn) → 스카이 립(Sky Leap)입니다. 비행을 가장 먼저 찍어야 높은 곳에서 이륙할 수 있습니다.",
+              "en": "The Pegasus mount upgrades through the Equestrian Skills tree, where big nodes unlock a move and small nodes improve it. The order is In flight, two Speed upgrades, Rein Turn, then Sky Leap. Take In flight first so you can launch from high places.",
+              "zh-Hant": "飛馬坐騎用騎術技能樹強化：大節點解鎖動作、小節點升級。順序是飛行 → 兩次速度 → 韁繩轉向（Rein Turn）→ 天空躍（Sky Leap）。先點飛行才能從高處起飛。"
+            },
+            {
+              "ko": "로열 에퀘스트리안 토너먼트는 지도에 4개가 있고, 승마 스킬을 시험하는 코스입니다. 코너는 드리프트로 돌고 부스트는 직선에 아끼세요. 보상도 있지만 이동 실력을 늘리는 쪽이 더 큰 이득입니다.",
+              "en": "The Royal Equestrian Tournament has four courses on the map and tests your riding skills: drift the corners and save the boost for straights. The reward is real, but the riding practice pays more.",
+              "zh-Hant": "皇家馬術大會有 4 個場地，是檢驗騎術的賽道：彎道用甩尾、直線才開加速。獎勵不錯，但練好移動本身收益更大。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-questions",
+      "title": {
+        "ko": "확인하지 못한 것",
+        "en": "What this guide could not verify",
+        "zh-Hant": "尚未確認的部分"
+      },
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "전체 지점 수와 구역별 결정 합계는 지도 사이트 집계 기준입니다. 게임 내 탐험도 퍼센트는 지점 수가 아니라 가중치로 계산되는 것으로 보이며, 정확한 산식은 공개되지 않았습니다.",
+              "en": "Total points and per-district Crystal sums follow map-site counts. The in-game percentage appears to be weighted rather than a raw point count, and the formula is not published.",
+              "zh-Hant": "總點位數與各區結晶合計依地圖網站統計。遊戲內百分比看起來是按權重而非點數計算，公式未公開。"
+            },
+            {
+              "ko": "구역이 처음부터 다 열려 있는지는 확인되지 않았습니다. 막힌 거리가 있으면 스토리를 먼저 진행하고 나중에 지도로 돌아오세요.",
+              "en": "It is not confirmed whether every district is open from the start. If a street is closed, push the story and come back with the map later.",
+              "zh-Hant": "各區是否一開始全開尚未確認。街道封閉時先推主線，之後再帶地圖回來。"
+            },
+            {
+              "ko": "금고 암호 31개는 지도 사이트 정리값입니다. 인게임 힌트와 다르면 인게임 쪽이 맞습니다.",
+              "en": "The 31 safe codes are map-site records; where they disagree with the in-game hint, the game is right.",
+              "zh-Hant": "31 個保險箱密碼為地圖網站整理值；與遊戲內提示不符時以遊戲為準。"
+            },
+            {
+              "ko": "코그니토 핀 개수는 지도에 따라 35개에서 78개까지 다르게 집계됩니다. 세이브 포인트와 에어 덕트를 같은 이동 수단으로 묶는지에 따른 차이로 보이지만, 정확한 구분은 확인하지 못했습니다.",
+              "en": "Cognito Pin counts vary between maps from 35 to 78, apparently depending on whether save points and air ducts are counted as travel nodes; the exact split is unconfirmed.",
+              "zh-Hant": "Cognito Pin 數量依地圖不同從 35 到 78 不等，看起來與是否把存檔點、通風管也視為移動點有關，確切區分尚未確認。"
+            },
+            {
+              "ko": "일부 도시 과제(볼타셀 격리, 집단 악몽, 합동 순찰 등)는 지도에 개수만 잡혀 있고 보상 구성이 정리되지 않았습니다.",
+              "en": "Some city tasks (Voltacell Containment, Collective Nightmares, Joint Patrol) are counted on maps but their reward breakdowns are not documented.",
+              "zh-Hant": "部分城市任務（Voltacell 隔離、集體噩夢、聯合巡邏等）只有數量紀錄，獎勵內容尚未整理。"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": {
+            "ko": "이 글은 2026년 12월 15일 확인한 지도·게임 데이터 정리와 1.0 인게임 표기를 대조해 썼습니다. 패치로 지점이 추가되면 수정일과 함께 갱신합니다.",
+            "en": "This guide cross-checks map and game-data records with 1.0 in-game labels as of 15 December 2026, and will be updated with a new date when patches add points.",
+            "zh-Hant": "本文對照了 2026-12-15 確認的地圖與遊戲資料整理及 1.0 遊戲內標示，改版新增點位後會連同更新日期修訂。"
+          }
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": {
+        "ko": "실버니아 탐험으로 결정이 얼마나 나오나요?",
+        "en": "How many Crystals does exploring Silvernia give?",
+        "zh-Hant": "探索希爾維尼亞能拿多少結晶？"
+      },
+      "a": {
+        "ko": "합계 7,045개입니다. 상자·퍼즐·전투·의뢰에서 6,545개, 유실물을 배달해 받는 10단계 보상이 500개입니다. 10연차 1,600개 기준으로 네 번 반이 넘습니다.",
+        "en": "7,045 in total: 6,545 from chests, puzzles, fights and commissions, plus 500 from the 10-step lost-package ladder. At 1,600 a ten-pull, that is over four and a half ten-pulls.",
+        "zh-Hant": "合計 7,045 顆：寶箱、謎題、戰鬥、委託給 6,545 顆，遺失包裹 10 階段獎勵給 500 顆。以十抽 1,600 顆計算，超過四次半十抽。"
+      }
+    },
+    {
+      "q": {
+        "ko": "어느 구역부터 도는 게 좋나요?",
+        "en": "Which district should I clear first?",
+        "zh-Hant": "該先清哪一區？"
+      },
+      "a": {
+        "ko": "첫날은 이동 거점만 열고, 그다음 결정이 많은 센트럴 토로이드(600) → 퍼스트 크라운(570) → 펠릭스(560) 순으로 한 구역씩 완전히 비우세요. 스토리가 보내 준 구역은 그날 처리하는 것이 가장 빠릅니다.",
+        "en": "Open travel points on day one, then empty districts one at a time richest first: Central Toroid (600), First Crown (570), Felix (560). A district the story sends you to is best done that same day.",
+        "zh-Hant": "第一天只開移動點，之後依結晶多寡逐區清空：中央環（600）→ 第一王冠（570）→ Felix（560）。主線帶你去的區域，當天處理最快。"
+      }
+    },
+    {
+      "q": {
+        "ko": "상자가 지도에 있는데 안 보여요.",
+        "en": "The map shows a chest but I cannot see it.",
+        "zh-Hant": "地圖上有寶箱但看不到。"
+      },
+      "a": {
+        "ko": "높이를 확인하세요. 지도는 위에서 본 그림이라 지붕·발코니·지하를 구분해 주지 않습니다. 축제 상자 30개는 거리 위에 매달려 있고, 텅 빈 방은 리빌러 라이트로 숨은 표식을 찾아야 합니다.",
+        "en": "Check height: a top-down map cannot tell a roof from a cellar, and 30 Festive Chests hang above the streets. In a bare room, use the Revealer Light for hidden marks.",
+        "zh-Hant": "先確認高度：俯視地圖分不出屋頂與地下室，30 個節慶寶箱吊在街道上方。空房間要用 Revealer Light 找隱藏標記。"
+      }
+    },
+    {
+      "q": {
+        "ko": "퍼즐이 안 풀리면 어떻게 하나요?",
+        "en": "What if a puzzle will not solve?",
+        "zh-Hant": "謎題解不開怎麼辦？"
+      },
+      "a": {
+        "ko": "그 자리에서 붙잡지 마세요. 표시만 하고 구역을 마저 돈 뒤, 같은 종류의 쉬운 퍼즐을 하나 풀고 돌아오면 대개 보입니다. 퍼즐은 구역별로 도는 것이 종류별로 도는 것보다 훨씬 빠릅니다.",
+        "en": "Do not sit on it: mark it, finish the district, solve an easier puzzle of the same family, then return. Running puzzles by district is far faster than by type.",
+        "zh-Hant": "別死守：標記後先跑完本區，解一個同類的簡單題再回來，通常就看出來。按區域跑謎題比按種類跑快得多。"
+      }
+    },
+    {
+      "q": {
+        "ko": "유실물은 몇 개 모아야 하나요?",
+        "en": "How many lost packages do I need?",
+        "zh-Hant": "遺失包裹要收集多少？"
+      },
+      "a": {
+        "ko": "도시에 148개가 있고, 배달 단계는 1·6·13·22·34·50·69·92·118·147개에서 열립니다. 단계마다 결정 50개라 총 500개입니다. 하수도에는 3개뿐이니 지상 구역에서 모으세요.",
+        "en": "There are 148 in the city, and the hand-in ladder opens at 1, 6, 13, 22, 34, 50, 69, 92, 118 and 147 packages, paying 50 Crystals a step for 500 in all. Only three are in the sewers, so collect on the surface.",
+        "zh-Hant": "全城有 148 個，交付階段在 1、6、13、22、34、50、69、92、118、147 個開啟，每階 50 顆、共 500 顆。地下水道只有 3 個，主要在地面收集。"
+      }
+    },
+    {
+      "q": {
+        "ko": "탐험만 하면 일일 과제도 채워지나요?",
+        "en": "Does exploring fill the dailies too?",
+        "zh-Hant": "只探索也能解每日嗎？"
+      },
+      "a": {
+        "ko": "탐험 자체는 스텝이 적습니다. 접속 20 + 활력 150 소모 60 + 궁극기 3회 20이면 100이 채워지므로, 전투를 먼저 하고 탐험을 얹는 쪽이 확실합니다. 힐버트 호텔 1회(80) + 접속(20)도 같은 효과입니다.",
+        "en": "Exploration alone gives few Steps. Logging in (20), 150 Vitality (60) and three Ultimates (20) reach exactly 100, so fight first and explore on top. One Hilbert's Hotel clear (80) plus logging in (20) does the same.",
+        "zh-Hant": "探索本身步數不多。登入 20＋消耗 150 活力 60＋終極技三次 20 正好 100，所以先打戰鬥再探索最穩。通關一次 Hilbert's Hotel（80）＋登入（20）也等效。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Tooltip.gg 구역별 탐험 가이드 (2026-12-14 확인)",
+      "url": "https://tooltip.gg/silver-palace/map/districts/",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "Tooltip.gg 퍼즐 8종 해법",
+      "url": "https://tooltip.gg/silver-palace/puzzles/",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "Tooltip.gg 상자 종류별 위치",
+      "url": "https://tooltip.gg/silver-palace/map/chests/",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "Game8 일일 과제 가이드 — 도시 순찰 스텝",
+      "url": "https://game8.co/games/Silver-Palace/archives/649906",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "Prydwen.gg 초보자 가이드",
+      "url": "https://www.prydwen.gg/silver-palace/guides/beginner-guide",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "Hako 실버 팰리스 초보자 가이드 2부 — 지도·퍼즐·페가수스·의뢰",
+      "url": "https://hakosilverpalace.com/beginner-guide-part-2",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "Silver Palace Meta 구역 안내 — 분기별 진행도",
+      "url": "https://www.silverpalacemeta.com/districts",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "SilverPalaceTools 인터랙티브 맵 (2026-12-11 갱신)",
+      "url": "https://silverpalacetools.com/map",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "실버 팰리스 공식 사이트 (한국어)",
+      "url": "https://silverpalace.elementagames.com/ko-kr/",
+      "verified_at": "2026-12-15"
+    }
+  ]
+}

@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>메이플스토리 공략 | 전 직업 코강·6차 HEXA 우선순위 · 주간 보스 결정석 · 스타포스 계산기</title>
+<meta name="description" content="메이플스토리 2026 겨울 기준 공략 허브. 15개 인기 직업의 5차 코강·6차 HEXA 우선순위와 어빌리티, 주간 보스 결정석 54종 가격(9/17 개편)과 파티 분배 수익 계산기, 스타포스 12~22성 기대비용·파괴 확률 계산기, 오늘의 일일·주간 루틴을 한 화면에 정리했습니다." />
+<!-- NEXA 애드센스 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5619557886268899" crossorigin="anonymous"></script>
+<link rel="canonical" href="{{ORIGIN}}{{BASE}}/maplestory/">
+<link rel="alternate" hreflang="ko" href="{{ORIGIN}}{{BASE}}/maplestory/">
+<link rel="alternate" hreflang="x-default" href="{{ORIGIN}}{{BASE}}/maplestory/">
+<link rel="icon" href="{{BASE}}/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NEXA">
+<meta property="og:title" content="메이플스토리 공략 | 코강·HEXA 우선순위 · 주간 보스 결정석 · 스타포스 계산기">
+<meta property="og:description" content="15직업 5차 코강·6차 HEXA 우선순위, 주간 보스 결정석 54종(+월간 2종)과 12종 제한 계산, 스타포스 12~22성 기대비용·파괴 확률, 일일·주간 루틴.">
+<meta property="og:url" content="{{ORIGIN}}{{BASE}}/maplestory/">
+<meta property="og:image" content="{{ORIGIN}}{{BASE}}/assets/img/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0a09">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"NEXA 메이플스토리 공략 허브","url":"{{ORIGIN}}{{BASE}}/maplestory/","applicationCategory":"GameApplication","inLanguage":"ko","description":"메이플스토리 5차 코강·6차 HEXA 우선순위, 주간 보스 결정석 수익 계산기, 스타포스 기대비용·파괴 확률 계산기, 일일·주간 루틴을 모은 비공식 정보 허브입니다.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"NEXA","url":"{{ORIGIN}}{{BASE}}/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NEXA","item":"{{ORIGIN}}{{BASE}}/"},{"@type":"ListItem","position":2,"name":"메이플스토리","item":"{{ORIGIN}}{{BASE}}/maplestory/"}]}]}</script>
+<style>
+  :root {
+    --bg: #0c0a09;
+    --bg-2: #100d0b;
+    --panel: #16120f;
+    --panel-2: #1c1713;
+    --panel-3: #241d17;
+    --line: rgba(255, 196, 120, .13);
+    --line-2: rgba(255, 196, 120, .3);
+    --text: #f4ede4;
+    --text-2: #b7aa9c;
+    --text-3: #7e7267;
+    --gold: #f0a83c;
+    --gold-2: #ffd18c;
+    --gold-soft: rgba(240, 168, 60, .12);
+    --vio: #8fb6ff;
+    --vio-soft: rgba(143, 182, 255, .13);
+    --cyan: #4fd8b4;
+    --cyan-soft: rgba(79, 216, 180, .12);
+    --red: #ef6b60;
+    --red-soft: rgba(239, 107, 96, .14);
+    --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+  html[data-theme="light"] {
+    --bg: #faf6f0; --bg-2: #f3ede4; --panel: #ffffff; --panel-2: #fbf7f1; --panel-3: #f3ebe0;
+    --line: rgba(90, 60, 20, .14); --line-2: rgba(90, 60, 20, .26);
+    --text: #1d1710; --text-2: #5b5044; --text-3: #867a6c;
+    --gold: #9a5f0c; --gold-2: #6d4205; --gold-soft: rgba(154, 95, 12, .1);
+    --vio: #2f5fbf; --vio-soft: rgba(47, 95, 191, .1);
+    --cyan: #0b7f66; --cyan-soft: rgba(11, 127, 102, .1);
+    --red: #b03a2e; --red-soft: rgba(176, 58, 46, .1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--text); font-family: var(--font); font-size: 14.5px; line-height: 1.55;
+    background:
+      radial-gradient(900px 420px at 82% -12%, rgba(240, 168, 60, .15), transparent 62%),
+      radial-gradient(760px 360px at 0% 0%, rgba(143, 182, 255, .08), transparent 58%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: break-word;
+  }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--gold-2); }
+  h1, h2, h3, h4 { margin: 0; line-height: 1.28; letter-spacing: -.02em; }
+  p { margin: 0; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  img { display: block; max-width: 100%; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  [hidden] { display: none !important; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+  /* ---------- 공통 칩 · 배지 ---------- */
+  .chip { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: transparent;
+          color: var(--text-2); font-size: 11.5px; font-weight: 700; }
+  .chip:hover { color: var(--text); border-color: var(--line-2); }
+  .chip[aria-pressed="true"] { color: var(--gold-2); border-color: var(--line-2); background: var(--gold-soft); }
+  .filters { display: flex; flex-wrap: wrap; gap: 5px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  .filters .fsep { align-self: center; margin: 0 4px; font-size: 10.5px; color: var(--text-3); font-weight: 700; letter-spacing: .06em; }
+  .badge { display: inline-grid; place-items: center; min-width: 40px; padding: 1px 7px; border-radius: 6px;
+           font-size: 10.5px; font-weight: 800; letter-spacing: .01em; white-space: nowrap; }
+  .badge--chaos { background: var(--red-soft); color: var(--red); }
+  .badge--hard { background: var(--gold-soft); color: var(--gold-2); }
+  .badge--normal { background: var(--vio-soft); color: var(--vio); }
+  .badge--easy { background: var(--cyan-soft); color: var(--cyan); }
+  .badge--extreme { background: linear-gradient(150deg, var(--gold-2), var(--gold)); color: #1a1208; }
+
+  /* ---------- SVG 아이콘 ---------- */
+  .nx-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .ico-svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.8;
+             stroke-linecap: round; stroke-linejoin: round; }
+  .nx-strip { position: relative; overflow: hidden; }
+  .hero-leaf { position: absolute; right: -26px; top: -34px; width: 220px; height: 220px;
+               fill: currentColor; color: var(--gold); opacity: .07; pointer-events: none; }
+  .hd-ico { width: 14px; height: 14px; margin-right: 5px; vertical-align: -2px; color: var(--gold); }
+  .badge { display: inline-flex; align-items: center; }
+  .badge .ico-svg { width: 10px; height: 10px; margin-right: 3px; stroke-width: 2.3; vertical-align: -1px; }
+
+  /* ---------- 실제 이미지 (넥슨 공식 직업 카드 · 보스 아트 · 결정석 아이콘) ----------
+     외부 CDN 주소를 그대로 쓰고, 로드가 실패하면 onerror가 img를 숨기고
+     같은 자리의 SVG 폴백(.thumb-fb)을 보여 줍니다. */
+  .thumb { position: relative; display: block; flex: none; overflow: hidden; border-radius: 9px; }
+  .thumb > img { position: absolute; display: block; max-width: none; }
+  .thumb-fb { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; color: var(--text-3); }
+  .thumb-j { width: 38px; height: 34px; border: 1px solid var(--line); background: var(--panel-2); }
+  .thumb-j > img { width: 170%; height: auto; left: -50.2%; top: -30.7%; }
+  .thumb-j--lg { width: 56px; height: 50px; border-radius: 11px; }
+  .thumb-b { width: 30px; height: 30px; border: 1px solid var(--line);
+             background: radial-gradient(120% 120% at 50% 22%, var(--gold-soft), var(--panel-2) 72%); }
+  .thumb-b > img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 45%; padding: 2px; }
+  .thumb-i { display: inline-block; width: 17px; height: 17px; border: 0; border-radius: 4px;
+             margin-right: 5px; vertical-align: -3px; background: transparent; }
+  .thumb-i > img { position: static; width: 17px; height: 17px; object-fit: contain; }
+  .hero-art { position: absolute; top: -36px; right: -10px; height: calc(100% + 72px); width: auto;
+              max-width: none; opacity: .42; pointer-events: none;
+              -webkit-mask-image: radial-gradient(72% 78% at 66% 40%, #000 24%, rgba(0, 0, 0, .5) 56%, transparent 80%);
+              mask-image: radial-gradient(72% 78% at 66% 40%, #000 24%, rgba(0, 0, 0, .5) 56%, transparent 80%); }
+  html[data-theme="light"] .hero-art { opacity: .12; filter: grayscale(1); }
+  .nx-strip > .nx-strip-inner { position: relative; z-index: 1; }
+  @media (max-width: 900px) { .hero-art { opacity: .28; right: -60px; } }
+
+  /* ---------- 직업 목록 ---------- */
+  .job-head, .job {
+    display: grid; align-items: center; gap: 10px; width: 100%; text-align: left;
+    grid-template-columns: 62px minmax(0, 1.15fr) minmax(0, 1.9fr) minmax(0, 1.35fr);
+    padding: 9px 14px; border: 0; border-bottom: 1px solid var(--line); background: transparent;
+  }
+  .job-head { background: var(--panel-2); font-size: 10px; font-weight: 800; letter-spacing: .05em;
+              text-transform: uppercase; color: var(--text-3); }
+  .job:last-child { border-bottom: 0; }
+  .job:hover { background: rgba(240, 168, 60, .07); }
+  .jc { display: inline-flex; align-items: center; justify-content: center; gap: 3px; padding: 2px 5px;
+        border-radius: 6px; font-size: 10px; font-weight: 800; white-space: nowrap; }
+  .jc .ico-svg { width: 11px; height: 11px; stroke-width: 2.1; }
+  .jc--war { background: rgba(239, 107, 96, .14); color: #ef8d83; }
+  .jc--mag { background: rgba(143, 182, 255, .14); color: var(--vio); }
+  .jc--arc { background: rgba(79, 216, 180, .14); color: var(--cyan); }
+  .jc--thi { background: rgba(196, 150, 255, .14); color: #c9a6ff; }
+  .jc--pir { background: rgba(255, 209, 140, .14); color: var(--gold-2); }
+  .jn { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .jn-t { min-width: 0; }
+  .jn strong { display: block; font-size: 13.5px; font-weight: 800; }
+  .jn small { display: block; margin-top: 1px; font-size: 10.5px; color: var(--text-3); }
+  .jcore { display: flex; flex-direction: column; gap: 1px; }
+  .jcore span { font-size: 11px; color: var(--text-2); line-height: 1.42; }
+  .jcore span b { color: var(--gold-2); font-weight: 800; margin-right: 3px; font-family: var(--mono); }
+  .jhexa { display: flex; flex-wrap: wrap; gap: 3px; }
+  .jhexa i { font-style: normal; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 700;
+             color: var(--vio); background: var(--vio-soft); border: 1px solid rgba(143, 182, 255, .22); white-space: nowrap; }
+  @media (max-width: 900px) {
+    .job, .job-head { grid-template-columns: 58px minmax(0, 1fr) minmax(0, 1.6fr); }
+    .job-head .h-hexa, .job .jhexa { display: none; }
+  }
+  @media (max-width: 560px) {
+    .job, .job-head { grid-template-columns: 52px minmax(0, 1fr); padding: 8px 12px; }
+    .job-head .h-core, .job .jcore { grid-column: 2; }
+    .job .jcore span { font-size: 10.5px; }
+    .jc { font-size: 9px; padding: 2px 4px; }
+    .thumb-j { width: 30px; height: 27px; }
+    .thumb-b { width: 26px; height: 26px; }
+  }
+
+  /* ---------- 보스 계산기 ---------- */
+  .boss-calc { display: grid; gap: 10px; padding: 12px 14px; }
+  .bc-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .bc-row > .lbl { font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
+  .bc-sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 720px) { .bc-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .bc-box { padding: 9px 11px; border-radius: var(--nx-radius-sm); border: 1px solid var(--line-2);
+            background: linear-gradient(150deg, var(--gold-soft), transparent 80%), var(--panel-2); }
+  .bc-box b { display: block; font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--gold-2); line-height: 1.25; }
+  .bc-box span { display: block; margin-top: 1px; font-size: 10.5px; color: var(--text-3); }
+  .bc-box.is-dim b { color: var(--text); }
+  .bc-box.is-alert b { color: var(--red); }
+  .bc-note { font-size: 11.5px; color: var(--text-2); line-height: 1.6; }
+  .bc-note b { color: var(--gold-2); }
+
+  .boss-head, .boss-row {
+    display: grid; align-items: center; gap: 8px; width: 100%; text-align: left;
+    grid-template-columns: 22px minmax(0, 1.45fr) 54px minmax(0, 1.05fr) minmax(0, .95fr) 58px;
+    padding: 7px 14px; border-bottom: 1px solid var(--line); background: transparent;
+    border-left: 0; border-right: 0; border-top: 0;
+  }
+  .boss-head { background: var(--panel-2); font-size: 10px; font-weight: 800; letter-spacing: .05em;
+               text-transform: uppercase; color: var(--text-3); }
+  .boss-row { cursor: pointer; }
+  .boss-row:last-child { border-bottom: 0; }
+  .boss-row:hover { background: rgba(240, 168, 60, .06); }
+  .boss-row.is-on { background: var(--gold-soft); box-shadow: inset 2px 0 0 var(--gold); }
+  .boss-row .bx { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 5px;
+                  border: 1px solid var(--line-2); font-size: 11px; color: transparent; }
+  .boss-row.is-on .bx { background: var(--gold); border-color: var(--gold); color: #1a1208; font-weight: 900; }
+  .bn { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: 12.5px; font-weight: 700; }
+  .bn-t { min-width: 0; }
+  .bn .badge { margin-left: 4px; vertical-align: 1px; }
+  .bn small { display: block; font-size: 10px; color: var(--text-3); font-weight: 600; margin-top: 1px; }
+  .bval { font-family: var(--mono); font-size: 12px; font-weight: 800; text-align: right; color: var(--text); }
+  .bshare { font-family: var(--mono); font-size: 12px; font-weight: 800; text-align: right; color: var(--gold-2); }
+  .bcut { font-size: 9.5px; color: var(--text-3); font-weight: 700; text-align: right; }
+  .bcut.is-out { color: var(--red); }
+  @media (max-width: 760px) {
+    .boss-head, .boss-row { grid-template-columns: 20px minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, .95fr); }
+    .boss-head .h-lv, .boss-row .blv, .boss-head .h-cut, .boss-row .bcut { display: none; }
+  }
+
+  /* ---------- 스타포스 계산기 ---------- */
+  .sf-form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; padding: 12px 14px; }
+  @media (max-width: 820px) { .sf-form { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .sf-f { display: flex; flex-direction: column; gap: 4px; }
+  .sf-f > label { font-size: 10px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--text-3); }
+  .sf-f select { width: 100%; padding: 7px 8px; border-radius: 8px; border: 1px solid var(--line-2);
+                 background: var(--panel-2); color: var(--text); font: inherit; font-size: 12.5px; }
+  .sf-opts { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 12px; }
+  .sf-opt { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px;
+            border: 1px solid var(--line); background: transparent; color: var(--text-2); font-size: 11.5px; font-weight: 700; }
+  .sf-opt[aria-pressed="true"] { color: var(--gold-2); border-color: var(--line-2); background: var(--gold-soft); }
+  .sf-opt i { font-style: normal; font-size: 10px; color: var(--text-3); font-weight: 700; }
+  .sf-opt[aria-pressed="true"] i { color: var(--gold); }
+  .sf-out { display: grid; gap: 8px; padding: 0 14px 13px; }
+  .sfo-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 720px) { .sfo-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .sfo-row .bc-box b { font-size: 15.5px; }
+  .sf-stat { display: flex; flex-wrap: wrap; gap: 5px 12px; padding: 9px 11px; border-radius: var(--nx-radius-sm);
+             border: 1px solid var(--line); background: var(--panel-2); font-size: 11.5px; color: var(--text-2); }
+  .sf-stat b { color: var(--gold-2); font-family: var(--mono); }
+
+  .sf-track { display: flex; align-items: flex-end; gap: 2px; padding: 2px 14px 0; }
+  .sf-track i { flex: 1; height: 20px; border-radius: 3px; background: var(--panel-3);
+                box-shadow: inset 0 0 0 1px var(--line); }
+  .sf-track i.is-done { background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--line-2); }
+  .sf-track i.is-run { background: linear-gradient(180deg, var(--gold-2), var(--gold)); box-shadow: none; }
+  .sf-track-legend { display: flex; justify-content: space-between; padding: 4px 14px 0;
+                     font-size: 9.5px; font-weight: 700; color: var(--text-3); letter-spacing: .04em; }
+
+  table.sft { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  table.sft th, table.sft td { padding: 5px 8px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  table.sft th { background: var(--panel-2); font-size: 9.5px; font-weight: 800; letter-spacing: .04em;
+                 text-transform: uppercase; color: var(--text-3); }
+  table.sft th:first-child, table.sft td:first-child { text-align: left; }
+  table.sft td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  table.sft tr:last-child td { border-bottom: 0; }
+  table.sft .p-d { color: var(--red); font-weight: 700; }
+  table.sft .p-s { color: var(--cyan); font-weight: 700; }
+  table.sft .tot td { background: var(--gold-soft); font-weight: 800; color: var(--gold-2); border-bottom: 0; }
+  .sft-wrap { overflow-x: auto; }
+
+  /* ---------- 설명 · 팁 ---------- */
+  .tips { display: grid; gap: 8px; padding: 12px 14px; }
+  .tip { padding: 10px 12px; border-radius: var(--nx-radius-sm); border: 1px solid var(--line); background: var(--panel-2); }
+  .tip b { display: block; font-size: 12px; font-weight: 800; margin-bottom: 3px; }
+  .tip b em { font-style: normal; color: var(--gold-2); }
+  .tip p { font-size: 11.5px; line-height: 1.62; color: var(--text-2); }
+  .dotlist { display: grid; gap: 7px; padding: 12px 14px; }
+  .dotlist li { position: relative; padding-left: 13px; font-size: 11.5px; line-height: 1.65; color: var(--text-2); }
+  .dotlist li::before { content: ""; position: absolute; left: 0; top: .55em; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+  .dotlist li b { color: var(--text); font-weight: 800; }
+
+  /* ---------- 모달 ---------- */
+  .modal { position: fixed; inset: 0; z-index: 90; display: none; padding: 20px; overflow-y: auto;
+           background: rgba(8, 6, 5, .8); backdrop-filter: blur(4px); }
+  .modal.open { display: grid; place-items: start center; }
+  .modal-box { width: min(720px, 100%); margin: 20px 0 40px; border-radius: 14px; border: 1px solid var(--line-2);
+               background: var(--panel); box-shadow: 0 30px 70px -30px rgba(0,0,0,.9); overflow: hidden; }
+  .m-head { display: flex; align-items: flex-start; gap: 10px; padding: 13px 14px; border-bottom: 1px solid var(--line);
+            background: linear-gradient(150deg, var(--gold-soft), transparent 70%); }
+  .m-head h3 { font-size: 17px; }
+  .m-head small { display: block; margin-top: 2px; font-size: 11px; color: var(--text-2); }
+  .m-close { margin-left: auto; flex: none; width: 30px; height: 30px; border-radius: 8px;
+             border: 1px solid var(--line-2); background: var(--panel-2); color: var(--text-2); }
+  .m-body { display: flex; flex-direction: column; gap: 13px; padding: 13px 14px 16px; }
+  .m-sec > p.lbl { margin-bottom: 6px; font-size: 10.5px; font-weight: 800; letter-spacing: .06em;
+                   text-transform: uppercase; color: var(--text-3); }
+  .ordlist { display: flex; flex-direction: column; gap: 3px; }
+  .ordlist li { display: grid; grid-template-columns: 20px minmax(0, auto) minmax(0, 1fr); gap: 8px; align-items: baseline;
+                font-size: 12px; padding: 3px 0; border-bottom: 1px dashed var(--line); }
+  .ordlist li:last-child { border-bottom: 0; }
+  .ordlist b { font-family: var(--mono); font-size: 10.5px; color: var(--gold-2); font-weight: 800; }
+  .ordlist span.nm { font-weight: 700; }
+  .ordlist span.note { font-size: 10.5px; color: var(--text-3); }
+  .abilchips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .abilchips i { font-style: normal; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+                 border: 1px solid rgba(143, 182, 255, .24); background: var(--vio-soft); color: var(--vio); }
+  .m-src { font-size: 10.5px; color: var(--text-3); }
+  .m-src a { color: var(--gold-2); }
+
+  /* ---------- 오른쪽 패널 ---------- */
+  .rt-head { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+  .rt-head b { font-size: 12px; font-weight: 800; }
+  .rt-head .mono { margin-left: auto; font-size: 10.5px; color: var(--gold-2); font-weight: 800; }
+  .bar { height: 5px; border-radius: 999px; background: var(--panel-3); overflow: hidden; margin-bottom: 9px; }
+  .bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-2)); width: 0; transition: width .2s ease; }
+  .rt-group { font-size: 9.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase;
+              color: var(--text-3); margin: 9px 0 4px; }
+  .chk { display: flex; align-items: flex-start; gap: 7px; padding: 4px 0; font-size: 11.5px; color: var(--text-2);
+         cursor: pointer; border: 0; background: transparent; text-align: left; width: 100%; }
+  .chk:hover { color: var(--text); }
+  .chk .mk { flex: none; width: 15px; height: 15px; margin-top: 1px; border-radius: 4px; border: 1px solid var(--line-2);
+             display: grid; place-items: center; font-size: 9px; color: transparent; }
+  .chk[aria-pressed="true"] .mk { background: var(--gold); border-color: var(--gold); color: #1a1208; font-weight: 900; }
+  .chk[aria-pressed="true"] .tx { color: var(--text-3); text-decoration: line-through; }
+  .chk .tx small { display: block; font-size: 9.5px; color: var(--text-3); font-weight: 600; }
+  .dday { display: flex; align-items: baseline; gap: 7px; padding: 5px 0; border-top: 1px solid var(--line); font-size: 11.5px; }
+  .dday:first-of-type { border-top: 0; }
+  .dday b { flex: none; font-family: var(--mono); font-size: 10.5px; color: var(--gold-2); font-weight: 800; min-width: 62px; }
+  .dday span { color: var(--text-2); }
+  .dday em { font-style: normal; margin-left: auto; font-family: var(--mono); font-size: 10.5px; color: var(--text-3); }
+  .dday.is-hot b { color: var(--red); }
+  .dday.is-hot em { color: var(--red); font-weight: 800; }
+  .patchrow { display: flex; align-items: baseline; gap: 7px; padding: 5px 0; border-top: 1px solid var(--line); font-size: 11.5px; }
+  .patchrow:first-of-type { border-top: 0; }
+  .patchrow b { flex: none; font-family: var(--mono); font-size: 10px; color: var(--text-3); font-weight: 700; min-width: 46px; }
+  .patchrow span { color: var(--text-2); }
+  .patchrow .up { color: var(--cyan); font-weight: 700; }
+
+  .empty { padding: 22px 14px; text-align: center; color: var(--text-3); font-size: 12.5px; }
+  .foot { border-top: 1px solid var(--line); background: var(--bg-2); padding: 22px 0 30px; }
+  .foot-inner { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; justify-content: space-between; }
+  .foot-brand { font-size: 12px; font-weight: 800; letter-spacing: .16em; color: var(--gold); }
+  .foot-note { margin-top: 5px; max-width: 660px; font-size: 11.5px; color: var(--text-3); line-height: 1.6; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--text-2); }
+</style>
+<link rel="stylesheet" href="{{BASE}}/assets/css/nexa-chrome.css?v={{BUILD_ID}}">
+</head>
+<body>
+
+<svg class="nx-sprite" aria-hidden="true" focusable="false" style="display:none">
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M12 2.4 13.7 6l3.1-1.3-.8 3.3 3.6.4-2.4 2.6 2.9 1.7-3.5 1.3.9 3-3.7-1-1.8 4.6-1.8-4.6-3.7 1 .9-3-3.5-1.3 2.9-1.7L3.4 8.4l3.6-.4-.8-3.3L9.3 6z"></path></symbol>
+  <symbol id="i-crystal" viewBox="0 0 24 24"><path d="M12 2.6 19.4 9 12 21.4 4.6 9z"></path><path d="M12 2.6v18.8"></path><path d="M4.6 9h14.8"></path></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3 14.7 8.6l6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.2"></rect><path d="M3.5 9.6h17"></path><path d="M8 3.4v3M16 3.4v3"></path></symbol>
+  <symbol id="i-war" viewBox="0 0 24 24"><path d="M18.6 5.4 9.4 14.6"></path><path d="M18.6 5.4 18 8.9M18.6 5.4 15.1 6"></path><path d="M7.7 13.2 10.9 16.4"></path><path d="M6.2 16l1.8 1.8-2.6 2.6-1.8-1.8z"></path></symbol>
+  <symbol id="i-mag" viewBox="0 0 24 24"><circle cx="12" cy="5.4" r="2.6"></circle><path d="M12 8v13"></path><path d="M8.6 21h6.8"></path></symbol>
+  <symbol id="i-arc" viewBox="0 0 24 24"><path d="M5.5 3.6c6.2 2.4 6.2 14.4 0 16.8"></path><path d="M5.5 3.6v16.8"></path><path d="M5.5 12h13.4"></path><path d="M15.2 8.6 19.2 12l-4 3.4"></path></symbol>
+  <symbol id="i-thi" viewBox="0 0 24 24"><path d="M12 2.6 15 6l-3 8-3-8z"></path><path d="M8.6 14.6h6.8"></path><path d="M12 14.6v6.8"></path></symbol>
+  <symbol id="i-pir" viewBox="0 0 24 24"><path d="M6.4 12.4V9.2a1.9 1.9 0 0 1 3.8 0V8a1.9 1.9 0 0 1 3.8 0v1.2a1.9 1.9 0 0 1 3.8 0v5.2a5.4 5.4 0 0 1-5.4 5.4h-1.6a4.4 4.4 0 0 1-4.4-4.4z"></path><path d="M9.4 12.4h5.2"></path></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 20.5V4"></path><path d="M6 5h11l-2.6 4L17 13H6"></path></symbol>
+  <symbol id="i-skull" viewBox="0 0 24 24"><path d="M12 3.2a7 7 0 0 0-7 7v2.6l2.2 1.7v2.7a2 2 0 0 0 2 2h1.1v1.6h3.4v-1.6h1.1a2 2 0 0 0 2-2v-2.7l2.2-1.7V10.2a7 7 0 0 0-7-7z"></path><circle cx="9.4" cy="10.6" r="1.2"></circle><circle cx="14.6" cy="10.6" r="1.2"></circle></symbol>
+</svg>
+
+<a class="nx-skip" href="#main">본문으로 건너뛰기</a>
+<header class="nx-top">
+  <div class="nx-shell nx-top-inner">
+    <a class="nx-brand" href="{{BASE}}/ko/" aria-label="NEXA 홈">
+      <span class="nx-brand-mark" aria-hidden="true">N</span>
+      <span class="nx-brand-site">NEXA</span>
+      <span class="nx-brand-sep" aria-hidden="true">/</span>
+      <span class="nx-brand-title">메이플스토리</span>
+    </a>
+    {{NAV}}
+    <div class="nx-utils">
+      <span class="nx-chip nx-chip--data">1.2.421</span>
+      <button type="button" class="nx-icon-btn nx-nav-toggle" data-nx-nav-toggle
+              aria-expanded="false" aria-controls="nx-games" aria-label="메뉴"><span aria-hidden="true"></span></button>
+      <button type="button" class="nx-icon-btn" id="theme-btn" onclick="toggleTheme()" aria-label="밝은 테마로 전환">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="nx-tabbar">
+  <div class="nx-shell nx-tabbar-inner">
+    <div class="nx-tabs" role="tablist" aria-label="메이플스토리 화면">
+      <button type="button" class="nx-tab" role="tab" id="tab-jobs" aria-selected="true" aria-controls="view-jobs" onclick="setTab('jobs')">전 직업 코강 <small>HEXA 우선순위</small></button>
+      <button type="button" class="nx-tab" role="tab" id="tab-boss" aria-selected="false" aria-controls="view-boss" onclick="setTab('boss')">주간 보스 수익 <small>결정석 계산</small></button>
+      <button type="button" class="nx-tab" role="tab" id="tab-starforce" aria-selected="false" aria-controls="view-starforce" onclick="setTab('starforce')">스타포스 <small>기대비용</small></button>
+    </div>
+    <span class="nx-tabbar-meta is-text mono">KR · 2026-12-15 · 1.2.421</span>
+  </div>
+</div>
+
+<section class="nx-strip">
+  <svg class="hero-leaf" aria-hidden="true" focusable="false"><use href="#i-leaf"></use></svg>
+  <img class="hero-art" alt="" aria-hidden="true" decoding="async" referrerpolicy="no-referrer"
+       src="https://static.wikia.nocookie.net/maplestory/images/4/47/Mob_Black_Mage.png/revision/latest?cb=20180811052636"
+       onerror="this.remove()">
+  <div class="nx-shell nx-strip-inner">
+    <div>
+      <p class="nx-eyebrow">MAPLESTORY · 2026 WINTER SELECTION</p>
+      <h1>메이플스토리 <em>코강 · 보스 수익 · 스타포스</em></h1>
+      <p class="nx-lede">직업을 누르면 5차 코강 4줄과 6차 HEXA 1~8순위, 어빌리티 후보가 열립니다. 주간 보스는 잡을 보스를 체크하면 인원 분배와 12종 제한까지 반영해 이번 주 결정석 수익을 계산하고, 스타포스는 12~22성 구간 기대 메소와 파괴 횟수를 이벤트 옵션까지 넣어 뽑습니다.</p>
+      <div class="nx-kpis">
+        <div><b>15</b><span>직업 코강·HEXA</span></div>
+        <div><b>54</b><span>주간 보스 결정석</span></div>
+        <div><b>30</b><span>스타포스 단계</span></div>
+        <div><b>12/17</b><span>1.2.422 업데이트</span></div>
+      </div>
+    </div>
+    <ul class="nx-strip-art" aria-label="이번 주 요약">
+      <li><b>D-1</b>하이퍼 버닝</li>
+      <li><b>350</b>최고 레벨</li>
+      <li><b>12</b>주간 보스</li>
+      <li><b>22성</b>목표</li>
+      <li><b>2.5배</b>한계 수련</li>
+    </ul>
+  </div>
+</section>
+
+<div class="nx-shell nx-layout">
+  <main class="nx-main" id="main">
+
+    <!-- ===================== 전 직업 코강 · HEXA ===================== -->
+    <section class="nx-panel" id="view-jobs" role="tabpanel" aria-labelledby="tab-jobs">
+      <div class="nx-card">
+        <div class="nx-ch">
+          <h2><svg class="ico-svg hd-ico" aria-hidden="true"><use href="#i-leaf"></use></svg>전 직업 코강 · 6차 HEXA 우선순위</h2>
+          <small>2026-11-19 패치 1.2.421 기준 · 고스펙 실사용 데이터</small>
+          <span class="nx-sp">행을 누르면 상세</span>
+        </div>
+        <div class="filters" id="job-filters" role="group" aria-label="직업군 필터"></div>
+        <div class="job-head" aria-hidden="true">
+          <span>직업군</span><span>직업 · 어빌리티</span><span class="h-core">5차 코강 (강화 코어 1~4)</span><span class="h-hexa">HEXA 1~3순위</span>
+        </div>
+        <div id="job-rows"></div>
+      </div>
+
+      <div class="nx-card">
+        <div class="nx-ch">
+          <h2>HEXA 공통 뼈대 — 조각 550개로 문 여는 순서</h2>
+          <small>2026-07-23 OVERDRIVE로 3rd 스킬 코어가 열린 뒤 기준</small>
+        </div>
+        <div class="nx-cb">
+          <ul class="dotlist">
+            <li><b>사냥형</b> — 솔 야누스 1 → 주력 마스터리 1 → <b>솔 야누스 10</b> → 3rd 1 → 마스터리 9~10 → 솔 야누스 20. 야누스 10레벨에 설치기 2개와 경험치 37%가 붙습니다.</li>
+            <li><b>보스형</b> — 솔 헥카테 1 → 주력 마스터리 1 → 3rd 1 → 오리진 1 → <b>솔 헥카테 10</b> → 마스터리 9~10 → 오리진 10 → 헥카테 20. 헥카테 1레벨의 4초 바인드가 보스전 출발점입니다.</li>
+            <li><b>둘 다 한다면</b> — 야누스 1 → 헥카테 1 → 주력 마스터리 1 → 3rd 1 → 오리진 1. 이 다섯 칸을 여는 데 약 550조각(조각 700만 메소 기준 약 38.5억)입니다.</li>
+            <li><b>9레벨 스톱</b> — 오리진·3rd·공용 코어는 10·20·30레벨에서 성능이 계단식으로 오르지만, 마스터리·강화 코어는 선형이라 9레벨에서 멈추고 다른 코어를 보는 편이 낫습니다. 29→30은 대부분 코어에서 비용이 2~3배로 뜁니다.</li>
+            <li><b>슬롯은 3칸</b> — 스킬 코어 6칸 중 오리진·어센트·3rd 세 칸만 열려 있습니다. 3rd 코어는 1레벨 개방 가치가 140조각으로 야누스 1레벨(125조각)과 비슷합니다.</li>
+            <li><b>순서 확인</b> — 직업별 1~8순위는 1억~4억 전투력 구간 실사용 집계(2026-10)를, 5차 코강은 2025-12 개편으로 6차 마스터리와 같은 순서가 된 점을 대조해 정리했습니다. 두 표의 1순위가 다른 직업은 상세 창에 따로 적었습니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="nx-card">
+        <div class="nx-ch">
+          <h2>코어 종류별 비용</h2>
+          <small>솔 에르다 / 솔 에르다 조각 누적</small>
+        </div>
+        <div class="sft-wrap">
+          <table class="sft">
+            <thead><tr><th>코어</th><th>1레벨</th><th>10레벨</th><th>30레벨 누적</th><th>성격</th></tr></thead>            <tbody>
+              <tr><td>스킬 코어 (오리진)</td><td class="num">5 / 100</td><td class="num">—</td><td class="num">150 / 4,500</td><td>10초 절대 바인드</td></tr>
+              <tr><td>3rd 스킬 코어</td><td class="num">7 / 140</td><td class="num">—</td><td class="num">117 / 3,442</td><td>직업별 6차 딜링기</td></tr>
+              <tr><td>마스터리 코어</td><td class="num">3 / 50</td><td class="num">—</td><td class="num">83 / 2,252</td><td>주력기 계수·범위·타수</td></tr>
+              <tr><td>강화 코어</td><td class="num">4 / 75</td><td class="num">—</td><td class="num">123 / 3,383</td><td>5차 스킬 최종뎀</td></tr>
+              <tr><td>공용 (야누스·헥카테)</td><td class="num">7 / 125</td><td class="num">—</td><td class="num">208 / 6,268</td><td>사냥·보스 공용</td></tr>
+              <tr><td>직업군 공용</td><td class="num">4 / 90</td><td class="num">—</td><td class="num">137 / 4,035</td><td>5차 직업군 공용 강화</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 주간 보스 수익 ===================== -->
+    <section class="nx-panel" id="view-boss" role="tabpanel" aria-labelledby="tab-boss" hidden>
+      <div class="nx-card">
+        <div class="nx-ch">
+          <h2><span class="thumb thumb-i"><img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+            src="https://static.wikia.nocookie.net/maplestory/images/2/2f/Etc_Intense_Power_Crystal.png/revision/latest?cb=20171201210059"
+            onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.hidden=false"><svg class="ico-svg thumb-fb" aria-hidden="true" hidden><use href="#i-crystal"></use></svg></span>주간 보스 결정석 수익 계산기</h2>
+          <small>2026-09-17 개편 가격 · 2026-12-15 확인</small>
+          <button type="button" class="nx-reset" onclick="resetBoss()">초기화</button>
+        </div>
+        <div class="boss-calc">
+          <div class="bc-row">
+            <span class="lbl">분배 인원</span>
+            <div id="party-chips" role="group" aria-label="파티 인원" style="display:flex;gap:5px;flex-wrap:wrap"></div>
+            <span class="bc-note" id="party-note"></span>
+          </div>
+          <div class="bc-sum">
+            <div class="bc-box"><b id="sum-week">0</b><span id="sum-week-sub">이번 주 상위 12종 합계</span></div>
+            <div class="bc-box is-dim"><b id="sum-month">0</b><span>월간 보스 합계</span></div>
+            <div class="bc-box is-dim"><b id="sum-pick">0종</b><span id="sum-pick-sub">체크한 주간 보스</span></div>
+            <div class="bc-box is-alert"><b id="sum-cut">0종</b><span>12종 넘어 제외</span></div>
+          </div>
+          <p class="bc-note" id="boss-msg">잡을 보스를 체크하면 결정석 단가가 높은 순서로 상위 12종만 합산합니다.</p>
+        </div>
+        <div class="filters" id="boss-filters" role="group" aria-label="결정석 구간 필터"></div>
+        <div class="boss-head" aria-hidden="true">
+          <span></span><span>보스 · 난이도</span><span class="h-lv">입장</span><span>결정석</span><span>1인 몫</span><span class="h-cut">상위 12</span>
+        </div>
+        <div id="boss-rows"></div>
+      </div>
+
+      <div class="nx-card">
+        <div class="nx-ch">
+          <h2>결정석 규칙 — 12종 처치, 90개 판매</h2>
+          <small>2026-09-17 · 2026-11-19 패치 반영</small>
+        </div>
+        <div class="nx-cb">
+          <ul class="dotlist">
+            <li><b>처치는 캐릭터당 주 12종.</b> 같은 보스는 난이도를 바꿔도 7일에 한 번이라, 13종을 넘기면 결정석 단가가 높은 12종으로 채우는 것이 수익을 정합니다.</li>
+            <li><b>판매는 메이플ID당 주 90개.</b> 2026-09-17에 캐릭터당 12개 판매 제한과 차액 판매가 사라졌고, 11-19부터는 일반 월드 캐릭터를 합쳐 90개로 셉니다(챌린저스·스페셜 월드는 별도).</li>
+            <li><b>파티는 인원수로 나눠 받습니다.</b> 하드 진 힐라를 2인으로 잡으면 1인 5,000만 메소입니다. 보스별 최대 인원을 넘는 인원은 실제로 입장할 수 없으니 게임 UI를 함께 확인하세요.</li>
+            <li><b>검은 마법사는 월간입니다.</b> 하드 4억 6,500만, 익스트림 56억 8,000만(10-01 변경). 주간 합계에 매주 더하지 않도록 이 계산기에서도 따로 셉니다.</li>
+            <li><b>일간으로 옮겨간 보스.</b> 하드 힐라·카오스 핑크빈·노멀 시그너스는 일간 보스가 되어 이 목록에서 빠졌습니다(이지 시그너스는 삭제).</li>
+            <li><b>초기화는 목요일 0시.</b> 결정석은 자유시장 입구 콜렉터에게 팝니다.</li>
+            <li><b>가격 확인</b> — 2026-09-17 본서버 개편 공지와 나무위키·메이플인포·겜스닥 3곳의 표가 같은 값임을 대조했고, 검은 마법사만 10-01 변경 값을 썼습니다(2026-12-15 확인).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="nx-card">
+        <div class="nx-ch">
+          <h2>수익을 올리는 순서</h2>
+          <small>같은 12종으로 더 받는 방법</small>
+        </div>
+        <div class="tips">
+          <div class="tip">
+            <b><em>1</em> 단가 높은 12종을 먼저 확정</b>
+            <p>입장 레벨이 낮은 보스부터 도는 습관이 남아 있으면 손해입니다. 이번 주에 잡을 수 있는 보스를 모두 체크한 뒤 12종이 넘으면 단가 낮은 것부터 빼세요.</p>
+          </div>
+          <div class="tip">
+            <b><em>2</em> 파티는 사람 수가 아니라 시간당으로</b>
+            <p>2인으로 나누면 1인 몫은 절반이지만 클리어 시간도 절반에 가까워집니다. 6인으로 갈 수 있는 보스(칼로스·카링·세렌)는 6인 몫이 남는지 먼저 계산하세요.</p>
+          </div>
+          <div class="tip">
+            <b><em>3</em> 결정석 90개는 계정 단위</b>
+            <p>부캐를 돌릴수록 같은 90개를 나눠 씁니다. 본캐 12종을 채운 뒤 남은 78개를 부캐에 배분하는 식으로 계정 전체를 봐야 합니다.</p>
+          </div>
+          <div class="tip">
+            <b><em>4</em> 가격은 패치마다 바뀝니다</b>
+            <p>9-17 개편은 보스마다 다른 비율로 내렸습니다(카오스 피에르 817만→408만). 큰 업데이트 직후에는 게임 내 판매가와 이 표를 한 번 맞춰 보세요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 스타포스 ===================== -->
+    <section class="nx-panel" id="view-starforce" role="tabpanel" aria-labelledby="tab-starforce" hidden>
+      <div class="nx-card">
+        <div class="nx-ch">
+          <h2><svg class="ico-svg hd-ico" aria-hidden="true"><use href="#i-star"></use></svg>스타포스 기대비용 · 파괴 확률 계산기</h2>
+          <small>2025-03-20 30성 개편 확률 · 비용 공식 기준</small>
+          <button type="button" class="nx-reset" onclick="resetSF()">초기화</button>
+        </div>
+        <div class="sf-form">
+          <div class="sf-f">
+            <label for="sf-lv">장비 레벨</label>
+            <select id="sf-lv" onchange="calcSF()">
+              <option value="140">140제</option>
+              <option value="150">150제</option>
+              <option value="160" selected>160제</option>
+              <option value="200">200제</option>
+              <option value="250">250제</option>
+            </select>
+          </div>
+          <div class="sf-f">
+            <label for="sf-from">현재 성</label>
+            <select id="sf-from" onchange="calcSF()"></select>
+          </div>
+          <div class="sf-f">
+            <label for="sf-to">목표 성</label>
+            <select id="sf-to" onchange="calcSF()"></select>
+          </div>
+          <div class="sf-f">
+            <label for="sf-disc">추가 할인</label>
+            <select id="sf-disc" onchange="calcSF()">
+              <option value="0">없음</option>
+              <option value="0.03">MVP 실버 3%</option>
+              <option value="0.05">MVP 골드 · PC방 5%</option>
+              <option value="0.1">MVP 다이아 10%</option>
+            </select>
+          </div>
+        </div>
+        <div class="sf-opts" id="sf-opts" role="group" aria-label="이벤트·보호 옵션"></div>
+        <div class="sf-track" id="sf-track"></div>
+        <div class="sf-track-legend"><span>10성</span><span class="mono" id="sf-track-mid">—</span><span>25성</span></div>
+        <div class="sf-out">
+          <div class="sfo-row">
+            <div class="bc-box"><b id="sf-cost">—</b><span>평균 소모 메소</span></div>
+            <div class="bc-box"><b id="sf-dest">—</b><span>평균 파괴 횟수</span></div>
+            <div class="bc-box is-dim"><b id="sf-try">—</b><span>평균 강화 시도</span></div>
+            <div class="bc-box is-dim"><b id="sf-safe">—</b><span>파괴 없이 도달</span></div>
+          </div>
+          <div class="sf-stat" id="sf-stat"></div>
+        </div>
+      </div>
+
+      <div class="nx-card">
+        <div class="nx-ch">
+          <h2>단계별 기대값</h2>
+          <small id="sf-sub">160제 · 17성 → 22성</small>
+        </div>
+        <div class="sft-wrap">
+          <table class="sft" id="sf-table">
+            <thead><tr><th>단계</th><th>성공</th><th>유지</th><th>파괴</th><th>1회 비용</th><th>기대 메소</th><th>기대 파괴</th></tr></thead>
+            <tbody id="sf-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="nx-card">
+        <div class="nx-ch">
+          <h2>스타포스 성공 · 유지 · 파괴 확률</h2>
+          <small>스타캐치 적용 표기값 · 1회 비용은 선택한 장비 레벨</small>
+        </div>
+        <div class="sft-wrap">
+          <table class="sft" id="sf-prob">
+            <thead><tr><th>단계</th><th>성공</th><th>유지</th><th>파괴</th><th>1회 비용</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="nx-card">
+        <div class="nx-ch">
+          <h2>계산기가 세는 방식</h2>
+          <small>숫자를 읽기 전에 알아 둘 것</small>
+        </div>
+        <div class="tips">
+          <div class="tip">
+            <b><em>하락 없음</em> 15성부터는 실패해도 별이 내려가지 않습니다</b>
+            <p>2025-03-20 개편으로 15성 이상 실패는 전부 '유지'입니다. 그래서 한 단계 오를 때까지의 기대 시도 횟수는 1 ÷ 성공확률로 단순해집니다.</p>
+          </div>
+          <div class="tip">
+            <b><em>메소</em> 기대 메소 = Σ (1회 비용 ÷ 성공확률)</b>
+            <p>파괴되면 흔적 복구로 직전 별에서 다시 시작한다고 보고 계산합니다. 흔적 복구에 드는 같은 장비와 메소는 넣지 않았으므로 실제 지출은 이보다 큽니다.</p>
+          </div>
+          <div class="tip">
+            <b><em>파괴</em> 기대 파괴 = Σ (파괴확률 ÷ 성공확률)</b>
+            <p>17성 → 22성 200제는 평균 87.5억 메소에 파괴 2.52회입니다. 22성은 썬데이 파괴 감소가 적용되지 않습니다.</p>
+          </div>
+          <div class="tip">
+            <b><em>이벤트</em> 할인과 파괴 감소는 곱해서 붙습니다</b>
+            <p>샤이닝 스타포스는 30% 할인과 21성 이하 파괴 30% 감소가 함께 오고, MVP·PC방 할인은 17성까지만 붙습니다. 파괴 방지 비용(기본가의 2배)에는 할인이 붙지 않습니다.</p>
+          </div>
+          <div class="tip">
+            <b><em>도달 확률</em> 파괴 없이 목표까지 가는 확률</b>
+            <p>단계마다 성공÷(성공+파괴)를 곱한 값입니다. 18성 → 22성은 확률표만 보면 넉넉해 보여도 파괴 없이 끝날 확률은 30% 아래입니다.</p>
+          </div>
+          <div class="tip">
+            <b><em>교차 확인</em> 이 계산기로 공개 수치를 다시 뽑아 봤습니다</b>
+            <p>이벤트 없이 17성 → 22성을 계산하면 160제 44.8억 · 200제 87.5억 · 250제 170.8억, 파괴 2.52회가 나옵니다. 공개된 기대값 표와 같은 숫자이고, 샤이닝+파괴 30% 감소+파괴 방지를 걸면 18성 → 22성 파괴 없이 도달할 확률이 29.2%로 나옵니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="nx-rail" aria-label="오늘의 루틴 · 초기화 · 육성 팁">
+    <div class="nx-card">
+      <div class="nx-ch"><h3>오늘의 루틴</h3><span class="nx-sp mono" id="rt-count">0 / 9</span></div>
+      <div class="nx-cb">
+        <div class="bar"><i id="rt-bar"></i></div>
+        <div id="rt-list"></div>
+      </div>
+    </div>
+
+    <div class="nx-card">
+      <div class="nx-ch"><h3><svg class="ico-svg hd-ico" aria-hidden="true"><use href="#i-cal"></use></svg>초기화 · 일정</h3><span class="nx-sp">KR</span></div>
+      <div class="nx-cb" id="dday-list"></div>
+    </div>
+
+    <div class="nx-card">
+      <div class="nx-ch"><h3>260~290 육성 팁</h3><span class="nx-sp">겨울 업데이트</span></div>
+      <div class="nx-cb">
+        <ul class="dotlist" style="padding:0">
+          <li><b>하이퍼 버닝 MAX</b> — 12/17~2027-03-17. 새 캐릭터나 200~258레벨 지정, 260까지 1+4. 기존 캐릭터는 지정 이후 레벨 보상만 받습니다.</li>
+          <li><b>버닝 BEYOND MAX</b> — 260~282레벨 지정, 284까지 1+1. 284 보상 '하이퍼 성장의 비약'으로 285까지 한 번에. 283레벨은 지정 대상이 아닙니다.</li>
+          <li><b>HEXA 뼈대</b> — 야누스 1 → 헥카테 1 → 주력 마스터리 1 → 3rd 1 → 오리진 1, 약 550조각.</li>
+          <li><b>유니온 순서</b> — 링크 2레벨 12개 → 전 직업 200 → 250 → 285(링크 3레벨) → 유니온 챔피언. 메르세데스·은월·데몬어벤져를 버닝 우선으로.</li>
+          <li><b>한계 수련(290)</b> — 에리온의 동력석 1개로 9,000마리, 단계가 오르면 최종뎀 대신 경험치가 최대 2.5배.</li>
+          <li><b>심볼</b> — 어센틱심볼 1→11레벨에 4,565개, 세르니움 강화 메소만 39.3억. 사냥터 어센틱포스부터 맞춥니다.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="nx-card">
+      <div class="nx-ch"><h3><svg class="ico-svg hd-ico" aria-hidden="true"><use href="#i-flag"></use></svg>12/17 패치 미리보기</h3><span class="nx-sp mono">1.2.422</span></div>
+      <div class="nx-cb">
+        <div class="nx-big"><b>1.2.422</b><span>12-17 03:00~09:00 점검 후</span></div>
+        <div style="margin-top:9px">
+          <div class="patchrow"><b>레벨</b><span>최고 300 → <b>350</b> · 299레벨 필요 경험치 감소</span></div>
+          <div class="patchrow"><b>지역</b><span>울티마 폴리스(300) · 프라임 어센틱심볼 · 어센틱 스펙트럼</span></div>
+          <div class="patchrow"><b>사냥</b><span>한계 수련(290) · 신규 채집물(260·290 이상)</span></div>
+          <div class="patchrow"><b>전투</b><span>챔피언 럼블 · 메카닉 리마스터 · 직업 체험</span></div>
+          <div class="patchrow"><b>이벤트</b><span class="up">겨울 '사막에 눈이 내리면' 9주 · HEXA 버닝 13주</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nx-card">
+      <div class="nx-ch"><h3>바로가기</h3></div>
+      <div class="nx-cb">
+        <p class="hint" style="margin-bottom:6px;font-size:10.5px;color:var(--text-3);font-weight:800;letter-spacing:.06em;text-transform:uppercase">직업군</p>
+        <div class="abilchips" id="rail-classes"></div>
+        <p class="hint" style="margin:10px 0 6px;font-size:10.5px;color:var(--text-3);font-weight:800;letter-spacing:.06em;text-transform:uppercase">결정석 단가 상위</p>
+        <div id="rail-bosses"></div>
+      </div>
+    </div>
+
+    <div class="nx-card">
+      <div class="nx-cb">
+        <p class="nx-note">결정석 가격은 2026-09-17 본서버 개편표(검은 마법사 10-01 변경), 확률은 2025-03-20 30성 개편 확률을 씁니다. HEXA 순서는 1억~4억 전투력 구간 실사용 데이터, 어빌리티는 2026-09-17 반영 직업 가이드 기준입니다. NEXA는 넥슨과 무관한 비공식 사이트입니다.</p>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="nx-shell foot-inner">
+    <div>
+      <p class="foot-brand">NEXA</p>
+      <p class="foot-note">결정석 가격·판매 규칙은 메이플스토리 본서버 2026-09-17 개편 공지와 2026-11-19 패치를, 스타포스 확률·비용은 2025-03-20 30성 개편 확률표와 비용 공식을, HEXA·코강 순서는 2026-11-19 패치(1.2.421) 기준 직업별 실사용 집계를 정리한 값입니다. 2026-12-15 확인. 직업 이미지는 메이플스토리 공식 홈페이지 캐릭터 정보 페이지(lwi.nexon.com)를, 보스 이미지·결정석 아이콘은 MapleStory Wiki(Fandom)를 불러옵니다. 2026-12-15 기준 모두 HTTP 200으로 응답했으며, 불러오지 못한 항목은 페이지 안의 아이콘으로 대체됩니다. NEXA는 넥슨코리아와 무관한 비공식 정보 사이트이며, 게임 이름과 상표는 각 권리자에게 있습니다.</p>
+    </div>
+    <ul class="foot-links">
+      <li><a href="{{BASE}}/">NEXA 홈</a></li>
+      <li><a href="{{BASE}}/maplestory/">메이플스토리 홈</a></li>
+      <li><a href="{{BASE}}/lol/">리그 오브 레전드</a></li>
+      <li><a href="{{BASE}}/tft/">롤토체스</a></li>
+      <li><a href="{{BASE}}/wuwa/">명조</a></li>
+      <li><a href="{{BASE}}/ko/privacy/">개인정보처리방침</a></li>
+      <li><a href="{{BASE}}/ko/contact/">문의</a></li>
+      <li><a href="https://maplestory.nexon.com/news/update" target="_blank" rel="noopener nofollow">공식 업데이트</a></li>
+      <li><a href="https://maple-info.com/bosses" target="_blank" rel="noopener nofollow">결정석 가격표 원본</a></li>
+      <li><a href="https://maple-info.com/starforce" target="_blank" rel="noopener nofollow">스타포스 확률 원본</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box" id="modal-box"></div>
+</div>
+
+<script id="maple-data" type="application/json">{
+  "patch": {"current": "1.2.421", "since": "2026-11-19", "next": "1.2.422", "nextDate": "2026-12-17", "nextTime": "03:00", "checked": "2026-12-15"},
+  "classes": [
+    {"id": "war", "n": "전사"},
+    {"id": "mag", "n": "마법사"},
+    {"id": "arc", "n": "궁수"},
+    {"id": "thi", "n": "도적"},
+    {"id": "pir", "n": "해적"}
+  ],
+  "jobs": [
+    {
+      "id": "hero", "n": "히어로", "cls": "전사", "clsId": "war", "stat": "STR · 한손/두손검",
+      "vcore": ["레이징 블로우", "레이지 업라이징", "오라 블레이드", "발할라 · 인사이징 · 파이널 어택"],
+      "hexa": ["레이징 블로우 VI", "레이지 업라이징 VI", "발할라 VI", "인사이징 VI", "파이널 어택 VI", "스피릿 칼리버", "오라 블레이드 VI", "퓨리어스 엣지"],
+      "abil": ["패시브 +1", "보공 20%", "상추뎀 10%"],
+      "hyper": "크리티컬 확률(부족분 보완) → 크리티컬 데미지 → 보스 데미지 → 방어율 무시",
+      "note": "HEXA 1~4순위가 전부 VI(마스터리)라 5차 코강 1~4줄과 순서가 사실상 같습니다. 스피릿 칼리버가 6순위로 올라오는 시점부터 극딜 준비가 끝납니다."
+    },
+    {
+      "id": "pala", "n": "팔라딘", "cls": "전사", "clsId": "war", "stat": "STR · 한손검/방패",
+      "vcore": ["블래스트 · 디바인 저지먼트", "디바인 차지 · 디바인 스티그마", "생츄어리", "파이널 어택 · 스마이트"],
+      "hexa": ["디바인 저지먼트 VI", "블래스트 VI", "생츄어리 VI", "홀리 유니티 강화", "디바인 차지 VI", "폴링 저스티스", "라이징 저스티스", "파이널 어택 VI"],
+      "abil": ["패시브 +1", "보공 20%", "상추뎀 10%"],
+      "hyper": "보스 데미지 → 크리티컬 데미지 → 방어율 무시 → 공격력",
+      "note": "디바인 저지먼트 VI가 1순위입니다. 홀리 유니티 강화(4순위)는 파티 유틸까지 올리는 순서라 솔플 위주라면 디바인 차지 VI를 먼저 봅니다."
+    },
+    {
+      "id": "dk", "n": "다크나이트", "cls": "전사", "clsId": "war", "stat": "STR · 창/폴암",
+      "vcore": ["궁니르 디센트", "다크 임페일", "비홀더", "다크 신서시스 · 파이널 어택"],
+      "hexa": ["궁니르 디센트 VI", "다크 신서시스 VI", "다크 임페일 VI", "다크 스피어 강화", "비홀더스 리벤지 VI", "파이널 어택 VI", "비홀더 쇼크 VI", "데드 스페이스"],
+      "abil": ["패시브 +1", "보공 20%", "재사용 20%"],
+      "hyper": "크리티컬 확률 → 보스 데미지 → 크리티컬 데미지 → 방어율 무시",
+      "note": "다크 스피어 강화(4순위)가 5차 강화 코어 계열입니다. 5차 코강은 비홀더를 3순위에 두지만 HEXA는 다크 신서시스 VI를 먼저 찍습니다."
+    },
+    {
+      "id": "f/p", "n": "아크메이지(불,독)", "cls": "마법사", "clsId": "mag", "stat": "INT · 스태프/완드",
+      "vcore": ["플레임 스윕", "플레임 헤이즈 · 이럽션", "이그나이트 · 이프리트 · 파이어 오라", "포이즌 리전 · 메테오 · 메기도 플레임"],
+      "hexa": ["미스트 이럽션 VI", "플레임 헤이즈 VI", "플레임 스윕 VI", "이그나이트 VI", "이프리트 VI", "파이어 오라 VI", "메기도 플레임 VI", "메테오 VI"],
+      "abil": ["보공 20%", "상추뎀 10%", "마력 30"],
+      "hyper": "방어율 무시 → 보스 데미지 → 크리티컬 데미지 → 마력",
+      "note": "미스트 이럽션 VI가 1순위, 플레임 헤이즈·플레임 스윕이 뒤를 잇습니다. 어빌은 벞지가 아니라 보·상·마가 2026년 표준입니다."
+    },
+    {
+      "id": "i/l", "n": "아크메이지(썬,콜)", "cls": "마법사", "clsId": "mag", "stat": "INT · 스태프/완드",
+      "vcore": ["체인 라이트닝", "프로즌 오브 · 블리자드", "라이트닝 스피어", "썬더 스피어 · 엘퀴네스"],
+      "hexa": ["체인 라이트닝 VI", "블리자드 VI", "프로즌 오브 VI", "라이트닝 스피어 VI", "크라이오 쇼크", "썬더 스피어 VI", "엘퀴네스 VI", "프로즌 라이트닝"],
+      "abil": ["보공 20%", "상추뎀 10%", "마력 30"],
+      "hyper": "방어율 무시 → 보스 데미지 → 크리티컬 데미지 → 마력",
+      "note": "체인 라이트닝 VI → 블리자드 VI → 프로즌 오브 VI 순서로, 5차 코강의 프로즌 오브·블리자드 묶음이 6차에서 블리자드 쪽으로 갈립니다. 크라이오 쇼크(5순위)는 3rd 스킬 코어입니다."
+    },
+    {
+      "id": "bishop", "n": "비숍", "cls": "마법사", "clsId": "mag", "stat": "INT · 스태프/완드",
+      "vcore": ["엔젤레이", "빅뱅 · 트라이엄프 페더", "엔젤릭 터치 · 파운틴 · 바하뮤트", "제네시스 · 헤븐리 도어"],
+      "hexa": ["엔젤레이 VI", "디바인 퍼니시먼트 강화", "빅뱅 VI", "트라이엄프 페더 VI", "프레이 강화", "바하뮤트 VI", "엔젤릭 터치 VI", "파운틴 포 엔젤 VI"],
+      "abil": ["보공 20%", "상추뎀 10%", "마력 30"],
+      "hyper": "방어율 무시 → 보스 데미지 → 크리티컬 데미지 → 마력",
+      "note": "엔젤레이 VI 다음이 디바인 퍼니시먼트 강화입니다. 프레이 강화는 파티 버프라 파티 비중이 높을 때만 순위를 올립니다."
+    },
+    {
+      "id": "bm", "n": "보우마스터", "cls": "궁수", "clsId": "arc", "stat": "DEX · 활",
+      "vcore": ["폭풍의 시", "애로우 플래터", "언카운터블 애로우", "윈드 오브 프레이 · 플래시 미라주"],
+      "hexa": ["폭풍의 시 VI", "애로우 플래터 VI", "언카운터블 애로우 VI", "윈드 오브 프레이 VI", "플래시 미라주 VI", "엑스트라 퀴버 카트리지", "퀴버 카트리지 VI", "피닉스 VI"],
+      "abil": ["패시브 +1", "보공 20%", "크확 30%"],
+      "hyper": "보스 데미지 → 크리티컬 데미지 → 방어율 무시 → DEX",
+      "note": "폭풍의 시 VI가 1순위이고, 엑스트라 퀴버 카트리지(6순위)가 5차 강화 코어 계열입니다. 플래시 미라주가 5순위로 올라온 것이 5차 코강과 다른 점입니다."
+    },
+    {
+      "id": "mm", "n": "신궁", "cls": "궁수", "clsId": "arc", "stat": "DEX · 석궁",
+      "vcore": ["스나이핑 · 인핸스 스나이핑", "피어싱 · 인핸스 피어싱", "볼트 스위프트 · 프리져", "파이널 어택: 석궁 · 롱 레인지 트루샷"],
+      "hexa": ["스나이핑 VI", "스플릿 애로우 강화", "피어싱 VI", "볼트 스위프트 VI", "프리져 VI", "파이널 에임", "롱 레인지 트루샷 VI", "파이널 어택 VI"],
+      "abil": ["패시브 +1", "보공 20%", "크확 30%"],
+      "hyper": "보스 데미지 → 크리티컬 데미지 → 방어율 무시 → DEX",
+      "note": "스나이핑 VI → 스플릿 애로우 강화 → 피어싱 VI. 5차 코강이 피어싱을 2순위에 두는 것과 순서가 뒤집힙니다."
+    },
+    {
+      "id": "pf", "n": "패스파인더", "cls": "궁수", "clsId": "arc", "stat": "DEX · 고대활",
+      "vcore": ["카디널 블래스트 · 에디셔널", "카디널 디스차지 · 에디셔널", "엣지 오브 레조넌스 · 카디널 트랜지션 · 에인션트 아스트라", "콤보 어썰트 · 레이븐"],
+      "hexa": ["에디셔널 블래스트 VI", "카디널 블래스트 VI", "에디셔널 디스차지 VI", "카디널 디스차지 VI", "레이븐 VI", "렐릭 마테리얼라이즈", "콤보 어썰트 VI", "에인션트 아스트라 VI"],
+      "abil": ["재사용 20%", "보공 20%", "크확 30%"],
+      "hyper": "보스 데미지 → 크리티컬 데미지 → 방어율 무시 → DEX",
+      "note": "에디셔널 블래스트 VI가 1순위입니다. 어빌 1줄은 패시브가 아니라 재사용 미적용을 먼저 봅니다."
+    },
+    {
+      "id": "nl", "n": "나이트로드", "cls": "도적", "clsId": "thi", "stat": "LUK · 아대",
+      "vcore": ["쿼드러플 스로우", "마크 오브 어쌔신", "쇼다운 챌린지 · 다크 플레어", "포 시즌 · 써든레이드"],
+      "hexa": ["마크 오브 어쌔신 VI", "쿼드러플 스로우 VI", "스프레드 스로우 강화", "스로우 블래스팅 강화", "다크 플레어 VI", "다크니스 슈리켄", "쇼다운 챌린지 VI", "써든레이드 VI"],
+      "abil": ["패시브 +1", "보공 20%", "상추뎀 10%"],
+      "hyper": "보스 데미지 → 크리티컬 데미지 → 방어율 무시 (크확 100% 확인)",
+      "note": "HEXA는 마크 오브 어쌔신 VI가 1순위, 쿼드러플 스로우 VI가 2순위로 5차 코강과 순서가 뒤집힙니다. 스프레드·블래스팅 강화가 3~4순위입니다."
+    },
+    {
+      "id": "shad", "n": "섀도어", "cls": "도적", "clsId": "thi", "stat": "LUK · 단검",
+      "vcore": ["암살", "메소 익스플로젼", "다크 플레어 · 크루얼 스탭", "써든레이드 · 베일 오브 섀도우"],
+      "hexa": ["분쇄 VI", "암살 VI", "메소 익스플로젼 VI", "다크 플레어 VI", "크루얼 스탭 VI", "베일 오브 섀도우 VI", "써든레이드 VI", "커버트 쉐도우"],
+      "abil": ["패시브 +1", "보공 20%", "상추뎀 10%"],
+      "hyper": "보스 데미지 → 크리티컬 데미지 → 방어율 무시 → LUK",
+      "note": "분쇄 VI가 1순위로 5차 코강(암살 1순위)과 다릅니다. 암살·메소 익스플로젼 VI가 2~3순위로 뒤를 잇습니다."
+    },
+    {
+      "id": "db", "n": "듀얼블레이드", "cls": "도적", "clsId": "thi", "stat": "LUK · 단검/블레이드",
+      "vcore": ["팬텀 블로우 · 파이널 컷", "아수라", "히든 블레이드", "블레이드 퓨리 · 써든레이드"],
+      "hexa": ["팬텀 블로우 VI", "블레이드 스톰 강화", "아수라 VI", "블레이드 토네이도 강화", "생자필멸", "히든 블레이드 VI", "카르마 블레이드", "카르마 퓨리 강화"],
+      "abil": ["패시브 +1", "보공 20%", "상추뎀 10%"],
+      "hyper": "보스 데미지 → 크리티컬 데미지 → 방어율 무시 → LUK",
+      "note": "팬텀 블로우 VI 1순위, 블레이드 스톰 강화 2순위. 아수라 VI는 3순위로 5차 코강(2순위)보다 한 칸 내려갑니다."
+    },
+    {
+      "id": "viper", "n": "바이퍼", "cls": "해적", "clsId": "pir", "stat": "STR · 너클",
+      "vcore": ["피스트 인레이지", "씨 서펜트 버스트 · 서펜트 어썰트", "서펜트 스톤 · 씨 서펜트 인레이지", "훅 봄버"],
+      "hexa": ["피스트 인레이지 VI", "씨 서펜트 VI", "전함 노틸러스 VI", "서펜트 스크류 강화", "서펜트 스톤 VI", "훅 봄버 VI", "리버레이트 넵투누스", "라이트닝 폼 강화"],
+      "abil": ["패시브 +1", "보공 20%", "상추뎀 10%"],
+      "hyper": "보스 데미지 → 크리티컬 데미지 → 방어율 무시 → STR",
+      "note": "피스트 인레이지 VI → 씨 서펜트 VI → 전함 노틸러스 VI. 서펜트 스크류 강화(4순위)가 5차 강화 코어 계열입니다."
+    },
+    {
+      "id": "captain", "n": "캡틴", "cls": "해적", "clsId": "pir", "stat": "DEX · 총",
+      "vcore": ["래피드 파이어 · 캡틴 디그니티", "배틀쉽 봄버 · 시즈 봄버 · 봄바드 템페스트", "헤드 샷 · 퍼실레이드", "서먼 크루 · 전함 노틸러스"],
+      "hexa": ["서먼 크루 VI", "스트레인지 봄 VI", "시즈 봄버 VI", "전함 노틸러스 VI", "퍼실레이드 VI", "헤드 샷 VI", "래피드 파이어 VI", "배틀쉽 봄버 VI"],
+      "abil": ["재사용 20%", "보공 20%", "상추뎀 10%"],
+      "hyper": "보스 데미지 → 크리티컬 데미지 → 방어율 무시 → DEX",
+      "note": "서먼 크루 VI가 1순위로 5차 코강(래피드 파이어)과 크게 다릅니다. 소환수 비중이 큰 직업이라 어빌도 재사용을 먼저 봅니다."
+    },
+    {
+      "id": "cannon", "n": "캐논마스터", "cls": "해적", "clsId": "pir", "stat": "STR · 캐논",
+      "vcore": ["캐논 버스터", "캐논 바주카 · 마그네틱 앵커 · 전함 노틸러스 · 미니 캐논볼", "롤링 캐논 레인보우", "몽키 퓨리어스 · 서포트 몽키"],
+      "hexa": ["빅 휴즈 기간틱 캐논볼 강화", "캐논 버스터 VI", "롤링 캐논 레인보우 VI", "몽키 퓨리어스 VI", "서포트 몽키 VI", "마그네틱 앵커 VI", "미니 캐논볼 VI", "전함 노틸러스 VI"],
+      "abil": ["패시브 +1", "보공 20%", "상추뎀 10%"],
+      "hyper": "보스 데미지 → 크리티컬 데미지 → 방어율 무시 → STR",
+      "note": "빅 휴즈 기간틱 캐논볼 강화가 1순위, 캐논 버스터 VI가 2순위입니다. 5차 코강은 캐논 버스터가 먼저입니다."
+    }
+  ],
+  "bosses": [
+    {"n": "자쿰", "d": "카오스", "lv": 90, "v": 4040000},
+    {"n": "반반", "d": "카오스", "lv": 180, "v": 4070000},
+    {"n": "블러디퀸", "d": "카오스", "lv": 180, "v": 4070000},
+    {"n": "피에르", "d": "카오스", "lv": 180, "v": 4080000},
+    {"n": "매그너스", "d": "하드", "lv": 175, "v": 4280000},
+    {"n": "벨룸", "d": "카오스", "lv": 180, "v": 4640000},
+    {"n": "파풀라투스", "d": "카오스", "lv": 135, "v": 6550000},
+    {"n": "스우", "d": "노멀", "lv": 190, "v": 8350000},
+    {"n": "데미안", "d": "노멀", "lv": 190, "v": 8750000},
+    {"n": "가디언 엔젤 슬라임", "d": "노멀", "lv": 190, "v": 12700000},
+    {"n": "루시드", "d": "이지", "lv": 220, "v": 14900000},
+    {"n": "윌", "d": "이지", "lv": 235, "v": 16100000},
+    {"n": "루시드", "d": "노멀", "lv": 220, "v": 17800000},
+    {"n": "윌", "d": "노멀", "lv": 235, "v": 20500000},
+    {"n": "더스크", "d": "노멀", "lv": 245, "v": 22000000},
+    {"n": "듄켈", "d": "노멀", "lv": 255, "v": 23700000},
+    {"n": "데미안", "d": "하드", "lv": 190, "v": 46400000},
+    {"n": "스우", "d": "하드", "lv": 190, "v": 48900000},
+    {"n": "루시드", "d": "하드", "lv": 220, "v": 59700000},
+    {"n": "더스크", "d": "카오스", "lv": 245, "v": 66300000},
+    {"n": "진 힐라", "d": "노멀", "lv": 250, "v": 67600000},
+    {"n": "가디언 엔젤 슬라임", "d": "카오스", "lv": 190, "v": 71300000},
+    {"n": "윌", "d": "하드", "lv": 235, "v": 73200000},
+    {"n": "듄켈", "d": "하드", "lv": 255, "v": 89600000},
+    {"n": "진 힐라", "d": "하드", "lv": 250, "v": 100000000},
+    {"n": "선택받은 세렌", "d": "노멀", "lv": 260, "v": 167000000, "max": 6},
+    {"n": "감시자 칼로스", "d": "이지", "lv": 265, "v": 238000000, "max": 6},
+    {"n": "최초의 대적자", "d": "이지", "lv": 270, "v": 261000000, "max": 3},
+    {"n": "선택받은 세렌", "d": "하드", "lv": 260, "v": 302000000, "max": 6},
+    {"n": "카링", "d": "이지", "lv": 275, "v": 320000000, "max": 6},
+    {"n": "벨로나", "d": "이지", "lv": 280, "v": 396000000, "max": 3},
+    {"n": "감시자 칼로스", "d": "노멀", "lv": 265, "v": 479000000, "max": 6},
+    {"n": "최초의 대적자", "d": "노멀", "lv": 270, "v": 532000000, "max": 3},
+    {"n": "스우", "d": "익스트림", "lv": 190, "v": 545000000},
+    {"n": "찬란한 흉성", "d": "노멀", "lv": 280, "v": 576000000, "max": 3},
+    {"n": "카링", "d": "노멀", "lv": 275, "v": 593000000, "max": 6},
+    {"n": "벨로나", "d": "노멀", "lv": 280, "v": 824000000, "max": 3},
+    {"n": "림보", "d": "노멀", "lv": 285, "v": 995000000, "max": 3},
+    {"n": "감시자 칼로스", "d": "카오스", "lv": 265, "v": 1230000000, "max": 6},
+    {"n": "발드릭스", "d": "노멀", "lv": 290, "v": 1320000000, "max": 3},
+    {"n": "최초의 대적자", "d": "하드", "lv": 270, "v": 1390000000, "max": 3},
+    {"n": "유피테르", "d": "노멀", "lv": 295, "v": 1560000000, "max": 3},
+    {"n": "카링", "d": "하드", "lv": 275, "v": 1560000000, "max": 6},
+    {"n": "선택받은 세렌", "d": "익스트림", "lv": 260, "v": 1840000000, "max": 6},
+    {"n": "림보", "d": "하드", "lv": 285, "v": 2385000000, "max": 3},
+    {"n": "찬란한 흉성", "d": "하드", "lv": 280, "v": 2678000000, "max": 3},
+    {"n": "벨로나", "d": "하드", "lv": 280, "v": 2950000000, "max": 3},
+    {"n": "발드릭스", "d": "하드", "lv": 290, "v": 3078000000, "max": 3},
+    {"n": "감시자 칼로스", "d": "익스트림", "lv": 265, "v": 4100400000, "max": 6},
+    {"n": "최초의 대적자", "d": "익스트림", "lv": 270, "v": 4712000000, "max": 3},
+    {"n": "카링", "d": "익스트림", "lv": 275, "v": 4845000000, "max": 6},
+    {"n": "유피테르", "d": "하드", "lv": 295, "v": 5387000000, "max": 3},
+    {"n": "림보", "d": "익스트림", "lv": 285, "v": 7500000000, "max": 3},
+    {"n": "발드릭스", "d": "익스트림", "lv": 290, "v": 9600000000, "max": 3},
+    {"n": "검은 마법사", "d": "하드", "lv": 255, "v": 465000000, "max": 6, "cyc": "month"},
+    {"n": "검은 마법사", "d": "익스트림", "lv": 255, "v": 5680000000, "max": 6, "cyc": "month"}
+  ],
+  "routine": [
+    {"g": "일일", "k": "mp", "n": "몬스터파크", "s": "무료 2회 · 캐릭 하루 7회"},
+    {"g": "일일", "k": "symbol", "n": "심볼 일일 퀘스트", "s": "지역별 100마리 · 어센틱 15~30개"},
+    {"g": "일일", "k": "dboss", "n": "일간 보스", "s": "보스마다 하루 1회"},
+    {"g": "일일", "k": "mureung", "n": "무릉도장", "s": "하루 3회 · 주간 최고 기록"},
+    {"g": "일일", "k": "guild", "n": "길드 출석", "s": "접속하면 자동"},
+    {"g": "주간", "k": "wboss", "n": "주간 보스 12종", "s": "결정석 90개는 계정 단위"},
+    {"g": "주간", "k": "arcweekly", "n": "아케인리버 주간 6종", "s": "종류마다 1회 · 심볼 240개"},
+    {"g": "주간", "k": "epic", "n": "에픽 던전", "s": "넥슨ID 주 3회"},
+    {"g": "주간", "k": "guildw", "n": "지하 수로 · 플래그", "s": "수요일 23:50 마감"}
+  ]
+}</script>
+<script>
+(function () {
+  'use strict';
+  var D = JSON.parse(document.getElementById('maple-data').textContent);
+
+  /* ================= 실제 이미지 에셋 =================
+     2026-12-15 curl로 HTTP 200과 파일 시그너처를 확인한 주소만 넣었습니다.
+     · 직업 카드 — 넥슨 공식 가이드 캐릭터 정보 (lwi.nexon.com/maplestory/guide/char_info/charN.png)
+     · 보스 아트 · 결정석 아이콘 — MapleStory Wiki(Fandom) CDN (static.wikia.nocookie.net)
+     로드 실패 시 onerror가 img를 숨기고 같은 자리의 SVG 폴백을 보여 줍니다. */
+  var NEXON_CHAR = 'https://lwi.nexon.com/maplestory/guide/char_info/char';
+  var JOB_IMG = {
+    'hero': 1, 'pala': 2, 'dk': 3,
+    'f/p': 13, 'i/l': 14, 'bishop': 15,
+    'bm': 23, 'mm': 24, 'pf': 25,
+    'nl': 30, 'shad': 31, 'db': 32,
+    'viper': 39, 'captain': 40, 'cannon': 41
+  };
+  var WIKIA = 'https://static.wikia.nocookie.net/maplestory/images/';
+  var BOSS_IMG = {
+    '자쿰': WIKIA + '4/43/Mob_Zakum.png/revision/latest?cb=20201214015649',
+    '반반': WIKIA + '6/62/Mob_Von_Bon.png/revision/latest?cb=20130112134016',
+    '블러디퀸': WIKIA + '6/61/Mob_Wrathful_Crimson_Queen.png/revision/latest/scale-to-width-down/239?cb=20130112134053',
+    '피에르': WIKIA + 'e/e1/Mob_Pierre.png/revision/latest?cb=20240120090646',
+    '매그너스': WIKIA + 'd/d8/Mob_Magnus.png/revision/latest?cb=20120805080508',
+    '벨룸': WIKIA + 'd/da/Mob_Vellum.png/revision/latest/scale-to-width-down/342?cb=20130110185030',
+    '파풀라투스': WIKIA + '3/35/Mob_Papulatus_Clock.png/revision/latest?cb=20110901131435',
+    '스우': WIKIA + '1/16/Mob_Lotus_%282%29.png/revision/latest?cb=20261024053736',
+    '데미안': WIKIA + '1/12/Mob_Damien.png/revision/latest?cb=20160221000004',
+    '가디언 엔젤 슬라임': WIKIA + '0/0f/Mob_Guardian_Angel_Slime.png/revision/latest/scale-to-width-down/400?cb=20210805090938',
+    '루시드': WIKIA + '3/38/Mob_Lucid.png/revision/latest?cb=20240120090705',
+    '윌': WIKIA + '4/4f/Mob_Will.png/revision/latest?cb=20180127073923',
+    '더스크': WIKIA + 'c/c2/Mob_Giant_Monster_Gloom.png/revision/latest/scale-to-width-down/400?cb=20180831042756',
+    '듄켈': WIKIA + '3/3b/Mob_Guard_Captain_Darknell.png/revision/latest/scale-to-width-down/400?cb=20180831061024',
+    '진 힐라': WIKIA + '4/42/Mob_Verus_Hilla.png/revision/latest?cb=20180719040210',
+    '선택받은 세렌': WIKIA + 'd/dd/NPCArtwork_Seren_%281%29.png/revision/latest?cb=20191119094901',
+    '감시자 칼로스': WIKIA + '4/45/Mob_Kalos_the_Guardian.png/revision/latest/scale-to-width-down/400?cb=20220217092540',
+    '카링': WIKIA + '4/4e/NPCArtwork_Kaling%2C_2022_%281%29.png/revision/latest?cb=20221224033854',
+    '림보': WIKIA + '9/98/Mob_Limbo.png/revision/latest/scale-to-width-down/329?cb=20230803094118',
+    '검은 마법사': WIKIA + '4/47/Mob_Black_Mage.png/revision/latest?cb=20180811052636'
+  };
+  var IMG_ONERR = 'this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.hidden=false';
+  function jobImg(j) {
+    var n = JOB_IMG[j.id];
+    return n ? NEXON_CHAR + n + '.png' : '';
+  }
+  function bossImg(b) { return BOSS_IMG[b.n] || ''; }
+  function thumb(src, mod, icon) {
+    if (!src) return '';
+    return '<span class="thumb ' + mod + '">' +
+      '<img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="' + IMG_ONERR + '" src="' + esc(src) + '">' +
+      '<svg class="ico-svg thumb-fb" aria-hidden="true" hidden><use href="#i-' + icon + '"></use></svg>' +
+      '</span>';
+  }
+
+  var state = {
+    tab: 'jobs',
+    jobClass: '전체',
+    party: 1,
+    bossTier: '전체',
+    picked: {},
+    sf: { lv: 160, from: 17, to: 22, disc: 0, starCatch: true, shining: false, destroy30: false, free: false, safeguard: false },
+    modal: null
+  };
+
+  var BASE = [
+    [99.75, 0.25, 0], [94.5, 5.5, 0], [89.25, 10.75, 0], [89.25, 10.75, 0],
+    [84, 16, 0], [78.75, 21.25, 0], [73.5, 26.5, 0], [68.25, 31.75, 0],
+    [63, 37, 0], [57.75, 42.25, 0], [52.5, 47.5, 0], [47.25, 52.75, 0],
+    [42, 58, 0], [36.75, 63.25, 0], [31.5, 68.5, 0],
+    [30, 67.9, 2.1], [30, 67.9, 2.1],
+    [15, 78.2, 6.8], [15, 78.2, 6.8],
+    [15, 76.5, 8.5], [30, 59.5, 10.5], [15, 72.25, 12.75],
+    [15, 68, 17], [10, 72, 18], [10, 72, 18], [10, 72, 18],
+    [7, 74.4, 18.6], [5, 76, 19], [3, 77.6, 19.4], [1, 79.2, 19.8]
+  ];
+  var DIV = { 10: 571, 11: 314, 12: 214, 13: 157, 14: 107, 15: 200, 16: 200, 17: 150, 18: 70, 19: 45, 20: 200, 21: 125 };
+  var STATS = {
+    140: { 15: [40, 0], 16: [49, 8], 17: [58, 17], 18: [67, 27], 19: [76, 38], 20: [85, 50], 21: [94, 63], 22: [103, 78] },
+    150: { 15: [40, 0], 16: [51, 9], 17: [62, 19], 18: [73, 30], 19: [84, 42], 20: [95, 55], 21: [106, 69], 22: [117, 85] },
+    160: { 15: [40, 0], 16: [53, 10], 17: [66, 21], 18: [79, 33], 19: [92, 46], 20: [105, 60], 21: [118, 75], 22: [131, 92] },
+    200: { 15: [40, 0], 16: [55, 12], 17: [70, 25], 18: [85, 39], 19: [100, 54], 20: [115, 70], 21: [130, 87], 22: [145, 106] },
+    250: { 15: [40, 0], 16: [57, 14], 17: [74, 29], 18: [91, 45], 19: [108, 62], 20: [125, 80], 21: [142, 99], 22: [159, 120] }
+  };
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function $(id) { return document.getElementById(id); }
+  function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+
+  function meso(v) {
+    var n = Math.round(v);
+    if (n >= 100000000) {
+      var eok = Math.floor(n / 100000000);
+      var man = Math.round((n % 100000000) / 10000);
+      if (man >= 10000) { eok += 1; man -= 10000; }
+      return eok + '억' + (man > 0 ? ' ' + man.toLocaleString('ko-KR') + '만' : '');
+    }
+    if (n >= 10000) return Math.floor(n / 10000).toLocaleString('ko-KR') + '만';
+    return n.toLocaleString('ko-KR');
+  }
+  function comma(v) { return Math.round(v).toLocaleString('ko-KR'); }
+  function difClass(d) {
+    if (d === '카오스') return 'chaos';
+    if (d === '하드') return 'hard';
+    if (d === '노멀') return 'normal';
+    if (d === '이지') return 'easy';
+    return 'extreme';
+  }
+
+  /* ================= 직업 ================= */
+  function renderJobFilters() {
+    var list = [{ id: '전체', n: '전체' }].concat(D.classes);
+    $('job-filters').innerHTML = list.map(function (c) {
+      return '<button type="button" class="chip" aria-pressed="' + (state.jobClass === c.n) + '" data-c="' + esc(c.n) + '">' + esc(c.n) + '</button>';
+    }).join('');
+    each('#job-filters .chip', function (b) {
+      b.addEventListener('click', function () { state.jobClass = b.getAttribute('data-c'); renderJobFilters(); renderJobs(); });
+    });
+
+    $('rail-classes').innerHTML = D.classes.map(function (c) {
+      return '<i role="button" tabindex="0" data-c="' + esc(c.n) + '" style="cursor:pointer">' + esc(c.n) + '</i>';
+    }).join('');
+    each('#rail-classes i', function (b) {
+      function go() { state.jobClass = b.getAttribute('data-c'); renderJobFilters(); renderJobs(); setTab('jobs'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      b.addEventListener('click', go);
+      b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    });
+  }
+
+  function renderJobs() {
+    var box = $('job-rows');
+    var list = D.jobs.filter(function (j) { return state.jobClass === '전체' || j.cls === state.jobClass; });
+    if (!list.length) { box.innerHTML = '<p class="empty">이 직업군의 정리된 직업이 없습니다.</p>'; return; }
+    box.innerHTML = list.map(function (j) {
+      var core = j.vcore.map(function (v, i) { return '<span><b>' + (i + 1) + '</b>' + esc(v) + '</span>'; }).join('');
+      var hexa = j.hexa.slice(0, 3).map(function (v) { return '<i>' + esc(v) + '</i>'; }).join('');
+      return '<button type="button" class="job" data-id="' + j.id + '">' +
+        '<span class="jc jc--' + j.clsId + '"><svg class="ico-svg" aria-hidden="true"><use href="#i-' + j.clsId + '"></use></svg>' + esc(j.cls) + '</span>' +
+        '<span class="jn">' + thumb(jobImg(j), 'thumb-j', j.clsId) +
+          '<span class="jn-t"><strong>' + esc(j.n) + '</strong><small>' + esc(j.stat) + '</small></span></span>' +
+        '<span class="jcore">' + core + '</span>' +
+        '<span class="jhexa">' + hexa + '</span>' +
+        '</button>';
+    }).join('');
+    each('#job-rows .job', function (b) {
+      b.addEventListener('click', function () { openJob(b.getAttribute('data-id')); });
+    });
+  }
+
+  function jobById(id) {
+    for (var i = 0; i < D.jobs.length; i++) if (D.jobs[i].id === id) return D.jobs[i];
+    return null;
+  }
+
+  function openJob(id) {
+    var j = jobById(id);
+    if (!j) return;
+    state.modal = id;
+    var core = j.vcore.map(function (v, i) {
+      return '<li><b>' + (i + 1) + '</b><span class="nm">' + esc(v) + '</span><span class="note"></span></li>';
+    }).join('');
+    var hexa = j.hexa.map(function (v, i) {
+      var kind = /강화$/.test(v) ? '강화 코어' : (/ VI$/.test(v) ? '마스터리(VI)' : '');
+      return '<li><b>' + (i + 1) + '</b><span class="nm">' + esc(v) + '</span><span class="note">' + kind + '</span></li>';
+    }).join('');
+    $('modal-box').innerHTML =
+      '<div class="m-head">' +
+        thumb(jobImg(j), 'thumb-j thumb-j--lg', j.clsId) +
+        '<span class="jc jc--' + j.clsId + '">' + esc(j.cls) + '</span>' +
+        '<div><h3 id="m-title">' + esc(j.n) + '</h3>' +
+        '<small>' + esc(j.stat) + ' · HEXA 8순위까지</small></div>' +
+        '<button type="button" class="m-close" onclick="closeModal()" aria-label="닫기">✕</button>' +
+      '</div>' +
+      '<div class="m-body">' +
+        '<div class="m-sec"><p class="lbl">5차 코강 — 강화 코어 1~4순위</p><ul class="ordlist">' + core + '</ul></div>' +
+        '<div class="m-sec"><p class="lbl">6차 HEXA — 우선순위 1~8 <span style="text-transform:none;font-weight:600">(‘강화’는 5차 강화 코어, VI는 마스터리)</span></p><ul class="ordlist">' + hexa + '</ul></div>' +
+        '<div class="m-sec"><p class="lbl">어빌리티 후보 (고급 3줄)</p><div class="abilchips">' +
+          j.abil.map(function (a) { return '<i>' + esc(a) + '</i>'; }).join('') + '</div>' +
+          '<p class="m-src" style="margin-top:5px">패시브 +1 · 보공 20% · 상추뎀 10% · 재사용 20% · 크확 30% · 마력 30 표기</p></div>' +
+        '<div class="m-sec"><p class="lbl">하이퍼 스탯 우선</p><p style="font-size:12px;color:var(--text-2);line-height:1.6">' + esc(j.hyper) + '</p></div>' +
+        '<p class="nx-note">' + esc(j.note) + '</p>' +
+        '<p class="m-src">HEXA 순서: 1억~4억 전투력 구간 실사용 집계(2026-10-11) · 코강: 2025-12 5차 개편 이후 마스터리와 같은 순서 · 2026-12-15 확인<br>직업 이미지: 메이플스토리 공식 홈페이지 캐릭터 정보</p>' +
+      '</div>';
+    $('modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    state.modal = null;
+    $('modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  /* ================= 보스 ================= */
+  function tierOf(v) {
+    if (v < 50000000) return '~5,000만';
+    if (v < 500000000) return '5,000만~5억';
+    return '5억 이상';
+  }
+  function renderParty() {
+    var opts = [[1, '솔플'], [2, '2인'], [4, '4인'], [6, '6인']];
+    $('party-chips').innerHTML = opts.map(function (o) {
+      return '<button type="button" class="chip" aria-pressed="' + (state.party === o[0]) + '" data-p="' + o[0] + '">' + o[1] + '</button>';
+    }).join('');
+    each('#party-chips .chip', function (b) {
+      b.addEventListener('click', function () { state.party = parseInt(b.getAttribute('data-p'), 10); renderParty(); renderBossRows(); computeBoss(); });
+    });
+    $('party-note').textContent = state.party === 1 ? '혼자 잡았을 때의 결정석 전액입니다.' : state.party + '인으로 나눠 받는 1인 몫으로 계산합니다.';
+  }
+  function renderBossFilters() {
+    var tiers = ['전체', '~5,000만', '5,000만~5억', '5억 이상'];
+    $('boss-filters').innerHTML = tiers.map(function (t) {
+      return '<button type="button" class="chip" aria-pressed="' + (state.bossTier === t) + '" data-t="' + esc(t) + '">' + esc(t) + '</button>';
+    }).join('');
+    each('#boss-filters .chip', function (b) {
+      b.addEventListener('click', function () { state.bossTier = b.getAttribute('data-t'); renderBossFilters(); renderBossRows(); computeBoss(); });
+    });
+  }
+  function bossDivisor(b) {
+    var p = state.party;
+    return b.max ? Math.min(p, b.max) : p;
+  }
+  function renderBossRows() {
+    var box = $('boss-rows');
+    var list = D.bosses.filter(function (b) { return state.bossTier === '전체' || tierOf(b.v) === state.bossTier; });
+    if (!list.length) { box.innerHTML = '<p class="empty">조건에 맞는 보스가 없습니다.</p>'; return; }
+    box.innerHTML = list.map(function (b) {
+      var idx = D.bosses.indexOf(b);
+      var on = !!state.picked[idx];
+      var div = bossDivisor(b);
+      return '<button type="button" class="boss-row' + (on ? ' is-on' : '') + '" data-i="' + idx + '" aria-pressed="' + on + '">' +
+        '<span class="bx">✓</span>' +
+        '<span class="bn">' + thumb(bossImg(b), 'thumb-b', 'crystal') +
+          '<span class="bn-t">' + esc(b.n) +
+            '<span class="badge badge--' + difClass(b.d) + '"><svg class="ico-svg" aria-hidden="true"><use href="#i-' + (b.d === '익스트림' ? 'skull' : 'crystal') + '"></use></svg>' + esc(b.d) + '</span>' +
+            '<small>' + (b.cyc === 'month' ? '월간 · ' : '') + (b.max ? '최대 ' + b.max + '인' : '최대 인원 확인') + '</small></span></span>' +
+        '<span class="blv mono" style="font-size:11px;color:var(--text-3);text-align:right">Lv.' + b.lv + '</span>' +
+        '<span class="bval" title="' + comma(b.v) + ' 메소">' + meso(b.v) + '</span>' +
+        '<span class="bshare" title="' + comma(b.v / div) + ' 메소">' + meso(b.v / div) + '</span>' +
+        '<span class="bcut" data-cut="' + idx + '"></span>' +
+        '</button>';
+    }).join('');
+    each('#boss-rows .boss-row', function (btn) {
+      btn.addEventListener('click', function () {
+        var i = btn.getAttribute('data-i');
+        if (state.picked[i]) delete state.picked[i]; else state.picked[i] = true;
+        saveBoss();
+        renderBossRows();
+        computeBoss();
+      });
+    });
+  }
+
+  function computeBoss() {
+    var week = [], month = [];
+    Object.keys(state.picked).forEach(function (k) {
+      var b = D.bosses[parseInt(k, 10)];
+      if (!b) return;
+      var v = b.v / bossDivisor(b);
+      (b.cyc === 'month' ? month : week).push({ b: b, v: v, i: parseInt(k, 10) });
+    });
+    week.sort(function (x, y) { return y.v - x.v; });
+    month.sort(function (x, y) { return y.v - x.v; });
+    var top = week.slice(0, 12);
+    var cut = week.slice(12);
+    var sumW = 0, sumM = 0;
+    top.forEach(function (x) { sumW += x.v; });
+    month.forEach(function (x) { sumM += x.v; });
+
+    $('sum-week').textContent = week.length ? meso(sumW) + ' 메소' : '0';
+    $('sum-week-sub').textContent = state.party === 1 ? '이번 주 상위 12종 합계 (솔플)' : '이번 주 상위 12종 합계 (' + state.party + '인 분배)';
+    $('sum-month').textContent = month.length ? meso(sumM) + ' 메소' : '0';
+    $('sum-pick').textContent = week.length + '종';
+    $('sum-pick-sub').textContent = month.length ? '주간 ' + week.length + '종 · 월간 ' + month.length + '종' : '체크한 주간 보스';
+    $('sum-cut').textContent = cut.length + '종';
+
+    each('#boss-rows .bcut', function (el) {
+      var i = parseInt(el.getAttribute('data-cut'), 10);
+      var inTop = false, rank = 0;
+      for (var k = 0; k < top.length; k++) if (top[k].i === i) { inTop = true; rank = k + 1; }
+      if (!state.picked[i]) { el.textContent = ''; el.className = 'bcut'; return; }
+      var isMonth = D.bosses[i].cyc === 'month';
+      if (isMonth) { el.textContent = '월간'; el.className = 'bcut'; return; }
+      if (inTop) { el.textContent = rank + '위'; el.className = 'bcut'; }
+      else { el.textContent = '제외'; el.className = 'bcut is-out'; }
+    });
+
+    var msg = $('boss-msg');
+    if (!week.length && !month.length) {
+      msg.innerHTML = '잡을 보스를 체크하면 결정석 단가가 높은 순서로 상위 <b>12종</b>만 합산합니다.';
+      return;
+    }
+    var total = week.length + month.length;
+    if (cut.length) {
+      msg.innerHTML = '체크한 <b>' + total + '종</b> 가운데 단가가 낮은 <b>' + cut.length + '종</b>은 주간 12종 제한 밖이라 합계에서 빠졌습니다 (' +
+        cut.map(function (x) { return esc(x.b.n) + ' ' + esc(x.b.d); }).join(', ') + ').';
+    } else {
+      msg.innerHTML = '체크한 주간 보스 <b>' + week.length + '종</b>이 12종 제한 안에 있습니다. 남은 칸 ' + (12 - week.length) + '종.';
+    }
+  }
+  function resetBoss() {
+    state.picked = {};
+    state.party = 1;
+    saveBoss();
+    renderParty(); renderBossRows(); computeBoss();
+  }
+
+  function saveBoss() {
+    try { localStorage.setItem('nexa:maple:boss', JSON.stringify({ picked: state.picked, party: state.party })); } catch (e) {}
+  }
+  function loadBoss() {
+    try {
+      var raw = localStorage.getItem('nexa:maple:boss');
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (o && o.picked) state.picked = o.picked;
+      if (o && o.party) state.party = o.party;
+    } catch (e) {}
+  }
+
+  function renderRailBosses() {
+    var top = D.bosses.slice().sort(function (x, y) { return y.v - x.v; }).slice(0, 4);
+    $('rail-bosses').innerHTML = top.map(function (b) {
+      return '<i role="button" tabindex="0" data-n="' + esc(b.n) + '" data-d="' + esc(b.d) + '" style="cursor:pointer">' + esc(b.n) + ' ' + esc(b.d) + ' · ' + meso(b.v) + '</i>';
+    }).join('');
+    each('#rail-bosses i', function (el) {
+      el.addEventListener('click', function () {
+        var idx = -1;
+        for (var i = 0; i < D.bosses.length; i++) {
+          if (D.bosses[i].n === el.getAttribute('data-n') && D.bosses[i].d === el.getAttribute('data-d')) idx = i;
+        }
+        if (idx < 0) return;
+        state.picked[idx] = true;
+        saveBoss(); setTab('boss'); renderBossRows(); computeBoss();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  }
+
+  /* ================= 스타포스 ================= */
+  function sfStars() {
+    var from = $('sf-from'), to = $('sf-to');
+    var i, h = '';
+    for (i = 10; i <= 22; i++) h += '<option value="' + i + '"' + (state.sf.from === i ? ' selected' : '') + '>' + i + '성</option>';
+    from.innerHTML = h;
+    h = '';
+    for (i = 11; i <= 25; i++) h += '<option value="' + i + '"' + (state.sf.to === i ? ' selected' : '') + '>' + i + '성</option>';
+    to.innerHTML = h;
+  }
+  function renderSfOpts() {
+    var opts = [
+      ['starCatch', '스타캐치', '표기 확률'],
+      ['shining', '샤이닝', '30% 할인'],
+      ['destroy30', '썬데이 파괴 -30%', '21성 이하'],
+      ['free', '5·10·15성 100%', '성공 고정'],
+      ['safeguard', '파괴 방지', '15~17성']
+    ];
+    $('sf-opts').innerHTML = opts.map(function (o) {
+      return '<button type="button" class="sf-opt" aria-pressed="' + !!state.sf[o[0]] + '" data-k="' + o[0] + '">' +
+        esc(o[1]) + ' <i>' + esc(o[2]) + '</i></button>';
+    }).join('');
+    each('#sf-opts .sf-opt', function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-k');
+        state.sf[k] = !state.sf[k];
+        renderSfOpts();
+        calcSF();
+      });
+    });
+  }
+
+  function baseCost(L, s) {
+    var d = DIV[s] || 200;
+    return 1000 + Math.pow(L, 3) * Math.pow(s + 1, 2.7) / d;
+  }
+  function starCatch(p, m, d) {
+    if (d <= 0) return [p, m, d];
+    var add = p * 0.05;
+    var d2 = d - add * (d / (d + m));
+    return [p + add, 100 - (p + add) - d2, d2];
+  }
+  function rates(s) {
+    var r = BASE[s];
+    var p = r[0], m = r[1], d = r[2], t;
+    if (state.sf.starCatch) { t = starCatch(p, m, d); p = t[0]; m = t[1]; d = t[2]; }
+    if (state.sf.destroy30 && s <= 21 && d > 0) {
+      var cut = d * 0.3;
+      d = d - cut;
+      m = m + cut;
+    }
+    if (state.sf.free && (s === 5 || s === 10 || s === 15)) { p = 100; m = 0; d = 0; }
+    if (state.sf.safeguard && s >= 15 && s <= 17 && d > 0) { m = m + d; d = 0; }
+    m = 100 - p - d;
+    return { p: p / 100, m: m / 100, d: d / 100 };
+  }
+  function pubRates(s) {
+    var r = BASE[s];
+    var t = starCatch(r[0], r[1], r[2]);
+    return t;
+  }
+  function attemptCost(L, s) {
+    var c = baseCost(L, s);
+    var disc = 1;
+    if (state.sf.shining) disc *= 0.7;
+    if (s <= 17 && state.sf.disc) disc *= (1 - state.sf.disc);
+    var total = c * disc;
+    if (state.sf.safeguard && s >= 15 && s <= 17) total += c * 2;
+    return Math.round(total / 10) * 10;
+  }
+
+  function calcSF() {
+    var L = parseInt($('sf-lv').value, 10);
+    if (isNaN(L)) L = state.sf.lv;
+    state.sf.lv = L;
+    var from = parseInt($('sf-from').value, 10);
+    if (isNaN(from)) from = state.sf.from;
+    var to = parseInt($('sf-to').value, 10);
+    if (isNaN(to)) to = state.sf.to;
+    var disc = parseFloat($('sf-disc').value);
+    state.sf.disc = isNaN(disc) ? 0 : disc;
+    state.sf.from = from;
+    state.sf.to = to;
+    if (state.sf.to <= state.sf.from) {
+      state.sf.to = Math.min(25, state.sf.from + 1);
+      if ($('sf-to')) $('sf-to').value = String(state.sf.to);
+    }
+    var s, cost = 0, dest = 0, tries = 0, safe = 1, rows = '';
+    for (s = state.sf.from; s < state.sf.to; s++) {
+      var r = rates(s), c = attemptCost(L, s);
+      var ec = c / r.p, ed = r.d / r.p, et = 1 / r.p;
+      cost += ec; dest += ed; tries += et;
+      if (r.d > 0) safe *= r.p / (r.p + r.d);
+      else safe *= 1;
+      rows += '<tr><td>' + s + ' → ' + (s + 1) + '성</td>' +
+        '<td class="num p-s">' + (r.p * 100).toFixed(2) + '%</td>' +
+        '<td class="num">' + (r.m * 100).toFixed(2) + '%</td>' +
+        '<td class="num ' + (r.d > 0 ? 'p-d' : '') + '">' + (r.d > 0 ? (r.d * 100).toFixed(3) + '%' : '—') + '</td>' +
+        '<td class="num">' + meso(c) + '</td>' +
+        '<td class="num">' + meso(ec) + '</td>' +
+        '<td class="num">' + ed.toFixed(2) + '</td></tr>';
+    }
+    rows += '<tr class="tot"><td>합계</td><td colspan="3">' + state.sf.from + '성 → ' + state.sf.to + '성</td>' +
+      '<td class="num">—</td><td class="num">' + meso(cost) + '</td><td class="num">' + dest.toFixed(2) + '</td></tr>';
+    $('sf-tbody').innerHTML = rows;
+    $('sf-sub').textContent = L + '제 · ' + state.sf.from + '성 → ' + state.sf.to + '성';
+
+    $('sf-cost').textContent = meso(cost) + ' 메소';
+    $('sf-dest').textContent = dest.toFixed(2) + '회';
+    $('sf-try').textContent = Math.round(tries) + '회';
+    $('sf-safe').textContent = (safe * 100).toFixed(1) + '%';
+
+    var st = STATS[L] || STATS[160];
+    var lo = Math.max(15, Math.min(22, state.sf.from));
+    var hi = Math.max(lo, Math.min(22, state.sf.to));
+    var a = st[lo] || [40, 0], b = st[hi] || st[22];
+    var dStat = b[0] - a[0], dAtk = b[1] - a[1];
+    $('sf-stat').innerHTML = '<span>스탯 증가 <b>주스탯 +' + dStat + '</b> · <b>공격력 +' + dAtk + '</b> (' + lo + '→' + hi + '성)</span>' +
+      '<span>' + hi + '성 누적 <b>주스탯 ' + b[0] + '</b> / <b>공격력 ' + b[1] + '</b></span>' +
+      '<span>23성부터는 주스탯이 오르지 않고 공격력만 붙습니다</span>';
+
+    var tk = '', mid = lo + '성 → ' + hi + '성';
+    for (s = 10; s <= 25; s++) {
+      var tkCls = s <= state.sf.from ? 'is-done' : (s <= state.sf.to ? 'is-run' : '');
+      tk += '<i class="' + tkCls + '" title="' + s + '성"></i>';
+    }
+    $('sf-track').innerHTML = tk;
+    $('sf-track-mid').textContent = mid;
+
+    var prob = '';
+    for (s = 1; s < BASE.length; s++) {
+      var rr = pubRates(s), cc = Math.round(baseCost(L, s) / 10) * 10;
+      prob += '<tr><td>' + s + ' → ' + (s + 1) + '성</td><td class="num p-s">' + rr[0].toFixed(2) + '%</td>' +
+        '<td class="num">' + rr[1].toFixed(3) + '%</td><td class="num ' + (rr[2] > 0 ? 'p-d' : '') + '">' +
+        (rr[2] > 0 ? rr[2].toFixed(3) + '%' : '—') + '</td><td class="num">' + meso(cc) + '</td></tr>';
+    }
+    $('sf-prob').querySelector('tbody').innerHTML = prob;
+  }
+  function resetSF() {
+    state.sf = { lv: 160, from: 17, to: 22, disc: 0, starCatch: true, shining: false, destroy30: false, free: false, safeguard: false };
+    $('sf-lv').value = '160'; $('sf-disc').value = '0';
+    sfStars(); renderSfOpts(); calcSF();
+  }
+
+  /* ================= 루틴 ================= */
+  function renderRoutine() {
+    var done = {};
+    try { done = JSON.parse(localStorage.getItem('nexa:maple:routine') || '{}'); } catch (e) { done = {}; }
+    var html = '', lastG = '';
+    D.routine.forEach(function (r) {
+      if (r.g !== lastG) { html += '<p class="rt-group">' + esc(r.g) + '</p>'; lastG = r.g; }
+      html += '<button type="button" class="chk" aria-pressed="' + !!done[r.k] + '" data-k="' + r.k + '">' +
+        '<span class="mk">✓</span><span class="tx">' + esc(r.n) + '<small>' + esc(r.s) + '</small></span></button>';
+    });
+    $('rt-list').innerHTML = html;
+    each('#rt-list .chk', function (b) {
+      b.addEventListener('click', function () {
+        var cur = {};
+        try { cur = JSON.parse(localStorage.getItem('nexa:maple:routine') || '{}'); } catch (e) { cur = {}; }
+        var k = b.getAttribute('data-k');
+        if (cur[k]) delete cur[k]; else cur[k] = true;
+        try { localStorage.setItem('nexa:maple:routine', JSON.stringify(cur)); } catch (e) {}
+        renderRoutine();
+      });
+    });
+    var n = 0;
+    D.routine.forEach(function (r) { if (done[r.k]) n++; });
+    $('rt-count').textContent = n + ' / ' + D.routine.length;
+    $('rt-bar').style.width = Math.round(n / D.routine.length * 100) + '%';
+  }
+
+  /* ================= 일정 ================= */
+  function nextDaily() {
+    var d = new Date(); d.setHours(24, 0, 0, 0); return d;
+  }
+  function nextWeekly() {
+    var d = new Date(); d.setHours(0, 0, 0, 0);
+    var add = (4 - d.getDay() + 7) % 7;
+    if (add === 0) add = 7;
+    d.setDate(d.getDate() + add);
+    return d;
+  }
+  function fmtLeft(ms) {
+    if (ms <= 0) return '지남';
+    var m = Math.floor(ms / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60;
+    if (d > 0) return d + '일 ' + h + '시간';
+    if (h > 0) return h + '시간 ' + mm + '분';
+    return mm + '분';
+  }
+  function renderDday() {
+    var now = new Date();
+    var rows = [
+      { k: '일일 초기화', t: nextDaily(), hot: false },
+      { k: '주간 초기화', t: nextWeekly(), hot: false },
+      { k: '버닝 부스터 종료', t: new Date('2026-12-16T23:59:00+09:00'), hot: true },
+      { k: '1.2.422 패치', t: new Date('2026-12-17T03:00:00+09:00'), hot: true }
+    ];
+    $('dday-list').innerHTML = rows.map(function (r) {
+      var left = r.t.getTime() - now.getTime();
+      var when = (r.t.getMonth() + 1) + '/' + r.t.getDate() + ' ' + (r.t.getHours() < 10 ? '0' : '') + r.t.getHours() + ':' + (r.t.getMinutes() < 10 ? '0' : '') + r.t.getMinutes();
+      return '<div class="dday' + (r.hot && left < 86400000 * 3 ? ' is-hot' : '') + '">' +
+        '<b>' + esc(r.k) + '</b><span>' + when + '</span><em>' + fmtLeft(left) + ' 남음</em></div>';
+    }).join('');
+  }
+
+  /* ================= 탭 · 테마 ================= */
+  function setTab(name) {
+    state.tab = name;
+    ['jobs', 'boss', 'starforce'].forEach(function (t) {
+      var v = $('view-' + t), b = $('tab-' + t);
+      if (v) v.hidden = (t !== name);
+      if (b) b.setAttribute('aria-selected', String(t === name));
+    });
+    if (history.replaceState) history.replaceState(null, '', '#tab-' + name);
+  }
+  function toggleTheme() {
+    var html = document.documentElement;
+    var next = html.dataset.theme === 'light' ? 'dark' : 'light';
+    html.dataset.theme = next;
+    try { localStorage.setItem('nexa:maple:theme', next); } catch (e) {}
+    var b = $('theme-btn');
+    if (b) b.setAttribute('aria-label', next === 'light' ? '어두운 테마로 전환' : '밝은 테마로 전환');
+  }
+  window.toggleTheme = toggleTheme;
+  window.setTab = setTab;
+  window.closeModal = closeModal;
+  window.openJob = openJob;
+  window.resetBoss = resetBoss;
+  window.resetSF = resetSF;
+  window.calcSF = calcSF;
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && state.modal) closeModal();
+  });
+
+  /* ================= 시작 ================= */
+  try {
+    var saved = localStorage.getItem('nexa:maple:theme');
+    if (saved) document.documentElement.dataset.theme = saved;
+  } catch (e) {}
+
+  loadBoss();
+  renderJobFilters();
+  renderJobs();
+  renderParty();
+  renderBossFilters();
+  renderBossRows();
+  computeBoss();
+  renderRailBosses();
+  sfStars();
+  renderSfOpts();
+  calcSF();
+  renderRoutine();
+  renderDday();
+  setInterval(renderDday, 60000);
+
+  var hash = location.hash.replace('#', '');
+  if (hash.indexOf('tab-boss') === 0) setTab('boss');
+  else if (hash.indexOf('tab-starforce') === 0) setTab('starforce');
+  else setTab('jobs');
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  var resetTop = function () { if (location.hash.indexOf('#tab-') === 0) window.scrollTo(0, 0); };
+  resetTop();
+  window.addEventListener('load', function () { setTimeout(resetTop, 0); });
+  window.addEventListener('hashchange', function () {
+    var h = location.hash.replace('#', '');
+    if (h.indexOf('tab-boss') === 0) setTab('boss');
+    else if (h.indexOf('tab-starforce') === 0) setTab('starforce');
+    else if (h.indexOf('tab-jobs') === 0) setTab('jobs');
+  });
+})();
+</script>
+<script src="{{BASE}}/assets/js/chrome.js?v={{BUILD_ID}}" defer></script>
+</body>
+</html>

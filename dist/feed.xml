@@ -46,6 +46,22 @@
       <description>Silver Palace uses a different ceiling on every banner type, and pity only carries inside the same type. Limited characters at 100, limited Motives at 80, standard at 80, beginner at 50, a 0.8 percent 5-star base rate with 0.4 percent for the featured unit, and a rule most players get wrong: losing the 50/50 does not reset your featured counter.</description>
     </item>
     <item>
+      <title>[Guide] Silver Palace gear: Motive, Implements and Epiphany priorities for free and low-spend accounts (1.0)</title>
+      <link>https://goldmir-95.github.io/en/guides/silver-palace-equipment-build-guide/</link>
+      <guid isPermaLink="false">guide-silver-palace-equipment-build-guide</guid>
+      <pubDate>2026-12-15T09:00:00Z</pubDate>
+      <category>Guides</category>
+      <description>Silver Palace gear has no random substat grind. Two copies of an Implement with the same name, rarity and level carry identical stats, so the whole decision is which four-piece set to wear. Progression therefore reads: pick the set, farm it again at the highest Crisis Level you can clear, and put Ounce into improving those four pieces first. Here are the rules for all four layers, Motive, Implements, Epiphany and Catalysts, plus a free-to-play investment order.</description>
+    </item>
+    <item>
+      <title>[Guide] Silver Palace exploration: every Silvernia district, its puzzles and the hidden chests (1.0)</title>
+      <link>https://goldmir-95.github.io/en/guides/silver-palace-district-exploration-guide/</link>
+      <guid isPermaLink="false">guide-silver-palace-district-exploration-guide</guid>
+      <pubDate>2026-12-15T09:00:00Z</pubDate>
+      <category>Guides</category>
+      <description>Silvernia&#x27;s 12 districts and its sewers hold 1,044 points across chests, puzzles, fights, lost packages and collectibles, worth 7,045 Reactor Crystals when cleared. Three habits do most of the work: open travel points on day one, empty districts one at a time starting with the richest, and check above and below eye level for chests. This guide covers all eight puzzle types, what each chest kind looks like, and a 20-minute daily route.</description>
+    </item>
+    <item>
       <title>[Guide] Silver Palace combat: all seven Resonance effects, the stun-to-Execution loop, and free-to-play teams</title>
       <link>https://goldmir-95.github.io/en/guides/silver-palace-combat-reactions-team-guide/</link>
       <guid isPermaLink="false">guide-silver-palace-combat-reactions-team-guide</guid>
@@ -60,6 +76,14 @@
       <pubDate>2026-12-15T09:00:00Z</pubDate>
       <category>Guides</category>
       <description>Every Silver Palace character at 1.0 in one table — rarity, attribute, role and how to get them. Detective, Cynthia II and Cordelia are free; Cinderella stays on a limited banner until 4 January 2027.</description>
+    </item>
+    <item>
+      <title>[Guide] Silver Palace boss guide: per-boss resistance, Tenacity and the stun-to-Execution timing (1.0)</title>
+      <link>https://goldmir-95.github.io/en/guides/silver-palace-boss-combat-guide/</link>
+      <guid isPermaLink="false">guide-silver-palace-boss-combat-guide</guid>
+      <pubDate>2026-12-15T09:00:00Z</pubDate>
+      <category>Guides</category>
+      <description>A 1.0 boss fight is a timing test, not an element puzzle. Parry the yellow flash, dodge the red one, interrupt the blue one, then push Vulnerability to 150% on a stunned boss and land the Execution with your carry. Each boss resists one attribute at 40% and has its own Tenacity, so checking those two lines before you enter settles half the fight. The two weekly Case Review bosses and the Thought Experiment boss rooms are covered too.</description>
     </item>
     <item>
       <title>[Guide] Silver Palace early progression: what to do first and where your 240 Vitality should go</title>
@@ -140,29 +164,5 @@
       <pubDate>2026-11-19T00:00:00Z</pubDate>
       <category>ANANTA</category>
       <description>The Q3 filing restates a multiplatform global launch on January 15, 2027.</description>
-    </item>
-    <item>
-      <title>[ANANTA] Pre-registrations pass 26.45 million</title>
-      <link>https://ananta.evergamer.com/</link>
-      <guid isPermaLink="false">editorial:2026-11-09-prereg</guid>
-      <pubDate>2026-11-09T04:28:00Z</pubDate>
-      <category>ANANTA</category>
-      <description>The official counter read 26,450,491 on 2026-11-09 04:28 UTC, up roughly 9.5 million from 17 million in August.</description>
-    </item>
-    <item>
-      <title>[ANANTA] Launch Date Trailer Repost Giveaway</title>
-      <link>https://www.anantagame.com/news/official/20260915/41397_1313976.html</link>
-      <guid isPermaLink="false">official_site:41397_1313976</guid>
-      <pubDate>2026-09-15T00:00:00Z</pubDate>
-      <category>ANANTA</category>
-      <description></description>
-    </item>
-    <item>
-      <title>[ANANTA] ANANTA Adding DLSS 4.5</title>
-      <link>https://www.anantagame.com/news/official/20260827/41397_1312458.html</link>
-      <guid isPermaLink="false">official_site:41397_1312458</guid>
-      <pubDate>2026-08-27T00:00:00Z</pubDate>
-      <category>ANANTA</category>
-      <description></description>
     </item>
 </channel></rss>

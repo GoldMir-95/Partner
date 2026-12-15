@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko" data-game="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실버 팰리스 보스 공략 — 보스별 내성·테너시티와 스턴·처형 타이밍 (1.0) · NEXA</title>
+<meta name="description" content="1.0 보스전은 속성 상성 싸움이 아니라 타이밍 시험입니다. 노랑은 패링, 빨강은 회피, 파랑은 강공격으로 끊고, 스턴 게이지가 차면 취약 배율을 150%까지 올린 뒤 주력 딜러로 처형을 넣습니다. 보스마다 40% 내성 속성 하나와 테너시티(끈기)가 다르므로, 들어가기 전에 그 두 줄만 확인하면 절반은 끝납니다. 사건 회고 주간 보스 두 개와 사고 실험 보스 구간까지 함께 정리했습니다.">
+<link rel="canonical" href="https://goldmir-95.github.io/ko/guides/silver-palace-boss-combat-guide/">
+<link rel="alternate" hreflang="ko" href="https://goldmir-95.github.io/ko/guides/silver-palace-boss-combat-guide/">
+<link rel="alternate" hreflang="en" href="https://goldmir-95.github.io/en/guides/silver-palace-boss-combat-guide/">
+<link rel="alternate" hreflang="zh-Hant" href="https://goldmir-95.github.io/zh-hant/guides/silver-palace-boss-combat-guide/">
+<link rel="alternate" hreflang="x-default" href="https://goldmir-95.github.io/en/guides/silver-palace-boss-combat-guide/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NEXA">
+<meta property="og:title" content="실버 팰리스 보스 공략 — 보스별 내성·테너시티와 스턴·처형 타이밍 (1.0) · NEXA">
+<meta property="og:description" content="1.0 보스전은 속성 상성 싸움이 아니라 타이밍 시험입니다. 노랑은 패링, 빨강은 회피, 파랑은 강공격으로 끊고, 스턴 게이지가 차면 취약 배율을 150%까지 올린 뒤 주력 딜러로 처형을 넣습니다. 보스마다 40% 내성 속성 하나와 테너시티(끈기)가 다르므로, 들어가기 전에 그 두 줄만 확인하면 절반은 끝납니다. 사건 회고 주간 보스 두 개와 사고 실험 보스 구간까지 함께 정리했습니다.">
+<meta property="og:url" content="https://goldmir-95.github.io/ko/guides/silver-palace-boss-combat-guide/">
+<meta property="og:image" content="https://goldmir-95.github.io/assets/img/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="실버 팰리스 보스 공략 — 보스별 내성·테너시티와 스턴·처형 타이밍 (1.0) · NEXA">
+<meta name="twitter:description" content="1.0 보스전은 속성 상성 싸움이 아니라 타이밍 시험입니다. 노랑은 패링, 빨강은 회피, 파랑은 강공격으로 끊고, 스턴 게이지가 차면 취약 배율을 150%까지 올린 뒤 주력 딜러로 처형을 넣습니다. 보스마다 40% 내성 속성 하나와 테너시티(끈기)가 다르므로, 들어가기 전에 그 두 줄만 확인하면 절반은 끝납니다. 사건 회고 주간 보스 두 개와 사고 실험 보스 구간까지 함께 정리했습니다.">
+<meta name="theme-color" content="#08090f">
+
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=e51500527e">
+<link rel="stylesheet" href="/assets/css/nexa-chrome.css?v=e51500527e">
+<link rel="alternate" type="application/rss+xml" title="NEXA" href="/feed.xml">
+<meta name="search-index" content="/assets/data/search-e51500527e.json">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"실버 팰리스 보스 공략 — 보스별 내성·테너시티와 스턴·처형 타이밍 (1.0)","description":"1.0 보스전은 속성 상성 싸움이 아니라 타이밍 시험입니다. 노랑은 패링, 빨강은 회피, 파랑은 강공격으로 끊고, 스턴 게이지가 차면 취약 배율을 150%까지 올린 뒤 주력 딜러로 처형을 넣습니다. 보스마다 40% 내성 속성 하나와 테너시티(끈기)가 다르므로, 들어가기 전에 그 두 줄만 확인하면 절반은 끝납니다. 사건 회고 주간 보스 두 개와 사고 실험 보스 구간까지 함께 정리했습니다.","url":"https://goldmir-95.github.io/ko/guides/silver-palace-boss-combat-guide/","mainEntityOfPage":{"@type":"WebPage","@id":"https://goldmir-95.github.io/ko/guides/silver-palace-boss-combat-guide/"},"inLanguage":"ko","datePublished":"2026-12-15","dateModified":"2026-12-15","author":{"@type":"Organization","name":"NEXA","url":"https://goldmir-95.github.io/ko/"},"publisher":{"@type":"Organization","name":"NEXA"},"isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"게임 목록","item":"https://goldmir-95.github.io/ko/"},{"@type":"ListItem","position":2,"name":"가이드","item":"https://goldmir-95.github.io/ko/guides/"},{"@type":"ListItem","position":3,"name":"실버 팰리스 보스 공략 — 보스별 내성·테너시티와 스턴·처형 타이밍 (1.0)","item":"https://goldmir-95.github.io/ko/guides/silver-palace-boss-combat-guide/"}]}]}</script>
+
+</head>
+<body data-lang="ko" data-page="guide" data-game="">
+<a class="nx-skip" href="#main">본문으로 건너뛰기</a>
+<header class="nx-top">
+  <div class="nx-shell nx-top-inner">
+    <a class="nx-brand" href="/ko/">
+      <span class="nx-brand-mark" aria-hidden="true">N</span>
+      <span class="nx-brand-site">NEXA</span>
+      <span class="nx-brand-sep" aria-hidden="true">/</span>
+      <span class="nx-brand-title">가이드</span>
+    </a>
+    <nav class="nx-games" id="nx-games" aria-label="주 메뉴"><a class="nx-games-home" href="/ko/">게임 목록</a><div class="nx-mega" data-nx-mega><button class="nx-mega-btn" type="button" data-nx-mega-btn aria-expanded="false" aria-controls="nx-mega-panel"><span>전체 게임</span><span class="nx-mega-count" aria-hidden="true">14</span><span class="nx-mega-caret" aria-hidden="true">▾</span></button><div class="nx-mega-panel" id="nx-mega-panel" data-nx-mega-panel hidden><div class="nx-mega-grid"><details class="nx-mega-col" open><summary class="nx-mega-head"><span>전략 · 배틀</span><small>MOBA · 오토배틀러 · 대전</small></summary><ul class="nx-mega-list"><li><a href="/lol/">LoL · 증바람</a></li><li><a href="/pokemon/">포켓몬 챔피언스</a></li><li><a href="/tft/">롤토체스</a></li><li><a class="nx-mega-all" href="/ko/?genre=battle#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>오픈월드 · RPG</span><small>서브컬처 · 오픈월드 액션 RPG</small></summary><ul class="nx-mega-list"><li><a href="/silver-palace/">실버 팰리스</a></li><li><a href="/ko/ananta/">아난타</a></li><li><a href="/ko/palworld-mobile/">팰월드 모바일</a></li><li><a href="/wuwa/">명조</a></li><li><a href="/genshin/">원신</a></li><li><a href="/starrail/">붕괴: 스타레일</a></li><li><a class="nx-mega-all" href="/ko/?genre=rpg#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>슈터 · 액션</span><small>오픈월드 슈터 · 추출 슈터</small></summary><ul class="nx-mega-list"><li><a href="/ko/gta-6/">GTA 6</a></li><li><a href="/arc-raiders/">아크 레이더스</a></li><li><a class="nx-mega-all" href="/ko/?genre=shooter#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>MMORPG · 로그라이크</span><small>MMORPG · 로그라이크 덱빌딩</small></summary><ul class="nx-mega-list"><li><a href="/ko/dednet/">PUBG: DED.NET</a></li><li><a href="/maplestory/">메이플스토리</a></li><li><a href="/sts2/">슬레이 더 스파이어 2</a></li><li><a class="nx-mega-all" href="/ko/?genre=roguelike#games">전체 보기 →</a></li></ul></details></div><p class="nx-mega-foot"><a href="/ko/#games">장르별 전체 목록 →</a></p></div></div><a class="nx-quick" href="/silver-palace/">실버 팰리스</a><a class="nx-quick" href="/lol/">LoL</a><a class="nx-quick" href="/ko/ananta/">아난타</a><span class="nx-games-sep" aria-hidden="true"></span><a href="/ko/guides/" aria-current="page">가이드</a><a href="/ko/about/">소개</a></nav>
+    <div class="nx-utils">
+      <button class="nx-chip" type="button" data-search-open aria-label="검색">
+        <span aria-hidden="true">⌕</span>검색
+      </button>
+      <button class="nx-icon-btn nx-nav-toggle" type="button" data-nx-nav-toggle
+              aria-expanded="false" aria-controls="nx-games" aria-label="메뉴">
+        <span aria-hidden="true"></span>
+      </button>
+      <div class="nx-lang" role="group" aria-label="언어">
+        <a href="/ko/guides/silver-palace-boss-combat-guide/" hreflang="ko" aria-current="true">한국어</a><a href="/en/guides/silver-palace-boss-combat-guide/" hreflang="en">English</a><a href="/zh-hant/guides/silver-palace-boss-combat-guide/" hreflang="zh-Hant">繁體中文</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="section guide-page">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/ko/">게임 목록</a><span>/</span><a href="/ko/guides/">가이드</a><span>/</span><span aria-current="page">실버 팰리스 보스 공략 — 보스별 내성·테너시티와 스턴·처형 타이밍 (1.0)</span></nav>
+    <article class="guide">
+      <header class="guide-head">
+        <p class="eyebrow">가이드</p>
+        <h1>실버 팰리스 보스 공략 — 보스별 내성·테너시티와 스턴·처형 타이밍 (1.0)</h1>
+        <p class="hero-sub">1.0 보스전은 속성 상성 싸움이 아니라 타이밍 시험입니다. 노랑은 패링, 빨강은 회피, 파랑은 강공격으로 끊고, 스턴 게이지가 차면 취약 배율을 150%까지 올린 뒤 주력 딜러로 처형을 넣습니다. 보스마다 40% 내성 속성 하나와 테너시티(끈기)가 다르므로, 들어가기 전에 그 두 줄만 확인하면 절반은 끝납니다. 사건 회고 주간 보스 두 개와 사고 실험 보스 구간까지 함께 정리했습니다.</p>
+        <div class="guide-meta"><span>발행 <span class="mono">2026-12-15</span></span><span>수정 <span class="mono">2026-12-15</span></span><span>약 20분 분량</span></div>
+        <div class="meta-row" style="margin-top:.6rem"><span class="badge guide-tag">boss</span><span class="badge guide-tag">전투</span><span class="badge guide-tag">stun</span><span class="badge guide-tag">execution</span></div>
+      </header>
+      <div class="guide-layout">
+        <aside class="card card-pad guide-toc">
+          <p class="guide-toc-title">이 글의 목차</p>
+          <ol><li><a href="#boss-rules">보스전의 공통 규칙 네 가지</a></li><li><a href="#stun-budget">스턴 게이지 예산 — 처형까지 몇 대인가</a></li><li><a href="#boss-list">보스별 40% 내성과 테너시티 한눈에</a></li><li><a href="#boss-tactics">보스별 실제 파훼법 — 페이즈와 대응</a></li><li><a href="#weekly-case-review">사건 회고 주간 보스 — 주 3회, 60 활력</a></li><li><a href="#endgame-bosses">사고 실험 — 보스가 두 팀을 요구하는 구간</a></li><li><a href="#team-prep">보스용 팀 준비와 흔한 실수</a></li><li><a href="#open-questions">확인하지 못한 것</a></li></ol>
+          <p class="small muted" style="margin:.9rem 0 0">모든 수치에는 출처와 확인일을 붙입니다. 확인되지 않은 값은 비워 두고, 샘플은 샘플이라고 표시합니다.</p>
+        </aside>
+        <div class="guide-body prose">
+          <section class="guide-section" id="boss-rules">
+  <h2>보스전의 공통 규칙 네 가지</h2>
+  <p>실버 팰리스에는 물&gt;불&gt;풀 같은 속성 상성표가 없습니다. 보스에게는 약점 속성도 없고, 모든 속성에 기본 10% 내성이 깔려 있습니다. 그래서 보스전에서 이기는 방법은 속성을 맞추는 것이 아니라, 공격 신호를 읽고 스턴 게이지를 채워 처형 구간을 여는 것입니다. 이 글은 그중에서도 보스별로 달라지는 부분, 즉 내성 속성과 테너시티, 그리고 처형을 언제 넣느냐를 다룹니다.</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>공격 신호</th><th>대응</th><th>결과와 후속</th></tr></thead><tbody><tr><td>노랑</td><td>패링 (스태미나 소모, 누르고 있기 아님)</td><td>피해를 막고 스턴 게이지를 채웁니다. 성공하면 패링 카운터로 이어집니다.</td></tr><tr><td>빨강</td><td>회피</td><td>패링이 불가능한 공격입니다. 회피에 성공하면 회피 카운터가 열립니다.</td></tr><tr><td>파랑</td><td>더 강한 공격으로 끊기</td><td>차지 공격이나 강화 공격을 준비 동작에 맞히면 보스의 기술이 취소됩니다. 패링·회피로는 안 됩니다.</td></tr></tbody></table></div>
+<p>스턴 게이지는 적 HP 바 아래에 있고, 가득 차면 빨갛게 변하면서 적이 스턴 상태가 됩니다. 이때 적은 행동하지 못하고, 공격을 계속 넣으면 스턴 지속시간이 늘어납니다. HP 바 오른쪽의 취약 배율은 처형 피해를 올려 주며 최대 150%까지 오릅니다. 처형은 파티 전체 피해 증가 버프와 실버드립을 주고, 적을 잠깐 약화 상태로 만듭니다. 약화 상태에서는 방어력이 낮아지고 공명 게이지가 빨리 차므로, 교대 기습기를 몰아넣는 구간입니다.</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>테너시티</th><th>어떤 보스</th><th>이렇게 싸우세요</th></tr></thead><tbody><tr><td>낮음</td><td>불량아 3인방, 보안부 대장 붉은 거미, 야성의 집행자</td><td>브레이커를 데려가면 거의 계속 스턴에 묶어 둘 수 있습니다. 패링만으로도 게이지가 빨리 찹니다.</td></tr><tr><td>높음</td><td>피맺힌 콘도르, 삶과 죽음(끊기 불가)</td><td>패링을 잘해도 게이지가 천천히 찹니다. 스턴을 억지로 노리지 말고 버프와 순수 피해로 밀어붙이세요.</td></tr></tbody></table></div>
+<div class="note-block">노랑·빨강·파랑 신호와 스턴·취약·처형의 정의는 엘리멘타가 2026-12-11과 12-12에 올린 「탐정 실전 매뉴얼 I·II」의 내용입니다. 테너시티 등급과 보스별 수치는 2차 비공개 테스트(CBT2) 관측값이라 1.0에서 달라졌을 수 있습니다.</div>
+</section><section class="guide-section" id="stun-budget">
+  <h2>스턴 게이지 예산 — 처형까지 몇 대인가</h2>
+  <p>CBT2 클라이언트의 적 데이터베이스(44종)를 정리한 값에 따르면, 보스급은 최대 스턴 8,000에 1회 타격당 600이 빠져 14번에 한 번 깨집니다. 서막 보스 삶과 죽음만 4,000이라 7번입니다. 정예는 3,400에 320씩이라 11번, 잡몹은 600~1,200에 120씩이라 5~10번입니다. 이 숫자가 중요한 이유는 처형이 보스전에서 한 번뿐인 연출이 아니라, 긴 전투에서 두세 번 돌아오는 로테이션이라는 점을 보여 주기 때문입니다.</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>구분</th><th>최대 스턴</th><th>1회당</th><th>깨지는 횟수</th></tr></thead><tbody><tr><td>보스급</td><td>8,000</td><td>600</td><td>14</td></tr><tr><td>삶과 죽음</td><td>4,000</td><td>600</td><td>7</td></tr><tr><td>정예급</td><td>3,400</td><td>320</td><td>11</td></tr><tr><td>일반</td><td>600~1,200</td><td>120</td><td>5~10</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="data"><thead><tr><th>단계</th><th>할 일</th><th>흔한 실수</th></tr></thead><tbody><tr><td>쌓기</td><td>패링을 기본으로 삼고, 브레이커의 끊기 공격을 섞습니다. 리액터 에너지는 3칸까지 쌓아 두고 쓰지 않습니다.</td><td>게이지가 반도 안 찼는데 교대 기습기를 낭비합니다.</td></tr><tr><td>깨기 직전</td><td>주력 딜러로 미리 교대해 둡니다. 처형 피해는 때리는 캐릭터의 공격력·치명타를 따르고, 파티 버프는 누가 넣든 똑같이 붙습니다.</td><td>서포터가 필드에 있을 때 처형이 떠서 그대로 눌러 버립니다.</td></tr><tr><td>처형</td><td>스턴 중 몇 대 더 때려 취약 배율을 올린 뒤, 숫자가 더 안 오를 때 누릅니다. 최대 150%입니다.</td><td>101%에서 바로 처형해 최대 피해의 3분의 2를 버립니다.</td></tr><tr><td>약화</td><td>방어력이 낮고 공명이 빨리 차는 구간입니다. 쌓아 둔 리액터 에너지로 네 명을 순서대로 교대해 기습기와 촉매를 터뜨립니다.</td><td>교대를 아껴서 약화가 끝난 뒤에 씁니다.</td></tr></tbody></table></div>
+<ul><li>보스가 끊기 저항 페이즈에 들어가면 게이지가 거의 차지 않습니다. 이때는 스턴을 포기하고 안전한 딜과 버프 유지로 버티세요. 억지로 브레이커 스킬을 돌리는 것은 자원 낭비입니다.</li><li>패링과 회피는 같은 스태미나를 씁니다. 회피를 연속으로 굴리면 정작 노랑 신호에서 패링할 스태미나가 남지 않습니다.</li><li>파랑 신호는 패링·회피가 아니라 더 강한 공격으로 끊는 것입니다. 캐릭터별로 어떤 기술이 끊기 판정인지가 스킬 설명에 적혀 있으니, 차지 공격이나 퍼펙트 회피 후속기를 기억해 두세요.</li><li>보스가 곧 죽을 체력이면 취약을 더 올리지 말고 바로 처형하세요. 남은 체력보다 쌓는 시간이 더 비쌉니다.</li></ul>
+<div class="note-block">게이지 수치는 CBT2 데이터마인 정리이고, 1.0 인게임 화면에 절대값이 표시되지는 않습니다. 실제로는 패링 성공률과 브레이커의 스턴 축적 보너스(Stun Buildup Bonus)에 따라 체감 속도가 크게 달라집니다.</div>
+</section><section class="guide-section" id="boss-list">
+  <h2>보스별 40% 내성과 테너시티 한눈에</h2>
+  <p>아래 표의 내성은 CBT2 적 데이터베이스 관측값입니다. 40% 내성 속성은 원시 피해의 60%만 들어가고, 기본 10%만 있는 속성은 90%가 들어갑니다. 즉 주력 딜러의 속성 하나만 피하면 딜이 1.5배 차이 납니다. 보스전에 들어가기 전에 이 표에서 내 주력의 속성 줄을 확인하는 습관이 가장 값싼 준비입니다.</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>보스</th><th>40% 내성</th><th>테너시티</th><th>만나는 곳</th><th>한 줄 요령</th></tr></thead><tbody><tr><td>삶과 죽음 (Vita et Mors)</td><td>정화 (Alba)</td><td>높음·끊기 불가</td><td>스토리 서막, 사건 회고 「영원과 찰나」</td><td>두 형체가 HP 바 하나를 공유합니다. 근접과 원거리 공격이 겹치므로 패링·회피만 깔끔하게.</td></tr><tr><td>「신데렐라」 (애슐리)</td><td>연소 (Ignis)</td><td>보통</td><td>스토리, 사건 회고 「이별과 재」</td><td>1페이즈 마차는 옆으로 피하고 회전 감속 때 때립니다. 2페이즈 검 구간에서 붙어 패링.</td></tr><tr><td>렉스·감독관</td><td>전격 (Fulmen)</td><td>보통</td><td>스토리 결투, 게이트 「감독」</td><td>곤봉 연타가 가장 좋은 패링 먹잇감입니다. 자리를 지키고 연타를 끝까지 받아 치세요.</td></tr><tr><td>불량아 3인방 (알렉스·보보·카이사르)</td><td>전격 (Fulmen)</td><td>낮음</td><td>스토리, 게이트 「반란」</td><td>각자 HP 바가 따로 있습니다. 신시아 2세 같은 군중 제어로 모은 뒤 범위 끊기로 한꺼번에 스턴.</td></tr><tr><td>「매니저」 &amp; 「감독관」</td><td>전격 + 연소 (둘로 나뉨)</td><td>보통</td><td>스토리 기계실</td><td>무대 가장자리를 돌며 둘 사이에 서지 않습니다. 응결(벤담)이나 중력(탐정)이면 둘 다 피합니다.</td></tr><tr><td>무혼 경 (Soulless Lord)</td><td>정화 (Alba)</td><td>보통</td><td>스토리, 사고 실험 10번 상단</td><td>내려찍기 준비 동작이 길어 일찍 패링하기 쉽습니다. 손이 땅에 닿기 직전 노랑 신호를 보세요.</td></tr><tr><td>훈장 기사 (Medallion Knight)</td><td>정화 (Alba)</td><td>보통</td><td>스토리 광장, 게이트 「기사의 창」</td><td>베타 영상에 1분 30초 제한이 보였습니다. 버스트보다 지속 딜로 밀어붙이는 싸움입니다.</td></tr><tr><td>골목 대장·쿼터백</td><td>연소 (Ignis)</td><td>보통</td><td>스토리 정예</td><td>긴 돌진이 주력입니다. 돌진을 흘리고 후딜레이에 붙어서 때리세요.</td></tr><tr><td>피맺힌 콘도르 (Bloodweeper Vulture)</td><td>응결 (Glacies)</td><td>높음</td><td>스토리 정예</td><td>스턴이 거의 안 차므로 브레이커를 빼고 버프·순수 딜로 갑니다.</td></tr><tr><td>붉은 거미 (Redback Spider)</td><td>방사 (Radiatio)</td><td>낮음</td><td>스토리 정예</td><td>패링과 브레이커로 스턴 고정이 쉽습니다. 브레이커가 값을 하는 상대입니다.</td></tr><tr><td>탐식자 「글러튼」</td><td>전격 (Fulmen)</td><td>정예지만 보스급 게이지</td><td>정신 돌파 I, 게이트 「늑대왕의 사냥」</td><td>임플리먼트를 여는 관문 보스입니다. 게이지가 8,000이라 오래 끌지 말고 브레이커를 붙이세요.</td></tr><tr><td>야성의 집행자 (Savage Enforcer)</td><td>연소 (Ignis) 30%</td><td>아주 낮음 (한 번에 깨짐)</td><td>골목·부둣가, 사고 실험 4번</td><td>칼을 휘두르기 전에 미리 떠서 패링하면 스턴이 한 번에 터집니다.</td></tr></tbody></table></div>
+<div class="note-block">한국어 보스 이름은 클라이언트 표기가 아니라 커뮤니티 번역을 따랐습니다(삶과 죽음, 무혼 경 등). 실제 게임 표기와 다를 수 있으니 영어 이름을 함께 확인하세요. 내성·HP·게이지 수치는 CBT2 관측값이고, 1.0에서 바뀐 값은 인게임 적 정보 화면이 우선입니다.</div>
+</section><section class="guide-section" id="boss-tactics">
+  <h2>보스별 실제 파훼법 — 페이즈와 대응</h2>
+  <ul><li>삶과 죽음 — 에버모어 비행선에서 벌어지는 서막 보스입니다. 두 거대 형체가 HP 바 하나를 공유하고, 한쪽은 근접으로 바닥을 쓸고 다른 쪽은 원거리에서 쏩니다. 둘 다 끊을 수 없고 테너시티도 높아서 브레이커를 데려갈 이유가 없습니다. 패링과 회피를 깔끔하게 굴려 공유 HP를 직접 깎는 싸움이고, 사실상 패링 교습장입니다. 두 공격이 겹치는 타이밍만 조심하세요.</li><li>「신데렐라」 — 1페이즈는 백마 두 마리가 끄는 호박 마차로 전장을 가로지릅니다. 마차 진로에서 옆으로 비키고, 방향을 바꾸느라 속도가 줄 때 붙어서 때리세요. 2페이즈는 마차에서 내려 불붙은 검과 기관총을 번갈아 씁니다. 검 구간에 붙어 다단 패링으로 스턴을 채우고, 총을 들면 옆으로 움직여 사선을 피합니다. 연소 40% 내성이라 애슐리·붉은 장미를 주력으로 데려가면 손해입니다.</li><li>렉스·감독관 — 곤봉과 경찰견 두 마리를 데리고 나오는 공격적인 근접 보스입니다. 곤봉 연타가 빠르게 이어지는데, 이게 오히려 이 게임에서 가장 효율 좋은 스턴 공급원입니다. 뒤로 물러나며 피하지 말고 자리를 지키고 연타 전체를 패링하세요. 패링 카운터까지 넣으면 게이지가 눈에 띄게 빨리 찹니다. 전격 40% 내성이라 렉스 본인을 딜러로 쓰는 팀은 다른 캐리를 세워야 합니다.</li><li>불량아 3인방 — 알렉스·보보·카이사르 세 명과 싸웁니다. 공유 보스 바 아래에 각자 HP 바가 따로 있어서 &#x27;한 명을 먼저 지운다&#x27;가 통합니다. 테너시티가 낮아 범위 끊기 공격이 세 명에게 동시에 들어가고, 신시아 2세 같은 군중 제어로 셋을 한 점에 모으면 스턴이 한꺼번에 옵니다. 뒤에서 맞지 않도록 셋을 화면 안에 두는 것이 유일한 생존 규칙입니다.</li><li>「매니저」 &amp; 「감독관」 — 기계가 늘어선 공업 홀의 2인 보스입니다. 내성이 전격과 연소로 나뉘어 있어서 어느 한쪽 주력만으로는 한 명에게 손해를 봅니다. 응결(벤담·그라티아)이나 중력(탐정)이면 둘 다 피할 수 있습니다. 무대 가장자리를 돌면서 둘 사이에 서지 말고, 한 명이 무거운 기술을 준비할 때 다른 한 명을 때리는 식으로 리듬을 만드세요.</li><li>무혼 경 — 속이 빈 거대 석상이고 2페이즈에서 빙의된 형태로 바뀝니다. 내려찍기의 준비 동작이 길게 늘어져 있어서 미리 패링하면 그대로 맞습니다. 손이 땅에 닿기 직전에 뜨는 노랑 신호를 보고 눌러야 합니다. 정화 40% 내성이라 전격이나 연소 딜러가 답입니다.</li><li>훈장 기사 — 광장에서 만나는 기마 보스입니다. 베타 영상에 1분 30초 제한이 찍혀 있었고, 체력도 두꺼워서 한 방 버스트로 끝나는 상대가 아닙니다. 돌진을 흘리고 후딜레이에 꾸준히 때리는 운영이 답이고, 스턴-처형 사이클을 끊지 않는 것이 가장 중요합니다. 게이트 「기사의 창」에서도 같은 보스가 임플리먼트와 함께 나옵니다.</li><li>붉은 거미와 피맺힌 콘도르 — 둘 다 스토리 정예인데 정반대입니다. 붉은 거미는 테너시티가 낮아 패링과 브레이커로 거의 계속 묶어 둘 수 있고, 피맺힌 콘도르는 테너시티가 높아 스턴이 거의 차지 않습니다. 전자는 브레이커를 넣고 후자는 빼는 것이 정답이라, 같은 팀으로 둘을 연달아 상대하면 한쪽에서 반드시 답답해집니다.</li></ul>
+</section><section class="guide-section" id="weekly-case-review">
+  <h2>사건 회고 주간 보스 — 주 3회, 60 활력</h2>
+  <p>사건 회고는 스토리 보스를 다시 상대하는 주간 콘텐츠입니다. 위기 등급 2에서 열리고, 한 판에 활력 60을 쓰며, 보상은 주 3회까지 받습니다. 두 보스 중 원하는 쪽을 골라 돌 수 있고, 난이도 I~VI의 적 레벨은 32에서 80까지 올라갑니다. 보상은 판당 오운스 8,750(최고 난이도 20,000)과 명성 300, 그리고 그 보스만 주는 메서드 재료입니다.</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>사건 회고</th><th>보스 / 40% 내성</th><th>드롭 재료</th><th>이 재료를 쓰는 캐릭터</th></tr></thead><tbody><tr><td>영원과 찰나</td><td>삶과 죽음 / 정화</td><td>병 속의 배아 (Embryo in a Bottle)</td><td>아르고스, 신시아 2세, 붉은 장미, 구시아, 덜커덩 팀장, 그림, 모르가네, 코델리아</td></tr><tr><td>이별과 재</td><td>「신데렐라」 / 연소</td><td>영원히 타오르는 체인소드 (Everburning Chainsword)</td><td>휴긴, 신데렐라, 알프, 로른, 퍼소, 렉스, 벤담, 그라티아, 무닌, 틴즐리, 수잔, 페이스, 스킹크</td></tr></tbody></table></div>
+<p>이 표가 실전에서 중요한 이유는 메서드 9→10레벨에 트윈 아젠트 샌즈와 함께 보스 재료가 들어가기 때문입니다. 주 3회라는 제한이 있어서 두 보스를 다 돌면 그 주 재료가 한쪽으로 쏠립니다. 그래서 주력 4인의 재료 소비처를 먼저 확인하고, 그 캐릭터가 속한 사건 회고에 3회를 몰아주는 편이 효율적입니다.</p>
+<div class="note-block">활력 60·주 3회·위기 등급 2 해금은 1.0 인게임 표기를 정리한 자료(2026-12-14 확인)를 따랐습니다. 난이도별 보상 수치는 게임 내 보상 표기 기준입니다.</div>
+</section><section class="guide-section" id="endgame-bosses">
+  <h2>사고 실험 — 보스가 두 팀을 요구하는 구간</h2>
+  <p>사고 실험은 스토리 2막 2장 「치안대」를 끝내면 열리는 고난도 콘텐츠입니다. 상시 구간은 10개 방이고 적 레벨이 25에서 80까지 올라갑니다. 1~4번 방은 한 팀에 240초, 5번 방부터는 상단·하단으로 갈라져 두 팀에 480초가 주어집니다. 별은 남은 시간으로 매겨져 30개가 최대이고, 별 보상은 리액터 결정 1,600개를 한 번에 줍니다. 여기에 7개 방짜리 브레인스톰이 따로 돌아가며, 적 레벨 75~110에 페이즈마다 결정 700개를 줍니다.</p>
+<ul><li>5번 방이 첫 번째 벽입니다. 시계가 두 배가 되지만 일도 두 배가 되고, 두 번째 팀이 절반을 혼자 책임져야 합니다. 한 명만 키운 계정은 1~4번 방까지는 통과하고 여기서 멈춥니다.</li><li>8번 방부터는 상단·하단이 각각 보스전입니다. 10번 방은 상단이 무혼 경, 하단이 「리드」 &amp; 「치프」입니다. 즉 마지막 방은 두 팀 모두 보스를 상대할 수 있어야 합니다.</li><li>사고 실험의 적은 모든 속성에 10%만 내성을 갖습니다. 즉 여기서는 40% 내성 속성을 피하는 게임이 사라지고, 순수하게 클리어 속도와 팀 완성도 싸움이 됩니다.</li><li>브레인스톰은 페이즈마다 적 구성이 바뀝니다. 스토리에서 익힌 패링 타이밍이 그대로 통하지 않을 수 있으니, 새 페이즈는 새 보스처럼 다시 읽으세요.</li></ul>
+</section><section class="guide-section" id="team-prep">
+  <h2>보스용 팀 준비와 흔한 실수</h2>
+  <ul><li>생존 역할을 한 명 넣으세요. 회복·보호막 계열은 퍼소와 그라티아가 사실상 전부라, 없는 팀은 긴 페이즈에서 반드시 무너집니다.</li><li>브레이커 한 명이 캐리 두 명보다 빠를 때가 많습니다. 처형 구간을 여는 속도가 총딜보다 중요하기 때문입니다. 단 테너시티가 높은 보스에서는 브레이커를 빼고 버프와 딜로 갑니다.</li><li>필드에 안 나오는 캐릭터의 촉매도 채워 두세요. 교대할 때마다 들어오는 캐릭터의 촉매가 터지므로, 빈 리액터는 약화 구간의 버스트 기회를 그대로 버리는 것입니다.</li></ul>
+<div class="table-wrap"><table class="data"><thead><tr><th>실수</th><th>결과</th><th>이렇게 하세요</th></tr></thead><tbody><tr><td>교대 기습기를 게이지가 차기 전에 쓰기</td><td>가장 큰 피해 배율인 약화 구간에 쓸 카드가 없습니다</td><td>리액터 에너지는 3칸까지 쌓아 두고 깨진 직후에 몰아 씁니다</td></tr><tr><td>40% 내성 속성을 주력으로 데려가기</td><td>같은 딜이 90% 대신 60%만 들어갑니다</td><td>들어가기 전에 보스 정보 화면에서 내성 한 줄을 확인합니다</td></tr><tr><td>테너시티 높은 보스에 브레이커 고집</td><td>슬롯 하나를 거의 쓰지 못합니다</td><td>버프·서포트로 바꾸고 순수 딜로 밀어붙입니다</td></tr><tr><td>스턴 취약 101%에서 바로 처형</td><td>최대 150%까지 올릴 수 있는 피해를 버립니다</td><td>몇 대 더 때려 숫자가 멈출 때 누릅니다</td></tr><tr><td>보스전에서 회피만 연속으로 쓰기</td><td>스태미나가 비어 노랑 신호를 패링하지 못합니다</td><td>노랑은 패링, 빨강만 회피로 나눕니다</td></tr></tbody></table></div>
+</section><section class="guide-section" id="open-questions">
+  <h2>확인하지 못한 것</h2>
+  <ul><li>스턴 게이지 8,000·600과 내성 10%/40%는 2차 비공개 테스트 클라이언트 데이터입니다. 1.0 정식 서버에서 같은 값인지 공식적으로 공개된 적이 없습니다.</li><li>테너시티는 등급만 알려져 있고 정확한 수치가 공개되지 않았습니다. 같은 보스라도 난이도에 따라 체감이 다르다는 보고가 있습니다.</li><li>미스 메이드, 「리드」 &amp; 「치프」처럼 이름만 확인된 보스는 패턴이 정리되지 않았습니다. 이 글은 확인된 형태만 적고 추측한 기술은 넣지 않았습니다.</li><li>한국어 보스·난이도 명칭은 커뮤니티 번역이 섞여 있어 클라이언트 표기와 다를 수 있습니다.</li></ul>
+<div class="note-block">이 글은 2026년 12월 15일 확인한 공식 「탐정 실전 매뉴얼 I·II」, 1.0 인게임 표기 정리, 그리고 Prydwen·Game8·커뮤니티 데이터마인 자료를 대조해 썼습니다. 패치가 나오면 수정일과 함께 갱신합니다.</div>
+</section>
+          <section class="guide-section guide-faq" id="faq">
+  <h2>자주 묻는 질문</h2>
+    <div class="faq-item">
+      <h3>보스에게 약점 속성이 있나요?</h3>
+      <p>없습니다. 모든 속성에 기본 10% 내성이 깔려 있고, 보스마다 한 속성만 40%로 강하게 막습니다. 그래서 &#x27;약점을 찌르는&#x27; 대신 &#x27;40% 내성 속성만 피하는&#x27; 방식으로 팀을 짭니다.</p>
+    </div><div class="faq-item">
+      <h3>스턴이 안 차는 보스는 어떻게 하나요?</h3>
+      <p>테너시티가 높은 보스입니다. 브레이커를 빼고 버프와 순수 피해로 바꾸세요. 피맺힌 콘도르와 삶과 죽음이 대표적이고, 특히 삶과 죽음은 끊기 자체가 불가능합니다.</p>
+    </div><div class="faq-item">
+      <h3>처형은 언제 눌러야 하나요?</h3>
+      <p>스턴 중에 몇 대 더 때려 취약 배율이 150%에 가까워지고 숫자가 더 안 오를 때 누르세요. 처형 피해는 그 캐릭터의 공격력·치명타를 따르므로, 게이지가 깨지기 직전에 주력 딜러로 교대해 두는 것이 좋습니다.</p>
+    </div><div class="faq-item">
+      <h3>주간 보스는 몇 번 돌 수 있나요?</h3>
+      <p>사건 회고 보상은 주 3회까지이고 한 판에 활력 60입니다. 두 보스 중 골라 돌 수 있으니, 주력 캐릭터의 메서드 재료가 어느 쪽인지 확인하고 3회를 몰아주세요.</p>
+    </div><div class="faq-item">
+      <h3>패링이 계속 늦거나 빨라요.</h3>
+      <p>패링은 누르고 있는 것이 아니라 짧게 누르는 판정입니다. 보스마다 준비 동작 길이가 달라서, 무혼 경처럼 일부러 늦게 떨어지는 기술은 손이 닿기 직전 신호를 보고 눌러야 합니다. 타이밍이 계속 안 맞으면 간편 모드의 시간 감속을 쓰는 것도 방법입니다.</p>
+    </div><div class="faq-item">
+      <h3>보스전에서 팀은 어떻게 짜나요?</h3>
+      <p>캐리·브레이커·서포트·생존 네 역할을 기본으로 하고, 테너시티가 높으면 브레이커를 서포트로 바꿉니다. 주력 속성은 보스의 40% 내성을 피하고, 교대하는 네 명 모두 촉매를 채워 두세요.</p>
+    </div>
+</section>
+        </div>
+      </div>
+      <section class="card card-pad guide-sources">
+  <h2>출처와 확인일</h2>
+  <ul class="source-list"><li><a class="src-link" href="https://silverpalace.elementagames.com/ko-kr/newsDetail?id=220" rel="noopener nofollow" target="_blank">엘리멘타 「탐정 실전 매뉴얼 I」 (2026-12-11) — 스턴·취약·처형 공식 정의</a><span class="small muted mono">2026-12-15</span></li><li><a class="src-link" href="https://silverpalace.elementagames.com/ko-kr/newsDetail?id=236" rel="noopener nofollow" target="_blank">엘리멘타 「탐정 실전 매뉴얼 II」 (2026-12-12) — 노랑·빨강·파랑 신호</a><span class="small muted mono">2026-12-15</span></li><li><a class="src-link" href="https://silverpalace.elementagames.com/ko-kr/" rel="noopener nofollow" target="_blank">실버 팰리스 공식 사이트 (한국어)</a><span class="small muted mono">2026-12-15</span></li><li><a class="src-link" href="https://www.prydwen.gg/silver-palace/guides/game-modes-guide" rel="noopener nofollow" target="_blank">Prydwen.gg 게임 모드 가이드 — 사건 회고 구조</a><span class="small muted mono">2026-12-15</span></li><li><a class="src-link" href="https://game8.co/games/Silver-Palace/archives/649906" rel="noopener nofollow" target="_blank">Game8 일일·주간 과제 가이드 — 사건 회고 주 3회·활력 60</a><span class="small muted mono">2026-12-15</span></li><li><a class="src-link" href="https://tooltip.gg/silver-palace/gauntlets/" rel="noopener nofollow" target="_blank">Tooltip.gg 게이트·보상 정리 — 사건 회고 두 보스와 재료</a><span class="small muted mono">2026-12-15</span></li><li><a class="src-link" href="https://silverpalacegame.wiki/guides/boss-guide-silver-palace/" rel="noopener nofollow" target="_blank">Silver Palace Wiki 보스 가이드 — 게이지·내성 데이터마인</a><span class="small muted mono">2026-12-15</span></li><li><a class="src-link" href="https://silverpalaces.wiki/guides/silver-palace-bosses" rel="noopener nofollow" target="_blank">Silver Palace Codex 보스 가이드 — 텔레그래프와 전투 형태</a><span class="small muted mono">2026-12-15</span></li><li><a class="src-link" href="https://silverpalaces.wiki/guides/silver-palace-stun-execution-guide" rel="noopener nofollow" target="_blank">Silver Palace Codex 스턴·처형 가이드</a><span class="small muted mono">2026-12-15</span></li><li><a class="src-link" href="https://www.gachadex.gg/silver-palace/guides/boss-guide/" rel="noopener nofollow" target="_blank">GachaDex 보스 가이드 — 보스별 페이즈·내성 대응표</a><span class="small muted mono">2026-12-15</span></li><li><a class="src-link" href="https://silverpalacetools.com/boss-guide" rel="noopener nofollow" target="_blank">SilverPalaceTools 보스 가이드 (2026-12-12)</a><span class="small muted mono">2026-12-15</span></li><li><a class="src-link" href="https://www.silverpalacemeta.com/guides/thought-experiment" rel="noopener nofollow" target="_blank">Silver Palace Meta 사고 실험 가이드 — 방·별·브레인스톰</a><span class="small muted mono">2026-12-15</span></li></ul>
+</section>
+    </article>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>이어 읽을 가이드</h2></div>
+    <div class="guide-grid">
+      <a class="card guide-card" href="/ko/guides/silver-palace-world-detective-combat/">
+        <div class="guide-card-top">
+          <span class="guide-game">실버 팰리스</span>
+          <span class="guide-min">약 7분 분량</span>
+        </div>
+        <h3 class="guide-card-title">실버 팰리스 세계관·탐정 추리·전투 시스템 총정리 (1.0 기준)</h3>
+        <p class="guide-card-summary">빅토리아풍 도시 실버니아와 LS(리퀴드 실버), 사건 파일로 단서를 맞추는 추리, 4인 교대와 공명·처형으로 돌아가는 전투까지. 2026년 12월 14일 출시된 1.0 「잿더미 신데렐라」의 공식 자료와 출시 FAQ로 확인한 범위만 정리했습니다.</p>
+        <div class="guide-card-foot">
+          <span class="mono">2026-12-15</span>
+          <span class="go">읽기 →</span>
+        </div>
+      </a>
+      <a class="card guide-card" href="/ko/guides/silver-palace-team-attributes-stamina/">
+        <div class="guide-card-top">
+          <span class="guide-game">실버 팰리스</span>
+          <span class="guide-min">약 6분 분량</span>
+        </div>
+        <h3 class="guide-card-title">실버 팰리스 속성·파티 편성·활력(스태미나)·천장 기초 가이드</h3>
+        <p class="guide-card-summary">7속성과 4역할, 4인 교대 파티의 기본 틀, 활력 240과 자유 시간 300, 뽑기 160 결정과 공연별 천장까지. 1.0에서 확인된 숫자만 모아 정리했습니다.</p>
+        <div class="guide-card-foot">
+          <span class="mono">2026-12-15</span>
+          <span class="go">읽기 →</span>
+        </div>
+      </a>
+      <a class="card guide-card" href="/ko/guides/silver-palace-reroll-banner-guide/">
+        <div class="guide-card-top">
+          <span class="guide-game">실버 팰리스</span>
+          <span class="guide-min">약 10분 분량</span>
+        </div>
+        <h3 class="guide-card-title">실버 팰리스 리세마라 방법과 뽑기 우선순위 총정리 (1.0 기준)</h3>
+        <p class="guide-card-summary">실버 팰리스 리세마라는 필수가 아닙니다. 초보자 공연 50회 안에 5성이 확정되고, 14일 접속만 해도 5성 신시아 2세와 전용 모티브가 무료로 들어옵니다. 그래도 처음부터 좋은 계정으로 시작하고 싶을 때를 위해 방법과 소요 시간, 공연별 천장, 누구를 노리고 언제 멈춰야 하는지를 출시 방송과 커뮤니티 자료로 확인한 범위에서 정리했습니다.</p>
+        <div class="guide-card-foot">
+          <span class="mono">2026-12-15</span>
+          <span class="go">읽기 →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<section class="nx-comments" aria-labelledby="nx-comments-title">
+  <div class="nx-comments-inner">
+    <div class="nx-comments-head">
+      <h2 class="nx-comments-title" id="nx-comments-title"><span class="nx-comments-dot" aria-hidden="true"></span>커뮤니티 · 공략 제보 &amp; 팁 공유</h2>
+      <p class="nx-comments-desc">빌드·각성·파밍 팁, 수치 오류 제보를 GitHub Discussions에 남겨 주세요. GitHub 계정으로 바로 참여할 수 있습니다.</p>
+    </div>
+    <div class="nx-comments-body">
+      <script src="https://giscus.app/client.js"
+              data-repo="GoldMir-95/goldmir-95.github.io"
+              data-repo-id="R_kgDOWTwN6g"
+              data-category="General"
+              data-category-id="DIC_kwDOWTwN6s4DNiDc"
+              data-mapping="pathname"
+              data-strict="0"
+              data-reactions-enabled="1"
+              data-emit-metadata="0"
+              data-input-position="top"
+              data-theme="dark"
+              data-lang="ko"
+              data-loading="lazy"
+              crossorigin="anonymous"
+              async></script>
+    </div>
+    <p class="nx-comments-foot">댓글은 이 페이지 주소를 기준으로 GitHub Discussions 스레드에 쌓입니다. <a href="https://github.com/GoldMir-95/goldmir-95.github.io/discussions" rel="noopener nofollow" target="_blank">GitHub에서 토론 열기</a></p>
+  </div>
+</section>
+<script>
+(function () {
+  var ORIGIN = "https://giscus.app";
+  function currentTheme() {
+    var t = document.documentElement.dataset.theme;
+    if (t === "light" || t === "dark") return t;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  }
+  function sync() {
+    var box = document.querySelector(".nx-comments-body");
+    var frame = box && box.querySelector("iframe.giscus-frame");
+    if (!frame || !frame.contentWindow) return;
+    try { frame.contentWindow.postMessage({ giscus: { setConfig: { theme: currentTheme() } } }, ORIGIN); } catch (e) {}
+  }
+  var queued = false;
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    setTimeout(function () { queued = false; sync(); }, 60);
+  }
+  try {
+    new MutationObserver(function (records) {
+      for (var i = 0; i < records.length; i++) {
+        if (records[i].attributeName === "data-theme") { schedule(); return; }
+      }
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    var box = document.querySelector(".nx-comments-body");
+    if (box) new MutationObserver(schedule).observe(box, { childList: true });
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(prefers-color-scheme: light)");
+      if (mq.addEventListener) mq.addEventListener("change", schedule);
+    }
+  } catch (e) {}
+  window.addEventListener("load", schedule);
+  schedule();
+  setTimeout(schedule, 1500);
+})();
+</script>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-games-wrap">
+      <p class="footer-games-label">NEXA</p>
+      <ul class="footer-games"><li><a href="/ko/ananta/">아난타</a></li>
+        <li><a href="/ko/palworld-mobile/">팰월드 모바일</a></li>
+        <li><a href="/ko/dednet/">PUBG: DED.NET</a></li>
+        <li><a href="/ko/gta-6/">GTA 6</a></li>
+        <li><a href="/silver-palace/">실버 팰리스</a></li>
+        <li><a href="/lol/">LoL · 증바람</a></li>
+        <li><a href="/pokemon/">포켓몬 챔피언스</a></li>
+        <li><a href="/tft/">롤토체스</a></li>
+        <li><a href="/arc-raiders/">아크 레이더스</a></li>
+        <li><a href="/wuwa/">명조</a></li>
+        <li><a href="/genshin/">원신</a></li>
+        <li><a href="/starrail/">붕괴: 스타레일</a></li>
+        <li><a href="/maplestory/">메이플스토리</a></li>
+        <li><a href="/sts2/">슬레이 더 스파이어 2</a></li></ul>
+    </div>
+    <p class="footer-disclaimer">비공식 팬 사이트입니다. 각 게임의 개발사·퍼블리셔와 제휴하거나 승인을 받지 않았습니다. 게임 명칭과 상표는 각 권리자에게 있습니다.</p>
+    <p class="footer-policy">모든 수치에는 출처와 확인일을 붙입니다. 확인되지 않은 값은 비워 두고, 샘플은 샘플이라고 표시합니다.</p>
+    <ul class="footer-policy-links">
+      <li><a href="/ko/guides/">가이드</a></li>
+      <li><a href="/ko/about/">사이트 소개</a></li>
+      <li><a href="/ko/contact/">문의</a></li>
+      <li><a href="/ko/privacy/">개인정보처리방침</a></li>
+      <li><a href="/ko/terms/">이용약관</a></li>
+    </ul>
+    <ul class="footer-links">
+      <li><a href="/sitemap.xml">sitemap.xml</a></li>
+      <li><a href="/feed.xml">feed.xml</a></li>
+      <li><a href="/robots.txt">robots.txt</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="search-overlay" data-search-overlay hidden>
+  <div class="search-overlay-backdrop" data-search-close></div>
+  <div class="search-overlay-panel" role="dialog" aria-modal="true" aria-label="검색 결과">
+    <button class="search-overlay-close" type="button" data-search-close aria-label="검색 닫기">×</button>
+    <form class="quick-search quick-search--overlay" role="search" data-search-box autocomplete="off">
+      <label class="visually-hidden" for="q-overlay">검색</label>
+      <div class="quick-search-field">
+        <span class="quick-search-icon" aria-hidden="true">⌕</span>
+        <input id="q-overlay" type="search" name="q" data-search-input placeholder="게임·페이지 검색"
+               aria-label="검색" aria-expanded="false" aria-controls="q-overlay-results"
+               role="combobox" aria-autocomplete="list">
+        <button class="quick-search-clear" type="button" data-search-clear hidden aria-label="검색 닫기">×</button>
+      </div>
+      <p class="quick-search-hint">↑↓ 이동 · Enter 열기 · Esc 닫기</p>
+      <div class="quick-search-panel" data-search-panel>
+        <p class="quick-search-status" data-search-status hidden>검색 목록을 불러오는 중…</p>
+        <ul class="quick-search-list" id="q-overlay-results" role="listbox" aria-label="검색 결과" data-search-results></ul>
+        <p class="quick-search-empty" data-search-empty hidden>일치하는 게임·페이지가 없습니다.</p>
+      </div>
+    </form>
+  </div>
+</div>
+<script src="/assets/js/app.js?v=e51500527e" defer></script>
+<script src="/assets/js/chrome.js?v=e51500527e" defer></script>
+<script src="/assets/js/search.js?v=e51500527e" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5619557886268899" crossorigin="anonymous"></script>
+</body>
+</html>

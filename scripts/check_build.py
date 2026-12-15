@@ -310,9 +310,10 @@ def check_hub(site: "builder.Site") -> None:
 def check_genres(site: "builder.Site") -> None:
     """장르 묶음 — 홈 필터와 상단 드롭다운이 같은 목록을 쓰고, 없는 허브로 링크하지 않는지."""
     soon = site.soon_items()
-    if not site.genre_groups or not soon:
-        errors.append("data/genres.json: 장르 묶음 또는 순차 오픈 게임이 없음")
+    if not site.genre_groups:
+        errors.append("data/genres.json: 장르 묶음이 없음")
         return
+    # 순차 오픈(soon) 게임은 0개일 수 있습니다 — 전 타이틀이 허브로 열리면 그렇게 됩니다.
     for lang in LANGS:
         rel = site.html_rel(site.url(lang, None, "hub"))
         raw = read(DIST / rel)

@@ -2083,6 +2083,146 @@
       "en": "Redeem codes",
       "zh-Hant": "兌換碼"
     },
+    "nav.genshin": {
+      "ko": "원신",
+      "en": "Genshin Impact",
+      "zh-Hant": "原神"
+    },
+    "hub.genshin.release": {
+      "ko": "버전 7.2",
+      "en": "Version 7.2",
+      "zh-Hant": "7.2 版本"
+    },
+    "hub.genshin.card": {
+      "ko": "캐릭터 50명 티어·원소 반응 배율 · 파티 빌더와 원소 공명 · 리딤 코드",
+      "en": "50-character tiers & reaction multipliers · party builder with resonances · redeem codes",
+      "zh-Hant": "50 名角色梯度與元素反應倍率 · 隊伍配置與元素共鳴 · 兌換碼"
+    },
+    "hub.genshin.genre": {
+      "ko": "오픈월드 액션 RPG",
+      "en": "Open-world action RPG",
+      "zh-Hant": "開放世界動作 RPG"
+    },
+    "hub.genshin.mod.roster": {
+      "ko": "캐릭터 도감 50명",
+      "en": "50-character codex",
+      "zh-Hant": "50 名角色圖鑑"
+    },
+    "hub.genshin.mod.reactions": {
+      "ko": "원소 반응 배율",
+      "en": "Reaction multipliers",
+      "zh-Hant": "元素反應倍率"
+    },
+    "hub.genshin.mod.codes": {
+      "ko": "리딤 코드",
+      "en": "Redeem codes",
+      "zh-Hant": "兌換碼"
+    },
+    "nav.starrail": {
+      "ko": "붕괴: 스타레일",
+      "en": "Honkai: Star Rail",
+      "zh-Hant": "崩壞：星穹鐵道"
+    },
+    "hub.starrail.release": {
+      "ko": "버전 4.7",
+      "en": "Version 4.7",
+      "zh-Hant": "4.7 版本"
+    },
+    "hub.starrail.card": {
+      "ko": "캐릭터 69명 티어·도감 · 혼돈·허구·종말 파티 빌더 · 개척력 계산기·리딤 코드",
+      "en": "69-character codex & tiers · Chaos, Fiction and Shadow party builder · Trailblaze Power and redeem codes",
+      "zh-Hant": "69 名角色圖鑑與梯度 · 混沌、虛構、末日隊伍配置 · 開拓力計算與兌換碼"
+    },
+    "hub.starrail.genre": {
+      "ko": "턴제 전략 RPG",
+      "en": "Turn-based strategy RPG",
+      "zh-Hant": "回合制策略 RPG"
+    },
+    "hub.starrail.mod.roster": {
+      "ko": "캐릭터 도감 69명",
+      "en": "69-character codex",
+      "zh-Hant": "69 名角色圖鑑"
+    },
+    "hub.starrail.mod.endgame": {
+      "ko": "혼돈·허구·종말 빌더",
+      "en": "Chaos · Fiction · Shadow builder",
+      "zh-Hant": "混沌·虛構·末日配置"
+    },
+    "hub.starrail.mod.codes": {
+      "ko": "리딤 코드",
+      "en": "Redeem codes",
+      "zh-Hant": "兌換碼"
+    },
+    "nav.maplestory": {
+      "ko": "메이플스토리",
+      "en": "MapleStory",
+      "zh-Hant": "新楓之谷"
+    },
+    "hub.maplestory.release": {
+      "ko": "2026 겨울 업데이트",
+      "en": "2026 winter update",
+      "zh-Hant": "2026 冬季更新"
+    },
+    "hub.maplestory.card": {
+      "ko": "직업 15개 코강·6차 HEXA 우선순위 · 주간 보스 결정석 계산기 · 스타포스 기대비용 계산기",
+      "en": "15-job node and 6th-job HEXA priorities · weekly boss crystal calculator · Star Force cost calculator",
+      "zh-Hant": "15 個職業核心強化與六轉 HEXA 優先順序 · 週間 Boss 結晶石計算機 · 星力期望費用計算機"
+    },
+    "hub.maplestory.genre": {
+      "ko": "2D MMORPG",
+      "en": "2D MMORPG",
+      "zh-Hant": "2D MMORPG"
+    },
+    "hub.maplestory.mod.jobs": {
+      "ko": "직업 15개 코강",
+      "en": "15-job node builds",
+      "zh-Hant": "15 個職業核心"
+    },
+    "hub.maplestory.mod.boss": {
+      "ko": "주간 보스 결정석",
+      "en": "Weekly boss crystals",
+      "zh-Hant": "週間 Boss 結晶石"
+    },
+    "hub.maplestory.mod.starforce": {
+      "ko": "스타포스 계산기",
+      "en": "Star Force calculator",
+      "zh-Hant": "星力計算機"
+    },
+    "nav.sts2": {
+      "ko": "슬레이 더 스파이어 2",
+      "en": "Slay the Spire 2",
+      "zh-Hant": "殺戮尖塔 2"
+    },
+    "hub.sts2.release": {
+      "ko": "정식 v0.111.1 · 베타 v0.115.0",
+      "en": "Stable v0.111.1 · Beta v0.115.0",
+      "zh-Hant": "正式版 v0.111.1 · 測試版 v0.115.0"
+    },
+    "hub.sts2.card": {
+      "ko": "캐릭터 6명 카드·유물 티어 · 아키타입 덱 빌더 · 패치 타임라인",
+      "en": "6-character card and relic tiers · archetype deck builder · patch timeline",
+      "zh-Hant": "6 名角色卡牌與遺物梯度 · 流派牌組構築 · 版本時間軸"
+    },
+    "hub.sts2.genre": {
+      "ko": "로그라이크 덱빌딩",
+      "en": "Roguelike deckbuilder",
+      "zh-Hant": "Roguelike 牌組構築"
+    },
+    "hub.sts2.mod.cards": {
+      "ko": "카드·유물 티어표",
+      "en": "Card and relic tiers",
+      "zh-Hant": "卡牌與遺物梯度"
+    },
+    "hub.sts2.mod.builds": {
+      "ko": "덱 빌더",
+      "en": "Deck builder",
+      "zh-Hant": "牌組構築"
+    },
+    "hub.sts2.mod.patch": {
+      "ko": "패치 타임라인",
+      "en": "Patch timeline",
+      "zh-Hant": "版本時間軸"
+    },
     "hub.tool.lol-aug.tag": {
       "ko": "LoL · 증바람",
       "en": "LoL · Mayhem",

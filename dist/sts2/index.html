@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>슬레이 더 스파이어 2 공략 | 캐릭터 6명 카드·유물 티어, 덱 빌더, 패치 정리</title>
+<meta name="description" content="슬레이 더 스파이어 2(얼리액세스 2026) 공략 허브. 정식 v0.111.1·베타 v0.115.0 기준 캐릭터 6명(아이언클래드·사일런트·리젠트·네크로바인더·디펙트·더 풀)의 핵심 카드·전용 유물 티어표, 아키타입 덱 빌더, 3막 보스와 승천 10단계, 패치 타임라인을 한 페이지에." />
+<!-- NEXA 애드센스 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5619557886268899" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://goldmir-95.github.io/sts2/">
+<link rel="alternate" hreflang="ko" href="https://goldmir-95.github.io/sts2/">
+<link rel="alternate" hreflang="x-default" href="https://goldmir-95.github.io/sts2/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NEXA">
+<meta property="og:title" content="슬레이 더 스파이어 2 공략 | 캐릭터 6명 카드·유물 티어, 덱 빌더, 패치 정리">
+<meta property="og:description" content="정식 v0.111.1·베타 v0.115.0 기준 캐릭터 6명의 카드·유물 티어표, 아키타입 덱 빌더, 보스·승천 정리, 패치 타임라인.">
+<meta property="og:url" content="https://goldmir-95.github.io/sts2/">
+<meta property="og:image" content="https://goldmir-95.github.io/assets/img/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c090d">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"NEXA 슬레이 더 스파이어 2 공략 허브","url":"https://goldmir-95.github.io/sts2/","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ko","description":"슬레이 더 스파이어 2 정식 v0.111.1·베타 v0.115.0 기준 캐릭터 6명의 핵심 카드·전용 유물 티어표, 아키타입 덱 빌더, 3막 보스와 승천 10단계, 패치 타임라인을 모은 비공식 정보 허브입니다.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"NEXA","url":"https://goldmir-95.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NEXA","item":"https://goldmir-95.github.io/"},{"@type":"ListItem","position":2,"name":"슬레이 더 스파이어 2","item":"https://goldmir-95.github.io/sts2/"}]}]}</script>
+<style>
+  /* ==========================================================================
+     슬레이 더 스파이어 2 허브 — NEXA 독립 앱 시트
+     잉크빛 바탕 · 잔불빛 금빛 액센트 · 표 중심 에디토리얼
+     공통 골격(헤더 64px·서브탭 46px·좌우 2컬럼+340px 레일)은 nexa-chrome.css
+     ========================================================================== */
+  :root {
+    --bg: #0c090d;
+    --bg-2: #120d12;
+    --panel: #161017;
+    --panel-2: #1c141b;
+    --surface: #161017;
+    --surface-2: #1c141b;
+    --surface-3: #241a22;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-2: rgba(255, 255, 255, 0.17);
+    --text: #efe7e1;
+    --text-2: #b4a59e;
+    --text-3: #7e716b;
+    --gold: #e3a03c;          /* 공통 크롬이 쓰는 액센트 토큰 = 잔불빛 금빛 */
+    --gold-2: #ffd489;
+    --gold-soft: rgba(227, 160, 60, 0.12);
+    --accent: var(--gold);
+    --accent-soft: var(--gold-soft);
+    --rose: #e2594b;
+    --emerald: #5fd6a8;
+    --amber: #eab65a;
+  }
+
+  html[data-theme="light"] {
+    --bg: #f7f4ee;
+    --bg-2: #f1ece3;
+    --panel: #fffdfa;
+    --panel-2: #f8f4ed;
+    --surface: #fffdfa;
+    --surface-2: #f8f4ed;
+    --surface-3: #efe7db;
+    --line: rgba(42, 26, 14, 0.12);
+    --line-2: rgba(42, 26, 14, 0.24);
+    --text: #1d1410;
+    --text-2: #56463d;
+    --text-3: #7c6b61;
+    --gold: #a8641a;
+    --gold-2: #8a4b0d;
+    --gold-soft: rgba(168, 100, 26, 0.1);
+    --rose: #b23a2c;
+    --emerald: #0f7a5c;
+    --amber: #8a5f13;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 128px; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(980px 520px at 84% -12%, rgba(227, 160, 60, 0.11), transparent 62%),
+      radial-gradient(760px 420px at 2% 6%, rgba(226, 89, 75, 0.07), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo",
+      "Noto Sans KR", "Malgun Gothic", Roboto, sans-serif;
+    font-size: 14.5px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  ::selection { background: rgba(227, 160, 60, 0.28); }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--gold-2); }
+  p { margin: 0 0 0.7em; }
+  h1, h2, h3, h4 { margin: 0; line-height: 1.3; letter-spacing: -0.02em; font-weight: 700; }
+  ul, ol { margin: 0; padding-left: 1.1em; }
+  img, svg { display: block; max-width: 100%; }
+  button, input, select { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+  .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  .st-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  /* ------------------------------------------------------------ 상단 배너 */
+  .st-hero-shot { width: 236px; flex: none; margin: 0; }
+  .st-hero-shot .st-shotbox { border-radius: 12px; overflow: hidden; border: 1px solid var(--line-2); background: var(--panel-2); aspect-ratio: 16/9; }
+  .st-hero-shot img { width: 100%; height: 100%; object-fit: cover; }
+  .st-hero-shot figcaption { margin-top: 5px; font-size: 10px; color: var(--text-3); text-align: right; }
+  @media (max-width: 900px) { .st-hero-shot { width: 100%; max-width: 360px; } .st-hero-shot figcaption { text-align: left; } }
+
+  /* --------------------------------------------------------- 캐릭터 칩 */
+  .st-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .st-chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 5px 11px 5px 6px; border-radius: 999px;
+    border: 1px solid var(--line-2); background: var(--panel-2);
+    font-size: 12.4px; font-weight: 700; color: var(--text-2); cursor: pointer;
+    transition: color .14s ease, border-color .14s ease, background .14s ease;
+  }
+  .st-chip:hover { color: var(--text); border-color: var(--gold-soft); }
+  .st-chip.is-on { color: var(--gold-2); border-color: rgba(227, 160, 60, .5); background: var(--gold-soft); }
+  .st-chip-mark {
+    display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+    background: color-mix(in srgb, var(--gold) 16%, transparent);
+    color: var(--gold-2); font-size: 11px; font-weight: 900; letter-spacing: .02em;
+  }
+  .st-chip.is-on .st-chip-mark { background: color-mix(in srgb, var(--gold) 30%, transparent); }
+  .st-chip-hp { font-family: ui-monospace, Menlo, monospace; font-size: 10px; font-weight: 700; color: var(--text-3); }
+  .st-chip-beta {
+    padding: 0 5px; border-radius: 4px; font-size: 9px; font-weight: 900; letter-spacing: .04em;
+    color: var(--amber); border: 1px solid color-mix(in srgb, var(--amber) 40%, transparent);
+    background: color-mix(in srgb, var(--amber) 12%, transparent);
+  }
+
+  /* ------------------------------------------------------------ 요약 블록 */
+  .st-sum-head { display: flex; align-items: flex-start; gap: 12px; }
+  .st-avatar {
+    flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px;
+    border: 1px solid rgba(227, 160, 60, .38);
+    background:
+      radial-gradient(46px 40px at 30% 10%, rgba(227, 160, 60, .3), transparent 70%),
+      var(--surface-3);
+    color: var(--gold-2); font-size: 21px; font-weight: 900; letter-spacing: -.02em;
+  }
+  .st-sum-head h3 { font-size: 16px; }
+  .st-sum-head h3 small { margin-left: 6px; font-size: 11px; font-weight: 600; color: var(--text-3); letter-spacing: 0; }
+  .st-sum-line { margin: 3px 0 0; font-size: 12px; color: var(--text-2); }
+  .st-sum-hp { margin-left: auto; text-align: right; flex: none; }
+  .st-sum-hp b { display: block; font-size: 21px; font-weight: 800; color: var(--gold-2); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .st-sum-hp span { font-size: 10px; color: var(--text-3); }
+  .st-sum .nx-kv { margin-top: 12px; }
+  .st-sum-note {
+    margin: 11px 0 0; padding: 9px 11px; border-radius: 10px;
+    border: 1px dashed var(--line-2); font-size: 11.8px; line-height: 1.65; color: var(--text-2);
+  }
+  .st-sum-tags { margin-top: 10px; }
+  .st-sum-tags .nx-tag { cursor: pointer; }
+  .st-sum-tags .nx-tag:hover { color: var(--gold-2); border-color: var(--line-2); }
+
+  /* --------------------------------------------------------------- 티어표 */
+  .st-filters { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+  .st-fbtn {
+    padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line-2);
+    background: var(--panel-2); font-size: 11.2px; font-weight: 700; color: var(--text-2); cursor: pointer;
+  }
+  .st-fbtn.is-on { color: var(--gold-2); border-color: rgba(227, 160, 60, .45); background: var(--gold-soft); }
+  .st-tier {
+    display: inline-grid; place-items: center; min-width: 21px; height: 21px; padding: 0 4px;
+    border-radius: 6px; font-size: 11.5px; font-weight: 900; border: 1px solid transparent;
+  }
+  .st-tier.t-S { color: #ffd489; background: rgba(227, 160, 60, .18); border-color: rgba(227, 160, 60, .5); }
+  .st-tier.t-A { color: #e9c9a6; background: rgba(210, 180, 140, .12); border-color: rgba(210, 180, 140, .32); }
+  .st-tier.t-B { color: var(--text-2); background: rgba(255, 255, 255, .05); border-color: var(--line-2); }
+  .st-tier.t-X { color: var(--text-3); background: transparent; }
+  html[data-theme="light"] .st-tier.t-S { color: #8a4b0d; }
+  html[data-theme="light"] .st-tier.t-A { color: #6b5330; }
+  html[data-theme="light"] .st-tier.t-B { background: rgba(42, 26, 14, .05); }
+  html[data-theme="light"] .st-mini { background: rgba(42, 26, 14, .05); }
+  .st-cost {
+    display: inline-grid; place-items: center; min-width: 19px; height: 19px; border-radius: 50%;
+    border: 1px solid var(--line-2); font-family: ui-monospace, Menlo, monospace;
+    font-size: 10.5px; font-weight: 800; color: var(--text-2);
+  }
+  .st-cardname { font-weight: 700; color: var(--text); }
+  .st-star { color: var(--gold); font-size: 11px; }
+  .st-cardtext { font-size: 11.5px; color: var(--text-2); line-height: 1.55; }
+  .st-k { font-size: 10.5px; font-weight: 700; color: var(--text-3); }
+  .st-k--power { color: var(--gold); }
+  .st-k--attack { color: var(--rose); }
+  .st-k--skill { color: #86b7e0; }
+  html[data-theme="light"] .st-k--skill { color: #2f6f9e; }
+  .st-table td.st-td-name { min-width: 128px; }
+
+  /* --------------------------------------------------------------- 아키타입 */
+  .st-arch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(228px, 1fr)); gap: 8px; margin-top: 11px; }
+  .st-arch {
+    display: flex; flex-direction: column; gap: 6px; text-align: left;
+    padding: 11px 12px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--panel-2); cursor: pointer; font: inherit; color: inherit;
+    transition: border-color .14s ease, transform .14s ease;
+  }
+  .st-arch:hover { transform: translateY(-2px); border-color: var(--line-2); }
+  .st-arch.is-on { border-color: rgba(227, 160, 60, .5); background: linear-gradient(160deg, var(--gold-soft), transparent 76%), var(--panel-2); }
+  .st-arch-top { display: flex; align-items: center; gap: 7px; }
+  .st-arch-top b { font-size: 13px; }
+  .st-arch-top .nx-tag { margin-left: auto; }
+  .st-arch-win { margin: 0; font-size: 11.4px; line-height: 1.55; color: var(--text-2); }
+  .st-arch-cards { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; }
+  .st-mini { padding: 1px 6px; border-radius: 5px; background: rgba(255, 255, 255, .05); border: 1px solid var(--line); font-size: 10px; color: var(--text-3); }
+
+  /* ---------------------------------------------------------------- 빌더 */
+  .st-build { display: grid; gap: 11px; }
+  .st-build-stats { display: flex; flex-wrap: wrap; gap: 7px; }
+  .st-stat {
+    display: flex; align-items: baseline; gap: 5px; padding: 5px 10px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--panel-2); font-size: 11px; color: var(--text-3);
+  }
+  .st-stat b { font-family: ui-monospace, Menlo, monospace; font-size: 13px; font-weight: 800; color: var(--gold-2); }
+  .st-pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 5px; }
+  .st-pick {
+    display: flex; align-items: center; gap: 6px; padding: 6px 9px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--panel); cursor: pointer;
+    font-size: 11.8px; font-weight: 650; color: var(--text-2); text-align: left;
+    transition: border-color .12s ease, background .12s ease;
+  }
+  .st-pick:hover { border-color: var(--line-2); color: var(--text); }
+  .st-pick.is-on { border-color: rgba(227, 160, 60, .5); background: var(--gold-soft); color: var(--gold-2); }
+  .st-pick .st-cost { min-width: 17px; height: 17px; font-size: 10px; }
+  .st-pick small { margin-left: auto; font-size: 9.5px; font-weight: 700; color: var(--text-3); }
+  .st-pick-core { border-style: dashed; }
+  .st-build-tip { margin: 0; font-size: 11.8px; line-height: 1.65; color: var(--text-2); }
+  .st-lbl { margin: 0 0 5px; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); }
+  .st-warn {
+    margin: 0; padding: 8px 10px; border-radius: 8px; font-size: 11.4px; line-height: 1.6;
+    border: 1px solid color-mix(in srgb, var(--amber) 34%, transparent);
+    background: color-mix(in srgb, var(--amber) 10%, transparent); color: var(--text-2);
+  }
+
+  /* ------------------------------------------------------------- 타임라인 */
+  .st-tl { display: grid; gap: 0; }
+  .st-tl-row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); }
+  .st-tl-row:first-child { border-top: 0; padding-top: 0; }
+  .st-tl-row:last-child { padding-bottom: 0; }
+  .st-tl-ver { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; font-weight: 800; color: var(--gold-2); }
+  .st-tl-date { display: block; margin-top: 2px; font-size: 10.5px; color: var(--text-3); }
+  .st-tl-body h4 { font-size: 13px; }
+  .st-tl-body p { margin: 4px 0 0; font-size: 11.8px; line-height: 1.62; color: var(--text-2); }
+  .st-tl-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  @media (max-width: 520px) { .st-tl-row { grid-template-columns: 1fr; gap: 4px; } }
+
+  /* ---------------------------------------------------------------- 갤러리 */
+  .st-gal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .st-gal button { padding: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel-2); cursor: zoom-in; aspect-ratio: 16/9; }
+  .st-gal button:hover { border-color: var(--line-2); }
+  .st-gal img { width: 100%; height: 100%; object-fit: cover; }
+  .st-shotbox { position: relative; }
+  .st-shotbox.is-missing::after {
+    content: "공식 이미지 불러오기 실패"; position: absolute; inset: 0; display: grid; place-items: center;
+    font-size: 10px; color: var(--text-3); background: var(--surface-3);
+  }
+  .st-modal { position: fixed; inset: 0; z-index: 120; display: none; place-items: center; background: rgba(4, 2, 6, .86); padding: 18px; }
+  .st-modal.open { display: grid; }
+  .st-modal-inner { max-width: min(1040px, 100%); }
+  .st-modal img { width: 100%; border-radius: 10px; border: 1px solid var(--line-2); }
+  .st-modal-cap { margin: 8px 2px 0; font-size: 11.5px; color: var(--text-2); display: flex; justify-content: space-between; gap: 10px; }
+  .st-modal-cap button { border: 0; background: none; color: var(--text-3); font-size: 12px; cursor: pointer; }
+  .st-modal-cap button:hover { color: var(--text); }
+
+  /* ------------------------------------------------------------------ 기타 */
+  .st-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+  .st-tip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(238px, 1fr)); gap: 8px; }
+  .st-tip { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); }
+  .st-tip b { display: block; font-size: 12px; margin-bottom: 3px; }
+  .st-tip b em { font-style: normal; color: var(--gold); margin-right: 5px; font-family: ui-monospace, Menlo, monospace; font-size: 11px; }
+  .st-tip p { margin: 0; font-size: 11.5px; line-height: 1.6; color: var(--text-2); }
+  .patchrow { display: flex; align-items: baseline; gap: 7px; padding: 5px 0; font-size: 11.5px; }
+  .patchrow + .patchrow { border-top: 1px solid var(--line); }
+  .patchrow:first-child { padding-top: 0; }
+  .patchrow b { flex: none; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10.5px; color: var(--text-3); font-weight: 700; }
+  .patchrow span { color: var(--text-2); }
+  .st-mini-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+  .st-mini-list li { position: relative; padding-left: 11px; font-size: 11.6px; line-height: 1.6; color: var(--text-2); }
+  .st-mini-list li::before { content: ""; position: absolute; left: 1px; top: .6em; width: 3px; height: 3px; border-radius: 50%; background: var(--gold); }
+  .st-strong { color: var(--text); font-weight: 700; }
+  .st-now { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 7px; }
+  .st-now > div { padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); }
+  .st-now b { display: block; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; font-weight: 800; color: var(--gold-2); }
+  .st-now span { display: block; font-size: 10.5px; color: var(--text-3); }
+
+  .foot { border-top: 1px solid var(--line); background: var(--bg-2); padding: 22px 0 30px; }
+  .foot-inner { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; justify-content: space-between; }
+  .foot-brand { font-size: 12px; font-weight: 800; letter-spacing: .16em; color: var(--gold); }
+  .foot-note { margin-top: 5px; max-width: 660px; font-size: 11.5px; color: var(--text-3); line-height: 1.65; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--text-2); list-style: none; padding: 0; margin: 0; }
+</style>
+<link rel="stylesheet" href="/assets/css/nexa-chrome.css?v=e51500527e">
+</head>
+<body>
+
+<a class="nx-skip" href="#main">본문으로 건너뛰기</a>
+<header class="nx-top">
+  <div class="nx-shell nx-top-inner">
+    <a class="nx-brand" href="/ko/" aria-label="NEXA 홈">
+      <span class="nx-brand-mark" aria-hidden="true">N</span>
+      <span class="nx-brand-site">NEXA</span>
+      <span class="nx-brand-sep" aria-hidden="true">/</span>
+      <span class="nx-brand-title">슬레이 더 스파이어 2</span>
+    </a>
+    <nav class="nx-games" id="nx-games" aria-label="주 메뉴"><a class="nx-games-home" href="/ko/">게임 목록</a><div class="nx-mega" data-nx-mega><button class="nx-mega-btn is-current" type="button" data-nx-mega-btn aria-expanded="false" aria-controls="nx-mega-panel"><span>전체 게임</span><span class="nx-mega-count" aria-hidden="true">14</span><span class="nx-mega-caret" aria-hidden="true">▾</span></button><div class="nx-mega-panel" id="nx-mega-panel" data-nx-mega-panel hidden><div class="nx-mega-grid"><details class="nx-mega-col" open><summary class="nx-mega-head"><span>전략 · 배틀</span><small>MOBA · 오토배틀러 · 대전</small></summary><ul class="nx-mega-list"><li><a href="/lol/">LoL · 증바람</a></li><li><a href="/pokemon/">포켓몬 챔피언스</a></li><li><a href="/tft/">롤토체스</a></li><li><a class="nx-mega-all" href="/ko/?genre=battle#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>오픈월드 · RPG</span><small>서브컬처 · 오픈월드 액션 RPG</small></summary><ul class="nx-mega-list"><li><a href="/silver-palace/">실버 팰리스</a></li><li><a href="/ko/ananta/">아난타</a></li><li><a href="/ko/palworld-mobile/">팰월드 모바일</a></li><li><a href="/wuwa/">명조</a></li><li><a href="/genshin/">원신</a></li><li><a href="/starrail/">붕괴: 스타레일</a></li><li><a class="nx-mega-all" href="/ko/?genre=rpg#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>슈터 · 액션</span><small>오픈월드 슈터 · 추출 슈터</small></summary><ul class="nx-mega-list"><li><a href="/ko/gta-6/">GTA 6</a></li><li><a href="/arc-raiders/">아크 레이더스</a></li><li><a class="nx-mega-all" href="/ko/?genre=shooter#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>MMORPG · 로그라이크</span><small>MMORPG · 로그라이크 덱빌딩</small></summary><ul class="nx-mega-list"><li><a href="/ko/dednet/">PUBG: DED.NET</a></li><li><a href="/maplestory/">메이플스토리</a></li><li><a href="/sts2/" aria-current="page">슬레이 더 스파이어 2</a></li><li><a class="nx-mega-all" href="/ko/?genre=roguelike#games">전체 보기 →</a></li></ul></details></div><p class="nx-mega-foot"><a href="/ko/#games">장르별 전체 목록 →</a></p></div></div><a class="nx-quick" href="/silver-palace/">실버 팰리스</a><a class="nx-quick" href="/lol/">LoL</a><a class="nx-quick" href="/ko/ananta/">아난타</a><span class="nx-games-sep" aria-hidden="true"></span><a href="/ko/guides/">가이드</a><a href="/ko/about/">소개</a></nav>
+    <div class="nx-utils">
+      <span class="nx-chip nx-chip--data">EA v0.111.1</span>
+      <button type="button" class="nx-icon-btn nx-nav-toggle" data-nx-nav-toggle
+              aria-expanded="false" aria-controls="nx-games" aria-label="메뉴"><span aria-hidden="true"></span></button>
+      <button type="button" class="nx-icon-btn" id="theme-btn" onclick="toggleTheme()" aria-label="밝은 테마로 전환">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="nx-tabbar">
+  <div class="nx-shell nx-tabbar-inner">
+    <div class="nx-tabs" role="tablist" aria-label="슬레이 더 스파이어 2 화면">
+      <button type="button" class="nx-tab" role="tab" id="tab-cards" aria-selected="true" aria-controls="view-cards" onclick="setTab('cards')">캐릭터 · 카드 <small>6명</small></button>
+      <button type="button" class="nx-tab" role="tab" id="tab-builds" aria-selected="false" aria-controls="view-builds" onclick="setTab('builds')">덱 빌드 <small>아키타입</small></button>
+      <button type="button" class="nx-tab" role="tab" id="tab-patch" aria-selected="false" aria-controls="view-patch" onclick="setTab('patch')">패치 · 팁 <small>0.115.0</small></button>
+    </div>
+    <span class="nx-tabbar-meta is-text mono">KR · 2026-12-15 · EA</span>
+  </div>
+</div>
+
+<section class="nx-strip">
+  <div class="nx-shell nx-strip-inner">
+    <div>
+      <p class="nx-eyebrow">SLAY THE SPIRE 2 · EARLY ACCESS</p>
+      <h1>슬레이 더 스파이어 2 <em>캐릭터 · 카드 · 덱 빌드</em></h1>
+      <p class="nx-lede">
+        2026년 3월 5일 얼리액세스로 돌아온 첨탑. 정식 v0.111.1 기준 캐릭터 5명에 베타 전용 <b>더 풀</b>까지 6명의
+        핵심 카드·전용 유물 정리, 아키타입 덱 빌더, 3막 보스와 승천 10단계, 패치 타임라인을 한 페이지에 모았습니다.
+      </p>
+      <div class="nx-kpis">
+        <div><b>6</b><span>캐릭터</span></div>
+        <div><b>3</b><span>막</span></div>
+        <div><b>10</b><span>승천 단계</span></div>
+        <div><b>4</b><span>협동 인원</span></div>
+      </div>
+    </div>
+    <figure class="st-hero-shot">
+      <div class="st-shotbox">
+        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2868840/b0958d387dc366211e0f353443710cfcf9fdb020/header.jpg?t=1787169309"
+             alt="슬레이 더 스파이어 2 공식 스팀 상점 헤더 이미지" width="460" height="215" loading="eager"
+             onerror="this.parentNode.classList.add('is-missing');this.remove();">
+      </div>
+      <figcaption>공식 스팀 상점 이미지 · Mega Crit</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="nx-shell nx-layout">
+  <main class="nx-main" id="main">
+
+    <!-- ================= 캐릭터 · 카드 ================= -->
+    <section class="nx-panel" id="view-cards" role="tabpanel" aria-labelledby="tab-cards">
+      <div class="nx-card">
+        <div class="nx-ch">
+          <h2>캐릭터</h2>
+          <small>정식 5명 + 베타 1명</small>
+          <span class="nx-sp">누르면 아래 표가 바뀝니다</span>
+        </div>
+        <div class="nx-cb">
+          <div class="st-chips" id="char-chips" role="group" aria-label="캐릭터 선택"></div>
+          <p class="nx-note" style="margin-top:10px">
+            해금은 순서대로 이어집니다 — 아이언클래드 → 사일런트 → 리젠트 → 네크로바인더 → 디펙트 → 더 풀.
+            직전 캐릭터로 <b>한 판을 끝내기만</b> 하면 되고, 이겨야 할 필요는 없습니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="nx-card">
+        <div class="nx-ch">
+          <h2 id="sum-title">캐릭터 요약</h2>
+          <small id="sum-sub">v0.111.1 정식 기준</small>
+        </div>
+        <div class="nx-cb" id="char-summary"></div>
+      </div>
+
+      <div class="nx-card">
+        <div class="nx-ch">
+          <h2>키워드 한눈에</h2>
+          <small>카드에 적히는 말의 뜻</small>
+        </div>
+        <div class="nx-cb">
+          <div class="st-tip-grid">
+            <div class="st-tip"><b>Block · 취약 · 약화</b><p>Block은 다음 턴까지 피해를 막습니다. 취약(Vulnerable)은 받는 피해를 50% 늘리고(Paper Phrog 보유 시 75%), 약화(Weak)는 주는 피해를 25% 줄입니다.</p></div>
+            <div class="st-tip"><b>힘 · 민첩</b><p>힘(Strength)은 공격마다 피해를, 민첩(Dexterity)은 블록 카드의 블록량을 올립니다. 둘 다 턴이 지나도 유지됩니다.</p></div>
+            <div class="st-tip"><b>Exhaust · Ethereal · Retain</b><p>소진(Exhaust)은 이번 전투에서 카드를 빼는 것, 에테리얼은 턴 종료 시 손에 있으면 소진, 유지(Retain)는 턴이 끝나도 손에 남는 카드입니다.</p></div>
+            <div class="st-tip"><b>Innate · Replay · Fatal</b><p>Innate는 전투 시작 첫 손패에 반드시 들어오고, Replay는 같은 카드가 한 번 더 발동합니다. Fatal은 그 카드로 적을 처치했을 때만 보상이 붙습니다.</p></div>
+            <div class="st-tip"><b>Poison · Sly</b><p>독은 턴 종료마다 피해를 주고 발동할 때마다 1씩 줄어듭니다. Sly 카드는 버려지는 순간 무료로 발동합니다.</p></div>
+            <div class="st-tip"><b>Stars · Forge</b><p>별(Stars)은 리젠트의 두 번째 자원으로 턴이 지나도 남습니다. 단련(Forge)은 첫 사용에 군주의 검을 만들고, 이후 검의 피해를 누적시킵니다.</p></div>
+            <div class="st-tip"><b>Summon · Doom</b><p>소환(Summon)은 오스티를 불러내거나 최대 체력을 올립니다. 둠(Doom)은 적 턴이 끝날 때 둠이 체력 이상이면 블록을 무시하고 즉사시킵니다.</p></div>
+            <div class="st-tip"><b>Channel · Evoke · Focus</b><p>오브를 채널하면 슬롯에 들어가고, 슬롯이 가득 차면 오른쪽 오브가 에보크되며 더 강한 효과를 냅니다. 집중(Focus)은 오브 수치를 올립니다(플라즈마 제외).</p></div>
+            <div class="st-tip"><b>Aim · Impaled <span class="nx-tag nx-tag--wait">베타</span></b><p>더 플의 화살은 적에게 박히면(Impaled) 회수 전까지 다른 사격 카드를 쓸 수 없습니다. 조준(Aim)은 다음 사격의 피해를 올립니다.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nx-card">
+        <div class="nx-ch">
+          <h2>핵심 카드 티어표</h2>
+          <small>코스트·효과는 게임 데이터, 티어는 편집 평가</small>
+          <button type="button" class="nx-reset" onclick="resetTier()">전체 보기</button>
+        </div>
+        <div class="nx-cb">
+          <div class="st-filters" id="tier-filters" role="group" aria-label="티어 필터"></div>
+          <div class="nx-table-wrap">
+            <table class="nx-table st-table">
+              <thead>
+                <tr><th>티어</th><th>카드</th><th>코스트</th><th>유형</th><th>등급</th><th>효과</th></tr>
+              </thead>
+              <tbody id="card-rows"></tbody>
+            </table>
+          </div>
+          <p class="nx-note" style="margin-top:10px">
+            티어(S·A·B)는 <b>NEXA 편집 평가</b>로 공식 통계가 아닙니다. 코스트·유형·희귀도·효과 문구는
+            <a href="https://sts2.gg/cards" target="_blank" rel="noopener nofollow">STS2.GG 카드 데이터</a>와
+            <a href="https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2_Wiki" target="_blank" rel="noopener nofollow">Slay the Spire 2 위키</a>를
+            대조한 값이며, v0.111.1(정식) 시점입니다. 카드명과 효과는 영문 원문 그대로 적었습니다(게임 내 한국어 표기와 다를 수 있습니다).
+          </p>
+        </div>
+      </div>
+
+      <div class="nx-card">
+        <div class="nx-ch">
+          <h2>전용 유물</h2>
+          <small id="relic-sub">캐릭터 전용 · 희귀도별</small>
+          <span class="nx-sp"><span class="st-star">★</span> 이 캐릭터에서 특히 강한 유물(편집 평가)</span>
+        </div>
+        <div class="nx-cb">
+          <div class="nx-table-wrap">
+            <table class="nx-table st-table">
+              <thead><tr><th>희귀도</th><th>유물</th><th>효과</th></tr></thead>
+              <tbody id="relic-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="nx-card">
+        <div class="nx-ch"><h2>전용 포션</h2><small id="potion-sub">캐릭터 전용 3종</small></div>
+        <div class="nx-cb"><ul class="st-mini-list" id="potion-list"></ul></div>
+      </div>
+    </section>
+
+    <!-- ================= 덱 빌드 ================= -->
+    <section class="nx-panel" id="view-builds" role="tabpanel" aria-labelledby="tab-builds" hidden>
+      <div class="nx-card">
+        <div class="nx-ch">
+          <h2>아키타입</h2>
+          <small>캐릭터별 3~4갈래</small>
+          <span class="nx-sp">카드를 누르면 덱 플랜이 열립니다</span>
+        </div>
+        <div class="nx-cb">
+          <div class="st-chips" id="arch-chips" role="group" aria-label="빌드 캐릭터 선택"></div>
+          <div class="st-arch-grid" id="arch-list"></div>
+        </div>
+      </div>
+
+      <div class="nx-card">
+        <div class="nx-ch">
+          <h2>덱 플랜 빌더</h2>
+          <small id="build-sub">코어는 점선, 보조는 실선</small>
+          <button type="button" class="nx-reset" onclick="clearPicks()">비우기</button>
+        </div>
+        <div class="nx-cb">
+          <div class="st-build" id="builder"></div>
+        </div>
+      </div>
+
+      <div class="nx-card">
+        <div class="nx-ch"><h2>시너지 조합</h2><small>실제 카드 효과가 맞물리는 조합만</small></div>
+        <div class="nx-cb">
+          <div class="nx-table-wrap">
+            <table class="nx-table st-table">
+              <thead><tr><th>캐릭터</th><th>조합</th><th>결과</th></tr></thead>
+              <tbody id="combo-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="nx-card">
+        <div class="nx-ch"><h2>협동 플레이</h2><small>온라인 최대 4인</small></div>
+        <div class="nx-cb">
+          <p class="st-build-tip">
+            협동에서는 <b>막마다 1층이 짧아지고</b>(1막 보스 16층·2막 31층·3막 45층), 캐릭터마다 협동 전용 카드가
+            카드 풀에 추가됩니다. 승천 단계는 싱글과 따로 계산되고, 파티에서 가장 낮은 승천까지만 고를 수 있습니다.
+          </p>
+          <div class="nx-table-wrap" style="margin-top:10px">
+            <table class="nx-table st-table">
+              <thead><tr><th>캐릭터</th><th>협동 전용 카드</th></tr></thead>
+              <tbody id="coop-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 패치 · 팁 ================= -->
+    <section class="nx-panel" id="view-patch" role="tabpanel" aria-labelledby="tab-patch" hidden>
+      <div class="nx-card">
+        <div class="nx-ch"><h2>지금 상태</h2><small>2026-12-15 확인</small></div>
+        <div class="nx-cb">
+          <div class="st-now">
+            <div><b>v0.111.1</b><span>정식(메인) · 2026-11-17</span></div>
+            <div><b>v0.115.0</b><span>공개 베타 · 2026-12-11</span></div>
+            <div><b>2026-03-05</b><span>얼리액세스 시작</span></div>
+            <div><b>1~2년</b><span>개발사가 밝힌 EA 예상 기간</span></div>
+          </div>
+          <p class="nx-note" style="margin-top:10px">
+            정식과 베타는 내용이 다릅니다. <b>더 풀 · Blitz · Dread</b>는 2026-12-15 기준 베타 전용이며,
+            정식 반영 시기는 공지되지 않았습니다. 베타는 Steam 라이브러리 → 속성 → 게임 버전 및 베타에서
+            <span class="mono">public-beta</span>를 고르면 됩니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="nx-card">
+        <div class="nx-ch"><h2>버전 타임라인</h2><small>얼리액세스 주요 패치</small></div>
+        <div class="nx-cb">
+          <div class="st-tl" id="patch-list"></div>
+        </div>
+      </div>
+
+      <div class="nx-card">
+        <div class="nx-ch"><h2>막 · 보스</h2><small>1인 기준 층수 · 괄호는 협동</small></div>
+        <div class="nx-cb">
+          <div class="nx-table-wrap">
+            <table class="nx-table st-table">
+              <thead><tr><th>막</th><th>보스 층</th><th>지역</th><th>보스</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="nx-nowrap"><b>1막</b></td>
+                  <td class="mono nx-nowrap">17 (16)</td>
+                  <td>Overgrowth 또는 Underdocks<br><span class="st-cardtext">둘 중 하나가 무작위로 정해집니다</span></td>
+                  <td class="st-cardtext">
+                    <b>Overgrowth</b> — Ceremonial Beast · The Kin · Vantom<br>
+                    <b>Underdocks</b> — Waterfall Giant · Soul Fysh · Lagavulin Matriarch
+                  </td>
+                </tr>
+                <tr>
+                  <td class="nx-nowrap"><b>2막</b></td>
+                  <td class="mono nx-nowrap">33 (31)</td>
+                  <td>—</td>
+                  <td class="st-cardtext">The Insatiable · Knowledge Demon · Kaiser Crab</td>
+                </tr>
+                <tr>
+                  <td class="nx-nowrap"><b>3막</b></td>
+                  <td class="mono nx-nowrap">48 (45)</td>
+                  <td>—</td>
+                  <td class="st-cardtext">Queen · Test Subject · Aeonglass<br>
+                    <span class="st-cardtext">승천 10이면 49층에서 보스와 한 번 더 붙습니다</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="nx-note" style="margin-top:10px">
+            1·2막 보스 처치 보상은 금 100(승천 3이면 75)과 희귀 카드 3택, 가끔 포션입니다. 보스 앞 층은 항상 휴식처입니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="nx-card">
+        <div class="nx-ch"><h2>승천 10단계</h2><small>누적 적용 · 캐릭터별로 따로 해금</small></div>
+        <div class="nx-cb">
+          <div class="nx-table-wrap">
+            <table class="nx-table st-table">
+              <thead><tr><th>단계</th><th>이름</th><th>내용</th></tr></thead>
+              <tbody id="asc-rows"></tbody>
+            </table>
+          </div>
+          <p class="nx-note" style="margin-top:10px">
+            승천은 3막 보스를 잡으면 다음 단계가 열리고, 멀티플레이·Blitz 승천은 싱글과 별도로 올라갑니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="nx-card">
+        <div class="nx-ch"><h2>게임 모드</h2><small>정식 + 베타</small></div>
+        <div class="nx-cb">
+          <div class="st-tiles">
+            <div class="nx-tile"><h4>스탠다드</h4><p>3막 지도 · 승천 10단계 · 1인 플레이의 기본형.</p></div>
+            <div class="nx-tile"><h4>협동</h4><p>온라인 최대 4인. 협동 전용 카드와 파티 시너지, 승천 별도.</p></div>
+            <div class="nx-tile nx-tile--accent"><h4>Blitz <span class="nx-tag nx-tag--wait">베타</span></h4><p>지도가 없고 막당 전투 4회로 압축된 3막 모드. 상인은 6개 중 3개만 고르는 방식으로 바뀌고, 승천 5단계를 전 캐릭터가 공유합니다.</p></div>
+            <div class="nx-tile nx-tile--accent"><h4>Dread <span class="nx-tag nx-tag--wait">베타</span></h4><p>전 캐릭터 승천 10 도달 시 해금. 모든 승천 옵션 + 보스 강화 + 저주 누적.</p></div>
+            <div class="nx-tile"><h4>커스텀 런</h4><p>옵션을 직접 고르는 모드. 랜덤라이즈 버튼이 좋은 옵션 2개·나쁜 옵션 1개를 골라 줍니다.</p></div>
+            <div class="nx-tile"><h4>Steam Workshop</h4><p>2026-06 Major Update #2부터 모드 지원. 2026-12 모드 보안 규칙이 추가됐습니다.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nx-card">
+        <div class="nx-ch"><h2>개발 현황</h2><small>스팀 얼리액세스 안내 · 공식 공지</small></div>
+        <div class="nx-cb">
+          <div class="st-tiles">
+            <div class="nx-tile"><h4>정식판에서 달라지는 것</h4><p>게임플레이 콘텐츠 추가, 진엔딩, 다양한 모드, 밸런스 개선, 버그 수정, 하드웨어 호환성과 시각 효과, 더 많은 언어.</p></div>
+            <div class="nx-tile"><h4>얼리액세스 기간</h4><p>전작이 약 1년 반 걸렸다며 이번에도 1~2년 범위를 예상한다고 답했습니다.</p></div>
+            <div class="nx-tile"><h4>가격</h4><p>현재 ₩27,000($24.99). 개발사는 <b>얼리액세스가 끝나면 가격이 오른다</b>고 공지했습니다.</p></div>
+            <div class="nx-tile"><h4>피드백 창구</h4><p>Discord 중심으로 의견을 받고, 익명 지표 수집과 인게임 피드백 도구를 함께 운영합니다.</p></div>
+            <div class="nx-tile"><h4>플랫폼 반응</h4><p>2026년 스팀덱 최다 플레이 1위(개발사 공지), TGA 2026 ‘Best Sim/Strategy’ 후보에 올랐습니다.</p></div>
+            <div class="nx-tile"><h4>스팀 평가</h4><p>최근 30일 리뷰 28,635개 중 89% 긍정, 영어 리뷰 86,219개 중 93% 긍정(2026-12-15 상점 표시).</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nx-card">
+        <div class="nx-ch"><h2>실전 팁</h2><small>막·층 단위로 확인할 것</small></div>
+        <div class="nx-cb">
+          <div class="st-tip-grid">
+            <div class="st-tip"><b><em>1막</em> 지역부터 확인</b><p>Overgrowth와 Underdocks는 보스 풀이 다릅니다. 초반 카드·유물 선택을 지역 보스에 맞춰야 합니다.</p></div>
+            <div class="st-tip"><b><em>휴식</em> 보스 앞 한 칸</b><p>보스 직전 층은 항상 휴식처입니다. 체력 회복과 카드 강화 중 어느 쪽이 급한지가 승부처입니다.</p></div>
+            <div class="st-tip"><b><em>엔진</em> 파워 먼저</b><p>공격 카드만 모으면 3막에서 막힙니다. Demon Form·Noxious Fumes·Creative AI 같은 엔진을 먼저 확보하세요.</p></div>
+            <div class="st-tip"><b><em>덱</em> 얇게 유지</b><p>카드는 강해 보여도 덱이 두꺼워지면 엔진이 늦게 나옵니다. 상점 카드 제거로 기본 카드를 줄이는 편이 안전합니다.</p></div>
+            <div class="st-tip"><b><em>둠</em> 블록 무시</b><p>네크로바인더의 둠은 피해가 아니라 처형입니다. 블록을 쌓는 보스(카이저 크랩 등)에 대응 카드로 쓰세요.</p></div>
+            <div class="st-tip"><b><em>승천 10</em> 보스 2연전</b><p>3막에서 보스와 연속으로 붙습니다. 1차 보스에서 포션·회복을 아끼는 판단이 필요합니다.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nx-card">
+        <div class="nx-ch"><h2>자주 묻는 질문</h2><small>공식 공지·상점 정보 기준</small></div>
+        <div class="nx-cb">
+          <div class="nx-faq">
+            <details><summary>한국어로 플레이할 수 있나요?</summary><p>네. 스팀 상점 기준 인터페이스 14개 언어에 한국어가 포함됩니다(영어·프랑스어·이탈리아어·독일어·스페인어(스페인)·일본어·한국어·폴란드어·포르투갈어(브라질)·러시아어·중국어 간체·스페인어(중남미)·태국어·튀르키예어).</p></details>
+            <details><summary>가격은 얼마인가요?</summary><p>스팀 한국 기준 ₩27,000(미국 $24.99)입니다. 개발사는 얼리액세스가 끝나면 가격이 오른다고 공지했습니다.</p></details>
+            <details><summary>콘솔·모바일로도 나오나요?</summary><p>얼리액세스 기간에는 PC(Windows)·macOS·Linux로만 나옵니다. 콘솔과 모바일은 얼리액세스가 끝난 뒤가 될 것이라고 개발사가 밝혔습니다.</p></details>
+            <details><summary>더 풀과 Blitz·Dread는 정식에 들어왔나요?</summary><p>아니요. 2026-11-17 정식 업데이트(v0.111.1)에는 포함되지 않았고, 2026-12-15 기준 공개 베타에서만 플레이할 수 있습니다. 정식 반영 시점은 아직 공지되지 않았습니다.</p></details>
+            <details><summary>얼리액세스는 언제 끝나나요?</summary><p>개발사는 전작이 약 1년 반 걸렸다며 이번에도 1~2년 정도를 예상한다고 답했습니다. 정식 출시일은 정해지지 않았습니다.</p></details>
+            <details><summary>협동은 몇 명까지 되나요?</summary><p>온라인 최대 4인입니다. 승천 단계는 싱글과 따로 오르고, 파티에서는 가장 낮은 승천까지만 선택할 수 있습니다.</p></details>
+            <details><summary>세이브는 자동으로 백업되나요?</summary><p>스팀 클라우드를 지원합니다. 모드 세이브는 첫 실행 때 별도 폴더로 복사되며 원본과 분리됩니다.</p></details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="nx-rail" aria-label="패치 요약과 공식 스크린샷">
+    <div class="nx-card">
+      <div class="nx-ch"><h3>지금 패치</h3><span class="nx-sp mono">2026-12-15</span></div>
+      <div class="nx-cb">
+        <div class="nx-big"><b>v0.111.1</b><span>정식 · 2026-11-17</span></div>
+        <div style="margin-top:9px">
+          <div class="patchrow"><b>정식</b><span>Major Update #3 — 폼 VFX, Aeonglass 애니메이션, 번체 중국어·인도네시아어, 키보드 전용 모드</span></div>
+          <div class="patchrow"><b>베타</b><span>v0.115.0 — 더 풀·네크로바인더 밸런스, Aeonglass 보스 테마, 모드 보안 규칙</span></div>
+          <div class="patchrow"><b>신규</b><span>더 풀(캐릭터) · Blitz · Dread — 정식 미반영</span></div>
+          <div class="patchrow"><b>다음</b><span>공지 없음 — v0.115.0이 연휴 전 마지막 정기 패치(핫픽스 제외)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nx-card">
+      <div class="nx-ch"><h3>캐릭터 바로가기</h3><span class="nx-sp">카드 표로 이동</span></div>
+      <div class="nx-cb">
+        <ul class="nx-linklist" id="rail-chars"></ul>
+      </div>
+    </div>
+
+    <div class="nx-card">
+      <div class="nx-ch"><h3>공식 스크린샷</h3><span class="nx-sp">스팀 상점</span></div>
+      <div class="nx-cb">
+        <div class="st-gal" id="gallery"></div>
+        <p class="nx-note" style="margin-top:8px">Mega Crit이 스팀 상점에 올린 이미지입니다. 누르면 크게 볼 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="nx-card">
+      <div class="nx-ch"><h3>공식 링크</h3></div>
+      <div class="nx-cb">
+        <ul class="nx-linklist">
+          <li><a href="https://store.steampowered.com/app/2868840/" target="_blank" rel="noopener nofollow">스팀 상점 <span class="nx-sp">₩27,000</span></a></li>
+          <li><a href="https://store.steampowered.com/news/app/2868840" target="_blank" rel="noopener nofollow">패치 노트(스팀 뉴스) <span class="nx-sp">v0.115.0</span></a></li>
+          <li><a href="https://www.megacrit.com/" target="_blank" rel="noopener nofollow">Mega Crit 공식 <span class="nx-sp">FAQ</span></a></li>
+          <li><a href="https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2_Wiki" target="_blank" rel="noopener nofollow">영문 위키 <span class="nx-sp">카드·유물</span></a></li>
+          <li><a href="https://sts2.gg/patch-notes" target="_blank" rel="noopener nofollow">패치 아카이브 <span class="nx-sp">STS2.GG</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="nx-card">
+      <div class="nx-cb">
+        <p class="nx-note">
+          카드·유물 수치는 정식 v0.111.1 시점 데이터이고, 더 풀 관련 수치는 v0.114.0·v0.115.0 베타 공지에서 인용했습니다.
+          얼리액세스라 패치마다 달라질 수 있습니다. NEXA는 Mega Crit과 무관한 비공식 정보 사이트입니다.
+        </p>
+      </div>
+    </div>
+  </aside>
+</div>
+
+
+<section class="nx-comments" aria-labelledby="nx-comments-title">
+  <div class="nx-comments-inner">
+    <div class="nx-comments-head">
+      <h2 class="nx-comments-title" id="nx-comments-title"><span class="nx-comments-dot" aria-hidden="true"></span>커뮤니티 · 공략 제보 &amp; 팁 공유</h2>
+      <p class="nx-comments-desc">빌드·각성·파밍 팁, 수치 오류 제보를 GitHub Discussions에 남겨 주세요. GitHub 계정으로 바로 참여할 수 있습니다.</p>
+    </div>
+    <div class="nx-comments-body">
+      <script src="https://giscus.app/client.js"
+              data-repo="GoldMir-95/goldmir-95.github.io"
+              data-repo-id="R_kgDOWTwN6g"
+              data-category="General"
+              data-category-id="DIC_kwDOWTwN6s4DNiDc"
+              data-mapping="pathname"
+              data-strict="0"
+              data-reactions-enabled="1"
+              data-emit-metadata="0"
+              data-input-position="top"
+              data-theme="dark"
+              data-lang="ko"
+              data-loading="lazy"
+              crossorigin="anonymous"
+              async></script>
+    </div>
+    <p class="nx-comments-foot">댓글은 이 페이지 주소를 기준으로 GitHub Discussions 스레드에 쌓입니다. <a href="https://github.com/GoldMir-95/goldmir-95.github.io/discussions" rel="noopener nofollow" target="_blank">GitHub에서 토론 열기</a></p>
+  </div>
+</section>
+<script>
+(function () {
+  var ORIGIN = "https://giscus.app";
+  function currentTheme() {
+    var t = document.documentElement.dataset.theme;
+    if (t === "light" || t === "dark") return t;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  }
+  function sync() {
+    var box = document.querySelector(".nx-comments-body");
+    var frame = box && box.querySelector("iframe.giscus-frame");
+    if (!frame || !frame.contentWindow) return;
+    try { frame.contentWindow.postMessage({ giscus: { setConfig: { theme: currentTheme() } } }, ORIGIN); } catch (e) {}
+  }
+  var queued = false;
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    setTimeout(function () { queued = false; sync(); }, 60);
+  }
+  try {
+    new MutationObserver(function (records) {
+      for (var i = 0; i < records.length; i++) {
+        if (records[i].attributeName === "data-theme") { schedule(); return; }
+      }
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    var box = document.querySelector(".nx-comments-body");
+    if (box) new MutationObserver(schedule).observe(box, { childList: true });
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(prefers-color-scheme: light)");
+      if (mq.addEventListener) mq.addEventListener("change", schedule);
+    }
+  } catch (e) {}
+  window.addEventListener("load", schedule);
+  schedule();
+  setTimeout(schedule, 1500);
+})();
+</script>
+<footer class="foot">
+  <div class="nx-shell foot-inner">
+    <div>
+      <p class="foot-brand">NEXA</p>
+      <p class="foot-note">
+        카드 코스트·희귀도·효과 문구는 STS2.GG 카드 데이터(2026-12-15 확인)와 Slay the Spire 2 위키를 대조했고,
+        캐릭터 체력·시작 유물·전용 유물은 위키 캐릭터 문서, 패치 내용은 스팀 뉴스의 공식 패치 노트(v0.113.0·v0.114.0·v0.115.0·v0.111.1)를 따랐습니다.
+        티어(S·A·B)는 NEXA의 편집 평가이며 공식 통계가 아닙니다. Slay the Spire 2는 Mega Crit Games의 상표이며, 이 사이트는 개발사와 무관한 비공식 팬 정보 사이트입니다.
+      </p>
+    </div>
+    <ul class="foot-links">
+      <li><a href="/">NEXA 홈</a></li>
+      <li><a href="/ko/">한국어 허브</a></li>
+      <li><a href="/tft/">롤토체스</a></li>
+      <li><a href="/wuwa/">명조</a></li>
+      <li><a href="/arc-raiders/">ARC Raiders</a></li>
+      <li><a href="/pokemon/">포켓몬 챔피언스</a></li>
+      <li><a href="/ko/privacy/">개인정보처리방침</a></li>
+      <li><a href="/ko/contact/">문의</a></li>
+      <li><a href="https://store.steampowered.com/app/2868840/" target="_blank" rel="noopener nofollow">스팀 상점</a></li>
+      <li><a href="https://www.megacrit.com/press-kits/slay-the-spire-2/" target="_blank" rel="noopener nofollow">공식 프레스킷</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="st-modal" id="lightbox" role="dialog" aria-modal="true" aria-label="공식 스크린샷 크게 보기" onclick="if(event.target===this)closeShot()">
+  <div class="st-modal-inner">
+    <img id="lightbox-img" src="" alt="슬레이 더 스파이어 2 공식 스크린샷">
+    <p class="st-modal-cap"><span id="lightbox-cap">공식 스팀 상점 스크린샷 · Mega Crit</span><button type="button" onclick="closeShot()">닫기 ✕</button></p>
+  </div>
+</div>
+
+<script id="st-data" type="application/json">{"meta":{"checked":"2026-12-15","main":"v0.111.1","mainDate":"2026-11-17","beta":"v0.115.0","betaDate":"2026-12-11"},"chars":[{"id":"ironclad","ko":"아이언클래드","en":"Ironclad","mark":"I","tag":"힘 · 취약 · 소진","line":"마지막 아이언클래드 병사 — 검과 화염으로 적을 부순다.","hp":80,"hp2":64,"energy":3,"relic":{"n":"Burning Blood","r":"시작","d":"At the end of combat, heal 6 HP."},"boss":"Black Blood","deck":["Strike ×5","Defend ×4","Bash ×1"],"unlock":"처음부터 해금","pool":"일반 20 · 고급 35 · 희귀 25 (+ 협동 전용 5)","note":"체력 80으로 전 캐릭터 중 가장 높고, 힘(Strength) 공급이 가장 많습니다. 취약·자해·소진 세 축이 카드 풀 전체를 관통합니다.","arche":[{"id":"str","name":"힘 성장","lvl":"쉬움","win":"힘을 쌓고 다중타·광역기로 마무리","core":["Demon Form","Inflame","Setup Strike","Fight Me!"],"ext":["Rupture","Sword Boomerang","Whirlwind","Bludgeon","Uppercut"],"relics":["Ruined Helmet","Brimstone"],"tip":"힘은 곱해지는 피해가 아니라 더해지는 피해입니다. 다중타(Whirlwind·Sword Boomerang)나 연타(Bludgeon)와 붙여야 값이 나옵니다."},{"id":"vuln","name":"취약 폭딜","lvl":"보통","win":"취약을 2~3중으로 겹쳐 한 턴에 끝낸다","core":["Bash","Tremble","Dominate","Cruelty","Molten Fist"],"ext":["Bully","Dismantle","Break","Colossus","Uppercut"],"relics":["Paper Phrog"],"tip":"Paper Phrog가 있으면 취약 증폭이 50%→75%로 올라가 취약 빌드의 값이 확 달라집니다."},{"id":"exhaust","name":"소진 엔진","lvl":"보통","win":"덱을 태워 블록·드로우·딜을 동시에 회수","core":["Corruption","Feel No Pain","Dark Embrace","Fiend Fire"],"ext":["Burning Pact","Second Wind","Ashen Strike","Pact's End","Howl from Beyond","Midnight"],"relics":["Charon's Ashes"],"tip":"Corruption은 스킬을 0코스트로 만들고 소진시킵니다. Feel No Pain·Dark Embrace가 깔려 있으면 스킬 한 장이 블록 3과 드로우 1로 바뀝니다."},{"id":"block","name":"블록 전환","lvl":"어려움","win":"블록을 쌓아 두고 그 블록으로 때린다","core":["Barricade","Body Slam","Juggernaut","Impervious"],"ext":["Unmovable","Expect a Fight","Evil Eye","Flame Barrier"],"relics":["Self-Forming Clay"],"tip":"Barricade 전에는 블록이 매 턴 사라지므로 Body Slam이 약합니다. Barricade를 먼저 깔고 블록 카드 밀도를 올리는 순서가 중요합니다."}],"cards":[{"n":"Demon Form","t":"S","c":"3","k":"Power","r":"Rare","d":"At the start of your turn, gain 3 Strength."},{"n":"Corruption","t":"S","c":"3","k":"Power","r":"Ancient","d":"Skills cost 0. Whenever you play a Skill, Exhaust it."},{"n":"Barricade","t":"S","c":"3","k":"Power","r":"Rare","d":"Block is not removed at the start of your turn."},{"n":"Dominate","t":"S","c":"1","k":"Skill","r":"Rare","d":"Apply 1 Vulnerable. Gain 1 Strength for each Vulnerable on the enemy. Exhaust."},{"n":"Inflame","t":"A","c":"1","k":"Power","r":"Uncommon","d":"Gain 2 Strength."},{"n":"Feel No Pain","t":"A","c":"1","k":"Power","r":"Uncommon","d":"Whenever a card is Exhausted, gain 3 Block."},{"n":"Dark Embrace","t":"A","c":"2","k":"Power","r":"Rare","d":"Whenever a card is Exhausted, draw 1 card."},{"n":"Fiend Fire","t":"A","c":"2","k":"Attack","r":"Rare","d":"Exhaust your Hand. Deal 7 damage for each card Exhausted. Exhaust."},{"n":"Body Slam","t":"A","c":"1","k":"Attack","r":"Common","d":"Deal damage equal to your Block."},{"n":"Bash","t":"B","c":"2","k":"Attack","r":"Basic","d":"Deal 8 damage. Apply 2 Vulnerable."},{"n":"Shrug It Off","t":"B","c":"1","k":"Skill","r":"Common","d":"Gain 8 Block. Draw 1 card."},{"n":"Uppercut","t":"B","c":"2","k":"Attack","r":"Uncommon","d":"Deal 13 damage. Apply 1 Weak. Apply 1 Vulnerable."},{"n":"Molten Fist","t":"B","c":"1","k":"Attack","r":"Common","d":"Deal 10 damage. Double the enemy's Vulnerable. Exhaust."}],"relics":[{"n":"Burning Blood","r":"시작","d":"At the end of combat, heal 6 HP."},{"n":"Red Skull","r":"일반","d":"While your HP is at or below 50%, you have 3 additional Strength."},{"n":"Paper Phrog","r":"고급","d":"Enemies with Vulnerable take 75% more damage rather than 50%.","s":1},{"n":"Self-Forming Clay","r":"고급","d":"Whenever you lose HP in combat, gain 3 Block next turn."},{"n":"Charon's Ashes","r":"희귀","d":"Whenever you Exhaust a card, deal 3 damage to ALL enemies.","s":1},{"n":"Demon Tongue","r":"희귀","d":"The first time you lose HP on your turn, heal HP equal to the amount lost."},{"n":"Ruined Helmet","r":"희귀","d":"The first time you gain Strength each combat, double the amount gained."},{"n":"Brimstone","r":"상점","d":"At the start of your turn, gain 2 Strength and ALL enemies gain 1 Strength."}],"potions":["Blood Potion (일반)","Ashwater (고급)","Soldier's Stew (희귀)"]},{"id":"silent","ko":"사일런트","en":"Silent","mark":"S","tag":"독 · 시브 · 버리기","line":"첨탑 밖에서 온 사냥꾼 — 찌르고 독을 먹인다.","hp":70,"hp2":56,"energy":3,"relic":{"n":"Ring of the Snake","r":"시작","d":"At the start of each combat, draw 2 additional cards."},"boss":"Ring of the Drake","deck":["Strike ×5","Defend ×5","Neutralize ×1","Survivor ×1"],"unlock":"아이언클래드로 1회 완주(패배 가능)","pool":"일반 20 · 고급 35 · 희귀 25 (+ 협동 전용 5)","note":"체력 70으로 낮은 대신 시작 덱이 가장 두껍고, 적 방어용 약화(Weak)·민첩(Dexterity)·무형(Intangible) 접근이 좋습니다. 에너지 생성 카드가 거의 없어 Sly(버리면 무료)가 곧 자원입니다.","arche":[{"id":"poison","name":"독","lvl":"쉬움","win":"독을 쌓아 두고 턴을 넘긴다","core":["Noxious Fumes","Deadly Poison","Accelerant","Bubble Bubble"],"ext":["Haze","Snakebite","Bouncing Flask","Envenom","Corrosive Wave"],"relics":["Snecko Skull"],"tip":"독은 턴 종료 시마다 1씩 줄면서 피해를 줍니다. Accelerant가 깔리면 같은 독이 두 번 터져 누적 속도가 두 배가 됩니다."},{"id":"shiv","name":"시브","lvl":"보통","win":"시브를 대량 생성해 Accuracy로 증폭","core":["Blade Dance","Accuracy","Afterimage","Infinite Blades"],"ext":["Cloak and Dagger","Hidden Daggers","Phantom Blades","Blade of Ink","Finisher","Fan of Knives","Knife Trap"],"relics":["Helical Dart","Ninja Scroll"],"tip":"시브는 0코스트 4피해 카드입니다. Accuracy 1장당 시브 피해가 4씩 올라가므로 시브 생성 카드 수보다 Accuracy·Afterimage가 먼저입니다."},{"id":"discard","name":"버리기 · Sly","lvl":"어려움","win":"버리기 트리거로 무료 카드와 딜을 동시에","core":["Well-Laid Plans","Acrobatics","Prepared","Reflex","Hand Trick","Master Planner"],"ext":["Expertise","Memento Mori","Tactician","Calculated Gamble"],"relics":["Tingsha","Tough Bandages"],"tip":"Sly 카드는 버려지는 순간 무료로 발동합니다. 버리기 카드가 3장 이상일 때 Tingsha·Tough Bandages가 붙으면 버리는 행위 자체가 딜·블록이 됩니다."},{"id":"def","name":"회피 · 방어","lvl":"보통","win":"민첩·약화·무형으로 버티며 독으로 마무리","core":["Footwork","Leg Sweep","Wraith Form","Backflip"],"ext":["Abrasive","Blur","Piercing Wail","Shadowmeld","Anticipate"],"relics":["Paper Krane"],"tip":"Wraith Form은 무형 2턴을 주고 매 턴 민첩을 1 깎습니다 — 짧게 버티고 그 사이에 끝내는 카드입니다."}],"cards":[{"n":"Wraith Form","t":"S","c":"3","k":"Power","r":"Ancient","d":"Gain 2 Intangible. At the start of your turn, lose 1 Dexterity."},{"n":"Noxious Fumes","t":"S","c":"1","k":"Power","r":"Uncommon","d":"At the start of your turn, apply 2 Poison to ALL enemies."},{"n":"Accuracy","t":"S","c":"1","k":"Power","r":"Uncommon","d":"Shivs deal 4 additional damage."},{"n":"Well-Laid Plans","t":"S","c":"2","k":"Power","r":"Rare","d":"At the end of your turn, you no longer discard your Hand."},{"n":"Blade Dance","t":"A","c":"1","k":"Skill","r":"Common","d":"Add 3 Shivs into your Hand. Exhaust."},{"n":"Footwork","t":"A","c":"1","k":"Power","r":"Uncommon","d":"Gain 2 Dexterity."},{"n":"Accelerant","t":"A","c":"1","k":"Power","r":"Uncommon","d":"Poison is triggered 1 additional time."},{"n":"Afterimage","t":"A","c":"1","k":"Power","r":"Rare","d":"Whenever you play a card, gain 1 Block."},{"n":"Adrenaline","t":"A","c":"0","k":"Skill","r":"Rare","d":"Gain 1 Energy. Draw 2 cards. Exhaust."},{"n":"Neutralize","t":"B","c":"0","k":"Attack","r":"Basic","d":"Deal 3 damage. Apply 1 Weak."},{"n":"Dagger Spray","t":"B","c":"1","k":"Attack","r":"Common","d":"Deal 4 damage to ALL enemies twice."},{"n":"Deadly Poison","t":"B","c":"1","k":"Skill","r":"Common","d":"Apply 5 Poison."},{"n":"Memento Mori","t":"B","c":"1","k":"Attack","r":"Uncommon","d":"Deal 9 damage. Deals 4 additional damage for each card discarded this turn."}],"relics":[{"n":"Ring of the Snake","r":"시작","d":"At the start of each combat, draw 2 additional cards."},{"n":"Snecko Skull","r":"일반","d":"Whenever you apply Poison, apply an additional 1 Poison.","s":1},{"n":"Tingsha","r":"고급","d":"Whenever you discard a card during your turn, deal 3 damage to a random enemy for each card discarded.","s":1},{"n":"Twisted Funnel","r":"고급","d":"At the start of each combat, apply 4 Poison to ALL enemies."},{"n":"Helical Dart","r":"희귀","d":"Whenever you play a Shiv, gain 1 Dexterity this turn."},{"n":"Paper Krane","r":"희귀","d":"Enemies with Weak deal 40% less damage to you rather than 25%."},{"n":"Tough Bandages","r":"희귀","d":"Whenever you discard a card during your turn, gain 3 Block."},{"n":"Ninja Scroll","r":"상점","d":"At the start of each combat, add 3 Shivs into your Hand."}],"potions":["Poison Potion (일반)","Cunning Potion (고급)","Ghost in a Jar (희귀)"]},{"id":"regent","ko":"리젠트","en":"Regent","mark":"R","tag":"별 · 단련 · 창조","line":"별의 왕좌를 이을 자 — 우주를 다루지만 일은 부하가 한다.","hp":75,"hp2":60,"energy":3,"relic":{"n":"Divine Right","r":"시작","d":"At the start of each combat, gain 3 Star."},"boss":"Divine Destiny","deck":["Strike ×4","Defend ×4","Falling Star ×1","Venerate ×1"],"unlock":"사일런트로 1회 완주(패배 가능)","pool":"일반 20 · 고급 35 · 희귀 25 (+ 협동 전용 5)","note":"에너지와 별도로 별(Stars) 자원을 씁니다. 별은 턴이 지나도 남아서, 모아 두었다가 한 턴에 몰아 쓰는 설계가 가능합니다.","arche":[{"id":"star","name":"별","lvl":"보통","win":"별을 모아 고성능 카드로 한 턴에 몰아친다","core":["Falling Star","Venerate","Glow","Alignment"],"ext":["Comet","Stardust","Guiding Star","Resonance","Seven Stars","Cloak of Stars"],"relics":["Galactic Dust"],"tip":"별은 리셋되지 않는 두 번째 마나입니다. 3턴쯤 모아 Comet(33피해·약화·취약)이나 X코스트 Stardust로 터뜨리는 것이 기본 패턴입니다."},{"id":"forge","name":"단련 · 군주의 검","lvl":"보통","win":"군주의 검 한 자루에 모든 피해를 싣는다","core":["Refine Blade","Spoils of Battle","Wrought in War","Sword Sage"],"ext":["Summon Forth","Seeking Edge","Furnace","Parry"],"relics":["Fencing Manual"],"tip":"Sovereign Blade는 2코스트 유지(Retain) 공격으로, 단련할 때마다 피해가 영구히 올라갑니다. Sword Sage의 Replay를 붙이면 한 장이 두 번 들어갑니다."},{"id":"create","name":"창조 · 소환","lvl":"어려움","win":"카드를 만들어 블록·힘으로 환원한다","core":["BEGONE!","CHARGE!!","GUARDS!!!","Pillar of Creation","Arsenal"],"ext":["Spectrum Shift","Bundle of Joy","Supermassive","The Smith","Hidden Cache"],"relics":["Vitruvian Minion"],"tip":"Pillar of Creation은 카드를 만들 때마다 블록, Arsenal은 힘을 줍니다. 소환 카드 3종은 한 번 쓰면 사라지므로(단일 사용) 타이밍이 전부입니다."}],"cards":[{"n":"Sovereign Blade","t":"S","c":"2","k":"Attack","r":"Token","d":"Retain. Deal 10 damage."},{"n":"Comet","t":"S","c":"0","k":"Attack","r":"Rare","d":"Deal 33 damage. Apply 3 Weak. Apply 3 Vulnerable."},{"n":"Stardust","t":"S","c":"X","k":"Attack","r":"Uncommon","d":"Deal 5 damage to a random enemy X times."},{"n":"Supermassive","t":"S","c":"1","k":"Attack","r":"Uncommon","d":"Deal 5 damage. Deals 3 additional damage for each card you created this combat."},{"n":"Venerate","t":"A","c":"1","k":"Skill","r":"Basic","d":"Gain 2 Star."},{"n":"Glow","t":"A","c":"1","k":"Skill","r":"Common","d":"Gain 1 Star. Draw 1 card. Next turn, draw 1 card."},{"n":"Summon Forth","t":"A","c":"1","k":"Skill","r":"Uncommon","d":"Put Sovereign Blade into your Hand from anywhere. Forge 8."},{"n":"Pillar of Creation","t":"A","c":"1","k":"Power","r":"Uncommon","d":"Whenever you create a card, gain 2 Block."},{"n":"Falling Star","t":"B","c":"0","k":"Attack","r":"Basic","d":"Deal 8 damage. Apply 1 Weak. Apply 1 Vulnerable."},{"n":"Alignment","t":"B","c":"0","k":"Skill","r":"Uncommon","d":"Gain 2 Energy."},{"n":"Refine Blade","t":"B","c":"1","k":"Skill","r":"Common","d":"Forge 9. Next turn, gain 1 Energy."},{"n":"Sword Sage","t":"B","c":"2","k":"Power","r":"Rare","d":"Sovereign Blade gains Replay 1."},{"n":"Bundle of Joy","t":"B","c":"1","k":"Skill","r":"Rare","d":"Add 3 random Colorless cards into your Hand. Exhaust."}],"relics":[{"n":"Divine Right","r":"시작","d":"At the start of each combat, gain 3 Star."},{"n":"Fencing Manual","r":"일반","d":"At the start of each combat, Forge 10.","s":1},{"n":"Galactic Dust","r":"고급","d":"For every 10 Star spent, gain 10 Block."},{"n":"Regalite","r":"고급","d":"The first time you create a card each turn, gain 6 Block.","s":1},{"n":"Lunar Pastry","r":"희귀","d":"At the end of your turn, gain 1 Star."},{"n":"Mini Regent","r":"희귀","d":"The first time you spend 1 Star each turn, gain 1 Strength."},{"n":"Orange Dough","r":"희귀","d":"At the start of each combat, add 2 random Colorless cards into your Hand."},{"n":"Vitruvian Minion","r":"상점","d":"Cards containing “Minion” deal double damage and gain double Block."}],"potions":["Star Potion (일반)","King's Courage (고급)","Cosmic Concoction (희귀)"]},{"id":"necrobinder","ko":"네크로바인더","en":"Necrobinder","mark":"N","tag":"오스티 · 둠 · 영혼","line":"복수를 노리는 첨탑 태생 리치 — 왼손 오스티와 함께 싸운다.","hp":66,"hp2":52,"energy":3,"relic":{"n":"Bound Phylactery","r":"시작","d":"At the start of your turn, Summon 1."},"boss":"Phylactery Unbound","deck":["Strike ×4","Defend ×4","Bodyguard ×1","Unleash ×1"],"unlock":"리젠트로 1회 완주(패배 가능)","pool":"일반 20 · 고급 35 · 희귀 25 (+ 협동 전용 5)","note":"체력 66으로 가장 낮지만, 오스티가 피해를 대신 받습니다. 둠(Doom)은 피해가 아니라 처형이라 블록을 무시합니다.","arche":[{"id":"osty","name":"오스티","lvl":"쉬움","win":"오스티를 키워 딜과 방어를 동시에 맡긴다","core":["Unleash","Bodyguard","Summon","Squeeze","Sic 'Em"],"ext":["Sacrifice","Protector","Calcify","Invoke","Reanimate"],"relics":["Bone Flute"],"tip":"Summon은 살아 있는 오스티의 최대 체력을 올립니다. 오스티가 맞아도 넥크로바인더의 약화 같은 디버프는 오스티 공격에 영향이 없습니다."},{"id":"doom","name":"둠 처형","lvl":"보통","win":"둠을 쌓아 블록을 무시하고 잘라낸다","core":["Blight Strike","Death March","Sow","Scourge"],"ext":["Countdown","Oblivion","End of Days","Reaper Form","Putrefy"],"relics":["Funerary Mask"],"tip":"둠은 적 턴 종료에 체력 이하이면 즉사시킵니다. 블록·무형을 무시하므로 카이저 크랩 같은 방어형 보스에 특히 강합니다."},{"id":"soul","name":"영혼 · 에테리얼","lvl":"어려움","win":"영혼으로 덱을 돌리며 대형 공격을 꽂는다","core":["Soul Storm","Haunt","Spirit of Ash","Pull from Below","Lethality"],"ext":["Bury","The Scythe","Transfigure","Eidolon","Seance","Dredge"],"relics":["Big Hat","Bookmark"],"tip":"영혼(Soul)은 0코스트로 2장을 뽑는 토큰입니다. Lethality·Bury·The Scythe를 Transfigure의 Replay로 묶으면 한 턴 최대 피해가 나옵니다."},{"id":"energy","name":"에너지 · 유지","lvl":"보통","win":"에너지를 벌어 유지(Retain) 카드를 반복 사용","core":["Friendship","Demesne","Borrowed Time","Reap","Eradicate"],"ext":["Snap","Sculpting Strike","Soulbound","Veilpiercer"],"relics":["Ivory Tile"],"tip":"에너지 생성 카드가 많은 편이라 Reap·Eradicate처럼 유지되는 고코스트 카드를 매 턴 다시 쓰는 운영이 가능합니다."}],"cards":[{"n":"Reaper Form","t":"S","c":"3","k":"Power","r":"Rare","d":"Whenever Attacks deal damage, apply that much Doom."},{"n":"End of Days","t":"S","c":"3","k":"Skill","r":"Rare","d":"Apply 29 Doom to ALL enemies. Kill enemies with at least as much Doom as HP."},{"n":"The Scythe","t":"S","c":"2","k":"Attack","r":"Rare","d":"Deal 13 damage. Permanently increase this card's damage by 5. Exhaust."},{"n":"Sacrifice","t":"S","c":"1","k":"Skill","r":"Rare","d":"Retain. If Osty is alive, he dies and you gain Block equal to triple his Max HP."},{"n":"Blight Strike","t":"A","c":"1","k":"Attack","r":"Common","d":"Deal 8 damage. Apply Doom equal to damage dealt."},{"n":"Soul Storm","t":"A","c":"1","k":"Attack","r":"Rare","d":"Deal 9 damage. Deals 4 additional damage for each Soul in your Exhaust Pile."},{"n":"Haunt","t":"A","c":"1","k":"Power","r":"Uncommon","d":"Whenever you play a Soul, a random enemy loses 7 HP."},{"n":"Squeeze","t":"A","c":"3","k":"Attack","r":"Rare","d":"Osty deals 25 damage. Deals 5 additional damage for ALL your other Osty Attacks."},{"n":"Bury","t":"A","c":"4","k":"Attack","r":"Uncommon","d":"Deal 52 damage."},{"n":"Unleash","t":"B","c":"1","k":"Attack","r":"Basic","d":"Osty deals 6 damage. Deals additional damage equal to Osty's current HP."},{"n":"Bodyguard","t":"B","c":"1","k":"Skill","r":"Basic","d":"Summon 5."},{"n":"Death March","t":"B","c":"1","k":"Attack","r":"Uncommon","d":"Deal 8 damage. Deals 4 additional damage for each card drawn during your turn."},{"n":"Spirit of Ash","t":"B","c":"1","k":"Power","r":"Rare","d":"Whenever you play an Ethereal card, gain 4 Block."}],"relics":[{"n":"Bound Phylactery","r":"시작","d":"At the start of your turn, Summon 1."},{"n":"Bone Flute","r":"일반","d":"Whenever Osty attacks, gain 2 Block."},{"n":"Book Repair Knife","r":"고급","d":"Whenever a non-Minion enemy dies to Doom, heal 3 HP."},{"n":"Funerary Mask","r":"고급","d":"At the start of each combat, add 3 Souls into your Draw Pile.","s":1},{"n":"Big Hat","r":"희귀","d":"At the start of each combat, add 2 random Ethereal cards into your Hand."},{"n":"Bookmark","r":"희귀","d":"At the end of each turn, lower the cost of a random Retained card by 1 until played."},{"n":"Ivory Tile","r":"희귀","d":"Whenever you play a card that costs 3 Energy or more, gain 1 Energy."},{"n":"Undying Sigil","r":"상점","d":"Enemies with at least as much Doom as HP deal 50% less damage.","s":1}],"potions":["Potion of Doom (일반)","Bone Brew (고급)","Pot of Ghouls (희귀)"]},{"id":"defect","ko":"디펙트","en":"Defect","mark":"D","tag":"오브 · 파워 · 상태이상","line":"살아남기 위해 스스로를 개조하는 자동인형 — 오브 기술로 싸운다.","hp":75,"hp2":60,"energy":3,"relic":{"n":"Cracked Core","r":"시작","d":"At the start of each combat, Channel 1 Lightning."},"boss":"Infused Core","deck":["Strike ×4","Defend ×4","Zap ×1","Dualcast ×1"],"unlock":"네크로바인더로 1회 완주(패배 가능)","pool":"일반 20 · 고급 35 · 희귀 25 (+ 협동 전용 5)","note":"오브 슬롯을 채우고 비우는 리듬이 핵심입니다. 다른 캐릭터보다 파워 카드와 0코스트 카드 비중이 높아, 초반보다 중반 이후에 강해집니다.","arche":[{"id":"orb","name":"오브","lvl":"보통","win":"번개·서리 오브를 계속 채우고 터뜨린다","core":["Zap","Cold Snap","Dualcast","Loop","Glacier"],"ext":["Barrage","Ball Lightning","Coolheaded","Tempest","Capacitor","Chaos"],"relics":["Data Disk","Gold-Plated Cables"],"tip":"오브 슬롯이 가득 차면 가장 오른쪽 오브가 자동으로 Evoke됩니다. Loop는 그 오른쪽 오브의 패시브를 매 턴 한 번 더 발동시킵니다."},{"id":"power","name":"파워 중첩","lvl":"어려움","win":"파워를 쌓아 턴마다 자동으로 굴러가게 만든다","core":["Creative AI","Echo Form","Biased Cognition","Defragment"],"ext":["Signal Boost","Subroutine","Machine Learning","Buffer","Storm"],"relics":["Power Cell","Metronome"],"tip":"파워는 한 장씩은 약하지만 서로를 증폭합니다. Creative AI로 파워를 계속 공급하면 덱이 스스로 커집니다."},{"id":"status","name":"상태이상 전환","lvl":"보통","win":"상태이상을 만들어 딜·드로우로 바꾼다","core":["Flak Cannon","TURBO","Overclock","Trash to Treasure"],"ext":["Gunk Up","Compact","Scavenge","Compile Driver"],"relics":["Symbiotic Virus"],"tip":"Flak Cannon은 상태이상을 전부 소진하며 그 수만큼 광역 피해를 줍니다. TURBO·Overclock으로 상태이상을 스스로 만들어 탄약으로 쓰는 구조입니다."},{"id":"zero","name":"0코스트","lvl":"어려움","win":"0코스트 카드를 회수해 같은 턴에 계속 쓴다","core":["Claw","FTL","Beam Cell","Go for the Eyes","All for One"],"ext":["Scrape","Feral","Null","Rocket Punch","Helix Drill"],"relics":["Emotion Chip"],"tip":"All for One은 버린 0코스트 카드를 전부 손으로 되돌립니다. 0코스트 카드가 8장 이상일 때 실질 피해가 급격히 올라갑니다."}],"cards":[{"n":"Echo Form","t":"S","c":"3","k":"Power","r":"Rare","d":"Ethereal. The first card you play each turn is played an extra time."},{"n":"Biased Cognition","t":"S","c":"1","k":"Power","r":"Ancient","d":"Gain 5 Focus. At the start of your turn, lose 1 Focus."},{"n":"Creative AI","t":"S","c":"3","k":"Power","r":"Rare","d":"At the start of your turn, add a random Power into your Hand."},{"n":"Multi-Cast","t":"S","c":"X","k":"Skill","r":"Rare","d":"Evoke your rightmost Orb X times."},{"n":"Defragment","t":"A","c":"1","k":"Power","r":"Rare","d":"Gain 1 Focus."},{"n":"Loop","t":"A","c":"1","k":"Power","r":"Uncommon","d":"At the start of your turn, trigger the passive ability of your rightmost Orb."},{"n":"All for One","t":"A","c":"2","k":"Attack","r":"Rare","d":"Deal 10 damage. Put ALL 0-cost cards from your Discard Pile into your Hand."},{"n":"Flak Cannon","t":"A","c":"2","k":"Attack","r":"Rare","d":"Exhaust ALL your Status cards. Deal 8 damage to a random enemy for each card Exhausted."},{"n":"Glacier","t":"A","c":"2","k":"Skill","r":"Uncommon","d":"Gain 6 Block. Channel 2 Frost."},{"n":"Zap","t":"B","c":"1","k":"Skill","r":"Basic","d":"Channel 1 Lightning."},{"n":"Dualcast","t":"B","c":"1","k":"Skill","r":"Basic","d":"Evoke your rightmost Orb twice."},{"n":"Beam Cell","t":"B","c":"0","k":"Attack","r":"Common","d":"Deal 3 damage. Apply 1 Vulnerable."},{"n":"Claw","t":"B","c":"0","k":"Attack","r":"Common","d":"Deal 3 damage. Increase the damage of ALL Claw cards by 2 this combat."}],"relics":[{"n":"Cracked Core","r":"시작","d":"At the start of each combat, Channel 1 Lightning."},{"n":"Data Disk","r":"일반","d":"Start each combat with 1 Focus."},{"n":"Gold-Plated Cables","r":"고급","d":"Your rightmost Orb triggers its passive an additional time.","s":1},{"n":"Symbiotic Virus","r":"고급","d":"At the start of each combat, Channel 1 Dark."},{"n":"Emotion Chip","r":"희귀","d":"If you lost HP during the previous turn, trigger the passive ability of all Orbs at the start of your turn.","s":1},{"n":"Metronome","r":"희귀","d":"The first time you Channel 7 Orbs each combat, deal 30 damage to ALL enemies."},{"n":"Power Cell","r":"희귀","d":"At the start of each combat, add 2 zero-cost cards from your Draw Pile into your Hand."},{"n":"Runic Capacitor","r":"상점","d":"Start each combat with 3 additional Orb Slots."}],"potions":["Focus Potion (일반)","Potion of Capacity (고급)","Essence of Darkness (희귀)"]}],"fool":{"id":"fool","ko":"더 풀","en":"The Fool","mark":"F","tag":"화살 · 선율 · 슬픔","beta":true,"line":"수도를 뒤흔든 음악가 — 첨탑으로 도망쳐 왔다.","hp":77,"hp2":61,"energy":3,"relic":{"n":"Song Bow","r":"시작","d":"전투 시작 시 조준(Aim) 6을 얻습니다."},"boss":"Storyteller","deck":["Strike ×5","Defend ×4","Foolish Shot ×1"],"unlock":"디펙트로 1회 완주(패배 가능)","pool":"일반 20 · 고급 35 · 희귀 25 (+ 협동 전용 6)","note":"v0.113.0 베타에서 추가된 6번째 캐릭터. 화살(Arrow)은 적에게 박히면(Impaled) 회수 전까지 다른 사격 카드를 쓸 수 없어, 공격 3회·적 처치·회수 카드로 빼내는 순환이 핵심입니다. 카드 수치는 v0.114.0·v0.115.0 베타 공지 기준이라 계속 바뀝니다.","arche":[{"id":"aim","name":"조준 · 사격","lvl":"베타","win":"조준을 쌓아 한 발로 끝낸다","core":["Song Bow","Foolish Shot","Show Off"],"ext":["Arrow Stab","Twin Shot","Honing"],"relics":["Ocarina"],"tip":"Aim은 다음 사격의 피해를 올립니다. Show Off로 조준을 크게 쌓고 Impaled 상태를 회수 카드로 풀어 다시 쏘는 왕복이 기본입니다."},{"id":"melody","name":"선율","lvl":"베타","win":"세 선율을 겹쳐 카드 효율을 올린다","core":["Wah Melody","Cho Melody","Ki Melody"],"ext":["Wah Touch","Cho Limbs","Ki Verse","Harmonic Shield"],"relics":["Conductor's Baton"],"tip":"선율 카드는 Wah·Cho·Ki 세 갈래로, 보유한 선율 수를 참조하는 카드(Harmonic Shield·Steady Cadence)와 붙여야 값이 나옵니다."},{"id":"sad","name":"슬픔 소진","lvl":"베타","win":"슬픔(Sadness)을 태워 드로우·블록으로","core":["Optimism","Sorrowful Strike"],"ext":["Growth","Ennui","Dislike You"],"relics":["Fertilizer"],"tip":"Optimism은 손의 슬픔을 전부 소진하고 그 수만큼 뽑습니다. 슬픔을 만드는 카드와 함께 굴려야 합니다."}],"cards":[{"n":"Show Off","t":"-","c":"0","k":"Skill","r":"Rare","d":"Gain 5 Aim. If your next Shot kills an enemy, permanently increase this card's Aim by 3(4). Exhaust."},{"n":"Optimism","t":"-","c":"1","k":"Skill","r":"Rare","d":"Exhaust ALL Sadness in your Hand. Draw 1 card for each card Exhausted. Exhaust. (Lose Exhaust.)"},{"n":"Arrow Stab","t":"-","c":"2","k":"Attack","r":"Common","d":"Deal 13(15) damage. Gain 6(8) Aim."},{"n":"Twin Shot","t":"-","c":"1","k":"Attack","r":"Common","d":"Shoot an Arrow to deal 7(10) damage twice."},{"n":"Harmonic Shield","t":"-","c":"1","k":"Skill","r":"Uncommon","d":"Gain 5(7) Block. Gain Block an additional time for each Melody you have."},{"n":"Steady Cadence","t":"-","c":"0","k":"Skill","r":"Uncommon","d":"Draw a card for each Melody you have. Lose all Melodies. Exhaust. (Lose Exhaust.)"}],"relics":[{"n":"Song Bow","r":"시작","d":"전투 시작 시 조준(Aim) 6을 얻습니다."},{"n":"Exercise Mat","r":"일반","d":""},{"n":"Ocarina","r":"고급","d":""},{"n":"Whittling Knife","r":"고급","d":""},{"n":"Conductor's Baton","r":"희귀","d":""},{"n":"Fertilizer","r":"희귀","d":""},{"n":"Twine","r":"희귀","d":""},{"n":"Bizarre Lamp","r":"상점","d":""}],"potions":["Precision Potion (일반)","Bottled Song (고급)","Crystalline Euphoria (희귀)"]}}</script>
+<script>
+(function () {
+  'use strict';
+  var DATA = { meta: {}, chars: [], fool: null };
+  try { DATA = JSON.parse(document.getElementById('st-data').textContent); } catch (e) { /* 데이터 없이도 뼈대는 뜨게 */ }
+  var CHARS = DATA.chars || [];
+  var ALL = DATA.fool ? CHARS.concat([DATA.fool]) : CHARS;
+
+  var state = {
+    tab: 'cards',
+    char: CHARS.length ? CHARS[0].id : 'ironclad',
+    buildChar: CHARS.length ? CHARS[0].id : 'ironclad',
+    tier: 'all', arch: null, picks: {}
+  };
+
+  var SHOTS = [
+    { h: '1a373a95229aab0cfd97f553ecbe86092364bb9c', d: '1a373a95229aab0cfd97f553ecbe86092364bb9c' },
+    { h: 'f3af7cb9693b9c4b6a7555227db3fef943db3992', d: 'f3af7cb9693b9c4b6a7555227db3fef943db3992' },
+    { h: 'c3db69efd984ef012ae85c5b426663720152f0a4', d: 'c3db69efd984ef012ae85c5b426663720152f0a4' },
+    { h: '0fdb2940c0d367a40b2be6433daf12e3634089cf', d: '0fdb2940c0d367a40b2be6433daf12e3634089cf' },
+    { h: '18e8bda7bc4cdb37b90e0e2ce546967cbec87076', d: '18e8bda7bc4cdb37b90e0e2ce546967cbec87076' },
+    { h: '0aa6bff0eff26e37ccfdb07ad6cab52f8ab1ed4b', d: '0aa6bff0eff26e37ccfdb07ad6cab52f8ab1ed4b' }
+  ];
+  var SHOT_BASE = 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2868840/';
+  var SHOT_TAIL = '?t=1787169309';
+
+  var COOP = [
+    { c: '아이언클래드', list: ['Blaze', 'Demonic Shield', 'Outrage', 'Tank', 'Midnight'] },
+    { c: '사일런트', list: ['Blade Symphony', 'Concoct', 'Fade', 'Flanking', 'Sneaky'] },
+    { c: '리젠트', list: ['Largesse', 'Constellation', 'Plot', 'Hammer Time', 'Tutor'] },
+    { c: '네크로바인더', list: ['Legion of Bone', 'Soulbound', 'Underworld', 'Cacophony', 'Glimpse Beyond'] },
+    { c: '디펙트', list: ['Energy Surge', 'Hibernate', 'Ignition', 'Imitation Learning', 'One for All'] },
+    { c: '더 풀 (베타)', list: ['Compost', 'Enrapture', 'Yoga', 'Self Deprecate', 'Covering Fire', 'Ensemble'] }
+  ];
+
+  var COMBOS = [
+    { c: '아이언클래드', k: 'Corruption + Feel No Pain + Dark Embrace', v: '스킬이 0코스트로 소진될 때마다 블록 3과 드로우 1이 붙어, 스킬 한 장이 방어와 순환을 동시에 만듭니다.' },
+    { c: '아이언클래드', k: 'Barricade + Body Slam · Juggernaut', v: '블록이 턴을 넘겨 남기 때문에 Barricade 이후에는 쌓은 블록이 그대로 피해가 됩니다.' },
+    { c: '사일런트', k: 'Accuracy + Blade Dance · Infinite Blades', v: '시브 피해가 Accuracy 1장당 4씩 올라가 생성 카드 수보다 증폭 카드가 먼저입니다.' },
+    { c: '사일런트', k: 'Well-Laid Plans + Sly 카드 + Tingsha', v: '손을 버리지 않고 유지하면서 Sly 카드를 버리기 효과로 무료 발동, 버릴 때마다 추가 피해가 붙습니다.' },
+    { c: '리젠트', k: 'Forge + Sword Sage', v: '군주의 검(Sovereign Blade)에 Replay를 붙여 한 장으로 두 번 공격하고, 단련한 피해를 그대로 두 번 넣습니다.' },
+    { c: '리젠트', k: 'BEGONE! · CHARGE!! · GUARDS!!! + Pillar of Creation', v: '소환 카드가 만드는 미니언 카드 생성만으로 블록이 쌓이고, Arsenal까지 있으면 힘으로 환원됩니다.' },
+    { c: '리젠트', k: 'Stars 축적 + Comet · Stardust', v: '별은 턴이 지나도 남으므로 2~3턴 모아 두었다가 Comet(33피해+약화·취약)이나 별을 X개 쓰는 Stardust로 한 턴에 씁니다.' },
+    { c: '네크로바인더', k: 'Sacrifice + Bodyguard · Summon', v: '오스티 최대 체력의 3배를 블록으로 바꿉니다. Summon으로 체력을 불린 뒤 터뜨리는 순서가 핵심입니다.' },
+    { c: '네크로바인더', k: 'Reaper Form · End of Days + 고체력 보스', v: '둠은 체력 이하가 되면 블록을 무시하고 처형합니다. 방어형 보스에 특히 강합니다.' },
+    { c: '디펙트', k: 'Defragment · Biased Cognition + Lightning · Frost', v: '집중(Focus)이 오브 패시브·에보크 수치를 올려, 오브를 채우는 카드의 값이 같이 올라갑니다.' },
+    { c: '디펙트', k: 'Flak Cannon + TURBO · Overclock', v: '스스로 상태이상을 만들어 Flak Cannon의 광역 피해 탄약으로 바꿉니다.' },
+    { c: '디펙트', k: 'All for One + 0코스트 카드', v: '버린 0코스트 카드를 전부 손으로 되돌려 같은 턴에 재사용합니다. 0코스트 밀도가 높을수록 강해집니다.' }
+  ];
+
+  var ASC = [
+    { n: 1, k: 'Swarming Elites', v: '정예가 약 60% 더 많이 등장합니다.' },
+    { n: 2, k: 'Weary Traveler', v: 'Ancient의 회복이 잃은 체력의 80%로 줄어듭니다(네오 포함).' },
+    { n: 3, k: 'Poverty', v: '적과 보물상자의 금이 25% 줄어듭니다.' },
+    { n: 4, k: 'Tight Belt', v: '포션 슬롯 1칸이 줄어듭니다.' },
+    { n: 5, k: "Ascender's Bane", v: 'Ascender\'s Bane 저주를 들고 시작합니다.' },
+    { n: 6, k: 'Inflation', v: '상점 카드 제거 가격이 오릅니다(100금 시작, 이후 인상 폭 확대).' },
+    { n: 7, k: 'Scarcity', v: '희귀·강화 카드 등장 빈도가 절반이 됩니다.' },
+    { n: 8, k: 'Tough Enemies', v: '모든 적의 체력이 늘어납니다.' },
+    { n: 9, k: 'Deadly Enemies', v: '모든 적의 공격 피해가 늘어납니다.' },
+    { n: 10, k: 'Double Boss', v: '3막 끝에서 보스와 연속으로 두 번 싸웁니다.' }
+  ];
+
+  var PATCHES = [
+    { ver: 'v0.115.0', date: '2026-12-11', tags: [['베타', 'nx-tag--wait']], t: '연휴 전 마지막 정기 패치',
+      p: '더 풀·네크로바인더 중심 밸런스 웨이브. Aeonglass 보스 테마 음악 추가, 모드 보안 시스템과 Steam Workshop 제출 규칙 신설, UI·버그 수정 다수.' },
+    { ver: 'v0.114.0', date: '2026-11-25', tags: [['베타', 'nx-tag--wait']], t: '더 풀 중심 밸런스 + 신규 카드 Optimism',
+      p: 'Optimism 추가, My Shinies·Growth·Arrow Stab·The Shot·Twin Shot(구 Rapid Shot)·Tune 등 리워크. Blitz 협동에서도 유물 2개를 받도록 변경.' },
+    { ver: 'v0.111.1', date: '2026-11-17', tags: [['정식', 'nx-tag--ok']], t: 'Major Update #3 (v0.108.0~v0.111.0 통합)',
+      p: '폼 전용 VFX·저체력 대기 모션·오브 VFX, Aeonglass 애니메이션 전면 적용, 번체 중국어·인도네시아어 추가, 키보드 전용 모드, 신규 Neow 유물 2종, 협동 전용 카드 대량 추가.' },
+    { ver: 'v0.113.0', date: '2026-11-12', tags: [['베타', 'nx-tag--wait']], t: '더 풀 등장 + Blitz · Dread 모드',
+      p: 'EA 첫 신규 캐릭터 더 풀, 압축 모드 Blitz, 최고 난도 모드 Dread가 베타에 추가됐습니다. v0.113.1 핫픽스는 11월 14일.' },
+    { ver: 'v0.107.1', date: '2026-06-19', tags: [['정식', 'nx-tag--ok']], t: 'Major Update #2',
+      p: 'Aeonglass·Bestiary·v0.105~107 밸런스가 정식 반영, Steam Workshop 지원과 RNG 개편, 대규모 안정화.' },
+    { ver: 'v0.103.2', date: '2026-04-16', tags: [['정식', 'nx-tag--ok']], t: 'Major Update #1',
+      p: '얼리액세스 첫 대형 업데이트. 베타에 있던 승천 6 변경이 정식으로 넘어오고 상점 카드 제거 가격이 조정됐습니다.' },
+    { ver: 'EA', date: '2026-03-05', tags: [['출시', 'nx-tag--accent']], t: '얼리액세스 시작',
+      p: 'Windows·macOS·Linux로 얼리액세스 출시. 캐릭터 5명, 온라인 협동 최대 4인, 스팀 클라우드 지원. 가격 ₩27,000($24.99).' }
+  ];
+
+  function esc(s) {
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function byId(id) { return document.getElementById(id); }
+  function findChar(id) {
+    for (var i = 0; i < ALL.length; i++) { if (ALL[i].id === id) return ALL[i]; }
+    return null;
+  }
+  function findArch(charId, archId) {
+    var c = findChar(charId);
+    if (!c) return null;
+    for (var i = 0; i < c.arche.length; i++) { if (c.arche[i].id === archId) return c.arche[i]; }
+    return null;
+  }
+  function cardByName(charId, name) {
+    var c = findChar(charId);
+    if (!c) return null;
+    for (var i = 0; i < c.cards.length; i++) { if (c.cards[i].n === name) return c.cards[i]; }
+    return null;
+  }
+  function costOf(charId, name) {
+    var c = cardByName(charId, name);
+    return c ? c.c : '·';
+  }
+  function typeClass(k) {
+    if (k === 'Power') return ' st-k--power';
+    if (k === 'Attack') return ' st-k--attack';
+    if (k === 'Skill') return ' st-k--skill';
+    return '';
+  }
+
+  /* ---------------- 캐릭터 칩 ---------------- */
+  function chipHTML(c, cur, hook) {
+    var on = c.id === cur ? ' is-on' : '';
+    var beta = c.beta ? ' <span class="st-chip-beta">BETA</span>' : '';
+    return '<button type="button" class="st-chip' + on + '" data-' + hook + '="' + esc(c.id) + '">' +
+      '<span class="st-chip-mark" aria-hidden="true">' + esc(c.mark) + '</span>' +
+      '<span class="st-chip-name">' + esc(c.ko) + beta + '</span>' +
+      '<span class="st-chip-hp">' + esc(c.hp) + '</span></button>';
+  }
+  function renderChips() {
+    var box = byId('char-chips');
+    if (box) {
+      var h = '';
+      for (var i = 0; i < ALL.length; i++) h += chipHTML(ALL[i], state.char, 'ch');
+      box.innerHTML = h;
+      box.onclick = function (e) {
+        var b = e.target.closest ? e.target.closest('[data-ch]') : null;
+        if (b) selectChar(b.getAttribute('data-ch'));
+      };
+    }
+    var ab = byId('arch-chips');
+    if (ab) {
+      var h2 = '';
+      for (var j = 0; j < CHARS.length; j++) h2 += chipHTML(CHARS[j], state.buildChar, 'ach');
+      ab.innerHTML = h2;
+      ab.onclick = function (e) {
+        var b = e.target.closest ? e.target.closest('[data-ach]') : null;
+        if (b) selectBuildChar(b.getAttribute('data-ach'));
+      };
+    }
+    var rail = byId('rail-chars');
+    if (rail) {
+      var h3 = '';
+      for (var k = 0; k < ALL.length; k++) {
+        h3 += '<li><a href="#tab-cards" data-rch="' + esc(ALL[k].id) + '">' + esc(ALL[k].ko) +
+          (ALL[k].beta ? ' <span class="nx-tag nx-tag--wait">베타</span>' : '') +
+          '<span class="nx-sp mono">' + esc(ALL[k].hp) + '</span></a></li>';
+      }
+      rail.innerHTML = h3;
+      rail.onclick = function (e) {
+        var a = e.target.closest ? e.target.closest('[data-rch]') : null;
+        if (!a) return;
+        e.preventDefault();
+        selectChar(a.getAttribute('data-rch'));
+        setTab('cards');
+      };
+    }
+  }
+
+  /* ---------------- 요약 ---------------- */
+  function renderSummary() {
+    var c = findChar(state.char);
+    var box = byId('char-summary');
+    if (!c || !box) return;
+    var sub = byId('sum-sub');
+    if (sub) sub.textContent = c.beta ? '베타 v0.115.0 기준' : '정식 v0.111.1 기준';
+    var t = byId('sum-title');
+    if (t) t.textContent = c.ko + ' 요약';
+
+    var tags = '';
+    for (var i = 0; i < c.arche.length; i++) {
+      tags += c.beta
+        ? '<span class="nx-tag">' + esc(c.arche[i].name) + '</span>'
+        : '<button type="button" class="nx-tag" data-arch="' + esc(c.arche[i].id) + '">' + esc(c.arche[i].name) + '</button>';
+    }
+    var hpLine = c.hp + ' (승천 2 이상 ' + c.hp2 + ')';
+    var html =
+      '<div class="st-sum">' +
+        '<div class="st-sum-head">' +
+          '<span class="st-avatar" aria-hidden="true">' + esc(c.mark) + '</span>' +
+          '<div><h3>' + esc(c.ko) + ' <small>' + esc(c.en) + '</small></h3>' +
+            '<p class="st-sum-line">' + esc(c.line) + '</p></div>' +
+          '<div class="st-sum-hp"><b>' + esc(c.hp) + '</b><span>기본 체력</span></div>' +
+        '</div>' +
+        '<dl class="nx-kv">' +
+          '<div><dt>최대 체력</dt><dd>' + esc(hpLine) + ' · 에너지 ' + esc(c.energy) + '</dd></div>' +
+          '<div><dt>시작 유물</dt><dd><b>' + esc(c.relic.n) + '</b> — ' + esc(c.relic.d) + '</dd></div>' +
+          '<div><dt>교체 유물</dt><dd>' + esc(c.boss) + '</dd></div>' +
+          '<div><dt>시작 덱</dt><dd>' + esc(c.deck.join(' · ')) + '</dd></div>' +
+          '<div><dt>해금</dt><dd>' + esc(c.unlock) + '</dd></div>' +
+          '<div><dt>카드 풀</dt><dd>' + esc(c.pool) + '</dd></div>' +
+        '</dl>' +
+        '<p class="st-sum-note">' + esc(c.note) + '</p>' +
+        '<div class="nx-tag-row st-sum-tags">' + tags + '</div>' +
+      '</div>';
+    box.innerHTML = html;
+    box.onclick = function (e) {
+      var b = e.target.closest ? e.target.closest('[data-arch]') : null;
+      if (!b) return;
+      state.buildChar = state.char;
+      setTab('builds');
+      selectBuildChar(state.buildChar, b.getAttribute('data-arch'));
+    };
+  }
+
+  /* ---------------- 카드 표 ---------------- */
+  function renderTierFilters() {
+    var box = byId('tier-filters');
+    if (!box) return;
+    var opts = [['all', '전체'], ['S', 'S'], ['A', 'A'], ['B', 'B']];
+    var h = '';
+    for (var i = 0; i < opts.length; i++) {
+      h += '<button type="button" class="st-fbtn' + (state.tier === opts[i][0] ? ' is-on' : '') +
+        '" data-tier="' + opts[i][0] + '">' + opts[i][1] + '</button>';
+    }
+    box.innerHTML = h;
+    box.onclick = function (e) {
+      var b = e.target.closest ? e.target.closest('[data-tier]') : null;
+      if (!b) return;
+      state.tier = b.getAttribute('data-tier');
+      renderTierFilters(); renderCards();
+    };
+  }
+  function renderCards() {
+    var c = findChar(state.char);
+    var body = byId('card-rows');
+    if (!c || !body) return;
+    var rows = '';
+    var n = 0;
+    for (var i = 0; i < c.cards.length; i++) {
+      var d = c.cards[i];
+      if (state.tier !== 'all' && d.t !== state.tier) continue;
+      n++;
+      rows += '<tr>' +
+        '<td><span class="st-tier t-' + esc(d.t === '-' ? 'X' : d.t) + '">' + esc(d.t === '-' ? '·' : d.t) + '</span></td>' +
+        '<td class="st-td-name"><span class="st-cardname">' + esc(d.n) + '</span></td>' +
+        '<td class="mono nx-nowrap"><span class="st-cost">' + esc(d.c) + '</span></td>' +
+        '<td class="nx-nowrap"><span class="st-k' + typeClass(d.k) + '">' + esc(d.k) + '</span></td>' +
+        '<td class="nx-nowrap st-k">' + esc(d.r) + '</td>' +
+        '<td class="st-cardtext">' + esc(d.d) + '</td>' +
+      '</tr>';
+    }
+    body.innerHTML = rows || '<tr><td colspan="6" class="st-cardtext">해당 티어의 카드가 없습니다.</td></tr>';
+    if (c.beta && rows) {
+      body.innerHTML = '<tr><td colspan="6" class="st-cardtext" style="color:var(--text-3)">' +
+        '더 플은 베타 캐릭터라 공식 패치 노트에 공개된 카드만 실었습니다. 티어 평가는 카드 풀이 정식에 들어온 뒤에 붙입니다.' +
+        '</td></tr>' + body.innerHTML;
+    }
+    var sub = byId('relic-sub');
+    if (sub) sub.textContent = c.ko + ' 전용 · ' + c.relics.length + '종';
+    var ps = byId('potion-sub');
+    if (ps) ps.textContent = c.ko + ' 전용 ' + c.potions.length + '종';
+  }
+  function resetTier() { state.tier = 'all'; renderTierFilters(); renderCards(); }
+
+  /* ---------------- 유물 · 포션 ---------------- */
+  function renderRelics() {
+    var c = findChar(state.char);
+    var body = byId('relic-rows');
+    if (!c || !body) return;
+    var rows = '';
+    for (var i = 0; i < c.relics.length; i++) {
+      var r = c.relics[i];
+      rows += '<tr><td class="nx-nowrap st-k">' + esc(r.r) + '</td>' +
+        '<td class="st-td-name"><span class="st-cardname">' + esc(r.n) + '</span>' +
+        (r.s ? ' <span class="st-star" title="이 캐릭터에서 특히 강한 유물(편집 평가)">★</span>' : '') + '</td>' +
+        '<td class="st-cardtext">' + (r.d ? esc(r.d) : '<span class="st-k">효과 문구 미공개</span>') + '</td></tr>';
+    }
+    body.innerHTML = rows;
+    if (c.beta) {
+      body.innerHTML += '<tr><td colspan="3" class="st-cardtext" style="color:var(--text-3)">' +
+        '더 플은 공개 베타 캐릭터라 전용 유물 효과 문구가 공식 자료에 아직 없습니다. 이름과 희귀도만 정리했으니 효과는 v0.115.0 게임 내 툴팁을 확인하세요.' +
+        '</td></tr>';
+    }
+    var list = byId('potion-list');
+    if (list) {
+      var h = '';
+      for (var j = 0; j < c.potions.length; j++) h += '<li>' + esc(c.potions[j]) + '</li>';
+      list.innerHTML = h;
+    }
+  }
+
+  /* ---------------- 아키타입 · 빌더 ---------------- */
+  function renderArchList() {
+    var c = findChar(state.buildChar);
+    var box = byId('arch-list');
+    if (!c || !box) return;
+    if (!state.arch) state.arch = c.arche[0].id;      var has = false;
+      for (var a0 = 0; a0 < c.arche.length; a0++) { if (c.arche[a0].id === state.arch) has = true; }
+      if (!has) state.arch = c.arche[0].id;
+    var h = '';
+    for (var i = 0; i < c.arche.length; i++) {
+      var a = c.arche[i];
+      var on = a.id === state.arch ? ' is-on' : '';
+      var chips = '';
+      for (var j = 0; j < a.core.length && j < 4; j++) chips += '<span class="st-mini">' + esc(a.core[j]) + '</span>';
+      h += '<button type="button" class="st-arch' + on + '" data-arch="' + esc(a.id) + '">' +
+        '<span class="st-arch-top"><b>' + esc(a.name) + '</b><span class="nx-tag">' + esc(a.lvl) + '</span></span>' +
+        '<span class="st-arch-win">' + esc(a.win) + '</span>' +
+        '<span class="st-arch-cards">' + chips + '</span></button>';
+    }
+    box.innerHTML = h;
+    box.onclick = function (e) {
+      var b = e.target.closest ? e.target.closest('[data-arch]') : null;
+      if (b) selectArch(b.getAttribute('data-arch'));
+    };
+  }
+
+  function pickList() {
+    var key = state.buildChar + ':' + state.arch;
+    if (!state.picks[key]) state.picks[key] = [];
+    return state.picks[key];
+  }
+  function togglePick(name) {
+    var arr = pickList();
+    var i = arr.indexOf(name);
+    if (i >= 0) arr.splice(i, 1); else arr.push(name);
+    renderBuilder();
+  }
+  function clearPicks() { state.picks[state.buildChar + ':' + state.arch] = []; renderBuilder(); }
+
+  function renderBuilder() {
+    var c = findChar(state.buildChar);
+    var a = findArch(state.buildChar, state.arch);
+    var box = byId('builder');
+    if (!c || !a || !box) return;
+    var picked = pickList();
+    var costs = 0, cn = 0, atk = 0, skl = 0, pow = 0;
+    for (var i = 0; i < picked.length; i++) {
+      var cd = cardByName(state.buildChar, picked[i]);
+      if (!cd) continue;
+      if (cd.c !== 'X' && !isNaN(parseInt(cd.c, 10))) { costs += parseInt(cd.c, 10); cn++; }
+      if (cd.k === 'Attack') atk++;
+      else if (cd.k === 'Power') pow++;
+      else skl++;
+    }
+    var avg = cn ? (costs / cn).toFixed(1) : '0.0';
+
+    function pickBtn(name, core) {
+      var on = picked.indexOf(name) >= 0 ? ' is-on' : '';
+      return '<button type="button" class="st-pick' + (core ? ' st-pick-core' : '') + on + '" data-pick="' + esc(name) + '">' +
+        '<span class="st-cost">' + esc(costOf(state.buildChar, name)) + '</span>' + esc(name) +
+        '<small>' + (core ? '코어' : '보조') + '</small></button>';
+    }
+    var coreHtml = '';
+    for (var j = 0; j < a.core.length; j++) coreHtml += pickBtn(a.core[j], true);
+    var extHtml = '';
+    for (var k = 0; k < a.ext.length; k++) extHtml += pickBtn(a.ext[k], false);
+
+    var warn = '';
+    if (picked.length === 0) {
+      warn = '카드를 눌러 이번 판에 담을 카드를 표시해 보세요. 코어(점선)만으로도 엔진은 돌아갑니다.';
+    } else if (picked.length < 4) {
+      warn = '카드가 4장 미만입니다. 코어 카드부터 채우면 덱이 훨씬 안정적으로 돌아갑니다.';
+    } else if (pow === 0) {
+      warn = '파워(Power)가 한 장도 없습니다. 이 아키타입은 파워가 엔진인 경우가 많아, 한두 장은 넣는 편이 좋습니다.';
+    } else {
+      warn = '좋습니다 — 코어 ' + a.core.length + '장 중 ' + picked.filter(function (x) { return a.core.indexOf(x) >= 0; }).length + '장을 담았습니다.';
+    }
+
+    box.innerHTML =
+      '<div class="st-build-head">' +
+        '<p class="st-lbl">' + esc(c.ko) + ' · 아키타입</p>' +
+        '<h3 style="font-size:15px">' + esc(a.name) + ' <span class="nx-tag">' + esc(a.lvl) + '</span></h3>' +
+        '<p class="st-build-tip" style="margin-top:4px">' + esc(a.win) + '</p>' +
+      '</div>' +
+      '<div class="st-build-stats">' +
+        '<span class="st-stat"><b>' + picked.length + '</b>담은 카드</span>' +
+        '<span class="st-stat"><b>' + avg + '</b>평균 코스트</span>' +
+        '<span class="st-stat"><b>' + atk + '</b>공격</span>' +
+        '<span class="st-stat"><b>' + skl + '</b>스킬</span>' +
+        '<span class="st-stat"><b>' + pow + '</b>파워</span>' +
+      '</div>' +
+      '<div><p class="st-lbl">코어 카드</p><div class="st-pick-grid">' + coreHtml + '</div></div>' +
+      '<div><p class="st-lbl">보조 카드</p><div class="st-pick-grid">' + extHtml + '</div></div>' +
+      '<p class="st-warn">' + esc(warn) + '</p>' +
+      '<p class="st-build-tip"><b class="st-strong">운영</b> — ' + esc(a.tip) + '</p>' +
+      '<p class="st-build-tip"><b class="st-strong">같이 쓰는 유물</b> — ' + esc(a.relics.join(' · ')) + '</p>';
+
+    box.onclick = function (e) {
+      var b = e.target.closest ? e.target.closest('[data-pick]') : null;
+      if (b) togglePick(b.getAttribute('data-pick'));
+    };
+  }
+
+  function selectArch(id) {
+    state.arch = id;
+    renderArchList();
+    renderBuilder();
+  }
+  function selectBuildChar(id, archId) {
+    var c = findChar(id);
+    if (!c || !c.arche || !c.arche.length) return;
+    state.buildChar = id;
+    state.arch = archId || c.arche[0].id;
+    renderChips(); renderArchList(); renderBuilder();
+  }
+  function selectChar(id) {
+    var c = findChar(id);
+    if (!c) return;
+    state.char = id;
+    renderChips(); renderSummary(); renderCards(); renderRelics();
+  }
+
+  /* ---------------- 정적 표들 ---------------- */
+  function renderStatics() {
+    var combo = byId('combo-rows');
+    if (combo) {
+      var h = '';
+      for (var i = 0; i < COMBOS.length; i++) {
+        h += '<tr><td class="nx-nowrap st-k">' + esc(COMBOS[i].c) + '</td>' +
+          '<td class="st-cardname" style="min-width:170px">' + esc(COMBOS[i].k) + '</td>' +
+          '<td class="st-cardtext">' + esc(COMBOS[i].v) + '</td></tr>';
+      }
+      combo.innerHTML = h;
+    }
+    var coop = byId('coop-rows');
+    if (coop) {
+      var h2 = '';
+      for (var j = 0; j < COOP.length; j++) {
+        var chips = '';
+        for (var k = 0; k < COOP[j].list.length; k++) chips += '<span class="nx-tag">' + esc(COOP[j].list[k]) + '</span>';
+        h2 += '<tr><td class="nx-nowrap st-k">' + esc(COOP[j].c) + '</td><td><div class="nx-tag-row">' + chips + '</div></td></tr>';
+      }
+      coop.innerHTML = h2;
+    }
+    var asc = byId('asc-rows');
+    if (asc) {
+      var h3 = '';
+      for (var m = 0; m < ASC.length; m++) {
+        h3 += '<tr><td class="mono nx-nowrap"><b>A' + ASC[m].n + '</b></td>' +
+          '<td class="nx-nowrap st-cardname">' + esc(ASC[m].k) + '</td>' +
+          '<td class="st-cardtext">' + esc(ASC[m].v) + '</td></tr>';
+      }
+      asc.innerHTML = h3;
+    }
+    var pl = byId('patch-list');
+    if (pl) {
+      var h4 = '';
+      for (var n = 0; n < PATCHES.length; n++) {
+        var p = PATCHES[n];
+        var tg = '';
+        for (var q = 0; q < p.tags.length; q++) tg += '<span class="nx-tag ' + p.tags[q][1] + '">' + esc(p.tags[q][0]) + '</span>';
+        h4 += '<div class="st-tl-row">' +
+          '<div><span class="st-tl-ver">' + esc(p.ver) + '</span><span class="st-tl-date mono">' + esc(p.date) + '</span></div>' +
+          '<div class="st-tl-body"><h4>' + esc(p.t) + '</h4><p>' + esc(p.p) + '</p>' +
+          '<div class="st-tl-tags">' + tg + '</div></div></div>';
+      }
+      pl.innerHTML = h4;
+    }
+  }
+
+  /* ---------------- 갤러리 ---------------- */
+  function shotURL(s, size) {
+    return SHOT_BASE + s.d + '/ss_' + s.h + '.' + size + '.jpg' + SHOT_TAIL;
+  }
+  function renderGallery() {
+    var box = byId('gallery');
+    if (!box) return;
+    var h = '';
+    for (var i = 0; i < SHOTS.length; i++) {
+      h += '<button type="button" data-shot="' + i + '" aria-label="스크린샷 ' + (i + 1) + ' 크게 보기">' +
+        '<img src="' + shotURL(SHOTS[i], '600x338') + '" alt="슬레이 더 스파이어 2 스크린샷 ' + (i + 1) + '" loading="lazy" ' +
+        'onerror="this.style.display=\'none\'"></button>';
+    }
+    box.innerHTML = h;
+    box.onclick = function (e) {
+      var b = e.target.closest ? e.target.closest('[data-shot]') : null;
+      if (b) openShot(parseInt(b.getAttribute('data-shot'), 10));
+    };
+  }
+  function openShot(i) {
+    var s = SHOTS[i];
+    if (!s) return;
+    var img = byId('lightbox-img');
+    img.src = shotURL(s, '1920x1080');
+    byId('lightbox-cap').textContent = '공식 스팀 상점 스크린샷 ' + (i + 1) + ' / ' + SHOTS.length + ' · Mega Crit';
+    byId('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeShot() {
+    byId('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  /* ---------------- 탭 · 테마 ---------------- */
+  var TABS = ['cards', 'builds', 'patch'];
+  function setTab(name) {
+    if (TABS.indexOf(name) < 0) name = 'cards';
+    state.tab = name;
+    for (var i = 0; i < TABS.length; i++) {
+      var t = TABS[i];
+      var panel = byId('view-' + t);
+      var btn = byId('tab-' + t);
+      if (panel) panel.hidden = t !== name;
+      if (btn) btn.setAttribute('aria-selected', String(t === name));
+    }
+    if (history.replaceState) history.replaceState(null, '', '#tab-' + name);
+  }
+  function toggleTheme() {
+    var html = document.documentElement;
+    var next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    html.setAttribute('data-theme', next);
+    try { localStorage.setItem('nexa:sts2:theme', next); } catch (e) {}
+    var btn = byId('theme-btn');
+    if (btn) btn.setAttribute('aria-label', next === 'light' ? '어두운 테마로 전환' : '밝은 테마로 전환');
+  }
+
+  window.setTab = setTab;
+  window.toggleTheme = toggleTheme;
+  window.resetTier = resetTier;
+  window.clearPicks = clearPicks;
+  window.closeShot = closeShot;
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && byId('lightbox').classList.contains('open')) closeShot();
+  });
+
+  /* ---------------- 시작 ---------------- */
+  try {
+    var saved = localStorage.getItem('nexa:sts2:theme');
+    if (saved) document.documentElement.setAttribute('data-theme', saved);
+  } catch (e) {}
+
+  renderChips();
+  renderSummary();
+  renderTierFilters();
+  renderCards();
+  renderRelics();
+  renderArchList();
+  renderBuilder();
+  renderStatics();
+  renderGallery();
+
+  var hash = (location.hash || '').replace('#tab-', '');
+  setTab(TABS.indexOf(hash) >= 0 ? hash : 'cards');
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.addEventListener('hashchange', function () {
+    var h = (location.hash || '').replace('#tab-', '');
+    if (TABS.indexOf(h) >= 0 && h !== state.tab) setTab(h);
+  });
+})();
+</script>
+<script src="/assets/js/chrome.js?v=e51500527e" defer></script>
+</body>
+</html>

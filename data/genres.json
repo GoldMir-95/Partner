@@ -23,8 +23,8 @@
         { "slug": "ananta" },
         { "slug": "palworld-mobile" },
         { "slug": "wuwa" },
-        { "soon": "genshin" },
-        { "soon": "starrail" }
+        { "slug": "genshin" },
+        { "slug": "starrail" }
       ]
     },
     {
@@ -38,15 +38,10 @@
       "id": "roguelike",
       "games": [
         { "slug": "dednet" },
-        { "soon": "maplestory" },
-        { "soon": "sts2" }
+        { "slug": "maplestory" },
+        { "slug": "sts2" }
       ]
     }
   ],
-  "soon": {
-    "genshin": { "name_key": "soon.genshin", "mark": "G", "accent": "#60a5fa" },
-    "starrail": { "name_key": "soon.starrail", "mark": "HS", "accent": "#a78bfa" },
-    "maplestory": { "name_key": "soon.maplestory", "mark": "M", "accent": "#34d399" },
-    "sts2": { "name_key": "soon.sts2", "mark": "S2", "accent": "#f43f5e" }
-  }
+  "soon": {}
 }

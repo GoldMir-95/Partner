@@ -1,0 +1,2259 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>원신 공략 | 7.2 캐릭터 50명 티어·원소 반응·파티 빌더·리딤 코드</title>
+<meta name="description" content="원신 7.2 「종말의 서막」 공략 허브. 캐릭터 50명의 원소·무기·역할·티어와 추천 무기·성유물·목표 스탯, 7원소 반응 배율(증발·융해·촉진·만개·별 초전도), 4인 파티 빌더와 원소 공명, 리딤 코드, 퓨어 레진 160/200 완충 계산을 한 페이지에." />
+<!-- NEXA 애드센스 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5619557886268899" crossorigin="anonymous"></script>
+<link rel="canonical" href="{{ORIGIN}}{{BASE}}/genshin/">
+<link rel="alternate" hreflang="ko" href="{{ORIGIN}}{{BASE}}/genshin/">
+<link rel="alternate" hreflang="x-default" href="{{ORIGIN}}{{BASE}}/genshin/">
+<link rel="icon" href="{{BASE}}/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NEXA">
+<meta property="og:title" content="원신 공략 | 7.2 캐릭터 50명 티어·원소 반응·파티 빌더·리딤 코드">
+<meta property="og:description" content="7.2 기준 캐릭터 50명의 티어·원소·무기 도감, 추천 무기·성유물·목표 스탯, 7원소 반응 배율과 별빛 반응, 4인 파티 빌더·원소 공명, 리딤 코드와 퓨어 레진 200 계산.">
+<meta property="og:url" content="{{ORIGIN}}{{BASE}}/genshin/">
+<meta property="og:image" content="{{ORIGIN}}{{BASE}}/assets/img/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0f18">
+<style>
+  /* ==========================================================================
+     원신(Genshin Impact) 허브 — NEXA 독립 앱 시트
+     밤하늘 남색 바탕 · 별빛 하늘색 액센트 · 헤어라인 · 숫자 중심 에디토리얼 타입
+     공통 골격(헤더 64px·서브탭 46px·좌우 2컬럼+340px 레일)은 nexa-chrome.css
+     ========================================================================== */
+  :root {
+    --bg: #0a0f18;
+    --bg-2: #0c131e;
+    --panel: #0f1723;
+    --panel-2: #131c2a;
+    --surface: #0f1723;
+    --surface-2: #131c2a;
+    --surface-3: #182233;
+    --line: rgba(255, 255, 255, 0.075);
+    --line-2: rgba(255, 255, 255, 0.15);
+    --text: #e9eef6;
+    --text-2: #9fb0c6;
+    --text-3: #6b7d94;
+    --gold: #60a5fa;      /* 공통 크롬이 쓰는 액센트 토큰 = 원신 별빛 하늘색 */
+    --gold-2: #bcdcff;
+    --gold-soft: rgba(96, 165, 250, 0.12);
+    --accent: var(--gold);
+    --accent-soft: var(--gold-soft);
+    --emerald: #5fd6b0;
+    --rose: #f0798f;
+    --amber: #eab65a;
+    --el-pyro: #ff7a5c;
+    --el-hydro: #4fb6f2;
+    --el-dendro: #8fd14f;
+    --el-electro: #b18cff;
+    --el-cryo: #86e0f2;
+    --el-geo: #e8b95c;
+    --el-anemo: #6fe0bf;
+    --radius: 14px;
+    --radius-sm: 10px;
+    --shadow: 0 20px 44px -30px rgba(0, 0, 0, 0.95);
+    --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo",
+      "Noto Sans KR", "Malgun Gothic", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  html[data-theme="light"] {
+    --bg: #f4f6f9;
+    --bg-2: #eef2f6;
+    --panel: #ffffff;
+    --panel-2: #f7fafc;
+    --surface: #ffffff;
+    --surface-2: #f7fafc;
+    --surface-3: #e9eff5;
+    --line: rgba(12, 26, 44, 0.1);
+    --line-2: rgba(12, 26, 44, 0.2);
+    --text: #0f1c2a;
+    --text-2: #445a70;
+    --text-3: #6a7f95;
+    --gold: #1f6db3;
+    --gold-2: #155a94;
+    --gold-soft: rgba(31, 109, 179, 0.09);
+    --el-pyro: #c94a2c;
+    --el-hydro: #1874b8;
+    --el-dendro: #4d8f1b;
+    --el-electro: #6b45c4;
+    --el-cryo: #1a8ea6;
+    --el-geo: #9a7017;
+    --el-anemo: #0f8a72;
+    --shadow: 0 16px 34px -26px rgba(10, 26, 38, 0.4);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 128px; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1000px 520px at 84% -12%, rgba(96, 165, 250, 0.13), transparent 62%),
+      radial-gradient(760px 420px at 2% 6%, rgba(177, 140, 255, 0.07), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 14.5px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  ::selection { background: rgba(96, 165, 250, 0.26); }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--gold-2); }
+  p { margin: 0 0 0.7em; }
+  h1, h2, h3, h4 { margin: 0; line-height: 1.3; letter-spacing: -0.02em; font-weight: 700; }
+  ul, ol { margin: 0; padding-left: 1.1em; }
+  img, svg { display: block; max-width: 100%; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .icon { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor;
+    stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .icon--sm { width: 13px; height: 13px; }
+  .glyph { width: 13px; height: 13px; flex: none; fill: currentColor; stroke: none; }
+
+  /* ------------------------------------------------------------- 히어로 배너 */
+  .gi-hero { border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(96, 165, 250, 0.08), transparent 78%); }
+  .gi-hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end; gap: 22px; padding: 26px 0 20px; }
+  .gi-eyebrow { font-size: 10.5px; font-weight: 800; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--gold); }
+  .gi-hero h1 { margin-top: 7px; font-size: clamp(21px, 2.6vw, 27px);
+    font-weight: 800; letter-spacing: -.035em; }
+  .gi-hero h1 em { font-style: normal; color: var(--gold-2); }
+  .gi-lede { margin: 9px 0 0; max-width: 68ch; font-size: 12.8px;
+    line-height: 1.68; color: var(--text-2); }
+  .gi-kpis { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .gi-kpi { display: flex; align-items: baseline; gap: 6px; padding: 5px 11px;
+    border-radius: 999px; border: 1px solid var(--line); background: var(--panel); }
+  .gi-kpi b { font-family: var(--mono); font-size: 13px; font-weight: 800; color: var(--gold-2); }
+  .gi-kpi span { font-size: 10.5px; font-weight: 600; color: var(--text-3); }
+  .gi-hero-side { display: flex; flex-direction: column; gap: 7px; align-items: flex-end; }
+  .gi-version-tag { padding: 10px 14px; border-radius: var(--radius-sm);
+    border: 1px solid rgba(96, 165, 250, 0.34); background: rgba(96, 165, 250, 0.1);
+    text-align: right; min-width: 218px; }
+  .gi-version-tag span { display: block; font-size: 9.5px; font-weight: 800;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+  .gi-version-tag b { display: block; margin-top: 2px; font-size: 13px; }
+  .gi-version-tag small { display: block; margin-top: 3px; font-size: 11px; color: var(--text-3); }
+  @media (max-width: 880px) {
+    .gi-hero-inner { grid-template-columns: 1fr; gap: 14px; }
+    .gi-hero-side { align-items: flex-start; }
+    .gi-version-tag { text-align: left; min-width: 0; }
+  }
+
+  /* --------------------------------------------------------------- 패널 공통 */
+  .gi-note { margin: 10px 0 0; font-size: 11.2px; line-height: 1.6; color: var(--text-3); }
+  .gi-note strong { color: var(--text-2); font-weight: 700; }
+  .gi-note a { color: var(--gold-2); }
+  .gi-note code { font-family: var(--mono); font-size: 10.8px; padding: 1px 4px;
+    border-radius: 4px; background: rgba(255, 255, 255, .05); color: var(--text-2); }
+
+  /* ------------------------------------------------------------ 검색 · 필터 */
+  .gi-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .gi-search { position: relative; flex: 1 1 240px; display: flex; align-items: center; gap: 8px;
+    padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg); }
+  .gi-search .icon { color: var(--text-3); }
+  .gi-search input { flex: 1; min-width: 0; border: 0; background: none; outline: none;
+    font-size: 13px; }
+  .gi-search input::placeholder { color: var(--text-3); }
+  .gi-search button { border: 0; background: none; color: var(--text-3); cursor: pointer;
+    font-size: 15px; line-height: 1; padding: 0 2px; }
+  .gi-search button:hover { color: var(--text); }
+  .gi-count { font-family: var(--mono); font-size: 11.5px; color: var(--text-3); white-space: nowrap; }
+
+  .gi-filters { display: grid; gap: 6px; }
+  .gi-frow { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .gi-flabel { width: 30px; flex: none; font-size: 9.5px; font-weight: 800; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--text-3); }
+  .gi-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px;
+    border-radius: 999px; border: 1px solid var(--line-2); background: var(--panel-2);
+    font-size: 11.6px; font-weight: 650; color: var(--text-2); cursor: pointer;
+    transition: color .14s ease, border-color .14s ease, background .14s ease; }
+  .gi-chip:hover { color: var(--text); border-color: var(--line-2); }
+  .gi-chip.active { color: var(--gold-2); border-color: rgba(96, 165, 250, 0.42);
+    background: var(--gold-soft); }
+  .gi-chip .glyph { color: var(--el, currentColor); }
+  .gi-chip .n { font-family: var(--mono); font-size: 9.5px; opacity: .7; }
+
+  /* ------------------------------------------------------------------ 도감 */
+  .gi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(172px, 1fr)); gap: 8px; }
+  @media (max-width: 420px) { .gi-grid { grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); } }
+
+  .gi-card { position: relative; display: flex; flex-direction: column; gap: 7px;
+    text-align: left; padding: 10px 11px; border-radius: var(--radius-sm);
+    border: 1px solid var(--line); background: var(--panel); cursor: pointer;
+    font: inherit; color: inherit;
+    transition: border-color .15s ease, transform .15s ease, background .15s ease; }
+  .gi-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(120px 66px at 12% -14%, color-mix(in srgb, var(--el) 16%, transparent), transparent 72%); }
+  .gi-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--el) 45%, var(--line-2));
+    background: var(--panel-2); }
+  .gi-card:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+  .gi-card-top { position: relative; z-index: 1; display: flex; align-items: center; gap: 9px; }
+  .gi-mono { width: 32px; height: 32px; flex: none; display: grid; place-items: center;
+    border-radius: 9px; font-weight: 800; font-size: 14px; color: #06131a;
+    background: var(--el); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); }
+  .gi-card-id { min-width: 0; flex: 1; }
+  .gi-name { display: block; font-size: 13.2px; font-weight: 750; letter-spacing: -.01em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gi-en { display: block; font-family: var(--mono); font-size: 9.3px; letter-spacing: .03em;
+    text-transform: uppercase; color: var(--text-3);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gi-tier { flex: none; font-family: var(--mono); font-size: 9.5px; font-weight: 800;
+    padding: 1px 6px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--text-3); }
+  .gi-tier.t0 { color: #07141a; background: var(--gold); border-color: transparent; }
+  .gi-tier.t05 { color: var(--gold-2); border-color: rgba(96, 165, 250, .45); background: var(--gold-soft); }
+  .gi-tier.t1 { color: #bcdcff; border-color: rgba(188, 220, 255, .3); }
+  .gi-tier.t2 { color: var(--text-2); }
+  .gi-tier.t3, .gi-tier.t4 { color: var(--text-3); }
+  html[data-theme="light"] .gi-tier.t0 { color: #fff; }
+  .gi-card-meta { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 4px; }
+  .gi-mini { display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px;
+    border-radius: 999px; border: 1px solid var(--line); font-size: 9.8px; font-weight: 700;
+    color: var(--text-2); background: rgba(255, 255, 255, .03); }
+  .gi-mini.el { color: var(--el); border-color: color-mix(in srgb, var(--el) 38%, transparent); }
+  .gi-mini.role { color: var(--text-3); }
+  .gi-empty { padding: 24px 14px; text-align: center; font-size: 12.5px;
+    color: var(--text-3); border: 1px dashed var(--line-2); border-radius: var(--radius-sm); }
+
+  /* ------------------------------------------------------------- 반응 표 */
+  .gi-react { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 7px; }
+  .gi-rx { padding: 9px 11px; border-radius: var(--radius-sm); border: 1px solid var(--line);
+    background: var(--panel-2); }
+  .gi-rx-h { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+  .gi-rx-h b { font-size: 12.4px; font-weight: 750; }
+  .gi-rx-h .mult { margin-left: auto; font-family: var(--mono); font-size: 11px;
+    font-weight: 800; color: var(--gold-2); }
+  .gi-rx p { margin: 0; font-size: 11.2px; line-height: 1.55; color: var(--text-3); }
+  .gi-dots { display: inline-flex; gap: 2px; }
+  .gi-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--el); }
+
+  /* --------------------------------------------------------------- 파티 빌더 */
+  .gi-party { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+  @media (max-width: 640px) { .gi-party { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .gi-slot { display: flex; align-items: center; gap: 8px; padding: 8px 9px;
+    min-height: 62px; border-radius: var(--radius-sm); border: 1px dashed var(--line-2);
+    background: var(--bg); cursor: pointer; text-align: left; font: inherit; color: inherit;
+    transition: border-color .14s ease, background .14s ease; }
+  .gi-slot:hover { border-color: var(--line-2); background: var(--panel-2); }
+  .gi-slot.is-filled { border-style: solid;
+    border-color: color-mix(in srgb, var(--el, var(--gold)) 52%, transparent);
+    background: color-mix(in srgb, var(--el, var(--gold)) 9%, var(--bg)); }
+  .gi-slot.is-picking { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold-soft); }
+  .gi-slot-ghost { width: 30px; height: 30px; flex: none; display: grid; place-items: center;
+    border-radius: 50%; border: 1px dashed var(--line-2); color: var(--text-3); font-size: 13px; }
+  .gi-slot-body { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 1px; }
+  .gi-slot-no { font-family: var(--mono); font-size: 9.2px; font-weight: 800;
+    letter-spacing: .09em; color: var(--text-3); }
+  .gi-slot-name { font-size: 12.6px; font-weight: 750; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; }
+  .gi-slot-meta { font-size: 10.2px; color: var(--text-3); white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; }
+  .gi-slot-x { flex: none; border: 0; background: none; color: var(--text-3); cursor: pointer;
+    font-size: 13px; line-height: 1; padding: 2px 3px; }
+  .gi-slot-x:hover { color: var(--rose); }
+
+  .gi-picker { margin-top: 10px; padding: 10px; border-radius: var(--radius-sm);
+    border: 1px solid var(--line); background: var(--panel-2); }
+  .gi-picker-list { display: flex; flex-wrap: wrap; gap: 4px; max-height: 156px;
+    overflow-y: auto; margin-top: 8px; }
+  .gi-pick { padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--panel); font-size: 11.2px; font-weight: 650; color: var(--text-2);
+    cursor: pointer; }
+  .gi-pick:hover { color: var(--text); border-color: var(--gold); }
+  .gi-pick.is-in { color: var(--gold-2); border-color: rgba(96, 165, 250, .4);
+    background: var(--gold-soft); }
+
+  .gi-synergy { display: grid; gap: 7px; margin-top: 10px; }
+  .gi-syn { display: flex; align-items: baseline; gap: 8px; padding: 8px 10px;
+    border-radius: var(--radius-sm); border: 1px solid var(--line);
+    background: var(--panel-2); font-size: 11.8px; line-height: 1.6; color: var(--text-2); }
+  .gi-syn b { flex: none; font-size: 10px; font-weight: 800; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--gold); }
+  .gi-presets { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+
+  .gi-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line-2);
+    background: var(--panel-2); font-size: 12px; font-weight: 700; cursor: pointer;
+    transition: border-color .14s ease, background .14s ease, color .14s ease; }
+  .gi-btn:hover { color: var(--gold-2); border-color: rgba(96, 165, 250, .4); background: var(--gold-soft); }
+  .gi-btn.accent { border-color: transparent; color: #06131a;
+    background: linear-gradient(160deg, var(--gold-2), var(--gold)); }
+  .gi-btn.accent:hover { color: #06131a; }
+  html[data-theme="light"] .gi-btn.accent { color: #fff; }
+  .gi-btn.sm { padding: 5px 10px; font-size: 11.2px; }
+
+  .gi-memo { width: 100%; min-height: 72px; resize: vertical; padding: 9px 11px;
+    border-radius: var(--radius-sm); border: 1px solid var(--line-2); background: var(--bg);
+    font-size: 12.2px; line-height: 1.6; outline: none; }
+  .gi-memo:focus { border-color: rgba(96, 165, 250, .45); box-shadow: 0 0 0 3px var(--gold-soft); }
+
+  /* ------------------------------------------------------------------ 루틴 */
+  .gi-checkgroup + .gi-checkgroup { margin-top: 14px; }
+  .gi-grouphead { display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 7px; }
+  .gi-grouphead h3 { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; }
+  .gi-grouphead .gi-reset { border: 1px solid var(--line); background: transparent;
+    color: var(--text-3); font-size: 9.8px; font-weight: 700; padding: 2px 8px;
+    border-radius: 999px; cursor: pointer; }
+  .gi-grouphead .gi-reset:hover { color: var(--text); }
+  .gi-check { display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px;
+    margin-bottom: 5px; border-radius: var(--radius-sm); border: 1px solid var(--line);
+    background: var(--panel-2); font-size: 12.2px; cursor: pointer;
+    transition: border-color .14s ease, opacity .14s ease; }
+  .gi-check:hover { border-color: var(--line-2); }
+  .gi-check input { margin: 3px 0 0; flex: none; width: 14px; height: 14px;
+    accent-color: var(--gold); cursor: pointer; }
+  .gi-check b { display: block; font-size: 12.2px; font-weight: 700; color: var(--text); }
+  .gi-check span { display: block; font-size: 11px; line-height: 1.55; color: var(--text-3); }
+  .gi-check.is-done { opacity: .55; }
+  .gi-check.is-done b { text-decoration: line-through;
+    text-decoration-color: rgba(96, 165, 250, .6); }
+  .gi-meter { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+  .gi-meter-bar { flex: 1; height: 5px; border-radius: 999px;
+    background: rgba(255, 255, 255, .08); overflow: hidden; }
+  .gi-meter-bar span { display: block; height: 100%; width: 0; border-radius: 999px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-2)); transition: width .25s ease; }
+  .gi-meter b { font-family: var(--mono); font-size: 10.5px; color: var(--text-2); min-width: 52px;
+    text-align: right; }
+
+  /* ------------------------------------------------------------- 리딤 코드 */
+  .gi-code { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px;
+    border-radius: var(--radius-sm); border: 1px dashed rgba(96, 165, 250, 0.42);
+    background: var(--gold-soft); cursor: pointer; text-align: left; font: inherit;
+    transition: border-style .14s ease; }
+  .gi-code:hover { border-style: solid; }
+  .gi-code.is-soft { border-style: solid; border-color: var(--line-2); background: var(--panel-2); }
+  .gi-code.is-dead { border-style: dashed; border-color: var(--line-2); background: var(--panel-2);
+    cursor: default; opacity: .72; }
+  .gi-code-main { flex: 1; min-width: 0; }
+  .gi-code-main b { display: block; font-family: var(--mono); font-size: 13px; letter-spacing: .03em;
+    color: var(--gold-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gi-code.is-dead .gi-code-main b { color: var(--text-2); text-decoration: line-through; }
+  .gi-code-main span { display: block; margin-top: 2px; font-size: 10.6px; line-height: 1.5;
+    color: var(--text-3); }
+  .gi-code-badge { flex: none; padding: 2px 8px; border-radius: 999px; font-size: 9.6px;
+    font-weight: 800; letter-spacing: .05em; border: 1px solid rgba(95, 214, 176, .35);
+    color: var(--emerald); background: rgba(95, 214, 176, .1); }
+  .gi-code.is-soft .gi-code-badge { color: var(--amber); border-color: rgba(234, 182, 90, .35);
+    background: rgba(234, 182, 90, .1); }
+  .gi-code.is-dead .gi-code-badge { color: var(--text-3); border-color: var(--line-2);
+    background: transparent; }
+  .gi-code + .gi-code { margin-top: 6px; }
+
+  /* ------------------------------------------------------------------- 표 */
+  .gi-table-wrap { overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--line); }
+  table.gi-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 440px; }
+  .gi-table th, .gi-table td { padding: 8px 11px; text-align: left; vertical-align: top;
+    border-bottom: 1px solid var(--line); }
+  .gi-table thead th { font-size: 10px; font-weight: 800; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--text-3); background: var(--panel-2); }
+  .gi-table tbody tr:last-child td { border-bottom: 0; }
+  .gi-table tbody tr:hover { background: rgba(255, 255, 255, .022); }
+  .gi-table td strong { color: var(--text); font-weight: 700; }
+  .gi-table .num { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--text-2); }
+
+  /* ------------------------------------------------------------------ 레일 */
+  .gi-rail-head { display: flex; align-items: center; gap: 6px; padding: 10px 13px;
+    border-bottom: 1px solid var(--line); }
+  .gi-rail-head h2 { font-size: 12px; letter-spacing: -.01em; }
+  .gi-rail-head .icon { color: var(--gold); }
+  .gi-rail-head .gi-sp { margin-left: auto; font-family: var(--mono); font-size: 10px;
+    color: var(--text-3); }
+  .gi-rail-body { padding: 11px 13px; }
+  .gi-rail-body > :last-child { margin-bottom: 0; }
+
+  .gi-cd { display: grid; gap: 1px; }
+  .gi-cd-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+    padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .gi-cd-row:last-child { border-bottom: 0; }
+  .gi-cd-row > span { font-size: 11.2px; color: var(--text-2); }
+  .gi-cd-row > b { font-family: var(--mono); font-size: 12.5px; font-weight: 800; color: var(--gold-2);
+    font-variant-numeric: tabular-nums; }
+  .gi-cd-row small { display: block; font-size: 9.8px; color: var(--text-3); font-weight: 500; }
+
+  .gi-field { display: grid; gap: 4px; margin-bottom: 9px; }
+  .gi-field label { font-size: 10.8px; font-weight: 650; color: var(--text-2); }
+  .gi-field input, .gi-field select { width: 100%; padding: 8px 10px; border-radius: 8px;
+    border: 1px solid var(--line-2); background: var(--bg); font-size: 13px;
+    font-family: var(--mono); outline: none; }
+  .gi-field select { font-family: var(--font); font-size: 12px; }
+  .gi-field input:focus, .gi-field select:focus { border-color: rgba(96, 165, 250, .45);
+    box-shadow: 0 0 0 3px var(--gold-soft); }
+  .gi-out { padding: 9px 11px; border-radius: var(--radius-sm); border: 1px solid var(--line);
+    background: var(--bg); font-size: 11.6px; line-height: 1.6; color: var(--text-2); }
+  .gi-out strong { color: var(--gold-2); font-family: var(--mono); }
+
+  .gi-res { display: grid; gap: 4px; }
+  .gi-res-item { display: flex; align-items: baseline; gap: 7px; padding: 5px 8px;
+    border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2); }
+  .gi-res-item .glyph { color: var(--el, var(--gold)); }
+  .gi-res-item b { font-size: 11.6px; font-weight: 750; }
+  .gi-res-item span { margin-left: auto; font-size: 10.4px; color: var(--text-3); text-align: right; }
+
+  .gi-pickup { display: grid; gap: 6px; }
+  .gi-pick-item { display: flex; align-items: center; gap: 8px; padding: 7px 9px;
+    border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--panel-2); }
+  .gi-pick-dot { width: 6px; height: 6px; border-radius: 50%; flex: none; background: var(--el, var(--gold)); }
+  .gi-pick-body { flex: 1; min-width: 0; }
+  .gi-pick-body b { display: block; font-size: 12px; font-weight: 750; }
+  .gi-pick-body span { display: block; font-size: 10.2px; color: var(--text-3);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gi-pick-w { flex: none; font-family: var(--mono); font-size: 9.4px; color: var(--text-3);
+    text-align: right; max-width: 84px; }
+
+  /* --------------------------------------------------------------- 초상화 */
+  .gi-port-wrap { position: relative; width: 38px; height: 38px; flex: none; border-radius: 10px;
+    overflow: hidden; background: radial-gradient(circle at 32% 16%,
+      color-mix(in srgb, var(--el) 52%, transparent), color-mix(in srgb, var(--el) 14%, var(--panel-2)));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--el) 42%, transparent); }
+  .gi-port { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%;
+    border-radius: inherit; }
+  .gi-port.is-broken { display: none; }
+  .gi-port-fb { position: absolute; inset: 0; display: grid; place-items: center;
+    font-size: 14px; font-weight: 800; color: #06131a; background: var(--el); }
+  .gi-port-fb[hidden] { display: none !important; }
+  .gi-port--sm { width: 32px; height: 32px; border-radius: 50%; }
+  .gi-port--sm .gi-port-fb { font-size: 12px; }
+  .gi-port--xs { width: 16px; height: 16px; border-radius: 4px; margin-right: 3px; }
+  .gi-port--xs .gi-port-fb { font-size: 8px; }
+  .gi-modal-head .gi-port-wrap { width: 46px; height: 46px; border-radius: 12px; }
+  .gi-modal-head .gi-port-fb { font-size: 17px; }
+  .gi-pick { display: inline-flex; align-items: center; }
+
+  /* ------------------------------------------------------------------ 모달 */
+  .gi-modal { position: fixed; inset: 0; z-index: 120; display: none; padding: 20px;
+    background: rgba(3, 8, 12, .76); backdrop-filter: blur(6px); overflow-y: auto; }
+  .gi-modal.open { display: block; }
+  .gi-modal-card { width: min(660px, 100%); margin: 24px auto; border-radius: var(--radius);
+    border: 1px solid var(--line-2); background: var(--panel); box-shadow: var(--shadow); }
+  .gi-modal-head { display: flex; align-items: flex-start; gap: 12px; padding: 15px 16px 13px;
+    border-bottom: 1px solid var(--line); }
+  .gi-modal-head .gi-mono { width: 38px; height: 38px; border-radius: 11px; font-size: 16px; }
+  .gi-modal-id { flex: 1; min-width: 0; }
+  .gi-modal-id p { margin: 0 0 2px; font-size: 9.8px; font-weight: 800; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--gold); }
+  .gi-modal-id h2 { font-size: 17px; letter-spacing: -.02em; }
+  .gi-modal-id small { display: block; margin-top: 2px; font-family: var(--mono);
+    font-size: 10px; color: var(--text-3); }
+  .gi-modal-x { flex: none; width: 28px; height: 28px; display: grid; place-items: center;
+    border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2);
+    color: var(--text-2); cursor: pointer; font-size: 13px; line-height: 1; }
+  .gi-modal-x:hover { color: var(--text); }
+  .gi-modal-body { padding: 14px 16px 16px; }
+  .gi-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px; }
+  .gi-block { padding: 11px 12px; border-radius: var(--radius-sm); border: 1px solid var(--line);
+    background: var(--panel-2); margin-bottom: 8px; }
+  .gi-block h3 { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800;
+    letter-spacing: .06em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .gi-block p { margin: 0; font-size: 12.2px; line-height: 1.65; color: var(--text-2); }
+  .gi-block p + p { margin-top: 4px; }
+  .gi-block p b { color: var(--text); font-weight: 700; }
+  .gi-block .gi-k { color: var(--text-3); font-size: 10.8px; }
+  .gi-team { display: flex; flex-wrap: wrap; gap: 5px; }
+  .gi-team span { padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line-2);
+    font-size: 11.4px; font-weight: 700; color: var(--text-2); }
+  .gi-team span.first { color: var(--gold-2); border-color: rgba(96, 165, 250, .4);
+    background: var(--gold-soft); }
+  .gi-modal-foot { margin: 4px 0 0; font-size: 10.4px; line-height: 1.6; color: var(--text-3); }
+  .gi-modal-foot a { color: var(--gold-2); }
+
+  /* ------------------------------------------------------------------ 토스트 */
+  .gi-toast { position: fixed; left: 50%; bottom: 22px; z-index: 200;
+    transform: translate(-50%, 14px); padding: 9px 15px; border-radius: 999px;
+    border: 1px solid var(--line-2); background: rgba(9, 17, 24, .95); color: var(--text);
+    font-size: 12px; font-weight: 650; opacity: 0; pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease; max-width: calc(100% - 32px); text-align: center; }
+  .gi-toast.show { opacity: 1; transform: translate(-50%, 0); }
+  html[data-theme="light"] .gi-toast { background: rgba(255, 255, 255, .98); }
+
+  /* ------------------------------------------------------------------ 푸터 */
+  .gi-foot { border-top: 1px solid var(--line); margin-top: 8px; padding: 20px 0 30px;
+    background: var(--bg-2); }
+  .gi-foot-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+  .gi-foot-brand { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px;
+    font-weight: 700; }
+  .gi-foot-brand .nx-brand-mark { width: 24px; height: 24px; font-size: 11px; border-radius: 7px; }
+  .gi-foot-note { margin: 8px 0 0; max-width: 62ch; font-size: 11px; line-height: 1.6;
+    color: var(--text-3); }
+  .gi-foot-links { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 9px;
+    font-size: 11.2px; color: var(--text-2); }
+  .gi-foot-links a:hover { color: var(--gold-2); }
+  .gi-foot-right { font-size: 11px; color: var(--text-3); text-align: right; }
+  .gi-foot-right .mono { font-size: 10.5px; }
+  @media (max-width: 640px) { .gi-foot-right { text-align: left; } }
+</style>
+<link rel="stylesheet" href="{{BASE}}/assets/css/nexa-chrome.css?v={{BUILD_ID}}">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"원신 공략 허브","url":"{{ORIGIN}}{{BASE}}/genshin/","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ko","description":"원신 7.2 기준 캐릭터 50명의 원소·무기·역할·티어 도감, 추천 무기·성유물·목표 스탯, 7원소 반응 배율과 별빛 반응, 4인 파티 빌더·원소 공명, 리딤 코드와 퓨어 레진 완충 계산을 한 페이지에 모은 공략 허브","isPartOf":{"@type":"WebSite","name":"NEXA","url":"{{ORIGIN}}{{BASE}}/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NEXA","item":"{{ORIGIN}}{{BASE}}/"},{"@type":"ListItem","position":2,"name":"원신 공략","item":"{{ORIGIN}}{{BASE}}/genshin/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"원신 현재 버전과 다음 업데이트는 언제인가요?","acceptedAnswer":{"@type":"Answer","text":"2026년 12월 15일 기준 7.2 버전 「종말의 서막」입니다. 7.3 버전 「그녀가 사랑한 세상」이 12월 16일 07시(한국 시간) 점검 후 적용되며, 전반 기원에서 아나스타샤(얼음·활)와 다니카(번개·양손검)가 등장합니다."}},{"@type":"Question","name":"퓨어 레진 상한과 회복 속도는?","acceptedAnswer":{"@type":"Answer","text":"상한은 200이고 8분에 1씩 회복해 0에서 가득까지 26시간 40분, 하루 180이 회복됩니다. 160 상한은 4.7 버전 이전 수치이며, 상한에 도달하면 회복이 멈춥니다."}},{"@type":"Question","name":"원신 리딤 코드로 지금 쓸 수 있는 것은?","acceptedAnswer":{"@type":"Answer","text":"2026년 12월 15일 기준 두 곳 이상의 코드 트래커가 교차 확인한 코드는 GS73XIABBB, GS73XOQOTQ, ANASTASYA, BDDXLL2RKD9S, AZHGG7H2ZQZS, POYMANSXF877, QYJWFB784MFL, CDOF4X83H7X2, PJ2KEBRAYSRM이고, 상시 코드 GENSHINGIFT가 있습니다. 7.3 특별 방송 코드 THEHEADMAID·CRYOARCHONAFS·THEWORLDSHELOVES는 12월 7일 만료됐습니다."}},{"@type":"Question","name":"촉진과 만개 반응 계수는 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"격변 반응 계수는 과부하 2.75, 감전 2.0, 초전도 1.5, 확산 0.6, 연소 0.25, 개화 2.0, 만개 3.0, 발화 3.0, 쇄빙 3.0입니다. 격화 반응은 촉진 1.15, 발산 1.25가 기본 피해에 합연산되고, 증발·융해는 원소 부착 순서에 따라 1.5배 또는 2배가 곱해집니다."}}]}]}</script>
+</head>
+<body>
+
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"></path></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4.5 4.5L19 7"></path></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"></circle><path d="M3.5 20a5.5 5.5 0 0 1 11 0"></path><path d="M16 5.4a3 3 0 0 1 0 5.7"></path><path d="M17.5 14.4A5.2 5.2 0 0 1 20.5 20"></path></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11.5" rx="1.6"></rect><path d="M2.5 9h19M12 9v11.5"></path><path d="M12 9C9.4 9 7.2 7.8 7.2 6a2 2 0 0 1 3.6-1.2C11.4 5.6 12 9 12 9Zm0 0c2.6 0 4.8-1.2 4.8-3a2 2 0 0 0-3.6-1.2C12.6 5.6 12 9 12 9Z"></path></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 8.5 4.4L12 11.8 3.5 7.4Z"></path><path d="m3.5 12 8.5 4.4L20.5 12"></path><path d="m3.5 16.6 8.5 4.4 8.5-4.4"></path></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 6 13h5l-1 8 8-10.5h-5.2z"></path></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a3 3 0 0 1 2 5.2V20a3 3 0 0 0-2-1H5.5A1.5 1.5 0 0 1 4 17.5Z"></path><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a3 3 0 0 0-2 5.2V20a3 3 0 0 1 2-1h4.5a1.5 1.5 0 0 0 1.5-1.5Z"></path></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 7l5 5-5 5"></path></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 11.2v5.4M12 7.7v.6"></path></symbol>
+
+  <!-- 7원소 메달리온 -->
+  <symbol id="el-pyro" viewBox="0 0 24 24"><path d="M12.6 2.6c.3 3 1.8 4.2 3.2 5.6 1.6 1.6 2.6 3.4 2.6 5.4a6.4 6.4 0 1 1-12.8 0c0-2.3 1.2-4.1 2.8-5.6.7-.7 1.4-1.5 1.8-2.6.3 1 .9 1.7 1.5 2.2.6-1.5.9-3.1 1-5Z"></path></symbol>
+  <symbol id="el-hydro" viewBox="0 0 24 24"><path d="M12 2.6c3.1 3.6 5.6 6.6 5.6 9.6a5.6 5.6 0 0 1-11.2 0c0-3 2.5-6 5.6-9.6Z"></path></symbol>
+  <symbol id="el-dendro" viewBox="0 0 24 24"><path class="glyph-line" d="M12 21V9"></path><path d="M12 12.4c-3.4 0-5.6-2-5.6-5.2 3.3 0 5.6 1.9 5.6 5.2Zm0-3.2c0-3.3 2.3-5.2 5.6-5.2 0 3.2-2.3 5.2-5.6 5.2Z"></path></symbol>
+  <symbol id="el-electro" viewBox="0 0 24 24"><path d="M13.6 2.2 6.2 13.4h4.6L9.4 21.8l7.9-12.1h-4.8z"></path></symbol>
+  <symbol id="el-cryo" viewBox="0 0 24 24"><path class="glyph-line" d="M12 2.8v18.4M4.1 7.4l15.8 9.2M19.9 7.4 4.1 16.6"></path><path class="glyph-line" d="M9.4 4.5 12 6.6l2.6-2.1M9.4 19.5 12 17.4l2.6 2.1"></path></symbol>
+  <symbol id="el-geo" viewBox="0 0 24 24"><path d="M12 2.4 21 8.6v6.8L12 21.6 3 15.4V8.6Z"></path></symbol>
+  <symbol id="el-anemo" viewBox="0 0 24 24"><path class="glyph-line" d="M3.6 9.4c3.2-2.6 6.4-2.6 9.2 0 2.2 2 4.6 2.2 7.2.4"></path><path class="glyph-line" d="M4.4 14.6c2.8 2.4 5.6 2.4 8.4 0 2.4-2.1 4.8-2.2 7-.4"></path><circle cx="7.4" cy="12" r="1.5"></circle></symbol>
+  <!-- 역할 3종 -->
+  <symbol id="role-dps" viewBox="0 0 24 24"><path d="M12 2.4l2 4.1 4.4 1.2-3.1 3.2.7 4.6-4-2.1-4 2.1.7-4.6L5.6 7.7 10 6.5z"></path></symbol>
+  <symbol id="role-sub" viewBox="0 0 24 24"><path class="glyph-line" d="M4.4 12a7.6 7.6 0 0 1 15.2 0"></path><path class="glyph-line" d="M19.6 12a7.6 7.6 0 0 1-15.2 0"></path><circle cx="12" cy="12" r="2.2"></circle></symbol>
+  <symbol id="role-sup" viewBox="0 0 24 24"><path class="glyph-line" d="M12 20.6S4.2 15.8 4.2 10.4A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.8 2.8c0 5.4-7.8 10.2-7.8 10.2Z"></path></symbol>
+  <!-- 무기 5종 -->
+  <symbol id="wp-sword" viewBox="0 0 24 24"><path class="glyph-line" d="M18.4 3.2 8.6 13l2.4 2.4L20.8 5.6Z"></path><path class="glyph-line" d="m6.4 12.2 5.4 5.4M6.2 17.8l-2.8 2.8"></path></symbol>
+  <symbol id="wp-claymore" viewBox="0 0 24 24"><path class="glyph-line" d="M16.8 3.4 6.2 14l3.8 3.8L20.6 7.2Z"></path><path class="glyph-line" d="m5 15.4 3.6 3.6M4.6 19.4 2.6 21.4"></path></symbol>
+  <symbol id="wp-polearm" viewBox="0 0 24 24"><path class="glyph-line" d="M19.4 4.6 4.6 19.4"></path><path class="glyph-line" d="M19.4 4.6c-.6 2.4-2 3.8-4.4 4.4M4.6 19.4c.6-2.4 2-3.8 4.4-4.4"></path></symbol>
+  <symbol id="wp-bow" viewBox="0 0 24 24"><path class="glyph-line" d="M5 3.6c6.6 2.4 10.4 6.2 12.8 12.8"></path><path class="glyph-line" d="M5 3.6 19.4 18M17.8 12.8V18h-5.2"></path></symbol>
+  <symbol id="wp-catalyst" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"></circle><circle cx="12" cy="12" r="8.6" class="glyph-line"></circle><circle cx="12" cy="3.4" r="1.4"></circle></symbol>
+</svg>
+
+<a class="nx-skip" href="#main">본문으로 건너뛰기</a>
+<header class="nx-top">
+  <div class="nx-shell nx-top-inner">
+    <a class="nx-brand" href="{{BASE}}/ko/" aria-label="NEXA 홈">
+      <span class="nx-brand-mark" aria-hidden="true">N</span>
+      <span class="nx-brand-site">NEXA</span>
+      <span class="nx-brand-sep" aria-hidden="true">/</span>
+      <span class="nx-brand-title">원신</span>
+    </a>
+    {{NAV}}
+    <div class="nx-utils">
+      <span class="nx-chip nx-chip--data">VER 7.2</span>
+      <button type="button" class="nx-icon-btn nx-nav-toggle" data-nx-nav-toggle
+              aria-expanded="false" aria-controls="nx-games" aria-label="메뉴"><span aria-hidden="true"></span></button>
+      <button type="button" class="nx-icon-btn" id="btn-theme-toggle" onclick="toggleTheme()" aria-label="밝은 테마로 전환">
+        <svg class="icon icon--sm" aria-hidden="true" id="theme-icon"><use href="#i-sun"></use></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="nx-tabbar">
+  <div class="nx-shell nx-tabbar-inner">
+    <div class="nx-tabs" role="tablist" aria-label="원신 화면">
+      <button type="button" class="nx-tab" role="tab" data-tab="roster" id="tab-roster"
+              aria-selected="true" aria-controls="panel-roster" onclick="switchTab('roster')">캐릭터 도감 <small id="tabcount-roster">50명</small></button>
+      <button type="button" class="nx-tab" role="tab" data-tab="reactions" id="tab-reactions"
+              aria-selected="false" aria-controls="panel-reactions" onclick="switchTab('reactions')">원소 반응 <small>4인 파티 빌더</small></button>
+      <button type="button" class="nx-tab" role="tab" data-tab="codes" id="tab-codes"
+              aria-selected="false" aria-controls="panel-codes" onclick="switchTab('codes')">리딤 코드 <small id="tabcount-codes">10</small></button>
+    </div>
+    <span class="nx-tabbar-meta is-text mono">KR · 2026-12-15 기준</span>
+  </div>
+</div>
+
+<main id="main">
+  <section class="gi-hero">
+    <div class="nx-shell gi-hero-inner">
+      <div>
+        <p class="gi-eyebrow">Ver 7.2 · 종말의 서막</p>
+        <h1>원신 <em>공략 허브</em></h1>
+        <p class="gi-lede">
+          캐릭터 50명의 원소·무기·역할·티어를 한 화면에서 보고, 카드를 눌러 추천 무기·성유물 4세트·주옵/부옵·목표 스탯과 파티 조합을 확인하세요.
+          7원소 반응 배율과 별빛 반응은 반응 탭에, 파티는 4인 빌더로 짜고, 퓨어 레진 완충 시각과 리딤 코드는 오른쪽 패널에서 바로 봅니다.
+        </p>
+        <div class="gi-kpis">
+          <div class="gi-kpi"><b>7.2</b><span>현행 버전</span></div>
+          <div class="gi-kpi"><b>50</b><span>수록 캐릭터</span></div>
+          <div class="gi-kpi"><b>200</b><span>퓨어 레진 상한</span></div>
+          <div class="gi-kpi"><b>12/16</b><span>7.3 업데이트</span></div>
+        </div>
+      </div>
+      <div class="gi-hero-side">
+        <div class="gi-version-tag">
+          <span>다음 기원 · 12/16 12:00 개방</span>
+          <b>아나스타샤 · 다니카</b>
+          <small>후반 1/5~ 니콜 · 바르카 복각</small>
+        </div>
+        <div class="nx-chip"><span class="mono" id="hero-timer">--:--:--</span>&nbsp;<span>7.3까지</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="nx-shell nx-layout">
+    <div class="nx-main">
+
+      <!-- ============================================================ 도감 -->
+      <section class="nx-panel" id="panel-roster" role="tabpanel" aria-labelledby="tab-roster">
+        <div class="nx-card">
+          <div class="nx-ch">
+            <h2>캐릭터 티어 &amp; 도감</h2>
+            <small id="roster-sub">7.2 · Prydwen 종합 등급</small>
+            <span class="nx-sp" id="roster-count">50명</span>
+            <button type="button" class="nx-reset" onclick="resetRoster()">필터 초기화</button>
+          </div>
+          <div class="nx-cb">
+            <div class="gi-bar">
+              <div class="gi-search">
+                <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+                <input type="search" id="roster-q" placeholder="이름·영문·초성 검색 (예: 미탸, ㅁㅌ, mitya)" autocomplete="off" oninput="onRosterSearch(this.value)" />
+                <button type="button" id="roster-clear" aria-label="검색어 지우기" hidden onclick="clearRosterSearch()">✕</button>
+              </div>
+              <span class="gi-count" id="roster-shown">50 / 50</span>
+            </div>
+
+            <div class="gi-filters" style="margin-top:10px">
+              <div class="gi-frow" id="filter-el">
+                <span class="gi-flabel">원소</span>
+              </div>
+              <div class="gi-frow" id="filter-role">
+                <span class="gi-flabel">역할</span>
+              </div>
+              <div class="gi-frow" id="filter-tier">
+                <span class="gi-flabel">티어</span>
+              </div>
+              <div class="gi-frow" id="filter-rarity">
+                <span class="gi-flabel">등급</span>
+              </div>
+            </div>
+
+            <div class="gi-grid" id="roster-grid" style="margin-top:12px"></div>
+            <p class="gi-empty" id="roster-empty" hidden>조건에 맞는 캐릭터가 없습니다. 검색어나 필터를 바꿔 보세요.</p>
+
+            <p class="gi-note">
+              <strong>티어 기준</strong> — Prydwen의 7.2 종합 등급(2026-11-24 갱신, 나선비경·현실 속 환상극·Stygian Onslaught 기준)을
+              옮기고, 게임스킴(나선비경 사용률 2026-11-15~12-15 집계)과 크게 갈리는 캐릭터는 표기를 유지한 채 상세 창에 함께 적었습니다.
+              T0 최상위 / T0.5 상위 / T1 준수 / T1.5 조건부 / T2 무난. Prydwen이 함께 적어 둔 운명의 자리 수를 기준으로 했고
+              (예: 라이오슬리 C1, 미즈키 C2, 설탕·피슬 C6), 4성은 대개 6돌 기준입니다.
+              <strong>역할</strong>은 온필드 딜러=메인, 피해 서포터=서브, 회복·보호막·버프=서포로 묶었습니다.
+              <strong>육성 수치</strong>는 7.2 준종결표(ejk.gg)의 무기·성유물 조합별 목표 스탯을 그대로 옮겼습니다.
+              <strong>원소·무기·등급</strong>은 ambr·yatta 캐릭터 데이터와 대조해 확인했고,
+              카드 초상화는 Enka Network UI CDN의 실제 게임 아이콘입니다(로드 실패 시에만 글자 타일로 대체).
+            </p>
+          </div>
+        </div>
+
+        <div class="nx-card">
+          <div class="nx-ch"><h2>원소별 요약</h2><span class="nx-sp">7원소</span></div>
+          <div class="nx-cb">
+            <div class="gi-table-wrap">
+              <table class="gi-table">
+                <thead><tr><th>원소</th><th class="num">수록</th><th>T0·T0.5</th></tr></thead>
+                <tbody id="el-summary-body"></tbody>
+              </table>
+            </div>
+            <p class="gi-note">
+              원소는 적 내성과 파티 버프(내성 감소·피해 보너스)를 맞추는 기준입니다. 같은 원소 2명을 넣으면 원소 공명이 켜지므로,
+              딜러 원소를 정한 뒤 서포터 원소를 맞추는 순서가 편합니다. 원소 공명 8종 효과는 오른쪽 패널에 요약해 두었습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================== 원소 반응 -->
+      <section class="nx-panel" id="panel-reactions" role="tabpanel" aria-labelledby="tab-reactions" hidden>
+        <div class="nx-card">
+          <div class="nx-ch">
+            <h2>7원소 반응 배율</h2>
+            <small>증폭 · 격변 · 격화</small>
+            <span class="nx-sp">7.2 반영</span>
+          </div>
+          <div class="nx-cb">
+            <div class="gi-react" id="reaction-grid"></div>
+            <p class="gi-note">
+              <strong>증폭</strong>(증발·융해)은 반응을 일으킨 타격의 최종 피해에 배율이 곱해지고, <strong>격변</strong>(과부하·감전·초전도·확산·연소·개화·만개·발화·쇄빙)은
+              캐릭터 레벨 계수와 원소 마스터리로 정해지는 별도 피해가 터집니다(치명타 없음, 적 방어력 무시, 원소 내성은 적용).
+              <strong>격화</strong>(촉진·발산)는 피해 계수에 고정 피해가 합연산됩니다. 격변 계수는 5.2 버전 조정 이후 값입니다.
+              원소 마스터리 보너스는 증폭 2.78×EM/(EM+1400), 격변·확산 16×EM/(EM+2000), 격화 5×EM/(EM+1200) %입니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="nx-card">
+          <div class="nx-ch"><h2>달빛 반응 · 별빛 반응</h2><span class="nx-sp">스네즈나야 7.x</span></div>
+          <div class="nx-cb">
+            <div class="gi-table-wrap">
+              <table class="gi-table">
+                <thead><tr><th>반응</th><th>전환 대상</th><th>핵심</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>달 감전</strong></td><td>감전</td><td>번개구름이 2초마다 뇌격. 격변 피해인데 치명타가 터지고, 반응에 참여한 캐릭터 스탯이 비율로 합산됩니다.</td></tr>
+                  <tr><td><strong>달 개화</strong></td><td>개화</td><td>핵은 기존 개화와 동일하고, 대신 파티에 '풀 이슬'을 2.5초마다 제공(최대 3개)해 일부 캐릭터가 소모합니다.</td></tr>
+                  <tr><td><strong>달 결정</strong></td><td>결정</td><td>달빛 조각을 남기고, 3회 발동마다 근처 적에게 바위 원소 피해를 줍니다.</td></tr>
+                  <tr><td><strong>별 초전도</strong></td><td>초전도</td><td>극지의 별영역을 만들어 파티에 얼음·번개 피해 보너스와 적 물리 내성 -40%를 부여. 누적 12회까지 반응 계수 1 → 2.0.</td></tr>
+                  <tr><td><strong>별 확산</strong></td><td>확산</td><td>별의 소용돌이를 만들고 3초 뒤 폭발. 폭발 후 5초간 높이뛰기가 가능합니다.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="gi-note">
+              두 계열 모두 <strong>전환 특성을 가진 캐릭터가 파티에 있어야</strong> 발동합니다. 7.2 기준 별빛 반응 전환은 산드로네·오데트·베스나·여행자(얼음)·미탸가 이끌고,
+              별 초전도는 초전도 파티(미탸·산드로네·야에 미코)에서, 별 확산은 바람 파티(베스나·보댜니차)에서 주로 쓰입니다.
+              별빛 반응 피해는 격변 피해로 판정되어 <strong>원소 피해 보너스·일반 피해 증가 옵션이 적용되지 않고</strong>, 별빛 반응 피해 증가 옵션만 받습니다.
+              그래서 오데트처럼 별빛 피해로 딜하는 캐릭터는 성배에 얼음 피해 대신 공격력%를 넣습니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="nx-card">
+          <div class="nx-ch">
+            <h2>4인 파티 빌더</h2>
+            <small id="party-count">0 / 4</small>
+            <span class="nx-sp" id="party-tier">평균 티어 —</span>
+            <button type="button" class="nx-reset" onclick="clearParty()">비우기</button>
+          </div>
+          <div class="nx-cb">
+            <div class="gi-party" id="party-slots"></div>
+
+            <div class="gi-picker" id="party-picker" hidden>
+              <div class="gi-bar">
+                <div class="gi-search">
+                  <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+                  <input type="search" id="pick-q" placeholder="파티에 넣을 캐릭터 검색 (초성 가능)" autocomplete="off" oninput="renderPicker(this.value)" />
+                </div>
+              </div>
+              <div class="gi-picker-list" id="pick-list"></div>
+            </div>
+
+            <div class="gi-synergy" id="party-synergy"></div>
+
+            <div class="gi-presets" id="party-presets"></div>
+
+            <div class="gi-field" style="margin-top:12px">
+              <label for="party-memo">운용 메모 (이 브라우저에 저장)</label>
+              <textarea class="gi-memo" id="party-memo" oninput="saveMemo(this.value)"
+                        placeholder="예: 오데트가 용광로 4세트로 파티 별빛 피해를 올리고, 미탸가 초전도를 별 초전도로 바꾸면 야에 미코 궁 교체 타이밍에 맞춰 별영역을 유지."></textarea>
+            </div>
+
+            <div class="gi-bar" style="margin-top:8px">
+              <button type="button" class="gi-btn sm" onclick="copyParty()">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-copy"></use></svg>파티 구성 복사
+              </button>
+              <button type="button" class="gi-btn sm" onclick="switchTab('roster')">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-users"></use></svg>도감에서 고르기
+              </button>
+            </div>
+            <p class="gi-note">
+              원소 구성으로 <strong>원소 공명</strong>과 <strong>가능한 반응</strong>을 자동 계산합니다. 공명은 4인 파티에서만 발동하고,
+              원소가 4가지로 모두 다르면 '뒤엉킨 수호'(모든 원소·물리 내성 +15%)가 대신 켜집니다.
+              아래 예시 파티는 7.2 공략 자료에 실린 실제 조합(오데트·미탸 별 초전도, 스커크 빙결)과 커뮤니티 표준 조합입니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="nx-card">
+          <div class="nx-ch"><h2>원소 공명 8종</h2><span class="nx-sp">4인 전용</span></div>
+          <div class="nx-cb">
+            <div class="gi-table-wrap">
+              <table class="gi-table">
+                <thead><tr><th>공명</th><th>조건</th><th>효과</th></tr></thead>
+                <tbody id="resonance-body"></tbody>
+              </table>
+            </div>
+            <p class="gi-note">
+              3인 이하 파티에서는 발동하지 않습니다. 같은 공명은 중첩되지 않지만, 서로 다른 공명은 동시에 켤 수 있습니다
+              (예: 불 2 + 얼음 2). 불·물·얼음·번개 공명에는 각각 상대 원소 부착 시간 -40%가 붙습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================== 코드 · 루틴 -->
+      <section class="nx-panel" id="panel-codes" role="tabpanel" aria-labelledby="tab-codes" hidden>
+        <div class="nx-card">
+          <div class="nx-ch">
+            <h2>리딤 코드</h2>
+            <small id="codes-checked">2026-12-15 교차 확인</small>
+            <span class="nx-sp">누르면 복사</span>
+          </div>
+          <div class="nx-cb">
+            <div id="code-active"></div>
+            <h3 style="margin:14px 0 7px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)">제보만 된 코드 (동작 미확인)</h3>
+            <div id="code-soft"></div>
+            <h3 style="margin:14px 0 7px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)">만료된 코드 (참고)</h3>
+            <div id="code-expired"></div>
+            <p class="gi-note">
+              교환은 공식 웹 교환소(<strong>genshin.hoyoverse.com/gift</strong>)에서 HoYoverse 통행증으로 로그인한 뒤 하거나,
+              인게임 <strong>설정 → 계정 → 교환 코드</strong>에서 합니다. 상시 코드 GENSHINGIFT는 모험 등급 2 이상, 이벤트 원석 코드는 보통 모험 등급 10 이상이 조건입니다.
+              보상은 우편으로 오고 30일 뒤 사라지며, 코드 하나는 캐릭터(계정)당 1회만 쓸 수 있습니다.
+              <strong>특별 방송 코드는 공개 후 48시간 안에 닫히는 경우가 많습니다</strong> — 7.3 방송 코드 3종은 12월 7일 13시에 만료됐습니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="nx-card">
+          <div class="nx-ch">
+            <h2>일일 · 주간 루틴 체크</h2>
+            <small>KST 05:00 초기화</small>
+            <span class="nx-sp" id="routine-progress">0%</span>
+            <button type="button" class="nx-reset" onclick="resetRoutine()">전체 해제</button>
+          </div>
+          <div class="nx-cb">
+            <div class="gi-meter"><div class="gi-meter-bar"><span id="routine-bar"></span></div><b id="routine-meter">0 / 0</b></div>
+            <div id="routine-list"></div>
+            <p class="gi-note">
+              체크는 브라우저에 저장됩니다. 서버 일일 초기화가 04:00이므로 <strong>KST 05:00</strong>이 지나면 일일 항목이,
+              월요일 05:00이 지나면 주간 항목이, 매월 1일 05:00이 지나면 월간 항목이 자동으로 풀립니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="nx-card">
+          <div class="nx-ch"><h2>주간 보스 · 레진 소모처</h2><span class="nx-sp">퓨어 레진 200</span></div>
+          <div class="nx-cb">
+            <div class="gi-table-wrap">
+              <table class="gi-table">
+                <thead><tr><th>콘텐츠</th><th class="num">퓨어 레진</th><th>무엇을 얻나</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>주간 보스(영역 토벌)</strong></td><td class="num">30</td><td>주간 보스 재료. 주 3회는 30, 4회째부터 60</td></tr>
+                  <tr><td><strong>필드 보스(토벌)</strong></td><td class="num">40</td><td>캐릭터 돌파 재료</td></tr>
+                  <tr><td><strong>성유물 · 무기 · 특성 재료 비경</strong></td><td class="num">20</td><td>성유물, 무기 돌파·특성 소재</td></tr>
+                  <tr><td><strong>지맥의 꽃</strong></td><td class="num">20</td><td>캐릭터 경험치 또는 모라</td></tr>
+                  <tr><td><strong>농축 레진</strong></td><td class="num">40 + 코어 나비 날개</td><td>비경 2회분을 한 번에. 최대 5개(퓨어 레진 200분량)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="gi-note">
+              하루 자연 회복은 <strong>180</strong>이라 퓨어 레진 200을 다 채우려면 26시간 40분이 걸립니다. 하루 한 번만 접속한다면
+              잠들기 전 레진을 20 이하로 비워 두는 편이 손실이 없습니다. 주간 보스 재료는 캐릭터 특성 6레벨 이후에 쓰이므로,
+              새 캐릭터를 키울 때는 주 3회 30레진 구간을 먼저 쓰는 것이 효율적입니다.
+              7.1에서 <strong>로노바</strong>, 7.3에서 <strong>메타트론</strong>이 주간 보스로 추가됐습니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="nx-card">
+          <div class="nx-ch"><h2>이번 주 일정</h2><span class="nx-sp">2026-12-15 21:00 KST</span></div>
+          <div class="nx-cb">
+            <div class="gi-table-wrap">
+              <table class="gi-table">
+                <thead><tr><th>항목</th><th>일시 (KST)</th><th>내용</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>7.2 후반 기원 종료</strong></td><td class="num">12-15 15:59</td><td>자백 · 린네아 기원 종료</td></tr>
+                  <tr><td><strong>나선비경 초기화</strong></td><td class="num">12-16 05:00</td><td>매월 1일 · 16일</td></tr>
+                  <tr><td><strong>7.3 업데이트 점검</strong></td><td class="num">12-16 07:00~12:00</td><td>점검 종료 시각은 미확정, 5시간 예상</td></tr>
+                  <tr><td><strong>7.3 전반 기원</strong></td><td class="num">12-16 12:00 ~ 1-05 18:59</td><td>아나스타샤 · 다니카</td></tr>
+                  <tr><td><strong>7.3 후반 기원</strong></td><td class="num">1-05 19:00 ~ 1-26 15:59</td><td>니콜 · 바르카 복각</td></tr>
+                  <tr><td><strong>바람의 노래와 꽃의 이름</strong></td><td class="num">12-31 11:00 ~ 1-18 04:59</td><td>이벤트 양손검 「라이언의 열정」</td></tr>
+                  <tr><td><strong>수정이 우거진 땅 탐사 보너스</strong></td><td class="num">~2027-01-26 15:59</td><td>탐사 임무 완료 시 원석 400</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="gi-note">
+              일정은 공식 업데이트 안내(7.2·7.3)와 픽업 캘린더를 대조했습니다. 7.3 점검은 12월 14일 공지 기준 07:00 시작·5시간 예상이며,
+              종료 시각이 확정 발표된 것은 아닙니다. 업데이트 전 모험 등급 5 이상이면 점검 보상 원석 300이 우편으로 옵니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /.nx-main -->
+    <!-- ============================================================= 레일 -->
+    <aside class="nx-rail" aria-label="리딤 코드 · 퓨어 레진 · 원소 공명 · 픽업">
+      <section class="nx-card">
+        <div class="gi-rail-head">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-gift"></use></svg>
+          <h2>활성 리딤 코드</h2>
+          <span class="gi-sp" id="rail-code-count">10개</span>
+        </div>
+        <div class="gi-rail-body">
+          <div id="rail-codes"></div>
+          <p class="gi-note">눌러서 복사한 뒤 공식 교환소나 게임 안에서 교환하세요. 계정당 1회입니다.</p>
+        </div>
+      </section>
+
+      <section class="nx-card">
+        <div class="gi-rail-head">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-bolt"></use></svg>
+          <h2>퓨어 레진 계산기</h2>
+          <span class="gi-sp" id="resin-cap-label">상한 200</span>
+        </div>
+        <div class="gi-rail-body">
+          <div class="gi-field">
+            <label for="resin-cap">상한 (4.7 버전 이후 200)</label>
+            <select id="resin-cap" onchange="calcResin()">
+              <option value="200" selected>200 (현재)</option>
+              <option value="160">160 (4.7 이전)</option>
+            </select>
+          </div>
+          <div class="gi-field">
+            <label for="resin-now">지금 보유량</label>
+            <input type="number" id="resin-now" min="0" max="200" value="0" inputmode="numeric" oninput="calcResin()" />
+          </div>
+          <p class="gi-out" id="resin-out">값을 넣으면 가득 차는 시각을 계산합니다.</p>
+          <div class="gi-cd" style="margin-top:8px">
+            <div class="gi-cd-row"><span>일일 초기화<small>04:00 서버 = 05:00 KST</small></span><b id="cd-daily">--:--:--</b></div>
+            <div class="gi-cd-row"><span>주간 초기화<small>월요일 05:00 KST</small></span><b id="cd-weekly">--:--:--</b></div>
+            <div class="gi-cd-row"><span>나선비경<small>매월 1일 · 16일 05:00</small></span><b id="cd-abyss">--:--:--</b></div>
+          </div>
+          <p class="gi-note">8분에 1 회복 · 하루 180 · 0에서 200까지 26시간 40분. 상한에 닿으면 회복이 멈춥니다.</p>
+        </div>
+      </section>
+
+      <section class="nx-card">
+        <div class="gi-rail-head">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-clock"></use></svg>
+          <h2>버전 카운트다운</h2>
+          <span class="gi-sp">KST</span>
+        </div>
+        <div class="gi-rail-body">
+          <div class="gi-cd">
+            <div class="gi-cd-row"><span>7.3 개방<small>12-16 12:00 (점검 종료 예상)</small></span><b id="cd-73">--:--:--</b></div>
+            <div class="gi-cd-row"><span>7.3 전반 종료<small>2027-01-05 18:59</small></span><b id="cd-p1">--:--:--</b></div>
+            <div class="gi-cd-row"><span>7.3 후반 종료<small>2027-01-26 15:59</small></span><b id="cd-p2">--:--:--</b></div>
+            <div class="gi-cd-row"><span>탐사 보너스<small>2027-01-26 15:59</small></span><b id="cd-explore">--:--:--</b></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="nx-card">
+        <div class="gi-rail-head">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-layers"></use></svg>
+          <h2>원소 공명 요약</h2>
+          <span class="gi-sp">같은 원소 2명</span>
+        </div>
+        <div class="gi-rail-body">
+          <div class="gi-res" id="rail-resonance"></div>
+          <div class="gi-res-item" style="--el:var(--text-3);margin-top:6px">
+            <svg class="glyph" aria-hidden="true"><use href="#i-users"></use></svg>
+            <b>뒤엉킨 수호</b><span>4원소 모두 다름 · 내성 +15%</span>
+          </div>
+          <p class="gi-note">3인 이하 파티에서는 공명이 켜지지 않습니다.</p>
+        </div>
+      </section>
+
+      <section class="nx-card">
+        <div class="gi-rail-head">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-book"></use></svg>
+          <h2>7.3 기원</h2>
+          <span class="gi-sp">12/16~</span>
+        </div>
+        <div class="gi-rail-body">
+          <div class="gi-pickup">
+            <div class="gi-pick-item" style="--el:var(--el-cryo)">
+              <span class="gi-pick-dot"></span>
+              <span class="gi-pick-body"><b>아나스타샤</b><span>얼음 · 활 · 5성 신규</span></span>
+              <span class="gi-pick-w">은빛 백야</span>
+            </div>
+            <div class="gi-pick-item" style="--el:var(--el-electro)">
+              <span class="gi-pick-dot"></span>
+              <span class="gi-pick-body"><b>다니카</b><span>번개 · 양손검 · 5성 신규</span></span>
+              <span class="gi-pick-w">봄의 파도</span>
+            </div>
+            <div class="gi-pick-item" style="--el:var(--el-pyro)">
+              <span class="gi-pick-dot"></span>
+              <span class="gi-pick-body"><b>니콜 (복각)</b><span>불 · 법구 · 후반 1/5~</span></span>
+              <span class="gi-pick-w">일곱빛 계시</span>
+            </div>
+            <div class="gi-pick-item" style="--el:var(--el-anemo)">
+              <span class="gi-pick-dot"></span>
+              <span class="gi-pick-body"><b>바르카 (복각)</b><span>바람 · 양손검 · 후반 1/5~</span></span>
+              <span class="gi-pick-w">늑대의 무용담</span>
+            </div>
+          </div>
+          <p class="gi-note">
+            7.3 전반 4성 UP은 알료샤 · 레일라 · 설탕입니다. 두 신규 기원은 천장 횟수를 공유하고, 무기 기원은 따로 셉니다.
+            7.2 후반(자백 · 린네아) 기원은 12월 15일 15:59에 종료되어 12월 16일 개방까지 기원이 비어 있습니다.
+          </p>
+        </div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer class="gi-foot">
+  <div class="nx-shell gi-foot-top">
+    <div>
+      <div class="gi-foot-brand">
+        <span class="nx-brand-mark" aria-hidden="true">N</span>
+        NEXA · 원신 공략
+      </div>
+      <p class="gi-foot-note">
+        비공식 팬 사이트입니다. 원신의 개발사·퍼블리셔(HoYoverse)와 제휴하거나 승인을 받지 않았습니다.
+        게임 명칭·캐릭터·상표는 각 권리자에게 있습니다.
+      </p>
+      <p class="gi-foot-note">
+        <strong style="color:var(--text-2)">자료 출처</strong> — 등급 Prydwen 7.2 종합(2026-11-24)·게임스킴 사용률 집계(2026-12-15),
+        육성 7.2 준종결표(ejk.gg), 원소·무기·등급 대조 ambr·yatta 데이터, 반응 계수 KQM·나무위키 원소/데미지 계산식,
+        일정·코드 공식 업데이트 안내(7.1~7.3)와 픽업 캘린더·코드 트래커 교차 확인. 초상화는 Enka Network UI CDN의 게임 아이콘입니다.
+      </p>
+      <nav class="gi-foot-links" aria-label="사이트 링크">
+        <a href="{{BASE}}/">NEXA 홈</a>
+        <a href="{{BASE}}/ko/">한국어 허브</a>
+        <a href="{{BASE}}/genshin/">원신 공략 홈</a>
+        <a href="{{BASE}}/wuwa/">명조 공략</a>
+        <a href="{{BASE}}/silver-palace/">실버 팰리스</a>
+        <a href="{{BASE}}/ko/about/">소개</a>
+        <a href="{{BASE}}/ko/privacy/">개인정보처리방침</a>
+        <a href="{{BASE}}/ko/terms/">이용약관</a>
+      </nav>
+    </div>
+    <div class="gi-foot-right">
+      <p>자료 기준</p>
+      <p class="mono">7.2 · 공식·커뮤니티 대조 2026-12-15</p>
+      <p style="margin-top:8px">
+        <a href="https://genshin.hoyoverse.com/ko/" target="_blank" rel="noopener noreferrer">공식 사이트</a> ·
+        <a href="https://www.prydwen.gg/genshin-impact/tier-list" target="_blank" rel="noopener nofollow">Prydwen 7.2 등급</a> ·
+        <a href="https://genshin.hoyoverse.com/ko/news/detail/167187" target="_blank" rel="noopener nofollow">7.2 업데이트 안내</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<div class="gi-modal" id="char-modal" onclick="if(event.target===this) closeChar()">
+  <div class="gi-modal-card" role="dialog" aria-modal="true" aria-labelledby="char-modal-name" tabindex="-1" id="char-modal-card">
+    <div class="gi-modal-head">
+      <span class="gi-port-wrap" id="char-modal-mono" aria-hidden="true" style="--el:var(--gold)"><span class="gi-port-fb">?</span></span>
+      <div class="gi-modal-id">
+        <p id="char-modal-kicker">캐릭터</p>
+        <h2 id="char-modal-name">—</h2>
+        <small id="char-modal-en"></small>
+      </div>
+      <button type="button" class="gi-modal-x" onclick="closeChar()" aria-label="닫기">✕</button>
+    </div>
+    <div class="gi-modal-body" id="char-modal-body"></div>
+  </div>
+</div>
+
+<div class="gi-toast" id="gi-toast" role="status" aria-live="polite"></div>
+
+<script src="{{BASE}}/assets/js/chrome.js?v={{BUILD_ID}}" defer></script>
+<script>
+/* ==========================================================================
+   원신 허브 스크립트 — 데이터 기준 2026-12-15 (7.2)
+   - 등급: Prydwen 7.2 종합 등급(2026-11-24 갱신) + 게임스킴 사용률 집계 대조
+   - 육성: 7.2 준종결표(ejk.gg) 무기·성유물·목표 스탯, 공식 업데이트 안내(7.1~7.3)
+   - 반응 계수: 나무위키 원소 문서·데미지 계산식(5.2 조정 이후), 달빛·별빛 반응 7.x
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  /* ------------------------------------------------------------- 기본 상수 */
+  var EL = {
+    pyro:    { ko: "불",  en: "Pyro",    color: "var(--el-pyro)",    sym: "#el-pyro" },
+    hydro:   { ko: "물",  en: "Hydro",   color: "var(--el-hydro)",   sym: "#el-hydro" },
+    dendro:  { ko: "풀",  en: "Dendro",  color: "var(--el-dendro)",  sym: "#el-dendro" },
+    electro: { ko: "번개", en: "Electro", color: "var(--el-electro)", sym: "#el-electro" },
+    cryo:    { ko: "얼음", en: "Cryo",    color: "var(--el-cryo)",    sym: "#el-cryo" },
+    geo:     { ko: "바위", en: "Geo",     color: "var(--el-geo)",     sym: "#el-geo" },
+    anemo:   { ko: "바람", en: "Anemo",   color: "var(--el-anemo)",   sym: "#el-anemo" }
+  };
+  var EL_ORDER = ["pyro", "hydro", "dendro", "electro", "cryo", "geo", "anemo"];
+  var WP = {
+    sword: "한손검", claymore: "양손검", polearm: "장병기",
+    bow: "활", catalyst: "법구"
+  };
+  var ROLE = {
+    dps: { ko: "메인 딜러", short: "메인", sym: "#role-dps" },
+    sub: { ko: "서브 딜러", short: "서브", sym: "#role-sub" },
+    sup: { ko: "서포터",    short: "서포", sym: "#role-sup" }
+  };
+  var TIER_ORDER = ["T0", "T0.5", "T1", "T1.5", "T2"];
+  var TIER_VAL = { "T0": 6, "T0.5": 5.5, "T1": 5, "T1.5": 4.5, "T2": 4, "T3": 3, "T4": 2 };
+
+  /* --------------------------------------------------------------- 캐릭터 DB
+     r 등급 · el 원소 · wp 무기 · role 역할 · tier 등급 · ver 추가 버전
+     w 1순위 무기 · wa 대안 · set 성유물 · main 주옵 · sub 부옵 · tg 목표 스탯
+     team 추천 파티 · alt 다른 티어표 표기 · note 보충 설명 */
+  var ROSTER = [
+    { id: "mavuika", icon: "UI_AvatarIcon_Mavuika", ko: "마비카", en: "Mavuika", r: 5, el: "pyro", wp: "claymore", role: "dps", tier: "T0", ver: "5.3",
+      w: "타오르는 천 개의 태양", wa: ["늑대의 말로", "판정"], set: "흑요석의 비전 4세트",
+      tg: "치확/치피 60/180 · 공 1,600 · 원마 200 · 원충 120%",
+      team: ["마비카", "시틀라리", "실로닌", "베넷"] },
+    { id: "mitya", icon: "UI_AvatarIcon_Mitya", ko: "미탸", en: "Mitya", r: 5, el: "electro", wp: "catalyst", role: "dps", tier: "T0", ver: "7.2",
+      w: "별빛 계시", wa: ["진실의 함", "얼어붙은 심장", "제사의 옥"],
+      set: "그림자 속 산산조각 난 꿈 4세트 또는 원마 80pt 2세트 2+2",
+      main: "원소 마스터리 / 원소 마스터리 / 치명타", tg: "치확/치피 64/260 · 원마 500 · 원충 130%",
+      team: ["미탸", "오데트", "야에 미코", "발레리"],
+      note: "초전도를 별 초전도로 바꾸고 극지의 별영역이 필드 캐릭터를 따라가게 합니다. 전용 무기 의존도가 높고, 원마 계수라 원마 2+2 세트도 같은 급으로 쓰입니다." },
+    { id: "sandrone", icon: "UI_AvatarIcon_MarionetteNew", ko: "산드로네", en: "Sandrone", r: 5, el: "cryo", wp: "claymore", role: "dps", tier: "T0", ver: "6.7",
+      w: "초월의 열쇠", wa: ["타오르는 천 개의 태양", "늑대의 말로"], set: "그림자 속 산산조각 난 꿈 4세트",
+      main: "공격력% / 공격력% / 치명타 피해·확률", tg: "치확/치피 69/180 · 공 2,800 · 원충 130~140%",
+      team: ["산드로네", "오데트", "미탸", "치치"],
+      note: "별 초전도를 처음 연 캐릭터입니다. 원소 충전 효율이 부옵 1순위라 130% 이상을 먼저 맞춥니다." },
+    { id: "vesna", icon: "UI_AvatarIcon_Vesna", ko: "베스나", en: "Vesna", r: 5, el: "anemo", wp: "sword", role: "dps", tier: "T0", ver: "7.1",
+      w: "나비의 우화", wa: ["창백한 섬광"], set: "핏빛 4세트",
+      tg: "치확/치피 84/150 · 공 2,600 · 원충 120%",
+      team: ["베스나", "보댜니차", "스커크", "오데트"],
+      note: "별 확산을 켜는 바람 딜러. 파티 원소에 따라 공격력 또는 원소 마스터리를 얻어 조합을 덜 가립니다." },
+    { id: "wriothesley", icon: "UI_AvatarIcon_Wriothesley", ko: "라이오슬리", en: "Wriothesley", r: 5, el: "cryo", wp: "catalyst", role: "dps", tier: "T0", ver: "4.1",
+      w: "현금 흐름 감독", set: "그림자 사냥꾼 4세트",
+      tg: "치확/치피 64/190 · 공 2,500",
+      team: ["라이오슬리", "시틀라리", "에스코피에", "푸리나"] },
+    { id: "mizuki", icon: "UI_AvatarIcon_Mizuki", ko: "유메미즈키 미즈키", en: "Yumemizuki Mizuki", r: 5, el: "anemo", wp: "catalyst", role: "dps", tier: "T0", ver: "5.4",
+      w: "나른한 새해", set: "증표 4세트",
+      tg: "치확/치피 60/120 · 원마 800",
+      team: ["미즈키", "파루잔", "프루네", "베넷"] },
+    { id: "zibai", icon: "UI_AvatarIcon_Zibai", ko: "자백", en: "Zibai", r: 5, el: "geo", wp: "sword", role: "dps", tier: "T0", ver: "6.3",
+      w: "신월의 달빛", set: "경계 4세트",
+      tg: "치확/치피 60/240 · 방어력 2,400 · 원충 130%",
+      team: ["자백", "콜롬비나", "린네아", "일루가"],
+      note: "방어력 계수 바위 딜러. 바위 공명(달빛 조각)과 함께 쓸 때 피해 15%와 바위 내성 -20%가 붙습니다." },
+    { id: "columbina", icon: "UI_AvatarIcon_Columbina", ko: "콜롬비나", en: "Columbina", r: 5, el: "hydro", wp: "catalyst", role: "sub", tier: "T0", ver: "6.3",
+      w: "막간의 야상곡", set: "밤노래 4세트",
+      tg: "치확/치피 85/190 · HP 30,000 · 원충 180%",
+      team: ["자백", "콜롬비나", "린네아", "일루가"],
+      alt: "게임스킴 S" },
+    { id: "linnea", icon: "UI_AvatarIcon_Linnea", ko: "린네아", en: "Linnea", r: 5, el: "geo", wp: "bow", role: "sub", tier: "T0", ver: "6.5",
+      w: "서리 맺힌 금빛 가지", set: "화려한 꿈의 껍데기 4세트",
+      tg: "치확/치피 90/180 · 방어력 2,500 · 원충 160%",
+      team: ["린네아", "자백", "콜롬비나", "실로닌"] },
+    { id: "odette", icon: "UI_AvatarIcon_Odette", ko: "오데트", en: "Odette", r: 5, el: "cryo", wp: "sword", role: "sub", tier: "T0", ver: "7.0",
+      w: "백조의 호수", wa: ["창백한 섬광", "사면", "해연의 피날레"], set: "용광로가 빚은 심장 4세트",
+      main: "공격력% / 공격력% / 치명타 확률", tg: "치확/치피 85/150 · 공 2,500",
+      team: ["미탸", "오데트", "야에 미코", "발레리"],
+      note: "별빛 반응 피해는 원소 피해 보너스를 받지 않아 성배에 얼음 피해 대신 공격력%를 넣습니다. 용광로 4세트는 파티에 1명만(중첩 불가)." },
+    { id: "yaemiko", icon: "UI_AvatarIcon_Yae", ko: "야에 미코", en: "Yae Miko", r: 5, el: "electro", wp: "catalyst", role: "sub", tier: "T0", ver: "2.5",
+      w: "카구라의 진의", set: "그림자 속 산산조각 난 꿈 4세트",
+      tg: "치확/치피 84/170 · 공 2,400",
+      team: ["미탸", "오데트", "야에 미코", "발레리"] },
+    { id: "sucrose", icon: "UI_AvatarIcon_Sucrose", ko: "설탕", en: "Sucrose", r: 4, el: "anemo", wp: "catalyst", role: "sup", tier: "T0", ver: "1.0",
+      w: "방랑하는 저녁별", wa: ["페보니우스 비전"], set: "청록색 그림자 4세트",
+      tg: "원마 800 · 원충 170%",
+      team: ["베스나", "오데트", "보댜니차", "설탕"] },
+    { id: "vodyanitsa", icon: "UI_AvatarIcon_Vodyanitsa", ko: "보댜니차", en: "Vodyanitsa", r: 5, el: "hydro", wp: "catalyst", role: "sup", tier: "T0", ver: "7.1",
+      w: "파도의 찬송가", wa: ["불멸의 달빛", "벽락의 옥", "황금 호박 프로토타입"], set: "견고한 천암 4세트",
+      main: "HP% / HP% / HP% 또는 치유 보너스", tg: "HP 55,000~70,000 · 원충 120~160%",
+      team: ["스커크", "푸리나", "보댜니차", "에스코피에"],
+      note: "치유와 공격력 버프를 겸하는 물 서포터. 스커크 빙결·얼음·바람·물 파티의 최상급 서포터로 평가됩니다.",
+      alt: "게임스킴 A" },
+    { id: "flins", icon: "UI_AvatarIcon_Flins", ko: "플린스", en: "Flins", r: 5, el: "electro", wp: "polearm", role: "dps", tier: "T0.5", ver: "6.0",
+      w: "피로 물든 성", set: "경계 4세트",
+      tg: "치확/치피 70/180 · 공 2,500 · 원충 115%",
+      team: ["플린스", "이네파", "발레리", "알료샤"], alt: "게임스킴 S" },
+    { id: "nefer", icon: "UI_AvatarIcon_Nefer", ko: "네페르", en: "Nefer", r: 5, el: "dendro", wp: "catalyst", role: "dps", tier: "T0.5", ver: "6.1",
+      w: "진실의 함", set: "경계 4세트",
+      tg: "치확/치피 60/260 · 원마 600",
+      team: ["네페르", "라우마", "나히다", "에밀리"], alt: "게임스킴 A" },
+    { id: "skirk", icon: "UI_AvatarIcon_SkirkNew", ko: "스커크", en: "Skirk", r: 5, el: "cryo", wp: "sword", role: "dps", tier: "T0.5", ver: "5.7",
+      w: "창백한 섬광", set: "회랑 4세트",
+      tg: "치확/치피 85/150 · 공 2,000",
+      team: ["스커크", "푸리나", "보댜니차", "에스코피에"] },
+    { id: "traveler-cryo", icon: "UI_AvatarIcon_PlayerGirl", ko: "여행자(얼음)", en: "Traveler (Cryo)", r: 5, el: "cryo", wp: "sword", role: "dps", tier: "T0.5", ver: "7.0",
+      w: "별빛검", set: "옛 왕실의 의식 4세트",
+      tg: "치확/치피 75/150 · 공 2,100 · 원충 140%",
+      team: ["여행자(얼음)", "산드로네", "오데트", "미탸"],
+      note: "별빛 반응을 혼자 켜고 끌 수 있어 무과금 별빛 파티의 출발점이 됩니다." },
+    { id: "varka", icon: "UI_AvatarIcon_Varka", ko: "바르카", en: "Varka", r: 5, el: "anemo", wp: "claymore", role: "dps", tier: "T0.5", ver: "6.4",
+      w: "늑대의 무용담", set: "마도 4세트",
+      tg: "치확/치피 80/180 · 공 2,400",
+      team: ["바르카", "파루잔", "프루네", "베넷"] },
+    { id: "durin", icon: "UI_AvatarIcon_Durin", ko: "두린", en: "Durin", r: 5, el: "pyro", wp: "sword", role: "sub", tier: "T0.5", ver: "6.2",
+      w: "검은 침식", set: "마도 4세트",
+      tg: "치확/치피 80/180 · 공 2,000 · 원충 140%",
+      team: ["두린", "마비카", "시틀라리", "베넷"] },
+    { id: "escoffier", icon: "UI_AvatarIcon_Escoffier", ko: "에스코피에", en: "Escoffier", r: 5, el: "cryo", wp: "polearm", role: "sub", tier: "T0.5", ver: "5.6",
+      w: "맛의 지휘자", set: "옛 왕실의 의식 4세트",
+      tg: "치확/치피 85/170 · 공 2,000 · 원충 170%",
+      team: ["스커크", "푸리나", "보댜니차", "에스코피에"] },
+    { id: "fischl", icon: "UI_AvatarIcon_Fischl", ko: "피슬", en: "Fischl", r: 4, el: "electro", wp: "bow", role: "sub", tier: "T0.5", ver: "1.0",
+      w: "뒷골목의 사냥꾼", wa: ["절현", "페보니우스 활"], set: "황금 극단 4세트",
+      tg: "치확/치피 60/120 · 공 2,000 · 원충 120%",
+      team: ["피슬", "야에 미코", "미탸", "오데트"] },
+    { id: "ineffa", icon: "UI_AvatarIcon_Ineffa", ko: "이네파", en: "Ineffa", r: 5, el: "electro", wp: "polearm", role: "sub", tier: "T0.5", ver: "5.8",
+      w: "파멸의 빛고리", set: "여명 4세트",
+      tg: "치확/치피 80/180 · 공 2,000 · 원충 160%",
+      team: ["플린스", "이네파", "발레리", "알료샤"], alt: "게임스킴 A" },
+    { id: "alyosha", icon: "UI_AvatarIcon_Alyosha", ko: "알료샤", en: "Alyosha", r: 4, el: "electro", wp: "polearm", role: "sup", tier: "T0.5", ver: "7.0",
+      w: "페보니우스 장창", set: "옛 왕실의 의식 4세트",
+      tg: "공 2,200 · 원충 140%",
+      team: ["미탸", "오데트", "발레리", "알료샤"] },
+    { id: "chevreuse", icon: "UI_AvatarIcon_Chevreuse", ko: "슈브르즈", en: "Chevreuse", r: 4, el: "pyro", wp: "polearm", role: "sup", tier: "T0.5", ver: "4.3",
+      w: "위대한 사막 현자의 대답", wa: ["페보니우스 장창"], set: "옛 왕실의 의식 4세트",
+      tg: "HP 40,000 · 원충 160%",
+      team: ["마비카", "두린", "슈브르즈", "베넷"] },
+    { id: "faruzan", icon: "UI_AvatarIcon_Faruzan", ko: "파루잔", en: "Faruzan", r: 4, el: "anemo", wp: "bow", role: "sup", tier: "T0.5", ver: "3.2",
+      w: "페보니우스 활", set: "옛 왕실의 의식 4세트",
+      tg: "원충 250%",
+      team: ["바르카", "파루잔", "프루네", "베넷"] },
+    { id: "lauma", icon: "UI_AvatarIcon_Lauma", ko: "라우마", en: "Lauma", r: 5, el: "dendro", wp: "catalyst", role: "sup", tier: "T0.5", ver: "6.0",
+      w: "밤을 엮는 거울", set: "밤노래 4세트",
+      tg: "원마 1,100 · 원충 200%",
+      team: ["네페르", "라우마", "나히다", "에밀리"], alt: "게임스킴 A" },
+    { id: "mona", icon: "UI_AvatarIcon_Mona", ko: "모나", en: "Mona", r: 5, el: "hydro", wp: "catalyst", role: "sup", tier: "T0.5", ver: "1.0",
+      w: "드래곤 슬레이어 영웅담", set: "옛 왕실의 의식 4세트",
+      tg: "치확/치피 60/120 · 공 1,300 · 원충 200%",
+      team: ["마비카", "모나", "베넷", "카즈하"] },
+    { id: "nicole", icon: "UI_AvatarIcon_Nicole", ko: "니콜", en: "Nicole", r: 5, el: "pyro", wp: "catalyst", role: "sup", tier: "T0.5", ver: "6.6",
+      w: "일곱빛 계시", set: "은총 4세트",
+      tg: "공 3,800 · 원충 150%",
+      team: ["마비카", "니콜", "실로닌", "베넷"],
+      note: "공격력 버프형 불 서포터. 7.3 후반(1/5~) 복각합니다.", alt: "게임스킴 S" },
+    { id: "prune", icon: "UI_AvatarIcon_Prune", ko: "프루네", en: "Prune", r: 4, el: "anemo", wp: "catalyst", role: "sup", tier: "T0.5", ver: "6.6",
+      w: "천공의 두루마리", set: "청록색 그림자 4세트",
+      tg: "공 3,200 · 원충 160%",
+      team: ["바르카", "파루잔", "프루네", "베넷"] },
+    { id: "valeriy", icon: "UI_AvatarIcon_Valeriy", ko: "발레리", en: "Valeriy", r: 4, el: "electro", wp: "sword", role: "sup", tier: "T0.5", ver: "7.2",
+      w: "참봉의 칼날", set: "옛 왕실의 의식 4세트",
+      tg: "공 3,200 · 원충 130%",
+      team: ["미탸", "오데트", "야에 미코", "발레리"],
+      note: "극지의 별영역 안에서 섬광·별 초전도 가호를 받아 보호막과 버프가 이어집니다.", alt: "게임스킴 S" },
+    { id: "arlecchino", icon: "UI_AvatarIcon_Arlecchino", ko: "아를레키노", en: "Arlecchino", r: 5, el: "pyro", wp: "polearm", role: "dps", tier: "T1", ver: "4.6",
+      w: "붉은 달의 형상", set: "공상 4세트",
+      tg: "치확/치피 70/180 · 공 2,300",
+      team: ["아를레키노", "푸리나", "야란", "카즈하"] },
+    { id: "kinich", icon: "UI_AvatarIcon_Kinich", ko: "키니치", en: "Kinich", r: 5, el: "dendro", wp: "claymore", role: "dps", tier: "T1", ver: "5.0",
+      w: "산왕의 엄니", set: "흑요석의 비전 4세트",
+      tg: "치확/치피 60/180 · 공 2,000",
+      team: ["키니치", "에밀리", "나히다", "베넷"] },
+    { id: "lohen", icon: "UI_AvatarIcon_Lohen", ko: "로엔", en: "Lohen", r: 5, el: "cryo", wp: "polearm", role: "dps", tier: "T1", ver: "6.6",
+      w: "재앙", set: "마도 4세트",
+      tg: "치확/치피 80/160 · 공 2,100 · 원충 110%",
+      team: ["로엔", "에스코피에", "푸리나", "보댜니차"] },
+    { id: "mualani", icon: "UI_AvatarIcon_Mualani", ko: "말라니", en: "Mualani", r: 5, el: "hydro", wp: "catalyst", role: "dps", tier: "T1", ver: "5.0",
+      w: "서핑 타임", set: "흑요석의 비전 4세트",
+      tg: "치확/치피 60/240 · HP 33,000",
+      team: ["말라니", "시틀라리", "마비카", "실로닌"] },
+    { id: "varesa", icon: "UI_AvatarIcon_Varesa", ko: "바레사", en: "Varesa", r: 5, el: "electro", wp: "catalyst", role: "dps", tier: "T1", ver: "5.5",
+      w: "빛나는 마음", set: "맹세 4세트",
+      tg: "치확/치피 80/160 · 공 2,300 · 원충 130%",
+      team: ["바레사", "이네파", "발레리", "알료샤"] },
+    { id: "furina", icon: "UI_AvatarIcon_Furina", ko: "푸리나", en: "Furina", r: 5, el: "hydro", wp: "sword", role: "sub", tier: "T1", ver: "4.2",
+      w: "고요히 샘솟는 빛", set: "잿더미 도시의 영웅기 4세트",
+      tg: "치확/치피 70/180 · HP 36,000 · 원충 200%",
+      team: ["스커크", "푸리나", "보댜니차", "에스코피에"] },
+    { id: "emilie", icon: "UI_AvatarIcon_Emilie", ko: "에밀리", en: "Emilie", r: 5, el: "dendro", wp: "polearm", role: "sub", tier: "T1", ver: "4.8",
+      w: "등방울꽃의 애가", set: "숲의 기억 4세트",
+      tg: "치확/치피 70/200 · 공 2,000",
+      team: ["키니치", "에밀리", "나히다", "베넷"] },
+    { id: "bennett", icon: "UI_AvatarIcon_Bennett", ko: "베넷", en: "Bennett", r: 4, el: "pyro", wp: "sword", role: "sup", tier: "T1", ver: "1.0",
+      w: "천공의 검", wa: ["페보니우스 검"], set: "옛 왕실의 의식 4세트",
+      tg: "HP 25,000 · 원충 250%",
+      team: ["향릉", "베넷", "행추", "카즈하"] },
+    { id: "citlali", icon: "UI_AvatarIcon_Citlali", ko: "시틀라리", en: "Citlali", r: 5, el: "cryo", wp: "catalyst", role: "sup", tier: "T1", ver: "5.3",
+      w: "별지기의 시선", set: "잿더미 도시의 영웅기 4세트",
+      tg: "치확/치피 60/120 · 원마 700 · 원충 180%",
+      team: ["마비카", "시틀라리", "실로닌", "베넷"] },
+    { id: "xilonen", icon: "UI_AvatarIcon_Xilonen", ko: "실로닌", en: "Xilonen", r: 5, el: "geo", wp: "sword", role: "sup", tier: "T1", ver: "5.2",
+      w: "바위산을 맴도는 노래", set: "잿더미 도시의 영웅기 4세트",
+      tg: "방어력 3,200 · 원충 200%",
+      team: ["마비카", "시틀라리", "실로닌", "베넷"] },
+    { id: "zhongli", icon: "UI_AvatarIcon_Zhongli", ko: "종려", en: "Zhongli", r: 5, el: "geo", wp: "polearm", role: "sup", tier: "T1", ver: "1.1",
+      w: "흑술창", set: "견고한 천암 2세트 + 감로의 빛 2세트",
+      tg: "HP 59,000",
+      team: ["나비아", "종려", "실로닌", "베넷"] },
+    { id: "navia", icon: "UI_AvatarIcon_Navia", ko: "나비아", en: "Navia", r: 5, el: "geo", wp: "claymore", role: "dps", tier: "T1.5", ver: "4.3",
+      w: "판정", set: "메아리숲 4세트",
+      tg: "치확/치피 80/160 · 공 2,400",
+      team: ["나비아", "종려", "실로닌", "베넷"] },
+    { id: "neuvillette", icon: "UI_AvatarIcon_Neuvillette", ko: "느비예트", en: "Neuvillette", r: 5, el: "hydro", wp: "catalyst", role: "dps", tier: "T1.5", ver: "4.1",
+      w: "영원히 샘솟는 법전", set: "그림자 사냥꾼 4세트",
+      tg: "치확/치피 64/230 · HP 37,000",
+      team: ["느비예트", "푸리나", "카즈하", "종려"] },
+    { id: "kazuha", icon: "UI_AvatarIcon_Kazuha", ko: "카에데하라 카즈하", en: "Kaedehara Kazuha", r: 5, el: "anemo", wp: "sword", role: "sup", tier: "T1.5", ver: "1.6",
+      w: "오래된 자유의 서약", wa: ["페보니우스 검"], set: "청록색 그림자 4세트",
+      tg: "원마 900 · 원충 160%",
+      team: ["향릉", "베넷", "행추", "카즈하"] },
+    { id: "nahida", icon: "UI_AvatarIcon_Nahida", ko: "나히다", en: "Nahida", r: 5, el: "dendro", wp: "catalyst", role: "sup", tier: "T1.5", ver: "3.2",
+      w: "떠오르는 천일 밤의 꿈", set: "숲의 기억 4세트",
+      tg: "치확/치피 36/120 · 원마 1,000 · 원충 130%",
+      team: ["키니치", "에밀리", "나히다", "베넷"] },
+    { id: "yelan", icon: "UI_AvatarIcon_Yelan", ko: "야란", en: "Yelan", r: 5, el: "hydro", wp: "bow", role: "sub", tier: "T1.5", ver: "2.7",
+      w: "약수", set: "절연의 격류 4세트",
+      tg: "치확/치피 70/220 · HP 25,000 · 원충 210%",
+      team: ["아를레키노", "푸리나", "야란", "카즈하"] },
+    { id: "xingqiu", icon: "UI_AvatarIcon_Xingqiu", ko: "행추", en: "Xingqiu", r: 4, el: "hydro", wp: "sword", role: "sub", tier: "T1.5", ver: "1.0",
+      w: "제례검", set: "절연의 격류 4세트",
+      tg: "치확/치피 60/120 · 공 1,500 · 원충 180%",
+      team: ["향릉", "베넷", "행추", "카즈하"] },
+    { id: "xiangling", icon: "UI_AvatarIcon_Xiangling", ko: "향릉", en: "Xiangling", r: 4, el: "pyro", wp: "polearm", role: "sub", tier: "T1.5", ver: "1.0",
+      w: "「어획」", set: "절연의 격류 4세트",
+      tg: "치확/치피 60/120 · 공 1,200 · 원충 250%",
+      team: ["향릉", "베넷", "행추", "카즈하"] },
+    { id: "clorinde", icon: "UI_AvatarIcon_Clorinde", ko: "클로린드", en: "Clorinde", r: 5, el: "electro", wp: "sword", role: "dps", tier: "T1.5", ver: "4.7",
+      w: "사면", set: "공상 4세트",
+      tg: "치확/치피 80/180 · 공 2,100",
+      team: ["클로린드", "야에 미코", "피슬", "푸리나"] },
+    { id: "raiden", icon: "UI_AvatarIcon_Shougun", ko: "라이덴 쇼군", en: "Raiden Shogun", r: 5, el: "electro", wp: "polearm", role: "sub", tier: "T2", ver: "2.0",
+      w: "예초의 번개", set: "절연의 격류 4세트",
+      tg: "치확/치피 60/120 · 공 1,900 · 원충 280%",
+      team: ["라이덴 쇼군", "야에 미코", "베넷", "카즈하"] }
+  ];
+
+  var BY_ID = {};
+  ROSTER.forEach(function (c) { BY_ID[c.id] = c; });
+
+  /* ------------------------------------------------------------- 반응 데이터 */
+  var REACTIONS = [
+    { name: "증발", kind: "증폭", els: ["pyro", "hydro"], mult: "1.5× · 2.0×",
+      desc: "물이 묻은 적에게 불 공격 1.5배 · 불이 묻은 적에게 물 공격 2.0배(불이 더 많이 지워짐)" },
+    { name: "융해", kind: "증폭", els: ["pyro", "cryo"], mult: "2.0× · 1.5×",
+      desc: "얼음이 묻은 적에게 불 공격 2.0배 · 불이 묻은 적에게 얼음 공격 1.5배" },
+    { name: "촉진", kind: "격화", els: ["dendro", "electro"], mult: "1.15",
+      desc: "활성 상태의 적에게 번개 부착. 계수에 레벨·원마 고정 피해가 합연산" },
+    { name: "발산", kind: "격화", els: ["dendro", "electro"], mult: "1.25",
+      desc: "활성 상태의 적에게 풀 부착. 촉진보다 계수가 조금 높음" },
+    { name: "개화", kind: "격변", els: ["dendro", "hydro"], mult: "2.0",
+      desc: "풀 원핵 생성. 최대 6개, 불을 맞으면 발화·번개를 맞으면 만개" },
+    { name: "만개", kind: "격변", els: ["dendro", "electro"], mult: "3.0",
+      desc: "풀 원핵에 번개. 추적하는 만생탄이 되어 풀 피해" },
+    { name: "발화", kind: "격변", els: ["dendro", "pyro"], mult: "3.0",
+      desc: "풀 원핵에 불. 더 넓은 풀 범위 피해" },
+    { name: "과부하", kind: "격변", els: ["pyro", "electro"], mult: "2.75",
+      desc: "폭발 피해와 함께 적을 밀쳐냄" },
+    { name: "감전", kind: "격변", els: ["hydro", "electro"], mult: "2.0",
+      desc: "물·번개가 동시에 부착되고 주기 피해가 주변으로 전파" },
+    { name: "초전도", kind: "격변", els: ["cryo", "electro"], mult: "1.5",
+      desc: "물리 내성 -40%. 별빛 전환 특성이 있으면 별 초전도가 됨" },
+    { name: "확산", kind: "격변", els: ["anemo"], mult: "0.6",
+      desc: "바람으로 물·불·얼음·번개를 주변에 퍼뜨림. 청록 4세트·내성 감소와 함께" },
+    { name: "빙결", kind: "상태", els: ["hydro", "cryo"], mult: "—",
+      desc: "적을 얼려 행동을 막음. 피해 반응이 아니라 상태 이상" },
+    { name: "결정", kind: "상태", els: ["geo"], mult: "—",
+      desc: "수정 조각을 만들어 보호막 획득. 바위 공명 조건" },
+    { name: "연소", kind: "격변", els: ["dendro", "pyro"], mult: "0.25",
+      desc: "불이 붙은 채 지속 피해. 연소 중 융해가 걸리기도" },
+    { name: "쇄빙", kind: "격변", els: ["cryo", "geo"], mult: "3.0",
+      desc: "빙결된 적을 양손검·바위·낙하 공격으로 쪼갬" }
+  ];
+
+  var RESONANCE = [
+    { el: "pyro", name: "열정의 불", cond: "불 2", eff: "공격력 +25% · 얼음 부착 시간 -40%" },
+    { el: "hydro", name: "치유의 물", cond: "물 2", eff: "HP 최대치 +25% · 불 부착 시간 -40%" },
+    { el: "cryo", name: "분쇄의 얼음", cond: "얼음 2", eff: "빙결·얼음 부착 적에게 치명타 확률 +15% · 번개 부착 시간 -40%" },
+    { el: "electro", name: "고에너지의 번개", cond: "번개 2", eff: "초전도·별 초전도·과부하·감전·달 감전·활성·촉진·만개 발동 시 번개 입자 1개(5초) · 물 부착 시간 -40%" },
+    { el: "anemo", name: "신속의 바람", cond: "바람 2", eff: "스태미나 -15% · 이동 속도 +10% · 스킬 쿨타임 -5%" },
+    { el: "geo", name: "부동의 바위", cond: "바위 2", eff: "보호막 강화 +15%, 보호막·달빛 조각 근처에서 주는 피해 +15% · 적 바위 내성 -20%(15초)" },
+    { el: "dendro", name: "만생의 풀", cond: "풀 2", eff: "원소 마스터리 +50 · 풀 관련 반응 발동 후 6초간 원마 +30 또는 +20" },
+    { el: "", name: "뒤엉킨 수호", cond: "4원소", eff: "모든 원소 내성 +15% · 물리 내성 +15%" }
+  ];
+
+  /* ------------------------------------------------------------- 리딤 코드 */
+  var CODES_OK = [
+    { code: "GENSHINGIFT", note: "상시 · 모험 등급 2 이상 · 계정당 1회", reward: "원석 50 · 영웅의 경험 3" },
+    { code: "GS73XIABBB", note: "2026-12-10 발견 · 만료일 미표기", reward: "모라 30,000 · 영웅의 경험 3 · 정제용 마법 광물 5" },
+    { code: "GS73XOQOTQ", note: "2026-12-09 공식 게시 · 만료일 미표기", reward: "모라 30,000 · 영웅의 경험 3 · 정제용 마법 광물 5" },
+    { code: "ANASTASYA", note: "7.3 특별 방송 · 한 추적기는 2027-02-12까지로 표기", reward: "모라 20,000 · 영웅의 경험 2 · 정제용 마법 광물 2" },
+    { code: "BDDXLL2RKD9S", note: "2026-12-04 공식 게시 · 만료일 미표기", reward: "원석 60 · 모험가의 경험 5" },
+    { code: "AZHGG7H2ZQZS", note: "2026-11-25 · 만료일 미표기", reward: "모라 10,000 · 모험가의 경험 10 · 정제용 광물 5 · 요리 2종" },
+    { code: "POYMANSXF877", note: "2026-11-20 · 만료일 미표기", reward: "원석 20 · 구현의 수정 160" },
+    { code: "QYJWFB784MFL", note: "2026-11-08 · 만료일 미표기", reward: "원석 60 · 모험가의 경험 5" },
+    { code: "CDOF4X83H7X2", note: "2026-11-04 · 만료일 미표기", reward: "모라 10,000 · 모험가의 경험 10 · 정제용 광물 5" },
+    { code: "PJ2KEBRAYSRM", note: "2026-10-23 · 만료 2026-12-29 표기", reward: "원석 60 · 모험가의 경험 5" }
+  ];
+  var CODES_SOFT = [
+    { code: "YSUQJBOHAYII", note: "2026-12-06 게시 · 한 곳만 확인" },
+    { code: "KHTQ9H12ZRJO", note: "제보만 · 원석 60 계열" },
+    { code: "QYJW21ZVV5Z8", note: "같은 묶음 추정 · 제보만" },
+    { code: "QYJW92K1DS3X", note: "같은 묶음 추정 · 제보만" },
+    { code: "QYJWQVRI39BE", note: "같은 묶음 추정 · 제보만" },
+    { code: "GS73XANALH", note: "같은 묶음 추정 · 제보만" },
+    { code: "GS73XANLRT", note: "같은 묶음 추정 · 제보만" },
+    { code: "AZHG3SKV31LU", note: "요리·모라 계열 · 제보만" },
+    { code: "2BJ64QRZ7RT8", note: "원석 60 계열 · 제보만" }
+  ];
+  var CODES_DEAD = [
+    { code: "THEHEADMAID", until: "2026-12-07", note: "7.3 방송 · 원석 100 · 모라 50,000" },
+    { code: "CRYOARCHONAFS", until: "2026-12-07", note: "7.3 방송 · 원석 100 · 영웅의 경험 5" },
+    { code: "THEWORLDSHELOVES", until: "2026-12-07", note: "7.3 방송 · 원석 100 · 정제용 마법 광물 10" },
+    { code: "ARCHONSANSWERS", until: "2026-11-28", note: "원석 40 · 영웅의 경험 3 · 모라 30,000" },
+    { code: "MIJIQ23V2437", until: "목록에서 사라짐", note: "7.2 배포 · 모라·요리" },
+    { code: "KEEPUPWITHMITYA", until: "목록에서 사라짐", note: "7.2 배포 · 미탸 재료" },
+    { code: "PHOTOTIME", until: "2026-10-26", note: "원석 100 · 모라 50,000" },
+    { code: "EXPERTMITYA", until: "2026-10-26", note: "원석 100 · 영웅의 경험 5" },
+    { code: "HOUROFRUIN", until: "2026-10-26", note: "원석 100 · 정제용 마법 광물 10" }
+  ];
+
+  /* ---------------------------------------------------------------- 루틴 */
+  var ROUTINE = [
+    { group: "일일", items: [
+      { k: "d-comm", t: "일일 의뢰 4개 완료", d: "캐서린에게 보고하면 모험 경험 500과 원석 60을 받습니다." },
+      { k: "d-resin", t: "퓨어 레진 상한(200) 넘기지 않기", d: "8분에 1 회복, 하루 180. 잠들기 전 20 이하로 비워 두면 손실이 없습니다." },
+      { k: "d-spend", t: "레진 소모 (비경 20 · 필드 보스 40)", d: "키우는 캐릭터의 돌파·특성 재료를 먼저 채웁니다." },
+      { k: "d-event", t: "이벤트 상점 · 기간 한정 교환", d: "버전 이벤트 상점은 다음 버전에서 닫히므로 남은 재화를 확인합니다." }
+    ]},
+    { group: "주간", items: [
+      { k: "w-boss", t: "주간 보스 3회 (30레진)", d: "4회째부터 60레진. 7.1 로노바, 7.3 메타트론이 추가됐습니다." },
+      { k: "w-rep", t: "평판 의뢰 · 현상금 3회", d: "지역 평판은 주 3회까지 셉니다. 모라·평판 경험을 챙깁니다." },
+      { k: "w-pot", t: "선계 항아리 구매 한도", d: "동전으로 단기 레진·성유물·모라를 사는 주간 한도를 확인합니다." },
+      { k: "w-bp", t: "기행 주간 경험치", d: "주간 상한(10,000)을 채우면 다음 단계 보상을 받습니다." },
+      { k: "w-artifact", t: "성유물 비경 파밍 정리", d: "쓸 세트를 정하고 강화 재료·모라를 미리 확보해 둡니다." }
+    ]},
+    { group: "월간", items: [
+      { k: "m-abyss", t: "나선비경 12층 (1일 · 16일 초기화)", d: "초기화는 매월 1일과 16일 04:00 서버(= 05:00 KST)입니다." },
+      { k: "m-theater", t: "현실 속 환상극", d: "월 단위로 열리는 로테이션 콘텐츠. 지정 원소에 맞춰 캐릭터를 준비합니다." }
+    ]}
+  ];
+
+  var PRESETS = [
+    { name: "미탸 별 초전도", ids: ["mitya", "odette", "yaemiko", "valeriy"],
+      desc: "7.2 공략 자료의 실제 조합. 오데트가 용광로 4세트를 들고, 발레리가 보호막·버프를 맡습니다." },
+    { name: "미탸 무과금", ids: ["mitya", "odette", "valeriy", "alyosha"],
+      desc: "야에 미코 없이 4성 두 명으로 채운 조합. 알료샤가 회복을 맡습니다." },
+    { name: "산드로네 별 초전도", ids: ["sandrone", "odette", "mitya", "alyosha"],
+      desc: "미탸를 서포터로 짧게 쓰는 구성. 별영역이 산드로네를 따라갑니다(치치로 바꿔도 됩니다)." },
+    { name: "스커크 빙결", ids: ["skirk", "furina", "vodyanitsa", "escoffier"],
+      desc: "보댜니차를 넣은 얼음·물 파티. 7.1 이후 스커크의 최상급 서포터 조합으로 평가됩니다." },
+    { name: "마비카 용융", ids: ["mavuika", "citlali", "xilonen", "bennett"],
+      desc: "커뮤니티 표준 조합. 시틀라리 얼음 부착 위에 마비카 불 공격으로 융해 2.0배를 노립니다." },
+    { name: "국가대표", ids: ["xiangling", "bennett", "xingqiu", "kazuha"],
+      desc: "향릉·베넷 축의 오래된 표준 조합. 증발과 불 공명을 함께 씁니다." }
+  ];
+
+  /* ------------------------------------------------------------- 유틸리티 */
+  var LS = {
+    get: function (k, d) {
+      try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; }
+    },
+    set: function (k, v) {
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 저장 불가 환경 무시 */ }
+    }
+  };
+
+  var CHOSEONG = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+  function norm(s) { return String(s || "").trim().replace(/\s+/g, " ").toLowerCase(); }
+  function compact(s) { return norm(s).replace(/\s+/g, ""); }
+  function toCho(s) {
+    var out = "";
+    var arr = Array.prototype.slice.call(compact(s));
+    for (var i = 0; i < arr.length; i++) {
+      var code = arr[i].charCodeAt(0);
+      if (code >= 0xac00 && code <= 0xd7a3) out += CHOSEONG[Math.floor((code - 0xac00) / 588)];
+      else out += arr[i];
+    }
+    return out;
+  }
+  function isCho(s) { var c = compact(s); return c.length > 0 && /^[ㄱ-ㅎ]+$/.test(c); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+  function matches(c, q) {
+    if (!q) return true;
+    var nq = norm(q), cq = compact(q);
+    if (norm(c.ko).indexOf(nq) >= 0 || compact(c.ko).indexOf(cq) >= 0) return true;
+    if (norm(c.en).indexOf(nq) >= 0) return true;
+    if (isCho(cq) && toCho(c.ko).indexOf(cq) >= 0) return true;
+    if (isCho(cq) && toCho(c.en).indexOf(cq) >= 0) return true;
+    return false;
+  }
+  var IMG_BASE = "https://enka.network/ui/";
+  function portHtml(c, extra) {
+    var el = EL[c.el];
+    var img = c.icon
+      ? '<img class="gi-port" src="' + IMG_BASE + c.icon + '.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="portFail(this)" />'
+      : "";
+    return '<span class="gi-port-wrap' + (extra ? " " + extra : "") + '" style="--el:' + el.color + '" aria-hidden="true">' +
+      img + '<span class="gi-port-fb"' + (c.icon ? " hidden" : "") + '>' + esc(c.ko.charAt(0)) + "</span></span>";
+  }
+  window.portFail = function (img) {
+    img.classList.add("is-broken");
+    var fb = img.nextElementSibling;
+    if (fb) fb.hidden = false;
+  };
+
+  function elSvg(key, cls) {    return '<svg class="' + (cls || "glyph") + '" aria-hidden="true"><use href="' + EL[key].sym + '"></use></svg>';
+  }
+  function roleSvg(key) {
+    return '<svg class="glyph" aria-hidden="true"><use href="' + ROLE[key].sym + '"></use></svg>';
+  }
+  function tierClass(t) {
+    return "gi-tier " + (t === "T0" ? "t0" : t === "T0.5" ? "t05" : t === "T1" ? "t1" : t === "T2" ? "t2" : "t3");
+  }
+  function showToast(msg) {
+    var el = document.getElementById("gi-toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(window._giToast);
+    window._giToast = setTimeout(function () { el.classList.remove("show"); }, 2600);
+  }
+  function copyText(text, msg) {
+    var done = function () { showToast(msg || "복사했습니다."); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text); done(); });
+    } else { legacyCopy(text); done(); }
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch (e) { /* 무시 */ }
+  }
+
+  /* --------------------------------------------------------------- 테마 */
+  function applyTheme(t) {
+    document.documentElement.setAttribute("data-theme", t);
+    var use = document.getElementById("theme-icon");
+    if (use) use.setAttribute("href", t === "light" ? "#i-moon" : "#i-sun");
+    var btn = document.getElementById("btn-theme-toggle");
+    if (btn) btn.setAttribute("aria-label", t === "light" ? "어두운 테마로 전환" : "밝은 테마로 전환");
+  }
+  window.toggleTheme = function () {
+    var cur = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+    applyTheme(cur);
+    LS.set("gi_theme", cur);
+  };
+
+  /* ---------------------------------------------------------------- 탭 */
+  var currentTab = "roster";
+  var TAB_NAMES = ["roster", "reactions", "codes"];
+  window.switchTab = function (name) {
+    if (TAB_NAMES.indexOf(name) < 0) return;
+    currentTab = name;
+    var panels = document.querySelectorAll(".nx-panel");
+    for (var i = 0; i < panels.length; i++) {
+      var on = panels[i].id === "panel-" + name;
+      panels[i].hidden = !on;
+      panels[i].classList.toggle("active", on);
+    }
+    var tabs = document.querySelectorAll(".nx-tab[data-tab]");
+    for (var j = 0; j < tabs.length; j++) {
+      tabs[j].setAttribute("aria-selected", tabs[j].getAttribute("data-tab") === name ? "true" : "false");
+    }
+    if (history.replaceState) history.replaceState(null, "", "#tab-" + name);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  /* -------------------------------------------------------------- 도감 렌더 */
+  var state = { q: "", el: "all", role: "all", tier: "all", rar: "all" };
+
+  function renderFilterChips() {
+    var elBox = document.getElementById("filter-el");
+    var html = [
+      '<button type="button" class="gi-chip active" data-el="all" onclick="setFilter(\'el\',\'all\')">전체 <span class="n">' + ROSTER.length + "</span></button>"
+    ];
+    EL_ORDER.forEach(function (k) {
+      var n = ROSTER.filter(function (c) { return c.el === k; }).length;
+      html.push('<button type="button" class="gi-chip" data-el="' + k + '" style="--el:' + EL[k].color +
+        '" onclick="setFilter(\'el\',\'' + k + '\')">' + elSvg(k) + EL[k].ko + ' <span class="n">' + n + "</span></button>");
+    });
+    elBox.innerHTML = html.join("");
+
+    var roleBox = document.getElementById("filter-role");
+    var rhtml = ['<button type="button" class="gi-chip active" data-role="all" onclick="setFilter(\'role\',\'all\')">전체</button>'];
+    Object.keys(ROLE).forEach(function (k) {
+      var n = ROSTER.filter(function (c) { return c.role === k; }).length;
+      rhtml.push('<button type="button" class="gi-chip" data-role="' + k + '" onclick="setFilter(\'role\',\'' + k + '\')">' +
+        roleSvg(k) + ROLE[k].ko + ' <span class="n">' + n + "</span></button>");
+    });
+    roleBox.innerHTML = rhtml.join("");
+
+    var tierBox = document.getElementById("filter-tier");
+    var thtml = ['<button type="button" class="gi-chip active" data-tier="all" onclick="setFilter(\'tier\',\'all\')">전체</button>'];
+    TIER_ORDER.forEach(function (t) {
+      var n = ROSTER.filter(function (c) { return c.tier === t; }).length;
+      thtml.push('<button type="button" class="gi-chip" data-tier="' + t + '" onclick="setFilter(\'tier\',\'' + t + '\')">' +
+        t + ' <span class="n">' + n + "</span></button>");
+    });
+    tierBox.innerHTML = thtml.join("");
+
+    var rarBox = document.getElementById("filter-rarity");
+    rarBox.innerHTML =
+      '<button type="button" class="gi-chip active" data-rar="all" onclick="setFilter(\'rar\',\'all\')">전체</button>' +
+      '<button type="button" class="gi-chip" data-rar="5" onclick="setFilter(\'rar\',\'5\')">5성 <span class="n">' +
+      ROSTER.filter(function (c) { return c.r === 5; }).length + "</span></button>" +
+      '<button type="button" class="gi-chip" data-rar="4" onclick="setFilter(\'rar\',\'4\')">4성 <span class="n">' +
+      ROSTER.filter(function (c) { return c.r === 4; }).length + "</span></button>";
+  }
+
+  window.setFilter = function (key, val) {
+    state[key] = val;
+    var box = document.getElementById(key === "el" ? "filter-el" : key === "role" ? "filter-role" : key === "tier" ? "filter-tier" : "filter-rarity");
+    var chips = box.querySelectorAll(".gi-chip");
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].classList.toggle("active", chips[i].getAttribute("data-" + key) === val);
+    }
+    renderRoster();
+  };
+
+  window.resetRoster = function () {
+    state = { q: "", el: "all", role: "all", tier: "all", rar: "all" };
+    document.getElementById("roster-q").value = "";
+    document.getElementById("roster-clear").hidden = true;
+    renderFilterChips();
+    renderRoster();
+    showToast("필터를 초기화했습니다.");
+  };
+
+  window.onRosterSearch = function (v) {
+    state.q = v;
+    document.getElementById("roster-clear").hidden = !v;
+    renderRoster();
+  };
+  window.clearRosterSearch = function () {
+    state.q = "";
+    document.getElementById("roster-q").value = "";
+    document.getElementById("roster-clear").hidden = true;
+    renderRoster();
+    document.getElementById("roster-q").focus();
+  };
+
+  function visibleRoster() {
+    var list = ROSTER.filter(function (c) {
+      if (state.el !== "all" && c.el !== state.el) return false;
+      if (state.role !== "all" && c.role !== state.role) return false;
+      if (state.tier !== "all" && c.tier !== state.tier) return false;
+      if (state.rar !== "all" && String(c.r) !== state.rar) return false;
+      return matches(c, state.q);
+    });
+    list.sort(function (a, b) {
+      var d = TIER_VAL[b.tier] - TIER_VAL[a.tier];
+      if (d !== 0) return d;
+      if (a.r !== b.r) return b.r - a.r;
+      return a.ko.localeCompare(b.ko, "ko");
+    });
+    return list;
+  }
+
+  function renderRoster() {
+    var list = visibleRoster();
+    var grid = document.getElementById("roster-grid");
+    var html = "";
+    for (var i = 0; i < list.length; i++) {
+      var c = list[i];
+      var el = EL[c.el];
+      html += '<button type="button" class="gi-card" style="--el:' + el.color + '" data-id="' + c.id +
+        '" onclick="openChar(\'' + c.id + '\')" aria-label="' + esc(c.ko) + ' 상세 보기">' +
+        '<span class="gi-card-top">' +
+          portHtml(c) +
+          '<span class="gi-card-id"><span class="gi-name">' + esc(c.ko) + "</span>" +
+          '<span class="gi-en">' + esc(c.en) + "</span></span>" +
+          '<span class="' + tierClass(c.tier) + '">' + c.tier + "</span>" +
+        "</span>" +
+        '<span class="gi-card-meta">' +
+          '<span class="gi-mini el">' + elSvg(c.el) + el.ko + "</span>" +
+          '<span class="gi-mini role">' + ROLE[c.role].short + "</span>" +
+          '<span class="gi-mini">' + c.r + "성</span>" +
+          '<span class="gi-mini">' + WP[c.wp] + "</span>" +
+        "</span>" +
+      "</button>";
+    }
+    grid.innerHTML = html;
+    document.getElementById("roster-empty").hidden = list.length > 0;
+    document.getElementById("roster-shown").textContent = list.length + " / " + ROSTER.length;
+    document.getElementById("roster-count").textContent = list.length + "명";
+  }
+
+  function renderElSummary() {
+    var body = document.getElementById("el-summary-body");
+    var html = "";
+    EL_ORDER.forEach(function (k) {
+      var list = ROSTER.filter(function (c) { return c.el === k; });
+      var top = list.filter(function (c) { return c.tier === "T0" || c.tier === "T0.5"; })
+        .sort(function (a, b) { return TIER_VAL[b.tier] - TIER_VAL[a.tier]; })
+        .map(function (c) { return c.ko + "(" + c.tier + ")"; });
+      html += "<tr><td><span style=\"display:inline-flex;align-items:center;gap:6px;color:" + EL[k].color + "\">" +
+        elSvg(k) + '<strong style="color:var(--text)">' + EL[k].ko + "</strong></span></td>" +
+        '<td class="num">' + list.length + "</td>" +
+        "<td>" + (top.length ? esc(top.join(" · ")) : "—") + "</td></tr>";
+    });
+    body.innerHTML = html;
+  }
+
+  /* ----------------------------------------------------------- 상세 모달 */
+  function mainOpt(c) {
+    if (c.main) return c.main;
+    if (c.role === "sup") {
+      if (c.el === "geo" || c.wp === "catalyst") return "원충(필요치) / HP% 또는 방어력% / HP%·회복";
+      return "원충(필요치) / HP% 또는 계수 스탯 / HP%·회복";
+    }
+    return "공격력% / " + EL[c.el].ko + " 원소 피해 보너스 / 치명타 확률·피해";
+  }
+  function subOpt(c) {
+    if (c.role === "sup") return "원소 충전 효율(필요치까지) > HP% = 방어력% > 치명타 > 공격력%";
+    return "치명타 확률 = 치명타 피해 > 공격력% 또는 계수 스탯 > 원소 충전 효율(필요치까지) > 원소 마스터리";
+  }
+
+  window.openChar = function (id) {
+    var c = BY_ID[id];
+    if (!c) return;
+    var el = EL[c.el];
+    var modal = document.getElementById("char-modal");
+    var mono = document.getElementById("char-modal-mono");
+    mono.style.setProperty("--el", el.color);
+    mono.innerHTML = c.icon
+      ? '<img class="gi-port" src="' + IMG_BASE + c.icon + '.png" alt="" decoding="async" referrerpolicy="no-referrer" onerror="portFail(this)" />' +
+        '<span class="gi-port-fb" hidden>' + esc(c.ko.charAt(0)) + "</span>"
+      : '<span class="gi-port-fb">' + esc(c.ko.charAt(0)) + "</span>";
+    document.getElementById("char-modal-kicker").textContent =
+      "Tier " + c.tier + " · " + el.ko + " · " + ROLE[c.role].ko;
+    document.getElementById("char-modal-name").textContent = c.ko;
+    document.getElementById("char-modal-en").textContent =
+      c.en + " · " + c.r + "성 · " + WP[c.wp] + " · " + c.ver + " 추가";
+
+    var html = "";
+    html += '<div class="gi-tags">' +
+      '<span class="gi-mini el" style="--el:' + el.color + '">' + elSvg(c.el) + el.ko + "</span>" +
+      '<span class="gi-mini role">' + roleSvg(c.role) + ROLE[c.role].ko + "</span>" +
+      '<span class="gi-mini">' + WP[c.wp] + "</span>" +
+      '<span class="gi-mini">' + c.r + "성</span>" +
+      '<span class="' + tierClass(c.tier) + '">' + c.tier + "</span>" +
+      (c.alt ? '<span class="gi-mini">' + esc(c.alt) + "</span>" : "") +
+    "</div>";
+
+    html += '<div class="gi-block"><h3>추천 무기</h3>' +
+      "<p><b>" + esc(c.w) + '</b> <span class="gi-k">1순위</span></p>' +
+      (c.wa && c.wa.length ? '<p><span class="gi-k">대안</span> ' + esc(c.wa.join(" · ")) + "</p>" : "") +
+      "</div>";
+
+    html += '<div class="gi-block"><h3>성유물 · 주옵 · 부옵</h3>' +
+      "<p><b>" + esc(c.set) + "</b></p>" +
+      '<p><span class="gi-k">주옵</span> ' + esc(mainOpt(c)) + "</p>" +
+      '<p><span class="gi-k">부옵</span> ' + esc(subOpt(c)) + "</p>" +
+      '<p><span class="gi-k">목표 스탯</span> ' + esc(c.tg) + "</p>" +
+      "</div>";
+
+    if (c.team && c.team.length) {
+      html += '<div class="gi-block"><h3>추천 파티</h3><div class="gi-team">' +
+        c.team.map(function (n, i) { return '<span class="' + (i === 0 ? "first" : "") + '">' + esc(n) + "</span>"; }).join("") +
+        '</div><p style="margin-top:6px"><span class="gi-k">맨 앞이 기준 캐릭터입니다. 파티 빌더에서 원소 공명과 반응을 확인하세요.</span></p></div>';
+    }
+
+    if (c.note) {
+      html += '<div class="gi-block"><h3>메모</h3><p>' + esc(c.note) + "</p></div>";
+    }
+
+    html += '<p class="gi-modal-foot">' +
+      "무기·성유물·목표 스탯은 7.2 준종결표(ejk.gg, ver.7.2)를, 등급은 Prydwen 7.2 종합(2026-11-24 갱신)을 옮겼습니다. " +
+      "성유물 세트 이름은 그 표의 표기를 따랐고, 주옵·부옵은 역할 기준으로 정리했습니다. " +
+      "신규 캐릭터의 세부 수치는 업데이트 후 인게임 정보와 대조하세요." +
+      "</p>";
+
+    document.getElementById("char-modal-body").innerHTML = html;
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    var card = document.getElementById("char-modal-card");
+    if (card && card.focus) card.focus();
+  };
+
+  window.closeChar = function () {
+    document.getElementById("char-modal").classList.remove("open");
+    document.body.style.overflow = "";
+  };
+
+  /* ----------------------------------------------------------- 파티 빌더 */
+  var party = LS.get("gi_party", []);
+  if (!Array.isArray(party)) party = [];
+  party = party.filter(function (id) { return !!BY_ID[id]; }).slice(0, 4);
+  var pickSlot = -1;
+
+  function saveParty() { LS.set("gi_party", party); }
+
+  function renderParty() {
+    var box = document.getElementById("party-slots");
+    var html = "";
+    for (var i = 0; i < 4; i++) {
+      var c = party[i] ? BY_ID[party[i]] : null;
+      if (c) {
+        var el = EL[c.el];
+        html += '<div class="gi-slot is-filled" style="--el:' + el.color + '">' +
+          portHtml(c, "gi-port--sm") +
+          '<span class="gi-slot-body"><span class="gi-slot-no">SLOT ' + (i + 1) + "</span>" +
+          '<span class="gi-slot-name">' + esc(c.ko) + "</span>" +
+          '<span class="gi-slot-meta">' + el.ko + " · " + ROLE[c.role].short + " · " + c.tier + "</span></span>" +
+          '<button type="button" class="gi-slot-x" onclick="removeSlot(' + i + ')" aria-label="' + esc(c.ko) + ' 빼기">✕</button>' +
+        "</div>";
+      } else {
+        html += '<button type="button" class="gi-slot' + (pickSlot === i ? " is-picking" : "") + '" onclick="openPicker(' + i + ')">' +
+          '<span class="gi-slot-ghost">+</span>' +
+          '<span class="gi-slot-body"><span class="gi-slot-no">SLOT ' + (i + 1) + "</span>" +
+          '<span class="gi-slot-name">캐릭터 선택</span>' +
+          '<span class="gi-slot-meta">눌러서 도감에서 고르기</span></span>' +
+        "</button>";
+      }
+    }
+    box.innerHTML = html;
+
+    document.getElementById("party-count").textContent = party.length + " / 4";
+
+    if (party.length) {
+      var avg = 0;
+      party.forEach(function (id) { avg += TIER_VAL[BY_ID[id].tier]; });
+      avg = avg / party.length;
+      var tierTxt = avg >= 5.9 ? "T0" : avg >= 5.3 ? "T0.5" : avg >= 4.8 ? "T1~T1.5" : avg >= 4.2 ? "T2" : "T3 이하";
+      document.getElementById("party-tier").textContent = "평균 " + tierTxt;
+    } else {
+      document.getElementById("party-tier").textContent = "평균 티어 —";
+    }
+
+    renderSynergy();
+  }
+
+  var STELLAR_IDS = { sandrone: 1, odette: 1, vesna: 1, "traveler-cryo": 1, mitya: 1 };
+
+  function possibleReactions(elSet) {
+    var out = [];
+    REACTIONS.forEach(function (r) {
+      if (r.els.length === 2) {
+        if (elSet[r.els[0]] && elSet[r.els[1]]) out.push(r);
+      } else {
+        var solo = r.els[0];
+        if (!elSet[solo]) return;
+        var others = ["pyro", "hydro", "cryo", "electro"].filter(function (k) { return elSet[k]; });
+        if (solo === "anemo" && others.length) out.push(r);
+        if (solo === "geo" && others.length) out.push(r);
+      }
+    });
+    return out;
+  }
+
+  function renderSynergy() {
+    var box = document.getElementById("party-synergy");
+    if (!party.length) {
+      box.innerHTML = '<div class="gi-syn"><b>안내</b><span>4인을 채우면 원소 공명·가능한 반응·역할 균형을 계산해 보여 줍니다.</span></div>';
+      return;
+    }
+    var els = {}, roles = { dps: 0, sub: 0, sup: 0 }, stellar = [];
+    party.forEach(function (id) {
+      var c = BY_ID[id];
+      els[c.el] = (els[c.el] || 0) + 1;
+      roles[c.role] += 1;
+      if (STELLAR_IDS[id]) stellar.push(c.ko);
+    });
+    var elKeys = Object.keys(els);
+    var elTxt = EL_ORDER.filter(function (k) { return els[k]; })
+      .map(function (k) { return EL[k].ko + " " + els[k]; }).join(" · ");
+
+    var resNames = [];
+    RESONANCE.forEach(function (r) {
+      if (r.el && els[r.el] >= 2) resNames.push(r.name);
+    });
+    var resMsg;
+    if (party.length < 4) resMsg = "4인이 아니어서 원소 공명은 아직 켜지지 않습니다.";
+    else if (elKeys.length === 4 && !resNames.length) resMsg = "4원소가 모두 달라 '뒤엉킨 수호'(모든 원소·물리 내성 +15%)가 켜집니다.";
+    else if (resNames.length) resMsg = resNames.join(" + ") + " 발동.";
+    else resMsg = "같은 원소가 2명 이상이 아니고 4원소도 아니라 공명이 없습니다.";
+
+    var rx = possibleReactions(els);
+    var rxTxt = rx.length
+      ? rx.map(function (r) { return r.name + " " + r.mult; }).join(" · ")
+      : "이 조합으로는 원소 반응이 거의 없습니다(바위·바람 단독).";
+
+    var roleMsg;
+    if (roles.dps >= 1 && roles.sup >= 1) roleMsg = "딜러 + 서포터 골격이 갖춰졌습니다.";
+    else if (roles.dps === 0) roleMsg = "필드 피해를 맡을 메인 딜러가 없습니다.";
+    else roleMsg = "회복·보호막 서포터가 없어 장기전에서 불리합니다.";
+
+    var html = "";
+    html += '<div class="gi-syn"><b>원소</b><span>' + esc(elTxt) + " — " + esc(resMsg) + "</span></div>";
+    html += '<div class="gi-syn"><b>반응</b><span>' + esc(rxTxt) + "</span></div>";
+    html += '<div class="gi-syn"><b>역할</b><span>메인 ' + roles.dps + " · 서브 " + roles.sub + " · 서포 " + roles.sup +
+      " — " + esc(roleMsg) + "</span></div>";
+    if (stellar.length) {
+      var stTxt = els.cryo && els.electro
+        ? "별 초전도 전환 가능(얼음·번개 모두 있음)."
+        : "별빛 반응 전환 특성 보유. 짝이 되는 원소를 넣으면 전환 반응이 켜집니다.";
+      html += '<div class="gi-syn"><b>별빛</b><span>' + esc(stellar.join(" · ")) + " — " + esc(stTxt) + "</span></div>";
+    }
+    if (party.length === 4) {
+      var tip = els.cryo && els.electro
+        ? "별 초전도는 극지의 별영역 안에서 4초마다 쌓인 원소력으로 계수가 1 → 2.0까지 오릅니다. 얼음·번개 부착을 끊지 않는 것이 핵심입니다."
+        : (els.hydro && els.pyro
+          ? "증발은 불이 묻은 적에게 물 공격을 넣을 때 2.0배가 됩니다. 물 부착을 먼저 깔고 불로 1.5배를 반복하는 쪽이 안정적입니다."
+          : "서포터 버프는 딜러가 필드에 들어가기 직전에 걸고, 원소 부착 순서를 사이클마다 같게 유지하세요.");
+      html += '<div class="gi-syn"><b>메모</b><span>' + esc(tip) + "</span></div>";
+    }
+    box.innerHTML = html;
+  }
+
+  window.openPicker = function (slot) {
+    pickSlot = slot;
+    var panel = document.getElementById("party-picker");
+    panel.hidden = false;
+    renderPicker("");
+    var q = document.getElementById("pick-q");
+    if (q) { q.value = ""; q.focus(); }
+    renderParty();
+  };
+
+  function renderPicker(q) {
+    var list = ROSTER.filter(function (c) { return matches(c, q); });
+    list.sort(function (a, b) { return TIER_VAL[b.tier] - TIER_VAL[a.tier]; });
+    var html = list.slice(0, 80).map(function (c) {
+      var inParty = party.indexOf(c.id) >= 0;
+      return '<button type="button" class="gi-pick' + (inParty ? " is-in" : "") + '" onclick="pickChar(\'' + c.id + '\')" style="--el:' + EL[c.el].color + '">' +
+        portHtml(c, "gi-port--xs") + esc(c.ko) + ' <span class="mono" style="opacity:.6">' + c.tier + "</span></button>";
+    }).join("");
+    document.getElementById("pick-list").innerHTML = html ||
+      '<span style="font-size:11.5px;color:var(--text-3)">검색 결과가 없습니다.</span>';
+  }
+
+  window.renderPicker = renderPicker;
+
+  window.pickChar = function (id) {
+    if (!BY_ID[id]) return;
+    if (party.indexOf(id) >= 0) { showToast(BY_ID[id].ko + "는 이미 파티에 있습니다."); return; }
+    if (pickSlot >= 0 && pickSlot < 4) party[pickSlot] = id;
+    else if (party.length < 4) party.push(id);
+    else party[3] = id;
+    saveParty();
+    pickSlot = -1;
+    document.getElementById("party-picker").hidden = true;
+    renderParty();
+  };
+
+  window.removeSlot = function (i) {
+    party.splice(i, 1);
+    saveParty();
+    renderParty();
+  };
+
+  window.clearParty = function () {
+    party = [];
+    saveParty();
+    document.getElementById("party-picker").hidden = true;
+    renderParty();
+    showToast("파티를 비웠습니다.");
+  };
+
+  window.applyPreset = function (i) {
+    var p = PRESETS[i];
+    if (!p) return;
+    party = p.ids.filter(function (id) { return !!BY_ID[id]; }).slice(0, 4);
+    saveParty();
+    document.getElementById("party-picker").hidden = true;
+    renderParty();
+    showToast(p.name + " — " + p.desc);
+  };
+
+  window.saveMemo = function (v) { LS.set("gi_memo", v); };
+
+  window.copyParty = function () {
+    if (!party.length) { showToast("파티가 비어 있습니다."); return; }
+    var lines = party.map(function (id, i) {
+      var c = BY_ID[id];
+      return (i + 1) + ". " + c.ko + " (" + EL[c.el].ko + " · " + WP[c.wp] + " · " + ROLE[c.role].ko + " · " + c.tier + ")";
+    });
+    copyText("원신 4인 파티 구성 (7.2 기준)\n" + lines.join("\n"), "파티 구성을 복사했습니다.");
+  };
+
+  function renderPresets() {
+    document.getElementById("party-presets").innerHTML = PRESETS.map(function (p, i) {
+      return '<button type="button" class="gi-btn sm" onclick="applyPreset(' + i + ')">' + esc(p.name) + "</button>";
+    }).join("");
+  }
+
+  /* ------------------------------------------------------------- 반응 표 */
+  function renderReactions() {
+    var box = document.getElementById("reaction-grid");
+    box.innerHTML = REACTIONS.map(function (r) {
+      var dots = r.els.map(function (k) {
+        return '<span class="gi-dot" style="--el:' + EL[k].color + '" title="' + EL[k].ko + '"></span>';
+      }).join("");
+      return '<div class="gi-rx">' +
+        '<div class="gi-rx-h"><span class="gi-dots">' + dots + "</span><b>" + esc(r.name) + "</b>" +
+        '<span class="mult">' + esc(r.mult) + "</span></div>" +
+        "<p>" + esc(r.kind) + " · " + esc(r.desc) + "</p>" +
+      "</div>";
+    }).join("");
+  }
+
+  function renderResonanceTable() {
+    document.getElementById("resonance-body").innerHTML = RESONANCE.map(function (r) {
+      var mark = r.el
+        ? '<span style="display:inline-flex;align-items:center;gap:6px;color:' + EL[r.el].color + '">' + elSvg(r.el) + '<strong style="color:var(--text)">' + esc(r.name) + "</strong></span>"
+        : '<strong style="color:var(--text)">' + esc(r.name) + "</strong>";
+      return "<tr><td>" + mark + "</td><td>" + esc(r.cond) + "</td><td>" + esc(r.eff) + "</td></tr>";
+    }).join("");
+  }
+
+  function renderRailResonance() {
+    document.getElementById("rail-resonance").innerHTML = RESONANCE.filter(function (r) { return !!r.el; })
+      .map(function (r) {
+        return '<div class="gi-res-item" style="--el:' + EL[r.el].color + '">' +
+          elSvg(r.el) + "<b>" + esc(r.name) + "</b><span>" + esc(r.eff) + "</span></div>";
+      }).join("");
+  }
+
+  /* ------------------------------------------------------------- 리딤 코드 */
+  function renderCodes() {
+    var act = CODES_OK.map(function (c) {
+      return '<button type="button" class="gi-code" onclick="copyCode(\'' + c.code + '\')">' +
+        '<span class="gi-code-main"><b>' + esc(c.code) + "</b><span>" + esc(c.reward) + " · " + esc(c.note) + "</span></span>" +
+        '<span class="gi-code-badge">확인</span></button>';
+    }).join("");
+    document.getElementById("code-active").innerHTML = act;
+
+    document.getElementById("code-soft").innerHTML = CODES_SOFT.map(function (c) {
+      return '<button type="button" class="gi-code is-soft" onclick="copyCode(\'' + c.code + '\')">' +
+        '<span class="gi-code-main"><b>' + esc(c.code) + "</b><span>" + esc(c.note) + "</span></span>" +
+        '<span class="gi-code-badge">미확인</span></button>';
+    }).join("");
+
+    document.getElementById("code-expired").innerHTML = CODES_DEAD.map(function (c) {
+      return '<div class="gi-code is-dead">' +
+        '<span class="gi-code-main"><b>' + esc(c.code) + "</b><span>" + esc(c.note) + " · " + esc(c.until) + " 만료</span></span>" +
+        '<span class="gi-code-badge">만료</span></div>';
+    }).join("");
+
+    document.getElementById("rail-codes").innerHTML = CODES_OK.slice(0, 4).map(function (c) {
+      return '<button type="button" class="gi-code" style="margin-bottom:6px" onclick="copyCode(\'' + c.code + '\')">' +
+        '<span class="gi-code-main"><b>' + esc(c.code) + "</b><span>" + esc(c.reward) + "</span></span>" +
+        '<span class="gi-code-badge">' + (c.code.indexOf("GIFT") >= 0 ? "상시" : "확인") + "</span></button>";
+    }).join("");
+
+    document.getElementById("tabcount-codes").textContent = String(CODES_OK.length);
+    document.getElementById("rail-code-count").textContent = CODES_OK.length + "개";
+  }
+
+  window.copyCode = function (code) {
+    copyText(code, code + " 를 복사했습니다. 공식 교환소나 게임 설정 → 계정 → 교환 코드에 붙여 넣으세요.");
+  };
+
+  /* --------------------------------------------------------------- 루틴 */
+  var routineState = LS.get("gi_routine", {}) || {};
+
+  function kstShift(d) { return new Date(d.getTime() + 4 * 3600 * 1000); } /* KST 05:00 경계 */
+  function dayKey(d) {
+    var t = kstShift(d);
+    return t.getUTCFullYear() + "-" + (t.getUTCMonth() + 1) + "-" + t.getUTCDate();
+  }
+  function weekKey(d) {
+    var t = kstShift(d);
+    var day = (t.getUTCDay() + 6) % 7; /* 월요일 = 0 */
+    var monday = new Date(t.getTime() - day * 86400000);
+    return monday.getUTCFullYear() + "-W" + (monday.getUTCMonth() + 1) + "-" + monday.getUTCDate();
+  }
+  function monthKey(d) {
+    var t = kstShift(d);
+    return t.getUTCFullYear() + "-M" + (t.getUTCMonth() + 1);
+  }
+  function syncRoutineWindows() {
+    var now = new Date();
+    var keys = { "일일": ["_day", dayKey(now)], "주간": ["_week", weekKey(now)], "월간": ["_month", monthKey(now)] };
+    var changed = false;
+    ROUTINE.forEach(function (g) {
+      var kk = keys[g.group];
+      if (!kk) return;
+      if (routineState[kk[0]] !== kk[1]) {
+        g.items.forEach(function (it) { delete routineState[it.k]; });
+        routineState[kk[0]] = kk[1];
+        changed = true;
+      }
+    });
+    if (changed) LS.set("gi_routine", routineState);
+  }
+
+  function renderRoutine() {
+    var html = "";
+    ROUTINE.forEach(function (g) {
+      var label = g.group === "일일" ? "일일 · KST 05:00 초기화"
+        : g.group === "주간" ? "주간 · 월요일 05:00 초기화"
+        : "월간 · 1일 05:00 초기화";
+      html += '<div class="gi-checkgroup"><div class="gi-grouphead"><h3>' + esc(label) +
+        '</h3><button type="button" class="gi-reset" onclick="clearGroup(\'' + g.group + '\')">이 묶음 해제</button></div>';
+      g.items.forEach(function (it) {
+        var done = !!routineState[it.k];
+        html += '<label class="gi-check' + (done ? " is-done" : "") + '">' +
+          '<input type="checkbox" data-k="' + it.k + '"' + (done ? " checked" : "") + ' onchange="toggleRoutine(this)" />' +
+          "<span><b>" + esc(it.t) + "</b><span>" + esc(it.d) + "</span></span></label>";
+      });
+      html += "</div>";
+    });
+    document.getElementById("routine-list").innerHTML = html;
+    updateRoutineMeter();
+  }
+
+  function updateRoutineMeter() {
+    var all = [], done = 0;
+    ROUTINE.forEach(function (g) {
+      g.items.forEach(function (it) { all.push(it.k); if (routineState[it.k]) done += 1; });
+    });
+    var pct = all.length ? Math.round((done / all.length) * 100) : 0;
+    document.getElementById("routine-meter").textContent = done + " / " + all.length;
+    document.getElementById("routine-progress").textContent = pct + "%";
+    document.getElementById("routine-bar").style.width = pct + "%";
+  }
+
+  window.toggleRoutine = function (input) {
+    routineState[input.getAttribute("data-k")] = input.checked;
+    LS.set("gi_routine", routineState);
+    var label = input.closest(".gi-check");
+    if (label) label.classList.toggle("is-done", input.checked);
+    updateRoutineMeter();
+  };
+
+  window.clearGroup = function (group) {
+    ROUTINE.forEach(function (g) {
+      if (g.group !== group) return;
+      g.items.forEach(function (it) { delete routineState[it.k]; });
+    });
+    LS.set("gi_routine", routineState);
+    renderRoutine();
+    showToast(group + " 항목을 모두 풀었습니다.");
+  };
+
+  window.resetRoutine = function () {
+    routineState = { _day: dayKey(new Date()), _week: weekKey(new Date()), _month: monthKey(new Date()) };
+    LS.set("gi_routine", routineState);
+    renderRoutine();
+    showToast("전체 체크를 해제했습니다.");
+  };
+
+  /* ------------------------------------------------------------ 카운트다운 */
+  function kstAt(y, m, d, h) { return Date.UTC(y, m, d, h - 9); } /* KST h시 = UTC h-9 */
+  function nextDaily(now) {
+    var k = new Date(now.getTime() + 9 * 3600 * 1000);
+    var c = kstAt(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate(), 5);
+    if (c <= now.getTime()) c += 86400000;
+    return c;
+  }
+  function nextWeekly(now) {
+    var k = new Date(now.getTime() + 9 * 3600 * 1000);
+    var day = (k.getUTCDay() + 6) % 7; /* 월 = 0 */
+    var c = kstAt(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate(), 5) - day * 86400000;
+    if (c <= now.getTime()) c += 7 * 86400000;
+    return c;
+  }
+  function nextAbyss(now) {
+    var k = new Date(now.getTime() + 9 * 3600 * 1000);
+    var y = k.getUTCFullYear(), m = k.getUTCMonth();
+    var cands = [kstAt(y, m, 1, 5), kstAt(y, m, 16, 5), kstAt(y, m + 1, 1, 5)];
+    for (var i = 0; i < cands.length; i++) if (cands[i] > now.getTime()) return cands[i];
+    return cands[cands.length - 1];
+  }
+  function fmtLeft(ms) {
+    if (ms <= 0) return "지남";
+    var s = Math.floor(ms / 1000);
+    var d = Math.floor(s / 86400);
+    var h = Math.floor((s % 86400) / 3600);
+    var m = Math.floor((s % 3600) / 60);
+    var sec = s % 60;
+    var hh = String(h).padStart(2, "0");
+    var mm = String(m).padStart(2, "0");
+    var ss = String(sec).padStart(2, "0");
+    if (d > 0) return d + "일 " + hh + ":" + mm + ":" + ss;
+    return hh + ":" + mm + ":" + ss;
+  }
+  function fmtKst(ts) {
+    try {
+      return new Date(ts).toLocaleString("ko-KR", {
+        timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", hour12: false
+      }) + " KST";
+    } catch (e) {
+      var d = new Date(ts);
+      return (d.getMonth() + 1) + "-" + d.getDate() + " " + String(d.getHours()).padStart(2, "0") + ":" +
+        String(d.getMinutes()).padStart(2, "0");
+    }
+  }
+
+  var V73 = new Date("2026-12-16T12:00:00+09:00").getTime();
+  var P1_END = new Date("2027-01-05T18:59:00+09:00").getTime();
+  var P2_END = new Date("2027-01-26T15:59:00+09:00").getTime();
+
+  function tickClocks() {
+    var now = new Date();
+    var pairs = [
+      ["cd-daily", nextDaily(now) - now.getTime()],
+      ["cd-weekly", nextWeekly(now) - now.getTime()],
+      ["cd-abyss", nextAbyss(now) - now.getTime()],
+      ["cd-73", V73 - now.getTime()],
+      ["cd-p1", P1_END - now.getTime()],
+      ["cd-p2", P2_END - now.getTime()],
+      ["cd-explore", P2_END - now.getTime()]
+    ];
+    pairs.forEach(function (p) {
+      var el = document.getElementById(p[0]);
+      if (el) el.textContent = fmtLeft(p[1]);
+    });
+    var hero = document.getElementById("hero-timer");
+    if (hero) hero.textContent = fmtLeft(V73 - now.getTime());
+  }
+
+  /* ----------------------------------------------------------- 퓨어 레진 */
+  window.calcResin = function () {
+    var capSel = document.getElementById("resin-cap");
+    var input = document.getElementById("resin-now");
+    var out = document.getElementById("resin-out");
+    var cap = parseInt(capSel.value, 10) || 200;
+    var v = parseInt(input.value, 10);
+    if (isNaN(v) || v < 0) v = 0;
+    if (v > cap) v = cap;
+    input.max = String(cap);
+    document.getElementById("resin-cap-label").textContent = "상한 " + cap;
+    LS.set("gi_resin", v);
+    LS.set("gi_cap", cap);
+
+    if (v >= cap) {
+      out.innerHTML = "지금 가득입니다. 이 상태로 두면 회복이 멈추니 <strong>비경 1회(20)</strong>라도 써서 자리를 비우세요.";
+      return;
+    }
+    var need = cap - v;
+    var mins = need * 8;
+    var h = Math.floor(mins / 60), m = mins % 60;
+    var fullAt = Date.now() + mins * 60000;
+    out.innerHTML = need + " 남음 → <strong>" + (h > 0 ? h + "시간 " : "") + m + "분</strong> 뒤 가득 (" +
+      v + " + " + need + " = " + cap + ")<br>" +
+      "완충 시각 <strong>" + fmtKst(fullAt) + "</strong> · 비경 " + Math.floor(need / 20) +
+      "회 / 필드 보스 " + Math.floor(need / 40) + "회 / 주간 보스 " + Math.floor(need / 30) + "회분";
+  };
+
+  /* ----------------------------------------------------------- 초기 실행 */
+  function boot() {
+    applyTheme(LS.get("gi_theme", "dark"));
+
+    renderFilterChips();
+    renderRoster();
+    renderElSummary();
+    renderPresets();
+    renderParty();
+    renderReactions();
+    renderResonanceTable();
+    renderRailResonance();
+    renderCodes();
+
+    var memo = LS.get("gi_memo", "");
+    if (memo) document.getElementById("party-memo").value = memo;
+
+    syncRoutineWindows();
+    renderRoutine();
+
+    var cap = LS.get("gi_cap", 200) || 200;
+    document.getElementById("resin-cap").value = String(cap === 160 ? 160 : 200);
+    document.getElementById("resin-now").value = LS.get("gi_resin", 0) || 0;
+    calcResin();
+
+    tickClocks();
+    setInterval(tickClocks, 1000);
+
+    var hash = (location.hash || "").replace("#tab-", "");
+    switchTab(TAB_NAMES.indexOf(hash) >= 0 ? hash : "roster");
+
+    window.addEventListener("hashchange", function () {
+      var h = (location.hash || "").replace("#tab-", "");
+      if (TAB_NAMES.indexOf(h) >= 0 && h !== currentTab) switchTab(h);
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        if (document.getElementById("char-modal").classList.contains("open")) closeChar();
+        else if (!document.getElementById("party-picker").hidden) {
+          document.getElementById("party-picker").hidden = true;
+          pickSlot = -1;
+          renderParty();
+        }
+      }
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
