@@ -480,3 +480,10 @@ button.nx-chip:hover { border-color: var(--gold, var(--accent)); }
   .nx-tabbar .nx-tab--back { display: none; }
   .nx-strip { padding-bottom: 2px; }
 }
+
+/* 좁은 화면의 배너 칩 — 라벨은 접고 코드만 남겨 한 줄에 들어가게 합니다. */
+@media (max-width: 520px) {
+  .nx-strip-art { gap: 5px; }
+  .nx-strip-art li { min-width: 0; padding: 6px 9px; font-size: 0; }
+  .nx-strip-art li b { font-size: 12px; }
+}
