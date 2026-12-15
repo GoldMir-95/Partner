@@ -63,9 +63,40 @@ EXTRA_DIR = SITE / "extra"
 
 # GMeta 공통 틀을 쓰지 않고 site/extra/ 에 통째로 두는 독립 허브 앱.
 # build_extra() 가 dist/ 루트로 복사하며 {{ORIGIN}}·{{BASE}} 자리표시자를 실제 값으로 바꿉니다.
+# card 는 허브 게임 그리드에 같은 모양으로 끼워 넣기 위한 정보입니다.
 EXTRA_APPS = {
-    "silver-palace": {"lang": "ko", "sitemap": True, "label_key": "nav.silver"},
+    "silver-palace": {
+        "lang": "ko", "sitemap": True, "label_key": "nav.silver",
+        "title_en": "Silver Palace",
+        "release": "2026-12-14",
+        "accent": "#d9b779",
+        "mark": "S",
+        "mods": [
+            ("hub.silver.mod.roster", "#tab-roster"),
+            ("hub.silver.mod.search", "#tab-search"),
+            ("hub.silver.mod.routine", "#tab-routine"),
+        ],
+    },
 }
+
+# 허브 첫 화면에서 바로 눌러 들어가는 실전 도구. (i18n 키, 게임 slug 또는 None, href)
+HUB_TOOLS = [
+    ("sp-roster", "silver-palace", "#tab-roster"),
+    ("sp-stamina", "silver-palace", "#tab-routine"),
+    ("sp-search", "silver-palace", "#tab-search"),
+    ("sp-cipher", "silver-palace", "#tab-cipher"),
+    ("ananta-calc", "ananta", "tools/calculator/"),
+    ("ananta-map", "ananta", "map/"),
+    ("ananta-chars", "ananta", "characters/"),
+]
+
+# 허브 상단 검색창 아래 바로가기 칩. (i18n 키, 게임 slug 또는 None, href)
+HUB_QUICK_LINKS = [
+    ("sp-roster", "silver-palace", "#tab-roster"),
+    ("sp-stamina", "silver-palace", "#tab-routine"),
+    ("ananta-calc", "ananta", "tools/calculator/"),
+    ("ananta-map", "ananta", "map/"),
+]
 
 # 게임과 무관한 플랫폼 페이지: id -> 언어 루트 기준 경로
 STATIC_PAGES = {
@@ -1014,10 +1045,80 @@ class Site:
         </div>
       </a>"""
 
+    def extra_game_card(self, slug: str, lang: str) -> str:
+        """site/extra/ 독립 허브를 게임 그리드에 같은 모양으로 끼워 넣는 카드."""
+        meta = EXTRA_APPS[slug]
+        accent = meta.get("accent", "#d9b779")
+        mark = meta.get("mark", slug[:1].upper())
+        name = self.P.get(meta.get("label_key", f"nav.{slug}"), lang)
+        name_en = meta.get("title_en", "")
+        sub = "" if (lang == "en" or not name_en or name == name_en) else f"<small>{esc(name_en)}</small>"
+        mods = "".join(f"<span>{esc(self.P.get(key, lang))}</span>" for key, _ in meta.get("mods", []))
+        release = meta.get("release", "")
+        release_line = (f'{esc(self.P.get("hub.card.release", lang))} · {esc(release)}'
+                        if release else "")
+        return f"""
+      <a class="card game-card" href="{self.extra_app_href(slug)}" style="--card-accent:{esc(accent)}">
+        <div class="game-card-top">
+          <span class="game-mark" aria-hidden="true">{esc(mark)}</span>
+          <span class="badge active">{esc(self.P.get('badge.active', lang))}</span>
+        </div>
+        <h3 class="game-card-name">{esc(name)}{sub}</h3>
+        <p class="game-card-release">{release_line}</p>
+        <p class="game-card-summary">{esc(self.P.get(f'hub.{slug}.card', lang))}</p>
+        <div class="game-card-mods">{mods}</div>
+        <div class="game-card-foot">
+          <span class="mono hub-card-lang">{esc(self.P.get('hub.card.ko_only', lang))}</span>
+          <span class="go">{esc(self.P.get('hub.extra.cta', lang))} →</span>
+        </div>
+      </a>"""
+
+    def hub_tool_href(self, lang: str, game_slug: str | None, href: str) -> str:
+        if game_slug in EXTRA_APPS:
+            return self.extra_app_href(game_slug) + href
+        if game_slug:
+            return self.site_url(lang, f"{game_slug}/{href.lstrip('/')}")
+        return self.site_url(lang)
+
+    def tools_section(self, lang: str) -> str:
+        """OP.GG식 퀵 툴 진입 — 허브 첫 화면에서 계산기·도감으로 바로."""
+        cards = []
+        for key, game_slug, href in HUB_TOOLS:
+            cards.append(f"""
+      <a class="card tool-card" href="{self.hub_tool_href(lang, game_slug, href)}">
+        <span class="tool-tag">{esc(self.P.get(f'hub.tool.{key}.tag', lang))}</span>
+        <h3>{esc(self.P.get(f'hub.tool.{key}.title', lang))}</h3>
+        <p>{esc(self.P.get(f'hub.tool.{key}.desc', lang))}</p>
+        <span class="go">{esc(self.P.get('hub.tool.open', lang))} →</span>
+      </a>""")
+        return f"""
+<section class="section" id="tools">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{esc(self.P.get('hub.tools.title', lang))}</h2>
+      <p>{esc(self.P.get('hub.tools.sub', lang))}</p>
+    </div>
+    <div class="tool-grid">{''.join(cards)}
+    </div>
+  </div>
+</section>
+"""
+
+    def quick_links(self, lang: str) -> str:
+        chips = "".join(
+            f'<a class="chip hub-quick-chip" href="{self.hub_tool_href(lang, game_slug, href)}">'
+            f'{esc(self.P.get(f"hub.tool.{key}.short", lang))}</a>'
+            for key, game_slug, href in HUB_QUICK_LINKS
+        )
+        return f'<div class="hub-quick">{chips}</div>'
+
     def hub_body(self, lang: str) -> str:
         pages_per_game = sum(len(g.modules_active()) for g in self.games)
-        pages_count = pages_per_game * len(self.languages) + len(self.languages)
+        pages_count = ((pages_per_game + len(EXTRA_APPS)) * len(self.languages)
+                       + len(self.languages) * len(STATIC_PAGES))
+        game_total = len(self.games) + len(EXTRA_APPS)
         cards = "".join(self.game_card(g, lang, pages_count) for g in self.games)
+        cards += "".join(self.extra_game_card(slug, lang) for slug in EXTRA_APPS)
         points = "".join(
             f"""
       <article class="card feature-card">
@@ -1040,10 +1141,23 @@ class Site:
         </li>"""
             for g in self.games
         )
+        for slug, meta in EXTRA_APPS.items():
+            releases += f"""
+        <li class="release-row">
+          <span class="release-dot" aria-hidden="true" style="background:{esc(meta.get('accent', '#d9b779'))}"></span>
+          <a class="release-name" href="{self.extra_app_href(slug)}">
+            <strong>{esc(self.P.get(meta.get('label_key', f'nav.{slug}'), lang))}</strong>
+            <small>{esc(meta.get('title_en', ''))}</small>
+          </a>
+          <span class="release-genre">{esc(self.P.get(f'hub.{slug}.genre', lang))}</span>
+          <span class="release-date mono">{esc(meta.get('release', '—'))}</span>
+          <span class="badge active">{esc(self.t('status.active', lang))}</span>
+        </li>"""
         search = self.search_box(lang, variant="inline")
-        hubs_section = self.hubs_section(lang)
+        tools = self.tools_section(lang)
+        quick = self.quick_links(lang)
         gsec = self.guides_section(
-            lang, self.guides[:3], section_id="guides",
+            lang, self.guides[:6], section_id="guides",
             title_key="hub.guides.title", sub_key="hub.guides.sub",
             more_href=self.static_url(lang, "guides"),
         )
@@ -1054,8 +1168,9 @@ class Site:
     <h1><span class="h1-name">{esc(self.P.get('hub.title_accent', lang))}</span><span class="h1-line">{esc(self.P.get('hub.title', lang))}</span></h1>
     <p class="hero-sub">{esc(self.P.get('hub.sub', lang))}</p>
     {search}
+    {quick}
     <ul class="hub-stats">
-      <li><strong>{len(self.games)}</strong><span>{esc(self.P.get('hub.stats.games', lang))}</span></li>
+      <li><strong>{game_total}</strong><span>{esc(self.P.get('hub.stats.games', lang))}</span></li>
       <li><strong>{pages_count}</strong><span>{esc(self.P.get('hub.stats.pages', lang))}</span></li>
       <li><strong>{len(self.languages)}</strong><span>{esc(self.P.get('hub.stats.langs', lang))}</span></li>
     </ul>
@@ -1072,7 +1187,7 @@ class Site:
     </div>
   </div>
 </section>
-{hubs_section}
+{tools}
 {gsec}
 
 <section class="section" id="platform">
@@ -1095,36 +1210,6 @@ class Site:
     <ul class="release-list">{releases}
     </ul>
     <p class="small muted" style="margin:1rem 0 0">{esc(self.P.get('hub.roadmap.note', lang))}</p>
-  </div>
-</section>
-"""
-
-    def hubs_section(self, lang: str) -> str:
-        """GMeta 공통 틀 밖에서 따로 만든 특수 목적 허브 진입 카드 (site/extra/)."""
-        cards = []
-        for app in self.extra_app_urls():
-            slug = app["slug"]
-            tag = self.t_opt(f"hub.{slug}.tag", lang) or ""
-            desc = self.t_opt(f"hub.{slug}.desc", lang) or ""
-            cta = self.t_opt("hub.extra.cta", lang) or ""
-            cards.append(f"""
-      <a class="card hub-card" href="{app['url']}">
-        <div class="hub-card-top"><span class="badge hub-badge">{esc(tag)}</span><span class="hub-card-lang mono">KO</span></div>
-        <h3>{esc(self.t(f"hub.{slug}.title", lang))}</h3>
-        <p>{esc(desc)}</p>
-        <span class="go">{esc(cta)} →</span>
-      </a>""")
-        if not cards:
-            return ""
-        return f"""
-<section class="section" id="hubs">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>{esc(self.t("hub.hubs.title", lang))}</h2>
-      <p>{esc(self.t("hub.hubs.sub", lang))}</p>
-    </div>
-    <div class="hub-grid">{''.join(cards)}
-    </div>
   </div>
 </section>
 """

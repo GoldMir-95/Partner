@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "updated_at": "2026-12-03T08:20:00Z",
+  "updated_at": "2026-12-15T06:20:00Z",
   "languages": [
     "ko",
     "en",
@@ -259,9 +259,9 @@
       "zh-Hant": "整理 {game} 的上市時程、開發商、平台與附來源的確認事實；資料到位後角色資料庫、計算器與地圖將陸續開放。"
     },
     "hub.kicker": {
-      "ko": "게임 정보 허브 · 3개 언어",
-      "en": "Game info hub · 3 languages",
-      "zh-Hant": "遊戲資訊站 · 3 種語言"
+      "ko": "게임 정보 허브 · 4개 게임 · 3개 언어",
+      "en": "Game info hub · 4 games · 3 languages",
+      "zh-Hant": "遊戲資訊站 · 4 款遊戲 · 3 種語言"
     },
     "hub.title": {
       "ko": "게임 하나를 고르면, 숫자와 지도가 따라옵니다.",
@@ -1527,6 +1527,191 @@
       "ko": "천장",
       "en": "Pity",
       "zh-Hant": "保底"
+    },
+    "hub.card.ko_only": {
+      "ko": "한국어 허브",
+      "en": "Korean hub",
+      "zh-Hant": "韓語版"
+    },
+    "hub.silver-palace.card": {
+      "ko": "캐릭터 20명 도감과 4인 파티 빌더, 임무 검색, 쿠폰·활력·천장 계산기를 한 페이지에 모은 공략 허브입니다.",
+      "en": "A Silver Palace hub on one page: a 20-character database, four-slot party builder, quest search, and coupon, stamina and pity calculators.",
+      "zh-Hant": "在單一頁面彙整《白銀之城》20 名角色資料庫、4 人隊伍編成、任務搜尋，以及兌換碼、活力與保底計算器。"
+    },
+    "hub.silver-palace.genre": {
+      "ko": "추리 어드벤처 · 가챠",
+      "en": "Detective adventure · Gacha",
+      "zh-Hant": "推理冒險 · 抽卡"
+    },
+    "hub.silver.mod.roster": {
+      "ko": "캐릭터 도감 20명",
+      "en": "20 characters",
+      "zh-Hant": "角色 20 名"
+    },
+    "hub.silver.mod.search": {
+      "ko": "임무 검색",
+      "en": "Quest search",
+      "zh-Hant": "任務搜尋"
+    },
+    "hub.silver.mod.routine": {
+      "ko": "활력·천장",
+      "en": "Stamina & pity",
+      "zh-Hant": "活力·保底"
+    },
+    "hub.tools.title": {
+      "ko": "바로 쓰는 실전 도구",
+      "en": "Tools you actually use",
+      "zh-Hant": "立即可用的實戰工具"
+    },
+    "hub.tools.sub": {
+      "ko": "계산기와 도감은 첫 화면에서 한 번에 엽니다. 어떤 게임을 볼지 정하기 전에 필요한 도구부터 눌러 보세요.",
+      "en": "Calculators and databases open straight from the front page — start with the tool you need, before choosing a game.",
+      "zh-Hant": "計算器與資料庫在主頁即可直接開啟，不必先決定要看哪款遊戲。"
+    },
+    "hub.tool.open": {
+      "ko": "열기",
+      "en": "Open",
+      "zh-Hant": "開啟"
+    },
+    "hub.tool.sp-roster.tag": {
+      "ko": "실버 팰리스 · 도감",
+      "en": "Silver Palace · Database",
+      "zh-Hant": "白銀之城 · 資料庫"
+    },
+    "hub.tool.sp-roster.title": {
+      "ko": "캐릭터 20명 도감 · 4인 파티 빌더",
+      "en": "20-character database & party builder",
+      "zh-Hant": "角色 20 名資料庫 · 4 人隊伍編成"
+    },
+    "hub.tool.sp-roster.desc": {
+      "ko": "등급·속성·역할·획득처로 걸러 보고, 카드를 눌러 4인 파티를 짜면 속성 분포까지 계산합니다.",
+      "en": "Filter by rarity, attribute, role and how to obtain them, then click cards to fill a four-slot party and see the attribute spread.",
+      "zh-Hant": "依星級、屬性、職責與取得方式篩選，點選卡片即可編成 4 人隊伍並檢視屬性分布。"
+    },
+    "hub.tool.sp-roster.short": {
+      "ko": "캐릭터 도감",
+      "en": "Character DB",
+      "zh-Hant": "角色資料庫"
+    },
+    "hub.tool.sp-stamina.tag": {
+      "ko": "실버 팰리스 · 계산",
+      "en": "Silver Palace · Calculators",
+      "zh-Hant": "白銀之城 · 計算"
+    },
+    "hub.tool.sp-stamina.title": {
+      "ko": "활력 240 · 공연별 천장 계산기",
+      "en": "Stamina 240 & banner pity calculator",
+      "zh-Hant": "活力 240 · 各公演保底計算器"
+    },
+    "hub.tool.sp-stamina.desc": {
+      "ko": "지금 활력으로 가득 차는 시각을 계산하고, 가진 결정·탄환으로 공연별 몇 회까지 돌 수 있는지 확인합니다.",
+      "en": "See when stamina refills to the cap, and how many pulls your crystals and tickets cover on each banner.",
+      "zh-Hant": "計算活力回滿的時間，並確認現有結晶與票券在各公演可抽到第幾抽。"
+    },
+    "hub.tool.sp-stamina.short": {
+      "ko": "활력·천장",
+      "en": "Stamina & pity",
+      "zh-Hant": "活力·保底"
+    },
+    "hub.tool.sp-search.tag": {
+      "ko": "실버 팰리스 · 임무",
+      "en": "Silver Palace · Quests",
+      "zh-Hant": "白銀之城 · 任務"
+    },
+    "hub.tool.sp-search.title": {
+      "ko": "임무 검색 · 막힌 곳 제보",
+      "en": "Quest search & stuck-point reports",
+      "zh-Hant": "任務搜尋 · 卡關回報"
+    },
+    "hub.tool.sp-search.desc": {
+      "ko": "임무 이름이나 화면에 뜬 문구, 초성으로 다음 행동을 찾습니다. 아직 없는 임무는 제보를 받아 정리합니다.",
+      "en": "Find the next step from a quest name, an on-screen line or Korean initials; quests still missing can be reported.",
+      "zh-Hant": "以任務名稱、畫面文字或初聲搜尋下一步；尚未收錄的任務可回報整理。"
+    },
+    "hub.tool.sp-search.short": {
+      "ko": "임무 검색",
+      "en": "Quest search",
+      "zh-Hant": "任務搜尋"
+    },
+    "hub.tool.sp-cipher.tag": {
+      "ko": "실버 팰리스 · 추리",
+      "en": "Silver Palace · Puzzles",
+      "zh-Hant": "白銀之城 · 推理"
+    },
+    "hub.tool.sp-cipher.title": {
+      "ko": "4자리 자물쇠 · 회중시계 거울 반전",
+      "en": "Four-digit lock & pocket-watch mirror",
+      "zh-Hant": "四位數密碼鎖 · 懷錶鏡像反轉"
+    },
+    "hub.tool.sp-cipher.desc": {
+      "ko": "수사 중 만난 자물쇠 조합과 시각 메모를 계산해 두는 도구입니다. 적어 둔 값은 이 브라우저에만 남습니다.",
+      "en": "Work out lock combinations and mirrored clock times while investigating; notes stay in your browser only.",
+      "zh-Hant": "計算調查中遇到的密碼鎖組合與鏡像時刻，筆記僅儲存在此瀏覽器。"
+    },
+    "hub.tool.sp-cipher.short": {
+      "ko": "추리 도구",
+      "en": "Puzzle tools",
+      "zh-Hant": "推理工具"
+    },
+    "hub.tool.ananta-calc.tag": {
+      "ko": "아난타 · 계산",
+      "en": "ANANTA · Calculator",
+      "zh-Hant": "無限大 · 計算"
+    },
+    "hub.tool.ananta-calc.title": {
+      "ko": "무기 피해 계산기",
+      "en": "Weapon damage calculator",
+      "zh-Hant": "武器傷害計算器"
+    },
+    "hub.tool.ananta-calc.desc": {
+      "ko": "무기 공격력·방어력·관통을 넣어 유효 DPS와 처치 시간을 비교합니다. 캐릭터 표와 같은 데이터를 씁니다.",
+      "en": "Enter weapon attack, defence and resistance to compare effective DPS and time-to-kill, on the same data as the character table.",
+      "zh-Hant": "輸入武器攻擊力、防禦與抗性，比較有效 DPS 與擊殺時間，與角色表同一資料。"
+    },
+    "hub.tool.ananta-calc.short": {
+      "ko": "아난타 계산기",
+      "en": "ANANTA calculator",
+      "zh-Hant": "無限大計算器"
+    },
+    "hub.tool.ananta-map.tag": {
+      "ko": "아난타 · 지도",
+      "en": "ANANTA · Map",
+      "zh-Hant": "無限大 · 地圖"
+    },
+    "hub.tool.ananta-map.title": {
+      "ko": "노바시티 지도 허브",
+      "en": "Nova City map hub",
+      "zh-Hant": "新星城地圖中心"
+    },
+    "hub.tool.ananta-map.desc": {
+      "ko": "구역별 지점과 수집 요소를 지도에서 켜고 끄며 확인합니다. 방문 표시는 브라우저에 남습니다.",
+      "en": "Toggle districts and collectibles on the map; visited markers stay in your browser.",
+      "zh-Hant": "在地圖上開關各區地點與收集要素，已到訪標記會保留在瀏覽器。"
+    },
+    "hub.tool.ananta-map.short": {
+      "ko": "노바시티 지도",
+      "en": "Nova City map",
+      "zh-Hant": "新星城地圖"
+    },
+    "hub.tool.ananta-chars.tag": {
+      "ko": "아난타 · 도감",
+      "en": "ANANTA · Database",
+      "zh-Hant": "無限大 · 資料庫"
+    },
+    "hub.tool.ananta-chars.title": {
+      "ko": "캐릭터 16명 DB",
+      "en": "16-character database",
+      "zh-Hant": "角色 16 名資料庫"
+    },
+    "hub.tool.ananta-chars.desc": {
+      "ko": "공식 공개와 보도 자료를 구분해 표시한 캐릭터 표입니다. 상태 필터로 확인된 인물만 볼 수 있습니다.",
+      "en": "A character table that separates official listings from press reports, with a filter for confirmed entries.",
+      "zh-Hant": "區分官方公開與報導資料的角色表，可用狀態篩選僅看已確認角色。"
+    },
+    "hub.tool.ananta-chars.short": {
+      "ko": "아난타 캐릭터",
+      "en": "ANANTA characters",
+      "zh-Hant": "無限大角色"
     }
   }
 }

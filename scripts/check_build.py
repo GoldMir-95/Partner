@@ -281,18 +281,23 @@ def check_expected(site: "builder.Site", pages: list[dict]) -> None:
 
 
 def check_hub(site: "builder.Site") -> None:
+    # 허브 게임 그리드는 registry 게임 + site/extra/ 독립 허브를 함께 세운다.
+    expected_cards = len(site.games) + len(site.extra_app_urls())
     for lang in LANGS:
         rel = site.html_rel(site.url(lang, None, "hub"))
         raw = read(DIST / rel)
         cards = raw.count('class="card game-card"')
-        if cards != len(site.games):
-            errors.append(f"{rel}: 게임 카드 {cards}개 (기대 {len(site.games)})")
+        if cards != expected_cards:
+            errors.append(f"{rel}: 게임 카드 {cards}개 (기대 {expected_cards})")
         if "data-search-box" not in raw or "data-search-input" not in raw:
             errors.append(f"{rel}: 통합 검색 입력이 없음")
         for game in site.games:
             if site.url(lang, game, "home") not in raw:
                 errors.append(f"{rel}: {game.slug} 카드 링크 없음")
-        for anchor in ("id=\"games\"", "id=\"platform\"", "id=\"roadmap\""):
+        for app in site.extra_app_urls():
+            if f'href="{app["url"]}"' not in raw:
+                errors.append(f"{rel}: {app['slug']} 허브 카드 링크 없음")
+        for anchor in ("id=\"games\"", "id=\"tools\"", "id=\"platform\"", "id=\"roadmap\""):
             if anchor not in raw:
                 errors.append(f"{rel}: 허브 섹션 {anchor} 없음")
 

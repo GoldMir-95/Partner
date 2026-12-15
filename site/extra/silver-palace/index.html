@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>실버 팰리스 공략 | 임무 검색·추리 도구·속성 파티·활력·천장 계산</title>
-<meta name="description" content="실버 팰리스(Silver Palace) 1.0 공략 허브. 임무명·화면 문구·초성으로 찾는 임무 검색과 제보, 탐정 추리 도구, 7속성·4인 파티 편성, 쿠폰 SILVERPALACE1214와 활력 240·공연별 천장 계산기." />
+<title>실버 팰리스 공략 | 캐릭터 20명 도감·파티 빌더·활력·천장 계산</title>
+<meta name="description" content="실버 팰리스(Silver Palace) 1.0 공략 허브. 1.0에 등장하는 20명 캐릭터의 등급·속성·역할·획득처를 담은 도감과 4인 파티 빌더, 7속성 상성, 탐정 추리 도구, 쿠폰 SILVERPALACE1214·활력 240·공연별 천장 계산기." />
 <!-- GMeta 애드센스 -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5619557886268899" crossorigin="anonymous"></script>
 <link rel="canonical" href="{{ORIGIN}}{{BASE}}/silver-palace/">
@@ -13,8 +13,8 @@
 <link rel="icon" href="{{BASE}}/assets/img/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GMeta">
-<meta property="og:title" content="실버 팰리스 공략 | 임무 검색·추리 도구·속성 파티·활력·천장 계산">
-<meta property="og:description" content="임무명·화면 문구·초성으로 찾는 임무 검색, 탐정 추리 도구, 7속성·4인 파티 편성, 쿠폰 SILVERPALACE1214와 활력 240·공연별 천장 계산기.">
+<meta property="og:title" content="실버 팰리스 공략 | 캐릭터 20명 도감·파티 빌더·활력·천장 계산">
+<meta property="og:description" content="1.0 캐릭터 20명의 등급·속성·역할·획득처 도감, 4인 파티 빌더, 7속성 상성, 탐정 추리 도구, 쿠폰 SILVERPALACE1214와 활력 240·공연별 천장 계산기.">
 <meta property="og:url" content="{{ORIGIN}}{{BASE}}/silver-palace/">
 <meta property="og:image" content="{{ORIGIN}}{{BASE}}/assets/img/og.png">
 <meta property="og:locale" content="ko_KR">
@@ -574,6 +574,85 @@
   .squad-slot.is-filled { border-color: var(--gold-line); background: var(--gold-soft); }
   .roster { display: flex; flex-wrap: wrap; gap: 6px; }
 
+  /* 캐릭터 도감 */
+  .roster-layout { display: grid; grid-template-columns: minmax(0, 1fr) 296px; gap: 14px; align-items: start; }
+  @media (max-width: 900px) { .roster-layout { grid-template-columns: 1fr; } }
+  .db-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .db-search {
+    position: relative; flex: 1 1 220px; display: flex; align-items: center; gap: 8px;
+    padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg);
+  }
+  .db-search .icon { color: var(--text-3); flex: none; }
+  .db-search input { flex: 1; min-width: 0; border: 0; background: none; outline: none; font-size: 13px; color: var(--text); }
+  .db-search input::placeholder { color: var(--text-3); }
+  .db-search button { border: 0; background: none; color: var(--text-3); cursor: pointer; font-size: 15px; line-height: 1; padding: 0 2px; }
+  .db-search button:hover { color: var(--text); }
+  .db-count { font-size: 11.5px; color: var(--text-3); font-family: var(--mono); }
+  .db-filters { display: grid; gap: 7px; margin-bottom: 14px; }
+  .db-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .db-filter-label {
+    width: 32px; flex: none; font-size: 10px; font-weight: 700; letter-spacing: .08em;
+    color: var(--text-3); text-transform: uppercase;
+  }
+  .db-chip {
+    border: 1px solid var(--line-2); background: var(--surface-2); color: var(--text-2);
+    padding: 4px 10px; border-radius: 999px; font-size: 11.8px; font-weight: 650; cursor: pointer;
+  }
+  .db-chip:hover { color: var(--text); }
+  .db-chip.active { color: var(--gold-2); border-color: var(--gold-line); background: var(--gold-soft); }
+  .db-chip .n { font-family: var(--mono); font-size: 10px; opacity: .65; margin-left: 3px; }
+  .db-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(166px, 1fr)); gap: 9px; }
+  .db-card {
+    position: relative; display: flex; flex-direction: column; gap: 6px; text-align: left;
+    padding: 11px 12px 10px; border-radius: var(--radius-sm); border: 1px solid var(--line);
+    background: var(--surface); cursor: pointer; font: inherit;
+    transition: border-color .15s ease, transform .15s ease, background .15s ease;
+  }
+  .db-card:hover { transform: translateY(-2px); border-color: var(--line-2); }
+  .db-card.is-in { border-color: var(--gold-line); background: var(--gold-soft); }
+  .db-card-top { display: flex; align-items: center; gap: 8px; }
+  .db-monogram {
+    width: 34px; height: 34px; flex: none; display: grid; place-items: center;
+    border-radius: 10px; font-weight: 800; font-size: 15px; color: #10131a;
+    background: var(--attr-color, var(--gold)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18);
+  }
+  html[data-theme="light"] .db-monogram { color: #fff; }
+  .db-id { min-width: 0; flex: 1; }
+  .db-name {
+    font-size: 13.6px; font-weight: 750; letter-spacing: -.01em; display: block;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .db-en {
+    display: block; font-family: var(--mono); font-size: 9.6px; letter-spacing: .04em;
+    color: var(--text-3); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .db-star { flex: none; font-size: 10px; font-weight: 700; color: var(--gold-2); font-family: var(--mono); }
+  .db-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .db-tag {
+    font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--text-2); background: var(--surface-2);
+  }
+  .db-tag--attr {
+    color: var(--attr-color, var(--gold)); border-color: var(--attr-color, var(--gold)); background: transparent;
+  }
+  .db-tag--free { color: var(--emerald); border-color: rgba(67, 214, 163, .38); background: var(--emerald-soft); }
+  .db-tag--soon { color: var(--text-3); border-style: dashed; }
+  .db-card-meta { font-size: 11px; color: var(--text-3); line-height: 1.45; }
+  .db-card-meta b { color: var(--text-2); font-weight: 650; }
+  .db-empty {
+    padding: 26px 16px; text-align: center; color: var(--text-3); font-size: 12.5px;
+    border: 1px dashed var(--line-2); border-radius: var(--radius-sm);
+  }
+  .db-note { margin: 12px 0 0; font-size: 11px; color: var(--text-3); line-height: 1.6; }
+  .squad-panel { position: sticky; top: 84px; }
+  @media (max-width: 900px) { .squad-panel { position: static; } }
+  .squad-attr { display: grid; gap: 6px; margin: 12px 0 0; }
+  .squad-attr-row { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--text-2); }
+  .squad-attr-row .nm { width: 26px; flex: none; font-weight: 650; }
+  .squad-attr-bar { flex: 1; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, .07); overflow: hidden; }
+  .squad-attr-bar span { display: block; height: 100%; border-radius: 999px; background: var(--attr-color, var(--gold)); }
+  .squad-attr-row .cnt { font-family: var(--mono); font-size: 10.5px; color: var(--text-3); }
+
   /* 자물쇠 · 메모 */
   .tumbler-row { display: flex; justify-content: flex-start; gap: 10px; margin: 4px 0 14px; }
   .tumbler-cell {
@@ -661,7 +740,7 @@
     *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"실버 팰리스 공략 허브","url":"{{ORIGIN}}{{BASE}}/silver-palace/","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ko","description":"실버 팰리스 임무 검색, 탐정 추리 도구, 7속성 파티 편성, 쿠폰·활력·천장 계산을 한 페이지에 모은 공략 허브","isPartOf":{"@type":"WebSite","name":"GMeta","url":"{{ORIGIN}}{{BASE}}/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GMeta","item":"{{ORIGIN}}{{BASE}}/"},{"@type":"ListItem","position":2,"name":"실버 팰리스 공략","item":"{{ORIGIN}}{{BASE}}/silver-palace/"}]},{"@type":"ItemList","name":"실버 팰리스 공략 가이드","itemListElement":[{"@type":"ListItem","position":1,"name":"실버 팰리스 세계관·탐정 추리·전투 시스템 총정리","url":"{{ORIGIN}}{{BASE}}/ko/guides/silver-palace-world-detective-combat/"},{"@type":"ListItem","position":2,"name":"실버 팰리스 출시 현황·지원 플랫폼·설치 준비 체크리스트","url":"{{ORIGIN}}{{BASE}}/ko/guides/silver-palace-launch-platform-checklist/"},{"@type":"ListItem","position":3,"name":"실버 팰리스 속성·파티 편성·활력·천장 기초 가이드","url":"{{ORIGIN}}{{BASE}}/ko/guides/silver-palace-team-attributes-stamina/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"실버 팰리스 쿠폰 SILVERPALACE1214는 언제까지 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 12월 21일 23:59(UTC+8), 한국 시간으로 12월 22일 00:59까지입니다. 캐릭터당 1회만 입력할 수 있고, 보상은 게임 우편함에서 30일 안에 받아야 합니다."}},{"@type":"Question","name":"실버 팰리스 활력은 최대 얼마이고 얼마나 걸려 차나요?","acceptedAnswer":{"@type":"Answer","text":"활력 상한은 240이고 6분당 1씩 회복되어 0에서 가득까지 24시간 걸립니다. 도시 탐험에 쓰는 자유 시간은 별도 게이지로 상한 300입니다."}},{"@type":"Question","name":"실버 팰리스 무료 캐릭터는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"탐정이 기본 지급 5성이고, 4성 코델리아는 사전예약 달성 보상, 5성 신시아 2세는 14일 추론 출석으로 무료로 들어옵니다."}},{"@type":"Question","name":"실버 팰리스 뽑기 천장은 몇 회인가요?","acceptedAnswer":{"@type":"Answer","text":"한정 캐릭터 공연은 100회, 상설 공연과 한정 모티브 공연은 80회, 초보자 공연은 50회입니다. 뽑기 1회에 리액터 결정 160개가 들고, 한정 캐릭터 누적 횟수는 다음 한정 캐릭터 공연으로 이월됩니다."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"실버 팰리스 공략 허브","url":"{{ORIGIN}}{{BASE}}/silver-palace/","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ko","description":"실버 팰리스 1.0 캐릭터 20명 도감, 4인 파티 빌더, 7속성 상성, 탐정 추리 도구, 임무 검색, 쿠폰·활력·천장 계산을 한 페이지에 모은 공략 허브","isPartOf":{"@type":"WebSite","name":"GMeta","url":"{{ORIGIN}}{{BASE}}/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GMeta","item":"{{ORIGIN}}{{BASE}}/"},{"@type":"ListItem","position":2,"name":"실버 팰리스 공략","item":"{{ORIGIN}}{{BASE}}/silver-palace/"}]},{"@type":"ItemList","name":"실버 팰리스 공략 가이드","itemListElement":[{"@type":"ListItem","position":1,"name":"실버 팰리스 세계관·탐정 추리·전투 시스템 총정리","url":"{{ORIGIN}}{{BASE}}/ko/guides/silver-palace-world-detective-combat/"},{"@type":"ListItem","position":2,"name":"실버 팰리스 출시 현황·지원 플랫폼·설치 준비 체크리스트","url":"{{ORIGIN}}{{BASE}}/ko/guides/silver-palace-launch-platform-checklist/"},{"@type":"ListItem","position":3,"name":"실버 팰리스 속성·파티 편성·활력·천장 기초 가이드","url":"{{ORIGIN}}{{BASE}}/ko/guides/silver-palace-team-attributes-stamina/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"실버 팰리스 쿠폰 SILVERPALACE1214는 언제까지 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 12월 21일 23:59(UTC+8), 한국 시간으로 12월 22일 00:59까지입니다. 캐릭터당 1회만 입력할 수 있고, 보상은 게임 우편함에서 30일 안에 받아야 합니다."}},{"@type":"Question","name":"실버 팰리스 활력은 최대 얼마이고 얼마나 걸려 차나요?","acceptedAnswer":{"@type":"Answer","text":"활력 상한은 240이고 6분당 1씩 회복되어 0에서 가득까지 24시간 걸립니다. 도시 탐험에 쓰는 자유 시간은 별도 게이지로 상한 300입니다."}},{"@type":"Question","name":"실버 팰리스 무료 캐릭터는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"탐정이 기본 지급 5성이고, 4성 코델리아는 사전예약 달성 보상, 5성 신시아 2세는 14일 추론 출석으로 무료로 들어옵니다."}},{"@type":"Question","name":"실버 팰리스 뽑기 천장은 몇 회인가요?","acceptedAnswer":{"@type":"Answer","text":"한정 캐릭터 공연은 100회, 상설 공연과 한정 모티브 공연은 80회, 초보자 공연은 50회입니다. 뽑기 1회에 리액터 결정 160개가 들고, 한정 캐릭터 누적 횟수는 다음 한정 캐릭터 공연으로 이월됩니다."}}]}]}</script>
 </head>
 <body>
 
@@ -680,6 +759,7 @@
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"></path></symbol>
   <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 13.5 6 5h12l2 8.5V18a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18Z"></path><path d="M4 13.5h4l1 2.5h6l1-2.5h4"></path></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4.5 4.5L19 7"></path></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"></circle><path d="M3.5 20a5.5 5.5 0 0 1 11 0"></path><path d="M16 5.4a3 3 0 0 1 0 5.7"></path><path d="M17.5 14.4A5.2 5.2 0 0 1 20.5 20"></path></symbol>
 </svg>
 
 <header class="topbar">
@@ -731,14 +811,18 @@
         <p class="kicker">Ver 1.0 · 잿더미 신데렐라</p>
         <h1>
           실버 팰리스 공략
-          <em>막힌 임무부터 속성 파티·천장 계산까지, 필요한 화면만 모았습니다</em>
+          <em>캐릭터 20명 도감부터 막힌 임무·파티·천장 계산까지, 필요한 화면만 모았습니다</em>
         </h1>
         <p class="hero-lead">
-          임무명이나 화면에 뜬 문구, 초성으로 다음 행동을 찾습니다. 7속성과 4인 파티 편성은 계산기로 맞춰 보고,
-          활력·천장·쿠폰은 접속할 때 바로 확인하세요.
+          1.0에 등장하는 20명의 등급·속성·역할·획득처를 한 표에서 보고, 카드를 눌러 4인 파티를 짜 봅니다.
+          막힌 임무는 이름이나 화면에 뜬 문구, 초성으로 찾고, 활력·천장·쿠폰은 접속할 때 바로 확인하세요.
         </p>
         <div class="hero-actions">
-          <button type="button" class="btn btn--gold" onclick="goTab('search')">
+          <button type="button" class="btn btn--gold" onclick="goTab('roster')">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-users"></use></svg>
+            캐릭터 도감
+          </button>
+          <button type="button" class="btn" onclick="goTab('search')">
             <svg class="icon icon--sm" aria-hidden="true"><use href="#i-search"></use></svg>
             임무 검색
           </button>
@@ -752,6 +836,8 @@
       <div class="update-row">
         <span class="ver-tag">VER 1.0</span>
         <span>운영 기간 2026-12-14 ~ 2027-01-24</span>
+        <span class="sep" aria-hidden="true"></span>
+        <span>캐릭터 20명 · 7속성</span>
         <span class="sep" aria-hidden="true"></span>
         <span>다음 버전 2027-01-25</span>
         <span class="sep" aria-hidden="true"></span>
@@ -825,25 +911,96 @@
       </div>
 
       <div class="toptabs" role="tablist" aria-label="실버 팰리스 도구">
-        <button type="button" class="tab active" role="tab" data-tab="search" aria-selected="true" onclick="switchTab('search')">
+        <button type="button" class="tab active" role="tab" data-tab="roster" aria-selected="true" onclick="switchTab('roster')">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-users"></use></svg>캐릭터 도감
+        </button>
+        <button type="button" class="tab" role="tab" data-tab="search" aria-selected="false" onclick="switchTab('search')">
           <svg class="icon icon--sm" aria-hidden="true"><use href="#i-search"></use></svg>임무 검색
         </button>
-        <button type="button" class="tab" role="tab" data-tab="cipher" aria-selected="false" onclick="switchTab('cipher')">
-          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"></use></svg>추리 도구
-        </button>
         <button type="button" class="tab" role="tab" data-tab="combat" aria-selected="false" onclick="switchTab('combat')">
-          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-spark"></use></svg>속성 · 파티
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-spark"></use></svg>속성 · 상성
         </button>
         <button type="button" class="tab" role="tab" data-tab="routine" aria-selected="false" onclick="switchTab('routine')">
           <svg class="icon icon--sm" aria-hidden="true"><use href="#i-bolt"></use></svg>활력 · 천장
+        </button>
+        <button type="button" class="tab" role="tab" data-tab="cipher" aria-selected="false" onclick="switchTab('cipher')">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"></use></svg>추리 도구
         </button>
         <button type="button" class="tab" role="tab" data-tab="board" aria-selected="false" onclick="switchTab('board')">
           <svg class="icon icon--sm" aria-hidden="true"><use href="#i-map"></use></svg>1.0 루틴
         </button>
       </div>
 
+      <!-- 캐릭터 도감 -->
+      <section class="panel active" id="tab-roster" role="tabpanel" aria-label="캐릭터 도감과 파티 빌더">
+        <div class="roster-layout">
+          <div>
+            <div class="db-bar">
+              <div class="db-search">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-search"></use></svg>
+                <input id="db-search" type="search" autocomplete="off" oninput="renderRoster()"
+                       placeholder="이름으로 찾기 — 탐정, Cinderella, 偵探" aria-label="캐릭터 이름 검색" />
+                <button type="button" id="db-search-clear" onclick="clearDbSearch()" aria-label="검색어 지우기" hidden>×</button>
+              </div>
+              <span class="db-count" id="db-count">20명 중 20명</span>
+            </div>
+
+            <div class="db-filters">
+              <div class="db-filter-row">
+                <span class="db-filter-label">속성</span>
+                <button type="button" class="db-chip active" data-filter-group="attr" data-filter-value="all" onclick="setDbFilter('attr','all')">전체</button>
+                <button type="button" class="db-chip" data-filter-group="attr" data-filter-value="ignis" onclick="setDbFilter('attr','ignis')">연소</button>
+                <button type="button" class="db-chip" data-filter-group="attr" data-filter-value="glacies" onclick="setDbFilter('attr','glacies')">응결</button>
+                <button type="button" class="db-chip" data-filter-group="attr" data-filter-value="fulmen" onclick="setDbFilter('attr','fulmen')">전격</button>
+                <button type="button" class="db-chip" data-filter-group="attr" data-filter-value="gravitas" onclick="setDbFilter('attr','gravitas')">중력</button>
+                <button type="button" class="db-chip" data-filter-group="attr" data-filter-value="radiatio" onclick="setDbFilter('attr','radiatio')">방사</button>
+                <button type="button" class="db-chip" data-filter-group="attr" data-filter-value="alba" onclick="setDbFilter('attr','alba')">정화</button>
+                <button type="button" class="db-chip" data-filter-group="attr" data-filter-value="ferrugo" onclick="setDbFilter('attr','ferrugo')">부식</button>
+              </div>
+              <div class="db-filter-row">
+                <span class="db-filter-label">역할</span>
+                <button type="button" class="db-chip active" data-filter-group="role" data-filter-value="all" onclick="setDbFilter('role','all')">전체</button>
+                <button type="button" class="db-chip" data-filter-group="role" data-filter-value="dealer" onclick="setDbFilter('role','dealer')">메인 딜러</button>
+                <button type="button" class="db-chip" data-filter-group="role" data-filter-value="breaker" onclick="setDbFilter('role','breaker')">격파</button>
+                <button type="button" class="db-chip" data-filter-group="role" data-filter-value="support" onclick="setDbFilter('role','support')">서포터</button>
+                <button type="button" class="db-chip" data-filter-group="role" data-filter-value="sustain" onclick="setDbFilter('role','sustain')">생존</button>
+              </div>
+              <div class="db-filter-row">
+                <span class="db-filter-label">등급</span>
+                <button type="button" class="db-chip active" data-filter-group="rarity" data-filter-value="all" onclick="setDbFilter('rarity','all')">전체</button>
+                <button type="button" class="db-chip" data-filter-group="rarity" data-filter-value="5" onclick="setDbFilter('rarity','5')">5성</button>
+                <button type="button" class="db-chip" data-filter-group="rarity" data-filter-value="4" onclick="setDbFilter('rarity','4')">4성</button>
+                <span class="db-filter-label" style="width:auto;margin-left:6px">획득</span>
+                <button type="button" class="db-chip" id="db-free-toggle" data-filter-group="free" data-filter-value="free" onclick="setDbFilter('free','free')">무료만</button>
+              </div>
+            </div>
+
+            <div id="roster-grid" class="db-grid"></div>
+            <p class="db-note">
+              등급·속성·역할은 1.0 공개 정보와 커뮤니티 DB(Prydwen·silpal.gg)의 표기를 대조해 적었습니다.
+              카드를 누르면 오른쪽(모바일은 아래) 4인 파티에 들어가고, 다시 누르면 뻐집니다.
+              역할은 메인 딜러·격파·서포터·생존 네 갈래로 묶고, 카드에는 세부 표기(스킬·공명)를 함께 적었습니다.
+            </p>
+          </div>
+
+          <aside class="card squad-panel">
+            <div class="card-head">
+              <h3><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>4인 파티</h3>
+              <span class="pill pill--emerald" id="squad-synergy-badge">0인 편성</span>
+            </div>
+            <div id="squad-slots" class="squad-slots"></div>
+            <div id="squad-attr" class="squad-attr"></div>
+            <div class="btn-row" style="margin-top:12px">
+              <button type="button" class="btn btn--quiet btn--sm" onclick="clearSquad()">편성 비우기</button>
+              <button type="button" class="btn btn--quiet btn--sm" onclick="copySquad()">목록 복사</button>
+            </div>
+            <p class="card-note">같은 속성 수를 세어 공명 편성에 참고하세요. 편성은 이 브라우저에 저장됩니다.</p>
+          </aside>
+        </div>
+      </section>
+
       <!-- 임무 검색 -->
-      <section class="panel active" id="tab-search" role="tabpanel" aria-label="임무 검색">
+      <section class="panel" id="tab-search" role="tabpanel" aria-label="임무 검색" hidden>
         <div class="search-card">
           <form class="search-form" role="search" onsubmit="handleSearchSubmit(event)">
             <div class="search-field">
@@ -863,10 +1020,10 @@
 
           <div class="chip-row">
             <span class="chip-label">바로가기</span>
+            <button type="button" class="chip" onclick="goTab('roster')">캐릭터 도감 20명</button>
             <button type="button" class="chip" onclick="goTab('routine')">쿠폰 SILVERPALACE1214</button>
             <button type="button" class="chip" onclick="goTab('routine')">활력 240 계산기</button>
             <button type="button" class="chip" onclick="goTab('routine')">공연별 천장</button>
-            <button type="button" class="chip" onclick="goTab('combat')">속성 · 파티 편성</button>
             <button type="button" class="chip" onclick="goTab('board')">초반 루틴</button>
           </div>
 
@@ -888,12 +1045,13 @@
           </p>
           <div class="empty-actions">
             <button type="button" class="btn btn--gold btn--sm" onclick="openReportModal()">막힌 임무 제보하기</button>
+            <button type="button" class="btn btn--quiet btn--sm" onclick="goTab('roster')">캐릭터 도감으로 대신하기</button>
             <a class="btn btn--quiet btn--sm" href="{{BASE}}/ko/guides/silver-palace-world-detective-combat/">추리·전투 가이드</a>
             <a class="btn btn--quiet btn--sm" href="https://silverpalace.elementagames.com/ko-kr/newsDetail?id=246" target="_blank" rel="noopener noreferrer">정식 출시 FAQ</a>
           </div>
-                </div>
+        </div>
 
-</div>
+        </div>
 
         <div id="search-workspace" class="master-detail" hidden>
           <div>
@@ -966,10 +1124,10 @@
                   <tr><td><strong>연소</strong></td><td class="attr">Ignis</td><td>신데렐라 · 코델리아 · 붉은 장미 · 알프</td></tr>
                   <tr><td><strong>응결</strong></td><td class="attr">Glacies</td><td>그라티아 · 벤담 · 아르고스</td></tr>
                   <tr><td><strong>전격</strong></td><td class="attr">Fulmen</td><td>렉스 · 로른 · 그림</td></tr>
-                  <tr><td><strong>중력</strong></td><td class="attr">Gravitas</td><td>탐정 · 수잔</td></tr>
-                  <tr><td><strong>방사</strong></td><td class="attr">Radiatio</td><td>퍼소</td></tr>
+                  <tr><td><strong>중력</strong></td><td class="attr">Gravitas</td><td>탐정 · 수잔 · 페시</td></tr>
+                  <tr><td><strong>방사</strong></td><td class="attr">Radiatio</td><td>퍼소 · 덜커덩 팀장 · 블루텅</td></tr>
                   <tr><td><strong>정화</strong></td><td class="attr">Alba</td><td>신시아 2세 · 틴슬리 · 구시아</td></tr>
-                  <tr><td><strong>부식</strong></td><td class="attr">Ferrugo</td><td>모르간</td></tr>
+                  <tr><td><strong>부식</strong></td><td class="attr">Ferrugo</td><td>모르가네</td></tr>
                 </tbody>
               </table>
             </div>
@@ -981,13 +1139,29 @@
 
           <div class="card">
             <div class="card-head">
-              <h3><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg>4인 파티 편성</h3>
-              <span class="pill pill--emerald" id="squad-synergy-badge">0인 편성</span>
+              <h3><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>4인 파티 짜기</h3>
+              <span class="pill pill--gold">도감과 연동</span>
             </div>
-            <div id="squad-slots" class="squad-slots"></div>
-            <p class="card-note" style="margin:0 0 8px">이름을 눌러 파티에 넣거나 뺍니다. 편성은 이 브라우저에 저장됩니다.</p>
-            <div id="roster-pool" class="roster"></div>
-            <p class="card-note">1.0에서 속성과 역할이 확인된 9명입니다. 같은 속성 수를 세어 공명 편성에 참고하세요.</p>
+            <p class="card-note" style="margin-top:0">
+              1.0 캐릭터 20명을 역할로 나누면 딜러 5 · 제압 4 · 서포터 8 · 생존 3입니다. 딜러 둘에 서포터 하나,
+              생존 하나를 두는 구성이 가장 무난하고, 보스의 약점 속성을 맞출 때만 속성을 바꿉니다.
+            </p>
+            <div class="table-wrap">
+              <table class="data">
+                <thead><tr><th>역할</th><th>인원</th><th>대표 캐릭터</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>딜러</strong></td><td class="attr">5</td><td>신데렐라 · 탐정 · 렉스 · 알프 · 벤담</td></tr>
+                  <tr><td><strong>제압</strong></td><td class="attr">4</td><td>틴슬리 · 코델리아 · 로른 · 덜커덩 팀장</td></tr>
+                  <tr><td><strong>서포터</strong></td><td class="attr">8</td><td>신시아 2세 · 모르가네 · 아르고스 · 구시아</td></tr>
+                  <tr><td><strong>생존</strong></td><td class="attr">3</td><td>그라티아 · 퍼소 · 페시</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="btn-row" style="margin-top:14px">
+              <button type="button" class="btn btn--gold btn--sm" onclick="goTab('roster')">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-users"></use></svg>캐릭터 도감에서 파티 짜기
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -1271,16 +1445,81 @@ let completedSteps = JSON.parse(localStorage.getItem("sp_steps") || "{}");
 let tumbler = [0, 0, 0, 0];
 let selectedSquad = JSON.parse(localStorage.getItem("sp_squad") || "[]");
 
+const ATTR_INFO = {
+  ignis:    { ko: "연소", lat: "Ignis",    color: "#ff7a4d" },
+  glacies:  { ko: "응결", lat: "Glacies",  color: "#6cc8f2" },
+  fulmen:   { ko: "전격", lat: "Fulmen",   color: "#f2cf4a" },
+  gravitas: { ko: "중력", lat: "Gravitas", color: "#a78bfa" },
+  radiatio: { ko: "방사", lat: "Radiatio", color: "#4ade80" },
+  alba:     { ko: "정화", lat: "Alba",     color: "#cbb075" },
+  ferrugo:  { ko: "부식", lat: "Ferrugo",  color: "#d98a5b" }
+};
+
+const ROLE_LABEL = { dealer: "딜러", breaker: "제압", support: "서포터", sustain: "생존" };
+
+// 1.0 기준 20명. 등급·속성·전투 역할은 공개 정보와 커뮤니티 DB(Prydwen·silpal.gg) 표기를 대조했습니다.
+// obtain: free(무료·기본 지급) / banner(공연 뽑기) / soon(예정)
 const ROSTER = [
-  { name: "신데렐라", attr: "Ignis", role: "메인 딜러" },
-  { name: "탐정", attr: "Gravitas", role: "메인 딜러" },
-  { name: "렉스", attr: "Fulmen", role: "공명 딜러" },
-  { name: "틴슬리", attr: "Alba", role: "격파" },
-  { name: "코델리아", attr: "Ignis", role: "격파" },
-  { name: "신시아 2세", attr: "Alba", role: "서포터" },
-  { name: "붉은 장미", attr: "Ignis", role: "서포터" },
-  { name: "그라티아", attr: "Glacies", role: "생존" },
-  { name: "모르간", attr: "Ferrugo", role: "공명 딜러" }
+  { name: "탐정", en: "Detective", rarity: 5, attr: "gravitas", role: "dealer", roleLabel: "스킬 딜러",
+    job: "탐정", sub: "까마귀의 발톱", obtain: "free", obtainLabel: "기본 지급",
+    obtainDetail: "주인공. 처음부터 사용 가능한 5성" },
+  { name: "신데렐라", en: "Cinderella", rarity: 5, attr: "ignis", role: "dealer", roleLabel: "스킬 딜러",
+    job: "복수자", sub: "개미의 복수", obtain: "banner", obtainLabel: "한정 공연",
+    obtainDetail: "기간 한정 공연 「개미의 복수」 (2027-01-04까지)" },
+  { name: "신시아 2세", en: "Cynthia II", rarity: 5, attr: "alba", role: "support", roleLabel: "전장 서포터",
+    job: "영애", sub: "싹튼 황금 나뭇가지", obtain: "free", obtainLabel: "출석 무료",
+    obtainDetail: "14일 추론 출석으로 무료 지급 · 상설 공연에도 포함" },
+  { name: "그라티아", en: "Gratia", rarity: 5, attr: "glacies", role: "sustain", roleLabel: "생존 힐러",
+    job: "기사", sub: "여왕의 은총", obtain: "banner", obtainLabel: "상설 공연",
+    obtainDetail: "상설 공연 「막이 내린 뒤」 · 신인 탐정 데뷔 공연" },
+  { name: "렉스", en: "Rex", rarity: 5, attr: "fulmen", role: "dealer", roleLabel: "공명 딜러",
+    job: "감독관", sub: "흑과 백의 천칭", obtain: "banner", obtainLabel: "상설 공연",
+    obtainDetail: "상설 공연 「막이 내린 뒤」" },
+  { name: "틴슬리", en: "Tinsley", rarity: 5, attr: "alba", role: "breaker", roleLabel: "공명 제압",
+    job: "우등생", sub: "위대한 유산", obtain: "banner", obtainLabel: "상설 공연",
+    obtainDetail: "상설 공연 「막이 내린 뒤」" },
+  { name: "모르가네", en: "Morgane", rarity: 5, attr: "ferrugo", role: "support", roleLabel: "공명 서포터",
+    job: "묘지기", sub: "꿰뚫어 보는 마녀", obtain: "banner", obtainLabel: "상설 공연",
+    obtainDetail: "상설 공연 「막이 내린 뒤」 (모르간으로도 불립니다)" },
+  { name: "붉은 장미", en: "Red Rose", rarity: 5, attr: "ignis", role: "support", roleLabel: "스킬 서포터",
+    job: "댄서", sub: "장미는 살상용 무기", obtain: "soon", obtainLabel: "1/4 예정",
+    obtainDetail: "2027-01-04 기간 한정 공연 「핏빛 성상에 피어난 장미」로 등장 예정" },
+  { name: "알프", en: "Alf", rarity: 4, attr: "ignis", role: "dealer", roleLabel: "공명 딜러",
+    job: "메이드", sub: "당신만을 위한 이야기", obtain: "banner", obtainLabel: "상설 공연",
+    obtainDetail: "상설 공연 · 신인 탐정 데뷔 공연" },
+  { name: "아르고스", en: "Argos", rarity: 4, attr: "glacies", role: "support", roleLabel: "전장 서포터",
+    job: "바텐더", sub: "아르고스의 눈", obtain: "banner", obtainLabel: "공연 UP",
+    obtainDetail: "「개미의 복수」 UP 대상 · 상설 공연" },
+  { name: "벤담", en: "Bentham", rarity: 4, attr: "glacies", role: "dealer", roleLabel: "공명 딜러",
+    job: "비서", sub: "쿼츠 넷", obtain: "banner", obtainLabel: "공연 UP",
+    obtainDetail: "「개미의 복수」 UP 대상 · 상설 공연" },
+  { name: "퍼소", en: "Firtho", rarity: 4, attr: "radiatio", role: "sustain", roleLabel: "생존 힐러",
+    job: "의사", sub: "메디컬 랜싯", obtain: "banner", obtainLabel: "공연 UP",
+    obtainDetail: "「개미의 복수」 UP 대상 · 상설 공연 (피르소로도 불립니다)" },
+  { name: "로른", en: "Lorin", rarity: 4, attr: "fulmen", role: "breaker", roleLabel: "공명 제압",
+    job: "경감", sub: "빠질 수 없는 조각", obtain: "banner", obtainLabel: "상설 공연",
+    obtainDetail: "상설 공연 · 신인 탐정 데뷔 공연" },
+  { name: "그림", en: "Grimm", rarity: 4, attr: "fulmen", role: "support", roleLabel: "전장 서포터",
+    job: "기자", sub: "철펜의 독설가", obtain: "banner", obtainLabel: "상설 공연",
+    obtainDetail: "상설 공연 · 신인 탐정 데뷔 공연" },
+  { name: "덜커덩 팀장", en: "Captain Kaboom", rarity: 4, attr: "radiatio", role: "breaker", roleLabel: "스킬 제압",
+    job: "수리공", sub: "스패너와 동요", obtain: "banner", obtainLabel: "상설 공연",
+    obtainDetail: "상설 공연 · 신인 탐정 데뷔 공연 (캡틴 카붐으로도 불립니다)" },
+  { name: "블루텅", en: "Skink", rarity: 4, attr: "radiatio", role: "support", roleLabel: "전장 서포터",
+    job: "참모", sub: "구밀복검", obtain: "banner", obtainLabel: "상설 공연",
+    obtainDetail: "상설 공연 · 신인 탐정 데뷔 공연 (스킹크로도 불립니다)" },
+  { name: "구시아", en: "Gucia", rarity: 4, attr: "alba", role: "support", roleLabel: "공명 서포터",
+    job: "견습생", sub: "상아탑에서 온 자", obtain: "banner", obtainLabel: "상설 공연",
+    obtainDetail: "상설 공연 · 신인 탐정 데뷔 공연" },
+  { name: "코델리아", en: "Cordelia", rarity: 4, attr: "ignis", role: "breaker", roleLabel: "스킬 제압",
+    job: "불량 학생", sub: "고난의 때", obtain: "free", obtainLabel: "사전예약 무료",
+    obtainDetail: "글로벌 사전예약 달성 보상 4성 · 상설 공연에도 포함" },
+  { name: "페시", en: "Feys", rarity: 4, attr: "gravitas", role: "sustain", roleLabel: "생존 힐러",
+    job: "리셉셔니스트", sub: "강을 떠도는 배", obtain: "banner", obtainLabel: "상설 공연",
+    obtainDetail: "상설 공연 · 신인 탐정 데뷔 공연" },
+  { name: "수잔", en: "Susan", rarity: 4, attr: "gravitas", role: "support", roleLabel: "전장 서포터",
+    job: "집배원", sub: "길 잃은 침묵의 새", obtain: "banner", obtainLabel: "상설 공연",
+    obtainDetail: "상설 공연 · 신인 탐정 데뷔 공연" }
 ];
 
 const CONTACT_EMAIL = "goldmir100@gmail.com";
@@ -1522,6 +1761,13 @@ function goTab(tab) {
   const el = document.getElementById("tools");
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
+/* 다른 페이지에서 #tab-roster 처럼 들어올 때 해당 탭을 바로 엽니다. */
+function openTabFromLocation() {
+  const fromQuery = (location.search.match(/[?&]tab=([a-z]+)/) || [])[1];
+  const fromHash = (location.hash.match(/^#(?:tab-)?(roster|search|combat|routine|cipher|board)$/) || [])[1];
+  const target = fromQuery || fromHash;
+  if (target && document.getElementById("tab-" + target)) switchTab(target);
+}
 
 /* ------------------------------------------------ 추리 도구 --------------------------------------------- */
 function renderTumbler() {
@@ -1573,38 +1819,171 @@ function saveClue(i, val) {
   localStorage.setItem("sp_clues", JSON.stringify(saved));
 }
 
-/* ------------------------------------------------ 파티 -------------------------------------------------- */
+/* ------------------------------------------------ 캐릭터 도감 · 파티 ------------------------------------ */
+let dbFilter = { attr: "all", role: "all", rarity: "all", free: false };
+let dbQuery = "";
+
+function attrOf(c) { return ATTR_INFO[c.attr] || { ko: c.attr, lat: c.attr, color: "#d9b779" }; }
+function escAttr(v) {
+  return String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function matchesDb(c) {
+  if (dbFilter.attr !== "all" && c.attr !== dbFilter.attr) return false;
+  if (dbFilter.role !== "all" && c.role !== dbFilter.role) return false;
+  if (dbFilter.rarity !== "all" && String(c.rarity) !== dbFilter.rarity) return false;
+  if (dbFilter.free && c.obtain !== "free") return false;
+  const q = dbQuery.trim();
+  if (q) {
+    const hay = compactText([c.name, c.en, c.job, c.sub, c.roleLabel, attrOf(c).ko, attrOf(c).lat].join(" "));
+    const nq = compactText(q);
+    if (hay.indexOf(nq) < 0) {
+      if (isChoseongQuery(nq)) {
+        if (toChoseong([c.name, c.job, c.sub].join(" ")).indexOf(nq) < 0) return false;
+      } else if (normText(hay).indexOf(normText(q)) < 0) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
+function setDbFilter(group, value) {
+  if (group === "free") {
+    dbFilter.free = !dbFilter.free;
+  } else {
+    dbFilter[group] = value;
+  }
+  document.querySelectorAll("[data-filter-group]").forEach(btn => {
+    const g = btn.dataset.filterGroup;
+    const v = btn.dataset.filterValue;
+    let on = false;
+    if (g === "free") on = dbFilter.free;
+    else on = dbFilter[g] === v;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  renderRoster();
+}
+
+function clearDbSearch() {
+  dbQuery = "";
+  const input = document.getElementById("db-search");
+  if (input) input.value = "";
+  document.getElementById("db-search-clear").hidden = true;
+  renderRoster();
+}
+
+function renderRoster() {
+  const grid = document.getElementById("roster-grid");
+  if (!grid) return;
+  const input = document.getElementById("db-search");
+  if (input) dbQuery = input.value || "";
+  const clearBtn = document.getElementById("db-search-clear");
+  if (clearBtn) clearBtn.hidden = !dbQuery.trim();
+
+  const rows = ROSTER.filter(matchesDb);
+  document.getElementById("db-count").textContent = ROSTER.length + "명 중 " + rows.length + "명";
+
+  if (!rows.length) {
+    grid.innerHTML = '<div class="db-empty" style="grid-column:1/-1">조건에 맞는 캐릭터가 없습니다. 필터를 줄이거나 이름을 다시 확인해 주세요.</div>';
+    return;
+  }
+  grid.innerHTML = rows.map(c => {
+    const a = attrOf(c);
+    const inSquad = selectedSquad.indexOf(c.name) >= 0;
+    const obtainCls = c.obtain === "free" ? " db-tag--free" : (c.obtain === "soon" ? " db-tag--soon" : "");
+    return '<button type="button" class="db-card' + (inSquad ? " is-in" : "") + '"' +
+      ' style="--attr-color:' + a.color + '" data-attr="' + c.attr + '" data-role="' + c.role + '"' +
+      ' data-rarity="' + c.rarity + '" aria-pressed="' + (inSquad ? "true" : "false") + '"' +
+      ' title="' + escAttr(c.obtainDetail) + '" onclick="toggleSquadMember(\'' + escAttr(c.name) + '\')">' +
+      '<span class="db-card-top">' +
+        '<span class="db-monogram" aria-hidden="true">' + escAttr(c.name.charAt(0)) + '</span>' +
+        '<span class="db-id"><span class="db-name">' + escAttr(c.name) + '</span>' +
+        '<span class="db-en">' + escAttr(c.en) + '</span></span>' +
+        '<span class="db-star">' + c.rarity + '★</span>' +
+      '</span>' +
+      '<span class="db-tags">' +
+        '<span class="db-tag db-tag--attr">' + escAttr(a.ko) + '</span>' +
+        '<span class="db-tag">' + escAttr(c.roleLabel) + '</span>' +
+        '<span class="db-tag' + obtainCls + '">' + escAttr(c.obtainLabel) + '</span>' +
+      '</span>' +
+      '<span class="db-card-meta"><b>' + escAttr(c.job) + '</b> · ' + escAttr(c.sub) + '</span>' +
+      '</button>';
+  }).join("");
+}
+
 function renderSquad() {
-  document.getElementById("squad-slots").innerHTML = [0, 1, 2, 3].map(i => {
-    const name = selectedSquad[i];
-    const char = ROSTER.find(r => r.name === name);
-    return '<div class="squad-slot ' + (char ? "is-filled" : "") + '">' +
-      '<div class="slot-no">SLOT ' + (i + 1) + '</div>' +
-      (char
-        ? '<div class="slot-name">' + char.name + '</div><div class="slot-meta">' + char.attr + ' · ' + char.role + '</div>'
-        : '<div class="slot-meta" style="margin-top:4px">비어 있음</div>') +
-      '</div>';
-  }).join("");
-  document.getElementById("roster-pool").innerHTML = ROSTER.map(c => {
-    const active = selectedSquad.includes(c.name);
-    return '<button type="button" class="chip ' + (active ? "active" : "") + '" onclick="toggleSquadMember(\'' + c.name + '\')">' +
-      (active ? "− " : "+ ") + c.name + ' <span style="opacity:.6">' + c.attr + '</span></button>';
-  }).join("");
+  const slots = document.getElementById("squad-slots");
+  if (slots) {
+    slots.innerHTML = [0, 1, 2, 3].map(i => {
+      const name = selectedSquad[i];
+      const char = ROSTER.find(r => r.name === name);
+      if (!char) {
+        return '<div class="squad-slot"><div class="slot-no">SLOT ' + (i + 1) + '</div>' +
+          '<div class="slot-meta" style="margin-top:4px">비어 있음</div></div>';
+      }
+      const a = attrOf(char);
+      return '<button type="button" class="squad-slot is-filled" style="text-align:left;cursor:pointer" ' +
+        'title="빼기" onclick="toggleSquadMember(\'' + escAttr(char.name) + '\')">' +
+        '<div class="slot-no">SLOT ' + (i + 1) + '</div>' +
+        '<div class="slot-name">' + escAttr(char.name) + '</div>' +
+        '<div class="slot-meta" style="color:' + a.color + '">' + escAttr(a.ko) + ' · ' + escAttr(char.roleLabel) + '</div>' +
+        '</button>';
+    }).join("");
+  }
+
   const attrs = {};
   selectedSquad.forEach(n => {
     const c = ROSTER.find(r => r.name === n);
     if (c) attrs[c.attr] = (attrs[c.attr] || 0) + 1;
   });
+  const attrBox = document.getElementById("squad-attr");
+  if (attrBox) {
+    const keys = Object.keys(attrs).sort((x, y) => attrs[y] - attrs[x]);
+    attrBox.innerHTML = keys.length
+      ? keys.map(k => {
+          const a = ATTR_INFO[k] || { ko: k, color: "#d9b779" };
+          return '<div class="squad-attr-row" style="--attr-color:' + a.color + '">' +
+            '<span class="nm">' + escAttr(a.ko) + '</span>' +
+            '<span class="squad-attr-bar"><span style="width:' + (attrs[k] / 4 * 100) + '%"></span></span>' +
+            '<span class="cnt">' + attrs[k] + '</span></div>';
+        }).join("")
+      : '<p class="card-note" style="margin:10px 0 0">카드를 누르면 이 자리에 속성 분포가 쌓입니다.</p>';
+  }
+
   const sameAttr = Object.values(attrs).filter(v => v > 1).length;
-  document.getElementById("squad-synergy-badge").textContent =
-    selectedSquad.length + "인 편성 · " + (sameAttr ? "같은 속성 " + sameAttr + "쌍" : "속성 분산");
+  const badge = document.getElementById("squad-synergy-badge");
+  if (badge) {
+    badge.textContent = selectedSquad.length + "인 편성 · " +
+      (sameAttr ? "같은 속성 " + sameAttr + "쌍" : (selectedSquad.length ? "속성 분산" : "비어 있음"));
+  }
+  renderRoster();
 }
+
 function toggleSquadMember(name) {
   if (selectedSquad.includes(name)) selectedSquad = selectedSquad.filter(x => x !== name);
   else if (selectedSquad.length < 4) selectedSquad.push(name);
   else { showToast("파티는 4명까지 편성할 수 있습니다."); return; }
   localStorage.setItem("sp_squad", JSON.stringify(selectedSquad));
   renderSquad();
+}
+
+function clearSquad() {
+  selectedSquad = [];
+  localStorage.setItem("sp_squad", JSON.stringify(selectedSquad));
+  renderSquad();
+  showToast("파티 편성을 비웠습니다.");
+}
+
+function copySquad() {
+  if (!selectedSquad.length) { showToast("먼저 파티를 편성해 주세요."); return; }
+  const text = selectedSquad.map(n => {
+    const c = ROSTER.find(r => r.name === n);
+    if (!c) return n;
+    return n + "(" + attrOf(c).ko + "·" + c.roleLabel + ")";
+  }).join(" / ");
+  copyText("[실버 팰리스] 4인 파티 — " + text, "파티 구성을 복사했습니다.");
 }
 
 /* ------------------------------------------------ 계산기 ------------------------------------------------ */
@@ -1754,6 +2133,8 @@ restoreBoard();
 calcStamina();
 calcPity();
 renderDailyRoutine();
+openTabFromLocation();
+window.addEventListener("hashchange", openTabFromLocation);
 updateKstResetClock();
 setInterval(updateKstResetClock, 1000);
 </script>

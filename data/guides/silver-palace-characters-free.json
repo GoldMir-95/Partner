@@ -1,0 +1,1065 @@
+{
+  "slug": "silver-palace-characters-free",
+  "game": null,
+  "published_at": "2026-12-15",
+  "updated_at": "2026-12-15",
+  "tags": [
+    "characters",
+    "attributes",
+    "party",
+    "start-here"
+  ],
+  "title": {
+    "ko": "실버 팰리스 캐릭터 20명 총정리 — 등급·속성·역할·무료 획득",
+    "en": "Silver Palace characters at 1.0: all 20, with rarity, attribute, role and who is free",
+    "zh-Hant": "《白銀之城》1.0 角色 20 名總整理 — 星級、屬性、職責與免費取得"
+  },
+  "summary": {
+    "ko": "1.0에 등장하는 캐릭터 20명을 등급·속성·역할·획득 경로로 한 표에 정리했습니다. 탐정·신시아 2세·코델리아는 무료이고, 신데렐라는 2027년 1월 4일까지 한정 공연입니다.",
+    "en": "Every Silver Palace character at 1.0 in one table — rarity, attribute, role and how to get them. Detective, Cynthia II and Cordelia are free; Cinderella stays on a limited banner until 4 January 2027.",
+    "zh-Hant": "以一張表整理《白銀之城》1.0 的 20 名角色：星級、屬性、職責與取得方式。偵探、Cynthia II 與 Cordelia 可免費取得，Cinderella 的限定公演至 2027 年 1 月 4 日。"
+  },
+  "sections": [
+    {
+      "id": "all-characters",
+      "title": {
+        "ko": "한눈에 보는 20명",
+        "en": "All 20 characters at a glance",
+        "zh-Hant": "一眼看盡 20 名角色"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "1.0 기준 등장 캐릭터는 20명입니다. 5성이 8명, 4성이 12명이고, 일곱 속성 가운데 부식만 캐릭터가 한 명뿐입니다. 먼저 등급과 획득 경로를 보고, 세부 빌드는 게임 안 모티브·구현 화면과 맞춰 확인하세요.",
+            "en": "Twenty characters are in the game at 1.0: eight 5-star and twelve 4-star. Ferrugo is the thinnest attribute with a single character. Read rarity and how to obtain first, then check builds against the in-game Motive and Implement screens.",
+            "zh-Hant": "1.0 版本共有 20 名角色：5 星 8 名、4 星 12 名，七種屬性中只有腐蝕僅一名角色。先看星級與取得方式，再對照遊戲內的 Motif 與 Implement 畫面確認細節配裝。"
+          }
+        },
+        {
+          "type": "table",
+          "head": [
+            {
+              "ko": "캐릭터",
+              "en": "Character",
+              "zh-Hant": "角色"
+            },
+            {
+              "ko": "등급",
+              "en": "Rarity",
+              "zh-Hant": "星級"
+            },
+            {
+              "ko": "속성",
+              "en": "Attribute",
+              "zh-Hant": "屬性"
+            },
+            {
+              "ko": "역할",
+              "en": "Role",
+              "zh-Hant": "職責"
+            },
+            {
+              "ko": "획득",
+              "en": "How to get",
+              "zh-Hant": "取得方式"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "ko": "탐정 (Detective)",
+                "en": "Detective",
+                "zh-Hant": "Detective"
+              },
+              {
+                "ko": "5성",
+                "en": "5★",
+                "zh-Hant": "5★"
+              },
+              {
+                "ko": "중력",
+                "en": "Gravitas",
+                "zh-Hant": "重力"
+              },
+              {
+                "ko": "스킬 딜러",
+                "en": "Skill Striker",
+                "zh-Hant": "技能輸出"
+              },
+              {
+                "ko": "기본 지급 (무료)",
+                "en": "Free starter",
+                "zh-Hant": "初始贈送（免費）"
+              }
+            ],
+            [
+              {
+                "ko": "신데렐라 (Cinderella)",
+                "en": "Cinderella",
+                "zh-Hant": "Cinderella"
+              },
+              {
+                "ko": "5성",
+                "en": "5★",
+                "zh-Hant": "5★"
+              },
+              {
+                "ko": "연소",
+                "en": "Ignis",
+                "zh-Hant": "燃燒"
+              },
+              {
+                "ko": "스킬 딜러",
+                "en": "Skill Striker",
+                "zh-Hant": "技能輸出"
+              },
+              {
+                "ko": "한정 공연 (2027-01-04까지)",
+                "en": "Limited banner (until 4 Jan 2027)",
+                "zh-Hant": "限定公演（至 2027-01-04）"
+              }
+            ],
+            [
+              {
+                "ko": "신시아 2세 (Cynthia II)",
+                "en": "Cynthia II",
+                "zh-Hant": "Cynthia II"
+              },
+              {
+                "ko": "5성",
+                "en": "5★",
+                "zh-Hant": "5★"
+              },
+              {
+                "ko": "정화",
+                "en": "Alba",
+                "zh-Hant": "淨化"
+              },
+              {
+                "ko": "전장 서포터",
+                "en": "Universal Support",
+                "zh-Hant": "戰場輔助"
+              },
+              {
+                "ko": "14일 출석 무료 · 상설",
+                "en": "Free via 14-day attendance · permanent",
+                "zh-Hant": "14 日簽到免費 · 常駐"
+              }
+            ],
+            [
+              {
+                "ko": "그라티아 (Gratia)",
+                "en": "Gratia",
+                "zh-Hant": "Gratia"
+              },
+              {
+                "ko": "5성",
+                "en": "5★",
+                "zh-Hant": "5★"
+              },
+              {
+                "ko": "응결",
+                "en": "Glacies",
+                "zh-Hant": "凝結"
+              },
+              {
+                "ko": "생존 힐러",
+                "en": "Sustain Healer",
+                "zh-Hant": "生存治療"
+              },
+              {
+                "ko": "상설 공연",
+                "en": "Permanent banner",
+                "zh-Hant": "常駐公演"
+              }
+            ],
+            [
+              {
+                "ko": "렉스 (Rex)",
+                "en": "Rex",
+                "zh-Hant": "Rex"
+              },
+              {
+                "ko": "5성",
+                "en": "5★",
+                "zh-Hant": "5★"
+              },
+              {
+                "ko": "전격",
+                "en": "Fulmen",
+                "zh-Hant": "電擊"
+              },
+              {
+                "ko": "공명 딜러",
+                "en": "Resonance Striker",
+                "zh-Hant": "共鳴輸出"
+              },
+              {
+                "ko": "상설 공연",
+                "en": "Permanent banner",
+                "zh-Hant": "常駐公演"
+              }
+            ],
+            [
+              {
+                "ko": "틴슬리 (Tinsley)",
+                "en": "Tinsley",
+                "zh-Hant": "Tinsley"
+              },
+              {
+                "ko": "5성",
+                "en": "5★",
+                "zh-Hant": "5★"
+              },
+              {
+                "ko": "정화",
+                "en": "Alba",
+                "zh-Hant": "淨化"
+              },
+              {
+                "ko": "공명 제압",
+                "en": "Resonance Breaker",
+                "zh-Hant": "共鳴擊破"
+              },
+              {
+                "ko": "상설 공연",
+                "en": "Permanent banner",
+                "zh-Hant": "常駐公演"
+              }
+            ],
+            [
+              {
+                "ko": "모르가네 (Morgane)",
+                "en": "Morgane",
+                "zh-Hant": "Morgane"
+              },
+              {
+                "ko": "5성",
+                "en": "5★",
+                "zh-Hant": "5★"
+              },
+              {
+                "ko": "부식",
+                "en": "Ferrugo",
+                "zh-Hant": "腐蝕"
+              },
+              {
+                "ko": "공명 서포터",
+                "en": "Resonance Support",
+                "zh-Hant": "共鳴輔助"
+              },
+              {
+                "ko": "상설 공연",
+                "en": "Permanent banner",
+                "zh-Hant": "常駐公演"
+              }
+            ],
+            [
+              {
+                "ko": "붉은 장미 (Red Rose)",
+                "en": "Red Rose",
+                "zh-Hant": "Red Rose"
+              },
+              {
+                "ko": "5성",
+                "en": "5★",
+                "zh-Hant": "5★"
+              },
+              {
+                "ko": "연소",
+                "en": "Ignis",
+                "zh-Hant": "燃燒"
+              },
+              {
+                "ko": "스킬 서포터",
+                "en": "Skill Support",
+                "zh-Hant": "技能輔助"
+              },
+              {
+                "ko": "2027-01-04 예정",
+                "en": "Scheduled 4 Jan 2027",
+                "zh-Hant": "預定 2027-01-04"
+              }
+            ],
+            [
+              {
+                "ko": "알프 (Alf)",
+                "en": "Alf",
+                "zh-Hant": "Alf"
+              },
+              {
+                "ko": "4성",
+                "en": "4★",
+                "zh-Hant": "4★"
+              },
+              {
+                "ko": "연소",
+                "en": "Ignis",
+                "zh-Hant": "燃燒"
+              },
+              {
+                "ko": "공명 딜러",
+                "en": "Resonance Striker",
+                "zh-Hant": "共鳴輸出"
+              },
+              {
+                "ko": "상설 공연",
+                "en": "Permanent banner",
+                "zh-Hant": "常駐公演"
+              }
+            ],
+            [
+              {
+                "ko": "아르고스 (Argos)",
+                "en": "Argos",
+                "zh-Hant": "Argos"
+              },
+              {
+                "ko": "4성",
+                "en": "4★",
+                "zh-Hant": "4★"
+              },
+              {
+                "ko": "응결",
+                "en": "Glacies",
+                "zh-Hant": "凝結"
+              },
+              {
+                "ko": "전장 서포터",
+                "en": "Universal Support",
+                "zh-Hant": "戰場輔助"
+              },
+              {
+                "ko": "상설 · 「개미의 복수」 UP",
+                "en": "Permanent · featured on the Cinderella banner",
+                "zh-Hant": "常駐 · 「螞蟻的復仇」UP"
+              }
+            ],
+            [
+              {
+                "ko": "벤담 (Bentham)",
+                "en": "Bentham",
+                "zh-Hant": "Bentham"
+              },
+              {
+                "ko": "4성",
+                "en": "4★",
+                "zh-Hant": "4★"
+              },
+              {
+                "ko": "응결",
+                "en": "Glacies",
+                "zh-Hant": "凝結"
+              },
+              {
+                "ko": "공명 딜러",
+                "en": "Resonance Striker",
+                "zh-Hant": "共鳴輸出"
+              },
+              {
+                "ko": "상설 · 「개미의 복수」 UP",
+                "en": "Permanent · featured on the Cinderella banner",
+                "zh-Hant": "常駐 · 「螞蟻的復仇」UP"
+              }
+            ],
+            [
+              {
+                "ko": "퍼소 (Firtho)",
+                "en": "Firtho",
+                "zh-Hant": "Firtho"
+              },
+              {
+                "ko": "4성",
+                "en": "4★",
+                "zh-Hant": "4★"
+              },
+              {
+                "ko": "방사",
+                "en": "Radiatio",
+                "zh-Hant": "放射"
+              },
+              {
+                "ko": "생존 힐러",
+                "en": "Sustain Healer",
+                "zh-Hant": "生存治療"
+              },
+              {
+                "ko": "상설 · 「개미의 복수」 UP",
+                "en": "Permanent · featured on the Cinderella banner",
+                "zh-Hant": "常駐 · 「螞蟻的復仇」UP"
+              }
+            ],
+            [
+              {
+                "ko": "로른 (Lorin)",
+                "en": "Lorin",
+                "zh-Hant": "Lorin"
+              },
+              {
+                "ko": "4성",
+                "en": "4★",
+                "zh-Hant": "4★"
+              },
+              {
+                "ko": "전격",
+                "en": "Fulmen",
+                "zh-Hant": "電擊"
+              },
+              {
+                "ko": "공명 제압",
+                "en": "Resonance Breaker",
+                "zh-Hant": "共鳴擊破"
+              },
+              {
+                "ko": "상설 공연",
+                "en": "Permanent banner",
+                "zh-Hant": "常駐公演"
+              }
+            ],
+            [
+              {
+                "ko": "그림 (Grimm)",
+                "en": "Grimm",
+                "zh-Hant": "Grimm"
+              },
+              {
+                "ko": "4성",
+                "en": "4★",
+                "zh-Hant": "4★"
+              },
+              {
+                "ko": "전격",
+                "en": "Fulmen",
+                "zh-Hant": "電擊"
+              },
+              {
+                "ko": "전장 서포터",
+                "en": "Universal Support",
+                "zh-Hant": "戰場輔助"
+              },
+              {
+                "ko": "상설 공연",
+                "en": "Permanent banner",
+                "zh-Hant": "常駐公演"
+              }
+            ],
+            [
+              {
+                "ko": "덜커덩 팀장 (Captain Kaboom)",
+                "en": "Captain Kaboom",
+                "zh-Hant": "Captain Kaboom"
+              },
+              {
+                "ko": "4성",
+                "en": "4★",
+                "zh-Hant": "4★"
+              },
+              {
+                "ko": "방사",
+                "en": "Radiatio",
+                "zh-Hant": "放射"
+              },
+              {
+                "ko": "스킬 제압",
+                "en": "Skill Breaker",
+                "zh-Hant": "技能擊破"
+              },
+              {
+                "ko": "상설 공연",
+                "en": "Permanent banner",
+                "zh-Hant": "常駐公演"
+              }
+            ],
+            [
+              {
+                "ko": "블루텅 (Skink)",
+                "en": "Skink",
+                "zh-Hant": "Skink"
+              },
+              {
+                "ko": "4성",
+                "en": "4★",
+                "zh-Hant": "4★"
+              },
+              {
+                "ko": "방사",
+                "en": "Radiatio",
+                "zh-Hant": "放射"
+              },
+              {
+                "ko": "전장 서포터",
+                "en": "Universal Support",
+                "zh-Hant": "戰場輔助"
+              },
+              {
+                "ko": "상설 공연",
+                "en": "Permanent banner",
+                "zh-Hant": "常駐公演"
+              }
+            ],
+            [
+              {
+                "ko": "구시아 (Gucia)",
+                "en": "Gucia",
+                "zh-Hant": "Gucia"
+              },
+              {
+                "ko": "4성",
+                "en": "4★",
+                "zh-Hant": "4★"
+              },
+              {
+                "ko": "정화",
+                "en": "Alba",
+                "zh-Hant": "淨化"
+              },
+              {
+                "ko": "공명 서포터",
+                "en": "Resonance Support",
+                "zh-Hant": "共鳴輔助"
+              },
+              {
+                "ko": "상설 공연",
+                "en": "Permanent banner",
+                "zh-Hant": "常駐公演"
+              }
+            ],
+            [
+              {
+                "ko": "코델리아 (Cordelia)",
+                "en": "Cordelia",
+                "zh-Hant": "Cordelia"
+              },
+              {
+                "ko": "4성",
+                "en": "4★",
+                "zh-Hant": "4★"
+              },
+              {
+                "ko": "연소",
+                "en": "Ignis",
+                "zh-Hant": "燃燒"
+              },
+              {
+                "ko": "스킬 제압",
+                "en": "Skill Breaker",
+                "zh-Hant": "技能擊破"
+              },
+              {
+                "ko": "사전예약 보상 (무료) · 상설",
+                "en": "Pre-registration reward (free) · permanent",
+                "zh-Hant": "事前預約獎勵（免費）· 常駐"
+              }
+            ],
+            [
+              {
+                "ko": "페시 (Feys)",
+                "en": "Feys",
+                "zh-Hant": "Feys"
+              },
+              {
+                "ko": "4성",
+                "en": "4★",
+                "zh-Hant": "4★"
+              },
+              {
+                "ko": "중력",
+                "en": "Gravitas",
+                "zh-Hant": "重力"
+              },
+              {
+                "ko": "생존 힐러",
+                "en": "Sustain Healer",
+                "zh-Hant": "生存治療"
+              },
+              {
+                "ko": "상설 공연",
+                "en": "Permanent banner",
+                "zh-Hant": "常駐公演"
+              }
+            ],
+            [
+              {
+                "ko": "수잔 (Susan)",
+                "en": "Susan",
+                "zh-Hant": "Susan"
+              },
+              {
+                "ko": "4성",
+                "en": "4★",
+                "zh-Hant": "4★"
+              },
+              {
+                "ko": "중력",
+                "en": "Gravitas",
+                "zh-Hant": "重力"
+              },
+              {
+                "ko": "전장 서포터",
+                "en": "Universal Support",
+                "zh-Hant": "戰場輔助"
+              },
+              {
+                "ko": "상설 공연",
+                "en": "Permanent banner",
+                "zh-Hant": "常駐公演"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": {
+            "ko": "역할 표기는 커뮤니티 DB(Prydwen·silpal.gg)의 전투 스타일 분류를 따랐습니다. 등급과 속성은 두 곳이 같은 값을 쓰고 있어 그대로 옮겼고, 4성·5성 구분은 상설 공연과 사전예약 안내와도 일치합니다.",
+            "en": "Role names follow the combat-style labels used by community databases (Prydwen, silpal.gg). Rarity and attribute are identical across both sources, and the 4-star and 5-star split matches the permanent-banner and pre-registration notices.",
+            "zh-Hant": "職責名稱沿用社群資料庫（Prydwen、silpal.gg）的戰鬥風格分類。星級與屬性在兩處資料一致，4 星與 5 星的區分也與常駐公演、事前預約公告相符。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "free-characters",
+      "title": {
+        "ko": "무료로 받는 캐릭터 3명",
+        "en": "Three characters you get for free",
+        "zh-Hant": "可免費取得的 3 名角色"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "돈을 쓰지 않고 확보되는 캐릭터는 셋입니다. 리세마라를 고민한다면 이 셋만으로 파티 기본형이 갖춰진다는 점을 먼저 보세요.",
+            "en": "Three characters arrive without spending anything. If you are weighing a reroll, start from the fact that these three already fill the basic party shape.",
+            "zh-Hant": "不花錢即可取得的有三名。若正在考慮刷首抽，先確認這三名已能組成基本隊伍。"
+          }
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "탐정 — 주인공입니다. 처음부터 쓰는 5성 중력 스킬 딜러로, 튜토리얼을 마쳐도 파티에 그대로 남습니다.",
+              "en": "Detective — the protagonist. A 5-star Gravitas Skill Striker from the first minute, and still in your party after the tutorial.",
+              "zh-Hant": "偵探 — 主角。從一開始即可使用的 5 星重力技能輸出，教學結束後仍留在隊伍中。"
+            },
+            {
+              "ko": "신시아 2세 — 14일 추론 출석으로 5성 정화 전장 서포터와 전용 모티브가 들어옵니다. 접속만으로 채워지는 출석이라 놓치기 어렵습니다.",
+              "en": "Cynthia II — the 14-day Deduction attendance track hands over a 5-star Alba Universal Support with her signature Motive. Logging in is enough to fill it.",
+              "zh-Hant": "Cynthia II — 透過 14 日推理簽到可獲得 5 星淨化戰場輔助與專屬 Motif。只要登入即可累積，不易錯過。"
+            },
+            {
+              "ko": "코델리아 — 글로벌 사전예약 달성 보상으로 지급되는 4성 연소 스킬 제압입니다. 지금은 상설 공연에도 포함되어 있습니다.",
+              "en": "Cordelia — a 4-star Ignis Skill Breaker granted as the global pre-registration milestone reward, and now also in the permanent banner pool.",
+              "zh-Hant": "Cordelia — 以全球事前預約達標獎勵發放的 4 星燃燒技能擊破，目前已納入常駐公演。"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "셋 중 둘이 5성이라, 신데렐라나 틴슬리를 확정으로 노리지 않는다면 다시 시작할 이유는 크지 않습니다. 반대로 한정 공연에서 신데렐라를 노린다면 1월 4일 이전에 시작해야 합니다.",
+            "en": "Two of the three are 5-star, so unless you specifically want Cinderella or Tinsley there is little reason to restart. If Cinderella is the goal, the limited banner closes on 4 January.",
+            "zh-Hant": "三人中有兩名 5 星，若不是一定要 Cinderella 或 Tinsley，重刷的意義不大。若目標是限定公演的 Cinderella，需在 1 月 4 日前開始。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "elements",
+      "title": {
+        "ko": "7속성으로 묶어 보기",
+        "en": "Grouped by the seven attributes",
+        "zh-Hant": "依 7 種屬性分類"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "캐릭터마다 리액터 속성이 하나씩 정해져 있습니다. 속성은 보스의 저항을 피하고 목표 공명을 맞추는 데 쓰이며, 서로 다른 속성을 섞어 반응을 터뜨리는 시스템은 확인되지 않았습니다.",
+            "en": "Each character carries one Reactor attribute. Attributes are used to dodge a boss resistance and to line up the target resonance; no system that mixes different attributes into a reaction has been confirmed.",
+            "zh-Hant": "每名角色擁有單一 Reactor 屬性。屬性用於避開首領抗性並對上目標共鳴；目前並未確認混合不同屬性觸發反應的系統。"
+          }
+        },
+        {
+          "type": "table",
+          "head": [
+            {
+              "ko": "속성",
+              "en": "Attribute",
+              "zh-Hant": "屬性"
+            },
+            {
+              "ko": "표기",
+              "en": "Latin",
+              "zh-Hant": "原文"
+            },
+            {
+              "ko": "캐릭터",
+              "en": "Characters",
+              "zh-Hant": "角色"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "ko": "연소",
+                "en": "Ignis",
+                "zh-Hant": "燃燒"
+              },
+              "Ignis",
+              {
+                "ko": "신데렐라, 붉은 장미, 알프, 코델리아",
+                "en": "Cinderella, Red Rose, Alf, Cordelia",
+                "zh-Hant": "Cinderella, Red Rose, Alf, Cordelia"
+              }
+            ],
+            [
+              {
+                "ko": "응결",
+                "en": "Glacies",
+                "zh-Hant": "凝結"
+              },
+              "Glacies",
+              {
+                "ko": "그라티아, 아르고스, 벤담",
+                "en": "Gratia, Argos, Bentham",
+                "zh-Hant": "Gratia, Argos, Bentham"
+              }
+            ],
+            [
+              {
+                "ko": "전격",
+                "en": "Fulmen",
+                "zh-Hant": "電擊"
+              },
+              "Fulmen",
+              {
+                "ko": "렉스, 로른, 그림",
+                "en": "Rex, Lorin, Grimm",
+                "zh-Hant": "Rex, Lorin, Grimm"
+              }
+            ],
+            [
+              {
+                "ko": "중력",
+                "en": "Gravitas",
+                "zh-Hant": "重力"
+              },
+              "Gravitas",
+              {
+                "ko": "탐정, 페시, 수잔",
+                "en": "Detective, Feys, Susan",
+                "zh-Hant": "Detective, Feys, Susan"
+              }
+            ],
+            [
+              {
+                "ko": "방사",
+                "en": "Radiatio",
+                "zh-Hant": "放射"
+              },
+              "Radiatio",
+              {
+                "ko": "퍼소, 덜커덩 팀장, 블루텅",
+                "en": "Firtho, Captain Kaboom, Skink",
+                "zh-Hant": "Firtho, Captain Kaboom, Skink"
+              }
+            ],
+            [
+              {
+                "ko": "정화",
+                "en": "Alba",
+                "zh-Hant": "淨化"
+              },
+              "Alba",
+              {
+                "ko": "신시아 2세, 틴슬리, 구시아",
+                "en": "Cynthia II, Tinsley, Gucia",
+                "zh-Hant": "Cynthia II, Tinsley, Gucia"
+              }
+            ],
+            [
+              {
+                "ko": "부식",
+                "en": "Ferrugo",
+                "zh-Hant": "腐蝕"
+              },
+              "Ferrugo",
+              {
+                "ko": "모르가네",
+                "en": "Morgane",
+                "zh-Hant": "Morgane"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": {
+            "ko": "부식은 모르가네 한 명뿐이라, 부식 약점을 가진 보스를 상대할 때 선택지가 좁습니다. 반대로 연소는 네 명이라 파티를 짜기 쉽습니다.",
+            "en": "Ferrugo has only Morgane, so bosses weak to it leave little choice. Ignis has four characters and is the easiest attribute to build around.",
+            "zh-Hant": "腐蝕僅有 Morgane 一人，面對腐蝕弱點的首領時選擇有限；燃燒則有四名，較容易組成隊伍。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "roles",
+      "title": {
+        "ko": "역할 네 갈래로 파티 짜기",
+        "en": "Building a party with four roles",
+        "zh-Hant": "以四種職責編成隊伍"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "파티는 4명이고 한 번에 한 명만 조작합니다. 세부 표기는 스킬·공명으로 나뉘지만, 편성할 때 보는 갈래는 메인 딜러·격파·서포터·생존 네 가지입니다.",
+            "en": "A party holds four and you control one at a time. The fine labels split into skill and resonance styles, but when building you only need four buckets: main damage, breaker, support and sustain.",
+            "zh-Hant": "隊伍為 4 人，一次僅操作一名。細部標記分為技能與共鳴，但編成時只需看四個方向：主力輸出、擊破、輔助、生存。"
+          }
+        },
+        {
+          "type": "table",
+          "head": [
+            {
+              "ko": "역할",
+              "en": "Role",
+              "zh-Hant": "職責"
+            },
+            {
+              "ko": "인원",
+              "en": "Count",
+              "zh-Hant": "人數"
+            },
+            {
+              "ko": "캐릭터",
+              "en": "Characters",
+              "zh-Hant": "角色"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "ko": "메인 딜러",
+                "en": "Main damage",
+                "zh-Hant": "主力輸出"
+              },
+              "5",
+              {
+                "ko": "탐정, 신데렐라, 렉스, 알프, 벤담",
+                "en": "Detective, Cinderella, Rex, Alf, Bentham",
+                "zh-Hant": "Detective, Cinderella, Rex, Alf, Bentham"
+              }
+            ],
+            [
+              {
+                "ko": "격파 (브레이커)",
+                "en": "Breaker",
+                "zh-Hant": "擊破"
+              },
+              "4",
+              {
+                "ko": "틴슬리, 로른, 덜커덩 팀장, 코델리아",
+                "en": "Tinsley, Lorin, Captain Kaboom, Cordelia",
+                "zh-Hant": "Tinsley, Lorin, Captain Kaboom, Cordelia"
+              }
+            ],
+            [
+              {
+                "ko": "서포터",
+                "en": "Support",
+                "zh-Hant": "輔助"
+              },
+              "8",
+              {
+                "ko": "신시아 2세, 모르가네, 붉은 장미, 아르고스, 그림, 블루텅, 구시아, 수잔",
+                "en": "Cynthia II, Morgane, Red Rose, Argos, Grimm, Skink, Gucia, Susan",
+                "zh-Hant": "Cynthia II, Morgane, Red Rose, Argos, Grimm, Skink, Gucia, Susan"
+              }
+            ],
+            [
+              {
+                "ko": "생존",
+                "en": "Sustain",
+                "zh-Hant": "生存"
+              },
+              "3",
+              {
+                "ko": "그라티아, 퍼소, 페시",
+                "en": "Gratia, Firtho, Feys",
+                "zh-Hant": "Gratia, Firtho, Feys"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "기본형은 딜러 둘에 서포터 하나, 생존 하나입니다. 보스의 그로기 타이밍을 만들어야 할 때는 딜러 한 자리를 격파로 바꿉니다. 보스의 약점 속성을 맞추는 것은 역할을 갖춘 다음 문제입니다.",
+            "en": "The default is two damage, one support and one sustain. Swap one damage slot for a breaker when you need to create the groggy window. Matching the boss weakness comes after the roles are in place.",
+            "zh-Hant": "基本型為兩名輸出、一名輔助、一名生存。需要製造首領的眩暈時機時，將一個輸出席位換成擊破。對上首領弱點屬性則是角色齊備之後的事。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "upcoming",
+      "title": {
+        "ko": "1월에 추가되는 캐릭터",
+        "en": "What arrives in January",
+        "zh-Hant": "1 月追加的角色"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "1.0 기간 한정 공연은 신데렐라의 「개미의 복수」입니다. 2027년 1월 4일에 붉은 장미가 기간 한정 공연 「핏빛 성상에 피어난 장미」로 데뷔할 예정이고, 5성 연소 스킬 서포터로 소개됩니다.",
+            "en": "The 1.0 limited banner is Cinderella on \"The Ant's Revenge\". Red Rose debuts on 4 January 2027 with the limited banner \"A Rose on the Bloodied Idol\", listed as a 5-star Ignis Skill Support.",
+            "zh-Hant": "1.0 的限定公演為 Cinderella 的「螞蟻的復仇」。Red Rose 預定於 2027 年 1 月 4 日以限定公演「血染聖像上綻放的玫瑰」登場，定位為 5 星燃燒技能輔助。"
+          }
+        },
+        {
+          "type": "note",
+          "text": {
+            "ko": "다음 버전은 2027년 1월 25일로 예고되어 있습니다. 그때 추가되는 캐릭터의 이름과 성능은 공식 공지가 나온 뒤에 적겠습니다.",
+            "en": "The next version is announced for 25 January 2027. Names and kits of the characters added then will be written once the official notice is out.",
+            "zh-Hant": "下一版本預告為 2027 年 1 月 25 日。屆時追加角色的名稱與性能，待官方公告後再補上。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pulls",
+      "title": {
+        "ko": "한 명을 확정하려면 얼마나 모아야 하나",
+        "en": "What it takes to guarantee one character",
+        "zh-Hant": "要保底一名角色需要準備多少"
+      },
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "뽑기 1회에 리액터 결정 160개가 듭니다.",
+              "en": "One pull costs 160 Reactor Crystals.",
+              "zh-Hant": "一抽需要 160 個 Reactor 結晶。"
+            },
+            {
+              "ko": "천장은 한정 캐릭터 100회, 상설 공연과 한정 모티브 80회, 초보자 공연 50회입니다.",
+              "en": "Pity sits at 100 pulls for a limited character, 80 for permanent banners and limited Motives, and 50 for the beginner banner.",
+              "zh-Hant": "保底為限定角色 100 抽、常駐公演與限定 Motif 80 抽、新手公演 50 抽。"
+            },
+            {
+              "ko": "한정 캐릭터의 누적 횟수는 다음 한정 캐릭터 공연으로 이월됩니다.",
+              "en": "Accumulated limited-character pulls carry over to the next limited character banner.",
+              "zh-Hant": "限定角色的累積次數會繼承至下一個限定角色公演。"
+            },
+            {
+              "ko": "쿠폰 SILVERPALACE1214은 2026년 12월 22일 00:59(KST)까지 쓸 수 있고, 리액터 결정 1,600개를 포함합니다.",
+              "en": "Coupon SILVERPALACE1214 runs until 00:59 KST on 22 December 2026 and includes 1,600 Reactor Crystals.",
+              "zh-Hant": "兌換碼 SILVERPALACE1214 可使用至 2026 年 12 月 22 日 00:59（KST），內含 1,600 個 Reactor 結晶。"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "천장 100회를 결정으로 환산하면 16,000개이고, 쿠폰과 출석 보상만으로 10회분이 채워집니다. 한정 캐릭터를 확정으로 노린다면 남은 90회분을 미리 계산해 두는 편이 좋습니다.",
+            "en": "A 100-pull guarantee is 16,000 crystals, and the coupon plus attendance rewards already cover ten pulls. If you mean to guarantee a limited character, work out the remaining ninety pulls in advance.",
+            "zh-Hant": "100 抽保底換算為 16,000 個結晶，兌換碼與簽到獎勵即可補足 10 抽。若打算保底限定角色，建議先計算剩下的 90 抽。"
+          }
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": {
+        "ko": "캐릭터는 모두 몇 명인가요?",
+        "en": "How many characters are there?",
+        "zh-Hant": "共有多少名角色？"
+      },
+      "a": {
+        "ko": "1.0 기준 20명입니다. 5성이 8명, 4성이 12명입니다.",
+        "en": "Twenty at 1.0 — eight 5-star and twelve 4-star.",
+        "zh-Hant": "1.0 版本共 20 名：5 星 8 名、4 星 12 名。"
+      }
+    },
+    {
+      "q": {
+        "ko": "무료로 받는 캐릭터는 누구인가요?",
+        "en": "Which characters are free?",
+        "zh-Hant": "哪些角色可免費取得？"
+      },
+      "a": {
+        "ko": "탐정(기본 지급 5성), 신시아 2세(14일 추론 출석 5성), 코델리아(사전예약 달성 보상 4성)입니다.",
+        "en": "Detective (starter 5-star), Cynthia II (5-star from the 14-day Deduction attendance) and Cordelia (4-star pre-registration reward).",
+        "zh-Hant": "偵探（初始 5 星）、Cynthia II（14 日推理簽到 5 星）、Cordelia（事前預約達標獎勵 4 星）。"
+      }
+    },
+    {
+      "q": {
+        "ko": "신데렐라는 언제까지 뽑을 수 있나요?",
+        "en": "How long is Cinderella available?",
+        "zh-Hant": "Cinderella 可抽到什麼時候？"
+      },
+      "a": {
+        "ko": "2027년 1월 4일까지 진행되는 기간 한정 공연 「개미의 복수」에서 나옵니다.",
+        "en": "She runs on the limited banner \"The Ant's Revenge\" until 4 January 2027.",
+        "zh-Hant": "她在限定公演「螞蟻的復仇」中登場，至 2027 年 1 月 4 日。"
+      }
+    },
+    {
+      "q": {
+        "ko": "리세마라가 필요한가요?",
+        "en": "Do I need to reroll?",
+        "zh-Hant": "需要刷首抽嗎？"
+      },
+      "a": {
+        "ko": "필수는 아닙니다. 무료 캐릭터에 5성이 둘 있어 그대로 시작해도 파티가 갖춰집니다. 신데렐라나 틴슬리를 확정으로 노릴 때만 다시 시작할 이유가 생깁니다.",
+        "en": "Not really. Two of the free characters are 5-star, so a fresh account already has a working party. Reroll only if you want Cinderella or Tinsley locked in.",
+        "zh-Hant": "並非必要。免費角色中有兩名 5 星，直接開始也能成形。只有在確定要 Cinderella 或 Tinsley 時才有重刷的理由。"
+      }
+    },
+    {
+      "q": {
+        "ko": "붉은 장미는 언제 나오나요?",
+        "en": "When does Red Rose arrive?",
+        "zh-Hant": "Red Rose 何時登場？"
+      },
+      "a": {
+        "ko": "2027년 1월 4일 기간 한정 공연 「핏빛 성상에 피어난 장미」로 등장할 예정이고, 5성 연소 스킬 서포터로 소개됩니다.",
+        "en": "Scheduled for 4 January 2027 on the limited banner \"A Rose on the Bloodied Idol\", listed as a 5-star Ignis Skill Support.",
+        "zh-Hant": "預定於 2027 年 1 月 4 日以限定公演「血染聖像上綻放的玫瑰」登場，定位為 5 星燃燒技能輔助。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "실버 팰리스 공식 사이트 (한국어)",
+      "url": "https://silverpalace.elementagames.com/ko-kr/",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "공식 정식 출시 FAQ (2026-12-11)",
+      "url": "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=246",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "공식 공지·뉴스 목록 (1.0 업데이트·버전 일정)",
+      "url": "https://silverpalace.elementagames.com/ko-kr/news",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "Prydwen.gg 실버 팰리스 캐릭터 DB (2026-12-14 갱신)",
+      "url": "https://www.prydwen.gg/silver-palace/characters",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "실팰지지 SPGG 한국어·영어 이름 대조표",
+      "url": "https://silpal.gg/ko/characters/",
+      "verified_at": "2026-12-15"
+    }
+  ]
+}
