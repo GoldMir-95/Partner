@@ -14,7 +14,7 @@
       "zh-Hant": "2027-01-15 全球同步上市 · PC · PS5 · iOS · Android"
     },
     "home.title_name": {
-      "ko": "아난타",
+      "ko": "무한대(ANANTA)",
       "en": "ANANTA",
       "zh-Hant": "無限大"
     },
@@ -24,7 +24,7 @@
       "zh-Hant": "城市是舞台，角色就是武器。"
     },
     "home.sub": {
-      "ko": "아난타(ANANTA)는 넷이즈·Naked Rain의 도시 오픈월드 RPG입니다. 무료로 플레이하고, 캐릭터는 뽑기가 아니라 플레이로 얻습니다. 출시일·캐릭터·수치 도구를 이 한 곳에서 추적하세요.",
+      "ko": "무한대(ANANTA)는 넷이즈·Naked Rain의 도시 오픈월드 RPG입니다. 무료로 플레이하고, 캐릭터는 뽑기가 아니라 플레이로 얻습니다. 출시일·캐릭터·수치 도구를 이 한 곳에서 추적하세요.",
       "en": "ANANTA is an urban open-world RPG from NetEase and Naked Rain. Free to play, with every character unlocked by playing rather than gacha. Track the release date, the roster and the numbers here.",
       "zh-Hant": "《無限大》是網易與 Naked Rain 打造的城市開放世界 RPG。免費遊玩，角色靠遊玩取得而非轉蛋。在此追蹤上市日、角色與數值工具。"
     },
@@ -154,27 +154,27 @@
       "zh-Hant": "<ol><li><strong>D-43 至 D-25</strong> — 發佈資訊頁、確立資料結構（現在）</li><li><strong>D-25 至 D-7</strong> — 接上武器與裝備正式數值、新增配裝儲存</li><li><strong>D-7 至 D+30</strong> — 載入官方地圖與座標、開放收集品／商店／事件標記、每週公開改版差異</li></ol>"
     },
     "meta.game.home.title": {
-      "ko": "아난타(ANANTA) 출시일 2027-01-15 — 캐릭터·무기 계산기·노바시티 지도",
+      "ko": "무한대(ANANTA) 출시일 2027-01-15 — 캐릭터·무기 계산기·노바시티 지도",
       "en": "ANANTA release date: January 15, 2027 — characters, damage calculator, map",
       "zh-Hant": "《無限大》上市日 2027-01-15 — 角色、武器計算器、Nova City 地圖"
     },
     "meta.game.home.desc": {
-      "ko": "아난타(ANANTA) 출시일 2027-01-15 카운트다운, 플랫폼·사전예약·캐릭터 정보를 한곳에서. 무료 플레이, 캐릭터 가챠 없음.",
+      "ko": "무한대(ANANTA) 출시일 2027-01-15 카운트다운, 플랫폼·사전예약·캐릭터 정보를 한곳에서. 무료 플레이, 캐릭터 가챠 없음.",
       "en": "ANANTA release countdown to January 15, 2027, platforms, pre-registration and character info in one place. Free to play, no character gacha.",
       "zh-Hant": "《無限大》2027-01-15 上市倒數、平台、事前登錄與角色資訊一站掌握。免費遊玩、無角色轉蛋。"
     },
     "meta.game.characters.desc": {
-      "ko": "아난타 캐릭터 DB — 공식 공개 6명과 미확인 보도 8명·NPC 2명을 구분해 정리했습니다.",
+      "ko": "무한대(ANANTA) 캐릭터 DB — 공식 공개 6명과 미확인 보도 8명·NPC 2명을 구분해 정리했습니다.",
       "en": "ANANTA character database — the six officially listed characters separated from press-only names and NPCs.",
       "zh-Hant": "《無限大》角色資料庫 — 官方公開 6 人、僅媒體報導 8 人與 NPC 2 人分開整理。"
     },
     "meta.game.calculator.desc": {
-      "ko": "아난타 무기 피해·DPS·TTK 계산기. 기본 피해·연사력·치명타·방어력·저항을 입력해 실시간 비교하세요. 정식 데이터 연동 전 샘플 모드.",
+      "ko": "무한대(ANANTA) 무기 피해·DPS·TTK 계산기. 기본 피해·연사력·치명타·방어력·저항을 입력해 실시간 비교하세요. 정식 데이터 연동 전 샘플 모드.",
       "en": "ANANTA weapon damage, DPS and TTK calculator. Enter base damage, RPM, crit, defense and resistance for live comparison. Sample mode until official data lands.",
       "zh-Hant": "《無限大》武器傷害、DPS 與 TTK 計算器。輸入基礎傷害、射速、暴擊、防禦與抗性即時比較；正式資料接上前為範例模式。"
     },
     "meta.game.map.desc": {
-      "ko": "아난타 지도 허브 — 노바시티·총샤오 구역별 필터와 출시일 마커 연동 준비 화면.",
+      "ko": "무한대(ANANTA) 지도 허브 — 노바시티·총샤오 구역별 필터와 출시일 마커 연동 준비 화면.",
       "en": "ANANTA map hub — Nova City and Chongxiao district filters, ready for launch-day marker data.",
       "zh-Hant": "《無限大》地圖中心 — Nova City 與重霄區域篩選，已為上市日標記資料做好準備。"
     },
