@@ -262,6 +262,7 @@
   .panel { display: none; }
   .panel.active { display: block; }
   .panel-grid { display: grid; gap: 14px; }
+  .panel-grid > * { min-width: 0; }
   .panel-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (max-width: 860px) { .panel-grid--2 { grid-template-columns: 1fr; } }
 
@@ -1399,7 +1400,7 @@
 
       <!-- 활력 · 천장 -->
       <section class="panel" id="tab-routine" role="tabpanel" aria-label="활력과 천장 계산" hidden>
-        <div class="panel-grid panel-grid--2" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div class="panel-grid panel-grid--2">
           <div class="card">
             <div class="card-head">
               <h3><svg class="icon" aria-hidden="true"><use href="#i-bolt"></use></svg>활력 완충 계산기</h3>
@@ -1483,6 +1484,7 @@
             </div>
             <div class="table-wrap table-wrap--fit">
               <table class="data data--fit">
+                <colgroup><col style="width:27%"><col></colgroup>
                 <thead><tr><th>콘텐츠</th><th>무엇을 하는 곳인가</th></tr></thead>
                 <tbody>
                   <tr><td><strong>생각 실험</strong></td><td>고정 10개 스테이지와 주기적으로 바뀌는 브레인스토밍으로 구성된 도전 콘텐츠입니다.</td></tr>

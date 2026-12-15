@@ -269,6 +269,7 @@ EXTRA_APPS = {
             ("hub.my.mod.tasks", "#tab-tasks"),
             ("hub.my.mod.roster", "#tab-roster"),
             ("hub.my.mod.codes", "#tab-codes"),
+            ("hub.my.mod.advisor", "#tab-advisor"),
         ],
     },
     "feed": {

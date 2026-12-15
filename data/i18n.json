@@ -2284,9 +2284,9 @@
       "zh-Hant": "輸入方式"
     },
     "hub.calendar.note": {
-      "ko": "매일 갱신 · 2026-12-15 확인",
-      "en": "Updated daily · checked 2026-12-15",
-      "zh-Hant": "每日更新 · 2026-12-15 確認"
+      "ko": "매일 갱신 · 2026-12-16 확인",
+      "en": "Updated daily · checked 2026-12-16",
+      "zh-Hant": "每日更新 · 2026-12-16 確認"
     },
     "hub.calendar.card": {
       "ko": "일정 22건 · 월간 달력 · 픽업·점검·코드 만료 · 내 시간대 환산",
@@ -2314,9 +2314,9 @@
       "zh-Hant": "儲存於瀏覽器 · 2026-12-15 上線"
     },
     "hub.my.card": {
-      "ko": "즐겨찾기·최근 방문 · 일일 숙제 체크 · 보유 캐릭터·내 파티 · 안 쓴 리딤 코드 · 다가오는 일정",
-      "en": "Favourites and recents · daily task checks · owned characters and parties · unused codes · upcoming events",
-      "zh-Hant": "收藏與最近瀏覽 · 每日任務勾選 · 持有角色與隊伍 · 未用兌換碼 · 即將到期行程"
+      "ko": "즐겨찾기·최근 방문 · 일일 숙제 체크 · 보유 캐릭터·내 파티 · 안 쓴 리딤 코드 · 다가오는 일정 · 게임 비서",
+      "en": "Favourites and recents · daily task checks · owned characters and parties · unused codes · upcoming events · game advisor",
+      "zh-Hant": "收藏與最近瀏覽 · 每日任務勾選 · 持有角色與隊伍 · 未用兌換碼 · 即將到期行程 · 遊戲助手"
     },
     "hub.my.genre": {
       "ko": "대시보드 · 유틸리티",
@@ -2343,10 +2343,15 @@
       "en": "Codes & schedule",
       "zh-Hant": "兌換碼與行程"
     },
+    "hub.my.mod.advisor": {
+      "ko": "게임 비서",
+      "en": "Game Advisor",
+      "zh-Hant": "遊戲助手"
+    },
     "hub.feed.note": {
-      "ko": "매일 갱신 · 2026-12-15 확인",
-      "en": "Updated daily · checked 2026-12-15",
-      "zh-Hant": "每日更新 · 2026-12-15 確認"
+      "ko": "매일 갱신 · 2026-12-16 확인",
+      "en": "Updated daily · checked 2026-12-16",
+      "zh-Hant": "每日更新 · 2026-12-16 確認"
     },
     "hub.feed.card": {
       "ko": "게임 11종 최신 업데이트 15건 · 패치·점검·출시 타임라인 · 이번 주 필터 · 공식 공지 출처",

@@ -1101,6 +1101,27 @@
             "coupon",
             "schedule"
           ]
+        },
+        {
+          "label": {
+            "ko": "게임 비서 — 오늘 뭐부터 할까",
+            "en": "Game Advisor — what to do next",
+            "zh-Hant": "遊戲助手 — 今天先做什麼"
+          },
+          "href": "#tab-advisor",
+          "cat": "tool",
+          "aliases": [
+            "게임 비서",
+            "비서",
+            "AI 게임 비서",
+            "파티 추천",
+            "오늘 뭐할까",
+            "뭐부터",
+            "추천 루트",
+            "advisor",
+            "game advisor",
+            "what to do"
+          ]
         }
       ]
     },
