@@ -854,7 +854,7 @@
         "data": "live"
       },
       "since": "2026-12-15",
-      "updated": "2026-12-15",
+      "updated": "2026-12-16",
       "aliases": [
         "리딤 코드",
         "리딤코드",
@@ -872,9 +872,9 @@
       "tools": [
         {
           "label": {
-            "ko": "활성 리딤 코드 35개",
-            "en": "35 live redeem codes",
-            "zh-Hant": "35 組有效兌換碼"
+            "ko": "활성 리딤 코드 34개",
+            "en": "34 live redeem codes",
+            "zh-Hant": "34 組有效兌換碼"
           },
           "href": "#tab-active",
           "cat": "tool",
@@ -1011,7 +1011,7 @@
         "data": "live"
       },
       "since": "2026-12-15",
-      "updated": "2026-12-15",
+      "updated": "2026-12-16",
       "aliases": [
         "MY NEXA",
         "마이 넥사",
@@ -1137,7 +1137,7 @@
         "data": "live"
       },
       "since": "2026-12-15",
-      "updated": "2026-12-15",
+      "updated": "2026-12-16",
       "aliases": [
         "업데이트",
         "패치",
