@@ -825,7 +825,9 @@ class Site:
             entry = games_by_slug.get(slug)
             if entry is None:
                 continue
-            links.append((entry.title(lang), self.url(lang, entry, "home"),
+            key = f"nav.{entry.slug.replace('-', '')}"
+            label = self.P.get(key, lang) if self.P.has(key) else entry.title(lang)
+            links.append((label, self.url(lang, entry, "home"),
                           game is not None and game.slug == slug))
         links.append((self.P.get("nav.guides", lang), self.static_url(lang, "guides"),
                       page in ("guides", "guide")))
@@ -3006,7 +3008,8 @@ ul{{list-style:none;padding:0;display:flex;gap:1rem}} a{{color:{esc(game.theme_v
             text = (text.replace("{{ORIGIN}}", self.origin)
                         .replace("{{BASE}}", self.base_path)
                         .replace("{{SITE_NAME}}", self.site_name)
-                        .replace("{{BUILD_DATE}}", self.build_date))
+                        .replace("{{BUILD_DATE}}", self.build_date)
+                        .replace("{{BUILD_ID}}", self.build_id))
             leftover = re.findall(r"\{\{[A-Za-z_]+\}\}", text)
             if leftover:
                 die(f"site/extra/{rel}: 치환되지 않은 자리표시자 {', '.join(sorted(set(leftover)))}")
