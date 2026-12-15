@@ -343,6 +343,11 @@
       "en": "Data pending",
       "zh-Hant": "資料籌備中"
     },
+    "hub.card.guides_ready": {
+      "ko": "가이드 공개",
+      "en": "Guides live",
+      "zh-Hant": "攻略已公開"
+    },
     "hub.card.open": {
       "ko": "열기",
       "en": "Open",
@@ -672,6 +677,11 @@
       "ko": "출시!",
       "en": "Live now",
       "zh-Hant": "已上市"
+    },
+    "home.cta.read_guide": {
+      "ko": "공략 읽기",
+      "en": "Read the guide",
+      "zh-Hant": "閱讀攻略"
     },
     "home.meta.release": {
       "ko": "출시일",
@@ -1458,6 +1468,16 @@
       "en": "Map",
       "zh-Hant": "地圖"
     },
+    "guide.tag.leonida": {
+      "ko": "레오니다",
+      "en": "Leonida",
+      "zh-Hant": "雷歐尼達"
+    },
+    "guide.tag.price": {
+      "ko": "가격",
+      "en": "Price",
+      "zh-Hant": "價格"
+    },
     "guide.tag.world": {
       "ko": "세계관",
       "en": "World",
@@ -1527,6 +1547,16 @@
       "ko": "천장",
       "en": "Pity",
       "zh-Hant": "保底"
+    },
+    "guide.tag.reroll": {
+      "ko": "리세마라",
+      "en": "Reroll",
+      "zh-Hant": "首抽刷取"
+    },
+    "guide.tag.banner": {
+      "ko": "공연·뽑기",
+      "en": "Banners",
+      "zh-Hant": "抽取"
     },
     "hub.card.ko_only": {
       "ko": "한국어 허브",

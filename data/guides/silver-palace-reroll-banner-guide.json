@@ -1,0 +1,902 @@
+{
+  "slug": "silver-palace-reroll-banner-guide",
+  "game": null,
+  "published_at": "2026-12-15",
+  "updated_at": "2026-12-15",
+  "tags": [
+    "silver-palace",
+    "reroll",
+    "banner",
+    "pity",
+    "beginner",
+    "start-here"
+  ],
+  "title": {
+    "ko": "실버 팰리스 리세마라 방법과 뽑기 우선순위 총정리 (1.0 기준)",
+    "en": "Silver Palace reroll guide: beginner banner targets, pity and when to stop (1.0)",
+    "zh-Hant": "《白銀之城》首抽指南：新手表演目標、保底與收手時機（1.0）"
+  },
+  "summary": {
+    "ko": "실버 팰리스 리세마라는 필수가 아닙니다. 초보자 공연 50회 안에 5성이 확정되고, 14일 접속만 해도 5성 신시아 2세와 전용 모티브가 무료로 들어옵니다. 그래도 처음부터 좋은 계정으로 시작하고 싶을 때를 위해 방법과 소요 시간, 공연별 천장, 누구를 노리고 언제 멈춰야 하는지를 출시 방송과 커뮤니티 자료로 확인한 범위에서 정리했습니다.",
+    "en": "Rerolling in Silver Palace is not mandatory. A 5-star is guaranteed within 50 Beginner Performance summons, and 5-star Cynthia II along with her signature Motif are given for free just by logging in for 14 days. However, for those who want to start with a strong account, we have summarized the method, time required, pity systems for each performance, and target characters based on launch broadcasts and community data.",
+    "zh-Hant": "《白銀之城》並非必須進行首抽。新手表演 50 次內必得 5 星角色，且只需登入 14 天即可免費獲得 5 星角色辛西亞二世及其專屬物。若想以更強的帳號開局，本文根據上市直播與社群資料，整理了首抽方法、所需時間、各表演保底機制以及推薦目標。"
+  },
+  "sections": [
+    {
+      "id": "short-answer",
+      "title": {
+        "ko": "한 줄 결론",
+        "en": "One-line Conclusion",
+        "zh-Hant": "一句話總結"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "리세마라는 선택입니다. 게임이 무료 5성 한 명과 확정 5성 한 명을 이미 주기 때문에, 하지 않아도 스토리를 진행하는 데 문제가 없습니다. 다만 한정 캐릭터 신데렐라를 처음부터 쓰고 싶거나, 상설 5성 중 원하는 캐릭터가 정해져 있을 때만 하면 됩니다.",
+            "en": "Rerolling is optional. Since the game provides one free 5-star and one guaranteed 5-star, there are no issues progressing through the story without it. You should only reroll if you want to use the limited character Cinderella from the start or if you have a specific permanent 5-star character in mind.",
+            "zh-Hant": "首抽是可選項。由於遊戲已贈送一名免費 5 星與一名保底 5 星，不刷首抽也不影響劇情推進。僅在想從開局就使用限定角色仙蒂瑞拉，或有特定想要的常駐 5 星角色時才建議進行。"
+          }
+        },
+        {
+          "type": "table",
+          "head": [
+            {
+              "ko": "상황",
+              "en": "Situation",
+              "zh-Hant": "情況"
+            },
+            {
+              "ko": "권장",
+              "en": "Recommendation",
+              "zh-Hant": "建議"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "ko": "빨리 시작하고 싶다",
+                "en": "Want to start quickly",
+                "zh-Hant": "想趕快開始遊戲"
+              },
+              {
+                "ko": "리세마라 없이 시작. 14일 접속으로 신시아 2세와 전용 모티브를 받고 초보자 공연 50회를 돌립니다.",
+                "en": "Start without rerolling. Receive Cynthia II and her signature Motif via the 14-day login and complete 50 Beginner Performance summons.",
+                "zh-Hant": "不刷首抽直接開始。透過 14 天登入領取辛西亞二世及其專屬物，並完成 50 次新手表演。"
+              }
+            ],
+            [
+              {
+                "ko": "한정 딜러를 처음부터 갖고 싶다",
+                "en": "Want a limited DPS from the start",
+                "zh-Hant": "想從開局就擁有限定輸出"
+              },
+              {
+                "ko": "신데렐라가 나올 때까지 계정을 새로 만들어 뽑기를 반복합니다. 나오면 그 계정으로 시작합니다.",
+                "en": "Create new accounts and repeat summons until you get Cinderella. Start the game once you obtain her.",
+                "zh-Hant": "重複創建新帳號並進行召喚，直到獲得仙蒂瑞拉為止。抽到後即可開始遊戲。"
+              }
+            ],
+            [
+              {
+                "ko": "상설 5성 중 원하는 캐릭터가 있다",
+                "en": "Want a specific permanent 5-star",
+                "zh-Hant": "常駐 5 星中有心儀的角色"
+              },
+              {
+                "ko": "틴즐리나 그라티아, 렉스가 나올 때까지 반복합니다. 모르가네는 팀을 정해 두었을 때만 노립니다.",
+                "en": "Repeat until you get Tinsley, Gratia, or Rex. Only aim for Morgane if you have a specific team planned.",
+                "zh-Hant": "重複刷取直到獲得廷斯利、格拉蒂亞或雷克斯。僅在已規劃好隊伍的情況下才考慮摩根妮。"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": {
+            "ko": "이 글의 확률과 천장 수치는 1.0 출시 방송과 커뮤니티 정리 자료에서 확인한 값입니다. 패치로 바뀔 수 있으니 인게임 공연 화면의 확률 표기를 함께 확인하세요.",
+            "en": "The probability and pity figures in this article are based on the 1.0 launch broadcast and community data. These may change with patches, so please check the probability display on the in-game Performance screen.",
+            "zh-Hant": "本文中的機率與保底數值參考自 1.0 上市直播與社群整理資料。數值可能隨更新變動，請以遊戲內表演介面的機率標示為準。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "how-reroll-works",
+      "title": {
+        "ko": "리세마라 방법과 걸리는 시간",
+        "en": "Reroll Method and Time Required",
+        "zh-Hant": "首抽方法與所需時間"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "실버 팰리스는 게스트 로그인을 지원하지 않습니다. 그래서 리세마라는 계정을 지우고 다시 만드는 방식이 아니라, 새 계정으로 처음부터 다시 시작하는 방식입니다. 계정마다 이메일이 하나씩 필요합니다.",
+            "en": "Silver Palace does not support guest login. Therefore, rerolling involves starting fresh with a new account rather than deleting and recreating one. Each account requires a unique email address.",
+            "zh-Hant": "《白銀之城》不支援訪客登入。因此，首抽並非刪除帳號後重建，而是使用新帳號重新開始。每個帳號都需要一個獨立的電子郵件地址。"
+          }
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            {
+              "ko": "새 이메일로 계정을 만들고 게임을 시작합니다. 기존 계정은 로그아웃합니다.",
+              "en": "Log out of your current account and start the game by creating a new account with a different email.",
+              "zh-Hant": "登出目前帳號，使用新郵件創建帳號並開始遊戲。"
+            },
+            {
+              "ko": "튜토리얼을 진행해 추리(뽑기) 시스템이 열릴 때까지 갑니다.",
+              "en": "Progress through the tutorial until the summon (Performance) system unlocks.",
+              "zh-Hant": "進行教學直到開啟抽取（表演）系統。"
+            },
+            {
+              "ko": "우편함과 출석 보상, 초보자 지원 재화를 받습니다.",
+              "en": "Collect rewards from the mailbox, attendance, and beginner support resources.",
+              "zh-Hant": "領取郵件、簽到獎勵與新手支援物資。"
+            },
+            {
+              "ko": "초보자 공연과 한정 공연에 재화를 씁니다.",
+              "en": "Spend your resources on Beginner Performance and Limited Performance summons.",
+              "zh-Hant": "將資源投入新手表演與限定表演。"
+            },
+            {
+              "ko": "결과를 보고 계정을 유지할지 정합니다. 마음에 들지 않으면 새 계정으로 1번부터 다시 합니다.",
+              "en": "Decide whether to keep the account based on the results. If unsatisfied, start over from step 1 with a new account.",
+              "zh-Hant": "根據結果決定是否保留帳號。若不滿意，請使用新帳號從第 1 步開始重複。"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            {
+              "ko": "항목",
+              "en": "Item",
+              "zh-Hant": "項目"
+            },
+            {
+              "ko": "커뮤니티 측정값",
+              "en": "Community estimate",
+              "zh-Hant": "社群測量值"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "ko": "우편함이 열릴 때까지",
+                "en": "Until the mailbox unlocks",
+                "zh-Hant": "直到開啟信箱"
+              },
+              {
+                "ko": "약 15~20분",
+                "en": "About 15–20 minutes",
+                "zh-Hant": "約 15～20 分鐘"
+              }
+            ],
+            [
+              {
+                "ko": "뽑기가 열릴 때까지",
+                "en": "Until summons unlock",
+                "zh-Hant": "直到開啟抽取"
+              },
+              {
+                "ko": "약 30분~1시간",
+                "en": "About 30–60 minutes",
+                "zh-Hant": "約 30 分鐘～1 小時"
+              }
+            ],
+            [
+              {
+                "ko": "새 계정에서 바로 쓸 수 있는 뽑기",
+                "en": "Summons available on a new account",
+                "zh-Hant": "新帳號可直接使用的抽取次數"
+              },
+              {
+                "ko": "한정 공연 10회, 초보자 공연 20회 수준",
+                "en": "Around 10 Limited Performance and 20 Beginner Performance pulls",
+                "zh-Hant": "限定表演約 10 次、新手表演約 20 次"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "한 번에 30분에서 1시간이 걸리기 때문에, 여러 번 반복하면 반나절이 사라집니다. 리세마라를 한다면 목표를 하나로 정하고, 그 목표가 나오지 않으면 두세 번 안에 접는 편이 낫습니다.",
+            "en": "One attempt takes 30–60 minutes, so repeating it can eat half a day. If you reroll, pick a single goal and give up after two or three attempts.",
+            "zh-Hant": "一次約需 30 分鐘到 1 小時，重複多次會耗掉半天。若要刷首抽，請只設定一個目標，兩三次內沒出現就收手。"
+          }
+        },
+        {
+          "type": "note",
+          "text": {
+            "ko": "출시 직후에는 한정 공연이 열려 있어 신데렐라를 노릴 수 있지만, 이 공연은 2027년 1월 4일 11:59(서버 시간)에 끝납니다. 그 뒤에 시작하는 계정은 다른 한정 캐릭터를 기준으로 판단해야 합니다.",
+            "en": "The limited Performance is live right after launch, so Cinderella can be targeted, but it ends on January 4, 2027 at 11:59 (server time). Accounts started after that should be judged on the next limited character.",
+            "zh-Hant": "上市後緊接著開放限定表演，因此可以鎖定仙蒂瑞拉，但該表演將於 2027 年 1 月 4 日 11:59（伺服器時間）結束。之後才開始的帳號須以其他限定角色為判斷基準。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "banners-and-pity",
+      "title": {
+        "ko": "공연 종류와 천장",
+        "en": "Types of Performance and pity",
+        "zh-Hant": "表演種類與保底"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "실버 팰리스의 뽑기는 공연(Performance)이라는 이름으로 나뉩니다. 캐릭터 공연과 모티브(전용 무기) 공연이 따로 있고, 천장도 따로 쌓입니다.",
+            "en": "Silver Palace splits its draws into Performances. Character Performances and Motif (signature weapon) Performances are separate, and their pity counts build separately.",
+            "zh-Hant": "《白銀之城》的抽取以「表演」區分。角色表演與 Motif（專用武器）表演各自獨立，保底次數也分開累積。"
+          }
+        },
+        {
+          "type": "table",
+          "head": [
+            {
+              "ko": "공연",
+              "en": "Performance",
+              "zh-Hant": "表演"
+            },
+            {
+              "ko": "확정까지",
+              "en": "Guarantee at",
+              "zh-Hant": "保底次數"
+            },
+            {
+              "ko": "기본 확률",
+              "en": "Base rate",
+              "zh-Hant": "基本機率"
+            },
+            {
+              "ko": "이월",
+              "en": "Carry-over",
+              "zh-Hant": "繼承"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "ko": "한정 캐릭터 공연",
+                "en": "Limited character Performance",
+                "zh-Hant": "限定角色表演"
+              },
+              {
+                "ko": "100회",
+                "en": "100 pulls",
+                "zh-Hant": "100 次"
+              },
+              {
+                "ko": "5성 0.4% (픽업 기준)",
+                "en": "0.4% for the 5-star pickup",
+                "zh-Hant": "5 星 0.4%（UP 對象）"
+              },
+              {
+                "ko": "남은 횟수가 다음 한정 캐릭터 공연으로 이월",
+                "en": "Remaining count carries to the next limited character Performance",
+                "zh-Hant": "剩餘次數繼承至下次限定角色表演"
+              }
+            ],
+            [
+              {
+                "ko": "한정 모티브 공연",
+                "en": "Limited Motif Performance",
+                "zh-Hant": "限定 Motif 表演"
+              },
+              {
+                "ko": "80회",
+                "en": "80 pulls",
+                "zh-Hant": "80 次"
+              },
+              {
+                "ko": "5성 0.4%",
+                "en": "0.4% for the 5-star",
+                "zh-Hant": "5 星 0.4%"
+              },
+              {
+                "ko": "남은 횟수가 다음 한정 모티브 공연으로 이월",
+                "en": "Remaining count carries to the next limited Motif Performance",
+                "zh-Hant": "剩餘次數繼承至下次限定 Motif 表演"
+              }
+            ],
+            [
+              {
+                "ko": "상설 캐릭터 공연",
+                "en": "Permanent character Performance",
+                "zh-Hant": "常駐角色表演"
+              },
+              {
+                "ko": "80회",
+                "en": "80 pulls",
+                "zh-Hant": "80 次"
+              },
+              {
+                "ko": "5성 0.8%",
+                "en": "0.8% for a 5-star",
+                "zh-Hant": "5 星 0.8%"
+              },
+              {
+                "ko": "이월 없음. 누적 200회에 상설 5성 1명 선택",
+                "en": "No carry-over. At 200 pulls you choose one permanent 5-star.",
+                "zh-Hant": "不繼承。累計 200 次可自選一名常駐 5 星。"
+              }
+            ],
+            [
+              {
+                "ko": "초보자 공연",
+                "en": "Beginner Performance",
+                "zh-Hant": "新手表演"
+              },
+              {
+                "ko": "50회 안에 5성 1명 확정",
+                "en": "One 5-star guaranteed within 50 pulls",
+                "zh-Hant": "50 次內必得 1 名 5 星"
+              },
+              {
+                "ko": "상설과 동일",
+                "en": "Same as the permanent banner",
+                "zh-Hant": "與常駐相同"
+              },
+              {
+                "ko": "50회를 다 쓰면 공연이 사라짐",
+                "en": "The banner disappears once all 50 pulls are used",
+                "zh-Hant": "50 次用盡後表演即消失"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "한정 캐릭터 공연과 한정 모티브 공연의 이월은 같은 종류끼리만 됩니다. 캐릭터 공연에서 쌓은 횟수가 모티브 공연으로 넘어가지는 않습니다.",
+              "en": "Pity carries only between Performances of the same kind. Counts built on a character Performance do not move to a Motif Performance.",
+              "zh-Hant": "繼承僅限同類表演之間。角色表演累積的次數不會轉移到 Motif 表演。"
+            },
+            {
+              "ko": "상설 공연은 200회를 채우면 상설 5성 캐릭터 중 하나를 직접 고를 수 있습니다. 리세마라로 얻은 캐릭터와 별개로 쌓이는 누적 보상입니다.",
+              "en": "Filling 200 permanent pulls lets you choose one permanent 5-star outright. It stacks separately from anything you pulled while rerolling.",
+              "zh-Hant": "常駐表演累計 200 次可自選一名常駐 5 星角色，與首抽取得的角色分開累積。"
+            },
+            {
+              "ko": "뽑기 재화는 공연 종류별로 나뉩니다. 같은 이름의 재화만 쓸 수 있으니 결제·사용 전에 공연 화면의 재화 이름을 확인하세요.",
+              "en": "Draw currency is split by Performance type. Only the matching currency can be spent, so check the currency name on the Performance screen before you spend or pay.",
+              "zh-Hant": "抽取資源依表演種類區分，只能使用同名的資源；付費或使用前請先確認表演畫面上的資源名稱。"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": {
+            "ko": "확률과 천장은 출시 방송과 커뮤니티 정리 자료를 종합한 값입니다. 천장 표기와 실제 남은 횟수는 인게임 화면이 우선입니다.",
+            "en": "Rates and pity combine the launch broadcast with community write-ups. The in-game screen takes precedence for pity labels and remaining counts.",
+            "zh-Hant": "機率與保底為上市直播與社群整理資料的綜合值；保底標示與實際剩餘次數以遊戲內畫面為準。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beginner-banner",
+      "title": {
+        "ko": "초보자 공연: 50회 안에 5성 확정",
+        "en": "Beginner Performance: a 5-star within 50 pulls",
+        "zh-Hant": "新手表演：50 次內必得 5 星"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "초보자 공연은 10연차만 돌릴 수 있고, 총 50회까지 쓸 수 있습니다. 그 안에 5성이 한 명 확정으로 나오고, 나오는 인물은 다음 다섯 명 중 하나입니다.",
+            "en": "The Beginner Performance only accepts ten-pulls and can be used up to 50 pulls in total. One 5-star is guaranteed inside that, drawn from five characters.",
+            "zh-Hant": "新手表演只能進行十連抽，最多可用 50 次，其中必得一名 5 星，人選為下列五人之一。"
+          }
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "틴즐리 — 스턴을 빠르게 쌓는 격파 역할. 딜까지 되어 팀을 가리지 않습니다.",
+              "en": "Tinsley — a breaker who builds stun fast and still deals damage, so she fits any team.",
+              "zh-Hant": "廷斯利 — 快速累積暈眩的擊破角色，自身也有輸出，不挑隊伍。"
+            },
+            {
+              "ko": "그라티아 — 보호막과 회복을 담당하는 생존 역할. 초반 보스에서 안정감이 큽니다.",
+              "en": "Gratia — the sustain role, with shields and healing; steady against early bosses.",
+              "zh-Hant": "格拉蒂亞 — 負責護盾與治療的生存角色，在初期首領戰中特別穩定。"
+            },
+            {
+              "ko": "렉스 — 번개 속성 공명 딜러. 맞춰 쓸 서포터를 4성으로 구하기 쉽습니다.",
+              "en": "Rex — a Fulmen resonance DPS; the 4-star supports he wants are easy to get.",
+              "zh-Hant": "雷克斯 — 雷屬性共鳴輸出，搭配的 4 星輔助容易取得。"
+            },
+            {
+              "ko": "모르가네 — 공명 딜러를 보조하는 서포터. 팀을 정해 두었을 때 값이 있습니다.",
+              "en": "Morgane — a support for resonance DPS; worth it when the team is already planned.",
+              "zh-Hant": "摩根妮 — 共鳴輸出的輔助，適合已規劃好隊伍時使用。"
+            },
+            {
+              "ko": "신시아 2세 — 범용 서포터. 14일 접속 보상으로 무료로 받을 수 있습니다.",
+              "en": "Cynthia II — a general-purpose support, free from the 14-day login rewards.",
+              "zh-Hant": "辛西亞二世 — 泛用輔助，透過 14 天登入獎勵免費獲得。"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "출시 기념으로 10연차 비용이 20% 할인됩니다. 10연차에 재화 8개, 50회를 다 채우면 40개가 듭니다.",
+              "en": "The ten-pull costs 20% less during the launch period: 8 units per ten-pull, 40 to finish all 50 pulls.",
+              "zh-Hant": "上市紀念期間十連抽費用打八折：每次十連 8 個資源，抽滿 50 次共需 40 個。"
+            },
+            {
+              "ko": "누가 나올지는 정할 수 없습니다. 원하는 한 명을 정해 두고, 50회 안에 나오지 않으면 계정을 새로 만드는 방식으로 리세마라를 합니다.",
+              "en": "You cannot choose who appears. Pick one target and, if it does not show within 50 pulls, reroll with a new account.",
+              "zh-Hant": "無法指定出現的角色。先設定一名目標，若 50 次內未出現，就創新帳號重刷。"
+            },
+            {
+              "ko": "50회를 다 쓰면 이 공연은 다시 열리지 않습니다. 재화가 모자란 상태로 50회를 채우면 손해이므로, 재화를 먼저 확보하고 돌리세요.",
+              "en": "Once the 50 pulls are gone the banner never returns. Filling 50 pulls short of currency is a loss, so secure the currency first.",
+              "zh-Hant": "50 次用盡後此表演不會再開放。資源不足卻硬抽滿 50 次會吃虧，請先備妥資源。"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": {
+            "ko": "초보자 공연의 대상 다섯 명과 50회 확정은 출시 FAQ와 출시 방송에서 확인된 내용입니다. 20% 할인은 출시 기념 기간 한정입니다.",
+            "en": "The five characters and the 50-pull guarantee come from the launch FAQ and launch broadcast. The 20% discount is limited to the launch period.",
+            "zh-Hant": "新手表演的五名人選與 50 次保底為上市 FAQ 與上市直播確認的內容；八折優惠僅限上市紀念期間。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "who-to-target",
+      "title": {
+        "ko": "누구를 노릴까",
+        "en": "Who to aim for",
+        "zh-Hant": "該鎖定誰"
+      },
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            {
+              "ko": "목표",
+              "en": "Target",
+              "zh-Hant": "目標"
+            },
+            {
+              "ko": "평가",
+              "en": "Verdict",
+              "zh-Hant": "評價"
+            },
+            {
+              "ko": "이유",
+              "en": "Why",
+              "zh-Hant": "理由"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "ko": "신데렐라 (한정)",
+                "en": "Cinderella (limited)",
+                "zh-Hant": "仙蒂瑞拉（限定）"
+              },
+              {
+                "ko": "최우선",
+                "en": "Top priority",
+                "zh-Hant": "最優先"
+              },
+              {
+                "ko": "불 속성 메인 딜러. 궁극기로 강화 상태에 들어가 화력을 몰아넣습니다. 한정이라 다시 나올 때까지 기다려야 하고, 초반에 뽑히면 이후 한정 재화를 아낄 수 있습니다.",
+                "en": "An Ignis main DPS who enters an empowered state with her Ultimate and dumps damage. She is limited, so otherwise you wait for a rerun, and pulling her early saves limited currency later.",
+                "zh-Hant": "火屬性主輸出，以終極技進入強化狀態後集中輸出。因屬限定，錯過只能等復刻；開局抽到可省下後續限定資源。"
+              }
+            ],
+            [
+              {
+                "ko": "틴즐리 (상설)",
+                "en": "Tinsley (permanent)",
+                "zh-Hant": "廷斯利（常駐）"
+              },
+              {
+                "ko": "바로 시작",
+                "en": "Start now",
+                "zh-Hant": "可直接開局"
+              },
+              {
+                "ko": "스턴을 빠르게 쌓으면서 본인 딜도 됩니다. 어떤 한정 딜러를 뽑아도 팀에 넣을 수 있어 오래 씁니다.",
+                "en": "She builds stun quickly and deals her own damage. Whatever limited DPS you pull later, she only fits the team better, so she lasts.",
+                "zh-Hant": "快速累積暈眩且自身有輸出，不論之後抽到哪位限定輸出都能入隊，使用壽命長。"
+              }
+            ],
+            [
+              {
+                "ko": "그라티아 (상설)",
+                "en": "Gratia (permanent)",
+                "zh-Hant": "格拉蒂亞（常駐）"
+              },
+              {
+                "ko": "바로 시작",
+                "en": "Start now",
+                "zh-Hant": "可直接開局"
+              },
+              {
+                "ko": "보호막과 회복, 궁극기 충전, 피해 증폭을 한 번에 줍니다. 필드 점유가 짧아 메인 딜러를 계속 굴릴 수 있습니다.",
+                "en": "Shields, healing, Ultimate charge and damage amplification in one kit, with little field time so your main DPS keeps playing.",
+                "zh-Hant": "一次提供護盾、治療、終極技能充能與傷害增幅，佔場時間短，主輸出可以持續輸出。"
+              }
+            ],
+            [
+              {
+                "ko": "렉스 (상설)",
+                "en": "Rex (permanent)",
+                "zh-Hant": "雷克斯（常駐）"
+              },
+              {
+                "ko": "취향에 따라",
+                "en": "By preference",
+                "zh-Hant": "依喜好"
+              },
+              {
+                "ko": "번개 속성 공명 딜러. 4성 서포터 그림과 조합이 좋아 저비용 팀을 짤 수 있습니다. 전용 모티브가 있으면 성능이 크게 오릅니다.",
+                "en": "A Fulmen resonance DPS. Grimm, a 4-star support, pairs well, so a cheap team works; his signature Motif raises him a lot.",
+                "zh-Hant": "雷屬性共鳴輸出，搭配 4 星輔助格林即可組成低價隊伍；擁有專屬 Motif 時性能提升明顯。"
+              }
+            ],
+            [
+              {
+                "ko": "모르가네 (상설)",
+                "en": "Morgane (permanent)",
+                "zh-Hant": "摩根妮（常駐）"
+              },
+              {
+                "ko": "조건부",
+                "en": "Situational",
+                "zh-Hant": "視情況"
+              },
+              {
+                "ko": "공명 딜러 보조. 다만 출시 시점 공명 딜러들은 각자 전용 서포터가 있어 우선순위가 낮습니다.",
+                "en": "She buffs resonance DPS, but at launch the resonance DPS units already have dedicated supports, so she ranks lower.",
+                "zh-Hant": "可強化共鳴輸出，但上市時的共鳴輸出角色各自都有專用輔助，因此優先度較低。"
+              }
+            ],
+            [
+              {
+                "ko": "신시아 2세 (상설)",
+                "en": "Cynthia II (permanent)",
+                "zh-Hant": "辛西亞二世（常駐）"
+              },
+              {
+                "ko": "노리지 않음",
+                "en": "Not a reroll target",
+                "zh-Hant": "不列入首抽目標"
+              },
+              {
+                "ko": "14일 접속 보상으로 본체와 전용 모티브를 무료로 받습니다. 리세마라 목표에서 빼세요.",
+                "en": "The 14-day login gives her and her signature Motif free. Take her off your reroll list.",
+                "zh-Hant": "14 天登入獎勵即贈本體與專屬 Motif，請從首抽目標中排除。"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "정리하면 신데렐라가 나오면 그대로 시작하고, 상설에서 고를 수 있다면 틴즐리나 그라티아가 가장 무난합니다. 렉스는 번개 팀을 처음부터 만들고 싶을 때만 노리면 됩니다.",
+            "en": "In short: keep any account that pulls Cinderella, and if you can choose among permanent characters, Tinsley or Gratia are the safest. Aim for Rex only if you want a Fulmen team from day one.",
+            "zh-Hant": "總結：抽到仙蒂瑞拉就直接開局；若能在常駐中挑選，廷斯利或格拉蒂亞最穩妥。只有在想從一開始組雷屬性隊伍時才鎖定雷克斯。"
+          }
+        },
+        {
+          "type": "note",
+          "text": {
+            "ko": "등급 평가는 출시 직후 커뮤니티 정리(Prydwen, 각 언어권 공략 사이트)를 참고했습니다. 밸런스 패치로 순위가 바뀔 수 있습니다.",
+            "en": "Tier ratings follow community write-ups from launch week (Prydwen and per-language guide sites). Balance patches can move them.",
+            "zh-Hant": "等級評價參考上市初期社群整理（Prydwen 及各語言攻略網站），平衡性調整後可能變動。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "currency",
+      "title": {
+        "ko": "재화 관리: 리액터 결정은 아껴 씁니다",
+        "en": "Currency: save your Reactor Crystals",
+        "zh-Hant": "資源管理：節省反應爐結晶"
+      },
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "리액터 결정 160개가 뽑기 1회입니다. 이 결정은 한정 캐릭터와 한정 모티브를 위해 남겨 두는 것이 기본입니다.",
+              "en": "160 Reactor Crystals buy one pull. By default, save the crystals for limited characters and limited Motifs.",
+              "zh-Hant": "反應爐結晶 160 個可抽 1 次。原則上請將結晶留給限定角色與限定 Motif。"
+            },
+            {
+              "ko": "상설 공연을 빨리 돌리려고 리액터 결정을 쓰지 마세요. 상설 캐릭터는 초보자 공연과 누적 200회 선택으로도 채울 수 있습니다.",
+              "en": "Do not spend Reactor Crystals to speed up the permanent banner; permanent characters also come from the Beginner Performance and the 200-pull selector.",
+              "zh-Hant": "不要為了加快常駐表演而使用反應爐結晶；常駐角色也可透過新手表演與累計 200 次自選補齊。"
+            },
+            {
+              "ko": "출시 쿠폰과 우편 보상으로 들어오는 뽑기 재화를 먼저 쓰고, 그것으로 부족할 때만 결정을 씁니다.",
+              "en": "Spend the draw currency that arrives from launch coupons and mailbox rewards first, and dip into crystals only when that runs out.",
+              "zh-Hant": "先使用上市兌換碼與信箱獎勵取得的抽取資源，不足時才動用結晶。"
+            },
+            {
+              "ko": "리세마라를 여러 번 하면 계정마다 쿠폰을 다시 써야 합니다. 쿠폰은 캐릭터당 1회이므로 새 계정에서도 한 번씩 쓸 수 있습니다.",
+              "en": "If you reroll several times you have to re-enter the coupon on each account; it is once per character, so every new account can use it once.",
+              "zh-Hant": "多次刷首抽時，每個帳號都要重新輸入兌換碼；兌換碼每個角色限用一次，新帳號同樣可各用一次。"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": {
+            "ko": "쿠폰 SILVERPALACE1214는 2026년 12월 22일 00:59(KST)까지 쓸 수 있습니다. 기한이 지나면 새 계정에서도 받을 수 없습니다.",
+            "en": "Coupon SILVERPALACE1214 works until December 22, 2026 at 00:59 (KST). After that a new account cannot claim it either.",
+            "zh-Hant": "兌換碼 SILVERPALACE1214 可使用至 2026 年 12 月 22 日 00:59（KST），逾期後新帳號也無法領取。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "when-to-stop",
+      "title": {
+        "ko": "언제 멈출까",
+        "en": "When to stop",
+        "zh-Hant": "何時收手"
+      },
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            {
+              "ko": "결과",
+              "en": "Result",
+              "zh-Hant": "結果"
+            },
+            {
+              "ko": "판단",
+              "en": "Call",
+              "zh-Hant": "判斷"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "ko": "신데렐라 + 상설 5성",
+                "en": "Cinderella plus a permanent 5-star",
+                "zh-Hant": "仙蒂瑞拉＋常駐 5 星"
+              },
+              {
+                "ko": "최상. 바로 시작",
+                "en": "Best case. Start.",
+                "zh-Hant": "最佳，直接開局"
+              }
+            ],
+            [
+              {
+                "ko": "신데렐라 1명",
+                "en": "Cinderella alone",
+                "zh-Hant": "僅仙蒂瑞拉"
+              },
+              {
+                "ko": "충분. 여기서 멈춤",
+                "en": "Enough. Stop here.",
+                "zh-Hant": "已足夠，就此停止"
+              }
+            ],
+            [
+              {
+                "ko": "틴즐리 또는 그라티아",
+                "en": "Tinsley or Gratia",
+                "zh-Hant": "廷斯利或格拉蒂亞"
+              },
+              {
+                "ko": "바로 시작해도 되는 결과",
+                "en": "Good enough to start",
+                "zh-Hant": "可以直接開局的結果"
+              }
+            ],
+            [
+              {
+                "ko": "모르가네 또는 신시아 2세 중복",
+                "en": "Morgane, or a duplicate Cynthia II",
+                "zh-Hant": "摩根妮，或辛西亞二世重複"
+              },
+              {
+                "ko": "한두 번 더 시도해 볼 만함",
+                "en": "Worth one or two more tries",
+                "zh-Hant": "可再試一兩次"
+              }
+            ],
+            [
+              {
+                "ko": "5성 없음",
+                "en": "No 5-star",
+                "zh-Hant": "沒有 5 星"
+              },
+              {
+                "ko": "새 계정으로 다시",
+                "en": "Start a new account",
+                "zh-Hant": "換新帳號重來"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "리세마라를 며칠씩 끌면 일일 재화와 접속 보상을 놓칩니다. 하루 안에 끝내는 편이 이득입니다.",
+              "en": "Dragging rerolls out for days costs you daily currency and login rewards. Finishing within a day pays off.",
+              "zh-Hant": "首抽拖上好幾天會漏掉每日資源與登入獎勵，在一天內結束比較有利。"
+            },
+            {
+              "ko": "완벽한 계정을 만들려고 신데렐라와 상설 5성을 동시에 요구하면 확률이 급격히 떨어집니다. 한 가지 조건만 만족해도 시작하세요.",
+              "en": "Demanding Cinderella and a permanent 5-star at once collapses the odds. Start once one condition is met.",
+              "zh-Hant": "同時要求仙蒂瑞拉與常駐 5 星會讓機率大幅下降，只要滿足其中一項就可以開局。"
+            },
+            {
+              "ko": "계정을 여러 개 만들어 두고 나중에 고르는 방식은 추천하지 않습니다. 접속 보상은 계정별로 따로 쌓이고, 본계정 육성이 늦어집니다.",
+              "en": "Keeping several accounts to choose later is not recommended: login rewards accrue per account, and your main account falls behind.",
+              "zh-Hant": "不建議先開多個帳號之後再挑；登入獎勵依帳號各自累積，主帳號的養成會落後。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "still-unknown",
+      "title": {
+        "ko": "아직 확인되지 않은 것",
+        "en": "Not yet confirmed",
+        "zh-Hant": "尚未確認的事項"
+      },
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "다음 한정 캐릭터의 성능과 공연 일정",
+              "en": "The next limited character's kit and banner schedule",
+              "zh-Hant": "下一位限定角色的性能與表演時程"
+            },
+            {
+              "ko": "천장 횟수가 버전마다 초기화되는지 여부",
+              "en": "Whether pity resets between versions",
+              "zh-Hant": "保底次數是否隨版本重置"
+            },
+            {
+              "ko": "리세마라 제한이나 계정 생성 제한 정책",
+              "en": "Any reroll or account-creation limits",
+              "zh-Hant": "首抽或帳號建立限制的政策"
+            },
+            {
+              "ko": "신시아 2세 이후 무료 배포 캐릭터의 일정",
+              "en": "The schedule for free characters after Cynthia II",
+              "zh-Hant": "辛西亞二世之後免費發放角色的時程"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "확인되는 대로 이 글과 수정일을 함께 갱신합니다. 틀린 내용을 발견하면 사이트 문의로 알려 주세요.",
+            "en": "This post and its update date are revised as things are confirmed. If you spot an error, tell us through the site's contact page.",
+            "zh-Hant": "一經確認將同步更新本文與修改日期；若發現錯誤，請透過網站聯絡頁面告知。"
+          }
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": {
+        "ko": "리세마라는 꼭 해야 하나요?",
+        "en": "Do I have to reroll?",
+        "zh-Hant": "一定要刷首抽嗎？"
+      },
+      "a": {
+        "ko": "아니요. 초보자 공연 50회 안에 5성이 확정되고, 14일 접속으로 5성 신시아 2세와 전용 모티브를 무료로 받습니다. 리세마라 없이도 5성 두 명으로 시작합니다.",
+        "en": "No. A 5-star is guaranteed within 50 Beginner Performance pulls, and the 14-day login gives 5-star Cynthia II and her signature Motif free. You start with two 5-stars without rerolling.",
+        "zh-Hant": "不用。新手表演 50 次內必得 5 星，且 14 天登入即免費贈送 5 星辛西亞二世與專屬 Motif，不刷首抽也能以兩名 5 星開局。"
+      }
+    },
+    {
+      "q": {
+        "ko": "게스트 로그인으로 뽑기만 해 보고 지울 수 있나요?",
+        "en": "Can I use guest login to test pulls and then delete the account?",
+        "zh-Hant": "可以用訪客登入試抽後再刪除嗎？"
+      },
+      "a": {
+        "ko": "게스트 로그인은 지원하지 않습니다. 새로 시작하려면 새 이메일로 계정을 만들어야 합니다.",
+        "en": "Guest login is not supported. To start over you need an account made with a new email.",
+        "zh-Hant": "不支援訪客登入。要重新開始，必須以新電子郵件建立帳號。"
+      }
+    },
+    {
+      "q": {
+        "ko": "신데렐라가 안 나오면 계속 돌려야 하나요?",
+        "en": "Should I keep rerolling if Cinderella does not appear?",
+        "zh-Hant": "沒抽到仙蒂瑞拉要一直重刷嗎？"
+      },
+      "a": {
+        "ko": "아니요. 틴즐리나 그라티아만 나와도 충분히 좋은 시작입니다. 신데렐라는 한정이라 다시 나올 때까지 기다릴 수 있고, 그동안 모은 재화로 다음 한정을 노릴 수 있습니다.",
+        "en": "No. Tinsley or Gratia alone is a good start. Cinderella is limited, so you can wait for her return and use the currency you save on the next limited character.",
+        "zh-Hant": "不用。只抽到廷斯利或格拉蒂亞也是很好的開局。仙蒂瑞拉屬限定，可以等她復刻，並用省下的資源鎖定下一位限定角色。"
+      }
+    },
+    {
+      "q": {
+        "ko": "리액터 결정은 어디에 쓰는 게 좋나요?",
+        "en": "Where should I spend Reactor Crystals?",
+        "zh-Hant": "反應爐結晶該用在哪裡？"
+      },
+      "a": {
+        "ko": "한정 캐릭터와 한정 모티브에 쓰는 것이 기본입니다. 상설 공연에 결정을 쓰지 말고, 무료로 받은 뽑기 재화를 먼저 쓰세요.",
+        "en": "Save them for limited characters and limited Motifs. Do not spend crystals on the permanent banner; use the free draw currency first.",
+        "zh-Hant": "原則上留給限定角色與限定 Motif。不要把結晶用在常駐表演，先使用免費取得的抽取資源。"
+      }
+    },
+    {
+      "q": {
+        "ko": "초보자 공연은 언제 사라지나요?",
+        "en": "When does the Beginner Performance disappear?",
+        "zh-Hant": "新手表演何時消失？"
+      },
+      "a": {
+        "ko": "50회를 모두 쓰면 사라집니다. 10연차 단위로만 돌릴 수 있으니 재화를 모아 두고 한 번에 채우세요.",
+        "en": "It disappears once all 50 pulls are used. It only accepts ten-pulls, so save up and finish it in one go.",
+        "zh-Hant": "50 次全部用盡後即消失。只能以十連抽進行，請先存好資源再一次抽完。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "실버 팰리스 공식 사이트 (한국어)",
+      "url": "https://silverpalace.elementagames.com/ko-kr/",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "공식 정식 출시 FAQ (2026-12-11)",
+      "url": "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=246",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "Prydwen — Silver Palace Reroll Guide (2026-12-14)",
+      "url": "https://www.prydwen.gg/silver-palace/guides/reroll-guide",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "神ゲー攻略 — リセマラ当たりランキング (2026-12-14 갱신)",
+      "url": "https://kamigame.jp/silverpalace/page/453277237081309764.html",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "SPGG — ガチャ・天井・リセマラ解説 (2026-12-12, 12-14 갱신)",
+      "url": "https://silpal.gg/ja/guides/spgg/gacha-pity-reroll/",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "IndiaTimes — Silver Palace reroll guide (2026-12-14)",
+      "url": "https://www.indiatimes.com/game-guides/silver-palace-reroll-guide-best-5-star-characters-to-target-and-how-the-starter-banner-works/articleshow/136730930.html",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "Game Rant — How to Reroll Beginner Banner in Silver Palace (2026-12-14)",
+      "url": "https://gamerant.com/silver-palace-how-reroll-beginner-banner-pull/",
+      "verified_at": "2026-12-15"
+    }
+  ]
+}

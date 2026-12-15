@@ -1015,7 +1015,11 @@ class Site:
         if game.status == "active":
             badge = f'<span class="badge active">{esc(self.t("badge.active", lang))}</span>'
             release_line = f'{esc(self.t("hub.card.release", lang))} · {esc(release)}'
-            db = f'<span class="status-dot is-on">{esc(self.t("hub.card.db_open", lang))}</span>'
+            # 데이터 페이지(캐릭터·계산기·지도)가 없는 게임은 '데이터 연결됨' 대신 공개된 글 수를 보여줍니다.
+            has_data = any(m in game.modules for m in MODULES)
+            db_key = "hub.card.db_open" if has_data else "hub.card.guides_ready"
+            db = (f'<span class="status-dot{" is-on" if has_data else ""}">'
+                  f'{esc(self.t(db_key, lang))}</span>')
         else:
             badge = f'<span class="badge upcoming">{esc(self.t("badge.upcoming", lang))}</span>'
             window = game.meta.get("release_window") or {}
@@ -1205,7 +1209,7 @@ class Site:
       <h2>{esc(self.P.get('hub.games.title', lang))}</h2>
       <p>{esc(self.P.get('hub.games.sub', lang))}</p>
     </div>
-    <div class="game-grid">{cards}
+    <div class="game-grid{' is-five' if game_total == 5 else ''}">{cards}
     </div>
   </div>
 </section>
@@ -1251,8 +1255,11 @@ class Site:
         countdown_note = self.t_opt("home.countdown.note", lang, game) or tr(meta.get("release_time_note"), lang)
 
         initial = {"days": "--", "hours": "--", "minutes": "--", "seconds": "--"}
+        release_passed = False
         try:
             target = datetime.fromisoformat(release_iso.replace("Z", "+00:00"))
+            if target.tzinfo is None:
+                target = target.replace(tzinfo=timezone.utc)
             total = int((target - datetime.now(timezone.utc)).total_seconds())
             if total > 0:
                 initial = {
@@ -1261,6 +1268,8 @@ class Site:
                     "minutes": f"{(total % 3600) // 60:02d}",
                     "seconds": f"{total % 60:02d}",
                 }
+            else:
+                release_passed = True
         except ValueError:
             pass
         tiles = "".join(
@@ -1270,11 +1279,12 @@ class Site:
             "</div>"
             for unit in ("days", "hours", "minutes", "seconds")
         )
+        tiles_html = "" if release_passed else f'<div class="countdown-tiles">{tiles}</div>'
         countdown = (
             '<div class="countdown card" data-countdown>'
-            f'<p class="countdown-label">{esc(self.t("home.countdown.label", lang, game))}</p>'
+            f'<p class="countdown-label">{esc(self.t("home.countdown.live" if release_passed else "home.countdown.label", lang, game))}</p>'
             f'<p class="countdown-date">{esc(release_display)}</p>'
-            f'<div class="countdown-tiles">{tiles}</div>'
+            f'{tiles_html}'
             f'<p class="countdown-note">{esc(countdown_note)}</p>'
             "</div>"
         )
@@ -1282,6 +1292,19 @@ class Site:
         platform_badges = "".join(
             f'<span class="badge">{esc(p["label"])}</span>' for p in meta.get("platforms", [])
         )
+        price_badge = str(meta.get("price_badge") or "F2P")
+
+        # 도구 페이지가 없으면 이 게임의 첫 가이드로, 가이드도 없으면 가이드 목록으로 보냅니다.
+        game_guide_list = self.guides_for(game.slug)
+        if game_guide_list:
+            hero_primary_href, hero_primary_key = self.guide_url(lang, game_guide_list[0]), "home.cta.read_guide"
+        else:
+            hero_primary_href, hero_primary_key = self.static_url(lang, "guides"), "nav.guides"
+        for module, key in (("calculator", "nav.calculator"), ("characters", "nav.characters"),
+                            ("map", "nav.map")):
+            if module in game.modules:
+                hero_primary_href, hero_primary_key = self.url(lang, game, module), key
+                break
 
         price_value = self.t_opt("home.meta.price_value", lang, game) or ""
         regions_value = self.t_opt("home.meta.regions_value", lang, game) or ""
@@ -1331,13 +1354,13 @@ class Site:
       <h1><span class="h1-name">{esc(title_name)}</span><span class="h1-line">{esc(title_line)}</span></h1>
       <p class="hero-sub">{esc(hero_sub)}</p>
       <div class="hero-cta">
-        <a class="btn btn--primary" href="{self.url(lang, game, "calculator") if "calculator" in game.modules else self.url(lang, game, "characters")}">{esc(self.t("nav.calculator" if "calculator" in game.modules else "nav.characters", lang, game))}</a>
-        <a class="btn" href="{self.url(lang, game, "characters") if "characters" in game.modules else self.url(lang, game, "home")}">{esc(self.t("nav.characters", lang, game))}</a>
+        <a class="btn btn--primary" href="{hero_primary_href}">{esc(self.t(hero_primary_key, lang, game))}</a>
+        {'<a class="btn" href="' + self.url(lang, game, "characters") + '">' + esc(self.t("nav.characters", lang, game)) + "</a>" if "characters" in game.modules else ""}
         {'<a class="btn btn--ghost" href="' + self.url(lang, game, "map") + '">' + esc(self.t("nav.map", lang, game)) + "</a>" if "map" in game.modules else ""}
       </div>
       <div class="meta-row" style="margin-top:1.4rem">
         {platform_badges}
-        <span class="badge live">F2P</span>
+        <span class="badge live">{esc(price_badge)}</span>
       </div>
     </div>
     <div>
@@ -1408,7 +1431,9 @@ class Site:
             for fact in meta.get("facts", [])
         )
 
-        return hero + features + f"""
+        tool_section = ""
+        if tool_cards:
+            tool_section = f"""
 <section class="section">
   <div class="wrap">
     <div class="section-head">
@@ -1418,9 +1443,10 @@ class Site:
     <div class="grid grid-3">{tool_cards}
     </div>
   </div>
-</section>
-{gsec}
-
+</section>"""
+        news_section = ""
+        if items:
+            news_section = f"""
 <section class="section">
   <div class="wrap">
     <div class="section-head">
@@ -1429,7 +1455,11 @@ class Site:
     </div>
     {news_block}
   </div>
-</section>
+</section>"""
+
+        return hero + features + tool_section + f"""
+{gsec}
+{news_section}
 
 <section class="section">
   <div class="wrap">

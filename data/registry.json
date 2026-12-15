@@ -91,6 +91,39 @@
         "로그라이트",
         "roguelite"
       ]
+    },
+    {
+      "slug": "gta-6",
+      "status": "active",
+      "order": 4,
+      "modules": [
+        "home"
+      ],
+      "data_dir": "data/games/gta-6",
+      "theme": {
+        "accent": "#a855f7",
+        "accent_soft": "rgba(168, 85, 247, 0.14)",
+        "accent_line": "rgba(168, 85, 247, 0.32)",
+        "gradient": "linear-gradient(140deg, #a855f7, #4c1d95)",
+        "mark": "G"
+      },
+      "search_keywords": [
+        "gta 6",
+        "gta6",
+        "gta vi",
+        "grand theft auto 6",
+        "grand theft auto vi",
+        "vice city",
+        "leonida",
+        "jason duval",
+        "lucia caminos",
+        "rockstar",
+        "록스타",
+        "지티에이 6",
+        "바이스시티",
+        "俠盜獵車手",
+        "罪惡城"
+      ]
     }
   ]
 }

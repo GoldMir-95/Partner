@@ -1,0 +1,166 @@
+{
+  "schema_version": "2.0.0",
+  "updated_at": "2026-12-15T00:00:00Z",
+  "slug": "gta-6",
+  "status": "active",
+  "titles": {
+    "ko": "GTA 6",
+    "en": "Grand Theft Auto VI",
+    "zh-Hant": "俠盜獵車手 VI"
+  },
+  "title_romanized": "Grand Theft Auto VI",
+  "status_label": {
+    "ko": "2026-11-19 출시 · 싱글 플레이",
+    "en": "Released 2026-11-19 · single-player",
+    "zh-Hant": "2026-11-19 發售 · 單人遊玩"
+  },
+  "developer": "Rockstar Games",
+  "publisher": "Rockstar Games",
+  "genres": [
+    {
+      "id": "action-adventure",
+      "label": {
+        "ko": "액션 어드벤처",
+        "en": "Action-adventure",
+        "zh-Hant": "動作冒險"
+      }
+    },
+    {
+      "id": "open-world",
+      "label": {
+        "ko": "오픈월드",
+        "en": "Open world",
+        "zh-Hant": "開放世界"
+      }
+    }
+  ],
+  "platforms": [
+    {
+      "id": "ps5",
+      "label": "PlayStation 5"
+    },
+    {
+      "id": "xsx",
+      "label": "Xbox Series X|S"
+    }
+  ],
+  "release_date": "2026-11-19",
+  "release_date_display": {
+    "ko": "2026년 11월 19일",
+    "en": "November 19, 2026",
+    "zh-Hant": "2026 年 11 月 19 日"
+  },
+  "release_date_status": "confirmed",
+  "price_badge": "$79.99",
+  "tagline": {
+    "ko": "바이스시티, USA. 태양이 가장 밝은 곳의 가장 어두운 면.",
+    "en": "Vice City, USA. The darkest side of the sunniest place in America.",
+    "zh-Hant": "罪惡城，美國。陽光最明亮之處最黑暗的一面。"
+  },
+  "card": {
+    "summary": {
+      "ko": "2026-11-19 출시 · PS5 · Xbox Series X|S · 싱글 플레이",
+      "en": "Out November 19, 2026 · PS5 · Xbox Series X|S · single-player",
+      "zh-Hant": "2026-11-19 發售 · PS5 · Xbox Series X|S · 單人遊玩"
+    },
+    "cta": {
+      "ko": "출시 정보·공략 보기",
+      "en": "Release facts and guides",
+      "zh-Hant": "查看發售資訊與攻略"
+    }
+  },
+  "facts": [
+    {
+      "id": "release",
+      "label": {
+        "ko": "2026년 11월 19일 전 세계 동시 출시",
+        "en": "Released worldwide on November 19, 2026",
+        "zh-Hant": "2026 年 11 月 19 日全球同步發售"
+      },
+      "source_url": "https://www.take2games.com/ir/news/grand-theft-auto-vi-now-available",
+      "source_label": "Take-Two 2026-11-19",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "id": "platforms",
+      "label": {
+        "ko": "PlayStation 5, Xbox Series X|S 두 기종만 지원",
+        "en": "PlayStation 5 and Xbox Series X|S only",
+        "zh-Hant": "僅支援 PlayStation 5 與 Xbox Series X|S"
+      },
+      "source_url": "https://www.rockstargames.com/VI",
+      "source_label": "rockstargames.com/VI",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "id": "price",
+      "label": {
+        "ko": "미국 기준 스탠더드 79.99달러, 얼티밋 99.99달러",
+        "en": "Standard $79.99, Ultimate $99.99 in the US",
+        "zh-Hant": "美國標準版 79.99 美元、終極版 99.99 美元"
+      },
+      "source_url": "https://www.take2games.com/ir/news/rockstar-games-announces-pre-orders-grand-theft-auto-vi",
+      "source_label": "Take-Two 2026-06-24",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "id": "ps5-storage",
+      "label": {
+        "ko": "PS5 사전 다운로드에 212GB 이상 여유 공간 필요",
+        "en": "At least 212GB free needed on PS5 for pre-load",
+        "zh-Hant": "PS5 預先下載需 212GB 以上可用空間"
+      },
+      "source_url": "https://www.playstation.com/en-us/games/grand-theft-auto-vi/",
+      "source_label": "PlayStation",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "id": "single-player",
+      "label": {
+        "ko": "출시 시점에는 싱글 플레이만. 온라인 모드 미발표",
+        "en": "Single-player only at launch; no online mode announced",
+        "zh-Hant": "發售時僅單人遊玩；線上模式未公布"
+      },
+      "source_url": "https://www.take2games.com/ir/news/grand-theft-auto-vi-now-available",
+      "source_label": "Take-Two 2026-11-19",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "id": "pc",
+      "label": {
+        "ko": "PC 버전은 발표되지 않음 (출시일·요구 사양 없음)",
+        "en": "No PC version announced — no date, no requirements",
+        "zh-Hant": "尚未公布 PC 版本（無日期、無配備需求）"
+      },
+      "source_url": "https://www.rockstargames.com/VI",
+      "source_label": "rockstargames.com/VI",
+      "verified_at": "2026-12-15"
+    }
+  ],
+  "official_links": [
+    {
+      "type": "official_site",
+      "label": "rockstargames.com/VI",
+      "url": "https://www.rockstargames.com/VI",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "type": "store",
+      "label": "PlayStation",
+      "url": "https://www.playstation.com/en-us/games/grand-theft-auto-vi/",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "type": "store",
+      "label": "Xbox",
+      "url": "https://www.xbox.com/en-US/games/grand-theft-auto-vi",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "type": "press",
+      "label": "Take-Two 출시 보도자료",
+      "url": "https://www.take2games.com/ir/news/grand-theft-auto-vi-now-available",
+      "verified_at": "2026-12-15"
+    }
+  ]
+}
