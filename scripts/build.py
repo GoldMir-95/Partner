@@ -1600,10 +1600,9 @@ class Site:
         cards.append(self._card(esc(self.P.get("home.rail.facts", lang)), self._kv_rows(rows)))
 
         links = []
-        tool_tag = self.P.get("home.rail.tool", lang)
         for module, nav_key in (("characters", "nav.characters"), ("calculator", "nav.calculator"), ("map", "nav.map")):
             if module in game.modules:
-                links.append((self.t(nav_key, lang, game), self.url(lang, game, module), tool_tag))
+                links.append((self.t(nav_key, lang, game), self.url(lang, game, module), "→"))
         for guide in self.guides_for(game.slug)[:3]:
             links.append((guide.title(lang), self.guide_url(lang, guide), guide.published_at))
         if links:

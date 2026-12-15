@@ -7,97 +7,515 @@
     "zh-Hant": "上市日、平台與事前預約數取自官方頁面與官方計數器；戰鬥數值、地圖座標等尚未公開項目標為「未公布」，不放推測值。"
   },
   "kpis": [
-    { "label": { "ko": "사전예약", "en": "Pre-registered", "zh-Hant": "事前預約" }, "value": "26,450,491", "note": { "ko": "2026-11-09 공식 카운터", "en": "Official counter, 2026-11-09", "zh-Hant": "官方計數器 2026-11-09" } },
-    { "label": { "ko": "플랫폼", "en": "Platforms", "zh-Hant": "平台" }, "value": "5", "note": { "ko": "PC·Steam·PS5·iOS·Android", "en": "PC · Steam · PS5 · iOS · Android", "zh-Hant": "PC · Steam · PS5 · iOS · Android" } },
-    { "label": { "ko": "가격", "en": "Price", "zh-Hant": "價格" }, "value": { "ko": "무료", "en": "Free", "zh-Hant": "免費" }, "note": { "ko": "F2P · 꾸미기 과금", "en": "F2P, cosmetic sales", "zh-Hant": "F2P，外觀販售" } },
-    { "label": { "ko": "캐릭터", "en": "Characters", "zh-Hant": "角色" }, "value": "16", "note": { "ko": "공식 6 · 보도 8 · NPC 2", "en": "6 official · 8 press · 2 NPC", "zh-Hant": "官方 6 · 媒體 8 · NPC 2" } }
+    {
+      "label": {
+        "ko": "사전예약",
+        "en": "Pre-registered",
+        "zh-Hant": "事前預約"
+      },
+      "value": "26,450,491",
+      "note": {
+        "ko": "2026-11-09 공식 카운터",
+        "en": "Official counter, 2026-11-09",
+        "zh-Hant": "官方計數器 2026-11-09"
+      }
+    },
+    {
+      "label": {
+        "ko": "플랫폼",
+        "en": "Platforms",
+        "zh-Hant": "平台"
+      },
+      "value": "5",
+      "note": {
+        "ko": "PC·Steam·PS5·iOS·Android",
+        "en": "PC · Steam · PS5 · iOS · Android",
+        "zh-Hant": "PC · Steam · PS5 · iOS · Android"
+      }
+    },
+    {
+      "label": {
+        "ko": "가격",
+        "en": "Price",
+        "zh-Hant": "價格"
+      },
+      "value": {
+        "ko": "무료",
+        "en": "Free",
+        "zh-Hant": "免費"
+      },
+      "note": {
+        "ko": "F2P · 꾸미기 과금",
+        "en": "F2P, cosmetic sales",
+        "zh-Hant": "F2P，外觀販售"
+      }
+    },
+    {
+      "label": {
+        "ko": "캐릭터",
+        "en": "Characters",
+        "zh-Hant": "角色"
+      },
+      "value": "16",
+      "note": {
+        "ko": "공식 6 · 보도 8 · NPC 2",
+        "en": "6 official · 8 press · 2 NPC",
+        "zh-Hant": "官方 6 · 媒體 8 · NPC 2"
+      }
+    }
   ],
   "panels": [
     {
       "id": "overview",
-      "label": { "ko": "한눈에", "en": "At a glance", "zh-Hant": "總覽" },
+      "label": {
+        "ko": "한눈에",
+        "en": "At a glance",
+        "zh-Hant": "總覽"
+      },
       "type": "overview",
-      "title": { "ko": "출시 전에 확정된 것", "en": "What is settled before launch", "zh-Hant": "上市前已確定的事" },
+      "title": {
+        "ko": "출시 전에 확정된 것",
+        "en": "What is settled before launch",
+        "zh-Hant": "上市前已確定的事"
+      },
       "cards": [
-        { "title": { "ko": "도시 오픈월드, 캐릭터 교대", "en": "Urban open world, rotating cast", "zh-Hant": "都市開放世界，角色輪替" }, "text": { "ko": "캡틴·배달원·해커·순찰관처럼 입장이 다른 캐릭터를 오가며 같은 도시를 다른 시선으로 봅니다.", "en": "Play a captain, a courier, a hacker, a patrol officer — the same city from different vantage points.", "zh-Hant": "以隊長、外送員、駭客、巡邏員等不同身分，從不同視角看同一座城市。" }, "tag": { "ko": "공식", "en": "Official", "zh-Hant": "官方" }, "tag_kind": "ok" },
-        { "title": { "ko": "캐릭터 뽑기 없음", "en": "No character gacha", "zh-Hant": "無角色轉蛋" }, "text": { "ko": "캐릭터는 플레이로 얻고, 과금은 코스튬·차량·하우징 같은 꾸미기로 알려져 있습니다. 개발사 발언을 인용한 보도 기준입니다.", "en": "Characters are earned by playing; spending is reported to sit in cosmetics — outfits, vehicles, housing — per outlets quoting the developers.", "zh-Hant": "角色靠遊玩取得，付費以造型、車輛、住宅等外觀為主；此為引用開發團隊說法的媒體報導。" }, "tag": { "ko": "보도", "en": "Reported", "zh-Hant": "媒體報導" }, "tag_kind": "wait" },
-        { "title": { "ko": "전세계 동시 출시", "en": "Worldwide same day", "zh-Hant": "全球同步上市" }, "text": { "ko": "2027년 1월 15일, 중국 본토를 포함해 같은 날 시작합니다. 중국 판호는 2024년 12월에 취득한 것으로 보도됐습니다.", "en": "January 15, 2027, China included on the same day. The Chinese licence was reported as granted in December 2024.", "zh-Hant": "2027 年 1 月 15 日，含中國大陸同日上市。中國版號據報於 2024 年 12 月取得。" }, "tag": { "ko": "확정", "en": "Confirmed", "zh-Hant": "已確認" }, "tag_kind": "ok" },
-        { "title": { "ko": "출시 시각은 아직", "en": "Launch hour still open", "zh-Hant": "上市時刻未定" }, "text": { "ko": "날짜만 확정됐고 시각·시간대와 사전 다운로드 일정은 발표되지 않았습니다. 카운트다운은 00:00 UTC 기준입니다.", "en": "Only the date is fixed; the hour, time zone and pre-load schedule are not announced, so the countdown runs on 00:00 UTC.", "zh-Hant": "僅確定日期，時刻、時區與預先下載時程尚未公布，倒數以 00:00 UTC 計算。" }, "tag": { "ko": "미발표", "en": "Not announced", "zh-Hant": "未公布" }, "tag_kind": "wait" }
+        {
+          "title": {
+            "ko": "도시 오픈월드, 캐릭터 교대",
+            "en": "Urban open world, rotating cast",
+            "zh-Hant": "都市開放世界，角色輪替"
+          },
+          "text": {
+            "ko": "캡틴·배달원·해커·순찰관처럼 입장이 다른 캐릭터를 오가며 같은 도시를 다른 시선으로 봅니다.",
+            "en": "Play a captain, a courier, a hacker, a patrol officer — the same city from different vantage points.",
+            "zh-Hant": "以隊長、外送員、駭客、巡邏員等不同身分，從不同視角看同一座城市。"
+          },
+          "tag": {
+            "ko": "공식",
+            "en": "Official",
+            "zh-Hant": "官方"
+          },
+          "tag_kind": "ok"
+        },
+        {
+          "title": {
+            "ko": "캐릭터 뽑기 없음",
+            "en": "No character gacha",
+            "zh-Hant": "無角色轉蛋"
+          },
+          "text": {
+            "ko": "캐릭터는 플레이로 얻고, 과금은 코스튬·차량·하우징 같은 꾸미기로 알려져 있습니다. 개발사 발언을 인용한 보도 기준입니다.",
+            "en": "Characters are earned by playing; spending is reported to sit in cosmetics — outfits, vehicles, housing — per outlets quoting the developers.",
+            "zh-Hant": "角色靠遊玩取得，付費以造型、車輛、住宅等外觀為主；此為引用開發團隊說法的媒體報導。"
+          },
+          "tag": {
+            "ko": "보도",
+            "en": "Reported",
+            "zh-Hant": "媒體報導"
+          },
+          "tag_kind": "wait"
+        },
+        {
+          "title": {
+            "ko": "전세계 동시 출시",
+            "en": "Worldwide same day",
+            "zh-Hant": "全球同步上市"
+          },
+          "text": {
+            "ko": "2027년 1월 15일, 중국 본토를 포함해 같은 날 시작합니다. 중국 판호는 2024년 12월에 취득한 것으로 보도됐습니다.",
+            "en": "January 15, 2027, China included on the same day. The Chinese licence was reported as granted in December 2024.",
+            "zh-Hant": "2027 年 1 月 15 日，含中國大陸同日上市。中國版號據報於 2024 年 12 月取得。"
+          },
+          "tag": {
+            "ko": "확정",
+            "en": "Confirmed",
+            "zh-Hant": "已確認"
+          },
+          "tag_kind": "ok"
+        },
+        {
+          "title": {
+            "ko": "출시 시각은 아직",
+            "en": "Launch hour still open",
+            "zh-Hant": "上市時刻未定"
+          },
+          "text": {
+            "ko": "날짜만 확정됐고 시각·시간대와 사전 다운로드 일정은 발표되지 않았습니다. 카운트다운은 00:00 UTC 기준입니다.",
+            "en": "Only the date is fixed; the hour, time zone and pre-load schedule are not announced, so the countdown runs on 00:00 UTC.",
+            "zh-Hant": "僅確定日期，時刻、時區與預先下載時程尚未公布，倒數以 00:00 UTC 計算。"
+          },
+          "tag": {
+            "ko": "미발표",
+            "en": "Not announced",
+            "zh-Hant": "未公布"
+          },
+          "tag_kind": "wait"
+        }
       ],
       "sections": [
         {
           "kind": "status",
-          "title": { "ko": "항목별 확인 상태", "en": "What is confirmed, item by item", "zh-Hant": "各項目確認狀態" },
+          "title": {
+            "ko": "항목별 확인 상태",
+            "en": "What is confirmed, item by item",
+            "zh-Hant": "各項目確認狀態"
+          },
           "rows": [
-            { "item": { "ko": "출시일", "en": "Release date", "zh-Hant": "上市日" }, "value": { "ko": "2027-01-15 (금), 전세계 동시", "en": "Jan 15, 2027 (Fri), worldwide", "zh-Hant": "2027-01-15（五），全球同步" }, "status": { "ko": "확정", "en": "Confirmed", "zh-Hant": "已確認" }, "kind": "ok" },
-            { "item": { "ko": "출시 시각·사전 다운로드", "en": "Launch hour, pre-load", "zh-Hant": "上市時刻、預先下載" }, "value": { "ko": "공식 발표 없음", "en": "Not announced", "zh-Hant": "未公布" }, "status": { "ko": "미발표", "en": "Pending", "zh-Hant": "未公布" }, "kind": "wait" },
-            { "item": { "ko": "플랫폼", "en": "Platforms", "zh-Hant": "平台" }, "value": { "ko": "PC(공식 클라이언트)·Steam·PS5·iOS·Android", "en": "PC client, Steam, PS5, iOS, Android", "zh-Hant": "PC 客戶端、Steam、PS5、iOS、Android" }, "status": { "ko": "확정", "en": "Confirmed", "zh-Hant": "已確認" }, "kind": "ok" },
-            { "item": { "ko": "가격", "en": "Price", "zh-Hant": "價格" }, "value": { "ko": "무료 플레이", "en": "Free to play", "zh-Hant": "免費遊玩" }, "status": { "ko": "확정", "en": "Confirmed", "zh-Hant": "已確認" }, "kind": "ok" },
-            { "item": { "ko": "요구 사양", "en": "System requirements", "zh-Hant": "配備需求" }, "value": { "ko": "공식 발표 없음", "en": "Not announced", "zh-Hant": "未公布" }, "status": { "ko": "미발표", "en": "Pending", "zh-Hant": "未公布" }, "kind": "wait" },
-            { "item": { "ko": "전투 수치·무기 계수", "en": "Combat stats, weapon multipliers", "zh-Hant": "戰鬥數值、武器係數" }, "value": { "ko": "계산기는 샘플 값으로 동작", "en": "Calculator runs on sample values", "zh-Hant": "計算器使用範例數值" }, "status": { "ko": "샘플", "en": "Sample", "zh-Hant": "範例" }, "kind": "mute" }
+            {
+              "item": {
+                "ko": "출시일",
+                "en": "Release date",
+                "zh-Hant": "上市日"
+              },
+              "value": {
+                "ko": "2027-01-15 (금), 전세계 동시",
+                "en": "Jan 15, 2027 (Fri), worldwide",
+                "zh-Hant": "2027-01-15（五），全球同步"
+              },
+              "status": {
+                "ko": "확정",
+                "en": "Confirmed",
+                "zh-Hant": "已確認"
+              },
+              "kind": "ok"
+            },
+            {
+              "item": {
+                "ko": "출시 시각·사전 다운로드",
+                "en": "Launch hour, pre-load",
+                "zh-Hant": "上市時刻、預先下載"
+              },
+              "value": {
+                "ko": "시각·사전 다운로드 모두 미발표",
+                "en": "Hour and pre-load: neither announced",
+                "zh-Hant": "時刻與預先下載皆未公布"
+              },
+              "status": {
+                "ko": "미발표",
+                "en": "Pending",
+                "zh-Hant": "未公布"
+              },
+              "kind": "wait"
+            },
+            {
+              "item": {
+                "ko": "플랫폼",
+                "en": "Platforms",
+                "zh-Hant": "平台"
+              },
+              "value": {
+                "ko": "PC(공식 클라이언트)·Steam·PS5·iOS·Android",
+                "en": "PC client, Steam, PS5, iOS, Android",
+                "zh-Hant": "PC 客戶端、Steam、PS5、iOS、Android"
+              },
+              "status": {
+                "ko": "확정",
+                "en": "Confirmed",
+                "zh-Hant": "已確認"
+              },
+              "kind": "ok"
+            },
+            {
+              "item": {
+                "ko": "가격",
+                "en": "Price",
+                "zh-Hant": "價格"
+              },
+              "value": {
+                "ko": "무료 플레이",
+                "en": "Free to play",
+                "zh-Hant": "免費遊玩"
+              },
+              "status": {
+                "ko": "확정",
+                "en": "Confirmed",
+                "zh-Hant": "已確認"
+              },
+              "kind": "ok"
+            },
+            {
+              "item": {
+                "ko": "요구 사양",
+                "en": "System requirements",
+                "zh-Hant": "配備需求"
+              },
+              "value": {
+                "ko": "공식 발표 없음",
+                "en": "Not announced",
+                "zh-Hant": "未公布"
+              },
+              "status": {
+                "ko": "미발표",
+                "en": "Pending",
+                "zh-Hant": "未公布"
+              },
+              "kind": "wait"
+            },
+            {
+              "item": {
+                "ko": "전투 수치·무기 계수",
+                "en": "Combat stats, weapon multipliers",
+                "zh-Hant": "戰鬥數值、武器係數"
+              },
+              "value": {
+                "ko": "계산기는 샘플 값으로 동작",
+                "en": "Calculator runs on sample values",
+                "zh-Hant": "計算器使用範例數值"
+              },
+              "status": {
+                "ko": "샘플",
+                "en": "Sample",
+                "zh-Hant": "範例"
+              },
+              "kind": "mute"
+            }
           ]
         }
       ]
     },
     {
       "id": "prep",
-      "label": { "ko": "출시 준비", "en": "Launch prep", "zh-Hant": "上市準備" },
+      "label": {
+        "ko": "출시 준비",
+        "en": "Launch prep",
+        "zh-Hant": "上市準備"
+      },
       "type": "checklist",
-      "title": { "ko": "출시 전 준비 6단계", "en": "Six things to do before launch", "zh-Hant": "上市前六個步驟" },
-      "sub": { "ko": "이 브라우저에만 저장되는 개인 체크리스트입니다. 사전예약·설치와는 별개입니다.", "en": "A personal checklist kept in this browser only; it is not tied to your pre-registration or install.", "zh-Hant": "僅保存在本瀏覽器的個人清單，與事前預約或安裝無關。" },
+      "title": {
+        "ko": "출시 전 준비 6단계",
+        "en": "Six things to do before launch",
+        "zh-Hant": "上市前六個步驟"
+      },
+      "sub": {
+        "ko": "이 브라우저에만 저장되는 개인 체크리스트입니다. 사전예약·설치와는 별개입니다.",
+        "en": "A personal checklist kept in this browser only; it is not tied to your pre-registration or install.",
+        "zh-Hant": "僅保存在本瀏覽器的個人清單，與事前預約或安裝無關。"
+      },
       "storage": "ananta-prep-v1",
       "groups": [
         {
-          "title": { "ko": "계정·플랫폼", "en": "Account and platform", "zh-Hant": "帳號與平台" },
+          "title": {
+            "ko": "계정·플랫폼",
+            "en": "Account and platform",
+            "zh-Hant": "帳號與平台"
+          },
           "items": [
-            { "id": "prereg", "label": { "ko": "공식 사전예약 완료", "en": "Pre-register on the official site", "zh-Hant": "完成官方事前預約" }, "detail": { "ko": "공식 카운터 26,450,491명(2026-11-09). 마일스톤 보상 내용은 아직 공개되지 않았습니다.", "en": "Official counter 26,450,491 (2026-11-09). Milestone rewards have not been detailed.", "zh-Hant": "官方計數 26,450,491（2026-11-09），里程碑獎勵內容尚未公開。" } },
-            { "id": "platform", "label": { "ko": "플랫폼 하나 정하기", "en": "Choose one platform", "zh-Hant": "選定一個平台" }, "detail": { "ko": "PC·Steam·PS5·iOS·Android. 계정 연동(크로스 세이브) 가능 여부는 발표되지 않았습니다.", "en": "PC, Steam, PS5, iOS, Android. Cross-save has not been announced.", "zh-Hant": "PC、Steam、PS5、iOS、Android；跨存檔尚未公布。" } },
-            { "id": "account", "label": { "ko": "넷이즈 계정 정리", "en": "Tidy up your NetEase account", "zh-Hant": "整理網易帳號" }, "detail": { "ko": "결제 수단과 본인 인증을 미리 확인해 두면 출시 당일 로그인에서 덜 막힙니다.", "en": "Checking payment and identity verification now saves friction on launch day.", "zh-Hant": "先確認付款方式與身分驗證，上市當天登入更順。" } }
+            {
+              "id": "prereg",
+              "label": {
+                "ko": "공식 사전예약 완료",
+                "en": "Pre-register on the official site",
+                "zh-Hant": "完成官方事前預約"
+              },
+              "detail": {
+                "ko": "공식 카운터 26,450,491명(2026-11-09). 마일스톤 보상 내용은 아직 공개되지 않았습니다.",
+                "en": "Official counter 26,450,491 (2026-11-09). Milestone rewards have not been detailed.",
+                "zh-Hant": "官方計數 26,450,491（2026-11-09），里程碑獎勵內容尚未公開。"
+              }
+            },
+            {
+              "id": "platform",
+              "label": {
+                "ko": "플랫폼 하나 정하기",
+                "en": "Choose one platform",
+                "zh-Hant": "選定一個平台"
+              },
+              "detail": {
+                "ko": "PC·Steam·PS5·iOS·Android. 계정 연동(크로스 세이브) 가능 여부는 발표되지 않았습니다.",
+                "en": "PC, Steam, PS5, iOS, Android. Cross-save has not been announced.",
+                "zh-Hant": "PC、Steam、PS5、iOS、Android；跨存檔尚未公布。"
+              }
+            },
+            {
+              "id": "account",
+              "label": {
+                "ko": "넷이즈 계정 정리",
+                "en": "Tidy up your NetEase account",
+                "zh-Hant": "整理網易帳號"
+              },
+              "detail": {
+                "ko": "결제 수단과 본인 인증을 미리 확인해 두면 출시 당일 로그인에서 덜 막힙니다.",
+                "en": "Checking payment and identity verification now saves friction on launch day.",
+                "zh-Hant": "先確認付款方式與身分驗證，上市當天登入更順。"
+              }
+            }
           ]
         },
         {
-          "title": { "ko": "기기·일정", "en": "Device and calendar", "zh-Hant": "裝置與行事曆" },
+          "title": {
+            "ko": "기기·일정",
+            "en": "Device and calendar",
+            "zh-Hant": "裝置與行事曆"
+          },
           "items": [
-            { "id": "storage", "label": { "ko": "저장 공간 확보", "en": "Make room on the device", "zh-Hant": "騰出儲存空間" }, "detail": { "ko": "공식 용량이 아직 없습니다. 모바일은 최소 10GB 이상, PC는 넉넉히 비워 두는 편이 안전합니다.", "en": "No official size yet. Keeping 10GB+ free on mobile and plenty on PC is the safe play.", "zh-Hant": "官方容量尚未公布，手機至少留 10GB 以上、PC 多留空間較保險。" } },
-            { "id": "calendar", "label": { "ko": "출시일 캘린더 등록", "en": "Put the date in your calendar", "zh-Hant": "將上市日加入行事曆" }, "detail": { "ko": "2027-01-15(금). 시각이 발표되면 그때 시각을 더하면 됩니다.", "en": "Fri, Jan 15, 2027 — add the hour once it is announced.", "zh-Hant": "2027-01-15（五），時刻公布後再補上。" } },
-            { "id": "channels", "label": { "ko": "공식 채널 확인", "en": "Follow the official channels", "zh-Hant": "追蹤官方頻道" }, "detail": { "ko": "출시 시각·사전 다운로드 공지는 공식 사이트와 공식 SNS에 먼저 올라옵니다.", "en": "Launch hour and pre-load news land on the official site and social accounts first.", "zh-Hant": "上市時刻與預先下載消息會先出現在官網與官方社群。" } }
+            {
+              "id": "storage",
+              "label": {
+                "ko": "저장 공간 확보",
+                "en": "Make room on the device",
+                "zh-Hant": "騰出儲存空間"
+              },
+              "detail": {
+                "ko": "공식 용량이 아직 없습니다. 모바일은 최소 10GB 이상, PC는 넉넉히 비워 두는 편이 안전합니다.",
+                "en": "No official size yet. Keeping 10GB+ free on mobile and plenty on PC is the safe play.",
+                "zh-Hant": "官方容量尚未公布，手機至少留 10GB 以上、PC 多留空間較保險。"
+              }
+            },
+            {
+              "id": "calendar",
+              "label": {
+                "ko": "출시일 캘린더 등록",
+                "en": "Put the date in your calendar",
+                "zh-Hant": "將上市日加入行事曆"
+              },
+              "detail": {
+                "ko": "2027-01-15(금). 시각이 발표되면 그때 시각을 더하면 됩니다.",
+                "en": "Fri, Jan 15, 2027 — add the hour once it is announced.",
+                "zh-Hant": "2027-01-15（五），時刻公布後再補上。"
+              }
+            },
+            {
+              "id": "channels",
+              "label": {
+                "ko": "공식 채널 확인",
+                "en": "Follow the official channels",
+                "zh-Hant": "追蹤官方頻道"
+              },
+              "detail": {
+                "ko": "출시 시각·사전 다운로드 공지는 공식 사이트와 공식 SNS에 먼저 올라옵니다.",
+                "en": "Launch hour and pre-load news land on the official site and social accounts first.",
+                "zh-Hant": "上市時刻與預先下載消息會先出現在官網與官方社群。"
+              }
+            }
           ]
         }
       ]
     },
     {
       "id": "roster",
-      "label": { "ko": "캐릭터", "en": "Cast", "zh-Hant": "角色" },
+      "label": {
+        "ko": "캐릭터",
+        "en": "Cast",
+        "zh-Hant": "角色"
+      },
       "type": "roster",
-      "title": { "ko": "공개된 캐릭터", "en": "Characters on record", "zh-Hant": "已公開角色" },
-      "sub": { "ko": "공식 프로필 6명, 보도·트레일러에만 나온 8명, 공식 지역 카드의 NPC 2명을 섞지 않고 표시했습니다.", "en": "Six official profiles, eight press-only names and two location-card NPCs, each labelled rather than blended.", "zh-Hant": "官方簡介 6 名、僅見於媒體的 8 名與地區卡片 NPC 2 名，分別標示不混用。" }
+      "title": {
+        "ko": "공개된 캐릭터",
+        "en": "Characters on record",
+        "zh-Hant": "已公開角色"
+      },
+      "sub": {
+        "ko": "공식 프로필 6명, 보도·트레일러에만 나온 8명, 공식 지역 카드의 NPC 2명을 섞지 않고 표시했습니다.",
+        "en": "Six official profiles, eight press-only names and two location-card NPCs, each labelled rather than blended.",
+        "zh-Hant": "官方簡介 6 名、僅見於媒體的 8 名與地區卡片 NPC 2 名，分別標示不混用。"
+      }
     },
     {
       "id": "cities",
-      "label": { "ko": "도시", "en": "Cities", "zh-Hant": "城市" },
+      "label": {
+        "ko": "도시",
+        "en": "Cities",
+        "zh-Hant": "城市"
+      },
       "type": "cities",
-      "title": { "ko": "확인된 도시와 구역", "en": "Cities and districts on record", "zh-Hant": "已確認城市與區域" },
-      "sub": { "ko": "공식 사이트와 지역 카드에서 이름이 확인된 구역만 담았습니다. 지도 좌표는 출시 후 채웁니다.", "en": "Only districts named on official pages and location cards; map coordinates arrive after launch.", "zh-Hant": "僅收錄官網與地區卡片確認名稱的區域，地圖座標於上市後補上。" }
+      "title": {
+        "ko": "확인된 도시와 구역",
+        "en": "Cities and districts on record",
+        "zh-Hant": "已確認城市與區域"
+      },
+      "sub": {
+        "ko": "공식 사이트와 지역 카드에서 이름이 확인된 구역만 담았습니다. 지도 좌표는 출시 후 채웁니다.",
+        "en": "Only districts named on official pages and location cards; map coordinates arrive after launch.",
+        "zh-Hant": "僅收錄官網與地區卡片確認名稱的區域，地圖座標於上市後補上。"
+      }
     },
     {
       "id": "facts",
-      "label": { "ko": "출시 정보", "en": "Release facts", "zh-Hant": "上市資訊" },
+      "label": {
+        "ko": "출시 정보",
+        "en": "Release facts",
+        "zh-Hant": "上市資訊"
+      },
       "type": "facts",
-      "title": { "ko": "확인된 사실과 출처", "en": "Verified facts and sources", "zh-Hant": "確認事實與來源" },
-      "sub": { "ko": "모든 항목에 확인일과 원문 링크를 붙였습니다.", "en": "Every row carries a verification date and a link to the original.", "zh-Hant": "每項都附上確認日期與原始連結。" },
+      "title": {
+        "ko": "확인된 사실과 출처",
+        "en": "Verified facts and sources",
+        "zh-Hant": "確認事實與來源"
+      },
+      "sub": {
+        "ko": "모든 항목에 확인일과 원문 링크를 붙였습니다.",
+        "en": "Every row carries a verification date and a link to the original.",
+        "zh-Hant": "每項都附上確認日期與原始連結。"
+      },
       "faq": [
-        { "q": { "ko": "캐릭터 뽑기가 정말 없나요?", "en": "Is there really no character gacha?", "zh-Hant": "真的沒有角色轉蛋嗎？" }, "a": { "ko": "여러 매체가 개발사 발언을 인용해 '캐릭터는 플레이로 획득'이라고 보도했습니다. 다만 공식 사이트 본문에 그 문장이 아직 없어 보도 기준으로 표시합니다.", "en": "Outlets quoting the developers report characters are earned by playing. The official site copy does not state it yet, so it stays labelled as reported.", "zh-Hant": "多家媒體引用開發團隊說法報導「角色靠遊玩取得」，但官網本文尚無此句，因此標為媒體報導。" } },
-        { "q": { "ko": "한국에서도 같은 날 시작하나요?", "en": "Does Korea launch on the same day?", "zh-Hant": "韓國也同日上市嗎？" }, "a": { "ko": "전세계 동시 출시로 안내돼 있고 중국 본토도 포함됩니다. 별도 지역 제한은 발표되지 않았습니다.", "en": "It is announced as a simultaneous worldwide launch including mainland China; no regional restriction has been stated.", "zh-Hant": "官方為全球同步上市並含中國大陸，未公布地區限制。" } },
-        { "q": { "ko": "모바일과 PC가 같은 계정인가요?", "en": "One account across mobile and PC?", "zh-Hant": "手機與 PC 同一帳號嗎？" }, "a": { "ko": "계정 연동·크로스 세이브는 발표되지 않았습니다. 출시 전까지는 기기를 하나 정해 두는 편이 안전합니다.", "en": "Account linking and cross-save have not been announced; picking one device is the safe plan until then.", "zh-Hant": "帳號連動與跨存檔尚未公布，上市前先擇一裝置較妥。" } },
-        { "q": { "ko": "전투 수치는 언제 볼 수 있나요?", "en": "When will combat numbers appear?", "zh-Hant": "戰鬥數值何時能看到？" }, "a": { "ko": "공개되지 않았습니다. 계산기와 지도는 지금 샘플 데이터로 동작하고, 공개되는 즉시 교체합니다.", "en": "They are not public. The calculator and map run on sample data and will be swapped as soon as real values appear.", "zh-Hant": "尚未公開。計算器與地圖目前使用範例資料，公開後立即替換。" } }
+        {
+          "q": {
+            "ko": "캐릭터 뽑기가 정말 없나요?",
+            "en": "Is there really no character gacha?",
+            "zh-Hant": "真的沒有角色轉蛋嗎？"
+          },
+          "a": {
+            "ko": "여러 매체가 개발사 발언을 인용해 '캐릭터는 플레이로 획득'이라고 보도했습니다. 다만 공식 사이트 본문에 그 문장이 아직 없어 보도 기준으로 표시합니다.",
+            "en": "Outlets quoting the developers report characters are earned by playing. The official site copy does not state it yet, so it stays labelled as reported.",
+            "zh-Hant": "多家媒體引用開發團隊說法報導「角色靠遊玩取得」，但官網本文尚無此句，因此標為媒體報導。"
+          }
+        },
+        {
+          "q": {
+            "ko": "한국에서도 같은 날 시작하나요?",
+            "en": "Does Korea launch on the same day?",
+            "zh-Hant": "韓國也同日上市嗎？"
+          },
+          "a": {
+            "ko": "전세계 동시 출시로 안내돼 있고 중국 본토도 포함됩니다. 별도 지역 제한은 발표되지 않았습니다.",
+            "en": "It is announced as a simultaneous worldwide launch including mainland China; no regional restriction has been stated.",
+            "zh-Hant": "官方為全球同步上市並含中國大陸，未公布地區限制。"
+          }
+        },
+        {
+          "q": {
+            "ko": "모바일과 PC가 같은 계정인가요?",
+            "en": "One account across mobile and PC?",
+            "zh-Hant": "手機與 PC 同一帳號嗎？"
+          },
+          "a": {
+            "ko": "계정 연동·크로스 세이브는 발표되지 않았습니다. 출시 전까지는 기기를 하나 정해 두는 편이 안전합니다.",
+            "en": "Account linking and cross-save have not been announced; picking one device is the safe plan until then.",
+            "zh-Hant": "帳號連動與跨存檔尚未公布，上市前先擇一裝置較妥。"
+          }
+        },
+        {
+          "q": {
+            "ko": "전투 수치는 언제 볼 수 있나요?",
+            "en": "When will combat numbers appear?",
+            "zh-Hant": "戰鬥數值何時能看到？"
+          },
+          "a": {
+            "ko": "공개되지 않았습니다. 계산기와 지도는 지금 샘플 데이터로 동작하고, 공개되는 즉시 교체합니다.",
+            "en": "They are not public. The calculator and map run on sample data and will be swapped as soon as real values appear.",
+            "zh-Hant": "尚未公開。計算器與地圖目前使用範例資料，公開後立即替換。"
+          }
+        }
       ]
     },
     {
       "id": "guides",
-      "label": { "ko": "가이드", "en": "Guides", "zh-Hant": "攻略" },
+      "label": {
+        "ko": "가이드",
+        "en": "Guides",
+        "zh-Hant": "攻略"
+      },
       "type": "guides",
-      "title": { "ko": "아난타 가이드", "en": "ANANTA guides", "zh-Hant": "ANANTA 攻略" },
-      "sub": { "ko": "출시 전에 읽어 둘 시스템·맵·사전예약 정리.", "en": "Systems, map and pre-registration, read before launch.", "zh-Hant": "上市前先讀的系統、地圖與事前預約整理。" }
+      "title": {
+        "ko": "아난타 가이드",
+        "en": "ANANTA guides",
+        "zh-Hant": "ANANTA 攻略"
+      },
+      "sub": {
+        "ko": "출시 전에 읽어 둘 시스템·맵·사전예약 정리.",
+        "en": "Systems, map and pre-registration, read before launch.",
+        "zh-Hant": "上市前先讀的系統、地圖與事前預約整理。"
+      }
     }
   ],
   "rail": {
@@ -107,10 +525,38 @@
       "zh-Hant": "事前預約數為 2026-11-09 官方計數器。上市時刻與配備需求尚未公布。"
     },
     "links": [
-      { "label": { "ko": "공식 사이트 (anantagame.com)", "en": "Official site (anantagame.com)", "zh-Hant": "官方網站（anantagame.com）" }, "url": "https://www.anantagame.com/" },
-      { "label": { "ko": "공식 사전예약 카운터", "en": "Official pre-registration counter", "zh-Hant": "官方事前預約計數器" }, "url": "https://ananta.evergamer.com/" },
-      { "label": { "ko": "캐릭터·세력 DB", "en": "Characters and factions", "zh-Hant": "角色與勢力 DB" }, "url": "/characters/" },
-      { "label": { "ko": "노바시티 지도 허브", "en": "Nova City map hub", "zh-Hant": "Nova City 地圖中心" }, "url": "/map/" }
+      {
+        "label": {
+          "ko": "공식 사이트 (anantagame.com)",
+          "en": "Official site (anantagame.com)",
+          "zh-Hant": "官方網站（anantagame.com）"
+        },
+        "url": "https://www.anantagame.com/"
+      },
+      {
+        "label": {
+          "ko": "공식 사전예약 카운터",
+          "en": "Official pre-registration counter",
+          "zh-Hant": "官方事前預約計數器"
+        },
+        "url": "https://ananta.evergamer.com/"
+      },
+      {
+        "label": {
+          "ko": "캐릭터·세력 DB",
+          "en": "Characters and factions",
+          "zh-Hant": "角色與勢力 DB"
+        },
+        "url": "/characters/"
+      },
+      {
+        "label": {
+          "ko": "노바시티 지도 허브",
+          "en": "Nova City map hub",
+          "zh-Hant": "Nova City 地圖中心"
+        },
+        "url": "/map/"
+      }
     ]
   }
 }
