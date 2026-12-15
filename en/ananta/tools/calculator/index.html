@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" data-game="ananta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANANTA weapon damage, DPS and TTK calculator · GMeta</title>
+<meta name="description" content="ANANTA weapon damage, DPS and TTK calculator. Enter base damage, RPM, crit, defense and resistance for live comparison. Sample mode until official data lands.">
+<link rel="canonical" href="https://goldmir-95.github.io/Partner/en/ananta/tools/calculator/">
+<link rel="alternate" hreflang="ko" href="https://goldmir-95.github.io/Partner/ko/ananta/tools/calculator/">
+<link rel="alternate" hreflang="en" href="https://goldmir-95.github.io/Partner/en/ananta/tools/calculator/">
+<link rel="alternate" hreflang="zh-Hant" href="https://goldmir-95.github.io/Partner/zh-hant/ananta/tools/calculator/">
+<link rel="alternate" hreflang="x-default" href="https://goldmir-95.github.io/Partner/en/ananta/tools/calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GMeta">
+<meta property="og:title" content="ANANTA weapon damage, DPS and TTK calculator · GMeta">
+<meta property="og:description" content="ANANTA weapon damage, DPS and TTK calculator. Enter base damage, RPM, crit, defense and resistance for live comparison. Sample mode until official data lands.">
+<meta property="og:url" content="https://goldmir-95.github.io/Partner/en/ananta/tools/calculator/">
+<meta property="og:image" content="https://goldmir-95.github.io/Partner/assets/img/og.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ANANTA weapon damage, DPS and TTK calculator · GMeta">
+<meta name="twitter:description" content="ANANTA weapon damage, DPS and TTK calculator. Enter base damage, RPM, crit, defense and resistance for live comparison. Sample mode until official data lands.">
+<meta name="theme-color" content="#08090f">
+
+<link rel="icon" href="/Partner/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/Partner/assets/css/style.css?v=1881b67ac1">
+<link rel="alternate" type="application/rss+xml" title="GMeta" href="/Partner/feed.xml">
+<meta name="search-index" content="/Partner/assets/data/search-1881b67ac1.json">
+<style>:root{--accent:#ff2e63;--accent-soft:rgba(255, 46, 99, 0.14);--accent-line:rgba(255, 46, 99, 0.32);--accent-gradient:linear-gradient(140deg, #ff2e63, #7a1030);}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"ANANTA","alternateName":[],"url":"https://goldmir-95.github.io/Partner/en/ananta/tools/calculator/","description":"ANANTA weapon damage, DPS and TTK calculator. Enter base damage, RPM, crit, defense and resistance for live comparison. Sample mode until official data lands.","applicationCategory":"Game","inLanguage":["ko","en","zh-Hant"],"publisher":{"@type":"Organization","name":"NetEase Games"},"author":{"@type":"Organization","name":"Naked Rain"},"gamePlatform":["PC","Steam","PS5","iOS","Android"],"releaseDate":"2027-01-15"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Games","item":"https://goldmir-95.github.io/Partner/en/"},{"@type":"ListItem","position":2,"name":"ANANTA","item":"https://goldmir-95.github.io/Partner/en/ananta/"},{"@type":"ListItem","position":3,"name":"Damage Calculator","item":"https://goldmir-95.github.io/Partner/en/ananta/tools/calculator/"}]}]}</script>
+
+</head>
+<body data-lang="en" data-page="calculator" data-game="ananta">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/Partner/en/">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <span class="brand-text">GMeta</span>
+    </a>
+    <button class="search-trigger" type="button" data-search-open aria-label="Search">
+      <span class="search-trigger-icon" aria-hidden="true">⌕</span>
+      <span class="search-trigger-text">Search</span>
+      <kbd class="search-trigger-key" aria-hidden="true">/</kbd>
+    </button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="visually-hidden">Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main menu">
+      <ul>
+        <li><a class="nav-link" href="/Partner/en/">Games</a></li>
+        <li><a class="nav-link" href="/Partner/en/guides/">Guides</a></li>
+        <li><a class="nav-link" href="/Partner/en/#roadmap">Roadmap</a></li>
+        <li><a class="nav-link" href="/Partner/en/about/">About</a></li>
+      </ul>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <a href="/Partner/ko/ananta/tools/calculator/" hreflang="ko">한국어</a><a href="/Partner/en/ananta/tools/calculator/" hreflang="en" aria-current="true">English</a><a href="/Partner/zh-hant/ananta/tools/calculator/" hreflang="zh-Hant">繁體中文</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<div class="subnav-wrap"><div class="wrap subnav" role="navigation" aria-label="Switch game"><div class="tab-list"><a class="tab" href="/Partner/en/ananta/">Game home</a><a class="tab" href="/Partner/en/ananta/characters/">Characters</a><a class="tab" href="/Partner/en/ananta/tools/calculator/" aria-current="page">Damage Calculator</a><a class="tab" href="/Partner/en/ananta/map/">Map Hub</a></div><a class="tab tab--back" href="/Partner/en/">← Back to games</a></div></div>
+<main id="main">
+
+<section class="section">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/Partner/en/">Games</a><span>/</span><a href="/Partner/en/ananta/">ANANTA</a><span>/</span><span aria-current="page">Damage Calculator</span></nav>
+    <div class="section-head">
+      <h1>Weapon damage / TTK calculator <span class="h1-count">ANANTA</span></h1>
+      <p>Enter base damage, RPM, crit, defense and resistance; DPS and time-to-kill update instantly.</p>
+    </div>
+    <div class="notice" style="margin-bottom:1.25rem">
+      <div><strong>Sample / test data (auto-updated after launch)</strong><br>Sample mode. The weapons and numbers below are placeholder values that demonstrate the calculator; they are not real game data. Official values replace them via the auto-update pipeline after launch.</div>
+    </div>
+
+    <div class="calc-layout">
+      <form class="card card-pad" id="calc-form" onsubmit="return false">
+        <div class="field">
+          <label for="in-preset">Weapon preset</label>
+          <select id="in-preset"><option value="sample-ar-01">Sample AR A</option><option value="sample-smg-01">Sample SMG B</option><option value="sample-dmr-01">Sample DMR C</option><option value="sample-sg-01">Sample Shotgun D</option><option value="sample-hc-01">Sample Hand Cannon E</option><option value="sample-lmg-01">Sample LMG F</option></select>
+        </div>
+        <div class="field-pair">
+          <div class="field"><label for="in-base">Base damage per shot</label><input id="in-base" type="number" inputmode="decimal" value="42" step="0.1" min="0"></div>
+          <div class="field"><label for="in-pellets">Pellets per shot</label><input id="in-pellets" type="number" inputmode="decimal" value="1" step="1" min="0"></div>
+        </div>
+        <div class="field-pair">
+          <div class="field"><label for="in-rpm">Fire rate (RPM)</label><input id="in-rpm" type="number" inputmode="decimal" value="600" step="1" min="0"></div>
+          <div class="field"><label for="in-crit-rate">Crit rate (%)</label><input id="in-crit-rate" type="number" inputmode="decimal" value="15.0" step="0.1" min="0"></div>
+        </div>
+        <div class="field-pair">
+          <div class="field"><label for="in-crit-mult">Crit multiplier (x)</label><input id="in-crit-mult" type="number" inputmode="decimal" value="1.6" step="0.05" min="1"></div>
+          <div class="field"><label for="in-k">Defense constant K</label><input id="in-k" type="number" inputmode="decimal" value="1000" step="10" min="1"></div>
+        </div>
+        <hr style="border:0;border-top:1px solid var(--border);margin:1rem 0">
+        <div class="field">
+          <label for="in-target">Target preset</label>
+          <select id="in-target"><option value="sample-dummy">Sample training dummy</option><option value="sample-elite">Sample elite enemy</option></select>
+        </div>
+        <div class="field-pair">
+          <div class="field"><label for="in-defense">Target defense</label><input id="in-defense" type="number" inputmode="decimal" value="300" step="10" min="0"></div>
+          <div class="field"><label for="in-resistance">Resistance (%)</label><input id="in-resistance" type="number" inputmode="decimal" value="10.0" step="0.5" min="0"></div>
+        </div>
+        <div class="field"><label for="in-hp">Target HP</label><input id="in-hp" type="number" inputmode="decimal" value="12000" step="100" min="1"></div>
+        <div class="meta-row" style="margin-top:.4rem">
+          <button class="btn" type="button" id="btn-reset">Reset</button>
+        </div>
+      </form>
+
+      <div>
+        <div class="output-grid"><div class="output primary"><div class="k">Effective DPS (after mitigation)</div><div class="v"><span id="out-effective">316.94</span></div></div><div class="output primary"><div class="k">TTK (time to kill)</div><div class="v"><span id="out-ttk">37.86 s</span></div></div><div class="output"><div class="k">Expected DPS (crit included)</div><div class="v"><span id="out-expected">457.8</span></div></div><div class="output"><div class="k">Non-crit DPS</div><div class="v"><span id="out-noncrit">420.0</span></div></div><div class="output"><div class="k">Shots to kill</div><div class="v"><span id="out-shots">379</span></div></div><div class="output"><div class="k">Damage reduction</div><div class="v"><span id="out-mitigation">23.1%</span></div></div></div>
+        <p class="small muted" style="margin:.7rem 0 0">Change any value and the table and chart recompute immediately.</p>
+
+        <div class="card card-pad" style="margin-top:1.25rem">
+          <h2 style="font-size:1.05rem">TTK comparison</h2>
+          <p class="small muted" style="margin-top:-.3rem">Shorter is better, at the current target HP.</p>
+          <div class="chart" id="chart">
+          <div class="chart-row is-active"><span class="chart-label">Sample AR A</span><span class="chart-track"><span class="chart-bar" style="width:59.1%"></span></span><span class="chart-value">37.86 s</span></div>
+          <div class="chart-row"><span class="chart-label">Sample SMG B</span><span class="chart-track"><span class="chart-bar" style="width:66.1%"></span></span><span class="chart-value">42.33 s</span></div>
+          <div class="chart-row"><span class="chart-label">Sample DMR C</span><span class="chart-track"><span class="chart-bar" style="width:60.1%"></span></span><span class="chart-value">38.52 s</span></div>
+          <div class="chart-row"><span class="chart-label">Sample Shotgun D</span><span class="chart-track"><span class="chart-bar" style="width:100.0%"></span></span><span class="chart-value">64.06 s</span></div>
+          <div class="chart-row"><span class="chart-label">Sample Hand Cannon E</span><span class="chart-track"><span class="chart-bar" style="width:98.2%"></span></span><span class="chart-value">62.92 s</span></div>
+          <div class="chart-row"><span class="chart-label">Sample LMG F</span><span class="chart-track"><span class="chart-bar" style="width:54.8%"></span></span><span class="chart-value">35.09 s</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:2.5rem">
+      <h2>Preset comparison</h2>
+      <p>Every preset is computed against the same defense, resistance and target HP.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Weapon</th>
+            <th class="num">Base</th>
+            <th class="num">RPM</th>
+            <th class="num">Crit</th>
+            <th class="num">Effective DPS</th>
+            <th class="num">TTK</th>
+          </tr>
+        </thead>
+        <tbody id="compare-body">
+          <tr class="is-active"><td>Sample AR A</td><td class="num">42</td><td class="num">600</td><td class="num">15% / 1.6x</td><td class="num">316.94</td><td class="num">37.86 s</td></tr>
+          <tr><td>Sample SMG B</td><td class="num">26</td><td class="num">900</td><td class="num">10% / 1.5x</td><td class="num">283.5</td><td class="num">42.33 s</td></tr>
+          <tr><td>Sample DMR C</td><td class="num">120</td><td class="num">180</td><td class="num">25% / 2.0x</td><td class="num">311.54</td><td class="num">38.52 s</td></tr>
+          <tr><td>Sample Shotgun D</td><td class="num">176</td><td class="num">90</td><td class="num">5% / 1.5x</td><td class="num">187.34</td><td class="num">64.06 s</td></tr>
+          <tr><td>Sample Hand Cannon E</td><td class="num">95</td><td class="num">150</td><td class="num">20% / 1.8x</td><td class="num">190.73</td><td class="num">62.92 s</td></tr>
+          <tr><td>Sample LMG F</td><td class="num">38</td><td class="num">750</td><td class="num">8% / 1.5x</td><td class="num">342.0</td><td class="num">35.09 s</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card card-pad" style="margin-top:1.5rem">
+      <h2 style="font-size:1.05rem">Formulas</h2>
+      <div class="formula"><ul><li>Non-crit DPS = base damage × (RPM ÷ 60)</li><li>Expected DPS = base damage × (1 + crit rate × (crit multiplier − 1)) × (RPM ÷ 60)</li><li>Mitigation = defense ÷ (defense + K)</li><li>Effective DPS = expected DPS × (1 − mitigation) × (1 − resistance)</li><li>TTK = target HP ÷ effective DPS; shots = ⌈target HP ÷ (expected damage per shot × (1 − mitigation) × (1 − resistance))⌉</li></ul><p>The defense constant K shapes the mitigation curve. The default 1000 is a sample baseline; once the official defense formula is published, only this value needs changing.</p></div>
+    </div>
+  </div>
+</section>
+<script>window.__CALC__ = {"defenseConstant": 1000, "unit": "s", "activeId": "sample-ar-01", "weapons": [{"id": "sample-ar-01", "name": "Sample AR A", "base": 42, "pellets": 1, "rpm": 600, "critRate": 0.15, "critMult": 1.6}, {"id": "sample-smg-01", "name": "Sample SMG B", "base": 26, "pellets": 1, "rpm": 900, "critRate": 0.1, "critMult": 1.5}, {"id": "sample-dmr-01", "name": "Sample DMR C", "base": 120, "pellets": 1, "rpm": 180, "critRate": 0.25, "critMult": 2.0}, {"id": "sample-sg-01", "name": "Sample Shotgun D", "base": 22, "pellets": 8, "rpm": 90, "critRate": 0.05, "critMult": 1.5}, {"id": "sample-hc-01", "name": "Sample Hand Cannon E", "base": 95, "pellets": 1, "rpm": 150, "critRate": 0.2, "critMult": 1.8}, {"id": "sample-lmg-01", "name": "Sample LMG F", "base": 38, "pellets": 1, "rpm": 750, "critRate": 0.08, "critMult": 1.5}], "targets": [{"id": "sample-dummy", "name": "Sample training dummy", "hp": 12000, "defense": 300, "resistance": 0.1}, {"id": "sample-elite", "name": "Sample elite enemy", "hp": 45000, "defense": 800, "resistance": 0.25}]};</script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-games-wrap">
+      <p class="footer-games-label">GMeta</p>
+      <ul class="footer-games"><li><a href="/Partner/en/ananta/">ANANTA</a></li>
+        <li><a href="/Partner/en/palworld-mobile/">Palworld Mobile</a></li>
+        <li><a href="/Partner/en/dednet/">PUBG: DED.NET</a></li></ul>
+    </div>
+    <p class="footer-disclaimer">Unofficial fan site. Not affiliated with or endorsed by any game developer or publisher. Game names and trademarks belong to their respective owners.</p>
+    <p class="footer-policy">Every figure carries a source and a verification date. Unknown values stay empty; samples are labelled as samples.</p>
+    <p class="footer-built">Static site · built from data/registry.json and data/games/* · 2026-12-15</p>
+    <ul class="footer-policy-links">
+      <li><a href="/Partner/en/guides/">Guides</a></li>
+      <li><a href="/Partner/en/about/">About</a></li>
+      <li><a href="/Partner/en/contact/">Contact</a></li>
+      <li><a href="/Partner/en/privacy/">Privacy Policy</a></li>
+      <li><a href="/Partner/en/terms/">Terms of Use</a></li>
+    </ul>
+    <ul class="footer-links">
+      <li><a href="https://www.anantagame.com/" rel="noopener nofollow" target="_blank">anantagame.com</a></li>
+      <li><a href="https://store.steampowered.com/app/4814120/" rel="noopener nofollow" target="_blank">Steam (app 4814120)</a></li>
+      <li><a href="https://prtimes.jp/main/html/rd/p/000000668.000071247.html" rel="noopener nofollow" target="_blank">PR TIMES — 2027-01-15 announcement</a></li>
+      <li><a href="https://quartr.com/events/netease-inc-9999-q3-2026_3gmsRewd" rel="noopener nofollow" target="_blank">NetEase Q3 2026 results (2026-11-19)</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="search-overlay" data-search-overlay hidden>
+  <div class="search-overlay-backdrop" data-search-close></div>
+  <div class="search-overlay-panel" role="dialog" aria-modal="true" aria-label="Search results">
+    <button class="search-overlay-close" type="button" data-search-close aria-label="Close search">×</button>
+    <form class="quick-search quick-search--overlay" role="search" data-search-box autocomplete="off">
+      <label class="visually-hidden" for="q-overlay">Search</label>
+      <div class="quick-search-field">
+        <span class="quick-search-icon" aria-hidden="true">⌕</span>
+        <input id="q-overlay" type="search" name="q" data-search-input placeholder="Search games and pages"
+               aria-label="Search" aria-expanded="false" aria-controls="q-overlay-results"
+               role="combobox" aria-autocomplete="list">
+        <button class="quick-search-clear" type="button" data-search-clear hidden aria-label="Close search">×</button>
+      </div>
+      <p class="quick-search-hint">↑↓ move · Enter open · Esc close</p>
+      <div class="quick-search-panel" data-search-panel>
+        <p class="quick-search-status" data-search-status hidden>Loading search index…</p>
+        <ul class="quick-search-list" id="q-overlay-results" role="listbox" aria-label="Search results" data-search-results></ul>
+        <p class="quick-search-empty" data-search-empty hidden>No game or page matches.</p>
+      </div>
+    </form>
+  </div>
+</div>
+<script src="/Partner/assets/js/app.js?v=1881b67ac1" defer></script>
+<script src="/Partner/assets/js/search.js?v=1881b67ac1" defer></script>
+<script src="/Partner/assets/js/calculator.js?v=1881b67ac1" defer></script>
+</body>
+</html>

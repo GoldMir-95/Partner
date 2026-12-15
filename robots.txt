@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://goldmir-95.github.io/Partner/sitemap.xml

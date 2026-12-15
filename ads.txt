@@ -1,0 +1,6 @@
+# GMeta — ads.txt
+# config.json 의 adsense.client(예: ca-pub-0000000000000000)를 넣고
+# adsense.enabled 를 true 로 바꾸면 이 파일이
+#   google.com, pub-<16 digits>, DIRECT, f08c47fec0942fa0
+# 로 자동 생성됩니다. 광고 승인 전에는 주석만 있는 상태가 정상입니다.
+# ads.txt 는 도메인 루트(/ads.txt)에서만 효력이 있습니다.

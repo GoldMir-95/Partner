@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko" data-game="ananta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아난타 무기 피해·DPS·TTK 계산기 · GMeta</title>
+<meta name="description" content="아난타 무기 피해·DPS·TTK 계산기. 기본 피해·연사력·치명타·방어력·저항을 입력해 실시간 비교하세요. 정식 데이터 연동 전 샘플 모드.">
+<link rel="canonical" href="https://goldmir-95.github.io/Partner/ko/ananta/tools/calculator/">
+<link rel="alternate" hreflang="ko" href="https://goldmir-95.github.io/Partner/ko/ananta/tools/calculator/">
+<link rel="alternate" hreflang="en" href="https://goldmir-95.github.io/Partner/en/ananta/tools/calculator/">
+<link rel="alternate" hreflang="zh-Hant" href="https://goldmir-95.github.io/Partner/zh-hant/ananta/tools/calculator/">
+<link rel="alternate" hreflang="x-default" href="https://goldmir-95.github.io/Partner/en/ananta/tools/calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GMeta">
+<meta property="og:title" content="아난타 무기 피해·DPS·TTK 계산기 · GMeta">
+<meta property="og:description" content="아난타 무기 피해·DPS·TTK 계산기. 기본 피해·연사력·치명타·방어력·저항을 입력해 실시간 비교하세요. 정식 데이터 연동 전 샘플 모드.">
+<meta property="og:url" content="https://goldmir-95.github.io/Partner/ko/ananta/tools/calculator/">
+<meta property="og:image" content="https://goldmir-95.github.io/Partner/assets/img/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="아난타 무기 피해·DPS·TTK 계산기 · GMeta">
+<meta name="twitter:description" content="아난타 무기 피해·DPS·TTK 계산기. 기본 피해·연사력·치명타·방어력·저항을 입력해 실시간 비교하세요. 정식 데이터 연동 전 샘플 모드.">
+<meta name="theme-color" content="#08090f">
+
+<link rel="icon" href="/Partner/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/Partner/assets/css/style.css?v=1881b67ac1">
+<link rel="alternate" type="application/rss+xml" title="GMeta" href="/Partner/feed.xml">
+<meta name="search-index" content="/Partner/assets/data/search-1881b67ac1.json">
+<style>:root{--accent:#ff2e63;--accent-soft:rgba(255, 46, 99, 0.14);--accent-line:rgba(255, 46, 99, 0.32);--accent-gradient:linear-gradient(140deg, #ff2e63, #7a1030);}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"아난타","alternateName":["ANANTA"],"url":"https://goldmir-95.github.io/Partner/ko/ananta/tools/calculator/","description":"아난타 무기 피해·DPS·TTK 계산기. 기본 피해·연사력·치명타·방어력·저항을 입력해 실시간 비교하세요. 정식 데이터 연동 전 샘플 모드.","applicationCategory":"Game","inLanguage":["ko","en","zh-Hant"],"publisher":{"@type":"Organization","name":"NetEase Games"},"author":{"@type":"Organization","name":"Naked Rain"},"gamePlatform":["PC","Steam","PS5","iOS","Android"],"releaseDate":"2027-01-15"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"게임 목록","item":"https://goldmir-95.github.io/Partner/ko/"},{"@type":"ListItem","position":2,"name":"아난타","item":"https://goldmir-95.github.io/Partner/ko/ananta/"},{"@type":"ListItem","position":3,"name":"피해 계산기","item":"https://goldmir-95.github.io/Partner/ko/ananta/tools/calculator/"}]}]}</script>
+
+</head>
+<body data-lang="ko" data-page="calculator" data-game="ananta">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/Partner/ko/">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <span class="brand-text">GMeta</span>
+    </a>
+    <button class="search-trigger" type="button" data-search-open aria-label="검색">
+      <span class="search-trigger-icon" aria-hidden="true">⌕</span>
+      <span class="search-trigger-text">검색</span>
+      <kbd class="search-trigger-key" aria-hidden="true">/</kbd>
+    </button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="visually-hidden">메뉴</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="주 메뉴">
+      <ul>
+        <li><a class="nav-link" href="/Partner/ko/">게임 목록</a></li>
+        <li><a class="nav-link" href="/Partner/ko/guides/">가이드</a></li>
+        <li><a class="nav-link" href="/Partner/ko/#roadmap">로드맵</a></li>
+        <li><a class="nav-link" href="/Partner/ko/about/">소개</a></li>
+      </ul>
+      <div class="lang-switch" role="group" aria-label="언어">
+        <a href="/Partner/ko/ananta/tools/calculator/" hreflang="ko" aria-current="true">한국어</a><a href="/Partner/en/ananta/tools/calculator/" hreflang="en">English</a><a href="/Partner/zh-hant/ananta/tools/calculator/" hreflang="zh-Hant">繁體中文</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<div class="subnav-wrap"><div class="wrap subnav" role="navigation" aria-label="게임 바꾸기"><div class="tab-list"><a class="tab" href="/Partner/ko/ananta/">게임 홈</a><a class="tab" href="/Partner/ko/ananta/characters/">캐릭터 DB</a><a class="tab" href="/Partner/ko/ananta/tools/calculator/" aria-current="page">피해 계산기</a><a class="tab" href="/Partner/ko/ananta/map/">지도 허브</a></div><a class="tab tab--back" href="/Partner/ko/">← 게임 목록으로</a></div></div>
+<main id="main">
+
+<section class="section">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/Partner/ko/">게임 목록</a><span>/</span><a href="/Partner/ko/ananta/">아난타</a><span>/</span><span aria-current="page">피해 계산기</span></nav>
+    <div class="section-head">
+      <h1>무기·피해 / TTK 계산기 <span class="h1-count">아난타</span></h1>
+      <p>기본 피해·연사력·치명타·방어력·저항을 넣으면 DPS와 처치 시간이 즉시 갱신됩니다.</p>
+    </div>
+    <div class="notice" style="margin-bottom:1.25rem">
+      <div><strong>샘플/테스트 데이터 (출시 후 자동 갱신 예정)</strong><br>지금은 샘플 모드입니다. 아래 무기·수치는 계산기 동작을 보여주기 위한 가상 값이며, 게임의 실제 데이터가 아닙니다. 정식 수치는 출시 후 자동 갱신으로 교체됩니다.</div>
+    </div>
+
+    <div class="calc-layout">
+      <form class="card card-pad" id="calc-form" onsubmit="return false">
+        <div class="field">
+          <label for="in-preset">무기 프리셋</label>
+          <select id="in-preset"><option value="sample-ar-01">샘플 돌격소총 A</option><option value="sample-smg-01">샘플 기관단총 B</option><option value="sample-dmr-01">샘플 지정사수소총 C</option><option value="sample-sg-01">샘플 산탄총 D</option><option value="sample-hc-01">샘플 핸드캐넌 E</option><option value="sample-lmg-01">샘플 경기관총 F</option></select>
+        </div>
+        <div class="field-pair">
+          <div class="field"><label for="in-base">기본 피해 (1발)</label><input id="in-base" type="number" inputmode="decimal" value="42" step="0.1" min="0"></div>
+          <div class="field"><label for="in-pellets">1발당 탄수</label><input id="in-pellets" type="number" inputmode="decimal" value="1" step="1" min="0"></div>
+        </div>
+        <div class="field-pair">
+          <div class="field"><label for="in-rpm">연사력 (RPM)</label><input id="in-rpm" type="number" inputmode="decimal" value="600" step="1" min="0"></div>
+          <div class="field"><label for="in-crit-rate">치명타 확률 (%)</label><input id="in-crit-rate" type="number" inputmode="decimal" value="15.0" step="0.1" min="0"></div>
+        </div>
+        <div class="field-pair">
+          <div class="field"><label for="in-crit-mult">치명타 배율 (x)</label><input id="in-crit-mult" type="number" inputmode="decimal" value="1.6" step="0.05" min="1"></div>
+          <div class="field"><label for="in-k">방어 상수 K</label><input id="in-k" type="number" inputmode="decimal" value="1000" step="10" min="1"></div>
+        </div>
+        <hr style="border:0;border-top:1px solid var(--border);margin:1rem 0">
+        <div class="field">
+          <label for="in-target">목표 프리셋</label>
+          <select id="in-target"><option value="sample-dummy">샘플 훈련 더미</option><option value="sample-elite">샘플 정예 적</option></select>
+        </div>
+        <div class="field-pair">
+          <div class="field"><label for="in-defense">대상 방어력</label><input id="in-defense" type="number" inputmode="decimal" value="300" step="10" min="0"></div>
+          <div class="field"><label for="in-resistance">저항 감쇄 (%)</label><input id="in-resistance" type="number" inputmode="decimal" value="10.0" step="0.5" min="0"></div>
+        </div>
+        <div class="field"><label for="in-hp">목표 HP</label><input id="in-hp" type="number" inputmode="decimal" value="12000" step="100" min="1"></div>
+        <div class="meta-row" style="margin-top:.4rem">
+          <button class="btn" type="button" id="btn-reset">기본값으로</button>
+        </div>
+      </form>
+
+      <div>
+        <div class="output-grid"><div class="output primary"><div class="k">유효 DPS (방어·저항 반영)</div><div class="v"><span id="out-effective">316.94</span></div></div><div class="output primary"><div class="k">TTK (처치 시간)</div><div class="v"><span id="out-ttk">37.86 초</span></div></div><div class="output"><div class="k">기대 DPS (치명타 반영)</div><div class="v"><span id="out-expected">457.8</span></div></div><div class="output"><div class="k">비치명타 DPS</div><div class="v"><span id="out-noncrit">420.0</span></div></div><div class="output"><div class="k">필요 탄수</div><div class="v"><span id="out-shots">379</span></div></div><div class="output"><div class="k">피해 감소율</div><div class="v"><span id="out-mitigation">23.1%</span></div></div></div>
+        <p class="small muted" style="margin:.7rem 0 0">값을 바꾸면 표와 그래프가 즉시 다시 계산됩니다.</p>
+
+        <div class="card card-pad" style="margin-top:1.25rem">
+          <h2 style="font-size:1.05rem">TTK 비교</h2>
+          <p class="small muted" style="margin-top:-.3rem">짧을수록 좋습니다. 목표 HP 기준.</p>
+          <div class="chart" id="chart">
+          <div class="chart-row is-active"><span class="chart-label">샘플 돌격소총 A</span><span class="chart-track"><span class="chart-bar" style="width:59.1%"></span></span><span class="chart-value">37.86 초</span></div>
+          <div class="chart-row"><span class="chart-label">샘플 기관단총 B</span><span class="chart-track"><span class="chart-bar" style="width:66.1%"></span></span><span class="chart-value">42.33 초</span></div>
+          <div class="chart-row"><span class="chart-label">샘플 지정사수소총 C</span><span class="chart-track"><span class="chart-bar" style="width:60.1%"></span></span><span class="chart-value">38.52 초</span></div>
+          <div class="chart-row"><span class="chart-label">샘플 산탄총 D</span><span class="chart-track"><span class="chart-bar" style="width:100.0%"></span></span><span class="chart-value">64.06 초</span></div>
+          <div class="chart-row"><span class="chart-label">샘플 핸드캐넌 E</span><span class="chart-track"><span class="chart-bar" style="width:98.2%"></span></span><span class="chart-value">62.92 초</span></div>
+          <div class="chart-row"><span class="chart-label">샘플 경기관총 F</span><span class="chart-track"><span class="chart-bar" style="width:54.8%"></span></span><span class="chart-value">35.09 초</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:2.5rem">
+      <h2>프리셋 비교표</h2>
+      <p>같은 입력값(방어력·저항·목표 HP)으로 모든 프리셋을 동시에 계산합니다.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr>
+            <th>무기</th>
+            <th class="num">기본 피해</th>
+            <th class="num">RPM</th>
+            <th class="num">치명타</th>
+            <th class="num">유효 DPS</th>
+            <th class="num">TTK</th>
+          </tr>
+        </thead>
+        <tbody id="compare-body">
+          <tr class="is-active"><td>샘플 돌격소총 A</td><td class="num">42</td><td class="num">600</td><td class="num">15% / 1.6x</td><td class="num">316.94</td><td class="num">37.86 초</td></tr>
+          <tr><td>샘플 기관단총 B</td><td class="num">26</td><td class="num">900</td><td class="num">10% / 1.5x</td><td class="num">283.5</td><td class="num">42.33 초</td></tr>
+          <tr><td>샘플 지정사수소총 C</td><td class="num">120</td><td class="num">180</td><td class="num">25% / 2.0x</td><td class="num">311.54</td><td class="num">38.52 초</td></tr>
+          <tr><td>샘플 산탄총 D</td><td class="num">176</td><td class="num">90</td><td class="num">5% / 1.5x</td><td class="num">187.34</td><td class="num">64.06 초</td></tr>
+          <tr><td>샘플 핸드캐넌 E</td><td class="num">95</td><td class="num">150</td><td class="num">20% / 1.8x</td><td class="num">190.73</td><td class="num">62.92 초</td></tr>
+          <tr><td>샘플 경기관총 F</td><td class="num">38</td><td class="num">750</td><td class="num">8% / 1.5x</td><td class="num">342.0</td><td class="num">35.09 초</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card card-pad" style="margin-top:1.5rem">
+      <h2 style="font-size:1.05rem">계산식</h2>
+      <div class="formula"><ul><li>비치명타 DPS = 기본 피해 × (RPM ÷ 60)</li><li>기대 DPS = 기본 피해 × (1 + 치명타 확률 × (치명타 배율 − 1)) × (RPM ÷ 60)</li><li>피해 감소율 = 방어력 ÷ (방어력 + K)</li><li>유효 DPS = 기대 DPS × (1 − 피해 감소율) × (1 − 저항)</li><li>TTK = 목표 HP ÷ 유효 DPS, 필요 탄수 = ⌈목표 HP ÷ (기대 피해/발 × (1 − 감소율) × (1 − 저항))⌉</li></ul><p>방어 상수 K는 게임별 곡선을 맞추는 값입니다. 기본 1000은 임의의 샘플 기준이며, 공식 방어 공식이 공개되면 이 값만 바꾸면 됩니다.</p></div>
+    </div>
+  </div>
+</section>
+<script>window.__CALC__ = {"defenseConstant": 1000, "unit": "초", "activeId": "sample-ar-01", "weapons": [{"id": "sample-ar-01", "name": "샘플 돌격소총 A", "base": 42, "pellets": 1, "rpm": 600, "critRate": 0.15, "critMult": 1.6}, {"id": "sample-smg-01", "name": "샘플 기관단총 B", "base": 26, "pellets": 1, "rpm": 900, "critRate": 0.1, "critMult": 1.5}, {"id": "sample-dmr-01", "name": "샘플 지정사수소총 C", "base": 120, "pellets": 1, "rpm": 180, "critRate": 0.25, "critMult": 2.0}, {"id": "sample-sg-01", "name": "샘플 산탄총 D", "base": 22, "pellets": 8, "rpm": 90, "critRate": 0.05, "critMult": 1.5}, {"id": "sample-hc-01", "name": "샘플 핸드캐넌 E", "base": 95, "pellets": 1, "rpm": 150, "critRate": 0.2, "critMult": 1.8}, {"id": "sample-lmg-01", "name": "샘플 경기관총 F", "base": 38, "pellets": 1, "rpm": 750, "critRate": 0.08, "critMult": 1.5}], "targets": [{"id": "sample-dummy", "name": "샘플 훈련 더미", "hp": 12000, "defense": 300, "resistance": 0.1}, {"id": "sample-elite", "name": "샘플 정예 적", "hp": 45000, "defense": 800, "resistance": 0.25}]};</script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-games-wrap">
+      <p class="footer-games-label">GMeta</p>
+      <ul class="footer-games"><li><a href="/Partner/ko/ananta/">아난타</a></li>
+        <li><a href="/Partner/ko/palworld-mobile/">팰월드 모바일</a></li>
+        <li><a href="/Partner/ko/dednet/">PUBG: DED.NET</a></li></ul>
+    </div>
+    <p class="footer-disclaimer">비공식 팬 사이트입니다. 각 게임의 개발사·퍼블리셔와 제휴하거나 승인을 받지 않았습니다. 게임 명칭과 상표는 각 권리자에게 있습니다.</p>
+    <p class="footer-policy">모든 수치에는 출처와 확인일을 붙입니다. 확인되지 않은 값은 비워 두고, 샘플은 샘플이라고 표시합니다.</p>
+    <p class="footer-built">정적 사이트 · data/registry.json 과 data/games/* 기반 자동 빌드 · 2026-12-15</p>
+    <ul class="footer-policy-links">
+      <li><a href="/Partner/ko/guides/">가이드</a></li>
+      <li><a href="/Partner/ko/about/">사이트 소개</a></li>
+      <li><a href="/Partner/ko/contact/">문의</a></li>
+      <li><a href="/Partner/ko/privacy/">개인정보처리방침</a></li>
+      <li><a href="/Partner/ko/terms/">이용약관</a></li>
+    </ul>
+    <ul class="footer-links">
+      <li><a href="https://www.anantagame.com/" rel="noopener nofollow" target="_blank">anantagame.com</a></li>
+      <li><a href="https://store.steampowered.com/app/4814120/" rel="noopener nofollow" target="_blank">Steam (app 4814120)</a></li>
+      <li><a href="https://prtimes.jp/main/html/rd/p/000000668.000071247.html" rel="noopener nofollow" target="_blank">PR TIMES — 2027-01-15 announcement</a></li>
+      <li><a href="https://quartr.com/events/netease-inc-9999-q3-2026_3gmsRewd" rel="noopener nofollow" target="_blank">NetEase Q3 2026 results (2026-11-19)</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="search-overlay" data-search-overlay hidden>
+  <div class="search-overlay-backdrop" data-search-close></div>
+  <div class="search-overlay-panel" role="dialog" aria-modal="true" aria-label="검색 결과">
+    <button class="search-overlay-close" type="button" data-search-close aria-label="검색 닫기">×</button>
+    <form class="quick-search quick-search--overlay" role="search" data-search-box autocomplete="off">
+      <label class="visually-hidden" for="q-overlay">검색</label>
+      <div class="quick-search-field">
+        <span class="quick-search-icon" aria-hidden="true">⌕</span>
+        <input id="q-overlay" type="search" name="q" data-search-input placeholder="게임·페이지 검색"
+               aria-label="검색" aria-expanded="false" aria-controls="q-overlay-results"
+               role="combobox" aria-autocomplete="list">
+        <button class="quick-search-clear" type="button" data-search-clear hidden aria-label="검색 닫기">×</button>
+      </div>
+      <p class="quick-search-hint">↑↓ 이동 · Enter 열기 · Esc 닫기</p>
+      <div class="quick-search-panel" data-search-panel>
+        <p class="quick-search-status" data-search-status hidden>검색 목록을 불러오는 중…</p>
+        <ul class="quick-search-list" id="q-overlay-results" role="listbox" aria-label="검색 결과" data-search-results></ul>
+        <p class="quick-search-empty" data-search-empty hidden>일치하는 게임·페이지가 없습니다.</p>
+      </div>
+    </form>
+  </div>
+</div>
+<script src="/Partner/assets/js/app.js?v=1881b67ac1" defer></script>
+<script src="/Partner/assets/js/search.js?v=1881b67ac1" defer></script>
+<script src="/Partner/assets/js/calculator.js?v=1881b67ac1" defer></script>
+</body>
+</html>
