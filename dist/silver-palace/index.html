@@ -4156,7 +4156,7 @@ function renderSquadDiagnosis() {
   const missing = ROLE_ORDER.filter(r => !counts[r]);
   let roleText;
   if (missing.length) {
-    roleText = '<b>' + members.length + '/4</b> — ' + missing.map(r => SQUAD_ROLE_KO[r]).join("·") + '이 비었습니다. ' +
+    roleText = '<b>' + members.length + '/4</b> — 빈 자리: <b>' + missing.map(r => SQUAD_ROLE_KO[r]).join("·") + '</b>. ' +
       missing.map(r => SQUAD_ROLE_MISS[r]).join(" ");
   } else {
     roleText = '<b>네 자리가 모두 찼습니다</b> — ' + ROLE_ORDER.map(r => SQUAD_ROLE_KO[r] + " " + counts[r]).join(" · ") +
