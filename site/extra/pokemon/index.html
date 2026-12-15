@@ -581,7 +581,10 @@ function toggleTheme() {
   else if (hash === 'tab-team') setTab('team');
   else setTab('rank');
   // 해시(#tab-*)로 열 때 브라우저가 탭 버튼까지 스크롤하는 것을 막고 맨 위에서 시작합니다.
-  if (location.hash.indexOf('#tab-') === 0) window.scrollTo(0, 0);
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const resetTop = () => { if (location.hash.indexOf('#tab-') === 0) window.scrollTo(0, 0); };
+  resetTop();
+  window.addEventListener('load', () => setTimeout(resetTop, 0));
   window.addEventListener('hashchange', () => {
     const h = location.hash.replace('#', '');
     if (h === 'tab-type') setTab('type');
