@@ -2369,14 +2369,14 @@
       "zh-Hant": "寶可夢 · 排行"
     },
     "hub.tool.pkm-rank.title": {
-      "ko": "싱글 TOP 10 · 트레이너",
-      "en": "Singles TOP 10 & trainers",
-      "zh-Hant": "單打 TOP 10 與訓練家"
+      "ko": "싱글 TOP 10 · 사용률 표",
+      "en": "Singles TOP 10 & usage",
+      "zh-Hant": "單打 TOP 10 與使用率"
     },
     "hub.tool.pkm-rank.desc": {
-      "ko": "랭킹 · 트레이너 점수 · 활성 선물 마감.",
-      "en": "Ranking, trainer scores, gift deadlines.",
-      "zh-Hant": "排行、訓練家分數、活動贈禮截止。"
+      "ko": "공식 랭크배틀 순위 · 도구·기술 채용률 · 커뮤니티 사용률.",
+      "en": "Official ranked ladder, item and move usage rates.",
+      "zh-Hant": "官方排名對戰、道具與招式使用率。"
     },
     "hub.tool.pkm-rank.short": {
       "ko": "포챔스 랭킹",
