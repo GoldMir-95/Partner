@@ -848,6 +848,10 @@
       <p style="margin:0; font-size:0.84rem;">
         공식 출시 정보 출처: <a href="https://silverpalace.elementagames.com/ko-kr/" target="_blank" rel="noopener noreferrer" style="color:var(--gold); text-decoration:underline;">실버 팰리스(Silver Palace) 공식 사이트 ↗</a>
       </p>
+      <p style="margin:10px 0 0; font-size:0.84rem; color:var(--text-sub);">
+        플레이 중 막힌 지점을 알려주시면 확인한 뒤 공략으로 등록합니다.
+      </p>
+      <button type="button" class="mini-btn gold" style="margin-top:8px;" onclick="openReportModal()">📩 막힌 임무 제보하기</button>
     </div>
 
     <!-- 마스터-디테일 영역 -->
@@ -1111,7 +1115,7 @@ function isChoseongQuery(s) { const c = compactText(s); return c.length > 0 && /
 
 let sheetRows = [
   {
-    status: "published",
+    status: "draft",
     slug: "silvernia-first-clue",
     title: "실버니아 첫 사건 현장 조사",
     aliases: ["단서를 모두 찾으세요", "탐정 수첩 확인", "은색 회중시계"],
@@ -1126,7 +1130,7 @@ let sheetRows = [
     tip: "회중시계 뚜껑 안쪽 각인까지 확대해서 눌러야 단서 100% 달성됩니다!"
   },
   {
-    status: "published",
+    status: "draft",
     slug: "clocktower-gear-gate",
     title: "시계탑 지하 문 잠금 해제",
     aliases: ["톱니바퀴가 맞물리지 않습니다", "지하 통로 열쇠", "시계탑 레버"],
@@ -1141,7 +1145,7 @@ let sheetRows = [
     tip: "1.0.1 핫픽스 이후 레버 입력 간격이 넉넉해져서 천천히 눌러도 됩니다."
   },
   {
-    status: "published",
+    status: "draft",
     slug: "ashen-cinderella-ball",
     title: "잿더미 신데렐라의 초대장",
     aliases: ["무도회장에 입장할 수 없습니다", "유리 구두 파편", "신데렐라 추리"],
@@ -1156,7 +1160,7 @@ let sheetRows = [
     tip: "낮 시간대에는 마부가 말을 걸어도 입장 선택지가 안 뜹니다."
   },
   {
-    status: "published",
+    status: "draft",
     slug: "harbor-steam-valve",
     title: "증기 항구 압력 밸브와 보스 파수꾼",
     aliases: ["증기가 길을 막고 있습니다", "붉은 섬광 반격", "강철 파수꾼 공략"],
