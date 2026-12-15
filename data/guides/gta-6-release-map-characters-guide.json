@@ -793,9 +793,9 @@
               "zh-Hant": "2026 年 10 月曾有報導稱 PC 版本將於 2027 年第一季推出，但該報導引用的是匿名消息來源，Rockstar 既未確認也未否認。"
             },
             {
-              "ko": "엑스박스 클라우드 게이밍으로 PC에서 하는 방법은 없습니다. 클라우드 지원 대상은 엑스박스 콘솔입니다.",
-              "en": "There is no way to play on PC via Xbox Cloud Gaming. Cloud support is limited to Xbox consoles.",
-              "zh-Hant": "無法透過 Xbox Cloud Gaming 在 PC 上遊玩。雲端支援對象為 Xbox 主機。"
+              "ko": "엑스박스의 공식 안내에 따르면 클라우드 게이밍 대상은 엑스박스 콘솔입니다. PC에서 클라우드로 하는 방법은 안내되어 있지 않습니다.",
+              "en": "Xbox's official guidance names Xbox consoles for cloud play; a PC cloud route is not listed.",
+              "zh-Hant": "依 Xbox 官方說明，雲端遊玩的對象為 Xbox 主機；並未列出從 PC 雲端遊玩的方式。"
             }
           ]
         },

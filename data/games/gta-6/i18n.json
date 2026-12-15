@@ -114,6 +114,11 @@
       "ko": "출시됨 · 싱글 플레이",
       "en": "Released · single-player",
       "zh-Hant": "已發售 · 單人遊玩"
+    },
+    "badge.active": {
+      "ko": "출시됨",
+      "en": "Out now",
+      "zh-Hant": "已發售"
     }
   }
 }

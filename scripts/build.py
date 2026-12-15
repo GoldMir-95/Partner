@@ -1013,7 +1013,7 @@ class Site:
         sub = "" if (lang == "en" or name == name_en) else f"<small>{esc(name_en)}</small>"
         release = game.release_display(lang)
         if game.status == "active":
-            badge = f'<span class="badge active">{esc(self.t("badge.active", lang))}</span>'
+            badge = f'<span class="badge active">{esc(self.t("badge.active", lang, game))}</span>'
             release_line = f'{esc(self.t("hub.card.release", lang))} · {esc(release)}'
             # 데이터 페이지(캐릭터·계산기·지도)가 없는 게임은 '데이터 연결됨' 대신 공개된 글 수를 보여줍니다.
             has_data = any(m in game.modules for m in MODULES)
