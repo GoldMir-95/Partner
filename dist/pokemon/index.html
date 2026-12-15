@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>포켓몬 챔피언스 랭킹 · 18타입 상성 계산기 | 포챔스</title>
-<meta name="description" content="포켓몬 챔피언스(포챔스) 허브. 싱글 배틀 TOP 5, 18타입 방어 상성 계산기, 레플리카 팀 3종과 샘플 빌드, 최고의 트레이너 TOP 5, 활성 선물 마감 카운트다운." />
+<title>포켓몬 챔피언스 사용률 랭킹 · 18타입 상성 계산기 | 포챔스</title>
+<meta name="description" content="포켓몬 챔피언스(포챔스) 허브. 시즌 M-9 공식 랭크배틀 싱글·더블 사용률, 18타입 방어 상성 계산기, 실제 최상위 배틀팀 4팀과 샘플 세팅, 도구 채용률, 레귤레이션 M-D(메가진화) 기준 데이터를 한 화면에 정리했습니다." />
 <!-- NEXA 애드센스 -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5619557886268899" crossorigin="anonymous"></script>
 <link rel="canonical" href="https://goldmir-95.github.io/pokemon/">
@@ -13,14 +13,14 @@
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NEXA">
-<meta property="og:title" content="포켓몬 챔피언스 랭킹 · 18타입 상성 계산기">
-<meta property="og:description" content="싱글 TOP 5, 18타입 방어 상성 계산기, 레플리카 팀 3종, 트레이너 TOP 5, 활성 선물 카운트다운.">
+<meta property="og:title" content="포켓몬 챔피언스 사용률 랭킹 · 18타입 상성 계산기">
+<meta property="og:description" content="시즌 M-9 싱글·더블 사용률, 18타입 상성 계산기, 실제 최상위 배틀팀 4팀, 도구 채용률까지 한 화면에.">
 <meta property="og:url" content="https://goldmir-95.github.io/pokemon/">
 <meta property="og:image" content="https://goldmir-95.github.io/assets/img/og.png">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b1024">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"NEXA 포켓몬 챔피언스 허브","url":"https://goldmir-95.github.io/pokemon/","applicationCategory":"GameApplication","inLanguage":"ko","description":"포켓몬 챔피언스(포챔스) 싱글 랭킹과 18타입 방어 상성 계산기, 레플리카 팀, 트레이너 순위, 활성 선물 마감을 한 화면에 모은 비공식 정보 허브입니다.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"NEXA","url":"https://goldmir-95.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NEXA","item":"https://goldmir-95.github.io/"},{"@type":"ListItem","position":2,"name":"포켓몬 챔피언스","item":"https://goldmir-95.github.io/pokemon/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"NEXA 포켓몬 챔피언스 허브","url":"https://goldmir-95.github.io/pokemon/","applicationCategory":"GameApplication","inLanguage":"ko","description":"포켓몬 챔피언스(포챔스) 시즌 M-9 싱글·더블 사용률과 18타입 방어 상성 계산기, 실제 최상위 배틀팀, 도구 채용률을 한 화면에 모은 비공식 정보 허브입니다.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"NEXA","url":"https://goldmir-95.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NEXA","item":"https://goldmir-95.github.io/"},{"@type":"ListItem","position":2,"name":"포켓몬 챔피언스","item":"https://goldmir-95.github.io/pokemon/"}]}]}</script>
 <style>
   :root {
     --bg: #0b1024;
@@ -40,6 +40,7 @@
     --coral-soft: rgba(255, 107, 138, 0.14);
     --cyan: #4fd1e0;
     --cyan-soft: rgba(79, 209, 224, 0.13);
+    --green: #63d9a4;
     --radius: 14px;
     --radius-sm: 9px;
     --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", Roboto, sans-serif;
@@ -52,6 +53,7 @@
     --gold: #9a6b00; --gold-2: #6d4c00; --gold-soft: rgba(154, 107, 0, 0.12);
     --coral: #d32b52; --coral-soft: rgba(211, 43, 82, 0.1);
     --cyan: #087b8c; --cyan-soft: rgba(8, 123, 140, 0.1);
+    --green: #11774f;
   }
   *, *::before, *::after { box-sizing: border-box; }
   body {
@@ -126,11 +128,14 @@
   @media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } }
   .view { display: flex; flex-direction: column; gap: 14px; }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-  .card-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .card-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
   .card-head h2, .card-head h3 { font-size: 13.5px; font-weight: 800; }
   .card-head .spacer { margin-left: auto; }
   .hint { font-size: 11.5px; color: var(--text-3); }
   .card-body { padding: 12px 14px; }
+  .src { font-size: 10.5px; color: var(--text-3); padding: 8px 14px; border-top: 1px solid var(--line); background: var(--panel-2); line-height: 1.5; }
+  .note { font-size: 12px; color: var(--text-2); line-height: 1.65; }
+  .note b { color: var(--text); }
 
   /* type chips */
   .tp { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; color: #14161f; letter-spacing: .01em; }
@@ -150,6 +155,7 @@
   .rrow .item b { display: block; font-size: 12.5px; color: var(--text); font-weight: 700; }
   .rrow .go { color: var(--text-3); }
   @media (max-width: 760px) { .rrow { grid-template-columns: 26px 44px minmax(0,1fr) minmax(0,.9fr); } .rrow .item, .rrow .go { display: none; } .rrow .art img, .rrow .art { width: 40px; height: 40px; } }
+  .badge-mega { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 999px; background: var(--coral-soft); color: var(--coral); font-size: 9.5px; font-weight: 800; vertical-align: 1px; }
 
   /* calculator */
   .calc-head { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
@@ -192,59 +198,85 @@
   .quick .more { margin-left: auto; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; font-size: 11.5px; font-weight: 700; color: var(--text-2); }
   .quick .more:hover { color: var(--gold-2); border-color: var(--gold); }
 
+  /* picker */
+  .picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; padding: 12px 14px; }
+  .pick { display: flex; align-items: center; gap: 6px; padding: 5px 7px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2); font-size: 11px; font-weight: 700; text-align: left; min-width: 0; }
+  .pick img { width: 26px; height: 26px; object-fit: contain; flex: none; }
+  .pick span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pick[aria-pressed="true"] { border-color: var(--gold); color: var(--gold-2); background: var(--gold-soft); }
+
+  /* tables */
+  .tw { overflow-x: auto; }
+  table.tr { width: 100%; border-collapse: collapse; font-size: 12px; }
+  table.tr th { text-align: left; font-size: 10px; font-weight: 700; letter-spacing: .06em; color: var(--text-3); padding: 7px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  table.tr td { padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  table.tr tr:last-child td { border-bottom: 0; }
+  table.tr tbody tr:hover { background: rgba(255,255,255,.04); }
+  table.tr .sc { color: var(--gold-2); font-weight: 800; font-variant-numeric: tabular-nums; }
+  table.tr .nmc { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+  table.tr .nmc img { width: 26px; height: 26px; object-fit: contain; flex: none; }
+  table.tr .mv { color: var(--text-2); font-size: 11px; }
+  .ubar { display: block; width: 100%; min-width: 54px; height: 4px; margin-top: 4px; border-radius: 999px; background: rgba(255,255,255,.1); overflow: hidden; }
+  .ubar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--cyan), var(--gold)); }
+  html[data-theme="light"] .ubar { background: rgba(20,30,70,.12); }
+
   /* teams */
-  .teams { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 12px 14px; }
-  @media (max-width: 980px) { .teams { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); } }
+  .teams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 12px 14px; }
+  @media (max-width: 980px) { .teams { grid-template-columns: 1fr; } }
   .team { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--panel-2); overflow: hidden; }
   .team-head { display: flex; align-items: center; gap: 8px; padding: 9px 11px; border-bottom: 1px solid var(--line); }
   .team-head strong { font-size: 13.5px; }
   .team-head .fmt { padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; background: var(--cyan-soft); color: var(--cyan); }
   .team-head small { margin-left: auto; font-size: 10.5px; color: var(--text-3); }
-  .members { display: grid; grid-template-columns: 1fr; gap: 3px; padding: 8px 9px 10px; }
-  @media (min-width: 1160px) { .members { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .mem { display: flex; align-items: center; gap: 6px; padding: 4px 6px; border-radius: 7px; background: rgba(255,255,255,.04); min-width: 0; }
+  .members { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 8px 9px 10px; }
+  .mem { display: flex; align-items: center; gap: 7px; padding: 5px 6px; border-radius: 7px; background: rgba(255,255,255,.04); min-width: 0; }
   .mem img { width: 30px; height: 30px; object-fit: contain; flex: none; }
-  .mem .mono-dot { width: 30px; height: 30px; border-radius: 7px; display: grid; place-items: center; background: var(--panel-3); font-size: 11px; font-weight: 800; color: var(--text-3); flex: none; }
+  html[data-theme="light"] .mem { background: rgba(20,30,70,.05); }
   .mem .txt { min-width: 0; }
   .mem b { display: block; font-size: 11.5px; line-height: 1.3; }
-  .mem small { display: block; font-size: 10px; color: var(--text-3); line-height: 1.25; }
-  .builds { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; padding: 12px 14px; }
-  .build { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--panel-2); }
-  .build img { width: 42px; height: 42px; object-fit: contain; }
+  .mem small { display: block; font-size: 10px; color: var(--text-3); line-height: 1.3; }
+  .team-note { padding: 0 11px 10px; font-size: 10.5px; color: var(--text-3); line-height: 1.5; }
+  .builds { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; padding: 12px 14px; }
+  .build { display: flex; gap: 10px; padding: 10px 11px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--panel-2); }
+  .build img { width: 46px; height: 46px; object-fit: contain; flex: none; }
   .build b { display: block; font-size: 13px; }
-  .build span { font-size: 11px; color: var(--text-2); }
+  .build span { display: block; font-size: 11px; color: var(--text-2); line-height: 1.45; }
+  .build em { display: block; font-size: 10.5px; color: var(--text-3); font-style: normal; margin-top: 3px; }
 
   /* rail */
   .detail { padding: 12px 13px; }
   .detail .art { height: 118px; display: grid; place-items: center; border-radius: var(--radius-sm); background: radial-gradient(circle at 50% 45%, rgba(255,255,255,.14), transparent 72%); }
   .detail .art img { height: 112px; width: auto; object-fit: contain; filter: drop-shadow(0 8px 14px rgba(0,0,0,.45)); }
   .detail h3 { font-size: 15px; margin-top: 8px; }
-  .detail .types { display: flex; gap: 4px; margin: 5px 0 9px; }
+  .detail .types { display: flex; gap: 4px; margin: 5px 0 9px; flex-wrap: wrap; }
   .stats { display: flex; flex-direction: column; gap: 5px; }
   .stat { display: grid; grid-template-columns: 44px 30px minmax(0, 1fr); align-items: center; gap: 6px; font-size: 11px; color: var(--text-2); }
   .stat b { font-size: 11.5px; text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
   .stat .bar { height: 5px; border-radius: 999px; background: rgba(255,255,255,.09); overflow: hidden; }
   .stat .bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--cyan), var(--gold)); }
   html[data-theme="light"] .stat .bar { background: rgba(20,30,70,.1); }
-  table.tr { width: 100%; border-collapse: collapse; font-size: 12px; }
-  table.tr th { text-align: left; font-size: 10px; font-weight: 700; letter-spacing: .06em; color: var(--text-3); padding: 6px 10px; border-bottom: 1px solid var(--line); }
-  table.tr td { padding: 6px 10px; border-bottom: 1px solid var(--line); }
-  table.tr tr:last-child td { border-bottom: 0; }
-  table.tr .sc { color: var(--gold-2); font-weight: 800; font-variant-numeric: tabular-nums; }
-  .gift { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
-  .gift:last-child { border-bottom: 0; }
-  .gift .txt { min-width: 0; }
-  .gift b { display: block; font-size: 11.8px; font-weight: 700; }
-  .gift small { display: block; font-size: 10px; color: var(--text-3); }
-  .gift .cd { margin-left: auto; text-align: right; font-variant-numeric: tabular-nums; flex: none; }
-  .gift .cd b { font-size: 13px; color: var(--gold-2); }
-  .gift .cd small { font-size: 9.5px; }
-  .gift.soon .cd b { color: var(--coral); }
+  .kv { display: flex; flex-direction: column; gap: 4px; margin-top: 9px; font-size: 11.5px; }
+  .kv div { display: flex; gap: 6px; }
+  .kv dt, .kv .k { flex: none; width: 46px; color: var(--text-3); font-size: 10.5px; padding-top: 1px; }
+  .kv dd, .kv .v { margin: 0; color: var(--text-2); }
+  .top-team { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  .top-team:last-child { border-bottom: 0; }
+  .top-team .rt { font-size: 13px; font-weight: 800; color: var(--gold-2); font-variant-numeric: tabular-nums; width: 46px; flex: none; }
+  .top-team .who2 { min-width: 0; }
+  .top-team b { display: block; font-size: 12px; }
+  .top-team small { font-size: 10px; color: var(--text-3); }
+  .top-team .st { margin-left: auto; font-size: 10px; font-weight: 700; color: var(--cyan); flex: none; }
+  .srcs { padding: 4px 12px 10px; }
+  .srcs li { display: flex; gap: 6px; padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 11px; line-height: 1.45; }
+  .srcs li:last-child { border-bottom: 0; }
+  .srcs b { display: block; color: var(--text); font-weight: 700; }
+  .srcs span { color: var(--text-3); }
+  .srcs a { color: var(--cyan); }
 
   .foot { border-top: 1px solid var(--line); background: var(--bg-2); padding: 22px 0 30px; }
   .foot-inner { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; justify-content: space-between; }
   .foot-brand { font-size: 12px; font-weight: 800; letter-spacing: .16em; color: var(--gold); }
-  .foot-note { margin-top: 5px; max-width: 620px; font-size: 11.5px; color: var(--text-3); line-height: 1.6; }
+  .foot-note { margin-top: 5px; max-width: 620px; font-size: 11.5px; color: var(--text-3); line-height: 1.65; }
   .foot-links { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--text-2); }
 </style>
 <link rel="stylesheet" href="/assets/css/nexa-chrome.css?v=544697a562">
@@ -262,7 +294,7 @@
     </a>
     <nav class="nx-games" id="nx-games" aria-label="주 메뉴"><a class="nx-games-home" href="/ko/">게임 목록</a><div class="nx-mega" data-nx-mega><button class="nx-mega-btn is-current" type="button" data-nx-mega-btn aria-expanded="false" aria-controls="nx-mega-panel"><span>전체 게임</span><span class="nx-mega-count" aria-hidden="true">14</span><span class="nx-mega-caret" aria-hidden="true">▾</span></button><div class="nx-mega-panel" id="nx-mega-panel" data-nx-mega-panel hidden><div class="nx-mega-grid"><details class="nx-mega-col" open><summary class="nx-mega-head"><span>전략 · 배틀</span><small>MOBA · 오토배틀러 · 대전</small></summary><ul class="nx-mega-list"><li><a href="/lol/">LoL · 증바람</a></li><li><a href="/pokemon/" aria-current="page">포켓몬 챔피언스</a></li><li><a href="/tft/">롤토체스</a></li><li><a class="nx-mega-all" href="/ko/?genre=battle#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>오픈월드 · RPG</span><small>서브컬처 · 오픈월드 액션 RPG</small></summary><ul class="nx-mega-list"><li><a href="/silver-palace/">실버 팰리스</a></li><li><a href="/ko/ananta/">무한대(ANANTA)</a></li><li><a href="/ko/palworld-mobile/">팰월드 모바일</a></li><li><a href="/wuwa/">명조</a></li><li><a href="/genshin/">원신</a></li><li><a href="/starrail/">붕괴: 스타레일</a></li><li><a class="nx-mega-all" href="/ko/?genre=rpg#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>슈터 · 액션</span><small>오픈월드 슈터 · 추출 슈터</small></summary><ul class="nx-mega-list"><li><a href="/ko/gta-6/">GTA 6</a></li><li><a href="/arc-raiders/">아크 레이더스</a></li><li><a class="nx-mega-all" href="/ko/?genre=shooter#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>MMORPG · 로그라이크</span><small>MMORPG · 로그라이크 덱빌딩</small></summary><ul class="nx-mega-list"><li><a href="/ko/dednet/">PUBG: DED.NET</a></li><li><a href="/maplestory/">메이플스토리</a></li><li><a href="/sts2/">슬레이 더 스파이어 2</a></li><li><a class="nx-mega-all" href="/ko/?genre=roguelike#games">전체 보기 →</a></li></ul></details></div><p class="nx-mega-foot"><a href="/ko/#games">장르별 전체 목록 →</a></p></div></div><a class="nx-quick" href="/silver-palace/">실버 팰리스</a><a class="nx-quick" href="/lol/">LoL</a><a class="nx-quick" href="/ko/ananta/">무한대</a><span class="nx-games-sep" aria-hidden="true"></span><a href="/ko/guides/">가이드</a><a href="/ko/about/">소개</a></nav>
     <div class="nx-utils">
-      <span class="nx-chip nx-chip--data">2026년 12월 시즌</span>
+      <span class="nx-chip nx-chip--data">시즌 M-9 · 레귤 M-D</span>
       <button type="button" class="nx-icon-btn nx-nav-toggle" data-nx-nav-toggle
               aria-expanded="false" aria-controls="nx-games" aria-label="메뉴"><span aria-hidden="true"></span></button>
       <button type="button" class="nx-icon-btn" id="theme-btn" onclick="toggleTheme()" aria-label="밝은 테마로 전환">◐</button>
@@ -273,14 +305,15 @@
 <div class="nx-tabbar">
   <div class="nx-shell nx-tabbar-inner">
     <div class="nx-tabs" role="tablist" aria-label="포챔스 화면">
-      <button type="button" class="nx-tab" role="tab" id="tab-rank" aria-selected="true" aria-controls="view-rank" onclick="setTab('rank')">랭킹 <small>TOP 5</small></button>
+      <button type="button" class="nx-tab" role="tab" id="tab-rank" aria-selected="true" aria-controls="view-rank" onclick="setTab('rank')">랭킹 <small>TOP 10</small></button>
       <button type="button" class="nx-tab" role="tab" id="tab-type" aria-selected="false" aria-controls="view-type" onclick="setTab('type')">타입 상성 <small>18타입</small></button>
-      <button type="button" class="nx-tab" role="tab" id="tab-team" aria-selected="false" aria-controls="view-team" onclick="setTab('team')">레플리카 팀 <small>3팀</small></button>
+      <button type="button" class="nx-tab" role="tab" id="tab-stat" aria-selected="false" aria-controls="view-stat" onclick="setTab('stat')">사용률 표 <small>도구·기술</small></button>
+      <button type="button" class="nx-tab" role="tab" id="tab-team" aria-selected="false" aria-controls="view-team" onclick="setTab('team')">배틀팀 <small>4팀</small></button>
     </div>
     <div class="nx-tabbar-meta">
       <div class="mode" role="group" aria-label="배틀 형식">
-        <button type="button" id="mode-single" aria-pressed="true" onclick="setMode('싱글')">싱글</button>
-        <button type="button" id="mode-double" aria-pressed="false" onclick="setMode('더블')">더블</button>
+        <button type="button" id="mode-single" aria-pressed="true" onclick="setMode('single')">싱글</button>
+        <button type="button" id="mode-double" aria-pressed="false" onclick="setMode('double')">더블</button>
       </div>
     </div>
   </div>
@@ -289,16 +322,16 @@
 <section class="strip">
   <div class="nx-shell strip-inner">
     <div>
-      <p class="eyebrow">POKÉMON CHAMPIONS</p>
-      <h1>포챔스 <em>랭킹 · 타입 상성</em></h1>
+      <p class="eyebrow">POKÉMON CHAMPIONS · SEASON M-9</p>
+      <h1>포챔스 <em>사용률 · 타입 상성</em></h1>
       <div class="kpis">
-        <div><b id="kpi-mode">싱글</b><span>배틀</span></div>
+        <div><b id="kpi-mode">싱글</b><span>형식</span></div>
+        <div><b>284</b><span>공식 집계 종</span></div>
         <div><b>18</b><span>타입</span></div>
-        <div><b>3</b><span>레플리카 팀</span></div>
-        <div><b id="kpi-gift">5</b><span>활성 선물</span></div>
+        <div><b id="kpi-sample">151</b><span>커뮤니티 표본 팀</span></div>
       </div>
     </div>
-    <ul class="arena" id="arena" aria-label="싱글 TOP 5"></ul>
+    <ul class="arena" id="arena" aria-label="싱글 사용률 TOP 5"></ul>
   </div>
 </section>
 
@@ -307,12 +340,25 @@
     <section class="view" id="view-rank" role="tabpanel" aria-labelledby="tab-rank">
       <div class="card">
         <div class="card-head">
-          <h2 id="rank-title">싱글 배틀 TOP 5</h2>
-          <span class="hint">행을 누르면 상성 계산기에 입력됩니다</span>
-          <span class="hint spacer mono">2026-12-13</span>
+          <h2 id="rank-title">싱글 사용률 TOP 10</h2>
+          <span class="hint">행을 누르면 타입 상성 계산기에 들어갑니다</span>
+          <span class="hint spacer mono">공식 랭크배틀 · 2026-12-15 20:09 KST</span>
         </div>
         <div id="rank-rows"></div>
         <div class="quick" id="quick-weak"></div>
+        <p class="src" id="rank-src">출처: Champions Helper — 포켓몬 챔피언스 공식 랭크배틀 순위 데이터(시즌 M-9, 싱글, 2026-12-15 20:09 KST 갱신, 284종). 도구·특성·기술 옆 %는 그 포켓몬을 쓴 사람 중 채용 비율입니다.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>이번 주 커뮤니티 사용률</h2><span class="hint spacer">최근 7일 · 인증 175팀</span></div>
+        <div class="card-body" id="comm-bars"></div>
+        <p class="src">출처: poch.ms 메타 · 사용률 — 최근 7일간 마스터볼 달성 이상 인증 싱글 배틀팀 175개 기준(2026-12-15 확인). 표본이 공식 랭크배틀과 달라 1위가 갈립니다(공식 1위 누리레느 / 커뮤니티 1위 한카리아스).</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>떠오른 픽 · 내려간 픽</h2><span class="hint spacer">12/7 전반 → 12/13 후반</span></div>
+        <div class="card-body" id="risers"></div>
+        <p class="src">출처: poch.ms #24 — 같은 주 안의 전반부 대비 후반부 사용률 변화. 표본이 151팀으로 작아 주 단위 변동이 크게 나옵니다.</p>
       </div>
     </section>
 
@@ -320,7 +366,7 @@
       <div class="card">
         <div class="calc-head">
           <div class="calc-sel">
-            <span class="art"><img id="calc-art" alt="" width="54" height="54"></span>
+            <span class="art" id="calc-art-wrap"><img id="calc-art" alt="" width="54" height="54"></span>
             <div><strong id="calc-name">—</strong><div class="types" id="calc-types"></div></div>
           </div>
           <div class="calc-picks">
@@ -335,37 +381,118 @@
           <div class="x0"><span>무효</span><b id="c0">0</b></div>
         </div>
         <div class="type-grid" id="type-grid"></div>
+        <div class="quick" id="weak-line-wrap">
+          <span class="who">약점만 모아 보기</span>
+          <span id="weak-line" style="display:flex;gap:6px;flex-wrap:wrap"></span>
+        </div>
+        <p class="src">18타입 상성표는 PokeAPI 타입 상성 데이터와 전수 대조해 검증했습니다(불일치 0건). 계산은 방어 타입 1~2개 기준입니다.</p>
       </div>
+
       <div class="card">
-        <div class="card-head"><h2>약점만 모아 보기</h2><span class="hint spacer">4배 · 2배</span></div>
-        <div class="card-body" id="weak-line" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+        <div class="card-head"><h2>포켓몬으로 바로 계산</h2><span class="hint spacer">사용률 상위 26종</span></div>
+        <div class="picker" id="picker"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>타입 지형</h2><span class="hint spacer">팀에 해당 타입이 한 마리라도 있는 비율</span></div>
+        <div class="card-body" id="landscape"></div>
+        <p class="src">출처: poch.ms #24 · 2026.12.7~12.13 싱글 151팀. 드래곤 84%·물 83%가 양대 축이고, 땅 62%는 한카리아스(44%) 의존도가 큽니다.</p>
+      </div>
+    </section>
+
+    <section class="view" id="view-stat" role="tabpanel" aria-labelledby="tab-stat" hidden>
+      <div class="card">
+        <div class="card-head"><h2>싱글 사용률 표</h2><span class="hint spacer">공식 순위 · 커뮤니티 %</span></div>
+        <div class="tw">
+          <table class="tr">
+            <thead><tr><th>#</th><th>포켓몬</th><th>타입</th><th>커뮤니티</th><th>특성</th><th>대표 기술</th></tr></thead>
+            <tbody id="tbl-single"></tbody>
+          </table>
+        </div>
+        <p class="src"># = 공식 랭크배틀 순위(Champions Helper, 시즌 M-9 싱글, 2026-12-15 20:09 KST). 커뮤니티 = poch.ms #24(2026.12.7~12.13, 151팀) 채용률이며 집계 대상이 공식과 다릅니다. 공식 데이터는 순위만 공개되고 사용률 %는 비공개입니다.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>더블 사용률 표</h2><span class="hint spacer">커뮤니티 67팀 · 토너먼트 top-4</span></div>
+        <div class="tw">
+          <table class="tr">
+            <thead><tr><th>#</th><th>포켓몬</th><th>타입</th><th>커뮤니티</th><th>토너먼트</th><th>1순위 도구</th><th>대표 기술</th></tr></thead>
+            <tbody id="tbl-double"></tbody>
+          </table>
+        </div>
+        <p class="src"># · 커뮤니티 = poch.ms #24 더블 67팀 채용률. 토너먼트 = victorpoke-champions(Pokémon Champions Battle Data, season M9, 2026-12-14 갱신) — 최근 14일 Limitless top-4 3,897팀에 포함된 비율이며 경기당 픽률이 아닙니다. 1순위 도구 = Champions Helper 공식 더블 채용률.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>도구 채용률</h2><span class="hint spacer">공식 랭크배틀 · 싱글 기준</span></div>
+        <div class="card-body" id="items"></div>
+        <p class="src">출처: Champions Helper 도감(공식 랭크배틀 순위 데이터, 시즌 M-9, 2026-12-15 20:09 KST). 레귤레이션 M-D는 같은 도구를 두 마리에 지닐 수 없으므로 파티 6마리의 도구를 겹치지 않게 짜야 합니다.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>테라스탈은 지금 쓸 수 없습니다</h2><span class="hint spacer">레귤레이션 M-D · 메가진화만</span></div>
+        <div class="card-body">
+          <p class="note">포켓몬 챔피언스에는 테라스탈이 구현돼 있지만, <b>레귤레이션마다 쓸 수 있는 기믹이 다릅니다.</b> 현행 M-D(2026-12-02 ~ 2027-03-03)에서 사용 가능한 기믹은 <b>메가진화 하나</b>이고 테라스탈·다이맥스는 막혀 있습니다. 그래서 이번 시즌 공식 랭크배틀에는 테라 타입 채용률 통계가 존재하지 않고, 그 자리를 메가스톤이 차지합니다. 아래는 공식 집계의 메가스톤 채용률입니다.</p>
+          <div class="tw" style="margin-top:8px">
+            <table class="tr">
+              <thead><tr><th>포켓몬</th><th>메가스톤</th><th>싱글 채용률</th><th>더블 채용률</th></tr></thead>
+              <tbody id="tbl-mega"></tbody>
+            </table>
+          </div>
+          <p class="note" style="margin-top:10px">M-D에서 새로 메가진화하는 4종 — <b>메가라티아스</b>(드래곤·에스퍼, 부유) <b>메가라티오스</b>(드래곤·에스퍼, 부유) <b>메가히드런</b>(불꽃·강철, 꾸덕꾸덕굳기) <b>메가싸리용</b>(드래곤·물, 특상). 메가진화는 배틀당 1회뿐이라 6마리 중 누구를 메가로 쓸지가 선출 단계의 핵심입니다.</p>
+        </div>
+        <p class="src">출처: 포켓몬 챔피언스 공식 공지 「레귤레이션 M-D에 대해」(2026-12-02 갱신), GameWith 레귤레이션 M-D 변경점, Champions Helper 도구 채용률. 규제가 바뀌어 테라스탈이 열리면 이 표를 테라 타입 채용률로 교체합니다.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>레이팅 구간별 메타</h2><span class="hint spacer">2000+ 13팀 · 1000~1999 73팀</span></div>
+        <div class="card-body" id="rating-split"></div>
+        <p class="src">출처: poch.ms #24 — 같은 주 인증 팀을 레이팅 구간으로 나눈 값. 2000+에서는 한카리아스가 상위 10에 없고 따라큐(31%)가 2위로 올라섭니다.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>데이터 출처와 기준</h2></div>
+        <ul class="srcs" id="sources"></ul>
       </div>
     </section>
 
     <section class="view" id="view-team" role="tabpanel" aria-labelledby="tab-team" hidden>
       <div class="card">
-        <div class="card-head"><h2>최근 레플리카 팀</h2><span class="hint spacer">팀 코드 공유</span></div>
+        <div class="card-head"><h2>이번 주 최상위 배틀팀</h2><span class="hint spacer">poch.ms #24 · 실제 인증 팀</span></div>
         <div class="teams" id="teams"></div>
+        <p class="src">출처: poch.ms 주간 메타 리포트 #24 「주목할 배틀팀」 — X에 인증된 마스터볼+ 배틀팀 중 레이팅 상위 4팀. 리포트에 공개된 구성원과 기술만 표시했고, 공개되지 않은 슬롯은 비워 뒀습니다. 도구는 팀별로 공개되지 않아 표기하지 않았습니다(각 포켓몬 1순위 도구는 ‘사용률 표’ 탭 참고).</p>
       </div>
+
       <div class="card">
-        <div class="card-head"><h2>샘플 빌드</h2><span class="hint spacer">더블 · 3종</span></div>
+        <div class="card-head"><h2>샘플 세팅</h2><span class="hint spacer">공식 채용률 1순위 조합</span></div>
         <div class="builds" id="builds"></div>
+        <p class="src">출처: Champions Helper 도감(시즌 M-9 싱글, 2026-12-15 20:09 KST) — 도구·특성·성격·기술 각각의 1순위 채용률을 그대로 묶은 세팅입니다. 개인별 노력치 배분은 표본이 갈려 대표값만 적었습니다.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>더블 코어 읽기</h2><span class="hint spacer">상위 4종의 1순위 세팅</span></div>
+        <div class="tw">
+          <table class="tr">
+            <thead><tr><th>포켓몬</th><th>도구</th><th>특성</th><th>기술</th></tr></thead>
+            <tbody id="tbl-core"></tbody>
+          </table>
+        </div>
+        <p class="src">출처: Champions Helper 공식 더블 채용률(시즌 M-9). 같은 팀에 넣을 때 도구가 겹치지 않도록 조정이 필요합니다.</p>
       </div>
     </section>
   </main>
 
-  <aside class="nx-rail" aria-label="선택 포켓몬과 선물">
+  <aside class="nx-rail" aria-label="선택 포켓몬과 이번 주 팀">
     <div class="card detail" id="detail"></div>
     <div class="card">
-      <div class="card-head"><h3>최고의 트레이너 TOP 5</h3><span class="hint spacer">레이팅</span></div>
-      <table class="tr">
-        <thead><tr><th>#</th><th>트레이너</th><th>언어</th><th style="text-align:right">점수</th></tr></thead>
-        <tbody id="trainer-body"></tbody>
-      </table>
+      <div class="card-head"><h3>이번 주 최고 레이팅</h3><span class="hint spacer">포챗 인증</span></div>
+      <div id="top-teams"></div>
     </div>
     <div class="card">
-      <div class="card-head"><h3>활성 선물</h3><span class="hint spacer">마감까지</span></div>
-      <div id="gifts"></div>
+      <div class="card-head"><h3>이 페이지의 숫자</h3></div>
+      <div class="card-body">
+        <p class="note" style="font-size:11.5px">표의 모든 %는 원문에 적힌 값을 그대로 옮겼습니다. 공식 랭크배틀(순위·도구·특성·기술)과 커뮤니티 집계(사용률 %)는 <b>모집단이 다르므로</b> 한 표에서 서로 더하거나 비교하지 마세요. 아트워크·종족값·타입은 PokeAPI, 상성표는 PokeAPI와 전수 대조했습니다.</p>
+      </div>
     </div>
   </aside>
 </div>
@@ -439,7 +566,7 @@
   <div class="nx-shell foot-inner">
     <div>
       <p class="foot-brand">NEXA</p>
-      <p class="foot-note">포켓몬 아트워크는 PokeAPI 공식 아트워크, 종족값과 타입은 PokeAPI 데이터를 씁니다. 랭킹·트레이너 점수·선물 일정은 2026-12-13~14 기준 커뮤니티 집계입니다. NEXA는 Nintendo·The Pokémon Company와 무관한 비공식 정보 사이트입니다.</p>
+      <p class="foot-note">포켓몬 아트워크·아이콘은 PokeAPI 스프라이트, 종족값과 타입은 PokeAPI 데이터를 씁니다. 사용률·도구·기술 채용률은 포켓몬 챔피언스 공식 랭크배틀 순위 데이터(시즌 M-9, 2026-12-15 20:09 KST)와 poch.ms 주간 메타 리포트 #24(2026.12.7~12.13), victorpoke-champions 토너먼트 집계(2026-12-14)를 교차 확인한 값입니다. 레귤레이션 M-D 기준이며, NEXA는 Nintendo·The Pokémon Company와 무관한 비공식 정보 사이트입니다.</p>
     </div>
     <ul class="foot-links">
       <li><a href="/">NEXA 홈</a></li>
@@ -453,44 +580,152 @@
   </div>
 </footer>
 
-<script id="pkm-data" type="application/json">{"types":[{"ko":"노말","color":"#A8A77A"},{"ko":"불꽃","color":"#EE8130"},{"ko":"물","color":"#6390F0"},{"ko":"전기","color":"#F0C018"},{"ko":"풀","color":"#63B33C"},{"ko":"얼음","color":"#74C7C4"},{"ko":"격투","color":"#C22E28"},{"ko":"독","color":"#A33EA1"},{"ko":"땅","color":"#D9B451"},{"ko":"비행","color":"#9F86E8"},{"ko":"에스퍼","color":"#F95587"},{"ko":"벌레","color":"#96A816"},{"ko":"바위","color":"#B6A136"},{"ko":"고스트","color":"#735797"},{"ko":"드래곤","color":"#6F35FC"},{"ko":"악","color":"#7A5F4E"},{"ko":"강철","color":"#9DA3BF"},{"ko":"페어리","color":"#D685AD"}],"chart":{"노말":{"노말":1,"불꽃":1,"물":1,"전기":1,"풀":1,"얼음":1,"격투":2,"독":1,"땅":1,"비행":1,"에스퍼":1,"벌레":1,"바위":1,"고스트":0,"드래곤":1,"악":1,"강철":1,"페어리":1},"불꽃":{"노말":1,"불꽃":0.5,"물":2,"전기":1,"풀":0.5,"얼음":0.5,"격투":1,"독":1,"땅":2,"비행":1,"에스퍼":1,"벌레":0.5,"바위":2,"고스트":1,"드래곤":1,"악":1,"강철":0.5,"페어리":0.5},"물":{"노말":1,"불꽃":0.5,"물":0.5,"전기":2,"풀":2,"얼음":0.5,"격투":1,"독":1,"땅":1,"비행":1,"에스퍼":1,"벌레":1,"바위":1,"고스트":1,"드래곤":1,"악":1,"강철":0.5,"페어리":1},"전기":{"노말":1,"불꽃":1,"물":1,"전기":0.5,"풀":1,"얼음":1,"격투":1,"독":1,"땅":2,"비행":0.5,"에스퍼":1,"벌레":1,"바위":1,"고스트":1,"드래곤":1,"악":1,"강철":0.5,"페어리":1},"풀":{"노말":1,"불꽃":2,"물":0.5,"전기":0.5,"풀":0.5,"얼음":2,"격투":1,"독":2,"땅":0.5,"비행":2,"에스퍼":1,"벌레":2,"바위":1,"고스트":1,"드래곤":1,"악":1,"강철":1,"페어리":1},"얼음":{"노말":1,"불꽃":2,"물":1,"전기":1,"풀":1,"얼음":0.5,"격투":2,"독":1,"땅":1,"비행":1,"에스퍼":1,"벌레":1,"바위":2,"고스트":1,"드래곤":1,"악":1,"강철":2,"페어리":1},"격투":{"노말":1,"불꽃":1,"물":1,"전기":1,"풀":1,"얼음":1,"격투":1,"독":1,"땅":1,"비행":2,"에스퍼":2,"벌레":0.5,"바위":0.5,"고스트":1,"드래곤":1,"악":0.5,"강철":1,"페어리":2},"독":{"노말":1,"불꽃":1,"물":1,"전기":1,"풀":0.5,"얼음":1,"격투":0.5,"독":0.5,"땅":2,"비행":1,"에스퍼":2,"벌레":0.5,"바위":1,"고스트":1,"드래곤":1,"악":1,"강철":1,"페어리":0.5},"땅":{"노말":1,"불꽃":1,"물":2,"전기":0,"풀":2,"얼음":2,"격투":1,"독":0.5,"땅":1,"비행":1,"에스퍼":1,"벌레":1,"바위":0.5,"고스트":1,"드래곤":1,"악":1,"강철":1,"페어리":1},"비행":{"노말":1,"불꽃":1,"물":1,"전기":2,"풀":0.5,"얼음":2,"격투":0.5,"독":1,"땅":0,"비행":1,"에스퍼":1,"벌레":0.5,"바위":2,"고스트":1,"드래곤":1,"악":1,"강철":1,"페어리":1},"에스퍼":{"노말":1,"불꽃":1,"물":1,"전기":1,"풀":1,"얼음":1,"격투":0.5,"독":1,"땅":1,"비행":1,"에스퍼":0.5,"벌레":2,"바위":1,"고스트":2,"드래곤":1,"악":2,"강철":1,"페어리":1},"벌레":{"노말":1,"불꽃":2,"물":1,"전기":1,"풀":0.5,"얼음":1,"격투":0.5,"독":1,"땅":0.5,"비행":2,"에스퍼":1,"벌레":1,"바위":2,"고스트":1,"드래곤":1,"악":1,"강철":1,"페어리":1},"바위":{"노말":0.5,"불꽃":0.5,"물":2,"전기":1,"풀":2,"얼음":1,"격투":2,"독":0.5,"땅":2,"비행":0.5,"에스퍼":1,"벌레":1,"바위":1,"고스트":1,"드래곤":1,"악":1,"강철":2,"페어리":1},"고스트":{"노말":0,"불꽃":1,"물":1,"전기":1,"풀":1,"얼음":1,"격투":0,"독":0.5,"땅":1,"비행":1,"에스퍼":1,"벌레":0.5,"바위":1,"고스트":2,"드래곤":1,"악":2,"강철":1,"페어리":1},"드래곤":{"노말":1,"불꽃":0.5,"물":0.5,"전기":0.5,"풀":0.5,"얼음":2,"격투":1,"독":1,"땅":1,"비행":1,"에스퍼":1,"벌레":1,"바위":1,"고스트":1,"드래곤":2,"악":1,"강철":1,"페어리":2},"악":{"노말":1,"불꽃":1,"물":1,"전기":1,"풀":1,"얼음":1,"격투":2,"독":1,"땅":1,"비행":1,"에스퍼":0,"벌레":2,"바위":1,"고스트":0.5,"드래곤":1,"악":0.5,"강철":1,"페어리":2},"강철":{"노말":0.5,"불꽃":2,"물":1,"전기":1,"풀":0.5,"얼음":0.5,"격투":2,"독":0,"땅":2,"비행":0.5,"에스퍼":0.5,"벌레":0.5,"바위":0.5,"고스트":1,"드래곤":0.5,"악":1,"강철":0.5,"페어리":0.5},"페어리":{"노말":1,"불꽃":1,"물":1,"전기":1,"풀":1,"얼음":1,"격투":0.5,"독":2,"땅":1,"비행":1,"에스퍼":1,"벌레":0.5,"바위":1,"고스트":1,"드래곤":0,"악":0.5,"강철":2,"페어리":1}},"rank":[{"key":"primarina","en":"Primarina","id":730,"types":["물","페어리"],"stats":[80,74,74,126,116,60],"art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/730.png","rank":1,"name":"누리레느","item":"돌격조끼","role":"특수 어태커","badge":""},{"key":"garchomp","en":"Garchomp","id":445,"types":["드래곤","땅"],"stats":[108,130,95,80,85,102],"art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/445.png","rank":2,"name":"한카리아스","item":"구애스카프","role":"고속 물리","badge":""},{"key":"golisopod","en":"Golisopod","id":768,"types":["벌레","물"],"stats":[75,125,140,60,90,40],"art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/768.png","rank":3,"name":"갑주무사","item":"구애머리띠","role":"선공 브루저","badge":""},{"key":"heatran","en":"Heatran","id":485,"types":["불꽃","강철"],"stats":[91,90,106,130,106,77],"art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/485.png","rank":4,"name":"히드런","item":"풍선","role":"특수 탱커","badge":"신규"},{"key":"salamence","en":"Salamence","id":373,"types":["드래곤","비행"],"stats":[95,135,80,110,80,100],"art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/373.png","rank":5,"name":"보만다","item":"보만다나이트","role":"위협 스위퍼","badge":""}],"doubles":[{"key":"regieleki","en":"Regieleki","id":894,"types":["전기"],"stats":[80,100,50,100,50,200],"art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/894.png","name":"레지에레키","item":"기합의띠","role":"선공 제어","team":"Penglin · 더블"},{"key":"incineroar","en":"Incineroar","id":727,"types":["불꽃","악"],"stats":[95,115,90,80,90,60],"art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/727.png","name":"어흥염","item":"돌격조끼","role":"서포트 딜탱","team":"Penglin · 더블"},{"key":"latias","en":"Latias","id":380,"types":["드래곤","에스퍼"],"stats":[80,80,90,110,130,110],"art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/380.png","name":"라티아스","item":"라티아스나이트","role":"특수 스위퍼","team":"Penglin · 더블"},{"key":"heatran","en":"Heatran","id":485,"types":["불꽃","강철"],"stats":[91,90,106,130,106,77],"art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/485.png","name":"히드런","item":"슈캐열매","role":"불꽃 견제","team":"Penglin · 더블"},{"key":"ninetales-alola","en":"Alolan Ninetales","id":10104,"types":["얼음","페어리"],"stats":[73,67,75,81,100,109],"art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10104.png","name":"알로라 나인테일","item":"빛의점토","role":"눈 설정","team":"Penglin · 더블"}],"teams":[{"title":"어써","format":"싱글","author":"Bold Wizard12","members":[{"name":"메가메가니움","item":"메가니움나이트","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/154.png"},{"name":"어써러셔","item":"먹다남은음식","art":null},{"name":"히드런","item":"풍선","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/485.png"},{"name":"메가라티아스","item":"라티아스나이트","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/380.png"},{"name":"누리레느","item":"돌격조끼","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/730.png"},{"name":"한카리아스","item":"구애스카프","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/445.png"}]},{"title":"OUIIII","format":"싱글","author":"Sonll","members":[{"name":"라티오스","item":"라티오스나이트","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/381.png"},{"name":"카디나르마","item":"구애안경","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/930.png"},{"name":"킬가르도 실드폼","item":"약점보험","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/681.png"},{"name":"돌핀맨","item":"구애머리띠","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/964.png"},{"name":"레지에레키","item":"빛의점토","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/894.png"},{"name":"마스카나","item":"기합의띠","art":null}]},{"title":"Penglin","format":"더블","author":"opgg-developer","members":[{"name":"레지에레키","item":"기합의띠","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/894.png"},{"name":"라이츄","item":"라이츄나이트X","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/26.png"},{"name":"히드런","item":"슈캐열매","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/485.png"},{"name":"어흥염","item":"돌격조끼","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/727.png"},{"name":"라티아스","item":"라티아스나이트","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/380.png"},{"name":"알로라 나인테일","item":"빛의점토","art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10104.png"}]}],"builds":[{"key":"garchomp","en":"Garchomp","id":445,"types":["드래곤","땅"],"stats":[108,130,95,80,85,102],"art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/445.png","name":"메가한카리아스","item":"한카리아스나이트","format":"더블","role":"물리 스위퍼"},{"key":"jolteon","en":"Jolteon","id":135,"types":["전기"],"stats":[65,65,60,110,95,130],"art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/135.png","name":"쥬피썬더","item":"생명의구슬","format":"더블","role":"고속 특수"},{"key":"sceptile","en":"Sceptile","id":254,"types":["풀"],"stats":[70,85,65,105,85,120],"art":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/254.png","name":"메가나무킹","item":"나무킹나이트","format":"더블","role":"풀 특수 스위퍼"}],"trainers":[{"rank":1,"name":"ツキ","lang":"JPN","score":"2305.980"},{"rank":2,"name":"どんぐりマン","lang":"JPN","score":"2246.664"},{"rank":3,"name":"かんた","lang":"JPN","score":"2222.044"},{"rank":4,"name":"모노","lang":"KOR","score":"2219.677"},{"rank":5,"name":"yowa","lang":"JPN","score":"2218.407"}],"gifts":[{"name":"트레이너 아이콘 · 티켓 6장 · 666VP","src":"비비용 원정 캠페인","end":"2027-02-01T23:59:00+09:00"},{"name":"개굴닌자 (유대변화)","src":"Monthly Challenge · Dec 2026","end":"2026-12-21T23:59:00+09:00"},{"name":"100 Quick Coupons","src":"Monthly Challenge · Dec 2026","end":"2026-12-21T23:59:00+09:00"},{"name":"윌로우박사 코디 · 티켓 10장","src":"Pokémon GO 연동","end":"2026-12-19T23:59:00+09:00"},{"name":"100 Quick Coupons","src":"Serial Code","end":"2027-01-01T23:59:00+09:00"}]}</script>
+<script id="pkm-data" type="application/json">{"meta":{"season":"M-9","reg":"M-D","regPeriod":"2026-12-02 ~ 2027-03-03 10:59","official":"2026-12-15 20:09 KST","officialCount":284,"commRange":"최근 7일 · 2026-12-15 기준","commTeams":175,"commDoubles":67,"tour":"최근 14일 · top-4 3,897팀"},"types":[{"ko":"노말","color":"#A8A77A"},{"ko":"불꽃","color":"#EE8130"},{"ko":"물","color":"#6390F0"},{"ko":"전기","color":"#F0C018"},{"ko":"풀","color":"#63B33C"},{"ko":"얼음","color":"#74C7C4"},{"ko":"격투","color":"#C22E28"},{"ko":"독","color":"#A33EA1"},{"ko":"땅","color":"#D9B451"},{"ko":"비행","color":"#9F86E8"},{"ko":"에스퍼","color":"#F95587"},{"ko":"벌레","color":"#96A816"},{"ko":"바위","color":"#B6A136"},{"ko":"고스트","color":"#735797"},{"ko":"드래곤","color":"#6F35FC"},{"ko":"악","color":"#7A5F4E"},{"ko":"강철","color":"#9DA3BF"},{"ko":"페어리","color":"#D685AD"}],"chart":{"노말":{"노말":1,"불꽃":1,"물":1,"전기":1,"풀":1,"얼음":1,"격투":2,"독":1,"땅":1,"비행":1,"에스퍼":1,"벌레":1,"바위":1,"고스트":0,"드래곤":1,"악":1,"강철":1,"페어리":1},"불꽃":{"노말":1,"불꽃":0.5,"물":2,"전기":1,"풀":0.5,"얼음":0.5,"격투":1,"독":1,"땅":2,"비행":1,"에스퍼":1,"벌레":0.5,"바위":2,"고스트":1,"드래곤":1,"악":1,"강철":0.5,"페어리":0.5},"물":{"노말":1,"불꽃":0.5,"물":0.5,"전기":2,"풀":2,"얼음":0.5,"격투":1,"독":1,"땅":1,"비행":1,"에스퍼":1,"벌레":1,"바위":1,"고스트":1,"드래곤":1,"악":1,"강철":0.5,"페어리":1},"전기":{"노말":1,"불꽃":1,"물":1,"전기":0.5,"풀":1,"얼음":1,"격투":1,"독":1,"땅":2,"비행":0.5,"에스퍼":1,"벌레":1,"바위":1,"고스트":1,"드래곤":1,"악":1,"강철":0.5,"페어리":1},"풀":{"노말":1,"불꽃":2,"물":0.5,"전기":0.5,"풀":0.5,"얼음":2,"격투":1,"독":2,"땅":0.5,"비행":2,"에스퍼":1,"벌레":2,"바위":1,"고스트":1,"드래곤":1,"악":1,"강철":1,"페어리":1},"얼음":{"노말":1,"불꽃":2,"물":1,"전기":1,"풀":1,"얼음":0.5,"격투":2,"독":1,"땅":1,"비행":1,"에스퍼":1,"벌레":1,"바위":2,"고스트":1,"드래곤":1,"악":1,"강철":2,"페어리":1},"격투":{"노말":1,"불꽃":1,"물":1,"전기":1,"풀":1,"얼음":1,"격투":1,"독":1,"땅":1,"비행":2,"에스퍼":2,"벌레":0.5,"바위":0.5,"고스트":1,"드래곤":1,"악":0.5,"강철":1,"페어리":2},"독":{"노말":1,"불꽃":1,"물":1,"전기":1,"풀":0.5,"얼음":1,"격투":0.5,"독":0.5,"땅":2,"비행":1,"에스퍼":2,"벌레":0.5,"바위":1,"고스트":1,"드래곤":1,"악":1,"강철":1,"페어리":0.5},"땅":{"노말":1,"불꽃":1,"물":2,"전기":0,"풀":2,"얼음":2,"격투":1,"독":0.5,"땅":1,"비행":1,"에스퍼":1,"벌레":1,"바위":0.5,"고스트":1,"드래곤":1,"악":1,"강철":1,"페어리":1},"비행":{"노말":1,"불꽃":1,"물":1,"전기":2,"풀":0.5,"얼음":2,"격투":0.5,"독":1,"땅":0,"비행":1,"에스퍼":1,"벌레":0.5,"바위":2,"고스트":1,"드래곤":1,"악":1,"강철":1,"페어리":1},"에스퍼":{"노말":1,"불꽃":1,"물":1,"전기":1,"풀":1,"얼음":1,"격투":0.5,"독":1,"땅":1,"비행":1,"에스퍼":0.5,"벌레":2,"바위":1,"고스트":2,"드래곤":1,"악":2,"강철":1,"페어리":1},"벌레":{"노말":1,"불꽃":2,"물":1,"전기":1,"풀":0.5,"얼음":1,"격투":0.5,"독":1,"땅":0.5,"비행":2,"에스퍼":1,"벌레":1,"바위":2,"고스트":1,"드래곤":1,"악":1,"강철":1,"페어리":1},"바위":{"노말":0.5,"불꽃":0.5,"물":2,"전기":1,"풀":2,"얼음":1,"격투":2,"독":0.5,"땅":2,"비행":0.5,"에스퍼":1,"벌레":1,"바위":1,"고스트":1,"드래곤":1,"악":1,"강철":2,"페어리":1},"고스트":{"노말":0,"불꽃":1,"물":1,"전기":1,"풀":1,"얼음":1,"격투":0,"독":0.5,"땅":1,"비행":1,"에스퍼":1,"벌레":0.5,"바위":1,"고스트":2,"드래곤":1,"악":2,"강철":1,"페어리":1},"드래곤":{"노말":1,"불꽃":0.5,"물":0.5,"전기":0.5,"풀":0.5,"얼음":2,"격투":1,"독":1,"땅":1,"비행":1,"에스퍼":1,"벌레":1,"바위":1,"고스트":1,"드래곤":2,"악":1,"강철":1,"페어리":2},"악":{"노말":1,"불꽃":1,"물":1,"전기":1,"풀":1,"얼음":1,"격투":2,"독":1,"땅":1,"비행":1,"에스퍼":0,"벌레":2,"바위":1,"고스트":0.5,"드래곤":1,"악":0.5,"강철":1,"페어리":2},"강철":{"노말":0.5,"불꽃":2,"물":1,"전기":1,"풀":0.5,"얼음":0.5,"격투":2,"독":0,"땅":2,"비행":0.5,"에스퍼":0.5,"벌레":0.5,"바위":0.5,"고스트":1,"드래곤":0.5,"악":1,"강철":0.5,"페어리":0.5},"페어리":{"노말":1,"불꽃":1,"물":1,"전기":1,"풀":1,"얼음":1,"격투":0.5,"독":2,"땅":1,"비행":1,"에스퍼":1,"벌레":0.5,"바위":1,"고스트":1,"드래곤":0,"악":0.5,"강철":2,"페어리":1}},"mons":[
+{"k":"primarina","id":730,"en":"Primarina","ko":"누리레느","t":["물","페어리"],"s":[80,74,74,126,116,60],"ab":"급류 95.1%","it":[["돌격조끼","62.1"],["자뭉열매","18.8"],["먹다남은음식","6.8"]],"mv":[["문포스","99.1"],["물거품아리아","92.1"],["아쿠아제트","73.6"],["퀵턴","54.8"]],"nat":"냉정 64.9%","role":"특수 탱커","sr":1,"sp":36.0,"dr":5,"dp":24,"tp":24.0,"dit":[["먹다남은음식","50.2"],["생명의구슬","14.1"],["자뭉열매","12.2"]],"dab":"촉촉보이스 98.4%","dmv":[["하이퍼보이스","98.0"],["문포스","95.6"],["방어","84.8"],["명상","42.7"]],"ev":"H32 B20 C14 14.8%"},
+{"k":"garchomp","id":445,"en":"Garchomp","ko":"한카리아스","t":["드래곤","땅"],"s":[108,130,95,80,85,102],"ab":"까칠한피부 99.2%","it":[["한카리아스나이트Z","32.7"],["기합의띠","18.7"],["구애스카프","13.2"]],"mv":[["지진","73.3"],["스텔스록","38.6"],["화염방사","28.4"],["역린","27.8"]],"nat":"명랑 27.7%","role":"물리 스위퍼","sr":2,"sp":44.0,"dr":8,"dp":16,"tp":17.7,"dit":[["생명의구슬","29.8"],["한카리아스나이트Z","28.3"],["구애스카프","20.0"]],"dab":"까칠한피부 97.9%","dmv":[["방어","65.3"],["드래곤클로","63.9"],["스톤샤워","62.2"],["분함의발구르기","54.3"]],"mega":true},
+{"k":"golisopod","id":768,"en":"Golisopod","ko":"갑주무사","t":["벌레","물"],"s":[75,125,140,60,90,40],"ab":"위기회피 100%","it":[["갑주무사나이트","98.7"],["생명의구슬","0.2"],["은빛가루","0.2"]],"mv":[["기습","69.1"],["아이언헤드","56.2"],["만나자마자","55.5"],["흡혈","53.0"]],"nat":"고집 79.0%","role":"선공 브루저","sr":3,"sp":29.1,"tp":3.8,"mega":true},
+{"k":"heatran","id":485,"en":"Heatran","ko":"히드런","t":["불꽃","강철"],"s":[91,90,106,130,106,77],"ab":"타오르는불꽃 89.1%","it":[["풍선","62.4"],["먹다남은음식","16.7"],["돌격조끼","8.4"]],"mv":[["대지의힘","88.2"],["러스터캐논","72.7"],["스텔스록","46.4"],["마그마스톰","44.6"]],"nat":"조심 65.6%","role":"특수 탱커","sr":4,"sp":23.4,"dr":3,"dp":27,"tp":39.7,"dit":[["슈캐열매","52.3"],["히드런나이트","21.2"],["생명의구슬","10.1"]],"dab":"타오르는불꽃 98.7%","dmv":[["대지의힘","96.8"],["방어","92.5"],["열풍","89.2"],["러스터캐논","72.0"]]},
+{"k":"salamence","id":373,"en":"Salamence","ko":"보만다","t":["드래곤","비행"],"s":[95,135,80,110,80,100],"ab":"위협 99.3%","it":[["보만다나이트","96.9"],["구애안경","0.9"],["구애스카프","0.7"]],"mv":[["지진","80.9"],["이판사판태클","80.4"],["용의춤","75.1"],["날개쉬기","41.8"]],"nat":"고집 33.0%","role":"위협 스위퍼","sr":5,"sp":9.7,"tp":10.1,"mega":true},
+{"k":"latios","id":381,"en":"Latios","ko":"라티오스","t":["드래곤","에스퍼"],"s":[80,90,80,130,110,110],"ab":"부유 100%","it":[["구애안경","58.0"],["구애스카프","26.8"],["라티오스나이트","6.2"]],"mv":[["러스터퍼지","95.7"],["용성군","92.5"],["매지컬플레임","48.3"],["10만볼트","46.7"]],"nat":"겁쟁이 81.1%","role":"특수 스위퍼","sr":6,"sp":18.9,"tp":4.6},
+{"k":"meowscarada","id":908,"en":"Meowscarada","ko":"마스카나","t":["풀","악"],"s":[76,110,70,81,70,123],"ab":"변환자재 93.6%","it":[["구애스카프","33.7"],["구애머리띠","29.3"],["기합의띠","16.6"]],"mv":[["트리플악셀","90.2"],["트릭플라워","89.2"],["유턴","59.4"],["탁쳐서떨구기","53.4"]],"nat":"명랑 68.3%","role":"고속 물리","sr":7,"sp":14.9,"tp":0.7},
+{"k":"rillaboom","id":812,"en":"Rillaboom","ko":"고릴타","t":["풀"],"s":[100,125,90,60,70,85],"ab":"그래스메이커 99.8%","it":[["구애머리띠","45.6"],["돌격조끼","27.4"],["생명의구슬","13.8"]],"mv":[["그래스슬라이더","98.3"],["유턴","84.5"],["10만마력","76.2"],["드럼어택","61.4"]],"nat":"고집 92.4%","role":"풀 선공","sr":8,"sp":12.0,"dr":1,"dp":36,"tp":60.5,"dit":[["돌격조끼","79.8"],["기적의씨","8.3"],["생명의구슬","5.7"]],"dab":"그래스메이커 99.9%","dmv":[["그래스슬라이더","98.0"],["속이기","97.4"],["우드해머","89.6"],["10만마력","70.1"]]},
+{"k":"dragonite","id":149,"en":"Dragonite","ko":"망나뇽","t":["드래곤","비행"],"s":[91,134,95,100,100,80],"ab":"멀티스케일 99.2%","it":[["약점보험","45.2"],["망나뇽나이트","27.1"],["구애머리띠","13.0"]],"mv":[["신속","75.1"],["지진","64.9"],["불꽃펀치","34.0"],["화염방사","26.9"]],"nat":"고집 59.4%","role":"우선권 어태커","sr":9,"sp":11.4,"tp":1.9},
+{"k":"hippowdon","id":450,"en":"Hippowdon","ko":"하마돈","t":["땅"],"s":[108,112,118,68,72,47],"ab":"모래날림 99.8%","it":[["자뭉열매","57.2"],["먹다남은음식","22.7"],["울퉁불퉁멧","18.4"]],"mv":[["지진","97.4"],["하품","95.1"],["스텔스록","82.8"],["게으름피우기","50.6"]],"nat":"장난꾸러기 70.0%","role":"물리 탱커","sr":10,"sp":8.0,"tp":1.7},
+{"k":"archaludon","id":1018,"en":"Archaludon","ko":"브리두라스","t":["강철","드래곤"],"s":[90,105,130,125,65,85],"ab":"지구력 61.6%","it":[["구애안경","20.0"],["자뭉열매","18.7"],["돌격조끼","15.6"]],"mv":[["용성군","74.2"],["러스터캐논","64.6"],["10만볼트","64.3"],["스텔스록","42.2"]],"role":"특수 브루저","sr":11,"tp":6.3},
+{"k":"mimikyu","id":778,"en":"Mimikyu","ko":"따라큐","t":["고스트","페어리"],"s":[55,90,80,50,105,96],"ab":"탈 100%","it":[],"mv":[["치근거리기","96.1"],["야습","93.5"],["칼춤","73.0"]],"role":"셋업 스위퍼","sr":12,"sp":12.6,"tp":0.2},
+{"k":"corviknight","id":823,"en":"Corviknight","ko":"아머까오","t":["비행","강철"],"s":[98,87,105,53,85,67],"ab":"프레셔 52.8%","it":[],"mv":[["날개쉬기","99.1"],["유턴","78.6"],["철벽","72.1"]],"role":"물리 수비수","sr":13,"tp":0.6},
+{"k":"latias","id":380,"en":"Latias","ko":"라티아스","t":["드래곤","에스퍼"],"s":[80,80,90,110,130,110],"ab":"부유 100%","it":[],"mv":[["미스트볼","74.8"],["명상","66.2"],["HP회복","65.8"]],"role":"특수 탱커","sr":14,"sp":12.0,"tp":6.8},
+{"k":"lucario","id":448,"en":"Lucario","ko":"루카리오","t":["격투","강철"],"s":[70,110,70,115,70,90],"ab":"정신력 84.6%","it":[],"mv":[["악의파동","56.0"],["파동탄","52.7"],["인파이트","36.9"]],"role":"혼합 어태커","sr":15,"sp":9.1,"tp":0.6},
+{"k":"charizard","id":6,"en":"Charizard","ko":"리자몽","t":["불꽃","비행"],"s":[78,84,78,109,85,100],"ab":"맹화 89.8%","it":[],"mv":[["솔라빔","59.7"],["화염방사","44.1"],["플레어드라이브","34.6"]],"role":"특수 어태커","sr":16,"sp":8.6,"tp":14.3},
+{"k":"basculegion","id":902,"en":"Basculegion","ko":"대쓰여너","t":["물","고스트"],"s":[120,112,65,80,75,78],"ab":"적응력 96.0%","it":[["구애스카프","49.9"],["구애머리띠","10.9"],["기합의띠","10.9"]],"mv":[["성묘","99.9"],["웨이브태클","94.1"],["아쿠아제트","92.1"],["퀵턴","68.5"]],"role":"물리 스위퍼","sr":17,"tp":19.7},
+{"k":"gliscor","id":472,"en":"Gliscor","ko":"글라이온","t":["땅","비행"],"s":[75,95,125,45,75,95],"ab":"포이즌힐 98.4%","it":[],"mv":[["지진","93.0"],["방어","91.8"],["맹독","83.4"]],"role":"지구전 탱커","sr":18},
+{"k":"regieleki","id":894,"en":"Regieleki","ko":"레지에레키","t":["전기"],"s":[80,100,50,100,50,200],"ab":"트랜지스터 100%","it":[["구애안경","43.1"],["빛의점토","29.7"],["생명의구슬","10.2"]],"mv":[["볼트체인지","79.5"],["10만볼트","69.2"],["리플렉터","37.2"]],"role":"선공 제어","sr":19,"sp":8.0,"dr":9,"dp":16,"tp":17.9,"dit":[["기합의띠","57.7"],["자석","14.2"],["구애안경","11.5"]],"dab":"트랜지스터 100%","dmv":[["일렉트릭네트","91.3"],["볼트체인지","88.5"],["방어","81.5"],["10만볼트","81.1"]]},
+{"k":"gengar","id":94,"en":"Gengar","ko":"팬텀","t":["고스트","독"],"s":[60,65,60,130,75,110],"ab":"저주받은바디 100%","it":[],"mv":[["오물웨이브","80.1"],["섀도볼","57.2"],["도깨비불","41.8"]],"role":"특수 스위퍼","sr":20},
+{"k":"gyarados","id":130,"en":"Gyarados","ko":"갸라도스","t":["물","비행"],"s":[95,125,79,60,100,81],"ab":"위협 98.7%","it":[],"mv":[["파워휩","71.4"],["지진","67.6"],["용의춤","45.2"]],"role":"위협 스위퍼","sr":21,"sp":10.3},
+{"k":"gholdengo","id":1000,"en":"Gholdengo","ko":"타부자고","t":["강철","고스트"],"s":[87,60,95,133,91,84],"ab":"황금몸 100%","it":[["구애안경","33.7"],["구애스카프","25.1"],["풍선","17.7"]],"mv":[["섀도볼","99.0"],["골드러시","88.5"],["10만볼트","61.7"]],"role":"특수 어태커","sr":22,"tp":12.4},
+{"k":"metagross","id":376,"en":"Metagross","ko":"메타그로스","t":["강철","에스퍼"],"s":[80,135,130,95,90,70],"ab":"클리어바디 99.3%","it":[],"mv":[["불릿펀치","80.5"],["사이코팽","77.7"],["냉동펀치","72.6"]],"role":"물리 탱커","sr":23,"sp":7.4,"tp":4.4},
+{"k":"cinderace","id":815,"en":"Cinderace","ko":"에이스번","t":["불꽃"],"s":[80,116,75,65,75,119],"ab":"리베로 99.4%","it":[],"mv":[["화염볼","99.2"],["무릎차기","92.3"],["더스트슈트","86.7"]],"role":"고속 물리","sr":24},
+{"k":"greninja","id":658,"en":"Greninja","ko":"개굴닌자","t":["물","악"],"s":[72,95,67,103,71,122],"ab":"유대변화 100%","it":[],"mv":[["악의파동","94.3"],["냉동빔","88.1"],["오물웨이브","74.1"]],"role":"고속 특수","sr":25,"tp":0.0},
+{"k":"whimsicott","id":547,"en":"Whimsicott","ko":"엘풍","t":["풀","페어리"],"s":[60,67,85,77,75,116],"ab":"짓궂은마음 99.0%","dit":[["기합의띠","88.6"],["요정의깃털","2.2"],["오카열매","1.8"]],"dab":"짓궂은마음 99.0%","it":[["기합의띠","88.6"],["요정의깃털","2.2"],["오카열매","1.8"]],"mv":[["순풍","98.7"],["문포스","92.2"],["앙코르","75.7"],["방어","68.0"]],"role":"서포트","dr":2,"dp":27,"tp":23.7},
+{"k":"sneasler","id":903,"en":"Sneasler","ko":"포푸니크","t":["격투","독"],"s":[80,130,60,40,80,120],"ab":"곡예 92.2%","it":[["하양허브","45.0"],["그래스시드","25.1"],["사이코시드","14.3"]],"mv":[["인파이트","99.6"],["페이탈클로","79.3"],["방어","76.5"],["속이기","53.7"]],"role":"고속 물리","dr":4,"dp":25,"tp":38.7,"dit":[["하양허브","45.0"],["그래스시드","25.1"],["사이코시드","14.3"]],"dab":"곡예 92.2%"},
+{"k":"regidrago","id":895,"en":"Regidrago","ko":"레지드래고","t":["드래곤"],"s":[200,100,50,100,50,80],"ab":"용의턱 100%","it":[["용의이빨","41.3"],["생명의구슬","28.8"],["구애스카프","19.3"]],"mv":[["드래곤에너지","99.9"],["대지의힘","94.6"],["용성군","85.2"],["방어","76.8"]],"role":"특수 브레이커","dr":6,"dp":22,"tp":21.9,"dab":"용의턱 100%"},
+{"k":"kingambit","id":983,"en":"Kingambit","ko":"대도각참","t":["악","강철"],"s":[100,135,120,60,85,50],"ab":"오기 95.1%","it":[["생명의구슬","30.6"],["돌격조끼","21.5"],["로플열매","20.5"]],"mv":[["기습","98.6"],["도각참","97.5"],["아이언헤드","74.3"],["방어","55.2"]],"role":"선공 브루저","dr":7,"dp":21,"tp":13.6,"dab":"오기 95.1%"},
+{"k":"froslass","id":478,"en":"Froslass","ko":"눈여아","t":["얼음","고스트"],"s":[70,80,70,80,70,110],"ab":"저주받은바디 82.2%","it":[["눈여아나이트","99.8"],["기합의띠","0.1"],["자뭉열매","0.0"]],"mv":[["눈보라","99.8"],["섀도볼","96.9"],["방어","96.6"],["오로라베일","91.3"]],"role":"눈 설정","dr":11,"dp":13,"tp":17.9,"dit":[["눈여아나이트","99.8"]],"dab":"저주받은바디 82.2%","mega":true},
+{"k":"raichu","id":26,"en":"Raichu","ko":"라이츄","t":["전기"],"s":[60,90,55,90,80,110],"ab":"피뢰침 98.0%","it":[["라이츄나이트Y","80.8"],["라이츄나이트X","16.6"],["기합의띠","1.2"]],"mv":[["속이기","89.1"],["방어","83.4"],["전자포","80.7"],["기합구슬","79.7"]],"role":"서포트","tp":23.0,"mega":true},
+{"k":"staraptor","id":398,"en":"Staraptor","ko":"찌르호크","t":["노말","비행"],"s":[85,120,70,50,60,100],"ab":"위협 92.6%","it":[],"mv":[["인파이트","96.1"],["브레이브버드","91.5"],["날개쉬기","84.0"]],"role":"물리 어태커","tp":10.6},
+{"k":"incineroar","id":727,"en":"Incineroar","ko":"어흥염","t":["불꽃","악"],"s":[95,115,90,80,90,60],"ab":"위협 99.8%","it":[["자뭉열매","62.6"],["로플열매","11.5"],["돌격조끼","5.5"]],"mv":[["속이기","98.3"],["플레어드라이브","94.7"],["막말내뱉기","87.8"],["DD래리어트","50.4"]],"role":"서포트 딜탱","tp":18.0},
+{"k":"farigiraf","id":981,"en":"Farigiraf","ko":"키키링","t":["노말","에스퍼"],"s":[120,90,70,110,70,60],"ab":"테일아머 98.9%","it":[["자뭉열매","76.9"],["마코열매","9.8"],["먹다남은음식","2.4"]],"mv":[["트릭룸","94.7"],["도우미","68.9"],["사이코키네시스","63.1"],["방어","58.5"]],"role":"트릭룸 서포트","tp":14.8},
+{"k":"ceruledge","id":937,"en":"Ceruledge","ko":"파라블레이즈","t":["불꽃","고스트"],"s":[75,125,80,60,100,85],"ab":"깨어진갑옷 70.1%","it":[],"mv":[["원념의칼","97.0"],["야습","91.1"],["폴터가이스트","85.0"]],"role":"물리 스위퍼","sr":45},
+{"k":"floette","id":670,"en":"Floette","ko":"플라엣테","t":["페어리"],"s":[54,45,47,75,98,52],"ab":"플라워베일 96.8%","it":[],"mv":[["문포스","94.4"],["명상","92.4"],["광합성","71.5"]],"role":"페어리 서포터"},
+{"k":"dragapult","id":887,"en":"Dragapult","ko":"드래펄트","t":["드래곤","고스트"],"s":[88,120,75,100,75,142],"ab":"틈새포착 72.9%","it":[],"mv":[["드래곤애로","59.7"],["유턴","49.8"],["고스트다이브","38.8"]],"role":"고속 어태커"},
+{"k":"absol","id":359,"en":"Absol","ko":"앱솔","t":["악"],"s":[65,130,60,75,60,75],"ab":"정의의마음 67.7%","it":[],"mv":[["섀도클로","91.3"],["기습","82.8"],["인파이트","79.0"]],"role":"물리 어태커"},
+{"k":"blaziken","id":257,"en":"Blaziken","ko":"번치코","t":["불꽃","격투"],"s":[80,120,70,110,70,80],"ab":"가속 98.3%","it":[],"mv":[["플레어드라이브","87.5"],["인파이트","77.2"],["번개펀치","46.5"]],"role":"가속 스위퍼","sp":10.3},
+{"k":"chesnaught","id":652,"en":"Chesnaught","ko":"브리가론","t":["풀","격투"],"s":[88,107,122,74,75,64],"ab":"방탄","it":[],"mv":[],"role":"물리 수비수"},
+{"k":"krookodile","id":553,"en":"Krookodile","ko":"악비아르","t":["땅","악"],"s":[95,117,80,65,70,92],"ab":"위협","it":[],"mv":[],"role":"물리 스위퍼"},
+{"k":"dondozo","id":977,"en":"Dondozo","ko":"어써러셔","t":["물"],"s":[150,100,115,65,65,35],"ab":"천진 98.6%","it":[],"mv":[["잠자기","74.4"],["웨이브태클","71.0"],["눈사태","69.6"]],"role":"물리 탱커","sr":27,"sp":7.0}
+],"singles":["primarina","garchomp","golisopod","heatran","salamence","latios","meowscarada","rillaboom","dragonite","hippowdon","archaludon","mimikyu","corviknight","latias","lucario","charizard","basculegion","gliscor","regieleki","gengar","gyarados","gholdengo","metagross","cinderace","greninja"],"doubles":["rillaboom","whimsicott","heatran","sneasler","primarina","regidrago","kingambit","garchomp","regieleki","staraptor","froslass","charizard"],"comm":[["한카리아스",44.0],["누리레느",36.0],["갑주무사",29.1],["히드런",23.4],["라티오스",18.9],["마스카나",14.9],["따라큐",12.6],["고릴타",12.0],["라티아스",12.0],["망나뇽",11.4],["갸라도스",10.3],["번치코",10.3],["보만다",9.7],["루카리오",9.1],["드닐레이브",8.6],["리자몽",8.6],["브리두라스",8.6],["레지에레키",8.0],["하마돈",8.0],["메타그로스",7.4]],"risers":{"up":[["번치코",7,16],["마기라스",3,10],["가디안",3,8],["루카리오",7,11],["팬텀",6,10]],"down":[["누리레느",44,31],["갑주무사",35,24],["히드런",26,16],["쟝고",10,3],["한카리아스",46,40]]},"landscape":[["드래곤",84],["물",83],["강철",70],["불꽃",67],["페어리",66],["땅",62],["에스퍼",53],["고스트",53]],"rating":{"high":[["누리레느",38],["따라큐",31],["망나뇽",23],["라이츄",23],["고릴타",23],["개굴닌자",15],["루카리오",15],["메타그로스",15]],"low":[["한카리아스",45],["누리레느",34],["갑주무사",25],["히드런",16],["라티오스",14],["라티아스",14],["번치코",12],["팬텀",12]]},"mega":[["golisopod","갑주무사나이트","98.7","96.9"],["salamence","보만다나이트","96.9","97.8"],["raichu","라이츄나이트Y","94.7","80.8"],["froslass","눈여아나이트","95.5","99.8"],["garchomp","한카리아스나이트Z","32.7","28.3"],["dragonite","망나뇽나이트","27.1","47.3"],["heatran","히드런나이트","3.8","21.2"],["latios","라티오스나이트","6.2","29.1"]],"items":[["primarina","돌격조끼 62.1%","자뭉열매 18.8%","먹다남은음식 6.8%"],["garchomp","한카리아스나이트Z 32.7%","기합의띠 18.7%","구애스카프 13.2%"],["golisopod","갑주무사나이트 98.7%","돌격조끼 0.3%","생명의구슬 0.2%"],["heatran","풍선 62.4%","먹다남은음식 16.7%","돌격조끼 8.4%"],["latios","구애안경 58.0%","구애스카프 26.8%","라티오스나이트 6.2%"],["meowscarada","구애스카프 33.7%","구애머리띠 29.3%","기합의띠 16.6%"],["rillaboom","구애머리띠 45.6%","돌격조끼 27.4%","생명의구슬 13.8%"],["dragonite","약점보험 45.2%","망나뇽나이트 27.1%","구애머리띠 13.0%"]],"teams":[{"rating":2203,"name":"月乃🌙🩵","style":"균형","note":"갑주무사·망나뇽을 중심에 두고 플라엣테(영원의 꽃 계열 페어리 서포터)와 고스트·불꽃 물리 스위퍼를 붙인 구성.","members":[["golisopod","흡혈 · 아쿠아제트 · 기습 · 칼춤"],["dragonite","지진 · 신속 · 번개펀치 · 아이스스피너"],["floette","드래곤 견제 · 회복 담당"],["ceruledge","강철 돌파 물리 스위퍼"]]},{"rating":2081,"name":"光彦","style":"공격","note":"따라큐와 갸라도스를 앞세운 공격 팀. 드래펄트가 최고 스피드 213으로 선제 압박을 걸고 앱솔이 고스트·에스퍼를 직접 견제합니다.","members":[["mimikyu","셋업 스위퍼"],["gyarados","위협 · 용의춤"],["dragapult","최고 스피드 213 고속 어태커"],["absol","고스트·에스퍼 견제"]]},{"rating":2054,"name":"ザイガス","style":"공격","note":"이번 주 상승세인 번치코와 루카리오를 함께 채용. 브리가론이 물·땅을 받아내고 악비아르가 불꽃·땅 타점을 보완합니다.","members":[["mimikyu","셋업 축"],["blaziken","가속 물리 어태커"],["lucario","혼합 어태커"],["chesnaught","풀·격투 물리 수비수"],["krookodile","물리 스위퍼"]]},{"rating":2055,"name":"シロガネラボ","style":"공격","note":"한카리아스가 스텔스록으로 기점을 깔고 누리레느가 공격과 피벗을 겸하는 구조. 리포트에는 물리 어태커 1마리가 더 소개됐지만 이름 표기가 일관되지 않아 제외했습니다.","members":[["garchomp","지진 · 드래곤테일 · 화염방사 · 스텔스록"],["primarina","문포스 · 물거품아리아 · 퀵턴 · 아쿠아제트"],["lucario","상승세 픽"]]}],"builds":[{"k":"primarina","it":"돌격조끼","ab":"급류","nat":"냉정","mv":"문포스 · 물거품아리아 · 아쿠아제트 · 퀵턴","ev":"H32 B20 C14"},{"k":"garchomp","it":"한카리아스나이트Z","ab":"까칠한피부","nat":"명랑","mv":"지진 · 스텔스록 · 화염방사 · 역린","ev":"—"},{"k":"golisopod","it":"갑주무사나이트","ab":"위기회피","nat":"고집","mv":"기습 · 아이언헤드 · 만나자마자 · 흡혈","ev":"—"}],"sources":[["Champions Helper","포켓몬 챔피언스 공식 랭크배틀 순위 데이터 · 시즌 M-9 싱글/더블 · 2026-12-15 20:09 KST 갱신 · 284종","https://champions-helper.com/battle-data/"],["poch.ms 주간 메타 리포트 #24","2026.12.7 ~ 12.13 · 싱글 인증 팀 151개 · 더블 67개 · X 마스터볼+ 인증 배틀팀","https://poch.ms/ko/report/2026-w50"],["poch.ms 메타 · 사용률","최근 7일 커뮤니티 사용률과 레이팅 구간 분포","https://poch.ms/ko/stats"],["victorpoke-champions","Pokémon Champions Battle Data · season M9 · 최근 14일 Limitless top-4 3,897팀 · 2026-12-14 갱신","https://victorpoke-champions.com/en/meta"],["GameWith 사용률 랭킹","싱글 M-9 상위 4종(누리레느·한카리아스·갑주무사·히드런) 교차 확인 · 2026-12-15 08:42","https://gamewith.jp/pokemon-champions/555373"],["포켓몬 챔피언스 공식 공지","레귤레이션 M-D 기간 2026-12-02 ~ 2027-03-03 10:59 · 메가진화만 사용 가능","https://champions-news.pokemon-home.com/ko/page/878.html"],["PokeAPI","공식 아트워크·아이콘(HTTP 200 확인) · 종족값 · 타입 · 상성 데이터","https://pokeapi.co/"]]}</script>
 <script>
 const D = JSON.parse(document.getElementById('pkm-data').textContent);
 const TYPES = D.types.map(t => t.ko);
 const COLOR = Object.fromEntries(D.types.map(t => [t.ko, t.color]));
 const STAT_LABEL = ['HP','공격','방어','특공','특방','스피드'];
-const state = { tab: 'rank', mode: '싱글', sel: 'Primarina', t1: '물', t2: '페어리' };
+const MON = Object.fromEntries(D.mons.map(m => [m.k, m]));
+const state = { tab: 'rank', mode: 'single', sel: 'primarina', t1: '물', t2: '페어리' };
 
-const ALL = [...D.rank, ...D.doubles, ...D.builds];
-const findMon = key => ALL.find(p => p.key === key) || D.rank[0];
+const ART = id => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
+const ICO = id => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
+
+/* ---- 이미지 3단 폴백: 공식 아트워크 → 스프라이트 아이콘 → 타입색 이니셜 SVG ---- */
+function placeholder(mon) {
+  const c = (COLOR[mon.t[0]] || '#888');
+  const ch = (mon.ko || '?').slice(0, 1);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">`
+    + `<rect width="96" height="96" rx="18" fill="${c}" opacity="0.22"/>`
+    + `<circle cx="48" cy="48" r="30" fill="${c}" opacity="0.55"/>`
+    + `<text x="48" y="60" text-anchor="middle" font-family="sans-serif" font-size="34" font-weight="700" fill="#ffffff">${ch}</text></svg>`;
+  return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+}
+function onImgError(el) {
+  const step = el.getAttribute('data-step') || '0';
+  if (step === '0') {
+    el.setAttribute('data-step', '1');
+    el.src = el.getAttribute('data-ico');
+    return;
+  }
+  el.onerror = null;
+  el.setAttribute('data-step', '2');
+  el.src = el.getAttribute('data-ph');
+}
+function img(mon, size, extra) {
+  return `<img src="${ART(mon.id)}" data-ico="${ICO(mon.id)}" data-ph="${placeholder(mon)}" data-step="0" `
+    + `onerror="onImgError(this)" width="${size}" height="${size}" alt="${mon.ko}" loading="lazy" decoding="async"${extra ? ' ' + extra : ''}>`;
+}
 const typeChip = t => `<span class="tp" style="background:${COLOR[t] || '#888'}">${t}</span>`;
 const multiLabel = m => m === 4 ? '×4' : m === 2 ? '×2' : m === 1 ? '×1' : m === 0.5 ? '×½' : m === 0.25 ? '×¼' : '×0';
+const pct = v => (v === null || v === undefined) ? '—' : v + '%';
 
 /* ---------- arena ---------- */
 function renderArena() {
-  document.getElementById('arena').innerHTML = D.rank.map(p =>
-    `<li title="${p.name}"><img src="${p.art}" alt="${p.name}" width="48" height="48" loading="lazy"></li>`).join('');
+  const list = (state.mode === 'single' ? D.singles : D.doubles).slice(0, 5);
+  document.getElementById('arena').innerHTML = list.map(k => {
+    const m = MON[k];
+    return `<li title="${m.ko}">${img(m, 54)}</li>`;
+  }).join('');
 }
 
 /* ---------- ranking ---------- */
 function renderRank() {
-  const list = state.mode === '싱글' ? D.rank : D.doubles;
-  document.getElementById('rank-title').textContent = state.mode === '싱글' ? '싱글 배틀 TOP 5' : '더블 배틀 채용 상위 5';
-  document.getElementById('rank-rows').innerHTML = list.map((p, i) => `
-    <button type="button" class="rrow${p.key===state.sel&&p.types[0]===state.t1?' is-on':''}" onclick="selectMon('${p.key}','${p.types[0]}','${p.types[1]||'없음'}')">
-      <span class="rk">${p.rank || i + 1}</span>
-      <span class="art"><img src="${p.art}" alt="${p.name}" width="50" height="50" loading="lazy"></span>
-      <span class="nm"><strong>${p.name}${p.badge ? ` <span class="tp" style="background:var(--coral);color:#fff">${p.badge}</span>` : ''}</strong><small>${p.en}</small></span>
-      <span class="types">${p.types.map(typeChip).join('')}</span>
-      <span class="item"><b>${p.item}</b><small>${p.role}</small></span>
+  const single = state.mode === 'single';
+  const list = (single ? D.singles : D.doubles).slice(0, 10);
+  document.getElementById('rank-title').textContent = single ? '싱글 사용률 TOP 10' : '더블 사용률 TOP 10';
+  document.getElementById('rank-rows').innerHTML = list.map((k, i) => {
+    const m = MON[k];
+    const on = m.k === state.sel;
+    const its = (!single && m.dit) ? m.dit : m.it;
+    const item = (its && its[0] && its[0][1] !== '?') ? `${its[0][0]} <small>${its[0][1]}%</small>` : (m.role || '—');
+    return `\n    <button type="button" class="rrow${on ? ' is-on' : ''}" onclick="selectMon('${m.k}')">
+      <span class="rk">${i + 1}</span>
+      <span class="art">${img(m, 50)}</span>
+      <span class="nm"><strong>${m.ko}${m.mega ? ' <span class="badge-mega">메가</span>' : ''}</strong><small>${m.en}</small></span>
+      <span class="types">${m.t.map(typeChip).join('')}</span>
+      <span class="item"><b>${item}</b><small>${single ? '커뮤니티 ' + pct(m.sp) : '커뮤니티 ' + pct(m.dp) + (m.tp !== null && m.tp !== undefined ? ' · 토너먼트 ' + m.tp + '%' : '')}</small></span>
       <span class="go" aria-hidden="true">›</span>
-    </button>`).join('');
-  document.getElementById('kpi-mode').textContent = state.mode;
+    </button>`;
+  }).join('');
+  document.getElementById('kpi-mode').textContent = single ? '싱글' : '더블';
+  document.getElementById('kpi-sample').textContent = single ? D.meta.commTeams : D.meta.commDoubles;
+  document.getElementById('rank-src').textContent = single
+    ? '출처: Champions Helper — 포켓몬 챔피언스 공식 랭크배틀 순위 데이터(시즌 M-9, 싱글, 2026-12-15 20:09 KST 갱신, 284종). 순서는 공식 순위, 옆 %는 poch.ms 커뮤니티 사용률(최근 7일, 인증 175팀, 2026-12-15 기준)입니다. 특성·도구 %는 공식 집계입니다.'
+    : '출처: 순서와 %는 poch.ms #24 더블 67팀 채용률(2026.12.7~12.13), 아래 작은 숫자는 victorpoke-champions 토너먼트 사용률(Limitless top-4 3,897팀, 최근 14일)입니다. 도구는 공식 더블 채용률 1순위.';
 }
 
-function renderTrainers() {
-  document.getElementById('trainer-body').innerHTML = D.trainers.map(t => `
-    <tr><td class="mono">${t.rank}</td><td><strong>${t.name}</strong></td><td>${t.lang}</td><td class="sc" style="text-align:right">${t.score}</td></tr>`).join('');
+/* ---------- community bars ---------- */
+function renderComm() {
+  document.getElementById('comm-bars').innerHTML = D.comm.map(([name, v], i) => `
+    <div style="display:grid;grid-template-columns:18px 84px minmax(0,1fr) 44px;align-items:center;gap:8px;padding:3px 0">
+      <span class="mono hint">${i + 1}</span>
+      <span style="font-size:12.5px;font-weight:700">${name}</span>
+      <span class="ubar" style="margin:0"><i style="width:${Math.min(100, v * 2)}%"></i></span>
+      <b class="mono" style="font-size:12px;text-align:right">${v}%</b>
+    </div>`).join('');
+}
+
+/* ---------- risers ---------- */
+function renderRisers() {
+  const row = (arr, dir) => arr.map(([n, a, b]) => {
+    const up = dir === 'up';
+    const color = up ? 'var(--green)' : 'var(--coral)';
+    return `<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)">
+      <span style="font-size:12.5px;font-weight:700;flex:1">${n}</span>
+      <span class="mono hint">${a}% → ${b}%</span>
+      <b class="mono" style="font-size:12px;color:${color};width:44px;text-align:right">${up ? '+' : ''}${b - a}</b>
+    </div>`;
+  }).join('');
+  document.getElementById('risers').innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+      <div><p class="hint" style="margin-bottom:4px;color:var(--green);font-weight:800">상승</p>${row(D.risers.up, 'up')}</div>
+      <div><p class="hint" style="margin-bottom:4px;color:var(--coral);font-weight:800">하락</p>${row(D.risers.down, 'down')}</div>
+    </div>`;
 }
 
 /* ---------- type chart ---------- */
@@ -504,10 +739,15 @@ function multiplier(t1, t2) {
   return out;
 }
 function renderCalc() {
-  const mon = findMon(state.sel);
-  document.getElementById('calc-art').src = mon.art;
-  document.getElementById('calc-art').alt = mon.name;
-  document.getElementById('calc-name').textContent = mon.name + ' 방어 상성';
+  const mon = MON[state.sel] || MON[D.singles[0]];
+  const artEl = document.getElementById('calc-art');
+  artEl.src = ART(mon.id);
+  artEl.setAttribute('data-ico', ICO(mon.id));
+  artEl.setAttribute('data-ph', placeholder(mon));
+  artEl.setAttribute('data-step', '0');
+  artEl.onerror = function () { onImgError(this); };
+  artEl.alt = mon.ko;
+  document.getElementById('calc-name').textContent = mon.ko + ' 방어 상성';
   document.getElementById('calc-types').innerHTML = [state.t1, state.t2].filter(t => t !== '없음').map(typeChip).join('');
 
   const t1 = document.getElementById('t1'), t2 = document.getElementById('t2');
@@ -518,7 +758,7 @@ function renderCalc() {
   t1.value = state.t1; t2.value = state.t2 || '없음';
 
   const m = multiplier(state.t1, state.t2);
-  const buckets = {4:[],2:[],1:[],0.5:[],0.25:[],0:[]};
+  const buckets = { 4: [], 2: [], 1: [], 0.5: [], 0.25: [], 0: [] };
   TYPES.forEach(t => buckets[m[t]].push(t));
   document.getElementById('c4').textContent = buckets[4].length;
   document.getElementById('c2').textContent = buckets[2].length;
@@ -533,8 +773,12 @@ function renderCalc() {
 
   const weak = [...buckets[4], ...buckets[2]];
   document.getElementById('weak-line').innerHTML = weak.length
-    ? weak.map(t => `<span class="tt ${m[t]===4?'hit4':'hit2'}" style="padding:6px 10px"><span class="lbl" style="display:inline;font-size:12px">${t}</span> <b class="mul" style="display:inline;font-size:12px">${multiLabel(m[t])}</b></span>`).join('')
+    ? weak.map(t => `<span class="tt ${m[t] === 4 ? 'hit4' : 'hit2'}" style="padding:5px 9px"><span class="lbl" style="display:inline;font-size:12px">${t}</span> <b class="mul" style="display:inline;font-size:12px">${multiLabel(m[t])}</b></span>`).join('')
     : '<span class="hint">약점이 없습니다.</span>';
+
+  document.querySelectorAll('#picker .pick').forEach(el => {
+    el.setAttribute('aria-pressed', String(el.getAttribute('data-k') === mon.k));
+  });
 }
 function setType(slot, value) {
   if (slot === 1) { state.t1 = value; if (state.t2 === state.t1) state.t2 = '없음'; }
@@ -544,12 +788,12 @@ function setType(slot, value) {
 
 /* ---------- quick weakness strip ---------- */
 function renderQuick() {
-  const p = findMon(state.sel);
-  const m = multiplier(p.types[0], p.types[1] || '없음');
+  const p = MON[state.sel] || MON[D.singles[0]];
+  const m = multiplier(p.t[0], p.t[1] || '없음');
   const weak = TYPES.filter(t => m[t] >= 2).sort((a, b) => m[b] - m[a]);
   document.getElementById('quick-weak').innerHTML = `
-    <span class="who">${p.name}</span>
-    ${p.types.map(typeChip).join('')}
+    <span class="who">${p.ko}</span>
+    ${p.t.map(typeChip).join('')}
     <span class="lab">약점</span>
     ${weak.length ? weak.map(t => `<span class="tp" style="background:${COLOR[t]};color:#14161f">${t} ×${m[t]}</span>`).join('') : '<span class="hint">없음</span>'}
     <button type="button" class="more" onclick="setTab('type')">18타입 전체 →</button>`;
@@ -557,64 +801,157 @@ function renderQuick() {
 
 /* ---------- detail rail ---------- */
 function renderDetail() {
-  const p = findMon(state.sel);
+  const p = MON[state.sel] || MON[D.singles[0]];
+  const dbl = state.mode === 'double';
+  const its = (dbl && p.dit) ? p.dit : (p.it || []);
+  const abText = (dbl && p.dab) ? p.dab : (p.ab || '—');
+  const items = its.filter(x => x[1] !== '?').map(x => `<div><span class="k">${x[0]}</span><span class="v">${x[1]}%</span></div>`).join('') || '<div><span class="k">도구</span><span class="v">집계 없음</span></div>';
+  const moves = (p.mv && p.mv.length)
+    ? p.mv.map(x => `<div><span class="k">${x[0]}</span><span class="v">${x[1]}%</span></div>`).join('')
+    : '<div><span class="k">기술</span><span class="v">집계 없음</span></div>';
   document.getElementById('detail').innerHTML = `
-    <div class="art"><img src="${p.art}" alt="${p.name}" width="112" height="112" loading="lazy"></div>
-    <h3>${p.name}</h3>
-    <div class="types">${p.types.map(typeChip).join('')}<span class="hint" style="margin-left:auto">${p.en}</span></div>
-    <div class="stats">${p.stats.map((v, i) => `
+    <div class="art">${img(p, 112, 'style="height:112px;width:auto"')}</div>
+    <h3>${p.ko}${p.mega ? ' <span class="badge-mega">메가</span>' : ''}</h3>
+    <div class="types">${p.t.map(typeChip).join('')}<span class="hint" style="margin-left:auto">${p.en}</span></div>
+    <div class="stats">${p.s.map((v, i) => `
       <div class="stat"><span>${STAT_LABEL[i]}</span><b>${v}</b><span class="bar"><i style="width:${Math.min(100, v / 1.5)}%"></i></span></div>`).join('')}</div>
-    <button type="button" class="tab" style="width:100%;margin-top:10px;justify-content:center;background:var(--panel-2);border-color:var(--line-2);border-radius:8px;color:var(--text)" onclick="openCalc('${p.key}','${p.types[0]}','${p.types[1]||'없음'}')">상성 계산기에 넣기</button>`;
+    <div class="kv">
+      <div><span class="k">특성</span><span class="v">${abText}${dbl && p.dab ? ' (더블)' : ''}</span></div>
+      <div><span class="k">성격</span><span class="v">${p.nat || '—'}</span></div>
+      <div><span class="k">싱글</span><span class="v">${p.sr ? '공식 ' + p.sr + '위' : '순위권 밖'}${p.sp !== null && p.sp !== undefined ? ' · 커뮤니티 ' + p.sp + '%' : ''}</span></div>
+      <div><span class="k">더블</span><span class="v">${[p.dr ? '커뮤니티 ' + p.dr + '위 ' + pct(p.dp) : '', (p.tp !== null && p.tp !== undefined) ? '토너먼트 ' + p.tp + '%' : ''].filter(Boolean).join(' · ') || '—'}</span></div>
+    </div>
+    <div class="kv"><div><span class="k">도구</span><span class="v" style="flex:1">${items}</span></div></div>    <div class="kv"><div><span class="k">기술</span><span class="v" style="flex:1">${moves}</span></div></div>
+    <button type="button" class="tab" style="width:100%;margin-top:10px;justify-content:center;background:var(--panel-2);border-color:var(--line-2);border-radius:8px;color:var(--text)" onclick="openCalc('${p.k}')">상성 계산기에 넣기</button>`;
 }
-function selectMon(key, t1, t2) {
-  state.sel = key; state.t1 = t1; state.t2 = t2 || '없음';
+function selectMon(key) {
+  const m = MON[key];
+  if (!m) return;
+  state.sel = key; state.t1 = m.t[0]; state.t2 = m.t[1] || '없음';
   renderRank(); renderDetail(); renderCalc(); renderQuick();
 }
-function openCalc(key, t1, t2) { selectMon(key, t1, t2); setTab('type'); }
+function openCalc(key) { selectMon(key); setTab('type'); }
+
+/* ---------- picker ---------- */
+function renderPicker() {
+  const keys = D.singles.concat(D.doubles.filter(k => D.singles.indexOf(k) < 0));
+  document.getElementById('picker').innerHTML = keys.map(k => {
+    const m = MON[k];
+    return `<button type="button" class="pick" data-k="${k}" aria-pressed="false" onclick="selectMon('${k}')">${img(m, 26)}<span>${m.ko}</span></button>`;
+  }).join('');
+}
+
+/* ---------- tables ---------- */
+function renderTables() {
+  document.getElementById('tbl-single').innerHTML = D.singles.map((k, i) => {
+    const m = MON[k];
+    const mv = (m.mv || []).slice(0, 3).map(x => `${x[0]} ${x[1]}%`).join(' · ') || '—';
+    return `<tr>
+      <td class="mono">${m.sr || i + 1}</td>
+      <td><span class="nmc">${img(m, 26)}<b>${m.ko}</b>${m.mega ? '<span class="badge-mega">메가</span>' : ''}</span></td>
+      <td>${m.t.map(typeChip).join(' ')}</td>
+      <td class="sc">${m.sp !== null && m.sp !== undefined ? m.sp + '%' : '—'}</td>
+      <td class="mv">${m.ab || '—'}</td>
+      <td class="mv">${mv}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('tbl-double').innerHTML = D.doubles.map((k, i) => {
+    const m = MON[k];
+    const mv = (m.dmv || []).slice(0, 3).map(x => `${x[0]} ${x[1]}%`).join(' · ') || '—';
+    const item = (m.dit && m.dit[0]) ? `${m.dit[0][0]} ${m.dit[0][1]}%` : ((m.it && m.it[0]) ? `${m.it[0][0]} ${m.it[0][1]}%` : '—');
+    return `<tr>
+      <td class="mono">${i + 1}</td>
+      <td><span class="nmc">${img(m, 26)}<b>${m.ko}</b>${m.mega ? '<span class="badge-mega">메가</span>' : ''}</span></td>
+      <td>${m.t.map(typeChip).join(' ')}</td>
+      <td class="sc">${m.dp !== null && m.dp !== undefined ? m.dp + '%' : '—'}</td>
+      <td class="mono">${m.tp !== null && m.tp !== undefined ? m.tp + '%' : '—'}</td>
+      <td class="mv">${item}</td>
+      <td class="mv">${mv}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('tbl-mega').innerHTML = D.mega.map(([k, stone, sg, db]) => {
+    const m = MON[k];
+    return `<tr><td><span class="nmc">${img(m, 26)}<b>${m.ko}</b></span></td><td class="mv">${stone}</td>
+      <td class="sc">${sg}%</td><td class="sc">${db}%</td></tr>`;
+  }).join('');
+
+  document.getElementById('tbl-core').innerHTML = ['rillaboom','whimsicott','heatran','sneasler'].map(k => {
+    const m = MON[k];
+    const item = (m.dit && m.dit[0]) ? `${m.dit[0][0]} ${m.dit[0][1]}%` : ((m.it && m.it[0]) ? `${m.it[0][0]} ${m.it[0][1]}%` : '—');
+    const mv = (m.dmv || []).slice(0, 4).map(x => `${x[0]} ${x[1]}%`).join(' · ');
+    return `<tr><td><span class="nmc">${img(m, 26)}<b>${m.ko}</b></span></td><td class="mv">${item}</td><td class="mv">${m.dab || m.ab}</td><td class="mv">${mv}</td></tr>`;
+  }).join('');
+
+  document.getElementById('items').innerHTML = D.items.map(([k, a, b, c]) => {
+    const m = MON[k];
+    return `<div style="display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)">
+      <span class="nmc" style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700">${img(m, 24)}${m.ko}</span>
+      <span style="font-size:11.5px">${a}</span><span style="font-size:11.5px;color:var(--text-2)">${b}</span><span style="font-size:11.5px;color:var(--text-3)">${c}</span>
+    </div>`;
+  }).join('');
+}
+
+/* ---------- landscape ---------- */
+function renderLandscape() {
+  document.getElementById('landscape').innerHTML = D.landscape.map(([t, v]) => `
+    <div style="display:grid;grid-template-columns:64px minmax(0,1fr) 40px;align-items:center;gap:8px;padding:3px 0">
+      <span style="font-size:12px;font-weight:700">${t}</span>
+      <span class="ubar" style="margin:0"><i style="width:${v}%;background:${COLOR[t] || 'var(--gold)'}"></i></span>
+      <b class="mono" style="font-size:12px;text-align:right">${v}%</b>
+    </div>`).join('');
+}
+
+/* ---------- rating split ---------- */
+function renderRating() {
+  const col = (title, sub, arr) => `
+    <div><p class="hint" style="margin-bottom:4px;font-weight:800">${title} <span style="font-weight:600">${sub}</span></p>
+      ${arr.map(([n, v]) => `<div style="display:flex;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)">
+        <span style="font-size:12px;flex:1">${n}</span><b class="mono" style="font-size:12px">${v}%</b></div>`).join('')}
+    </div>`;
+  document.getElementById('rating-split').innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+      ${col('2000+', '13팀', D.rating.high)}
+      ${col('1000~1999', '73팀', D.rating.low)}
+    </div>`;
+}
 
 /* ---------- teams ---------- */
 function renderTeams() {
   document.getElementById('teams').innerHTML = D.teams.map(t => `
     <article class="team">
-      <div class="team-head"><strong>${t.title}</strong><span class="fmt">${t.format}</span><small>${t.author}</small></div>
-      <div class="members">${t.members.map(m => `
-        <div class="mem">${m.art ? `<img src="${m.art}" alt="${m.name}" width="28" height="28" loading="lazy">` : `<span class="mono-dot">${m.name.slice(0,1)}</span>`}
-          <span class="txt"><b title="${m.name}">${m.name}</b><small>${m.item}</small></span></div>`).join('')}</div>
+      <div class="team-head"><strong>${t.rating}</strong><span class="fmt">${t.style}</span><small>${t.name}</small></div>
+      <div class="members">${t.members.map(([k, mv]) => {
+        const m = MON[k];
+        if (!m) return '';
+        return `<div class="mem">${img(m, 30)}<span class="txt"><b>${m.ko}</b><small>${mv || (m.t.join('·'))}</small></span></div>`;
+      }).join('')}</div>
+      <p class="team-note">${t.note}</p>
     </article>`).join('');
-  document.getElementById('builds').innerHTML = D.builds.map(b => `
-    <div class="build"><img src="${b.art}" alt="${b.name}" width="42" height="42" loading="lazy">
-      <div><b>${b.name}</b><span>${b.item} · ${b.format} · ${b.role}</span></div></div>`).join('');
+
+  document.getElementById('builds').innerHTML = D.builds.map(b => {
+    const m = MON[b.k];
+    return `<div class="build">${img(m, 46)}
+      <div><b>${m.ko}</b><span>${b.it} · ${b.ab} · ${b.nat}</span><span>${b.mv}</span><em>노력치 ${b.ev}</em></div></div>`;
+  }).join('');
+
+  document.getElementById('top-teams').innerHTML = D.teams.map(t => `
+    <div class="top-team"><span class="rt">${t.rating}</span>
+      <span class="who2"><b>${t.name}</b><small>구성원 ${t.members.length}마리 공개</small></span>
+      <span class="st">${t.style}</span></div>`).join('');
 }
 
-/* ---------- gifts ---------- */
-function renderGifts() {
-  document.getElementById('gifts').innerHTML = D.gifts.map((g, i) => `
-    <div class="gift" data-end="${g.end}" data-i="${i}">
-      <span class="txt"><b>${g.name}</b><small>${g.src}</small></span>
-      <span class="cd"><b class="cd-val">—</b><small class="cd-note"></small></span>
-    </div>`).join('');
-  tickGifts();
-}
-function tickGifts() {
-  const now = Date.now();
-  document.querySelectorAll('.gift').forEach(el => {
-    const end = new Date(el.dataset.end).getTime();
-    let left = end - now;
-    const val = el.querySelector('.cd-val'), note = el.querySelector('.cd-note');
-    if (left <= 0) { val.textContent = '종료'; note.textContent = ''; el.classList.add('soon'); return; }
-    const d = Math.floor(left / 86400000);
-    const h = Math.floor(left % 86400000 / 3600000);
-    const m = Math.floor(left % 3600000 / 60000);
-    val.textContent = d >= 1 ? `${d}일` : `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
-    note.textContent = d >= 1 ? `${h}시간 ${m}분` : '오늘 마감';
-    if (left < 3 * 86400000) el.classList.add('soon');
-  });
+/* ---------- sources ---------- */
+function renderSources() {
+  document.getElementById('sources').innerHTML = D.sources.map(([name, desc, url]) => `
+    <li><div><b>${name}</b><span>${desc}</span><a href="${url}" rel="nofollow noopener" target="_blank">${url.replace(/^https?:\/\//, '')}</a></div></li>`).join('');
 }
 
 /* ---------- events ---------- */
 function setTab(name) {
   state.tab = name;
-  ['rank','type','team'].forEach(t => {
+  ['rank', 'type', 'stat', 'team'].forEach(t => {
     document.getElementById('view-' + t).hidden = t !== name;
     document.getElementById('tab-' + t).setAttribute('aria-selected', String(t === name));
   });
@@ -622,25 +959,34 @@ function setTab(name) {
 }
 function setMode(mode) {
   state.mode = mode;
-  document.getElementById('mode-single').setAttribute('aria-pressed', String(mode === '싱글'));
-  document.getElementById('mode-double').setAttribute('aria-pressed', String(mode === '더블'));
-  renderRank();
+  document.getElementById('mode-single').setAttribute('aria-pressed', String(mode === 'single'));
+  document.getElementById('mode-double').setAttribute('aria-pressed', String(mode === 'double'));
+  renderArena(); renderRank(); renderDetail();
 }
 function toggleTheme() {
   const html = document.documentElement;
   const next = html.dataset.theme === 'light' ? 'dark' : 'light';
   html.dataset.theme = next;
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.setAttribute('aria-label', next === 'light' ? '어두운 테마로 전환' : '밝은 테마로 전환');
   try { localStorage.setItem('nexa:pkm:theme', next); } catch (e) {}
 }
 
 /* ---------- init ---------- */
 (function init() {
-  try { const t = localStorage.getItem('nexa:pkm:theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-  const first = D.rank[0];
-  state.sel = first.key; state.t1 = first.types[0]; state.t2 = first.types[1] || '없음';
-  renderArena(); renderRank(); renderTrainers(); renderCalc(); renderDetail(); renderQuick(); renderTeams(); renderGifts();
+  try {
+    const t = localStorage.getItem('nexa:pkm:theme');
+    if (t) document.documentElement.dataset.theme = t;
+  } catch (e) {}
+  const first = MON[D.singles[0]];
+  state.sel = first.k; state.t1 = first.t[0]; state.t2 = first.t[1] || '없음';
+  renderArena(); renderRank(); renderComm(); renderRisers();
+  renderCalc(); renderPicker(); renderDetail(); renderQuick();
+  renderTables(); renderLandscape(); renderRating();
+  renderTeams(); renderSources();
   const hash = location.hash.replace('#', '');
   if (hash === 'tab-type') setTab('type');
+  else if (hash === 'tab-stat') setTab('stat');
   else if (hash === 'tab-team') setTab('team');
   else setTab('rank');
   // 해시(#tab-*)로 열 때 브라우저가 탭 버튼까지 스크롤하는 것을 막고 맨 위에서 시작합니다.
@@ -651,10 +997,10 @@ function toggleTheme() {
   window.addEventListener('hashchange', () => {
     const h = location.hash.replace('#', '');
     if (h === 'tab-type') setTab('type');
+    else if (h === 'tab-stat') setTab('stat');
     else if (h === 'tab-team') setTab('team');
     else if (h === 'tab-rank') setTab('rank');
   });
-  setInterval(tickGifts, 30000);
 })();
 </script>
 <script src="/assets/js/chrome.js?v=544697a562" defer></script>
