@@ -353,7 +353,7 @@
         <div><b id="kpi-mode">싱글</b><span>형식</span></div>
         <div><b>284</b><span>공식 집계 종</span></div>
         <div><b>18</b><span>타입</span></div>
-        <div><b id="kpi-sample">151</b><span>커뮤니티 표본 팀</span></div>
+        <div><b id="kpi-sample">175</b><span>커뮤니티 표본 팀</span></div>
       </div>
     </div>
     <ul class="arena" id="arena" aria-label="싱글 사용률 TOP 5"></ul>
@@ -367,15 +367,15 @@
         <div class="card-head">
           <h2 id="rank-title">싱글 사용률 TOP 10</h2>
           <span class="hint">행을 누르면 타입 상성 계산기에 들어갑니다</span>
-          <span class="hint spacer mono">공식 랭크배틀 · 2026-12-15 20:09 KST</span>
+          <span class="hint spacer mono" id="rank-stamp">공식 랭크배틀 · 2026-12-15 20:09 KST</span>
         </div>
         <div id="rank-rows"></div>
         <div class="quick" id="quick-weak"></div>
-        <p class="src" id="rank-src">출처: Champions Helper — 포켓몬 챔피언스 공식 랭크배틀 순위 데이터(시즌 M-9, 싱글, 2026-12-15 20:09 KST 갱신, 284종). 도구·특성·기술 옆 %는 그 포켓몬을 쓴 사람 중 채용 비율입니다.</p>
+        <p class="src" id="rank-src">출처: Champions Helper — 포켓몬 챔피언스 공식 랭크배틀 순위 데이터(시즌 M-9, 싱글, 2026-12-15 20:09 KST 갱신, 284종). 순서는 공식 순위, 옆 %는 poch.ms 커뮤니티 사용률(최근 7일, 인증 175팀)입니다.</p>
       </div>
 
       <div class="card">
-        <div class="card-head"><h2>이번 주 커뮤니티 사용률</h2><span class="hint spacer">최근 7일 · 인증 175팀</span></div>
+        <div class="card-head"><h2>이번 주 커뮤니티 사용률</h2><span class="hint spacer">싱글 · 최근 7일 · 인증 175팀</span></div>
         <div class="card-body" id="comm-bars"></div>
         <p class="src">출처: poch.ms 메타 · 사용률 — 최근 7일간 마스터볼 달성 이상 인증 싱글 배틀팀 175개 기준(2026-12-15 확인). 표본이 공식 랭크배틀과 달라 1위가 갈립니다(공식 1위 누리레느 / 커뮤니티 1위 한카리아스).</p>
       </div>
@@ -414,7 +414,7 @@
       </div>
 
       <div class="card">
-        <div class="card-head"><h2>포켓몬으로 바로 계산</h2><span class="hint spacer">사용률 상위 26종</span></div>
+        <div class="card-head"><h2>포켓몬으로 바로 계산</h2><span class="hint spacer" id="picker-count">사용률 상위</span></div>
         <div class="picker" id="picker"></div>
       </div>
 
@@ -434,7 +434,7 @@
             <tbody id="tbl-single"></tbody>
           </table>
         </div>
-        <p class="src"># = 공식 랭크배틀 순위(Champions Helper, 시즌 M-9 싱글, 2026-12-15 20:09 KST). 커뮤니티 = poch.ms #24(2026.12.7~12.13, 151팀) 채용률이며 집계 대상이 공식과 다릅니다. 공식 데이터는 순위만 공개되고 사용률 %는 비공개입니다.</p>
+        <p class="src"># = 공식 랭크배틀 순위(Champions Helper, 시즌 M-9 싱글, 2026-12-15 20:09 KST). 커뮤니티 = poch.ms 메타·사용률의 최근 7일 값(인증 175팀, 2026-12-15 기준)이며 집계 대상이 공식과 다릅니다. 공식 데이터는 순위만 공개되고 사용률 %는 비공개입니다.</p>
       </div>
 
       <div class="card">
@@ -457,7 +457,7 @@
       <div class="card">
         <div class="card-head"><h2>테라스탈은 지금 쓸 수 없습니다</h2><span class="hint spacer">레귤레이션 M-D · 메가진화만</span></div>
         <div class="card-body">
-          <p class="note">포켓몬 챔피언스에는 테라스탈이 구현돼 있지만, <b>레귤레이션마다 쓸 수 있는 기믹이 다릅니다.</b> 현행 M-D(2026-12-02 ~ 2027-03-03)에서 사용 가능한 기믹은 <b>메가진화 하나</b>이고 테라스탈·다이맥스는 막혀 있습니다. 그래서 이번 시즌 공식 랭크배틀에는 테라 타입 채용률 통계가 존재하지 않고, 그 자리를 메가스톤이 차지합니다. 아래는 공식 집계의 메가스톤 채용률입니다.</p>
+          <p class="note">포켓몬 챔피언스에는 테라스탈이 구현돼 있지만, <b>레귤레이션마다 쓸 수 있는 기믹이 다릅니다.</b> 랭크배틀은 M-A(2026-04-08~06-17)부터 M-D까지 <b>모든 레귤레이션에서 메가진화만</b> 허용했고 테라스탈은 아직 한 번도 열린 적이 없습니다. 현행 M-D(2026-12-02 ~ 2027-03-03)도 마찬가지여서 이번 시즌 공식 랭크배틀에는 테라 타입 채용률 통계가 존재하지 않고, 그 자리를 메가스톤이 차지합니다. 아래는 공식 집계의 메가스톤 채용률입니다.</p>
           <div class="tw" style="margin-top:8px">
             <table class="tr">
               <thead><tr><th>포켓몬</th><th>메가스톤</th><th>싱글 채용률</th><th>더블 채용률</th></tr></thead>
@@ -648,7 +648,7 @@
 {"k":"chesnaught","id":652,"en":"Chesnaught","ko":"브리가론","t":["풀","격투"],"s":[88,107,122,74,75,64],"ab":"방탄","it":[],"mv":[],"role":"물리 수비수"},
 {"k":"krookodile","id":553,"en":"Krookodile","ko":"악비아르","t":["땅","악"],"s":[95,117,80,65,70,92],"ab":"위협","it":[],"mv":[],"role":"물리 스위퍼"},
 {"k":"dondozo","id":977,"en":"Dondozo","ko":"어써러셔","t":["물"],"s":[150,100,115,65,65,35],"ab":"천진 98.6%","it":[],"mv":[["잠자기","74.4"],["웨이브태클","71.0"],["눈사태","69.6"]],"role":"물리 탱커","sr":27,"sp":7.0}
-],"singles":["primarina","garchomp","golisopod","heatran","salamence","latios","meowscarada","rillaboom","dragonite","hippowdon","archaludon","mimikyu","corviknight","latias","lucario","charizard","basculegion","gliscor","regieleki","gengar","gyarados","gholdengo","metagross","cinderace","greninja"],"doubles":["rillaboom","whimsicott","heatran","sneasler","primarina","regidrago","kingambit","garchomp","regieleki","staraptor","froslass","charizard"],"comm":[["한카리아스",44.0],["누리레느",36.0],["갑주무사",29.1],["히드런",23.4],["라티오스",18.9],["마스카나",14.9],["따라큐",12.6],["고릴타",12.0],["라티아스",12.0],["망나뇽",11.4],["갸라도스",10.3],["번치코",10.3],["보만다",9.7],["루카리오",9.1],["드닐레이브",8.6],["리자몽",8.6],["브리두라스",8.6],["레지에레키",8.0],["하마돈",8.0],["메타그로스",7.4]],"risers":{"up":[["번치코",7,16],["마기라스",3,10],["가디안",3,8],["루카리오",7,11],["팬텀",6,10]],"down":[["누리레느",44,31],["갑주무사",35,24],["히드런",26,16],["쟝고",10,3],["한카리아스",46,40]]},"landscape":[["드래곤",84],["물",83],["강철",70],["불꽃",67],["페어리",66],["땅",62],["에스퍼",53],["고스트",53]],"rating":{"high":[["누리레느",38],["따라큐",31],["망나뇽",23],["라이츄",23],["고릴타",23],["개굴닌자",15],["루카리오",15],["메타그로스",15]],"low":[["한카리아스",45],["누리레느",34],["갑주무사",25],["히드런",16],["라티오스",14],["라티아스",14],["번치코",12],["팬텀",12]]},"mega":[["golisopod","갑주무사나이트","98.7","96.9"],["salamence","보만다나이트","96.9","97.8"],["raichu","라이츄나이트Y","94.7","80.8"],["froslass","눈여아나이트","95.5","99.8"],["garchomp","한카리아스나이트Z","32.7","28.3"],["dragonite","망나뇽나이트","27.1","47.3"],["heatran","히드런나이트","3.8","21.2"],["latios","라티오스나이트","6.2","29.1"]],"items":[["primarina","돌격조끼 62.1%","자뭉열매 18.8%","먹다남은음식 6.8%"],["garchomp","한카리아스나이트Z 32.7%","기합의띠 18.7%","구애스카프 13.2%"],["golisopod","갑주무사나이트 98.7%","돌격조끼 0.3%","생명의구슬 0.2%"],["heatran","풍선 62.4%","먹다남은음식 16.7%","돌격조끼 8.4%"],["latios","구애안경 58.0%","구애스카프 26.8%","라티오스나이트 6.2%"],["meowscarada","구애스카프 33.7%","구애머리띠 29.3%","기합의띠 16.6%"],["rillaboom","구애머리띠 45.6%","돌격조끼 27.4%","생명의구슬 13.8%"],["dragonite","약점보험 45.2%","망나뇽나이트 27.1%","구애머리띠 13.0%"]],"teams":[{"rating":2203,"name":"月乃🌙🩵","style":"균형","note":"갑주무사·망나뇽을 중심에 두고 플라엣테(영원의 꽃 계열 페어리 서포터)와 고스트·불꽃 물리 스위퍼를 붙인 구성.","members":[["golisopod","흡혈 · 아쿠아제트 · 기습 · 칼춤"],["dragonite","지진 · 신속 · 번개펀치 · 아이스스피너"],["floette","드래곤 견제 · 회복 담당"],["ceruledge","강철 돌파 물리 스위퍼"]]},{"rating":2081,"name":"光彦","style":"공격","note":"따라큐와 갸라도스를 앞세운 공격 팀. 드래펄트가 최고 스피드 213으로 선제 압박을 걸고 앱솔이 고스트·에스퍼를 직접 견제합니다.","members":[["mimikyu","셋업 스위퍼"],["gyarados","위협 · 용의춤"],["dragapult","최고 스피드 213 고속 어태커"],["absol","고스트·에스퍼 견제"]]},{"rating":2054,"name":"ザイガス","style":"공격","note":"이번 주 상승세인 번치코와 루카리오를 함께 채용. 브리가론이 물·땅을 받아내고 악비아르가 불꽃·땅 타점을 보완합니다.","members":[["mimikyu","셋업 축"],["blaziken","가속 물리 어태커"],["lucario","혼합 어태커"],["chesnaught","풀·격투 물리 수비수"],["krookodile","물리 스위퍼"]]},{"rating":2055,"name":"シロガネラボ","style":"공격","note":"한카리아스가 스텔스록으로 기점을 깔고 누리레느가 공격과 피벗을 겸하는 구조. 리포트에는 물리 어태커 1마리가 더 소개됐지만 이름 표기가 일관되지 않아 제외했습니다.","members":[["garchomp","지진 · 드래곤테일 · 화염방사 · 스텔스록"],["primarina","문포스 · 물거품아리아 · 퀵턴 · 아쿠아제트"],["lucario","상승세 픽"]]}],"builds":[{"k":"primarina","it":"돌격조끼","ab":"급류","nat":"냉정","mv":"문포스 · 물거품아리아 · 아쿠아제트 · 퀵턴","ev":"H32 B20 C14"},{"k":"garchomp","it":"한카리아스나이트Z","ab":"까칠한피부","nat":"명랑","mv":"지진 · 스텔스록 · 화염방사 · 역린","ev":"—"},{"k":"golisopod","it":"갑주무사나이트","ab":"위기회피","nat":"고집","mv":"기습 · 아이언헤드 · 만나자마자 · 흡혈","ev":"—"}],"sources":[["Champions Helper","포켓몬 챔피언스 공식 랭크배틀 순위 데이터 · 시즌 M-9 싱글/더블 · 2026-12-15 20:09 KST 갱신 · 284종","https://champions-helper.com/battle-data/"],["poch.ms 주간 메타 리포트 #24","2026.12.7 ~ 12.13 · 싱글 인증 팀 151개 · 더블 67개 · X 마스터볼+ 인증 배틀팀","https://poch.ms/ko/report/2026-w50"],["poch.ms 메타 · 사용률","최근 7일 커뮤니티 사용률과 레이팅 구간 분포","https://poch.ms/ko/stats"],["victorpoke-champions","Pokémon Champions Battle Data · season M9 · 최근 14일 Limitless top-4 3,897팀 · 2026-12-14 갱신","https://victorpoke-champions.com/en/meta"],["GameWith 사용률 랭킹","싱글 M-9 상위 4종(누리레느·한카리아스·갑주무사·히드런) 교차 확인 · 2026-12-15 08:42","https://gamewith.jp/pokemon-champions/555373"],["포켓몬 챔피언스 공식 공지","레귤레이션 M-D 기간 2026-12-02 ~ 2027-03-03 10:59 · 메가진화만 사용 가능","https://champions-news.pokemon-home.com/ko/page/878.html"],["PokeAPI","공식 아트워크·아이콘(HTTP 200 확인) · 종족값 · 타입 · 상성 데이터","https://pokeapi.co/"]]}</script>
+],"singles":["primarina","garchomp","golisopod","heatran","salamence","latios","meowscarada","rillaboom","dragonite","hippowdon","archaludon","mimikyu","corviknight","latias","lucario","charizard","basculegion","gliscor","regieleki","gengar","gyarados","gholdengo","metagross","cinderace","greninja"],"doubles":["rillaboom","whimsicott","heatran","sneasler","primarina","regidrago","kingambit","garchomp","regieleki","staraptor","froslass","charizard"],"comm":[["한카리아스",44.0],["누리레느",36.0],["갑주무사",29.1],["히드런",23.4],["라티오스",18.9],["마스카나",14.9],["따라큐",12.6],["고릴타",12.0],["라티아스",12.0],["망나뇽",11.4],["갸라도스",10.3],["번치코",10.3],["보만다",9.7],["루카리오",9.1],["드닐레이브",8.6],["리자몽",8.6],["브리두라스",8.6],["레지에레키",8.0],["하마돈",8.0],["메타그로스",7.4]],"risers":{"up":[["번치코",7,16],["마기라스",3,10],["가디안",3,8],["루카리오",7,11],["팬텀",6,10]],"down":[["누리레느",44,31],["갑주무사",35,24],["히드런",26,16],["쟝고",10,3],["한카리아스",46,40]]},"landscape":[["드래곤",84],["물",83],["강철",70],["불꽃",67],["페어리",66],["땅",62],["에스퍼",53],["고스트",53]],"rating":{"high":[["누리레느",38],["따라큐",31],["망나뇽",23],["라이츄",23],["고릴타",23],["개굴닌자",15],["루카리오",15],["메타그로스",15]],"low":[["한카리아스",45],["누리레느",34],["갑주무사",25],["히드런",16],["라티오스",14],["라티아스",14],["번치코",12],["팬텀",12]]},"mega":[["golisopod","갑주무사나이트","98.7","96.9"],["salamence","보만다나이트","96.9","97.8"],["raichu","라이츄나이트Y","94.7","80.8"],["froslass","눈여아나이트","95.5","99.8"],["garchomp","한카리아스나이트Z","32.7","28.3"],["dragonite","망나뇽나이트","27.1","47.3"],["heatran","히드런나이트","3.8","21.2"],["latios","라티오스나이트","6.2","29.1"]],"items":[["primarina","돌격조끼 62.1%","자뭉열매 18.8%","먹다남은음식 6.8%"],["garchomp","한카리아스나이트Z 32.7%","기합의띠 18.7%","구애스카프 13.2%"],["golisopod","갑주무사나이트 98.7%","돌격조끼 0.3%","생명의구슬 0.2%"],["heatran","풍선 62.4%","먹다남은음식 16.7%","돌격조끼 8.4%"],["latios","구애안경 58.0%","구애스카프 26.8%","라티오스나이트 6.2%"],["meowscarada","구애스카프 33.7%","구애머리띠 29.3%","기합의띠 16.6%"],["rillaboom","구애머리띠 45.6%","돌격조끼 27.4%","생명의구슬 13.8%"],["dragonite","약점보험 45.2%","망나뇽나이트 27.1%","구애머리띠 13.0%"]],"teams":[{"rating":2203,"name":"月乃🌙🩵","style":"균형","note":"갑주무사·망나뇽을 중심에 두고 플라엣테(영원의 꽃 계열 페어리 서포터)와 고스트·불꽃 물리 스위퍼를 붙인 구성.","members":[["golisopod","흡혈 · 아쿠아제트 · 기습 · 칼춤"],["dragonite","지진 · 신속 · 번개펀치 · 아이스스피너"],["floette","드래곤 견제 · 회복 담당"],["ceruledge","강철 돌파 물리 스위퍼"]]},{"rating":2081,"name":"光彦","style":"공격","note":"따라큐와 갸라도스를 앞세운 공격 팀. 드래펄트가 최고 스피드 213으로 선제 압박을 걸고 앱솔이 고스트·에스퍼를 직접 견제합니다.","members":[["mimikyu","셋업 스위퍼"],["gyarados","위협 · 용의춤"],["dragapult","최고 스피드 213 고속 어태커"],["absol","고스트·에스퍼 견제"]]},{"rating":2054,"name":"ザイガス","style":"공격","note":"이번 주 상승세인 번치코와 루카리오를 함께 채용. 브리가론이 물·땅을 받아내고 악비아르가 불꽃·땅 타점을 보완합니다.","members":[["mimikyu","셋업 축"],["blaziken","가속 물리 어태커"],["lucario","혼합 어태커"],["chesnaught","풀·격투 물리 수비수"],["krookodile","물리 스위퍼"]]},{"rating":2055,"name":"シロガネラボ","style":"공격","note":"한카리아스가 스텔스록으로 기점을 깔고 누리레느가 공격과 피벗을 겸하는 구조. 리포트에는 물리 어태커 1마리가 더 소개됐지만 이름 표기가 일관되지 않아 제외했습니다.","members":[["garchomp","지진 · 드래곤테일 · 화염방사 · 스텔스록"],["primarina","문포스 · 물거품아리아 · 퀵턴 · 아쿠아제트"],["lucario","상승세 픽"]]}],"builds":[{"k":"primarina","it":"돌격조끼","ab":"급류","nat":"냉정","mv":"문포스 · 물거품아리아 · 아쿠아제트 · 퀵턴","ev":"H32 B20 C14"},{"k":"garchomp","it":"한카리아스나이트Z","ab":"까칠한피부","nat":"명랑","mv":"지진 · 스텔스록 · 화염방사 · 역린","ev":"—"},{"k":"golisopod","it":"갑주무사나이트","ab":"위기회피","nat":"고집","mv":"기습 · 아이언헤드 · 만나자마자 · 흡혈","ev":"—"}],"sources":[["Champions Helper","포켓몬 챔피언스 공식 랭크배틀 순위 데이터 · 시즌 M-9 싱글/더블 · 2026-12-15 20:09 KST 갱신 · 284종","https://champions-helper.com/battle-data/"],["poch.ms 주간 메타 리포트 #24","2026.12.7 ~ 12.13 · 싱글 인증 팀 151개 · 더블 67개 · X 마스터볼+ 인증 배틀팀","https://poch.ms/ko/report/2026-w50"],["poch.ms 메타 · 사용률","최근 7일 커뮤니티 사용률과 레이팅 구간 분포","https://poch.ms/ko/stats"],["victorpoke-champions","Pokémon Champions Battle Data · season M9 · 최근 14일 Limitless top-4 3,897팀 · 2026-12-14 갱신","https://victorpoke-champions.com/en/meta"],["GameWith 사용률 랭킹","싱글 M-9 상위 4종(누리레느·한카리아스·갑주무사·히드런) 교차 확인 · 2026-12-15 08:42","https://gamewith.jp/pokemon-champions/555373"],["포켓몬 챔피언스 공식 공지","레귤레이션 M-D 기간 2026-12-02 ~ 2027-03-03 10:59 · 메가진화만 사용 가능","https://champions-news.pokemon-home.com/ko/page/878.html"],["Victory Road 규정 정리","M-A 2026-04-08~06-17 · M-B 06-17~09-09 · M-C 09-09~12-02 · M-D 12-02~2027-03-03 · 전 규정 메가진화만 허용","https://victoryroad.pro/champions-regulations/"],["PokeAPI","공식 아트워크·아이콘(HTTP 200 확인) · 종족값 · 타입 · 상성 데이터","https://pokeapi.co/"]]}</script>
 <script>
 const D = JSON.parse(document.getElementById('pkm-data').textContent);
 const TYPES = D.types.map(t => t.ko);
@@ -719,6 +719,7 @@ function renderRank() {
   }).join('');
   document.getElementById('kpi-mode').textContent = single ? '싱글' : '더블';
   document.getElementById('kpi-sample').textContent = single ? D.meta.commTeams : D.meta.commDoubles;
+  document.getElementById('rank-stamp').textContent = single ? '공식 랭크배틀 · 2026-12-15 20:09 KST' : 'poch.ms #24 · 2026.12.7~12.13';
   document.getElementById('rank-src').textContent = single
     ? '출처: Champions Helper — 포켓몬 챔피언스 공식 랭크배틀 순위 데이터(시즌 M-9, 싱글, 2026-12-15 20:09 KST 갱신, 284종). 순서는 공식 순위, 옆 %는 poch.ms 커뮤니티 사용률(최근 7일, 인증 175팀, 2026-12-15 기준)입니다. 특성·도구 %는 공식 집계입니다.'
     : '출처: 순서와 %는 poch.ms #24 더블 67팀 채용률(2026.12.7~12.13), 아래 작은 숫자는 victorpoke-champions 토너먼트 사용률(Limitless top-4 3,897팀, 최근 14일)입니다. 도구는 공식 더블 채용률 1순위.';
@@ -860,6 +861,7 @@ function openCalc(key) { selectMon(key); setTab('type'); }
 /* ---------- picker ---------- */
 function renderPicker() {
   const keys = D.singles.concat(D.doubles.filter(k => D.singles.indexOf(k) < 0));
+  document.getElementById('picker-count').textContent = '사용률 상위 ' + keys.length + '종';
   document.getElementById('picker').innerHTML = keys.map(k => {
     const m = MON[k];
     return `<button type="button" class="pick" data-k="${k}" aria-pressed="false" onclick="selectMon('${k}')">${img(m, 26)}<span>${m.ko}</span></button>`;
