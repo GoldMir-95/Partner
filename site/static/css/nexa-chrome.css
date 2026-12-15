@@ -474,3 +474,9 @@ button.nx-chip:hover { border-color: var(--gold, var(--accent)); }
   content: ""; position: absolute; left: 2px; top: .55em; width: 3px; height: 3px;
   border-radius: 50%; background: var(--gold, var(--accent, currentColor));
 }
+
+/* 아주 좁은 화면 — 서브탭 바의 '목록으로'는 감추고 탭에 폭을 내줍니다. */
+@media (max-width: 640px) {
+  .nx-tabbar .nx-tab--back { display: none; }
+  .nx-strip { padding-bottom: 2px; }
+}
