@@ -1,0 +1,1328 @@
+{
+ "slug": "silver-palace-reroll-tier-guide",
+ "game": null,
+ "published_at": "2026-12-16",
+ "updated_at": "2026-12-16",
+ "tags": [
+  "silver-palace",
+  "reroll",
+  "tier",
+  "beginner",
+  "party",
+  "gacha",
+  "free-to-play",
+  "first-week"
+ ],
+ "title": {
+  "ko": "실버 팰리스 리세마라·초반 5성 우선순위·무과금 4인 파티 & 첫 주 성장 루트 (1.0)",
+  "en": "Silver Palace reroll, early 5-star priority, free four-person party and first-week route (1.0)",
+  "zh-Hant": "《白銀之城》刷首抽、前期 5 星優先度、無課四人隊與首週成長路線（1.0）"
+ },
+ "summary": {
+  "ko": "실버 팰리스 리세마라는 필수가 아닙니다. 14일 출석으로 5성 신시아 2세와 전용 모티브가 무료로 들어오고, 초보자 공연은 50회 안에 5성을 확정으로 줍니다. 그래도 다시 시작한다면 한정 신데렐라(2027-01-04까지)와 상시 그라티아·틴슬리·렉스가 목표이고, 신시아 2세는 절대 목표가 아닙니다. 이 글은 1.0 실측 자료로 회차당 소요 시간과 뽑기 수, 계정 귀속 위험, 무과금 4인 파티 4종, 첫 주 활력·명성 루트까지 순서대로 정리했습니다.",
+  "en": "Rerolling is optional in Silver Palace. The 14-day login hands you 5-star Cynthia II with her signature Motive, and the beginner banner guarantees a 5-star within 50 pulls. If you reroll anyway, the targets are limited Cinderella (until 4 January 2027) and the standard five-stars Gratia, Tinsley and Rex — never Cynthia II, who is free. This guide lays out measured times and pull counts per attempt, the account-binding risks, four free-to-play parties and the first week's Vitality and Reputation route.",
+  "zh-Hant": "《白銀之城》刷首抽並非必要。14 天登入送 5 星 Cynthia II 與專屬 Motive，新手卡池 50 抽內必出 5 星。若要重刷，目標是限定 Cinderella（至 2027-01-04）與常駐的 Gratia、Tinsley、Rex，Cynthia II 免費贈送、絕不是目標。本文依 1.0 實測資料整理每輪耗時與抽數、帳號綁定風險、四種無課四人隊，以及首週體力與名聲路線。"
+ },
+ "sections": [
+  {
+   "id": "quick-answers",
+   "title": {
+    "ko": "3분 요약 — 이 여섯 줄이면 시작이 정해집니다",
+    "en": "Three-minute summary: six lines that decide your start",
+    "zh-Hant": "三分鐘摘要：這六點決定你的開局"
+   },
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      {
+       "ko": "리세마라는 필수가 아닙니다. 14일 추론 출석으로 5성 신시아 2세 본체와 전용 모티브가 무료로 들어오고, 초보자 공연 「새로운 막의 시작」이 50회 안에 5성 한 명을 확정으로 줍니다.",
+       "en": "Rerolling is not required. The Fortnight of Deduction login gives you 5-star Cynthia II and her signature Motive free, and the beginner banner A Curtain Rises guarantees one 5-star within 50 pulls.",
+       "zh-Hant": "刷首抽並非必需。14 天推理登入免費送 5 星 Cynthia II 本體與專屬 Motive，新手卡池 A Curtain Rises 50 抽內保證一名 5 星。"
+      },
+      {
+       "ko": "다시 시작한다면 1순위는 한정 픽업 신데렐라(연소·아웃로 메인 딜러, 2027-01-04 11:59까지), 상시에서는 그라티아(생존)·틴슬리(제압)·렉스(공명 딜러)가 목표입니다.",
+       "en": "If you do reroll, the first target is limited Cinderella (Ignis Outlaw main damage, until 4 January 2027 11:59); among standard units aim for Gratia (sustain), Tinsley (breaker) or Rex (Resonance damage).",
+       "zh-Hant": "若要重刷，首選是限定 Cinderella（燃燒・Outlaw 主輸出，至 2027-01-04 11:59）；常駐則以 Gratia（生存）、Tinsley（破防）、Rex（共鳴輸出）為目標。"
+      },
+      {
+       "ko": "신시아 2세를 리세 목표로 삼으면 안 됩니다. 출석 3일차에 무료로 오므로 뽑기는 중복에 쓰는 셈입니다. 비슷하게 코델리아는 사전예약 우편, 탐정은 시작부터 무료입니다.",
+       "en": "Never reroll for Cynthia II. She arrives free on login day 3, so a pull on her buys a duplicate. Cordelia comes free in the pre-registration mail and the Detective is yours from the start.",
+       "zh-Hant": "不要把 Cynthia II 當成首抽目標。登入第 3 天免費贈送，抽到她等於抽重複。Cordelia 在預約信件、Detective 從開局就有。"
+      },
+      {
+       "ko": "회차당 소요 시간은 자료마다 다릅니다. 스킵 포함 15~25분(연구소)과 30~60분(계산기)이 함께 보도됐고, 뽑기 해금은 1막 2절(사건 파일) 클리어 뒤입니다.",
+       "en": "Time per attempt varies by source: 15-25 minutes with scene skips (Lab) against 30-60 minutes (Calc). Pulling unlocks after Act I, Scene II, Case File.",
+       "zh-Hant": "每輪耗時各家不同：含跳過 15~25 分鐘（Lab）與 30~60 分鐘（Calc）皆有報導；抽卡在第一章第二節（案件檔案）通關後解鎖。"
+      },
+      {
+       "ko": "한 번 새 계정을 만들면 웹 사전 뽑기 보상은 원래 계정에 귀속됩니다. 게스트 로그인이 없고, 새로 시작하려면 독립 이메일 계정이나 다른 서버를 써야 합니다.",
+       "en": "A new account forfeits the web pre-registration pulls, which stay bound to the first account you linked. There is no guest login: start over with a separate email account or a different server.",
+       "zh-Hant": "新建帳號會失去網頁預抽獎勵（綁定最初連結的帳號）。沒有訪客登入，重來需用獨立電子郵件帳號或換伺服器。"
+      },
+      {
+       "ko": "무과금 4인 파티는 탐정·신시아 2세·코델리아·생존 1인으로 충분합니다. 첫 주는 스토리 → 14일 출석 → 단계 계획 → 일일 100스텝 → 도시 재산 순서가 가장 빠릅니다.",
+       "en": "A free party of Detective, Cynthia II, Cordelia and one sustain character is enough. In week one, go story → 14-day login → step plan → 100 daily steps → city property, in that order.",
+       "zh-Hant": "無課四人隊用 Detective、Cynthia II、Cordelia 加一名生存角色就夠。首週順序：主線 → 14 天登入 → 階段計畫 → 每日 100 步 → 城市資產，最快。"
+      }
+     ]
+    },
+    {
+     "type": "note",
+     "text": {
+      "ko": "이 글의 수치는 2026-12-16까지 확인한 공식 공지와 1.0 실측 자료를 대조한 값입니다. 확률·소요 시간·무료 지급 범위는 패치와 이벤트로 바뀔 수 있으니, 인게임 공연 화면과 우편함 표기가 우선입니다.",
+      "en": "Every number here was cross-checked against official notices and 1.0 measurements up to 16 December 2026. Rates, timings and free rewards can change with patches and events; the in-game banner screen and mailbox take precedence.",
+      "zh-Hant": "本文數值為截至 2026-12-16 的官方公告與 1.0 實測交叉核對。機率、耗時與免費獎勵範圍可能隨改版與活動變動，以遊戲內卡池畫面與信箱為準。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "reroll-worth",
+   "title": {
+    "ko": "리세마라, 꼭 해야 하나 — 무료로 들어오는 것부터 셉니다",
+    "en": "Is rerolling worth it? Count what you get free first",
+    "zh-Hant": "需要刷首抽嗎：先數免費拿到的"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": {
+      "ko": "결론부터 쓰면 필수가 아닙니다. 1.0은 무료 지급이 두텁습니다. 시작 캐릭터인 탐정이 5성이고, 사전예약 보상인 코델리아 4성과 14일 추론 출석의 5성 신시아 2세(+전용 모티브)가 뽑기 없이 들어옵니다. 여기에 상시 티켓 110뽑과 쿠폰 SILVERPALACE1214의 리액터 결정 1,600개(10뽑)가 더해지고, 그중 50뽑을 초보자 공연에 넣으면 5성이 확정됩니다. 즉 뽑기를 한 번도 사지 않아도 5성이 최소 셋(탐정·신시아 2세·초보자 공연 1명)입니다.",
+      "en": "Short answer: it is optional. Version 1.0 is generous with free units. Your starter Detective is a 5-star, pre-registration mail brings 4-star Cordelia, and the 14-day login delivers 5-star Cynthia II with her signature Motive — none of it needs a pull. On top of that come 110 standard Shots and 1,600 Reactor Crystals (10 pulls) from the code SILVERPALACE1214; spending 50 of those Shots on the beginner banner guarantees a 5-star. Without buying a single pull you already have at least three 5-stars: the Detective, Cynthia II and one from the beginner banner.",
+      "zh-Hant": "結論：非必要。1.0 免費給得很足。初始的 Detective 就是 5 星，預約信件送 4 星 Cordelia，14 天登入送 5 星 Cynthia II（含專屬 Motive），全都不必抽。再加上常駐票券 110 抽與兌換碼 SILVERPALACE1214 的 1,600 結晶（10 抽）；把其中 50 抽投入新手卡池即可保證 5 星。完全不課抽也能擁有至少三名 5 星：Detective、Cynthia II 與新手卡池一人。"
+     }
+    },
+    {
+     "type": "table",
+     "head": [
+      {
+       "ko": "받는 것",
+       "en": "What you get",
+       "zh-Hant": "取得內容"
+      },
+      {
+       "ko": "얻는 곳",
+       "en": "Where from",
+       "zh-Hant": "來源"
+      },
+      {
+       "ko": "조건 · 시점",
+       "en": "Condition and timing",
+       "zh-Hant": "條件與時點"
+      },
+      {
+       "ko": "리세 대상인가",
+       "en": "Reroll target?",
+       "zh-Hant": "是否首抽目標"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "ko": "5성 탐정",
+        "en": "5-star Detective",
+        "zh-Hant": "5 星 Detective"
+       },
+       {
+        "ko": "스토리 시작",
+        "en": "Story start",
+        "zh-Hant": "主線開局"
+       },
+       {
+        "ko": "첫 접속",
+        "en": "First login",
+        "zh-Hant": "首次登入"
+       },
+       {
+        "ko": "아니오 — 시작 캐릭터",
+        "en": "No — starter",
+        "zh-Hant": "否 — 初始角色"
+       }
+      ],
+      [
+       {
+        "ko": "5성 신시아 2세 + 전용 모티브 「백일몽의 수수께끼」",
+        "en": "5-star Cynthia II + signature Motive The Daydream Mystery",
+        "zh-Hant": "5 星 Cynthia II 與專屬 Motive The Daydream Mystery"
+       },
+       {
+        "ko": "14일 추론 출석",
+        "en": "Fortnight of Deduction login",
+        "zh-Hant": "14 天推理登入"
+       },
+       {
+        "ko": "3일차 (2일차는 4성 벤담)",
+        "en": "Day 3 (day 2 gives 4-star Bentham)",
+        "zh-Hant": "第 3 天（第 2 天為 4 星 Bentham）"
+       },
+       {
+        "ko": "아니오 — 무료",
+        "en": "No — free",
+        "zh-Hant": "否 — 免費"
+       }
+      ],
+      [
+       {
+        "ko": "4성 코델리아",
+        "en": "4-star Cordelia",
+        "zh-Hant": "4 星 Cordelia"
+       },
+       {
+        "ko": "사전예약 보상 우편",
+        "en": "Pre-registration mail",
+        "zh-Hant": "預約獎勵信件"
+       },
+       {
+        "ko": "시작 직후 우편함",
+        "en": "Mailbox from the start",
+        "zh-Hant": "開局即可在信箱領取"
+       },
+       {
+        "ko": "아니오 — 무료",
+        "en": "No — free",
+        "zh-Hant": "否 — 免費"
+       }
+      ],
+      [
+       {
+        "ko": "리액터 결정 1,600 (10뽑)",
+        "en": "1,600 Reactor Crystals (10 pulls)",
+        "zh-Hant": "1,600 結晶（10 抽）"
+       },
+       {
+        "ko": "쿠폰 SILVERPALACE1214",
+        "en": "Code SILVERPALACE1214",
+        "zh-Hant": "兌換碼 SILVERPALACE1214"
+       },
+       {
+        "ko": "2026-12-22 00:59 KST까지 · 캐릭터당 1회",
+        "en": "Until 22 December 2026 00:59 KST, once per character",
+        "zh-Hant": "至 2026-12-22 00:59 KST，每角色一次"
+       },
+       {
+        "ko": "아니오 — 공용",
+        "en": "No — for everyone",
+        "zh-Hant": "否 — 人人可得"
+       }
+      ],
+      [
+       {
+        "ko": "초보자 공연 5성 1명 (렉스·그라티아·틴슬리·신시아 2세·모르가네 중)",
+        "en": "One 5-star from the beginner banner (Rex, Gratia, Tinsley, Cynthia II or Morgane)",
+        "zh-Hant": "新手卡池一名 5 星（Rex、Gratia、Tinsley、Cynthia II 或 Morgane）"
+       },
+       {
+        "ko": "데뷔 공연 「새로운 막의 시작」",
+        "en": "Debut banner A Curtain Rises",
+        "zh-Hant": "出道卡池 A Curtain Rises"
+       },
+       {
+        "ko": "50회 안 확정 · 10연차 8탄환(20% 할인)",
+        "en": "Guaranteed within 50 pulls; 8 Shots per 10-pull (20% off)",
+        "zh-Hant": "50 抽內保證；十連 8 張券（8 折）"
+       },
+       {
+        "ko": "여기서 원하는 캐릭터가 나오면 리세 종료",
+        "en": "Stop rerolling if the result suits you",
+        "zh-Hant": "抽到滿意即可停止"
+       }
+      ],
+      [
+       {
+        "ko": "한정 5성 신데렐라",
+        "en": "Limited 5-star Cinderella",
+        "zh-Hant": "限定 5 星 Cinderella"
+       },
+       {
+        "ko": "한정 공연 「개미의 복수」",
+        "en": "Limited banner The Ant's Revenge",
+        "zh-Hant": "限定卡池 The Ant's Revenge"
+       },
+       {
+        "ko": "2027-01-04 11:59(서버 시간)까지",
+        "en": "Until 4 January 2027 11:59 server time",
+        "zh-Hant": "至 2027-01-04 11:59（伺服器時間）"
+       },
+       {
+        "ko": "예 — 1순위",
+        "en": "Yes — first priority",
+        "zh-Hant": "是 — 第一優先"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "note",
+     "text": {
+      "ko": "무료 지급 경로는 자료마다 조금씩 다르게 적힙니다. 특히 4성 벤담·로른·퍼소를 '출석'과 '스토리'로 적은 곳과 '상설 공연 획득'으로 적은 곳이 갈립니다. 이 글은 1.0 실측을 다룬 자료(연구소·계산기·실팰지지)를 따랐고, 확인되지 않은 부분은 아래 '확인하지 못한 것'에 남겼습니다.",
+      "en": "Sources describe the free routes slightly differently: 4-star Bentham, Lorin and Firtho are listed both as login or story rewards and as standard-banner units. This guide follows the 1.0 measurement write-ups (Lab, Calc, SPGG) and parks the unresolved part in the open questions below.",
+      "zh-Hant": "各家對免費取得的描述略有差異：4 星 Bentham、Lorin、Firtho 有的寫登入或主線獎勵，有的寫常駐卡池。本文採用 1.0 實測資料（Lab、Calc、SPGG），未確認部分列在下方「尚未確認」。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "reroll-steps",
+   "title": {
+    "ko": "다시 시작한다면 — 1회차 절차와 실제 뽑기 수",
+    "en": "If you reroll: the steps of one attempt and how many pulls it really gives",
+    "zh-Hant": "若決定重刷：一輪流程與實際抽數"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": {
+      "ko": "실버 팰리스는 게스트 로그인을 지원하지 않습니다. 계정을 만들려면 Elementa 계정이나 구글·애플·페이스북 연동이 필요하고, 앱을 지워도 데이터가 초기화되지 않습니다. 그래서 리세마라는 '새 독립 이메일 계정으로 가입'하거나 '타이틀에서 다른 서버 선택'으로 합니다. 어느 쪽이든 사전 뽑기(미스터리 개막) 웹 이벤트에 이미 참여했다면 그 보상은 처음 연동한 계정에 남으므로, 본계정으로 리세를 돌리면 그만큼을 버리게 됩니다.",
+      "en": "Silver Palace has no guest login. An account needs an Elementa sign-up or a Google, Apple or Facebook link, and deleting the app does not reset your data. Rerolling therefore means a separate email account, or picking another regional server on the title screen. Either way, web pre-registration pulls stay bound to the first account you linked, so rerolling on your main account throws those away.",
+      "zh-Hant": "《白銀之城》不支援訪客登入。建立帳號需 Elementa 註冊或 Google、Apple、Facebook 綁定，刪除 App 也不會重置資料。因此重刷方式是「用獨立電子郵件新註冊」或「在標題畫面換伺服器」。無論哪種，網頁預抽（神祕開幕）獎勵都留在最初綁定的帳號，用主帳號重刷等於放棄那些獎勵。"
+     }
+    },
+    {
+     "type": "ol",
+     "items": [
+      {
+       "ko": "새 계정을 만들고, 실제로 플레이할 서버를 고릅니다. 이메일은 '+' 별칭이 거부되므로 독립 주소를 준비하세요.",
+       "en": "Create a new account and pick the server you actually intend to play. Email '+' aliases are rejected, so use a separate address.",
+       "zh-Hant": "建立新帳號，選擇真正要玩的伺服器。電子郵件 '+' 別名會被拒絕，請準備獨立地址。"
+      },
+      {
+       "ko": "1막 1절(귀환)을 클리어해 우편함을 열고, 사전예약 보상과 도착한 웰컴 기프트를 모두 받습니다.",
+       "en": "Clear Act I, Scene I (Return) to open the mailbox, then claim the pre-registration rewards and any welcome gifts.",
+       "zh-Hant": "通關第一章第一節（Return）開啟信箱，領取預約獎勵與已到的歡迎禮。"
+      },
+      {
+       "ko": "쿠폰 SILVERPALACE1214를 넣어 리액터 결정 1,600개(10뽑)를 받습니다. 설정 → 계정 → 쿠폰 또는 공식 교환 페이지에서 입력합니다.",
+       "en": "Redeem SILVERPALACE1214 for 1,600 Reactor Crystals (10 pulls) in Settings → Account → Redemption Code, or on the official exchange page.",
+       "zh-Hant": "在設定 → 帳號 → 兌換碼或官方兌換頁輸入 SILVERPALACE1214，取得 1,600 結晶（10 抽）。"
+      },
+      {
+       "ko": "1막 2절(사건 파일)을 클리어해 공연(뽑기)을 엽니다. 장면은 스킵해도 됩니다.",
+       "en": "Clear Act I, Scene II (Case File) to open the banners. Scenes can be skipped.",
+       "zh-Hant": "通關第一章第二節（案件檔案）開啟卡池。場景可跳過。"
+      },
+      {
+       "ko": "상시 티켓(시뮬레이션 탄환)은 초보자 공연에만 씁니다. 10연차 할인이라 50회에 40탄환이면 끝나고, 5성이 확정됩니다.",
+       "en": "Spend standard Shots (Simulation Shots) only on the beginner banner. With the 10-pull discount, 40 Shots finish the 50 pulls and guarantee the 5-star.",
+       "zh-Hant": "常駐券（Simulation Shots）只投新手卡池。十連有折扣，40 張券即可完成 50 抽並保證 5 星。"
+      },
+      {
+       "ko": "한정 티켓과 리액터 결정은 신데렐라 공연에만 씁니다. 상시 공연에 결정을 쓰면 한정 확정(16,000개)이 그만큼 멀어집니다.",
+       "en": "Limited Shots and Reactor Crystals go only on Cinderella's banner. Crystals spent on the standard banner push the 16,000 needed for a guaranteed limited unit further away.",
+       "zh-Hant": "限定券與結晶只投入 Cinderella 卡池。把結晶用在常駐卡池，會讓限定保底（16,000）更遠。"
+      },
+      {
+       "ko": "원하는 결과가 나오면 즉시 계정을 고정하고 연동합니다. 아니면 같은 절차로 다음 회차를 시작합니다. 매크로·튜토리얼 스킵 대행 계정 구매는 제재 대상입니다.",
+       "en": "When a result suits you, lock the account in and link it. Otherwise run the same steps again. Buying macro-farmed or tutorial-skipped accounts is a ban offence.",
+       "zh-Hant": "抽到滿意就立刻固定帳號並綁定；否則照同樣步驟再跑一輪。購買巨集或跳教學代刷帳號會被制裁。"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      {
+       "ko": "1회차에 들어오는 뽑기",
+       "en": "Pulls available in one attempt",
+       "zh-Hant": "一輪可得的抽數"
+      },
+      {
+       "ko": "수량",
+       "en": "Amount",
+       "zh-Hant": "數量"
+      },
+      {
+       "ko": "비고",
+       "en": "Note",
+       "zh-Hant": "備註"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "ko": "쿠폰 SILVERPALACE1214",
+        "en": "Code SILVERPALACE1214",
+        "zh-Hant": "兌換碼 SILVERPALACE1214"
+       },
+       {
+        "ko": "10뽑 (결정 1,600)",
+        "en": "10 pulls (1,600 Crystals)",
+        "zh-Hant": "10 抽（1,600 結晶）"
+       },
+       {
+        "ko": "12-22 00:59 KST까지",
+        "en": "Until 22 Dec 00:59 KST",
+        "zh-Hant": "至 12-22 00:59 KST"
+       }
+      ],
+      [
+       {
+        "ko": "사전예약 우편",
+        "en": "Pre-registration mail",
+        "zh-Hant": "預約信件"
+       },
+       {
+        "ko": "20뽑 (시뮬레이션 탄환)",
+        "en": "20 pulls (Simulation Shots)",
+        "zh-Hant": "20 抽（Simulation Shots）"
+       },
+       {
+        "ko": "코델리아 4성 동봉",
+        "en": "Includes 4-star Cordelia",
+        "zh-Hant": "含 4 星 Cordelia"
+       }
+      ],
+      [
+       {
+        "ko": "14일 추론 출석 1일차",
+        "en": "Fortnight of Deduction, day 1",
+        "zh-Hant": "14 天推理登入第 1 天"
+       },
+       {
+        "ko": "2뽑",
+        "en": "2 pulls",
+        "zh-Hant": "2 抽"
+       },
+       {
+        "ko": "출석은 매일 누적",
+        "en": "Stacks daily",
+        "zh-Hant": "逐日累積"
+       }
+      ],
+      [
+       {
+        "ko": "개막 출석 1일차",
+        "en": "Opening check-in, day 1",
+        "zh-Hant": "開幕簽到第 1 天"
+       },
+       {
+        "ko": "1뽑 (판별 탄환)",
+        "en": "1 pull (Judgement Shot)",
+        "zh-Hant": "1 抽（Judgement Shot）"
+       },
+       {
+        "ko": "한정 재화",
+        "en": "Limited currency",
+        "zh-Hant": "限定資源"
+       }
+      ],
+      [
+       {
+        "ko": "합계",
+        "en": "Total",
+        "zh-Hant": "合計"
+       },
+       {
+        "ko": "33뽑",
+        "en": "33 pulls",
+        "zh-Hant": "33 抽"
+       },
+       {
+        "ko": "50회 확정까지 17뽑 부족",
+        "en": "17 short of the 50-pull guarantee",
+        "zh-Hant": "距 50 抽保底還差 17 抽"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "note",
+     "text": {
+      "ko": "합계 33뽑은 사전예약·쿠폰·출석만 받고 멈춘 계정 기준입니다. 50회 확정을 채우려면 성장 이야기(단계 계획) 진행 보상으로 시뮬레이션 탄환을 더 모아야 하고, 그만큼 회차 시간이 늘어납니다. 회차당 소요 시간은 스킵 포함 15~25분(연구소)과 30~60분(계산기)으로 갈려, 실제 값은 기기와 서버 상태에 따라 다릅니다.",
+      "en": "The 33 pulls assume you stop after pre-registration, the code and the first login day. Reaching the 50-pull guarantee needs more Simulation Shots from the step plan (A Tale of Growth), which lengthens each attempt. Reported times split between 15-25 minutes with skips (Lab) and 30-60 minutes (Calc); the real figure depends on your device and server.",
+      "zh-Hant": "33 抽是只領預約、兌換碼與首日登入就停下的帳號。要湊滿 50 抽保底，需從階段計畫（A Tale of Growth）取得更多 Simulation Shots，每輪時間也隨之增加。耗時報導分為含跳過 15~25 分鐘（Lab）與 30~60 分鐘（Calc），實際依裝置與伺服器狀態而異。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tier-priority",
+   "title": {
+    "ko": "초반 5성 우선순위 — 티어와 '뽑기 우선도'는 다릅니다",
+    "en": "Early 5-star priority: tier and 'pull priority' are not the same list",
+    "zh-Hant": "前期 5 星優先度：強度榜與「抽取優先度」不同"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": {
+      "ko": "가장 먼저 알아야 할 것은 순서표가 두 종류라는 점입니다. 하나는 '캐릭터가 얼마나 강한가'(티어), 다른 하나는 '지금 뽑기에 재화를 쓸 가치가 있는가'(뽑기 우선도)입니다. 신시아 2세가 대표 예로, 성능은 최상위권인데 3일차에 무료로 오기 때문에 뽑기 우선도는 가장 낮습니다. 아래 표는 뽑기 우선도 기준입니다.",
+      "en": "The first thing to learn is that there are two lists. One ranks how strong a character is (tier); the other ranks whether spending pulls on them now is worth it (pull priority). Cynthia II is the classic example: top-tier in power, lowest in pull priority because she is free on day 3. The table below is pull priority.",
+      "zh-Hant": "首先要理解有兩份榜單：一份是「角色有多強」（強度），一份是「現在值不值得投抽」（抽取優先度）。Cynthia II 就是典型：強度頂尖，但第 3 天免費贈送，抽取優先度最低。下表為抽取優先度。"
+     }
+    },
+    {
+     "type": "table",
+     "head": [
+      {
+       "ko": "우선순위",
+       "en": "Priority",
+       "zh-Hant": "優先度"
+      },
+      {
+       "ko": "캐릭터",
+       "en": "Character",
+       "zh-Hant": "角色"
+      },
+      {
+       "ko": "속성 · 역할",
+       "en": "Attribute and role",
+       "zh-Hant": "屬性・定位"
+      },
+      {
+       "ko": "얻는 곳",
+       "en": "Where from",
+       "zh-Hant": "來源"
+      },
+      {
+       "ko": "판단",
+       "en": "Verdict",
+       "zh-Hant": "判斷"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "ko": "1",
+        "en": "1",
+        "zh-Hant": "1"
+       },
+       {
+        "ko": "신데렐라",
+        "en": "Cinderella",
+        "zh-Hant": "Cinderella"
+       },
+       {
+        "ko": "연소 · 스킬 딜러(아웃로)",
+        "en": "Ignis skill damage (Outlaw)",
+        "zh-Hant": "燃燒・技能輸出（Outlaw）"
+       },
+       {
+        "ko": "한정 공연 「개미의 복수」 (2027-01-04까지)",
+        "en": "Limited banner The Ant's Revenge (until 4 Jan 2027)",
+        "zh-Hant": "限定卡池 The Ant's Revenge（至 2027-01-04）"
+       },
+       {
+        "ko": "나오면 계정 유지. 초반 한정 재화를 아끼는 게 가장 큰 이득입니다.",
+        "en": "Keep the account if she appears; saving early limited currency is the biggest win.",
+        "zh-Hant": "抽到就保留帳號：省下前期限定資源是最大收益。"
+       }
+      ],
+      [
+       {
+        "ko": "2",
+        "en": "2",
+        "zh-Hant": "2"
+       },
+       {
+        "ko": "그라티아",
+        "en": "Gratia",
+        "zh-Hant": "Gratia"
+       },
+       {
+        "ko": "응결 · 생존 힐러(가디언)",
+        "en": "Glacies sustain healer (Guardian)",
+        "zh-Hant": "冰凝・生存治療（Guardian）"
+       },
+       {
+        "ko": "초보자 공연 · 상설 공연",
+        "en": "Beginner banner, standard banner",
+        "zh-Hant": "新手卡池・常駐卡池"
+       },
+       {
+        "ko": "보호막·피해 증가·궁극 충전까지 붙어 어떤 파티에나 들어갑니다. 보스전 안정성이 크게 올라갑니다.",
+        "en": "Shields, damage amplification and Ultimate charge efficiency fit any party and stabilise boss fights.",
+        "zh-Hant": "護盾、增傷與終極充能兼具，任何隊伍都能用，首領戰穩定度大增。"
+       }
+      ],
+      [
+       {
+        "ko": "3",
+        "en": "3",
+        "zh-Hant": "3"
+       },
+       {
+        "ko": "틴슬리",
+        "en": "Tinsley",
+        "zh-Hant": "Tinsley"
+       },
+       {
+        "ko": "정화 · 공명 제압(브레이커)",
+        "en": "Alba Resonance breaker",
+        "zh-Hant": "淨化・共鳴破防（Breaker）"
+       },
+       {
+        "ko": "초보자 공연 · 상설 공연",
+        "en": "Beginner banner, standard banner",
+        "zh-Hant": "新手卡池・常駐卡池"
+       },
+       {
+        "ko": "스턴을 빠르게 쌓으면서 본인 피해량도 높습니다. 돌파 없이도 쓸 만해 초반 돌파에 강합니다.",
+        "en": "Builds Stun fast while dealing real damage, and works without duplicates — a strong early snowball.",
+        "zh-Hant": "快速累積暈眩且自身輸出高，不吃重複也能用，前期雪球強。"
+       }
+      ],
+      [
+       {
+        "ko": "4",
+        "en": "4",
+        "zh-Hant": "4"
+       },
+       {
+        "ko": "렉스",
+        "en": "Rex",
+        "zh-Hant": "Rex"
+       },
+       {
+        "ko": "전격 · 공명 딜러(히어로)",
+        "en": "Fulmen Resonance damage (Hero)",
+        "zh-Hant": "雷擊・共鳴輸出（Hero）"
+       },
+       {
+        "ko": "초보자 공연 · 상설 공연",
+        "en": "Beginner banner, standard banner",
+        "zh-Hant": "新手卡池・常駐卡池"
+       },
+       {
+        "ko": "딜러가 이미 많은 로스터라 후순위입니다. 다만 4성 그림·로른으로 팀을 값싸게 맞출 수 있습니다.",
+        "en": "Later in line because the roster is deep on damage, though Grimm and Lorin make his team cheap.",
+        "zh-Hant": "輸出角色太多所以排在後段；不過 4 星 Grimm、Lorin 就能便宜組隊。"
+       }
+      ],
+      [
+       {
+        "ko": "5",
+        "en": "5",
+        "zh-Hant": "5"
+       },
+       {
+        "ko": "모르가네",
+        "en": "Morgane",
+        "zh-Hant": "Morgane"
+       },
+       {
+        "ko": "부식 · 공명 서포터",
+        "en": "Ferrugo Resonance support",
+        "zh-Hant": "腐蝕・共鳴輔助"
+       },
+       {
+        "ko": "초보자 공연 · 상설 공연",
+        "en": "Beginner banner, standard banner",
+        "zh-Hant": "新手卡池・常駐卡池"
+       },
+       {
+        "ko": "공명 딜러를 강화하지만 전용 서포터(그림·아르고스)가 있는 자리라 채용처가 좁습니다. 렉스와 함께면 값어치가 있습니다.",
+        "en": "Boosts Resonance dealers but competes with dedicated supports (Grimm, Argos); worth it alongside Rex.",
+        "zh-Hant": "能強化共鳴輸出，但位置與專屬輔助（Grimm、Argos）重疊，適用範圍窄；與 Rex 搭配才有價值。"
+       }
+      ],
+      [
+       {
+        "ko": "제외",
+        "en": "Excluded",
+        "zh-Hant": "排除"
+       },
+       {
+        "ko": "신시아 2세",
+        "en": "Cynthia II",
+        "zh-Hant": "Cynthia II"
+       },
+       {
+        "ko": "정화 · 전장 서포터(위트니스)",
+        "en": "Alba field support (Witness)",
+        "zh-Hant": "淨化・戰場輔助（Witness）"
+       },
+       {
+        "ko": "14일 추론 3일차 무료 (+전용 모티브)",
+        "en": "Free on login day 3 (+signature Motive)",
+        "zh-Hant": "14 天推理第 3 天免費（含專屬 Motive）"
+       },
+       {
+        "ko": "성능은 최상위지만 무료라 뽑기는 중복입니다. 돌파를 노리는 경우에만 예외입니다.",
+        "en": "Top-tier, but free — a pull is a duplicate. Only consider duplicates if you chase her Psyche.",
+        "zh-Hant": "強度頂尖但免費，抽到等於重複。只有想追突破時才例外。"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": {
+      "ko": "2~4순위의 순서는 자료마다 갈립니다. 한쪽은 그라티아를 1순위로, 다른 쪽은 틴슬리를 1순위로 꼽습니다. 기준이 '초반 편안함'이면 그라티아, '스턴으로 판을 빨리 끝내기'면 틴슬리입니다. 렉스는 딜러가 많은 로스터에서 후순위로 밀리지만, 전격 팀을 먼저 만들 생각이라면 1순위로 올라옵니다. 결국 '내가 첫 팀을 어느 속성으로 갈 것인가'가 기준입니다.",
+      "en": "The order of ranks 2-4 differs by source: one puts Gratia first, another Tinsley. If your criterion is early comfort, take Gratia; if it is ending fights quickly through Stun, take Tinsley. Rex drops down a deep damage roster but rises to first if you plan a Fulmen team. In the end the criterion is which attribute your first team will run.",
+      "zh-Hant": "第 2~4 名的順序各家不同：有人把 Gratia 排第一，也有人選 Tinsley。重視前期舒適選 Gratia，重視用暈眩快速收場選 Tinsley。Rex 在輸出眾多的名單中偏後，但若打算先組雷擊隊就會升到第一。最終標準是「第一隊走哪個屬性」。"
+     }
+    },
+    {
+     "type": "note",
+     "text": {
+      "ko": "티어표는 1.0 출시 직후라 자료마다 평가가 갈립니다. 이 글은 12-13~15에 갱신된 실측 자료 여러 곳이 공통으로 꼽은 순서를 따랐고, 특정 사이트 하나의 순위를 정답으로 적지 않았습니다.",
+      "en": "Tier lists still disagree right after launch. This guide follows the order several measurement write-ups updated between 13 and 15 December share, and does not crown any single site's ranking.",
+      "zh-Hant": "1.0 剛上市，強度榜各家評價不一。本文採用 12-13~15 更新的多家實測資料共同結論，不把單一網站的排名當作定論。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "free-party",
+   "title": {
+    "ko": "무과금 4인 파티 — 뽑기 결과별로 네 가지",
+    "en": "Free four-person parties: four builds by pull result",
+    "zh-Hant": "無課四人隊：依抽卡結果分四種"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": {
+      "ko": "실버 팰리스 파티는 4인이고, 역할은 딜러·제압·서포터·생존으로 나뉩니다. 초반에는 '딜러 2 + 서포터 1 + 생존 1'이 가장 무난합니다. 속성 상성이 없으므로 같은 속성으로 맞출 필요는 없고, 오히려 보스의 40% 내성 속성만 피하면 됩니다. 아래 네 조합은 모두 무료·4성 위주로 짤 수 있습니다.",
+      "en": "Parties are four characters split across damage, break, support and sustain. Early on, two damage dealers plus one support and one sustain is the safest shape. There is no attribute advantage chart, so you do not need to match attributes — just avoid the boss's 40% resistance. All four builds below use free or 4-star units.",
+      "zh-Hant": "隊伍為四人，定位分輸出、破防、輔助、生存。前期「輸出 2＋輔助 1＋生存 1」最穩。本作沒有屬性相剋表，不必湊同屬性，只要避開首領的 40% 抗性即可。以下四組都能用免費與 4 星角色組成。"
+     }
+    },
+    {
+     "type": "table",
+     "head": [
+      {
+       "ko": "파티",
+       "en": "Party",
+       "zh-Hant": "隊伍"
+      },
+      {
+       "ko": "4인",
+       "en": "Four members",
+       "zh-Hant": "四名成員"
+      },
+      {
+       "ko": "만드는 법",
+       "en": "How to build it",
+       "zh-Hant": "組成方式"
+      },
+      {
+       "ko": "운용",
+       "en": "How it plays",
+       "zh-Hant": "操作要點"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "ko": "무뽑기 기본",
+        "en": "No-pull baseline",
+        "zh-Hant": "零抽基本隊"
+       },
+       {
+        "ko": "탐정 · 신시아 2세 · 코델리아 · 퍼소",
+        "en": "Detective, Cynthia II, Cordelia, Firtho",
+        "zh-Hant": "Detective、Cynthia II、Cordelia、Firtho"
+       },
+       {
+        "ko": "전부 무료·출석·스토리 라인 (퍼소는 상설 4성)",
+        "en": "All free, login or story (Firtho is a standard 4-star)",
+        "zh-Hant": "全為免費、登入或主線（Firtho 為常駐 4 星）"
+       },
+       {
+        "ko": "탐정이 주력, 코델리아가 스턴, 신시아 2세가 버프·몰이, 퍼소가 회복. 스토리와 초반 호텔에 충분합니다.",
+        "en": "Detective carries, Cordelia builds Stun, Cynthia II buffs and groups, Firtho heals — enough for the story and early hotel floors.",
+        "zh-Hant": "Detective 主輸出、Cordelia 打暈眩、Cynthia II 增益與聚怪、Firtho 治療，足以應付主線與前期飯店。"
+       }
+      ],
+      [
+       {
+        "ko": "그라티아 중심",
+        "en": "Gratia core",
+        "zh-Hant": "Gratia 核心"
+       },
+       {
+        "ko": "그라티아 · 탐정 · 덜커덩 팀장 · 수잔",
+        "en": "Gratia, Detective, Captain Kaboom, Susan",
+        "zh-Hant": "Gratia、Detective、Captain Kaboom、Susan"
+       },
+       {
+        "ko": "초보자 공연에서 그라티아가 나온 경우",
+        "en": "When Gratia comes from the beginner banner",
+        "zh-Hant": "新手卡池抽到 Gratia 時"
+       },
+       {
+        "ko": "보호막 위에 얹어 안정적으로 오래 싸웁니다. 처음 배우는 동안 가장 실수가 적습니다.",
+        "en": "Shields on top of steady damage; the fewest mistakes while you learn the fights.",
+        "zh-Hant": "在護盾之上穩定輸出，學習期失誤最少。"
+       }
+      ],
+      [
+       {
+        "ko": "틴슬리 중심",
+        "en": "Tinsley core",
+        "zh-Hant": "Tinsley 核心"
+       },
+       {
+        "ko": "틴슬리 · 로른 · 그림 · 신시아 2세",
+        "en": "Tinsley, Lorin, Grimm, Cynthia II",
+        "zh-Hant": "Tinsley、Lorin、Grimm、Cynthia II"
+       },
+       {
+        "ko": "초보자 공연에서 틴슬리가 나온 경우 (그림만 뽑으면 완성)",
+        "en": "When Tinsley comes from the beginner banner (only Grimm needs a pull)",
+        "zh-Hant": "新手卡池抽到 Tinsley 時（只差 Grimm 需抽）"
+       },
+       {
+        "ko": "스턴을 빠르게 쌓아 보스를 계속 눕힙니다. 판이 길어지기 전에 끝내는 조합입니다.",
+        "en": "Stun stacks fast and keeps the boss down; a build that ends fights before they drag.",
+        "zh-Hant": "暈眩累積快、首領常倒地，屬於速戰速決的組合。"
+       }
+      ],
+      [
+       {
+        "ko": "렉스 중심",
+        "en": "Rex core",
+        "zh-Hant": "Rex 核心"
+       },
+       {
+        "ko": "렉스 · 로른 · 신시아 2세 · 모르가네",
+        "en": "Rex, Lorin, Cynthia II, Morgane",
+        "zh-Hant": "Rex、Lorin、Cynthia II、Morgane"
+       },
+       {
+        "ko": "렉스와 모르가네가 함께 나온 경우 (전격·부식 공명)",
+        "en": "When Rex and Morgane both appear (Fulmen and Ferrugo Resonance)",
+        "zh-Hant": "同時抽到 Rex 與 Morgane 時（雷擊・腐蝕共鳴）"
+       },
+       {
+        "ko": "공명 폭발을 노리는 조합입니다. 모르가네가 없으면 그림으로 대신합니다.",
+        "en": "Built around Resonance bursts; swap Morgane for Grimm if she is missing.",
+        "zh-Hant": "以共鳴爆發為主；沒有 Morgane 可用 Grimm 代替。"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": {
+      "ko": "파티를 정했으면 그 4인에게만 재화를 넣습니다. 오운스는 한 명을 80레벨까지 올리는 데만 150만 정도 들기 때문에, 두 번째 팀은 첫 팀이 완성된 뒤에 시작해야 합니다. 모든 캐릭터의 패시브는 값이 싸므로 열어 두고, 메서드 세부 노드는 주력에게만 찍습니다.",
+      "en": "Once the party is set, spend only on those four. Levelling one character to 80 costs about 1.5 million Ounce, so a second team should wait until the first is finished. Unlock every character's passive (cheap and strong) and spend Method detail nodes only on your carry.",
+      "zh-Hant": "隊伍確定後只投資這四人。把一名角色升到 80 級約需 150 萬 Ounce，第二隊要等第一隊完成再開始。所有角色的被動都很便宜，先全開；Method 細部節點只點主輸出。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "first-week",
+   "title": {
+    "ko": "첫 주 성장 루트 — 스토리에서 도시 재산까지",
+    "en": "The first-week route: story to city property",
+    "zh-Hant": "首週成長路線：從主線到城市資產"
+   },
+   "blocks": [
+    {
+     "type": "ol",
+     "items": [
+      {
+       "ko": "메인 스토리(메이저 케이스)를 막힐 때까지 진행합니다. 어젠다·단계 계획·도전 과제·도시 재산이 스토리 진행으로 열리고, 1막에서 로른, 2막에서 퍼소가 들어옵니다.",
+       "en": "Push the main story (major cases) until it blocks you. Agenda, the step plan, challenges and city property all unlock through story progress, and Lorin (Act I) and Firtho (Act II) join along the way.",
+       "zh-Hant": "主線（重大案件）推進到卡住為止。Agenda、階段計畫、挑戰與城市資產都隨主線解鎖，第一章加入 Lorin、第二章加入 Firtho。"
+      },
+      {
+       "ko": "매일 접속해 14일 추론 출석을 채웁니다. 2일차 4성 벤담, 3일차 5성 신시아 2세가 들어오고, 접속만으로 채워집니다.",
+       "en": "Log in daily for the Fortnight of Deduction: 4-star Bentham on day 2, 5-star Cynthia II on day 3, purely from logging in.",
+       "zh-Hant": "每天登入完成 14 天推理：第 2 天 4 星 Bentham、第 3 天 5 星 Cynthia II，只需登入。"
+      },
+      {
+       "ko": "단계 계획 8단계를 순서대로 깹니다. 단계마다 리액터 결정 100개와 오운스 2만, 명성이 들어오고 앞 단계는 장비도 줍니다.",
+       "en": "Clear the eight step-plan stages in order. Each gives 100 Reactor Crystals, 20,000 Ounce and Reputation, and early stages hand out gear.",
+       "zh-Hant": "依序完成階段計畫 8 階段：每階段給 100 結晶、2 萬 Ounce 與名聲，前段還給裝備。"
+      },
+      {
+       "ko": "도시 순찰 100스텝과 주간 보스를 매일·매주 챙깁니다. 하루를 놓치면 그대로 사라지는 재화입니다.",
+       "en": "Hit 100 daily patrol steps and the weekly boss every day and week; missed days do not come back.",
+       "zh-Hant": "每天完成城市巡邏 100 步、每週打每週首領；漏掉的一天不會補回。"
+      },
+      {
+       "ko": "도시 재산과 주식을 열리는 즉시 시작해 매일 수금합니다. 하루라도 일찍 시작한 쪽이 이득입니다.",
+       "en": "Start city property and stocks the moment they unlock and collect daily — starting a day earlier pays.",
+       "zh-Hant": "城市資產與股票一解鎖就開始、每天收取；早一天開始就多一天收益。"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      {
+       "ko": "활력 우선순위",
+       "en": "Vitality priority",
+       "zh-Hant": "體力優先順序"
+      },
+      {
+       "ko": "무엇에",
+       "en": "Spend on",
+       "zh-Hant": "用途"
+      },
+      {
+       "ko": "이유",
+       "en": "Why",
+       "zh-Hant": "原因"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "ko": "1",
+        "en": "1",
+        "zh-Hant": "1"
+       },
+       {
+        "ko": "캐릭터 경험치(전투 훈련)",
+        "en": "Character EXP (combat training)",
+        "zh-Hant": "角色經驗（戰鬥訓練）"
+       },
+       {
+        "ko": "레벨이 모든 스탯의 바닥입니다. 4인 레벨이 먼저 올라가야 파밍이 빨라집니다.",
+        "en": "Level is the floor under every stat; raise all four first and every farm speeds up.",
+        "zh-Hant": "等級是所有數值的基礎，先把四人等級拉起來，刷材料才快。"
+       }
+      ],
+      [
+       {
+        "ko": "2",
+        "en": "2",
+        "zh-Hant": "2"
+       },
+       {
+        "ko": "오운스(자금 수집)",
+        "en": "Ounce (funds gathering)",
+        "zh-Hant": "Ounce（資金收集）"
+       },
+       {
+        "ko": "한 명을 80레벨까지 올리는 데만 150만 정도 듭니다. 초반에 가장 먼저 마르는 재화입니다.",
+        "en": "One character to level 80 costs roughly 1.5 million; Ounce dries up first.",
+        "zh-Hant": "把一人升到 80 級約需 150 萬，前期最先見底。"
+       }
+      ],
+      [
+       {
+        "ko": "3",
+        "en": "3",
+        "zh-Hant": "3"
+       },
+       {
+        "ko": "주력 4인의 돌파·메서드 재료",
+        "en": "Ascension and Method materials for the main four",
+        "zh-Hant": "主力四人的突破與 Method 材料"
+       },
+       {
+        "ko": "팀이 정해진 뒤에야 어느 속성·아이덴티티 재료가 필요한지 정해집니다.",
+        "en": "Which attribute and Identity materials you need only becomes clear once the team is set.",
+        "zh-Hant": "隊伍確定後才知道需要哪種屬性與 Identity 材料。"
+       }
+      ],
+      [
+       {
+        "ko": "4",
+        "en": "4",
+        "zh-Hant": "4"
+       },
+       {
+        "ko": "임플리먼트 4세트",
+        "en": "Implement 4-sets",
+        "zh-Hant": "Implements 四件套"
+       },
+       {
+        "ko": "같은 세트 4개를 맞추면 고정 상승분이 붙습니다. 부옵션 운에 기대지 않아도 됩니다.",
+        "en": "Four pieces of one set add a fixed bonus that does not depend on substat luck.",
+        "zh-Hant": "同一套裝四件有固定增益，不必靠副詞條運氣。"
+       }
+      ],
+      [
+       {
+        "ko": "5",
+        "en": "5",
+        "zh-Hant": "5"
+       },
+       {
+        "ko": "에피파니(후반)",
+        "en": "Epiphany (late)",
+        "zh-Hant": "Epiphany（後期）"
+       },
+       {
+        "ko": "초반 장비는 상위 버전으로 교체됩니다. 단계 계획이 주는 것 이상은 투자하지 않습니다.",
+        "en": "Early gear gets replaced by higher versions; invest no more than the step plan gives.",
+        "zh-Hant": "前期裝備會被上級版本取代，不要投入超過階段計畫給的量。"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      {
+       "ko": "위기 등급",
+       "en": "Crisis level",
+       "zh-Hant": "危機等級"
+      },
+      {
+       "ko": "필요 명성",
+       "en": "Reputation",
+       "zh-Hant": "所需名聲"
+      },
+      {
+       "ko": "캐릭터 레벨 상한",
+       "en": "Character level cap",
+       "zh-Hant": "角色等級上限"
+      }
+     ],
+     "rows": [
+      [
+       "1",
+       "0",
+       "30"
+      ],
+      [
+       "2",
+       "20",
+       "40"
+      ],
+      [
+       "3",
+       "30",
+       "50"
+      ],
+      [
+       "4",
+       "40",
+       "60"
+      ],
+      [
+       "5",
+       "50",
+       "70"
+      ],
+      [
+       "6",
+       "60",
+       "80"
+      ],
+      [
+       "7",
+       "70",
+       "80"
+      ]
+     ]
+    },
+    {
+     "type": "note",
+     "text": {
+      "ko": "활력은 6분에 1씩 회복되고 상한이 240이라 가득 차는 데 24시간이 걸립니다. 가득 차면 회복이 멈추므로 하루에 한 번은 반드시 털어내야 합니다. 일일 초기화는 서버 04:00, 아시아 서버 기준 05:00 KST입니다. 위기 등급을 올리면 적도 강해지므로 장비가 부족하면 승급 시험을 조금 미루는 편이 낫습니다.",
+      "en": "Vitality regenerates 1 per 6 minutes to a cap of 240, so a full bar takes 24 hours — and once full, regen stops, so drain it at least once a day. The daily reset is 04:00 server time, 05:00 KST on Asia. Raising the crisis level also raises enemy strength, so delay the promotion trial if your gear lags.",
+      "zh-Hant": "體力每 6 分鐘回復 1 點、上限 240，滿條需 24 小時；滿了就不再回復，每天至少要消耗一次。每日重置為伺服器 04:00、亞洲服 05:00 KST。危機等級提高也會讓敵人變強，裝備不足時可稍晚再打升階試煉。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mistakes",
+   "title": {
+    "ko": "리세마라·초반에 자주 새는 곳",
+    "en": "Where early resources leak",
+    "zh-Hant": "首抽與前期最常漏的地方"
+   },
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      {
+       "ko": "실수",
+       "en": "Mistake",
+       "zh-Hant": "失誤"
+      },
+      {
+       "ko": "결과",
+       "en": "Cost",
+       "zh-Hant": "後果"
+      },
+      {
+       "ko": "이렇게 하세요",
+       "en": "Do this instead",
+       "zh-Hant": "改這樣做"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "ko": "본계정으로 리세마라",
+        "en": "Rerolling on your main account",
+        "zh-Hant": "用主帳號重刷"
+       },
+       {
+        "ko": "웹 사전 뽑기 보상을 잃습니다. 새 계정에 귀속 이전이 안 됩니다.",
+        "en": "You lose the web pre-registration pulls; they cannot move to the new account.",
+        "zh-Hant": "會失去網頁預抽獎勵，且無法轉移到新帳號。"
+       },
+       {
+        "ko": "독립 이메일 계정으로 시작하고, 본계정 결과를 먼저 확인하세요.",
+        "en": "Start on a separate email account and check the main account's first pulls first.",
+        "zh-Hant": "用獨立信箱帳號，先確認主帳號的首抽結果。"
+       }
+      ],
+      [
+       {
+        "ko": "신시아 2세를 목표로 뽑기",
+        "en": "Pulling for Cynthia II",
+        "zh-Hant": "為 Cynthia II 抽卡"
+       },
+       {
+        "ko": "3일차에 무료로 오는 캐릭터를 중복으로 받습니다.",
+        "en": "You duplicate a character given free on day 3.",
+        "zh-Hant": "抽到第 3 天免費贈送的角色重複。"
+       },
+       {
+        "ko": "목표에서 빼고, 돌파를 원할 때만 예외로 두세요.",
+        "en": "Remove her from targets; only pull for her if you want duplicates.",
+        "zh-Hant": "從目標剔除，只有想要重複時才考慮。"
+       }
+      ],
+      [
+       {
+        "ko": "상시 공연에 리액터 결정 사용",
+        "en": "Spending Crystals on the standard banner",
+        "zh-Hant": "把結晶投在常駐卡池"
+       },
+       {
+        "ko": "한정 확정(16,000개)이 그만큼 멀어집니다.",
+        "en": "The 16,000 Crystals for a guaranteed limited unit move further away.",
+        "zh-Hant": "限定保底（16,000）就更遠。"
+       },
+       {
+        "ko": "결정은 한정, 상시는 시뮬레이션 탄환으로만.",
+        "en": "Crystals for limited, Simulation Shots for standard.",
+        "zh-Hant": "結晶給限定，常駐只用 Simulation Shots。"
+       }
+      ],
+      [
+       {
+        "ko": "초보자 배너에서 5성이 일찍 나왔는데 50회까지 채우기",
+        "en": "Finishing the beginner banner after an early 5-star",
+        "zh-Hant": "新手卡池提早出 5 星還硬抽到 50 抽"
+       },
+       {
+        "ko": "같은 탄환을 확정에 쓰지 않고 소모합니다.",
+        "en": "You burn Shots that no longer buy a guarantee.",
+        "zh-Hant": "浪費了已無保底意義的券。"
+       },
+       {
+        "ko": "5성이 나오면 남은 탄환은 상시 공연으로 옮기세요.",
+        "en": "Once a 5-star appears, move remaining Shots to the standard banner.",
+        "zh-Hant": "出 5 星後把剩餘券轉去常駐卡池。"
+       }
+      ],
+      [
+       {
+        "ko": "쿠폰·우편을 늦게 받기",
+        "en": "Claiming the code and mail late",
+        "zh-Hant": "太晚領兌換碼與信件"
+       },
+       {
+        "ko": "코드는 12-22 00:59 KST에 닫히고, 우편은 30일 뒤 만료됩니다.",
+        "en": "The code closes 22 Dec 00:59 KST and mail expires after 30 days.",
+        "zh-Hant": "兌換碼 12-22 00:59 KST 截止，信件 30 天後過期。"
+       },
+       {
+        "ko": "첫 접속에 우편함과 쿠폰을 모두 정리하세요.",
+        "en": "Clear the mailbox and redeem codes on your first login.",
+        "zh-Hant": "首次登入就把信箱與兌換碼處理完。"
+       }
+      ],
+      [
+       {
+        "ko": "대행 리세 계정 구매",
+        "en": "Buying farmed reroll accounts",
+        "zh-Hant": "購買代刷帳號"
+       },
+       {
+        "ko": "비인가 프로그램·버그 악용은 영구 정지 대상입니다(공식 제재 공지).",
+        "en": "Third-party tools and bug abuse carry permanent bans per the official enforcement notice.",
+        "zh-Hant": "使用外掛或利用漏洞會被永久停權（官方制裁公告）。"
+       },
+       {
+        "ko": "직접 회차를 돌리거나, 그냥 본계정으로 시작하세요.",
+        "en": "Run attempts yourself, or simply start on your main.",
+        "zh-Hant": "自己跑輪次，或直接用主帳號開局。"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "open-questions",
+   "title": {
+    "ko": "확인하지 못한 것 — 추측으로 채우지 않았습니다",
+    "en": "What is still unconfirmed — and left out",
+    "zh-Hant": "尚未確認的部分 — 不以推測補足"
+   },
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      {
+       "ko": "회차당 소요 시간이 자료마다 다릅니다(15~25분 / 30~60분). 기기·서버·스킵 가능 구간에 따라 달라지므로, 실제 값은 직접 한 번 재 보는 것이 정확합니다.",
+       "en": "Reported time per attempt differs (15-25 minutes against 30-60). It varies with device, server and skippable scenes, so timing one attempt yourself is the accurate answer.",
+       "zh-Hant": "每輪耗時各家不同（15~25 分鐘／30~60 分鐘），依裝置、伺服器與可跳過段落而異，自己實測一次最準。"
+      },
+      {
+       "ko": "5성 확률 표기가 갈립니다. 공식·커뮤니티 정리는 '5성 전체 0.8%, 그중 픽업 0.4%, 천장 포함 종합 1.4%'로 적고, 일부 계산 사이트는 '5성 기본 0.4%'로 적습니다. 인게임 공연 화면의 상세 보기가 우선입니다.",
+       "en": "5-star rate wording differs: official and community summaries say 0.8% for any 5-star with 0.4% on the featured unit and 1.4% including pity, while some calculators say '0.4% base'. The in-game banner details screen is authoritative.",
+       "zh-Hant": "5 星機率寫法不一：官方與社群整理為「5 星合計 0.8%，其中限定 0.4%，含保底綜合 1.4%」，部分計算站寫「5 星基本 0.4%」。以遊戲內卡池詳情為準。"
+      },
+      {
+       "ko": "4성 벤담·로른·퍼소의 무료 지급 경로가 자료마다 '출석·스토리'와 '상설 공연'으로 갈립니다. 이 글은 실측 자료 쪽(출석 2일차 벤담, 1막 로른, 2막 퍼소)을 따랐습니다.",
+       "en": "For 4-star Bentham, Lorin and Firtho the free route differs by source: login or story in some, standard banner in others. This guide follows the measurement write-ups (Bentham on login day 2, Lorin in Act I, Firtho in Act II).",
+       "zh-Hant": "4 星 Bentham、Lorin、Firtho 的免費途徑各家說法不同（登入／主線 與 常駐卡池）。本文採實測資料（第 2 天 Bentham、第一章 Lorin、第二章 Firtho）。"
+      },
+      {
+       "ko": "무료 뽑기 총량(상시 110뽑, 감사 우편 30뽑, 기본 결정 4,200 등)은 출시 주 정리 값입니다. 이벤트가 끝나면 달라지므로 신규 계정 기준으로 다시 확인해야 합니다.",
+       "en": "Free pull totals (110 standard Shots, 30 gratitude-mail pulls, 4,200 base Crystals and so on) come from launch-week write-ups and change once events end, so recheck them for a new account.",
+       "zh-Hant": "免費抽數總量（常駐 110 抽、感謝信件 30 抽、基本結晶 4,200 等）來自上市週整理，活動結束後會變動，新帳號需重新確認。"
+      },
+      {
+       "ko": "다음 한정 캐릭터(붉은 장미 2027-01-04, 분젠 2027-01-25) 일정은 공식 프리뷰 기준입니다. 순서와 날짜는 공지로 바뀔 수 있습니다.",
+       "en": "The next limited banners (Red Rose on 4 January 2027, Brunzen on 25 January 2027) follow the official preview; order and dates can change by notice.",
+       "zh-Hant": "後續限定角色（Red Rose 2027-01-04、Brunzen 2027-01-25）依官方預覽；順序與日期可能依公告變動。"
+      }
+     ]
+    },
+    {
+     "type": "note",
+     "text": {
+      "ko": "틀린 수치나 바뀐 조건을 발견하면 각 페이지의 오류 제보로 알려 주세요. 다음 확인 때 표와 본문을 함께 고칩니다.",
+      "en": "If you find a wrong number or a changed condition, send it through the error report on any page; the tables and text will be corrected together on the next check.",
+      "zh-Hant": "若發現錯誤數值或條件變更，請透過各頁面的錯誤回報告知，下次查核時會一併修正表格與正文。"
+     }
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": {
+    "ko": "실버 팰리스 리세마라 꼭 해야 하나요?",
+    "en": "Do I have to reroll in Silver Palace?",
+    "zh-Hant": "《白銀之城》一定要刷首抽嗎？"
+   },
+   "a": {
+    "ko": "필수가 아닙니다. 14일 추론 출석으로 5성 신시아 2세와 전용 모티브가 무료로 들어오고, 초보자 공연이 50회 안에 5성 한 명을 확정으로 줍니다. 무료 지급만으로 5성이 최소 셋이라, 리세마라는 '한정 신데렐라를 조금 더 일찍 갖고 싶을 때' 하는 선택입니다.",
+    "en": "No. The 14-day login gives 5-star Cynthia II with her signature Motive free, and the beginner banner guarantees one 5-star within 50 pulls. Free rewards alone hand you at least three 5-stars, so rerolling is a choice for people who want limited Cinderella a little sooner.",
+    "zh-Hant": "不必。14 天推理登入免費送 5 星 Cynthia II 與專屬 Motive，新手卡池 50 抽內保證一名 5 星。光靠免費獎勵就有至少三名 5 星，刷首抽只是「想更早拿到限定 Cinderella」的選擇。"
+   }
+  },
+  {
+   "q": {
+    "ko": "어떤 5성을 노려야 하나요?",
+    "en": "Which 5-stars should I aim for?",
+    "zh-Hant": "該以哪些 5 星為目標？"
+   },
+   "a": {
+    "ko": "한정에서는 신데렐라(2027-01-04 11:59까지)가 1순위입니다. 상시에서는 그라티아(생존)·틴슬리(제압)·렉스(공명 딜러)가 목표이고, 모르가네는 렉스와 함께 쓸 때만 값어치가 있습니다. 신시아 2세는 3일차 무료라 목표에서 뺍니다.",
+    "en": "For limited, Cinderella (until 4 January 2027 11:59) is first. Among standard units aim for Gratia (sustain), Tinsley (breaker) and Rex (Resonance damage); Morgane only pays off alongside Rex. Cynthia II is free on day 3 and is not a target.",
+    "zh-Hant": "限定以 Cinderella（至 2027-01-04 11:59）為第一。常駐以 Gratia（生存）、Tinsley（破防）、Rex（共鳴輸出）為目標；Morgane 只有與 Rex 同隊才有價值。Cynthia II 第 3 天免費，不列入目標。"
+   }
+  },
+  {
+   "q": {
+    "ko": "초보자 공연에서 5성이 일찍 나오면 50회까지 채워야 하나요?",
+    "en": "If a 5-star appears early on the beginner banner, should I finish the 50 pulls?",
+    "zh-Hant": "新手卡池提早出 5 星，還要抽到 50 抽嗎？"
+   },
+   "a": {
+    "ko": "아니요. 초보자 공연의 확정은 5성이 나오면 이미 목적을 달성한 것입니다. 남은 시뮬레이션 탄환은 상시 공연으로 옮기세요. 초보자 뽑기는 상시 200회 선택권에 합산되지 않는다는 정리가 있으니, 200회를 노린다면 더욱 상시로 옮기는 편이 좋습니다.",
+    "en": "No. Once a 5-star drops, the beginner banner has done its job. Move the remaining Simulation Shots to the standard banner — and since some write-ups say beginner pulls do not count toward the 200-pull standard selector, moving them is even better if you want that selector.",
+    "zh-Hant": "不用。出 5 星時新手卡池的保底目的已達成，剩下的 Simulation Shots 轉去常駐卡池。有整理指出新手抽不計入常駐 200 抽自選，想拿自選就更該轉。"
+   }
+  },
+  {
+   "q": {
+    "ko": "무과금으로 어떤 4인 파티를 짜면 되나요?",
+    "en": "What four-person party should a free-to-play player use?",
+    "zh-Hant": "無課該怎麼組四人隊？"
+   },
+   "a": {
+    "ko": "탐정·신시아 2세·코델리아에 생존 1인(퍼소 등)을 붙이면 스토리와 초반 호텔이 됩니다. 초보자 공연에서 그라티아가 나오면 그라티아 중심, 틴슬리가 나오면 틴슬리 중심으로 바꾸면 되고, 두 경우 모두 4성 로른·그림으로 채울 수 있습니다.",
+    "en": "Detective, Cynthia II and Cordelia plus one sustain character such as Firtho clears the story and early hotel floors. If Gratia comes from the beginner banner, build around her; if Tinsley does, build around her — either way 4-star Lorin and Grimm fill the gaps.",
+    "zh-Hant": "Detective、Cynthia II、Cordelia 加一名生存（如 Firtho）即可打通主線與前期飯店。新手卡池出 Gratia 就改以她為核心，出 Tinsley 就改以她為核心，兩者都能用 4 星 Lorin、Grimm 補位。"
+   }
+  },
+  {
+   "q": {
+    "ko": "첫 주에 활력은 어디에 쓰나요?",
+    "en": "Where should Vitality go in the first week?",
+    "zh-Hant": "首週體力該用在哪？"
+   },
+   "a": {
+    "ko": "경험치 → 오운스 → 주력 4인 돌파·메서드 재료 → 임플리먼트 4세트 → 에피파니 순서입니다. 활력은 6분에 1씩 차고 상한 240이라 24시간이면 가득 차며, 가득 차면 회복이 멈추니 하루 한 번은 비워야 합니다.",
+    "en": "EXP first, then Ounce, then ascension and Method materials for your four, then Implement 4-sets, then Epiphany. Vitality caps at 240 with 1 per 6 minutes — 24 hours to fill, and regen stops when full, so drain it once a day.",
+    "zh-Hant": "經驗 → Ounce → 主力四人突破與 Method 材料 → Implements 四件套 → Epiphany。體力每 6 分鐘 1 點、上限 240、24 小時滿，滿了停止回復，每天至少清一次。"
+   }
+  },
+  {
+   "q": {
+    "ko": "신데렐라 픽업은 언제까지인가요?",
+    "en": "How long does Cinderella's banner run?",
+    "zh-Hant": "Cinderella 卡池開到什麼時候？"
+   },
+   "a": {
+    "ko": "2027-01-04 11:59(서버 시간)까지입니다. 천장은 한정 캐릭터 100회(80회에 5성 1명 보장)이고, 이 횟수는 다음 한정 캐릭터 공연으로 이월됩니다. 1회에 리액터 결정 160개이므로 100회 확정은 16,000개입니다.",
+    "en": "Until 4 January 2027 11:59 server time. The pity is 100 pulls (a 5-star guaranteed at 80), and the count carries to the next limited banner. At 160 Crystals per pull, the 100-pull guarantee is 16,000.",
+    "zh-Hant": "至 2027-01-04 11:59（伺服器時間）。保底為限定角色 100 抽（80 抽保證一名 5 星），次數可累積到下一期限定卡池。每抽 160 結晶，100 抽保底為 16,000。"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "label": "실버 팰리스 공식 사이트 (한국어)",
+   "url": "https://silverpalace.elementagames.com/ko-kr/",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "공식 공지·뉴스 목록",
+   "url": "https://silverpalace.elementagames.com/ko-kr/news",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Prydwen.gg 리세마라 가이드 (2026-12-14)",
+   "url": "https://www.prydwen.gg/silver-palace/guides/reroll-guide",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "StashGG 리세마라 가이드 — 리세 목표·무료 캐릭터 (2026-12-15 갱신)",
+   "url": "https://stashgg.com/silver-palace/guides/reroll/",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Tooltip.gg 리세마라 가이드 (2026-12-14 확인)",
+   "url": "https://tooltip.gg/silver-palace/guides/reroll/",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "실팰지지 SPGG 리세마라·데뷔 공연 (한국어, 2026-12-14)",
+   "url": "https://silpal.gg/ko/reroll/",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Silver Palace Lab 리세마라·소요 시간·티어 (2026-12-15 갱신)",
+   "url": "https://silverpalacelab.com/ko/reroll-guide/",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Silver Palace Calc 리세마라 실측·초보자 50연 파티 (2026-12-15 갱신)",
+   "url": "https://silverpalacecalc.com/ko/guides/reroll-guide-best-starter-teams/",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Game8 리세마라 티어·가이드 (2026-12-14)",
+   "url": "https://game8.co/games/Silver-Palace/archives/647338",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "게임조선 2026-12-15 — 통상 5성 뽑기 우선순위",
+   "url": "https://www.gamechosun.co.kr/webzine/article/view.php?no=229093",
+   "verified_at": "2026-12-16"
+  }
+ ]
+}

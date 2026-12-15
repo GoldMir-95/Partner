@@ -1,378 +1,426 @@
 {
-  "schema_version": "1.0.0",
-  "notice": "가이드 sources[].label 이 한국어 문자열일 때 영어·번체 페이지에서만 바꿔 쓰는 대조표입니다. ko 페이지는 원문 라벨을 그대로 씁니다. 라벨을 고치면 여기에도 같은 문자열로 추가하세요.",
-  "labels": {
-    "AllThingsHow — 5개 카운터와 4성 확률": {
-      "en": "AllThingsHow — five counters and 4-star rates",
-      "zh-Hant": "AllThingsHow — 五個應對角色與 4 星機率"
-    },
-    "GAMES.GG 뽑기 구조 — 탄환별 천장과 비용": {
-      "en": "GAMES.GG gacha structure — pity and cost per Shot type",
-      "zh-Hant": "GAMES.GG 抽卡結構 — 各彈種保底與花費"
-    },
-    "GachaDex 보스 가이드 — 보스별 페이즈·내성 대응표": {
-      "en": "GachaDex boss guide — per-boss phases and resistance answers",
-      "zh-Hant": "GachaDex 首領攻略 — 各首領階段與抗性應對表"
-    },
-    "Game8 모티브 획득·천장 (5성 80회, 4성 10회)": {
-      "en": "Game8 how to get Motives and the pity (5-star in 80, 4-star in 10)",
-      "zh-Hant": "Game8 Motive 取得與保底（5 星 80 抽、4 星 10 抽）"
-    },
-    "Game8 뽑기 시스템 정리 — 확률·천장": {
-      "en": "Game8 gacha system rundown — rates and pity",
-      "zh-Hant": "Game8 抽卡系統整理 — 機率與保底"
-    },
-    "Game8 실버 팰리스 초보자 가이드 (2026-12-15 갱신)": {
-      "en": "Game8 Silver Palace beginner guide (updated 2026-12-15)",
-      "zh-Hant": "Game8《白銀之城》新手入門指南（2026-12-15 更新）"
-    },
-    "Game8 일일 과제 가이드 — 도시 순찰 스텝": {
-      "en": "Game8 daily task guide — city patrol steps",
-      "zh-Hant": "Game8 每日任務指南 — 城市巡邏步數"
-    },
-    "Game8 일일·주간 과제 가이드 — 사건 회고 주 3회·활력 60": {
-      "en": "Game8 daily and weekly task guide — Case Review three times a week, 60 Stamina each",
-      "zh-Hant": "Game8 每日與每週任務指南 — 案件回顧每週 3 次、每場 60 活力"
-    },
-    "Game8 전체 임플리먼트 목록 (2026-12-15 갱신) — 세트 효과·게이트": {
-      "en": "Game8 full Implements list (updated 2026-12-15) — set effects and Gauntlets",
-      "zh-Hant": "Game8 Implement 完整列表（2026-12-15 更新）— 套裝效果與關卡"
-    },
-    "Game8 최고 조합 가이드 (2026-12-14)": {
-      "en": "Game8 best-team guide (2026-12-14)",
-      "zh-Hant": "Game8 最佳組合指南（2026-12-14）"
-    },
-    "Silver Palace Tools 캐릭터 빌드 가이드 (2026-12-14) — 스킬 우선순위·추천 파티": {
-      "en": "Silver Palace Tools character build guide (2026-12-14) — skill priority and recommended teams",
-      "zh-Hant": "Silver Palace Tools 角色配裝指南（2026-12-14）— 技能優先度與推薦隊伍"
-    },
-    "Game8 퀸즈 디바인 라이트 세트 페이지 — 해금 조건": {
-      "en": "Game8 Queens Divine Light set page — unlock conditions",
-      "zh-Hant": "Game8 Queens Divine Light 套裝頁面 — 解鎖條件"
-    },
-    "GameMeca 2026-11-10 — 크래프톤 실적·반응": {
-      "en": "GameMeca 2026-11-10 — Krafton earnings and reception",
-      "zh-Hant": "GameMeca 2026-11-10 — Krafton 業績與反應"
-    },
-    "Gamers Together 2026-11-09 — 과금 구조 보도": {
-      "en": "Gamers Together 2026-11-09 — monetisation report",
-      "zh-Hant": "Gamers Together 2026-11-09 — 收費結構報導"
-    },
-    "Gamers Together 2026-11-09 — 캐릭터 정리": {
-      "en": "Gamers Together 2026-11-09 — character rundown",
-      "zh-Hant": "Gamers Together 2026-11-09 — 角色整理"
-    },
-    "Hako 실버 팰리스 초보자 가이드 2부 — 지도·퍼즐·페가수스·의뢰": {
-      "en": "Hako Silver Palace beginner guide, part 2 — map, puzzles, Pegasus and requests",
-      "zh-Hant": "Hako《白銀之城》新手入門指南 第 2 篇 — 地圖、謎題、天馬與委託"
-    },
-    "Hako 장비 가이드 — 강화 순서와 비용 계산": {
-      "en": "Hako gear guide — upgrade order and cost maths",
-      "zh-Hant": "Hako 裝備指南 — 強化順序與花費計算"
-    },
-    "IGN India 2026-11-11 — 2027 일정": {
-      "en": "IGN India 2026-11-11 — 2027 schedule",
-      "zh-Hant": "IGN India 2026-11-11 — 2027 時程"
-    },
-    "NEXA 계산기 — 계산식 페이지": {
-      "en": "NEXA calculator — formula page",
-      "zh-Hant": "NEXA 計算器 — 計算式頁面"
-    },
-    "NetEase Q3 2026 실적": {
-      "en": "NetEase Q3 2026 results",
-      "zh-Hant": "NetEase 2026 第三季財報"
-    },
-    "NetEase Q3 2026 실적 — 일정 재확인": {
-      "en": "NetEase Q3 2026 results — schedule recheck",
-      "zh-Hant": "NetEase 2026 第三季財報 — 時程再確認"
-    },
-    "PR TIMES 2026-08-26 — 1,700만·110개국": {
-      "en": "PR TIMES 2026-08-26 — 17M players, 110 countries",
-      "zh-Hant": "PR TIMES 2026-08-26 — 1,700 萬、110 國"
-    },
-    "PR TIMES 2026-08-26 — 2027-01-15 발표": {
-      "en": "PR TIMES 2026-08-26 — 2027-01-15 announcement",
-      "zh-Hant": "PR TIMES 2026-08-26 — 2027-01-15 公布"
-    },
-    "PR TIMES 2026-08-26 — 아난타 일정": {
-      "en": "PR TIMES 2026-08-26 — ANANTA schedule",
-      "zh-Hant": "PR TIMES 2026-08-26 — ANANTA 時程"
-    },
-    "PR TIMES 2026-08-26 — 총샤오 최초 공개": {
-      "en": "PR TIMES 2026-08-26 — Chongxiao revealed",
-      "zh-Hant": "PR TIMES 2026-08-26 — 重霄首次公開"
-    },
-    "PR TIMES 2026-08-26 — 캐릭터·도시 공개": {
-      "en": "PR TIMES 2026-08-26 — characters and city revealed",
-      "zh-Hant": "PR TIMES 2026-08-26 — 角色與城市公開"
-    },
-    "PocketGamer.biz — 사전예약 1,700만 돌파 시점 보도": {
-      "en": "PocketGamer.biz — report on passing 17M pre-registrations",
-      "zh-Hant": "PocketGamer.biz — 事前預約突破 1,700 萬報導"
-    },
-    "PocketGamer.biz — 팰월드 온라인과의 구분": {
-      "en": "PocketGamer.biz — how it differs from Palworld Online",
-      "zh-Hant": "PocketGamer.biz — 與 Palworld Online 的區別"
-    },
-    "Prydwen.gg Epiphanies 가이드 — 완성·부가 효과 규칙": {
-      "en": "Prydwen.gg Epiphanies guide — completion and bonus effect rules",
-      "zh-Hant": "Prydwen.gg Epiphany 指南 — 完成與附加效果規則"
-    },
-    "Prydwen.gg Implements 가이드 (2026-12-08) — 슬롯별 주능력치·강화": {
-      "en": "Prydwen.gg Implements guide (2026-12-08) — main stats and upgrades per slot",
-      "zh-Hant": "Prydwen.gg Implement 指南（2026-12-08）— 各槽位主屬性與強化"
-    },
-    "Prydwen.gg Motives 가이드 — 등급·정체성 패시브": {
-      "en": "Prydwen.gg Motives guide — rarity and identity passives",
-      "zh-Hant": "Prydwen.gg Motive 指南 — 等級與身分被動"
-    },
-    "Prydwen.gg 게임 모드 가이드 — 사건 회고 구조": {
-      "en": "Prydwen.gg game modes guide — how Case Review works",
-      "zh-Hant": "Prydwen.gg 遊戲模式指南 — 案件回顧結構"
-    },
-    "Prydwen.gg 뽑기 가이드 (2026-12-14 갱신)": {
-      "en": "Prydwen.gg gacha guide (updated 2026-12-14)",
-      "zh-Hant": "Prydwen.gg 抽卡指南（2026-12-14 更新）"
-    },
-    "Prydwen.gg 실버 팰리스 캐릭터 DB (2026-12-14 갱신)": {
-      "en": "Prydwen.gg Silver Palace character DB (updated 2026-12-14)",
-      "zh-Hant": "Prydwen.gg 《白銀之城》角色資料庫（2026-12-14 更新）"
-    },
-    "Prydwen.gg 전투 시스템 — 공명·스턴·처형": {
-      "en": "Prydwen.gg combat system — Resonance, Stun and Execution",
-      "zh-Hant": "Prydwen.gg 戰鬥系統 — 共鳴、暈眩與處刑"
-    },
-    "Prydwen.gg 초보자 가이드": {
-      "en": "Prydwen.gg beginner guide",
-      "zh-Hant": "Prydwen.gg 新手入門指南"
-    },
-    "Prydwen.gg 초보자 가이드 (2026-12-11 갱신)": {
-      "en": "Prydwen.gg beginner guide (updated 2026-12-11)",
-      "zh-Hant": "Prydwen.gg 新手入門指南（2026-12-11 更新）"
-    },
-    "Prydwen.gg 캐릭터 성장 가이드 — 레벨·메서드·장비": {
-      "en": "Prydwen.gg character progression guide — levels, Methods and gear",
-      "zh-Hant": "Prydwen.gg 角色養成指南 — 等級、Method 與裝備"
-    },
-    "Prydwen.gg 팀 편성 가이드": {
-      "en": "Prydwen.gg team building guide",
-      "zh-Hant": "Prydwen.gg 隊伍編成指南"
-    },
-    "Prydwen.gg 팁 & 트릭 — 활력·파밍 우선순위": {
-      "en": "Prydwen.gg tips and tricks — Stamina and farming priorities",
-      "zh-Hant": "Prydwen.gg 技巧與訣竅 — 活力與刷取優先順序"
-    },
-    "SPGG — ガチャ・天井・リセマラ解説 (2026-12-12, 12-14 갱신)": {
-      "en": "SPGG — gacha, pity and reroll guide (2026-12-12, updated 12-14)",
-      "zh-Hant": "SPGG — 轉蛋・保底・首抽解析（2026-12-12，12-14 更新）"
-    },
-    "SPGG 천장·탄환·가격 정리": {
-      "en": "SPGG pity, Shots and pricing rundown",
-      "zh-Hant": "SPGG 保底、彈藥與價格整理"
-    },
-    "Silver Palace Codex 보스 가이드 — 텔레그래프와 전투 형태": {
-      "en": "Silver Palace Codex boss guide — telegraphs and fight patterns",
-      "zh-Hant": "Silver Palace Codex 首領攻略 — 預告動作與戰鬥形態"
-    },
-    "Silver Palace Codex 스턴·처형 가이드": {
-      "en": "Silver Palace Codex Stun and Execution guide",
-      "zh-Hant": "Silver Palace Codex 暈眩與處刑指南"
-    },
-    "Silver Palace Meta 구역 안내 — 분기별 진행도": {
-      "en": "Silver Palace Meta district guide — quarterly progress",
-      "zh-Hant": "Silver Palace Meta 區域指南 — 各季度進度"
-    },
-    "Silver Palace Meta 사고 실험 가이드 — 방·별·브레인스톰": {
-      "en": "Silver Palace Meta Thought Experiment guide — rooms, stars and Brainstorm",
-      "zh-Hant": "Silver Palace Meta 思想實驗指南 — 房間、星與頭腦風暴"
-    },
-    "Silver Palace Meta 장비 시스템 — 촉매 파워 한도": {
-      "en": "Silver Palace Meta gear system — catalyst power caps",
-      "zh-Hant": "Silver Palace Meta 裝備系統 — 觸媒能量上限"
-    },
-    "Silver Palace Wiki 보스 가이드 — 게이지·내성 데이터마인": {
-      "en": "Silver Palace Wiki boss guide — datamined gauges and resistances",
-      "zh-Hant": "Silver Palace Wiki 首領攻略 — 計量與抗性資料挖掘"
-    },
-    "SilverPalace.life 단계 계획 8단계 보상표": {
-      "en": "SilverPalace.life step plan — rewards for all eight steps",
-      "zh-Hant": "SilverPalace.life 階段計畫 8 階段獎勵表"
-    },
-    "SilverPalaceBuild 장비 가이드 (2026-12-14) — 세트·에피파니·어덴덤": {
-      "en": "SilverPalaceBuild gear guide (2026-12-14) — sets, Epiphanies and addenda",
-      "zh-Hant": "SilverPalaceBuild 裝備指南（2026-12-14）— 套裝、Epiphany 與附加"
-    },
-    "SilverPalaceTools 보스 가이드 (2026-12-12)": {
-      "en": "SilverPalaceTools boss guide (2026-12-12)",
-      "zh-Hant": "SilverPalaceTools 首領攻略（2026-12-12）"
-    },
-    "SilverPalaceTools 인터랙티브 맵 (2026-12-11 갱신)": {
-      "en": "SilverPalaceTools interactive map (updated 2026-12-11)",
-      "zh-Hant": "SilverPalaceTools 互動地圖（2026-12-11 更新）"
-    },
-    "This Is Game SEA 2026-12-01 — 팰월드 모바일 CBT 보도": {
-      "en": "This Is Game SEA 2026-12-01 — Palworld Mobile CBT report",
-      "zh-Hant": "This Is Game SEA 2026-12-01 — Palworld Mobile CBT 報導"
-    },
-    "Tooltip.gg 게이트 목록 (2026-12-14 확인) — 임플리먼트 정비 8종": {
-      "en": "Tooltip.gg Gauntlet list (checked 2026-12-14) — eight Implements maintenance runs",
-      "zh-Hant": "Tooltip.gg 關卡列表（2026-12-14 確認）— 八種 Implement 整備"
-    },
-    "Tooltip.gg 게이트·보상 정리 — 사건 회고 두 보스와 재료": {
-      "en": "Tooltip.gg Gauntlet and reward rundown — the two Case Review bosses and their materials",
-      "zh-Hant": "Tooltip.gg 關卡與獎勵整理 — 案件回顧兩名首領與素材"
-    },
-    "Tooltip.gg 구역별 탐험 가이드 (2026-12-14 확인)": {
-      "en": "Tooltip.gg district exploration guide (checked 2026-12-14)",
-      "zh-Hant": "Tooltip.gg 各區域探索指南（2026-12-14 確認）"
-    },
-    "Tooltip.gg 상자 종류별 위치": {
-      "en": "Tooltip.gg chest locations by type",
-      "zh-Hant": "Tooltip.gg 各類寶箱位置"
-    },
-    "Tooltip.gg 퍼즐 8종 해법": {
-      "en": "Tooltip.gg solutions to eight puzzles",
-      "zh-Hant": "Tooltip.gg 八種謎題解法"
-    },
-    "VGTimes 2026-08-25 — DED.NET 공개·CBT": {
-      "en": "VGTimes 2026-08-25 — DED.NET reveal and CBT",
-      "zh-Hant": "VGTimes 2026-08-25 — DED.NET 公開與 CBT"
-    },
-    "ZDNet 코리아 2026-12-14 출시 보도": {
-      "en": "ZDNet Korea 2026-12-14 — launch report",
-      "zh-Hant": "ZDNet Korea 2026-12-14 — 上市報導"
-    },
-    "ZDNet 코리아 2026-12-14 출시 보도 — 5성 신시아 2세·146회 상당 재화": {
-      "en": "ZDNet Korea 2026-12-14 — launch report: 5-star Cynthia II and 146 pulls' worth of currency",
-      "zh-Hant": "ZDNet Korea 2026-12-14 — 上市報導：5 星 Cynthia II 與相當於 146 抽的資源"
-    },
-    "ZDNet 코리아 2026-12-14 출시 보도 — 사전예약 3,500만": {
-      "en": "ZDNet Korea 2026-12-14 — launch report: 35M pre-registrations",
-      "zh-Hant": "ZDNet Korea 2026-12-14 — 上市報導：事前預約 3,500 萬"
-    },
-    "anantagame.com — 공식 사이트": {
-      "en": "anantagame.com — official site",
-      "zh-Hant": "anantagame.com — 官方網站"
-    },
-    "anantagame.com — 캐릭터 탭": {
-      "en": "anantagame.com — character tab",
-      "zh-Hant": "anantagame.com — 角色分頁"
-    },
-    "ded.net — 공식 사이트": {
-      "en": "ded.net — official site",
-      "zh-Hant": "ded.net — 官方網站"
-    },
-    "palworldm.com — 공식 사이트": {
-      "en": "palworldm.com — official site",
-      "zh-Hant": "palworldm.com — 官方網站"
-    },
-    "silverpalacemeta 공명 시스템 정리": {
-      "en": "silverpalacemeta Resonance system rundown",
-      "zh-Hant": "silverpalacemeta 共鳴系統整理"
-    },
-    "silverpalacemeta 무과금 팀 7종": {
-      "en": "silverpalacemeta seven free-to-play teams",
-      "zh-Hant": "silverpalacemeta 七支無課隊伍"
-    },
-    "神ゲー攻略 — リセマラ当たりランキング (2026-12-14 갱신)": {
-      "en": "Kamigame — reroll tier ranking (updated 2026-12-14)",
-      "zh-Hant": "神ゲー攻略 — 首抽排行（2026-12-14 更新）"
-    },
-    "공식 「탐정의 현장 매뉴얼 I」 전투 정리 (2026-12-11)": {
-      "en": "Official Detective's Field Manual I — combat rundown (2026-12-11)",
-      "zh-Hant": "官方《偵探現場手冊 I》戰鬥整理（2026-12-11）"
-    },
-    "공식 공지·뉴스 목록": {
-      "en": "Official notices and news list",
-      "zh-Hant": "官方公告與新聞列表"
-    },
-    "공식 공지·뉴스 목록 (1.0 업데이트·버전 일정)": {
-      "en": "Official notices and news list (1.0 update and version schedule)",
-      "zh-Hant": "官方公告與新聞列表（1.0 更新與版本時程）"
-    },
-    "공식 공지·뉴스 목록 — 1.0 업데이트": {
-      "en": "Official notices and news list — 1.0 update",
-      "zh-Hant": "官方公告與新聞列表 — 1.0 更新"
-    },
-    "공식 사전예약 카운터": {
-      "en": "Official pre-registration counter",
-      "zh-Hant": "官方事前預約計數器"
-    },
-    "공식 영문 출시 FAQ (2026-12-11)": {
-      "en": "Official English launch FAQ (2026-12-11)",
-      "zh-Hant": "官方英文上市 FAQ（2026-12-11）"
-    },
-    "공식 정식 출시 FAQ (2026-12-11)": {
-      "en": "Official launch FAQ (2026-12-11)",
-      "zh-Hant": "官方正式上市 FAQ（2026-12-11）"
-    },
-    "공식 정식 출시 FAQ — 사양·서버·계정·이벤트": {
-      "en": "Official launch FAQ — specs, servers, accounts, events",
-      "zh-Hant": "官方正式上市 FAQ — 配備、伺服器、帳號、活動"
-    },
-    "공식 쿠폰 교환 코드 페이지": {
-      "en": "Official coupon redemption page",
-      "zh-Hant": "官方兌換碼頁面"
-    },
-    "록스타 게임즈 — GTA 6 인물 소개 (제이슨·루시아·주변 인물)": {
-      "en": "Rockstar Games — GTA 6 character pages (Jason, Lucia and the cast)",
-      "zh-Hant": "Rockstar Games — GTA 6 人物介紹（Jason、Lucia 與周邊人物）"
-    },
-    "록스타 게임즈 — Grand Theft Auto VI 공식 페이지": {
-      "en": "Rockstar Games — Grand Theft Auto VI official page",
-      "zh-Hant": "Rockstar Games — Grand Theft Auto VI 官方頁面"
-    },
-    "록스타 게임즈 — Grand Theft Auto VI: Out Now (2026-11-19)": {
-      "en": "Rockstar Games — Grand Theft Auto VI: Out Now (2026-11-19)",
-      "zh-Hant": "Rockstar Games — Grand Theft Auto VI：Out Now（2026-11-19）"
-    },
-    "비즈트리뷴 2026-12-14 출시 보도": {
-      "en": "Biz Tribune 2026-12-14 — launch report",
-      "zh-Hant": "Biz Tribune 2026-12-14 — 上市報導"
-    },
-    "실버 팰리스 1.0 초보자 가이드 (데이터마인 정리)": {
-      "en": "Silver Palace 1.0 beginner guide (datamined summary)",
-      "zh-Hant": "《白銀之城》1.0 新手入門指南（資料挖掘整理）"
-    },
-    "실버 팰리스 공식 사이트 (한국어)": {
-      "en": "Silver Palace official site (Korean)",
-      "zh-Hant": "《白銀之城》官方網站（韓文）"
-    },
-    "실팰지지 SPGG 한국어·영어 이름 대조표": {
-      "en": "SPGG Korean and English name table",
-      "zh-Hant": "SPGG 韓文與英文名稱對照表"
-    },
-    "엑스박스 — Grand Theft Auto VI 게임 페이지": {
-      "en": "Xbox — Grand Theft Auto VI game page",
-      "zh-Hant": "Xbox — Grand Theft Auto VI 遊戲頁面"
-    },
-    "엘리멘타 「탐정 실전 매뉴얼 II」 (2026-12-12) — 노랑·빨강·파랑 신호": {
-      "en": "Elementa — Detective's Field Manual II (2026-12-12): yellow, red and blue signals",
-      "zh-Hant": "Elementa《偵探實戰手冊 II》（2026-12-12）— 黃、紅、藍訊號"
-    },
-    "엘리멘타 「탐정 실전 매뉴얼 I」 (2026-12-11) — 스턴·취약·처형 공식 정의": {
-      "en": "Elementa — Detective's Field Manual I (2026-12-11): official Stun, Vulnerability and Execution rules",
-      "zh-Hant": "Elementa《偵探實戰手冊 I》（2026-12-11）— 暈眩、易傷、處刑官方定義"
-    },
-    "영문 위키백과 — Grand Theft Auto VI (2026-12-10 갱신)": {
-      "en": "English Wikipedia — Grand Theft Auto VI (updated 2026-12-10)",
-      "zh-Hant": "英文維基百科 — Grand Theft Auto VI（2026-12-10 更新）"
-    },
-    "코타쿠 — GTA 6 온라인 모드 보도 (2026-12-09, 익명 소식통)": {
-      "en": "Kotaku — GTA 6 online mode report (2026-12-09, anonymous sources)",
-      "zh-Hant": "Kotaku — GTA 6 線上模式報導（2026-12-09，匿名消息人士）"
-    },
-    "테이크투 인터랙티브 — 예약 판매 보도자료 (2026-06-24)": {
-      "en": "Take-Two Interactive — pre-order press release (2026-06-24)",
-      "zh-Hant": "Take-Two Interactive — 預購新聞稿（2026-06-24）"
-    },
-    "테이크투 인터랙티브 — 출시 보도자료 (2026-11-19)": {
-      "en": "Take-Two Interactive — launch press release (2026-11-19)",
-      "zh-Hant": "Take-Two Interactive — 上市新聞稿（2026-11-19）"
-    },
-    "플레이스테이션 — Grand Theft Auto VI 게임 페이지": {
-      "en": "PlayStation — Grand Theft Auto VI game page",
-      "zh-Hant": "PlayStation — Grand Theft Auto VI 遊戲頁面"
-    }
+ "schema_version": "1.0.0",
+ "notice": "가이드 sources[].label 이 한국어 문자열일 때 영어·번체 페이지에서만 바꿔 쓰는 대조표입니다. ko 페이지는 원문 라벨을 그대로 씁니다. 라벨을 고치면 여기에도 같은 문자열로 추가하세요.",
+ "labels": {
+  "AllThingsHow — 5개 카운터와 4성 확률": {
+   "en": "AllThingsHow — five counters and 4-star rates",
+   "zh-Hant": "AllThingsHow — 五個應對角色與 4 星機率"
+  },
+  "GAMES.GG 뽑기 구조 — 탄환별 천장과 비용": {
+   "en": "GAMES.GG gacha structure — pity and cost per Shot type",
+   "zh-Hant": "GAMES.GG 抽卡結構 — 各彈種保底與花費"
+  },
+  "GachaDex 보스 가이드 — 보스별 페이즈·내성 대응표": {
+   "en": "GachaDex boss guide — per-boss phases and resistance answers",
+   "zh-Hant": "GachaDex 首領攻略 — 各首領階段與抗性應對表"
+  },
+  "Game8 모티브 획득·천장 (5성 80회, 4성 10회)": {
+   "en": "Game8 how to get Motives and the pity (5-star in 80, 4-star in 10)",
+   "zh-Hant": "Game8 Motive 取得與保底（5 星 80 抽、4 星 10 抽）"
+  },
+  "Game8 뽑기 시스템 정리 — 확률·천장": {
+   "en": "Game8 gacha system rundown — rates and pity",
+   "zh-Hant": "Game8 抽卡系統整理 — 機率與保底"
+  },
+  "Game8 실버 팰리스 초보자 가이드 (2026-12-15 갱신)": {
+   "en": "Game8 Silver Palace beginner guide (updated 2026-12-15)",
+   "zh-Hant": "Game8《白銀之城》新手入門指南（2026-12-15 更新）"
+  },
+  "Game8 일일 과제 가이드 — 도시 순찰 스텝": {
+   "en": "Game8 daily task guide — city patrol steps",
+   "zh-Hant": "Game8 每日任務指南 — 城市巡邏步數"
+  },
+  "Game8 일일·주간 과제 가이드 — 사건 회고 주 3회·활력 60": {
+   "en": "Game8 daily and weekly task guide — Case Review three times a week, 60 Stamina each",
+   "zh-Hant": "Game8 每日與每週任務指南 — 案件回顧每週 3 次、每場 60 活力"
+  },
+  "Game8 전체 임플리먼트 목록 (2026-12-15 갱신) — 세트 효과·게이트": {
+   "en": "Game8 full Implements list (updated 2026-12-15) — set effects and Gauntlets",
+   "zh-Hant": "Game8 Implement 完整列表（2026-12-15 更新）— 套裝效果與關卡"
+  },
+  "Game8 최고 조합 가이드 (2026-12-14)": {
+   "en": "Game8 best-team guide (2026-12-14)",
+   "zh-Hant": "Game8 最佳組合指南（2026-12-14）"
+  },
+  "Silver Palace Tools 캐릭터 빌드 가이드 (2026-12-14) — 스킬 우선순위·추천 파티": {
+   "en": "Silver Palace Tools character build guide (2026-12-14) — skill priority and recommended teams",
+   "zh-Hant": "Silver Palace Tools 角色配裝指南（2026-12-14）— 技能優先度與推薦隊伍"
+  },
+  "Game8 퀸즈 디바인 라이트 세트 페이지 — 해금 조건": {
+   "en": "Game8 Queens Divine Light set page — unlock conditions",
+   "zh-Hant": "Game8 Queens Divine Light 套裝頁面 — 解鎖條件"
+  },
+  "GameMeca 2026-11-10 — 크래프톤 실적·반응": {
+   "en": "GameMeca 2026-11-10 — Krafton earnings and reception",
+   "zh-Hant": "GameMeca 2026-11-10 — Krafton 業績與反應"
+  },
+  "Gamers Together 2026-11-09 — 과금 구조 보도": {
+   "en": "Gamers Together 2026-11-09 — monetisation report",
+   "zh-Hant": "Gamers Together 2026-11-09 — 收費結構報導"
+  },
+  "Gamers Together 2026-11-09 — 캐릭터 정리": {
+   "en": "Gamers Together 2026-11-09 — character rundown",
+   "zh-Hant": "Gamers Together 2026-11-09 — 角色整理"
+  },
+  "Hako 실버 팰리스 초보자 가이드 2부 — 지도·퍼즐·페가수스·의뢰": {
+   "en": "Hako Silver Palace beginner guide, part 2 — map, puzzles, Pegasus and requests",
+   "zh-Hant": "Hako《白銀之城》新手入門指南 第 2 篇 — 地圖、謎題、天馬與委託"
+  },
+  "Hako 장비 가이드 — 강화 순서와 비용 계산": {
+   "en": "Hako gear guide — upgrade order and cost maths",
+   "zh-Hant": "Hako 裝備指南 — 強化順序與花費計算"
+  },
+  "IGN India 2026-11-11 — 2027 일정": {
+   "en": "IGN India 2026-11-11 — 2027 schedule",
+   "zh-Hant": "IGN India 2026-11-11 — 2027 時程"
+  },
+  "NEXA 계산기 — 계산식 페이지": {
+   "en": "NEXA calculator — formula page",
+   "zh-Hant": "NEXA 計算器 — 計算式頁面"
+  },
+  "NetEase Q3 2026 실적": {
+   "en": "NetEase Q3 2026 results",
+   "zh-Hant": "NetEase 2026 第三季財報"
+  },
+  "NetEase Q3 2026 실적 — 일정 재확인": {
+   "en": "NetEase Q3 2026 results — schedule recheck",
+   "zh-Hant": "NetEase 2026 第三季財報 — 時程再確認"
+  },
+  "PR TIMES 2026-08-26 — 1,700만·110개국": {
+   "en": "PR TIMES 2026-08-26 — 17M players, 110 countries",
+   "zh-Hant": "PR TIMES 2026-08-26 — 1,700 萬、110 國"
+  },
+  "PR TIMES 2026-08-26 — 2027-01-15 발표": {
+   "en": "PR TIMES 2026-08-26 — 2027-01-15 announcement",
+   "zh-Hant": "PR TIMES 2026-08-26 — 2027-01-15 公布"
+  },
+  "PR TIMES 2026-08-26 — 아난타 일정": {
+   "en": "PR TIMES 2026-08-26 — ANANTA schedule",
+   "zh-Hant": "PR TIMES 2026-08-26 — ANANTA 時程"
+  },
+  "PR TIMES 2026-08-26 — 총샤오 최초 공개": {
+   "en": "PR TIMES 2026-08-26 — Chongxiao revealed",
+   "zh-Hant": "PR TIMES 2026-08-26 — 重霄首次公開"
+  },
+  "PR TIMES 2026-08-26 — 캐릭터·도시 공개": {
+   "en": "PR TIMES 2026-08-26 — characters and city revealed",
+   "zh-Hant": "PR TIMES 2026-08-26 — 角色與城市公開"
+  },
+  "PocketGamer.biz — 사전예약 1,700만 돌파 시점 보도": {
+   "en": "PocketGamer.biz — report on passing 17M pre-registrations",
+   "zh-Hant": "PocketGamer.biz — 事前預約突破 1,700 萬報導"
+  },
+  "PocketGamer.biz — 팰월드 온라인과의 구분": {
+   "en": "PocketGamer.biz — how it differs from Palworld Online",
+   "zh-Hant": "PocketGamer.biz — 與 Palworld Online 的區別"
+  },
+  "Prydwen.gg Epiphanies 가이드 — 완성·부가 효과 규칙": {
+   "en": "Prydwen.gg Epiphanies guide — completion and bonus effect rules",
+   "zh-Hant": "Prydwen.gg Epiphany 指南 — 完成與附加效果規則"
+  },
+  "Prydwen.gg Implements 가이드 (2026-12-08) — 슬롯별 주능력치·강화": {
+   "en": "Prydwen.gg Implements guide (2026-12-08) — main stats and upgrades per slot",
+   "zh-Hant": "Prydwen.gg Implement 指南（2026-12-08）— 各槽位主屬性與強化"
+  },
+  "Prydwen.gg Motives 가이드 — 등급·정체성 패시브": {
+   "en": "Prydwen.gg Motives guide — rarity and identity passives",
+   "zh-Hant": "Prydwen.gg Motive 指南 — 等級與身分被動"
+  },
+  "Prydwen.gg 게임 모드 가이드 — 사건 회고 구조": {
+   "en": "Prydwen.gg game modes guide — how Case Review works",
+   "zh-Hant": "Prydwen.gg 遊戲模式指南 — 案件回顧結構"
+  },
+  "Prydwen.gg 뽑기 가이드 (2026-12-14 갱신)": {
+   "en": "Prydwen.gg gacha guide (updated 2026-12-14)",
+   "zh-Hant": "Prydwen.gg 抽卡指南（2026-12-14 更新）"
+  },
+  "Prydwen.gg 실버 팰리스 캐릭터 DB (2026-12-14 갱신)": {
+   "en": "Prydwen.gg Silver Palace character DB (updated 2026-12-14)",
+   "zh-Hant": "Prydwen.gg 《白銀之城》角色資料庫（2026-12-14 更新）"
+  },
+  "Prydwen.gg 전투 시스템 — 공명·스턴·처형": {
+   "en": "Prydwen.gg combat system — Resonance, Stun and Execution",
+   "zh-Hant": "Prydwen.gg 戰鬥系統 — 共鳴、暈眩與處刑"
+  },
+  "Prydwen.gg 초보자 가이드": {
+   "en": "Prydwen.gg beginner guide",
+   "zh-Hant": "Prydwen.gg 新手入門指南"
+  },
+  "Prydwen.gg 초보자 가이드 (2026-12-11 갱신)": {
+   "en": "Prydwen.gg beginner guide (updated 2026-12-11)",
+   "zh-Hant": "Prydwen.gg 新手入門指南（2026-12-11 更新）"
+  },
+  "Prydwen.gg 캐릭터 성장 가이드 — 레벨·메서드·장비": {
+   "en": "Prydwen.gg character progression guide — levels, Methods and gear",
+   "zh-Hant": "Prydwen.gg 角色養成指南 — 等級、Method 與裝備"
+  },
+  "Prydwen.gg 팀 편성 가이드": {
+   "en": "Prydwen.gg team building guide",
+   "zh-Hant": "Prydwen.gg 隊伍編成指南"
+  },
+  "Prydwen.gg 팁 & 트릭 — 활력·파밍 우선순위": {
+   "en": "Prydwen.gg tips and tricks — Stamina and farming priorities",
+   "zh-Hant": "Prydwen.gg 技巧與訣竅 — 活力與刷取優先順序"
+  },
+  "SPGG — ガチャ・天井・リセマラ解説 (2026-12-12, 12-14 갱신)": {
+   "en": "SPGG — gacha, pity and reroll guide (2026-12-12, updated 12-14)",
+   "zh-Hant": "SPGG — 轉蛋・保底・首抽解析（2026-12-12，12-14 更新）"
+  },
+  "SPGG 천장·탄환·가격 정리": {
+   "en": "SPGG pity, Shots and pricing rundown",
+   "zh-Hant": "SPGG 保底、彈藥與價格整理"
+  },
+  "Silver Palace Codex 보스 가이드 — 텔레그래프와 전투 형태": {
+   "en": "Silver Palace Codex boss guide — telegraphs and fight patterns",
+   "zh-Hant": "Silver Palace Codex 首領攻略 — 預告動作與戰鬥形態"
+  },
+  "Silver Palace Codex 스턴·처형 가이드": {
+   "en": "Silver Palace Codex Stun and Execution guide",
+   "zh-Hant": "Silver Palace Codex 暈眩與處刑指南"
+  },
+  "Silver Palace Meta 구역 안내 — 분기별 진행도": {
+   "en": "Silver Palace Meta district guide — quarterly progress",
+   "zh-Hant": "Silver Palace Meta 區域指南 — 各季度進度"
+  },
+  "Silver Palace Meta 사고 실험 가이드 — 방·별·브레인스톰": {
+   "en": "Silver Palace Meta Thought Experiment guide — rooms, stars and Brainstorm",
+   "zh-Hant": "Silver Palace Meta 思想實驗指南 — 房間、星與頭腦風暴"
+  },
+  "Silver Palace Meta 장비 시스템 — 촉매 파워 한도": {
+   "en": "Silver Palace Meta gear system — catalyst power caps",
+   "zh-Hant": "Silver Palace Meta 裝備系統 — 觸媒能量上限"
+  },
+  "Silver Palace Wiki 보스 가이드 — 게이지·내성 데이터마인": {
+   "en": "Silver Palace Wiki boss guide — datamined gauges and resistances",
+   "zh-Hant": "Silver Palace Wiki 首領攻略 — 計量與抗性資料挖掘"
+  },
+  "SilverPalace.life 단계 계획 8단계 보상표": {
+   "en": "SilverPalace.life step plan — rewards for all eight steps",
+   "zh-Hant": "SilverPalace.life 階段計畫 8 階段獎勵表"
+  },
+  "SilverPalaceBuild 장비 가이드 (2026-12-14) — 세트·에피파니·어덴덤": {
+   "en": "SilverPalaceBuild gear guide (2026-12-14) — sets, Epiphanies and addenda",
+   "zh-Hant": "SilverPalaceBuild 裝備指南（2026-12-14）— 套裝、Epiphany 與附加"
+  },
+  "SilverPalaceTools 보스 가이드 (2026-12-12)": {
+   "en": "SilverPalaceTools boss guide (2026-12-12)",
+   "zh-Hant": "SilverPalaceTools 首領攻略（2026-12-12）"
+  },
+  "SilverPalaceTools 인터랙티브 맵 (2026-12-11 갱신)": {
+   "en": "SilverPalaceTools interactive map (updated 2026-12-11)",
+   "zh-Hant": "SilverPalaceTools 互動地圖（2026-12-11 更新）"
+  },
+  "This Is Game SEA 2026-12-01 — 팰월드 모바일 CBT 보도": {
+   "en": "This Is Game SEA 2026-12-01 — Palworld Mobile CBT report",
+   "zh-Hant": "This Is Game SEA 2026-12-01 — Palworld Mobile CBT 報導"
+  },
+  "Tooltip.gg 게이트 목록 (2026-12-14 확인) — 임플리먼트 정비 8종": {
+   "en": "Tooltip.gg Gauntlet list (checked 2026-12-14) — eight Implements maintenance runs",
+   "zh-Hant": "Tooltip.gg 關卡列表（2026-12-14 確認）— 八種 Implement 整備"
+  },
+  "Tooltip.gg 게이트·보상 정리 — 사건 회고 두 보스와 재료": {
+   "en": "Tooltip.gg Gauntlet and reward rundown — the two Case Review bosses and their materials",
+   "zh-Hant": "Tooltip.gg 關卡與獎勵整理 — 案件回顧兩名首領與素材"
+  },
+  "Tooltip.gg 구역별 탐험 가이드 (2026-12-14 확인)": {
+   "en": "Tooltip.gg district exploration guide (checked 2026-12-14)",
+   "zh-Hant": "Tooltip.gg 各區域探索指南（2026-12-14 確認）"
+  },
+  "Tooltip.gg 상자 종류별 위치": {
+   "en": "Tooltip.gg chest locations by type",
+   "zh-Hant": "Tooltip.gg 各類寶箱位置"
+  },
+  "Tooltip.gg 퍼즐 8종 해법": {
+   "en": "Tooltip.gg solutions to eight puzzles",
+   "zh-Hant": "Tooltip.gg 八種謎題解法"
+  },
+  "VGTimes 2026-08-25 — DED.NET 공개·CBT": {
+   "en": "VGTimes 2026-08-25 — DED.NET reveal and CBT",
+   "zh-Hant": "VGTimes 2026-08-25 — DED.NET 公開與 CBT"
+  },
+  "ZDNet 코리아 2026-12-14 출시 보도": {
+   "en": "ZDNet Korea 2026-12-14 — launch report",
+   "zh-Hant": "ZDNet Korea 2026-12-14 — 上市報導"
+  },
+  "ZDNet 코리아 2026-12-14 출시 보도 — 5성 신시아 2세·146회 상당 재화": {
+   "en": "ZDNet Korea 2026-12-14 — launch report: 5-star Cynthia II and 146 pulls' worth of currency",
+   "zh-Hant": "ZDNet Korea 2026-12-14 — 上市報導：5 星 Cynthia II 與相當於 146 抽的資源"
+  },
+  "ZDNet 코리아 2026-12-14 출시 보도 — 사전예약 3,500만": {
+   "en": "ZDNet Korea 2026-12-14 — launch report: 35M pre-registrations",
+   "zh-Hant": "ZDNet Korea 2026-12-14 — 上市報導：事前預約 3,500 萬"
+  },
+  "anantagame.com — 공식 사이트": {
+   "en": "anantagame.com — official site",
+   "zh-Hant": "anantagame.com — 官方網站"
+  },
+  "anantagame.com — 캐릭터 탭": {
+   "en": "anantagame.com — character tab",
+   "zh-Hant": "anantagame.com — 角色分頁"
+  },
+  "ded.net — 공식 사이트": {
+   "en": "ded.net — official site",
+   "zh-Hant": "ded.net — 官方網站"
+  },
+  "palworldm.com — 공식 사이트": {
+   "en": "palworldm.com — official site",
+   "zh-Hant": "palworldm.com — 官方網站"
+  },
+  "silverpalacemeta 공명 시스템 정리": {
+   "en": "silverpalacemeta Resonance system rundown",
+   "zh-Hant": "silverpalacemeta 共鳴系統整理"
+  },
+  "silverpalacemeta 무과금 팀 7종": {
+   "en": "silverpalacemeta seven free-to-play teams",
+   "zh-Hant": "silverpalacemeta 七支無課隊伍"
+  },
+  "神ゲー攻略 — リセマラ当たりランキング (2026-12-14 갱신)": {
+   "en": "Kamigame — reroll tier ranking (updated 2026-12-14)",
+   "zh-Hant": "神ゲー攻略 — 首抽排行（2026-12-14 更新）"
+  },
+  "공식 「탐정의 현장 매뉴얼 I」 전투 정리 (2026-12-11)": {
+   "en": "Official Detective's Field Manual I — combat rundown (2026-12-11)",
+   "zh-Hant": "官方《偵探現場手冊 I》戰鬥整理（2026-12-11）"
+  },
+  "공식 공지·뉴스 목록": {
+   "en": "Official notices and news list",
+   "zh-Hant": "官方公告與新聞列表"
+  },
+  "공식 공지·뉴스 목록 (1.0 업데이트·버전 일정)": {
+   "en": "Official notices and news list (1.0 update and version schedule)",
+   "zh-Hant": "官方公告與新聞列表（1.0 更新與版本時程）"
+  },
+  "공식 공지·뉴스 목록 — 1.0 업데이트": {
+   "en": "Official notices and news list — 1.0 update",
+   "zh-Hant": "官方公告與新聞列表 — 1.0 更新"
+  },
+  "공식 사전예약 카운터": {
+   "en": "Official pre-registration counter",
+   "zh-Hant": "官方事前預約計數器"
+  },
+  "공식 영문 출시 FAQ (2026-12-11)": {
+   "en": "Official English launch FAQ (2026-12-11)",
+   "zh-Hant": "官方英文上市 FAQ（2026-12-11）"
+  },
+  "공식 정식 출시 FAQ (2026-12-11)": {
+   "en": "Official launch FAQ (2026-12-11)",
+   "zh-Hant": "官方正式上市 FAQ（2026-12-11）"
+  },
+  "공식 정식 출시 FAQ — 사양·서버·계정·이벤트": {
+   "en": "Official launch FAQ — specs, servers, accounts, events",
+   "zh-Hant": "官方正式上市 FAQ — 配備、伺服器、帳號、活動"
+  },
+  "공식 쿠폰 교환 코드 페이지": {
+   "en": "Official coupon redemption page",
+   "zh-Hant": "官方兌換碼頁面"
+  },
+  "록스타 게임즈 — GTA 6 인물 소개 (제이슨·루시아·주변 인물)": {
+   "en": "Rockstar Games — GTA 6 character pages (Jason, Lucia and the cast)",
+   "zh-Hant": "Rockstar Games — GTA 6 人物介紹（Jason、Lucia 與周邊人物）"
+  },
+  "록스타 게임즈 — Grand Theft Auto VI 공식 페이지": {
+   "en": "Rockstar Games — Grand Theft Auto VI official page",
+   "zh-Hant": "Rockstar Games — Grand Theft Auto VI 官方頁面"
+  },
+  "록스타 게임즈 — Grand Theft Auto VI: Out Now (2026-11-19)": {
+   "en": "Rockstar Games — Grand Theft Auto VI: Out Now (2026-11-19)",
+   "zh-Hant": "Rockstar Games — Grand Theft Auto VI：Out Now（2026-11-19）"
+  },
+  "비즈트리뷴 2026-12-14 출시 보도": {
+   "en": "Biz Tribune 2026-12-14 — launch report",
+   "zh-Hant": "Biz Tribune 2026-12-14 — 上市報導"
+  },
+  "실버 팰리스 1.0 초보자 가이드 (데이터마인 정리)": {
+   "en": "Silver Palace 1.0 beginner guide (datamined summary)",
+   "zh-Hant": "《白銀之城》1.0 新手入門指南（資料挖掘整理）"
+  },
+  "실버 팰리스 공식 사이트 (한국어)": {
+   "en": "Silver Palace official site (Korean)",
+   "zh-Hant": "《白銀之城》官方網站（韓文）"
+  },
+  "실팰지지 SPGG 한국어·영어 이름 대조표": {
+   "en": "SPGG Korean and English name table",
+   "zh-Hant": "SPGG 韓文與英文名稱對照表"
+  },
+  "엑스박스 — Grand Theft Auto VI 게임 페이지": {
+   "en": "Xbox — Grand Theft Auto VI game page",
+   "zh-Hant": "Xbox — Grand Theft Auto VI 遊戲頁面"
+  },
+  "엘리멘타 「탐정 실전 매뉴얼 II」 (2026-12-12) — 노랑·빨강·파랑 신호": {
+   "en": "Elementa — Detective's Field Manual II (2026-12-12): yellow, red and blue signals",
+   "zh-Hant": "Elementa《偵探實戰手冊 II》（2026-12-12）— 黃、紅、藍訊號"
+  },
+  "엘리멘타 「탐정 실전 매뉴얼 I」 (2026-12-11) — 스턴·취약·처형 공식 정의": {
+   "en": "Elementa — Detective's Field Manual I (2026-12-11): official Stun, Vulnerability and Execution rules",
+   "zh-Hant": "Elementa《偵探實戰手冊 I》（2026-12-11）— 暈眩、易傷、處刑官方定義"
+  },
+  "영문 위키백과 — Grand Theft Auto VI (2026-12-10 갱신)": {
+   "en": "English Wikipedia — Grand Theft Auto VI (updated 2026-12-10)",
+   "zh-Hant": "英文維基百科 — Grand Theft Auto VI（2026-12-10 更新）"
+  },
+  "코타쿠 — GTA 6 온라인 모드 보도 (2026-12-09, 익명 소식통)": {
+   "en": "Kotaku — GTA 6 online mode report (2026-12-09, anonymous sources)",
+   "zh-Hant": "Kotaku — GTA 6 線上模式報導（2026-12-09，匿名消息人士）"
+  },
+  "테이크투 인터랙티브 — 예약 판매 보도자료 (2026-06-24)": {
+   "en": "Take-Two Interactive — pre-order press release (2026-06-24)",
+   "zh-Hant": "Take-Two Interactive — 預購新聞稿（2026-06-24）"
+  },
+  "테이크투 인터랙티브 — 출시 보도자료 (2026-11-19)": {
+   "en": "Take-Two Interactive — launch press release (2026-11-19)",
+   "zh-Hant": "Take-Two Interactive — 上市新聞稿（2026-11-19）"
+  },
+  "플레이스테이션 — Grand Theft Auto VI 게임 페이지": {
+   "en": "PlayStation — Grand Theft Auto VI game page",
+   "zh-Hant": "PlayStation — Grand Theft Auto VI 遊戲頁面"
+  },
+  "SilverPalace.life 적 DB — 게이트 보스 4종 난이도·등장처 (2026-12-15 갱신)": {
+   "en": "SilverPalace.life enemy DB — gauntlet boss levels and appearances (updated 15 Dec 2026)",
+   "zh-Hant": "SilverPalace.life 敵人資料庫 — 關卡首領等級與出沒處（2026-12-15 更新）"
+  },
+  "Silver Palace Meta 적 DB — 구리 손가락 내성 (2026-12-14 확인)": {
+   "en": "Silver Palace Meta enemy DB — Copper Finger resistances (checked 14 Dec 2026)",
+   "zh-Hant": "Silver Palace Meta 敵人資料庫 — 銅指抗性（2026-12-14 確認）"
+  },
+  "Silver Palace Meta 적 DB — 장검 전문가·아비우스·테일브레이크 내성 (2026-12-14 확인)": {
+   "en": "Silver Palace Meta enemy DB — Longblade Specialist, Avius and Tailbreak resistances (checked 14 Dec 2026)",
+   "zh-Hant": "Silver Palace Meta 敵人資料庫 — 長劍專家、Avius、Tailbreak 抗性（2026-12-14 確認）"
+  },
+  "GM Treks 보스 가이드 (2026-12-15) — 공통 루프와 내성 규칙": {
+   "en": "GM Treks boss guide (15 Dec 2026) — universal loop and resistance rules",
+   "zh-Hant": "GM Treks 首領攻略（2026-12-15）— 通用循環與抗性規則"
+  },
+  "Prydwen.gg 리세마라 가이드 (2026-12-14)": {
+   "en": "Prydwen.gg reroll guide (14 Dec 2026)",
+   "zh-Hant": "Prydwen.gg 刷首抽攻略（2026-12-14）"
+  },
+  "StashGG 리세마라 가이드 — 리세 목표·무료 캐릭터 (2026-12-15 갱신)": {
+   "en": "StashGG reroll guide — targets and free characters (updated 15 Dec 2026)",
+   "zh-Hant": "StashGG 刷首抽攻略 — 目標與免費角色（2026-12-15 更新）"
+  },
+  "Tooltip.gg 리세마라 가이드 (2026-12-14 확인)": {
+   "en": "Tooltip.gg reroll guide (checked 14 Dec 2026)",
+   "zh-Hant": "Tooltip.gg 刷首抽攻略（2026-12-14 確認）"
+  },
+  "실팰지지 SPGG 리세마라·데뷔 공연 (한국어, 2026-12-14)": {
+   "en": "SPGG reroll and debut banner page (Korean, 14 Dec 2026)",
+   "zh-Hant": "SPGG 刷首抽與出道卡池頁（韓文，2026-12-14）"
+  },
+  "Silver Palace Lab 리세마라·소요 시간·티어 (2026-12-15 갱신)": {
+   "en": "Silver Palace Lab reroll, attempt time and tier list (updated 15 Dec 2026)",
+   "zh-Hant": "Silver Palace Lab 刷首抽、耗時與強度榜（2026-12-15 更新）"
+  },
+  "Silver Palace Calc 리세마라 실측·초보자 50연 파티 (2026-12-15 갱신)": {
+   "en": "Silver Palace Calc measured reroll and beginner 50-pull parties (updated 15 Dec 2026)",
+   "zh-Hant": "Silver Palace Calc 刷首抽實測與新手 50 抽隊伍（2026-12-15 更新）"
+  },
+  "Game8 리세마라 티어·가이드 (2026-12-14)": {
+   "en": "Game8 reroll tier list and guide (14 Dec 2026)",
+   "zh-Hant": "Game8 刷首抽強度榜與攻略（2026-12-14）"
+  },
+  "게임조선 2026-12-15 — 통상 5성 뽑기 우선순위": {
+   "en": "Game Chosun, 15 Dec 2026 — pull priority among standard 5-stars",
+   "zh-Hant": "Game Chosun 2026-12-15 — 常駐 5 星抽取優先度"
   }
+ }
 }

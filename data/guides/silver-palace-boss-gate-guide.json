@@ -3,7 +3,15 @@
  "game": null,
  "published_at": "2026-12-16",
  "updated_at": "2026-12-16",
- "tags": ["silver-palace", "boss", "gauntlet", "gate", "resistance", "implements", "farm"],
+ "tags": [
+  "silver-palace",
+  "boss",
+  "gauntlet",
+  "gate",
+  "resistance",
+  "implements",
+  "farm"
+ ],
  "title": {
   "ko": "실버 팰리스 보스 12종 패턴·약점 속성 & 게이트 8종 클리어 공략 (1.0)",
   "en": "Silver Palace bosses and gauntlets — all 12 boss patterns, resistances and all 8 gauntlet clears (1.0)",
@@ -87,25 +95,73 @@
     {
      "type": "table",
      "head": [
-      {"ko": "내성", "en": "Resistance", "zh-Hant": "抗性"},
-      {"ko": "들어가는 피해", "en": "Damage that lands", "zh-Hant": "實際傷害"},
-      {"ko": "실전 판단", "en": "What to do", "zh-Hant": "實戰判斷"}
+      {
+       "ko": "내성",
+       "en": "Resistance",
+       "zh-Hant": "抗性"
+      },
+      {
+       "ko": "들어가는 피해",
+       "en": "Damage that lands",
+       "zh-Hant": "實際傷害"
+      },
+      {
+       "ko": "실전 판단",
+       "en": "What to do",
+       "zh-Hant": "實戰判斷"
+      }
      ],
      "rows": [
       [
-       {"ko": "40% — 그 보스가 올린 한 속성", "en": "40%: the one attribute a boss has raised", "zh-Hant": "40%：該首領拉高的那一種"},
-       {"ko": "원시 피해의 60%", "en": "60% of raw damage", "zh-Hant": "原始傷害的 60%"},
-       {"ko": "그 속성을 주력으로 데려가지 않습니다. 딜러를 바꾸는 편이 장비 한 단계보다 큽니다.", "en": "Do not bring that attribute as your carry; swapping the carry beats a gear step.", "zh-Hant": "不要把該屬性當主輸出，換角色比升一階裝備更有效。"}
+       {
+        "ko": "40% — 그 보스가 올린 한 속성",
+        "en": "40%: the one attribute a boss has raised",
+        "zh-Hant": "40%：該首領拉高的那一種"
+       },
+       {
+        "ko": "원시 피해의 60%",
+        "en": "60% of raw damage",
+        "zh-Hant": "原始傷害的 60%"
+       },
+       {
+        "ko": "그 속성을 주력으로 데려가지 않습니다. 딜러를 바꾸는 편이 장비 한 단계보다 큽니다.",
+        "en": "Do not bring that attribute as your carry; swapping the carry beats a gear step.",
+        "zh-Hant": "不要把該屬性當主輸出，換角色比升一階裝備更有效。"
+       }
       ],
       [
-       {"ko": "10% — 나머지 여섯 속성(바닥값)", "en": "10%: the other six attributes at the floor", "zh-Hant": "10%：其餘六種（基礎值）"},
-       {"ko": "원시 피해의 90%", "en": "90% of raw damage", "zh-Hant": "原始傷害的 90%"},
-       {"ko": "어느 속성이든 무난합니다. 파티 시너지와 역할을 먼저 봅니다.", "en": "Any of them is fine; pick by party synergy and role instead.", "zh-Hant": "任何一種都行，優先看隊伍協同與定位。"}
+       {
+        "ko": "10% — 나머지 여섯 속성(바닥값)",
+        "en": "10%: the other six attributes at the floor",
+        "zh-Hant": "10%：其餘六種（基礎值）"
+       },
+       {
+        "ko": "원시 피해의 90%",
+        "en": "90% of raw damage",
+        "zh-Hant": "原始傷害的 90%"
+       },
+       {
+        "ko": "어느 속성이든 무난합니다. 파티 시너지와 역할을 먼저 봅니다.",
+        "en": "Any of them is fine; pick by party synergy and role instead.",
+        "zh-Hant": "任何一種都行，優先看隊伍協同與定位。"
+       }
       ],
       [
-       {"ko": "30% — 예외값(야성의 집행자 연소)", "en": "30%: the exception (Savage Enforcer, Ignis)", "zh-Hant": "30%：例外值（野性執行者，燃燒）"},
-       {"ko": "40%보다는 덜 깎이지만 여전히 손해", "en": "Less punishing than 40% but still a loss", "zh-Hant": "比 40% 輕，但仍是損失"},
-       {"ko": "보스 표준(40%)보다 낮은 예외값입니다. 연소 주력이면 그래도 다른 속성이 낫습니다.", "en": "An exception below the 40% boss standard; an Ignis carry is still better swapped out.", "zh-Hant": "低於首領標準（40%）的例外值，若主輸出是燃燒，換屬性仍較好。"}
+       {
+        "ko": "30% — 예외값(야성의 집행자 연소)",
+        "en": "30%: the exception (Savage Enforcer, Ignis)",
+        "zh-Hant": "30%：例外值（野性執行者，燃燒）"
+       },
+       {
+        "ko": "40%보다는 덜 깎이지만 여전히 손해",
+        "en": "Less punishing than 40% but still a loss",
+        "zh-Hant": "比 40% 輕，但仍是損失"
+       },
+       {
+        "ko": "보스 표준(40%)보다 낮은 예외값입니다. 연소 주력이면 그래도 다른 속성이 낫습니다.",
+        "en": "An exception below the 40% boss standard; an Ignis carry is still better swapped out.",
+        "zh-Hant": "低於首領標準（40%）的例外值，若主輸出是燃燒，換屬性仍較好。"
+       }
       ]
      ]
     },
@@ -146,96 +202,356 @@
     {
      "type": "table",
      "head": [
-      {"ko": "보스", "en": "Boss", "zh-Hant": "首領"},
-      {"ko": "40% 내성 · 테너시티", "en": "40% resist and Tenacity", "zh-Hant": "40% 抗性・韌性"},
-      {"ko": "패턴과 신호", "en": "Pattern and signal", "zh-Hant": "招式與訊號"},
-      {"ko": "대응", "en": "Answer", "zh-Hant": "應對"},
-      {"ko": "만나는 곳", "en": "Where", "zh-Hant": "出現場所"}
+      {
+       "ko": "보스",
+       "en": "Boss",
+       "zh-Hant": "首領"
+      },
+      {
+       "ko": "40% 내성 · 테너시티",
+       "en": "40% resist and Tenacity",
+       "zh-Hant": "40% 抗性・韌性"
+      },
+      {
+       "ko": "패턴과 신호",
+       "en": "Pattern and signal",
+       "zh-Hant": "招式與訊號"
+      },
+      {
+       "ko": "대응",
+       "en": "Answer",
+       "zh-Hant": "應對"
+      },
+      {
+       "ko": "만나는 곳",
+       "en": "Where",
+       "zh-Hant": "出現場所"
+      }
      ],
      "rows": [
       [
-       {"ko": "삶과 죽음 (Vita et Mors)", "en": "Vita et Mors", "zh-Hant": "生與死"},
-       {"ko": "정화 · 높음(끊기 불가)", "en": "Alba; high, unbreakable", "zh-Hant": "淨化・高（無法打斷）"},
-       {"ko": "두 형체가 HP 한 줄을 공유하고, 한쪽은 근접으로 바닥을 쓸고 다른 쪽은 원거리에서 쏩니다. 두 공격이 겹치는 순간이 유일한 위험 구간입니다.", "en": "Two bodies share one HP bar: one sweeps the floor in melee, the other fires from range. The only dangerous window is when both attacks overlap.", "zh-Hant": "兩個形體共用一條 HP 條，一個近戰掃地、一個遠程射擊。唯一危險的區間是兩者攻擊重疊時。"},
-       {"ko": "패링과 회피만 깔끔하게. 브레이커를 넣을 이유가 없고(게이지 4,000·7회), 사실상 패링 교습장입니다.", "en": "Clean parry and dodge only; there is no reason for a Breaker (4,000 gauge, 7 staggers). This is effectively the parry tutorial.", "zh-Hant": "只求乾淨的招架與閃避；沒有帶破防的理由（暈眩條 4,000・7 次），本質是招架教學。"},
-       {"ko": "프롤로그 · 사건 회고 「영원과 찰나」", "en": "Prologue; Case Review: The Eternal and the Ephemeral", "zh-Hant": "序幕、案件回顧「永恆與剎那」"}
+       {
+        "ko": "삶과 죽음 (Vita et Mors)",
+        "en": "Vita et Mors",
+        "zh-Hant": "生與死"
+       },
+       {
+        "ko": "정화 · 높음(끊기 불가)",
+        "en": "Alba; high, unbreakable",
+        "zh-Hant": "淨化・高（無法打斷）"
+       },
+       {
+        "ko": "두 형체가 HP 한 줄을 공유하고, 한쪽은 근접으로 바닥을 쓸고 다른 쪽은 원거리에서 쏩니다. 두 공격이 겹치는 순간이 유일한 위험 구간입니다.",
+        "en": "Two bodies share one HP bar: one sweeps the floor in melee, the other fires from range. The only dangerous window is when both attacks overlap.",
+        "zh-Hant": "兩個形體共用一條 HP 條，一個近戰掃地、一個遠程射擊。唯一危險的區間是兩者攻擊重疊時。"
+       },
+       {
+        "ko": "패링과 회피만 깔끔하게. 브레이커를 넣을 이유가 없고(게이지 4,000·7회), 사실상 패링 교습장입니다.",
+        "en": "Clean parry and dodge only; there is no reason for a Breaker (4,000 gauge, 7 staggers). This is effectively the parry tutorial.",
+        "zh-Hant": "只求乾淨的招架與閃避；沒有帶破防的理由（暈眩條 4,000・7 次），本質是招架教學。"
+       },
+       {
+        "ko": "프롤로그 · 사건 회고 「영원과 찰나」",
+        "en": "Prologue; Case Review: The Eternal and the Ephemeral",
+        "zh-Hant": "序幕、案件回顧「永恆與剎那」"
+       }
       ],
       [
-       {"ko": "「신데렐라」(애슐리)", "en": "Cinderella (Ashley)", "zh-Hant": "「灰姑娘」（Ashley）"},
-       {"ko": "연소 · 보통", "en": "Ignis; standard", "zh-Hant": "燃燒・普通"},
-       {"ko": "1페이즈는 백마 두 마리가 끄는 호박 마차가 전장을 가로지릅니다. 2페이즈는 불의 검 연타와 기총을 번갈아 씁니다.", "en": "Phase one charges a pumpkin carriage pulled by two white horses across the arena; phase two alternates a burning sword combo with a machine gun.", "zh-Hant": "第一階段是白馬南瓜馬車橫越場地；第二階段火焰長劍連擊與機槍交替。"},
-       {"ko": "마차는 진로에서 옆으로 비키고, 검 구간에는 붙어 다단 패링, 총을 들면 옆으로 움직여 사선을 벗어납니다.", "en": "Step sideways out of the carriage lane, close in to parry the sword combo, and strafe out of the line of fire when the gun comes up.", "zh-Hant": "馬車來時橫向離開路線，長劍時貼身多段招架，舉槍時橫移離開火線。"},
-       {"ko": "스토리 · 사건 회고 「이별과 재」", "en": "Story; Case Review: Farewells and Cinders", "zh-Hant": "主線、案件回顧「離別與灰燼」"}
+       {
+        "ko": "「신데렐라」(애슐리)",
+        "en": "Cinderella (Ashley)",
+        "zh-Hant": "「灰姑娘」（Ashley）"
+       },
+       {
+        "ko": "연소 · 보통",
+        "en": "Ignis; standard",
+        "zh-Hant": "燃燒・普通"
+       },
+       {
+        "ko": "1페이즈는 백마 두 마리가 끄는 호박 마차가 전장을 가로지릅니다. 2페이즈는 불의 검 연타와 기총을 번갈아 씁니다.",
+        "en": "Phase one charges a pumpkin carriage pulled by two white horses across the arena; phase two alternates a burning sword combo with a machine gun.",
+        "zh-Hant": "第一階段是白馬南瓜馬車橫越場地；第二階段火焰長劍連擊與機槍交替。"
+       },
+       {
+        "ko": "마차는 진로에서 옆으로 비키고, 검 구간에는 붙어 다단 패링, 총을 들면 옆으로 움직여 사선을 벗어납니다.",
+        "en": "Step sideways out of the carriage lane, close in to parry the sword combo, and strafe out of the line of fire when the gun comes up.",
+        "zh-Hant": "馬車來時橫向離開路線，長劍時貼身多段招架，舉槍時橫移離開火線。"
+       },
+       {
+        "ko": "스토리 · 사건 회고 「이별과 재」",
+        "en": "Story; Case Review: Farewells and Cinders",
+        "zh-Hant": "主線、案件回顧「離別與灰燼」"
+       }
       ],
       [
-       {"ko": "렉스·감독관", "en": "Rex, the Superintendent", "zh-Hant": "Rex・督察"},
-       {"ko": "전격 · 보통", "en": "Fulmen; standard", "zh-Hant": "電擊・普通"},
-       {"ko": "곤봉 연타가 빠르게 이어지고 경찰견 두 마리가 옆에서 압박합니다. 연타가 곧 스턴 공급원입니다.", "en": "Baton flurries come fast with two police dogs pressuring from the side; the flurry itself is your Stun supply.", "zh-Hant": "警棍連擊很快，兩隻警犬在側邊施壓；那串連擊本身就是暈眩來源。"},
-       {"ko": "뒤로 물러나지 말고 자리를 지키며 연타 전체를 패링하고, 패링 카운터까지 넣습니다.", "en": "Hold your ground instead of backing off, parry the whole chain, then add Parry Counters.", "zh-Hant": "不要後退，站穩把整串接下來，再補招架反擊。"},
-       {"ko": "스토리 결투 · 게이트 「감독」", "en": "Story duel; Superintendence gauntlet", "zh-Hant": "主線決鬥、關卡「督察」"}
+       {
+        "ko": "렉스·감독관",
+        "en": "Rex, the Superintendent",
+        "zh-Hant": "Rex・督察"
+       },
+       {
+        "ko": "전격 · 보통",
+        "en": "Fulmen; standard",
+        "zh-Hant": "電擊・普通"
+       },
+       {
+        "ko": "곤봉 연타가 빠르게 이어지고 경찰견 두 마리가 옆에서 압박합니다. 연타가 곧 스턴 공급원입니다.",
+        "en": "Baton flurries come fast with two police dogs pressuring from the side; the flurry itself is your Stun supply.",
+        "zh-Hant": "警棍連擊很快，兩隻警犬在側邊施壓；那串連擊本身就是暈眩來源。"
+       },
+       {
+        "ko": "뒤로 물러나지 말고 자리를 지키며 연타 전체를 패링하고, 패링 카운터까지 넣습니다.",
+        "en": "Hold your ground instead of backing off, parry the whole chain, then add Parry Counters.",
+        "zh-Hant": "不要後退，站穩把整串接下來，再補招架反擊。"
+       },
+       {
+        "ko": "스토리 결투 · 게이트 「감독」",
+        "en": "Story duel; Superintendence gauntlet",
+        "zh-Hant": "主線決鬥、關卡「督察」"
+       }
       ],
       [
-       {"ko": "불량아 3인방 (알렉스·보보·카이사르)", "en": "The Unruly Trio (Alex, Bobo, Caesar)", "zh-Hant": "不良三人組（Alex、Bobo、Caesar）"},
-       {"ko": "전격 · 낮음", "en": "Fulmen; low", "zh-Hant": "電擊・低"},
-       {"ko": "공유 보스 바 아래에 각자 HP 바가 따로 있고, 셋이 사방에서 들어옵니다.", "en": "Each has its own HP bar under the shared boss bar and all three close in from different sides.", "zh-Hant": "共用首領條下三人各有 HP 條，三人從不同方向逼近。"},
-       {"ko": "신시아 2세 같은 군중 제어로 셋을 한 점에 모은 뒤 범위 끊기로 한꺼번에 스턴. 셋 다 화면 안에 두는 것이 생존 규칙입니다.", "en": "Group them with crowd control such as Cynthia II, then break all three with AoE. Keeping all three on screen is the survival rule.", "zh-Hant": "用 Cynthia II 之類控場把三人聚到一點，再以範圍削韌一次打暈。把三人留在畫面內是生存守則。"},
-       {"ko": "스토리 · 게이트 「반란」", "en": "Story; Rebels' Turmoil gauntlet", "zh-Hant": "主線、關卡「叛亂」"}
+       {
+        "ko": "불량아 3인방 (알렉스·보보·카이사르)",
+        "en": "The Unruly Trio (Alex, Bobo, Caesar)",
+        "zh-Hant": "不良三人組（Alex、Bobo、Caesar）"
+       },
+       {
+        "ko": "전격 · 낮음",
+        "en": "Fulmen; low",
+        "zh-Hant": "電擊・低"
+       },
+       {
+        "ko": "공유 보스 바 아래에 각자 HP 바가 따로 있고, 셋이 사방에서 들어옵니다.",
+        "en": "Each has its own HP bar under the shared boss bar and all three close in from different sides.",
+        "zh-Hant": "共用首領條下三人各有 HP 條，三人從不同方向逼近。"
+       },
+       {
+        "ko": "신시아 2세 같은 군중 제어로 셋을 한 점에 모은 뒤 범위 끊기로 한꺼번에 스턴. 셋 다 화면 안에 두는 것이 생존 규칙입니다.",
+        "en": "Group them with crowd control such as Cynthia II, then break all three with AoE. Keeping all three on screen is the survival rule.",
+        "zh-Hant": "用 Cynthia II 之類控場把三人聚到一點，再以範圍削韌一次打暈。把三人留在畫面內是生存守則。"
+       },
+       {
+        "ko": "스토리 · 게이트 「반란」",
+        "en": "Story; Rebels' Turmoil gauntlet",
+        "zh-Hant": "主線、關卡「叛亂」"
+       }
       ],
       [
-       {"ko": "매니저 & 감독관", "en": "Manager and Supervisor", "zh-Hant": "經理與主管"},
-       {"ko": "전격 + 연소 · 보통", "en": "Fulmen and Ignis; standard", "zh-Hant": "電擊＋燃燒・普通"},
-       {"ko": "2인 보스인데 내성이 전격과 연소로 갈라져 있어, 어떤 단일 속성 주력이든 한 명에게 손해입니다. 무거운 기술의 준비 동작이 깁니다.", "en": "A paired fight with resistances split between Fulmen and Ignis, so any single-attribute carry loses to one of them. Heavy moves have long wind-ups.", "zh-Hant": "雙首領且抗性分為電擊與燃燒，任何單一屬性主輸出都會對其中一人吃虧。重招準備動作很長。"},
-       {"ko": "가장자리를 돌며 둘 사이에 서지 않기. 응결(벤담·그라티아)이나 중력(탐정)이면 두 내성을 다 피하고, 한 명이 준비할 때 다른 쪽을 칩니다.", "en": "Circle the edge and never stand between them. Glacies (Bentham, Gratia) or Gravitas (the Detective) dodges both resistances; punish the other one during a wind-up.", "zh-Hant": "沿邊緣繞行、不站在兩人之間。凝結（Bentham、Gratia）或重力（偵探）可同時避開兩種抗性，趁一人準備時打另一人。"},
-       {"ko": "스토리 기계실", "en": "Story, machinery hall", "zh-Hant": "主線機械廳"}
+       {
+        "ko": "매니저 & 감독관",
+        "en": "Manager and Supervisor",
+        "zh-Hant": "經理與主管"
+       },
+       {
+        "ko": "전격 + 연소 · 보통",
+        "en": "Fulmen and Ignis; standard",
+        "zh-Hant": "電擊＋燃燒・普通"
+       },
+       {
+        "ko": "2인 보스인데 내성이 전격과 연소로 갈라져 있어, 어떤 단일 속성 주력이든 한 명에게 손해입니다. 무거운 기술의 준비 동작이 깁니다.",
+        "en": "A paired fight with resistances split between Fulmen and Ignis, so any single-attribute carry loses to one of them. Heavy moves have long wind-ups.",
+        "zh-Hant": "雙首領且抗性分為電擊與燃燒，任何單一屬性主輸出都會對其中一人吃虧。重招準備動作很長。"
+       },
+       {
+        "ko": "가장자리를 돌며 둘 사이에 서지 않기. 응결(벤담·그라티아)이나 중력(탐정)이면 두 내성을 다 피하고, 한 명이 준비할 때 다른 쪽을 칩니다.",
+        "en": "Circle the edge and never stand between them. Glacies (Bentham, Gratia) or Gravitas (the Detective) dodges both resistances; punish the other one during a wind-up.",
+        "zh-Hant": "沿邊緣繞行、不站在兩人之間。凝結（Bentham、Gratia）或重力（偵探）可同時避開兩種抗性，趁一人準備時打另一人。"
+       },
+       {
+        "ko": "스토리 기계실",
+        "en": "Story, machinery hall",
+        "zh-Hant": "主線機械廳"
+       }
       ],
       [
-       {"ko": "무혼 경 (Soulless Lord)", "en": "Soulless Lord", "zh-Hant": "無魂爵"},
-       {"ko": "정화 · 보통", "en": "Alba; standard", "zh-Hant": "淨化・普通"},
-       {"ko": "속이 빈 거대 석상. 내려찍기 준비 동작이 길게 늘어져 일찍 패링하면 그대로 맞고, 2페이즈에서 빙의된 형태로 바뀝니다.", "en": "A giant hollow statue: the overhead slam has a long delayed wind-up that punishes an early parry, and phase two shifts into a possessed form.", "zh-Hant": "中空巨大石像。下砸準備動作刻意拉長，提早招架就會吃招；第二階段轉為附身形態。"},
-       {"ko": "손이 땅에 닿기 직전 노랑 신호에 맞춰 패링. 전격·연소 딜러가 답입니다.", "en": "Press on the yellow flash just before the hand lands; a Fulmen or Ignis carry is the answer.", "zh-Hant": "等手快觸地前的黃光再按；答案是電擊或燃燒主輸出。"},
-       {"ko": "스토리 · 사고 실험 10번 상단", "en": "Story; Thought Experiment room 10 top", "zh-Hant": "主線、思想實驗第 10 間上半"}
+       {
+        "ko": "무혼 경 (Soulless Lord)",
+        "en": "Soulless Lord",
+        "zh-Hant": "無魂爵"
+       },
+       {
+        "ko": "정화 · 보통",
+        "en": "Alba; standard",
+        "zh-Hant": "淨化・普通"
+       },
+       {
+        "ko": "속이 빈 거대 석상. 내려찍기 준비 동작이 길게 늘어져 일찍 패링하면 그대로 맞고, 2페이즈에서 빙의된 형태로 바뀝니다.",
+        "en": "A giant hollow statue: the overhead slam has a long delayed wind-up that punishes an early parry, and phase two shifts into a possessed form.",
+        "zh-Hant": "中空巨大石像。下砸準備動作刻意拉長，提早招架就會吃招；第二階段轉為附身形態。"
+       },
+       {
+        "ko": "손이 땅에 닿기 직전 노랑 신호에 맞춰 패링. 전격·연소 딜러가 답입니다.",
+        "en": "Press on the yellow flash just before the hand lands; a Fulmen or Ignis carry is the answer.",
+        "zh-Hant": "等手快觸地前的黃光再按；答案是電擊或燃燒主輸出。"
+       },
+       {
+        "ko": "스토리 · 사고 실험 10번 상단",
+        "en": "Story; Thought Experiment room 10 top",
+        "zh-Hant": "主線、思想實驗第 10 間上半"
+       }
       ],
       [
-       {"ko": "훈장 기사 (Medallion Knight)", "en": "Medallion Knight", "zh-Hant": "勳章騎士"},
-       {"ko": "정화 · 보통", "en": "Alba; standard", "zh-Hant": "淨化・普通"},
-       {"ko": "광장의 기마 보스. 긴 돌진으로 거리를 벌리고, 베타 영상에는 1분 30초 제한이 찍혀 있었습니다.", "en": "A mounted boss in the plaza that opens distance with long charges; beta footage showed a 90-second timer.", "zh-Hant": "廣場上的騎乘首領，用長距離衝刺拉開距離；封測影片顯示 90 秒限制。"},
-       {"ko": "돌진을 흘리고 방향을 못 잡는 후딜레이에 붙어 지속 딜. 한 방 버스트가 아니라 스턴-처형 사이클 유지가 핵심입니다.", "en": "Slip the charges and punish the recovery with sustained damage; this is not a burst race, and keeping the stun-to-Execution cycle alive is the point.", "zh-Hant": "閃過衝刺，在無法轉向的硬直期持續輸出；不是爆發競速，維持暈眩—處刑循環才是關鍵。"},
-       {"ko": "스토리 광장 · 게이트 「기사의 창」", "en": "Story plaza; Knightly Joust gauntlet", "zh-Hant": "主線廣場、關卡「騎士長槍」"}
+       {
+        "ko": "훈장 기사 (Medallion Knight)",
+        "en": "Medallion Knight",
+        "zh-Hant": "勳章騎士"
+       },
+       {
+        "ko": "정화 · 보통",
+        "en": "Alba; standard",
+        "zh-Hant": "淨化・普通"
+       },
+       {
+        "ko": "광장의 기마 보스. 긴 돌진으로 거리를 벌리고, 베타 영상에는 1분 30초 제한이 찍혀 있었습니다.",
+        "en": "A mounted boss in the plaza that opens distance with long charges; beta footage showed a 90-second timer.",
+        "zh-Hant": "廣場上的騎乘首領，用長距離衝刺拉開距離；封測影片顯示 90 秒限制。"
+       },
+       {
+        "ko": "돌진을 흘리고 방향을 못 잡는 후딜레이에 붙어 지속 딜. 한 방 버스트가 아니라 스턴-처형 사이클 유지가 핵심입니다.",
+        "en": "Slip the charges and punish the recovery with sustained damage; this is not a burst race, and keeping the stun-to-Execution cycle alive is the point.",
+        "zh-Hant": "閃過衝刺，在無法轉向的硬直期持續輸出；不是爆發競速，維持暈眩—處刑循環才是關鍵。"
+       },
+       {
+        "ko": "스토리 광장 · 게이트 「기사의 창」",
+        "en": "Story plaza; Knightly Joust gauntlet",
+        "zh-Hant": "主線廣場、關卡「騎士長槍」"
+       }
       ],
       [
-       {"ko": "골목 대장·쿼터백", "en": "Street Tyrant Quarterback", "zh-Hant": "街頭霸王・四分衛"},
-       {"ko": "연소 · 보통", "en": "Ignis; standard", "zh-Hant": "燃燒・普通"},
-       {"ko": "긴 돌진 하나에 공격이 실려 있습니다. 돌진을 흘리면 다음 수가 없습니다.", "en": "Almost everything rides on one long dash; slip it and the boss has little follow-up.", "zh-Hant": "攻擊幾乎都掛在一次長衝刺上，閃過之後就沒什麼後手。"},
-       {"ko": "돌진을 흘리고 후딜레이에 붙어서 때립니다.", "en": "Slip the dash and punish the recovery.", "zh-Hant": "閃過衝刺，趁硬直輸出。"},
-       {"ko": "스토리 정예", "en": "Story elite", "zh-Hant": "主線精英"}
+       {
+        "ko": "골목 대장·쿼터백",
+        "en": "Street Tyrant Quarterback",
+        "zh-Hant": "街頭霸王・四分衛"
+       },
+       {
+        "ko": "연소 · 보통",
+        "en": "Ignis; standard",
+        "zh-Hant": "燃燒・普通"
+       },
+       {
+        "ko": "긴 돌진 하나에 공격이 실려 있습니다. 돌진을 흘리면 다음 수가 없습니다.",
+        "en": "Almost everything rides on one long dash; slip it and the boss has little follow-up.",
+        "zh-Hant": "攻擊幾乎都掛在一次長衝刺上，閃過之後就沒什麼後手。"
+       },
+       {
+        "ko": "돌진을 흘리고 후딜레이에 붙어서 때립니다.",
+        "en": "Slip the dash and punish the recovery.",
+        "zh-Hant": "閃過衝刺，趁硬直輸出。"
+       },
+       {
+        "ko": "스토리 정예",
+        "en": "Story elite",
+        "zh-Hant": "主線精英"
+       }
       ],
       [
-       {"ko": "피맺힌 콘도르 (Bloodweeper Vulture)", "en": "Bloodweeper Vulture", "zh-Hant": "血淚禿鷹"},
-       {"ko": "응결 · 높음", "en": "Glacies; high", "zh-Hant": "凝結・高"},
-       {"ko": "패링을 잘해도 스턴 게이지가 거의 차지 않고, 끊기 저항 페이즈에서는 더 안 찹니다.", "en": "Even clean parries barely move the gauge, and interruption-resist phases move it less.", "zh-Hant": "即使招架精準暈眩條也幾乎不動，打斷抗性階段更不動。"},
-       {"ko": "브레이커를 빼고 그 자리를 서포터·생존으로 바꿔 버프와 순수 피해로 밀어붙입니다.", "en": "Drop the Breaker for a support or sustain slot and push with buffs and raw damage.", "zh-Hant": "換掉破防，改成輔助或生存位，用增益與純傷害推進。"},
-       {"ko": "스토리 정예", "en": "Story elite", "zh-Hant": "主線精英"}
+       {
+        "ko": "피맺힌 콘도르 (Bloodweeper Vulture)",
+        "en": "Bloodweeper Vulture",
+        "zh-Hant": "血淚禿鷹"
+       },
+       {
+        "ko": "응결 · 높음",
+        "en": "Glacies; high",
+        "zh-Hant": "凝結・高"
+       },
+       {
+        "ko": "패링을 잘해도 스턴 게이지가 거의 차지 않고, 끊기 저항 페이즈에서는 더 안 찹니다.",
+        "en": "Even clean parries barely move the gauge, and interruption-resist phases move it less.",
+        "zh-Hant": "即使招架精準暈眩條也幾乎不動，打斷抗性階段更不動。"
+       },
+       {
+        "ko": "브레이커를 빼고 그 자리를 서포터·생존으로 바꿔 버프와 순수 피해로 밀어붙입니다.",
+        "en": "Drop the Breaker for a support or sustain slot and push with buffs and raw damage.",
+        "zh-Hant": "換掉破防，改成輔助或生存位，用增益與純傷害推進。"
+       },
+       {
+        "ko": "스토리 정예",
+        "en": "Story elite",
+        "zh-Hant": "主線精英"
+       }
       ],
       [
-       {"ko": "붉은 거미 (Redback Spider)", "en": "Redback Spider", "zh-Hant": "紅蜘蛛"},
-       {"ko": "방사 · 낮음", "en": "Radiatio; low", "zh-Hant": "放射・低"},
-       {"ko": "패링만으로도 게이지가 빨리 차는데, 보안부 대장이라 주변을 정리하며 들어옵니다.", "en": "Parries alone move the gauge fast, and as Security Captain it brings adds to clear first.", "zh-Hant": "光靠招架暈眩條就漲得快；身為保安隊長，會帶著雜兵進場。"},
-       {"ko": "브레이커를 붙여 스턴을 고정하고, 스턴 중 몇 대 더 때려 취약 배율을 올린 뒤 처형합니다.", "en": "Add a Breaker to stun-lock, extend the stun for Vulnerability, then commit the Execution.", "zh-Hant": "帶破防鎖暈，暈眩中多打幾下提高易傷倍率後再處刑。"},
-       {"ko": "스토리 정예", "en": "Story elite", "zh-Hant": "主線精英"}
+       {
+        "ko": "붉은 거미 (Redback Spider)",
+        "en": "Redback Spider",
+        "zh-Hant": "紅蜘蛛"
+       },
+       {
+        "ko": "방사 · 낮음",
+        "en": "Radiatio; low",
+        "zh-Hant": "放射・低"
+       },
+       {
+        "ko": "패링만으로도 게이지가 빨리 차는데, 보안부 대장이라 주변을 정리하며 들어옵니다.",
+        "en": "Parries alone move the gauge fast, and as Security Captain it brings adds to clear first.",
+        "zh-Hant": "光靠招架暈眩條就漲得快；身為保安隊長，會帶著雜兵進場。"
+       },
+       {
+        "ko": "브레이커를 붙여 스턴을 고정하고, 스턴 중 몇 대 더 때려 취약 배율을 올린 뒤 처형합니다.",
+        "en": "Add a Breaker to stun-lock, extend the stun for Vulnerability, then commit the Execution.",
+        "zh-Hant": "帶破防鎖暈，暈眩中多打幾下提高易傷倍率後再處刑。"
+       },
+       {
+        "ko": "스토리 정예",
+        "en": "Story elite",
+        "zh-Hant": "主線精英"
+       }
       ],
       [
-       {"ko": "탐식자 「글러튼」(Glutton)", "en": "The Devourer Glutton", "zh-Hant": "吞噬者 Glutton"},
-       {"ko": "전격 · 보스급 8,000(14회)", "en": "Fulmen; boss-sized 8,000 (14 staggers)", "zh-Hant": "電擊・首領級 8,000（14 次）"},
-       {"ko": "정예로 분류되지만 스턴 게이지가 보스급입니다. 오래 끌면 그만큼 얻어맞습니다.", "en": "Classed as an elite but carrying a boss-sized gauge: the longer it runs, the more you eat.", "zh-Hant": "分類為精英，暈眩條卻是首領級；拖越久挨打越多。"},
-       {"ko": "브레이커를 반드시 붙여 14회 경직을 빨리 채웁니다. 임플리먼트 해금 관문이니 여기서 막히면 파밍이 시작되지 않습니다.", "en": "Bring a Breaker and fill the 14 staggers fast; this is the gate to Implements, so being stuck here stops your farming entirely.", "zh-Hant": "務必帶破防，快速填滿 14 次。這是 Implement 的開關，卡在這裡就等於無法開始刷裝。"},
-       {"ko": "정신 돌파 I · 게이트 「늑대왕의 사냥」", "en": "Mental Breakthrough I; Wolf King's Hunt gauntlet", "zh-Hant": "精神突破 I、關卡「狼王之獵」"}
+       {
+        "ko": "탐식자 「글러튼」(Glutton)",
+        "en": "The Devourer Glutton",
+        "zh-Hant": "吞噬者 Glutton"
+       },
+       {
+        "ko": "전격 · 보스급 8,000(14회)",
+        "en": "Fulmen; boss-sized 8,000 (14 staggers)",
+        "zh-Hant": "電擊・首領級 8,000（14 次）"
+       },
+       {
+        "ko": "정예로 분류되지만 스턴 게이지가 보스급입니다. 오래 끌면 그만큼 얻어맞습니다.",
+        "en": "Classed as an elite but carrying a boss-sized gauge: the longer it runs, the more you eat.",
+        "zh-Hant": "分類為精英，暈眩條卻是首領級；拖越久挨打越多。"
+       },
+       {
+        "ko": "브레이커를 반드시 붙여 14회 경직을 빨리 채웁니다. 임플리먼트 해금 관문이니 여기서 막히면 파밍이 시작되지 않습니다.",
+        "en": "Bring a Breaker and fill the 14 staggers fast; this is the gate to Implements, so being stuck here stops your farming entirely.",
+        "zh-Hant": "務必帶破防，快速填滿 14 次。這是 Implement 的開關，卡在這裡就等於無法開始刷裝。"
+       },
+       {
+        "ko": "정신 돌파 I · 게이트 「늑대왕의 사냥」",
+        "en": "Mental Breakthrough I; Wolf King's Hunt gauntlet",
+        "zh-Hant": "精神突破 I、關卡「狼王之獵」"
+       }
       ],
       [
-       {"ko": "야성의 집행자 (Savage Enforcer)", "en": "Savage Enforcer", "zh-Hant": "野性執行者"},
-       {"ko": "연소 30% · 아주 낮음(한 번에 깨짐)", "en": "Ignis 30%; very low, one stagger", "zh-Hant": "燃燒 30%・極低（一次即破）"},
-       {"ko": "칼을 휘두르기 전 준비 동작이 있고, 첫 패링에 게이지가 한 번에 터집니다.", "en": "It winds up before swinging, and the first parry breaks the gauge outright.", "zh-Hant": "揮刀前有準備動作，第一次招架就把暈眩條打爆。"},
-       {"ko": "미리 거리를 벌렸다가 준비 동작에 맞춰 붙어 패링. 첫 패링을 놓치면 대부분의 이득을 잃습니다.", "en": "Make space first, then step in and parry on the wind-up; missing the first parry throws away most of the value.", "zh-Hant": "先拉開距離，再配合準備動作貼上招架；漏掉第一次招架就等於丟掉大半收益。"},
-       {"ko": "골목·부둣가 · 사고 실험 4번", "en": "Alleys and docks; Thought Experiment room 4", "zh-Hant": "巷弄與碼頭、思想實驗第 4 間"}
+       {
+        "ko": "야성의 집행자 (Savage Enforcer)",
+        "en": "Savage Enforcer",
+        "zh-Hant": "野性執行者"
+       },
+       {
+        "ko": "연소 30% · 아주 낮음(한 번에 깨짐)",
+        "en": "Ignis 30%; very low, one stagger",
+        "zh-Hant": "燃燒 30%・極低（一次即破）"
+       },
+       {
+        "ko": "칼을 휘두르기 전 준비 동작이 있고, 첫 패링에 게이지가 한 번에 터집니다.",
+        "en": "It winds up before swinging, and the first parry breaks the gauge outright.",
+        "zh-Hant": "揮刀前有準備動作，第一次招架就把暈眩條打爆。"
+       },
+       {
+        "ko": "미리 거리를 벌렸다가 준비 동작에 맞춰 붙어 패링. 첫 패링을 놓치면 대부분의 이득을 잃습니다.",
+        "en": "Make space first, then step in and parry on the wind-up; missing the first parry throws away most of the value.",
+        "zh-Hant": "先拉開距離，再配合準備動作貼上招架；漏掉第一次招架就等於丟掉大半收益。"
+       },
+       {
+        "ko": "골목·부둣가 · 사고 실험 4번",
+        "en": "Alleys and docks; Thought Experiment room 4",
+        "zh-Hant": "巷弄與碼頭、思想實驗第 4 間"
+       }
       ]
      ]
     },
@@ -260,67 +576,211 @@
     {
      "type": "p",
      "text": {
-      "ko": "게이트는 어젠다의 「임플리먼트 정비(Implement Overhaul)」에 모여 있고, 판당 활력 30에 세트 두 종이 섞여 나옵니다. 같은 세트를 두 번 노리면 한 판은 반드시 다른 세트가 나오므로, '이 게이트만 돌면 이 세트 하나는 확정'이라고 생각하는 편이 맞습니다. 아래 팀 칸은 그 게이트 보스의 40% 속성을 피하는 것을 전제로 적었습니다.",
-      "en": "The gauntlets sit under Implement Overhaul in the Agenda, cost 30 Vitality a run and mix two sets. Chasing one set means every other run feeds the other set, so treat a gauntlet as a guarantee for one set, not both. The team notes below assume you dodge that gauntlet boss's 40% attribute.",
-      "zh-Hant": "關卡集中在議程的「Implement 整備」，每場 30 活力、混掉兩種套裝。要刷同一套時，每隔一場必定掉另一套，所以把關卡看成「保證其中一套」比較實際。下方組隊欄以避開該關卡首領的 40% 屬性為前提。"
+      "ko": "게이트는 어젠다의 「임플리먼트 정비(Implement Overhaul)」에 모여 있고, 판당 활력 30에 세트 두 종이 섞여 나옵니다. 같은 세트를 두 번 노리면 한 판은 반드시 다른 세트가 나오므로, '이 게이트만 돌면 이 세트 하나는 확정'이라고 생각하는 편이 맞습니다. 아래 팀 칸은 40% 속성이 확인된 게이트는 그 속성을 피하는 것을, 출처가 갈리는 네 게이트는 입장 화면의 적 정보를 먼저 보는 것을 전제로 적었습니다.",
+      "en": "Gauntlets live under Agenda → Implement Overhaul, cost 30 Vitality a run, and always mix two implement sets. Because a second run for the same set must drop the other one, treat each gauntlet as 'one of these two sets is guaranteed'. The team notes assume you avoid the 40% attribute where it is confirmed, and read the enemy info on the entry screen for the four gauntlets whose tag is disputed.",
+      "zh-Hant": "關卡位於 Agenda → Implement Overhaul，每次 30 體力，兩套裝混合掉落。同一套裝再刷一場必定掉另一套，因此把每關當成「兩套之一保證」。隊伍欄位的前提是：已確認 40% 抗性的關卡避開該屬性，標示有爭議的四關先看入場畫面的敵人資訊。"
      }
     },
     {
      "type": "table",
      "head": [
-      {"ko": "게이트", "en": "Gauntlet", "zh-Hant": "關卡"},
-      {"ko": "보스 · 40% 내성", "en": "Boss and 40% resist", "zh-Hant": "首領・40% 抗性"},
-      {"ko": "드롭 세트 2종", "en": "Two sets that drop", "zh-Hant": "掉落套裝（兩套）"},
-      {"ko": "클리어 요령", "en": "How to clear it", "zh-Hant": "通關要點"}
+      {
+       "ko": "게이트",
+       "en": "Gauntlet",
+       "zh-Hant": "關卡"
+      },
+      {
+       "ko": "보스 · 40% 내성",
+       "en": "Boss and 40% resist",
+       "zh-Hant": "首領・40% 抗性"
+      },
+      {
+       "ko": "드롭 세트 2종",
+       "en": "Two sets that drop",
+       "zh-Hant": "掉落套裝（兩套）"
+      },
+      {
+       "ko": "클리어 요령",
+       "en": "How to clear it",
+       "zh-Hant": "通關要點"
+      }
      ],
      "rows": [
       [
-       {"ko": "늑대왕의 사냥", "en": "Wolf King's Hunt", "zh-Hant": "狼王之獵"},
-       {"ko": "탐식자 「글러튼」 · 전격", "en": "The Devourer Glutton · Fulmen", "zh-Hant": "吞噬者 Glutton・電擊"},
-       {"ko": "엠버스 앤 플레임 · 코그스 오브 더 시티", "en": "Embers and Flame; Cogs of the City", "zh-Hant": "Embers and Flame、Cogs of the City"},
-       {"ko": "임플리먼트를 여는 첫 게이트입니다. 브레이커 1·딜러 2·서포터 1로 가고 전격(렉스·로른) 주력은 피하세요. 8,000 게이지를 14회 경직으로 깨야 해서 브레이커가 없으면 판이 길어집니다.", "en": "The first gate that unlocks Implements. Bring one Breaker, two damage dealers and a support, and avoid a Fulmen carry (Rex, Lorin); the 8,000 gauge needs 14 staggers, so without a Breaker the run drags.", "zh-Hant": "開啟 Implement 的第一個關卡。帶 1 破防、2 輸出、1 輔助，避開電擊主輸出（Rex、Lorin）；8,000 暈眩條要 14 次，沒破防會拖很久。"}
+       {
+        "ko": "늑대왕의 사냥",
+        "en": "Wolf King's Hunt",
+        "zh-Hant": "狼王之獵"
+       },
+       {
+        "ko": "탐식자 「글러튼」 · 전격",
+        "en": "The Devourer Glutton · Fulmen",
+        "zh-Hant": "吞噬者 Glutton・電擊"
+       },
+       {
+        "ko": "엠버스 앤 플레임 · 코그스 오브 더 시티",
+        "en": "Embers and Flame; Cogs of the City",
+        "zh-Hant": "Embers and Flame、Cogs of the City"
+       },
+       {
+        "ko": "임플리먼트를 여는 첫 게이트입니다. 브레이커 1·딜러 2·서포터 1로 가고 전격(렉스·로른) 주력은 피하세요. 8,000 게이지를 14회 경직으로 깨야 해서 브레이커가 없으면 판이 길어집니다.",
+        "en": "The first gate that unlocks Implements. Bring one Breaker, two damage dealers and a support, and avoid a Fulmen carry (Rex, Lorin); the 8,000 gauge needs 14 staggers, so without a Breaker the run drags.",
+        "zh-Hant": "開啟 Implement 的第一個關卡。帶 1 破防、2 輸出、1 輔助，避開電擊主輸出（Rex、Lorin）；8,000 暈眩條要 14 次，沒破防會拖很久。"
+       }
       ],
       [
-       {"ko": "감독", "en": "Superintendence", "zh-Hant": "督察"},
-       {"ko": "렉스·감독관 · 전격", "en": "Rex, the Superintendent · Fulmen", "zh-Hant": "Rex・督察・電擊"},
-       {"ko": "헤이 잭 · 사냥꾼과 사냥감", "en": "Hey, Jack; The Hunter and the Hunted", "zh-Hant": "Hey, Jack、The Hunter and the Hunted"},
-       {"ko": "곤봉 연타를 끝까지 패링해 스턴을 채우는 판입니다. 물러나면 연타가 끊겨 게이지가 안 차니 자리를 지키세요. 패링 카운터를 아끼지 않습니다.", "en": "A run where you parry the whole baton flurry to build Stun; backing off breaks the chain and the gauge stalls, so hold ground and spend Parry Counters freely.", "zh-Hant": "靠把警棍連擊完整招架來累積暈眩；後退會斷連擊、暈眩條不漲，請站穩並大方使用招架反擊。"}
+       {
+        "ko": "감독",
+        "en": "Superintendence",
+        "zh-Hant": "督察"
+       },
+       {
+        "ko": "렉스·감독관 · 전격",
+        "en": "Rex, the Superintendent · Fulmen",
+        "zh-Hant": "Rex・督察・電擊"
+       },
+       {
+        "ko": "헤이 잭 · 사냥꾼과 사냥감",
+        "en": "Hey, Jack; The Hunter and the Hunted",
+        "zh-Hant": "Hey, Jack、The Hunter and the Hunted"
+       },
+       {
+        "ko": "곤봉 연타를 끝까지 패링해 스턴을 채우는 판입니다. 물러나면 연타가 끊겨 게이지가 안 차니 자리를 지키세요. 패링 카운터를 아끼지 않습니다.",
+        "en": "A run where you parry the whole baton flurry to build Stun; backing off breaks the chain and the gauge stalls, so hold ground and spend Parry Counters freely.",
+        "zh-Hant": "靠把警棍連擊完整招架來累積暈眩；後退會斷連擊、暈眩條不漲，請站穩並大方使用招架反擊。"
+       }
       ],
       [
-       {"ko": "반란", "en": "Rebels' Turmoil", "zh-Hant": "叛亂"},
-       {"ko": "불량아 3인방 · 전격", "en": "The Unruly Trio · Fulmen", "zh-Hant": "不良三人組・電擊"},
-       {"ko": "투 서브 앤 프로텍트 · 엘리티즘", "en": "To Serve and Protect; Elitism", "zh-Hant": "To Serve and Protect、Elitism"},
-       {"ko": "몰이 담당(신시아 2세)으로 셋을 모아 범위 끊기를 넣습니다. 테너시티가 낮아 한 번에 스턴이 오고, 공명 딜러 세트인 투 서브 앤 프로텍트를 노린다면 이 게이트가 정답입니다.", "en": "Group all three with a gatherer such as Cynthia II and break with AoE; low Tenacity means one sweep stuns them, and this is the gauntlet for the resonance carry set To Serve and Protect.", "zh-Hant": "用聚怪（Cynthia II）把三人集中再放範圍削韌；韌性低能一次暈住，若要共鳴輸出套裝 To Serve and Protect，就是這個關卡。"}
+       {
+        "ko": "반란",
+        "en": "Rebels' Turmoil",
+        "zh-Hant": "叛亂"
+       },
+       {
+        "ko": "불량아 3인방 · 전격",
+        "en": "The Unruly Trio · Fulmen",
+        "zh-Hant": "不良三人組・電擊"
+       },
+       {
+        "ko": "투 서브 앤 프로텍트 · 엘리티즘",
+        "en": "To Serve and Protect; Elitism",
+        "zh-Hant": "To Serve and Protect、Elitism"
+       },
+       {
+        "ko": "몰이 담당(신시아 2세)으로 셋을 모아 범위 끊기를 넣습니다. 테너시티가 낮아 한 번에 스턴이 오고, 공명 딜러 세트인 투 서브 앤 프로텍트를 노린다면 이 게이트가 정답입니다.",
+        "en": "Group all three with a gatherer such as Cynthia II and break with AoE; low Tenacity means one sweep stuns them, and this is the gauntlet for the resonance carry set To Serve and Protect.",
+        "zh-Hant": "用聚怪（Cynthia II）把三人集中再放範圍削韌；韌性低能一次暈住，若要共鳴輸出套裝 To Serve and Protect，就是這個關卡。"
+       }
       ],
       [
-       {"ko": "돌비 포격", "en": "Stonefall Artillery", "zh-Hant": "落石砲擊"},
-       {"ko": "무기 밀수꾼 「구리 손가락」 · 부식", "en": "Arms Smuggler Copper Finger · Ferrugo", "zh-Hant": "武器走私者「銅指」・腐蝕"},
-       {"ko": "퀸즈 디바인 라이트 · 일루전 오브 라이프", "en": "Queen's Divine Right; Illusion of Life", "zh-Hant": "Queen's Divine Right、Illusion of Life"},
-       {"ko": "부식 주력(모르가네 등)은 피해가 60%만 들어갑니다. 일루전 오브 라이프는 벤담·알프의 공명 딜러 세트라, 그 둘을 키울 때 이 게이트를 돕니다.", "en": "A Ferrugo carry such as Morgane lands only 60% damage. Illusion of Life is the resonance carry set for Bentham and Alf, so this is the gauntlet to run when building them.", "zh-Hant": "腐蝕主輸出（Morgane 等）只吃 60% 傷害。Illusion of Life 是 Bentham、Alf 的共鳴輸出套裝，養這兩位時就刷這裡。"}
+       {
+        "ko": "돌비 포격",
+        "en": "Stonefall Artillery",
+        "zh-Hant": "落石砲擊"
+       },
+       {
+        "ko": "무기 밀수꾼 「구리 손가락」 · 부식",
+        "en": "Arms Smuggler Copper Finger · Ferrugo",
+        "zh-Hant": "武器走私者「銅指」・腐蝕"
+       },
+       {
+        "ko": "퀸즈 디바인 라이트 · 일루전 오브 라이프",
+        "en": "Queen's Divine Right; Illusion of Life",
+        "zh-Hant": "Queen's Divine Right、Illusion of Life"
+       },
+       {
+        "ko": "부식 표기가 있는 게이트지만 출처가 갈립니다(아래 표). 목적은 퀸즈 디바인 라이트와 일루전 오브 라이프입니다. 일루전 오브 라이프는 벤담·알프의 공명 딜러 세트라, 그 둘을 키울 때 이 게이트를 돕니다. 보스 개별 모션은 공개 자료가 없으니 공통 루프로 도세요.",
+        "en": "The listing tags this boss Ferrugo, but the sources disagree (table below). You are here for Queen's Divine Right and Illusion of Life. Illusion of Life is the Resonance dealer set for Bentham and Alf, so farm here when you build either. No public source documents Copper Finger's moves yet, so play the universal loop.",
+        "zh-Hant": "此關標示為腐蝕，但來源說法不一（見下表）。目標是 Queen's Divine Right 與 Illusion of Life。Illusion of Life 是 Bentham、Alf 的共鳴輸出套裝，培養他們時就刷這裡。首領個別招式尚無公開資料，照通用循環打即可。"
+       }
       ],
       [
-       {"ko": "외부 도전", "en": "Foreign Challenge", "zh-Hant": "外部挑戰"},
-       {"ko": "장검 전문가 · 부식", "en": "Longblade Specialist · Ferrugo", "zh-Hant": "長劍專家・腐蝕"},
-       {"ko": "시티 그라임 얼라이언스 · 리테이너스 코드", "en": "City Grime Alliance; Retainer's Code", "zh-Hant": "City Grime Alliance、Retainer's Code"},
-       {"ko": "장검 전문가는 긴 베기와 찌르기를 섞습니다. 베기는 패링, 찌르기는 회피로 나눠 받고 한 동작에 스태미나를 다 쓰지 않습니다. 부식 내성이라 모르가네 주력은 피하세요.", "en": "The specialist mixes long slashes and thrusts: parry the slashes, dodge the thrusts, and never spend all your Stamina on one answer. With Ferrugo resistance, keep a Morgane carry out.", "zh-Hant": "長劍專家混合長斬與突刺：斬擊招架、突刺閃避，別在一個動作裡用光耐力。抗腐蝕，避免 Morgane 主輸出。"}
+       {
+        "ko": "외부 도전",
+        "en": "Foreign Challenge",
+        "zh-Hant": "外部挑戰"
+       },
+       {
+        "ko": "장검 전문가 · 부식",
+        "en": "Longblade Specialist · Ferrugo",
+        "zh-Hant": "長劍專家・腐蝕"
+       },
+       {
+        "ko": "시티 그라임 얼라이언스 · 리테이너스 코드",
+        "en": "City Grime Alliance; Retainer's Code",
+        "zh-Hant": "City Grime Alliance、Retainer's Code"
+       },
+       {
+        "ko": "장검 전문가는 MISS 소속 동방 사무라이로, 인게임 설명은 '긴 검으로 화려하면서도 치명적인 일격'까지입니다. 베기·찌르기 같은 모션 구분은 공개 자료에 없으니 미리 정해 두고 들어가지 마세요. 부식 표기도 출처가 갈립니다(아래 표). 목적은 시티 그라임 얼라이언스와 리테이너스 코드입니다.",
+        "en": "The Longblade Specialist is an eastern samurai serving MISS, and the in-game text stops at 'flashy yet devastating strikes with their long swords'. No public source splits those into slashes and thrusts, so do not walk in with a fixed script. The Ferrugo tag is disputed too (table below). You farm here for City Grime Alliance and Retainer's Code.",
+        "zh-Hant": "長劍專家是 MISS 麾下的東方武士，遊戲內說明只寫到「以長劍使出華麗而致命的斬擊」。公開資料沒有把招式拆成斬擊與突刺，別事先寫好劇本。腐蝕標示同樣說法不一（見下表）。這裡的目標是 City Grime Alliance 與 Retainer's Code。"
+       }
       ],
       [
-       {"ko": "기사의 창", "en": "Knightly Joust", "zh-Hant": "騎士長槍"},
-       {"ko": "훈장 기사 · 정화", "en": "Medallion Knight · Alba", "zh-Hant": "勳章騎士・淨化"},
-       {"ko": "더 프리-아전트 라이트 · 히포크라틱 오스", "en": "The Pre-Argent Light; Hippocratic Oath", "zh-Hant": "The Pre-Argent Light、Hippocratic Oath"},
-       {"ko": "베타 영상 기준 90초 제한이 있는 구간이라 버스트보다 지속 딜 팀이 맞습니다. 여기서 나오는 두 세트는 서포터용인데, 궁극 충전 효율 125%를 맞출 수 있는 캐릭터에게만 4세트 효과가 켜집니다.", "en": "Beta footage shows a 90-second timer here, so a sustained-damage team beats a burst one. Both sets are support gear, and their four-piece bonus only switches on for a character who can reach 125% Ultimate Charge Efficiency.", "zh-Hant": "封測影片顯示 90 秒限制，持續輸出隊比爆發隊合適。此處兩套皆為輔助裝備，四件效果只對能達到終極充能效率 125% 的角色生效。"}
+       {
+        "ko": "기사의 창",
+        "en": "Knightly Joust",
+        "zh-Hant": "騎士長槍"
+       },
+       {
+        "ko": "훈장 기사 · 정화",
+        "en": "Medallion Knight · Alba",
+        "zh-Hant": "勳章騎士・淨化"
+       },
+       {
+        "ko": "더 프리-아전트 라이트 · 히포크라틱 오스",
+        "en": "The Pre-Argent Light; Hippocratic Oath",
+        "zh-Hant": "The Pre-Argent Light、Hippocratic Oath"
+       },
+       {
+        "ko": "베타 영상 기준 90초 제한이 있는 구간이라 버스트보다 지속 딜 팀이 맞습니다. 여기서 나오는 두 세트는 서포터용인데, 궁극 충전 효율 125%를 맞출 수 있는 캐릭터에게만 4세트 효과가 켜집니다.",
+        "en": "Beta footage shows a 90-second timer here, so a sustained-damage team beats a burst one. Both sets are support gear, and their four-piece bonus only switches on for a character who can reach 125% Ultimate Charge Efficiency.",
+        "zh-Hant": "封測影片顯示 90 秒限制，持續輸出隊比爆發隊合適。此處兩套皆為輔助裝備，四件效果只對能達到終極充能效率 125% 的角色生效。"
+       }
       ],
       [
-       {"ko": "가는 등불", "en": "Fleeting Lamplight", "zh-Hant": "流動燈火"},
-       {"ko": "고속도로 약탈자 「아비우스」 · 연소", "en": "Highway Raider Avius · Ignis", "zh-Hant": "公路掠奪者 Avius・燃燒"},
-       {"ko": "센추리스 오브 위즈덤 · 세앙스 위스퍼스", "en": "Centuries of Wisdom; Séance Whispers", "zh-Hant": "Centuries of Wisdom、Séance Whispers"},
-       {"ko": "연소 주력(신데렐라·붉은 장미)은 손해입니다. 약탈자 계열은 붉은 신호 회피가 잦아 스태미나를 회피에 남겨 두고, 세앙스 위스퍼스는 공명 팀 서포터용입니다.", "en": "An Ignis carry such as Cinderella or Red Rose loses damage here. Raiders throw frequent red signals, so keep Stamina for dodges, and Séance Whispers is support gear for resonance teams.", "zh-Hant": "燃燒主輸出（灰姑娘、紅薔薇）吃虧。掠奪者常出紅光，請把耐力留給閃避；Séance Whispers 是共鳴隊的輔助裝備。"}
+       {
+        "ko": "가는 등불",
+        "en": "Fleeting Lamplight",
+        "zh-Hant": "流動燈火"
+       },
+       {
+        "ko": "고속도로 약탈자 「아비우스」 · 연소",
+        "en": "Highway Raider Avius · Ignis",
+        "zh-Hant": "公路掠奪者 Avius・燃燒"
+       },
+       {
+        "ko": "센추리스 오브 위즈덤 · 세앙스 위스퍼스",
+        "en": "Centuries of Wisdom; Séance Whispers",
+        "zh-Hant": "Centuries of Wisdom、Séance Whispers"
+       },
+       {
+        "ko": "아비우스의 인게임 설명은 배기가스를 전장 연막으로 쓰고 조명은 끄지 않는다고 적습니다. 시야가 가려질 때를 대비해 회피 스태미나를 남기고, 연소 표기는 출처가 갈립니다(아래 표). 목적은 센추리스 오브 위즈덤과 세앙스 위스퍼스이며, 세앙스 위스퍼스는 공명 팀 서포터용입니다.",
+        "en": "Avius's in-game text says he uses his exhaust as a battlefield smokescreen and never turns his lights off. Keep dodge Stamina for the moments the view is blocked, and note that the Ignis tag is disputed (table below). You are here for Centuries of Wisdom and Séance Whispers, the latter a Resonance support set.",
+        "zh-Hant": "遊戲內說明寫 Avius 把廢氣當作戰場煙幕、而且從不關燈。視線被遮住時要留有閃避體力；燃燒標示同樣說法不一（見下表）。目標是 Centuries of Wisdom 與 Séance Whispers，後者是共鳴隊伍的輔助套裝。"
+       }
       ],
       [
-       {"ko": "도망자의 계략", "en": "The Fugitive's Ploy", "zh-Hant": "逃亡者的計謀"},
-       {"ko": "외국인 중범 「테일브레이크」 · 부식", "en": "Foreign Felon Tailbreak · Ferrugo", "zh-Hant": "外籍重犯 Tailbreak・腐蝕"},
-       {"ko": "플로라 앤 페이트 · 본 위드 어 실버 스푼", "en": "Flora and Fate; Born With a Silver Spoon", "zh-Hant": "Flora and Fate、Born With a Silver Spoon"},
-       {"ko": "범용 서포터 세트인 본 위드 어 실버 스푼이 나오는 게이트라 서포터를 키울 때 가장 자주 돌게 됩니다. 부식 내성이므로 모르가네는 피하고, 같은 팀 버프는 겹치지 않으니 팀원끼리 같은 세트를 겹쳐 입히지 않습니다.", "en": "This is the gauntlet for Born With a Silver Spoon, the general support set, so it becomes your most-run gate while raising supports. Ferrugo resistance rules out Morgane, and identical team buffs do not stack, so never dress two members in the same set.", "zh-Hant": "這裡掉落通用輔助套裝 Born With a Silver Spoon，養輔助時最常來。抗腐蝕所以別用 Morgane；相同全隊增益不疊加，隊員不要穿同一套。"}
+       {
+        "ko": "도망자의 계략",
+        "en": "The Fugitive's Ploy",
+        "zh-Hant": "逃亡者的計謀"
+       },
+       {
+        "ko": "외국인 중범 「테일브레이크」 · 부식",
+        "en": "Foreign Felon Tailbreak · Ferrugo",
+        "zh-Hant": "外籍重犯 Tailbreak・腐蝕"
+       },
+       {
+        "ko": "플로라 앤 페이트 · 본 위드 어 실버 스푼",
+        "en": "Flora and Fate; Born With a Silver Spoon",
+        "zh-Hant": "Flora and Fate、Born With a Silver Spoon"
+       },
+       {
+        "ko": "테일브레이크는 인게임 설명이 'No Intel'이고 공개된 모션 자료도 없습니다. 부식 표기는 출처가 갈립니다(아래 표). 이 게이트의 목적은 범용 서포터 세트인 본 위드 어 실버 스푼이라, 속도보다 안정 운영이 낫습니다. 같은 팀 버프는 겹치지 않으니 팀원끼리 같은 세트를 겹쳐 입히지 않습니다.",
+        "en": "Tailbreak's in-game entry is 'No Intel' and no move list is public. The Ferrugo tag is disputed (table below). The reason to run this gauntlet is Born With a Silver Spoon, a general support set, so stability beats speed. Team buffs from the same set do not stack, so do not put the same set on two teammates.",
+        "zh-Hant": "Tailbreak 的遊戲內說明是「No Intel」，也沒有公開的招式資料。腐蝕標示說法不一（見下表）。此關的目標是泛用輔助套裝 Born With a Silver Spoon，求穩比求快好。同套裝的隊伍增益不會疊加，別讓兩名隊員穿同一套。"
+       }
       ]
      ]
     },
@@ -353,35 +813,107 @@
     {
      "type": "table",
      "head": [
-      {"ko": "순서", "en": "Order", "zh-Hant": "順序"},
-      {"ko": "할 일", "en": "What to do", "zh-Hant": "要做的事"},
-      {"ko": "이유", "en": "Why", "zh-Hant": "理由"}
+      {
+       "ko": "순서",
+       "en": "Order",
+       "zh-Hant": "順序"
+      },
+      {
+       "ko": "할 일",
+       "en": "What to do",
+       "zh-Hant": "要做的事"
+      },
+      {
+       "ko": "이유",
+       "en": "Why",
+       "zh-Hant": "理由"
+      }
      ],
      "rows": [
       [
-       {"ko": "1", "en": "1", "zh-Hant": "1"},
-       {"ko": "게이트를 열고, 주력 딜러가 쓸 세트가 나오는 게이트만 돌기", "en": "Unlock the gauntlets and run only those that carry your carry's set", "zh-Hant": "開啟關卡後，只刷會掉主輸出套裝的關卡"},
-       {"ko": "한 판에 두 세트가 섞여 나오므로 목표가 아닌 세트는 버려집니다. 활력 30이 매 판 사라지는 셈입니다.", "en": "Two sets drop per run, so the non-target set is discarded and 30 Vitality goes with it.", "zh-Hant": "每場混掉兩套，非目標的那套等於白丟，30 活力也一起消失。"}
+       {
+        "ko": "1",
+        "en": "1",
+        "zh-Hant": "1"
+       },
+       {
+        "ko": "게이트를 열고, 주력 딜러가 쓸 세트가 나오는 게이트만 돌기",
+        "en": "Unlock the gauntlets and run only those that carry your carry's set",
+        "zh-Hant": "開啟關卡後，只刷會掉主輸出套裝的關卡"
+       },
+       {
+        "ko": "한 판에 두 세트가 섞여 나오므로 목표가 아닌 세트는 버려집니다. 활력 30이 매 판 사라지는 셈입니다.",
+        "en": "Two sets drop per run, so the non-target set is discarded and 30 Vitality goes with it.",
+        "zh-Hant": "每場混掉兩套，非目標的那套等於白丟，30 活力也一起消失。"
+       }
       ],
       [
-       {"ko": "2", "en": "2", "zh-Hant": "2"},
-       {"ko": "위기 등급을 먼저 올리고 입장", "en": "Raise Crisis Level before farming", "zh-Hant": "先提升危機等級再進場"},
-       {"ko": "드롭 레벨이 위기 등급을 따르므로, 낮은 등급에서 맞춘 세트는 40·60·70에서 통째로 다시 맞춰야 합니다.", "en": "Drop level follows Crisis Level, so a set built low has to be rebuilt entirely at 40, 60 and 70.", "zh-Hant": "掉落等級跟著危機等級，低等級凑的套裝到 40、60、70 要整套重做。"}
+       {
+        "ko": "2",
+        "en": "2",
+        "zh-Hant": "2"
+       },
+       {
+        "ko": "위기 등급을 먼저 올리고 입장",
+        "en": "Raise Crisis Level before farming",
+        "zh-Hant": "先提升危機等級再進場"
+       },
+       {
+        "ko": "드롭 레벨이 위기 등급을 따르므로, 낮은 등급에서 맞춘 세트는 40·60·70에서 통째로 다시 맞춰야 합니다.",
+        "en": "Drop level follows Crisis Level, so a set built low has to be rebuilt entirely at 40, 60 and 70.",
+        "zh-Hant": "掉落等級跟著危機等級，低等級凑的套裝到 40、60、70 要整套重做。"
+       }
       ],
       [
-       {"ko": "3", "en": "3", "zh-Hant": "3"},
-       {"ko": "주력 4피스 강화(장신구부터)", "en": "Improve the carry's four pieces, Accessory first", "zh-Hant": "強化主力四件（從飾品開始）"},
-       {"ko": "4피스에 200,000 오운스가 들고, 완료하면 딜러 피해가 23~27% 오릅니다(시뮬레이터 계산). 오운스는 모티브·에피파니와 경쟁합니다.", "en": "Four pieces cost 200,000 Ounce and lift carry damage 23-27% (simulator), while Ounce is also competing with Motive and Epiphany upgrades.", "zh-Hant": "四件要 200,000 盎司，完成後主輸出傷害提升 23～27%（模擬器計算），但盎司同時要和 Motive、Epiphany 強化競爭。"}
+       {
+        "ko": "3",
+        "en": "3",
+        "zh-Hant": "3"
+       },
+       {
+        "ko": "주력 4피스 강화(장신구부터)",
+        "en": "Improve the carry's four pieces, Accessory first",
+        "zh-Hant": "強化主力四件（從飾品開始）"
+       },
+       {
+        "ko": "4피스에 200,000 오운스가 들고, 완료하면 딜러 피해가 23~27% 오릅니다(시뮬레이터 계산). 오운스는 모티브·에피파니와 경쟁합니다.",
+        "en": "Four pieces cost 200,000 Ounce and lift carry damage 23-27% (simulator), while Ounce is also competing with Motive and Epiphany upgrades.",
+        "zh-Hant": "四件要 200,000 盎司，完成後主輸出傷害提升 23～27%（模擬器計算），但盎司同時要和 Motive、Epiphany 強化競爭。"
+       }
       ],
       [
-       {"ko": "4", "en": "4", "zh-Hant": "4"},
-       {"ko": "서포터 세트는 주력 뒤에", "en": "Leave support sets until after the carry", "zh-Hant": "輔助套裝擺在主輸出之後"},
-       {"ko": "서포터 세트는 궁극 충전 효율 125% 조건을 못 맞추면 4세트를 끼고도 아무 효과가 켜지지 않습니다.", "en": "A support set does nothing at four pieces unless the wearer reaches 125% Ultimate Charge Efficiency.", "zh-Hant": "輔助套裝若達不到終極充能效率 125%，即使穿滿四件也不會啟用。"}
+       {
+        "ko": "4",
+        "en": "4",
+        "zh-Hant": "4"
+       },
+       {
+        "ko": "서포터 세트는 주력 뒤에",
+        "en": "Leave support sets until after the carry",
+        "zh-Hant": "輔助套裝擺在主輸出之後"
+       },
+       {
+        "ko": "서포터 세트는 궁극 충전 효율 125% 조건을 못 맞추면 4세트를 끼고도 아무 효과가 켜지지 않습니다.",
+        "en": "A support set does nothing at four pieces unless the wearer reaches 125% Ultimate Charge Efficiency.",
+        "zh-Hant": "輔助套裝若達不到終極充能效率 125%，即使穿滿四件也不會啟用。"
+       }
       ],
       [
-       {"ko": "5", "en": "5", "zh-Hant": "5"},
-       {"ko": "사건 회고 3회는 재료 소비처에 몰아주기", "en": "Put all three Case Review claims into one material", "zh-Hant": "案件回顧 3 次集中在同一素材"},
-       {"ko": "주 3회 제한이고 메서드 9→10에 보스 재료가 들어가므로, 두 보스에 나눠 쓰면 주력 한 명이 늦어집니다.", "en": "Three claims a week and Method 9 to 10 needs boss material, so splitting across both bosses delays one of your main four.", "zh-Hant": "每週只有 3 次，Method 9→10 又需要首領素材，兩邊分著打會拖慢主力其中一人。"}
+       {
+        "ko": "5",
+        "en": "5",
+        "zh-Hant": "5"
+       },
+       {
+        "ko": "사건 회고 3회는 재료 소비처에 몰아주기",
+        "en": "Put all three Case Review claims into one material",
+        "zh-Hant": "案件回顧 3 次集中在同一素材"
+       },
+       {
+        "ko": "주 3회 제한이고 메서드 9→10에 보스 재료가 들어가므로, 두 보스에 나눠 쓰면 주력 한 명이 늦어집니다.",
+        "en": "Three claims a week and Method 9 to 10 needs boss material, so splitting across both bosses delays one of your main four.",
+        "zh-Hant": "每週只有 3 次，Method 9→10 又需要首領素材，兩邊分著打會拖慢主力其中一人。"
+       }
       ]
      ]
     },
@@ -454,6 +986,245 @@
    ]
   },
   {
+   "id": "gate-boss-four",
+   "title": {
+    "ko": "게이트 보스 4종 — 확인된 패턴만 적고, 미확인은 비워 둡니다",
+    "en": "The four gauntlet bosses — confirmed patterns only, gaps left open",
+    "zh-Hant": "四個關卡首領 — 只寫已確認招式，未確認留白"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": {
+      "ko": "게이트 8종 중 네 곳은 스토리에 나오지 않는 게이트 전용 보스가 지킵니다: 무기 밀수꾼 「구리 손가락」(돌비 포격), 장검 전문가(외부 도전), 고속도로 약탈자 「아비우스」(가는 등불), 외국인 중범 「테일브레이크」(도망자의 계략). 이 넷은 스토리 보스처럼 페이즈·패턴 정리가 된 자료가 아직 없습니다. 그래서 아래 표는 인게임 설명과 데이터 사이트에서 확인된 사실만 적고, 공개 자료에 없는 모션·수치는 '미확인'으로 남겼습니다.",
+      "en": "Four of the eight gauntlets are guarded by bosses that never appear in the story: Arms Smuggler \"Copper Finger\" (Stonefall Artillery), the Longblade Specialist (Foreign Challenge), Highway Raider \"Avius\" (Fleeting Lamplight) and Foreign Felon \"Tailbreak\" (The Fugitive's Ploy). Unlike the story bosses, none of them has a published phase-by-phase breakdown. The table below therefore keeps to facts from in-game text and enemy databases, and leaves move lists and numbers marked as unknown where no public source has them.",
+      "zh-Hant": "八個關卡中有四關由劇情不會出現的首領把守：武器走私者「銅指」（Stonefall Artillery）、長劍專家（Foreign Challenge）、公路掠奪者 Avius（Fleeting Lamplight）、外籍重犯 Tailbreak（The Fugitive's Ploy）。這四者都沒有像劇情首領那樣的分階段攻略。因此下表只寫遊戲內說明與敵人資料庫確認的事實，公開資料沒有的招式與數值一律標為未確認。"
+     }
+    },
+    {
+     "type": "table",
+     "head": [
+      {
+       "ko": "보스",
+       "en": "Boss",
+       "zh-Hant": "首領"
+      },
+      {
+       "ko": "게이트 · 적 레벨",
+       "en": "Gauntlet · enemy level",
+       "zh-Hant": "關卡・敵人等級"
+      },
+      {
+       "ko": "확인된 사실",
+       "en": "Confirmed",
+       "zh-Hant": "已確認"
+      },
+      {
+       "ko": "패턴 · 신호",
+       "en": "Patterns and tells",
+       "zh-Hant": "招式與預告"
+      },
+      {
+       "ko": "대응",
+       "en": "What to do",
+       "zh-Hant": "應對"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "ko": "무기 밀수꾼 「구리 손가락」",
+        "en": "Arms Smuggler \"Copper Finger\"",
+        "zh-Hant": "武器走私者「銅指」"
+       },
+       {
+        "ko": "돌비 포격 · 32·39·45·57·66·80",
+        "en": "Stonefall Artillery · 32/39/45/57/66/80",
+        "zh-Hant": "Stonefall Artillery・32/39/45/57/66/80"
+       },
+       {
+        "ko": "스톤폴 신디케이트의 무기 밀수꾼. 인게임 설명은 'No Intel'. 업적 「Justice Enforced」가 50회 처치. 드롭은 퀸즈 디바인 라이트·일루전 오브 라이프.",
+        "en": "An arms smuggler of the Stonefall Syndicate. The in-game entry reads 'No Intel'. The Justice Enforced achievement needs 50 kills. Drops Queen's Divine Right and Illusion of Life.",
+        "zh-Hant": "Stonefall Syndicate 的武器走私者，遊戲內說明為「No Intel」。成就 Justice Enforced 需擊殺 50 次。掉落 Queen's Divine Right 與 Illusion of Life。"
+       },
+       {
+        "ko": "개별 모션을 정리한 1.0 자료가 없습니다. 게이트 배경 설명이 '밀수한 화기로 무장하고 화력에 의존한다'까지입니다.",
+        "en": "No 1.0 source lists its moves. The gauntlet's own blurb goes as far as 'armed with smuggled weaponry and reliant on firepower'.",
+        "zh-Hant": "沒有整理個別招式的 1.0 資料。關卡背景說明只寫到「以走私軍火武裝、依賴火力」。"
+       },
+       {
+        "ko": "화력 의존이 곧 약점이라는 설명과 공통 루프(노랑 패링·빨강 회피·파랑 끊기)가 전부입니다. 판당 활력 30·온스 500·명성 150.",
+        "en": "That reliance is the only stated weakness, so play the universal loop: parry yellow, dodge red, interrupt blue. 30 Vitality, 500 Ounce and 150 Reputation per run.",
+        "zh-Hant": "說明的唯一弱點就是這份依賴，其餘照通用循環：黃光招架、紅光閃避、藍光打斷。每場 30 體力、500 Ounce、150 名聲。"
+       }
+      ],
+      [
+       {
+        "ko": "장검 전문가",
+        "en": "Longblade Specialist",
+        "zh-Hant": "長劍專家"
+       },
+       {
+        "ko": "외부 도전 · 32~80 / 브레인스토밍 5번 하단 2팀 Lv 95",
+        "en": "Foreign Challenge · 32-80 / Brainstorm 5 bottom half, two teams, Lv 95",
+        "zh-Hant": "Foreign Challenge・32~80／Brainstorm 第 5 關下半、雙隊 Lv 95"
+       },
+       {
+        "ko": "MISS 소속 동방 사무라이. 인게임 설명은 '긴 검으로 화려하면서도 치명적인 일격'. 현상 수배 「Longblade Specialist 'Heart'」, 업적 「Proven Swordsman」.",
+        "en": "An eastern samurai serving MISS. In-game: 'flashy yet devastating strikes with their long swords'. Bounty writ \"Longblade Specialist 'Heart'\"; achievement Proven Swordsman.",
+        "zh-Hant": "MISS 麾下的東方武士。遊戲內說明：「以長劍使出華麗而致命的斬擊」。懸賞「Longblade Specialist 'Heart'」、成就 Proven Swordsman。"
+       },
+       {
+        "ko": "긴 사거리라는 설정과 인게임 설명까지가 확인된 범위입니다. 콤보 개수·베기와 찌르기 구분·페이즈는 공개 자료에 없습니다.",
+        "en": "Confirmed only as far as a long reach and that description. Combo count, slash-versus-thrust split and phases are not in any public source.",
+        "zh-Hant": "已確認的只有長距離與該段說明。連段數、斬擊與突刺之分、階段轉換，公開資料都沒有。"
+       },
+       {
+        "ko": "뒤로 빠지며 도망가기보다 옆으로 흘리고, 파랑 신호는 강공격으로 끊습니다. 나머지는 공통 루프 그대로.",
+        "en": "Slip sideways instead of backing away, interrupt blue tells with a heavy attack, and run the universal loop otherwise.",
+        "zh-Hant": "與其後退逃跑，不如側向帶開；藍光預告用強攻打斷，其餘照通用循環。"
+       }
+      ],
+      [
+       {
+        "ko": "고속도로 약탈자 「아비우스」",
+        "en": "Highway Raider \"Avius\"",
+        "zh-Hant": "公路掠奪者 Avius"
+       },
+       {
+        "ko": "가는 등불 · 32~80 / 힐베르트 호텔 Tiers of Glory I~VI 20~75",
+        "en": "Fleeting Lamplight · 32-80 / Hilbert's Hotel Tiers of Glory I-VI, 20-75",
+        "zh-Hant": "Fleeting Lamplight・32~80／希爾伯特飯店 Tiers of Glory I~VI 20~75"
+       },
+       {
+        "ko": "UMI 오토바이 프로토타입을 훔쳐 갱의 상징이 된 인물. 무대는 브리지헤드 부시가. 인게임 설명은 배기가스를 전장 연막으로 쓰고 조명은 끄지 않는다고 적습니다. 관련 퀘스트는 「Safer Streets」.",
+        "en": "A street thug who stole a UMI motorcycle prototype and became a gang idol. His turf is Bushes Street, Bridgehead. In-game text says he uses the exhaust as a battlefield smokescreen and never turns his lights off. Related quest: Safer Streets.",
+        "zh-Hant": "偷走 UMI 機車原型車、成為幫派偶像的人物，地盤在 Bridgehead 的 Bushes Street。遊戲內說明寫他把廢氣當戰場煙幕、從不關燈。相關任務「Safer Streets」。"
+       },
+       {
+        "ko": "탈것 기반 기동과 연막은 설명으로 확인됩니다. 돌진 판정·연막 지속 시간·페이즈는 공개 자료에 없습니다.",
+        "en": "The vehicle and the smokescreen are confirmed by the text. Charge hitboxes, smokescreen duration and phases are not public.",
+        "zh-Hant": "載具機動與煙幕由說明確認。衝撞判定、煙幕持續時間、階段轉換則無公開資料。"
+       },
+       {
+        "ko": "회피 스태미나를 남겨 두고, 시야가 가려질 때는 무리한 패링 대신 각을 만드는 쪽이 안전합니다.",
+        "en": "Keep dodge Stamina in reserve; when the view is blocked, reset the angle instead of forcing a parry.",
+        "zh-Hant": "保留閃避體力；視線被遮住時先重新拉角度，不要硬接招架。"
+       }
+      ],
+      [
+       {
+        "ko": "외국인 중범 「테일브레이크」",
+        "en": "Foreign Felon \"Tailbreak\"",
+        "zh-Hant": "外籍重犯 Tailbreak"
+       },
+       {
+        "ko": "도망자의 계략 · 32~80 / Ongoing Project 9번 방 2팀 Lv 75",
+        "en": "The Fugitive's Ploy · 32-80 / Ongoing Project room 9, two teams, Lv 75",
+        "zh-Hant": "The Fugitive's Ploy・32~80／Ongoing Project 第 9 房、雙隊 Lv 75"
+       },
+       {
+        "ko": "인게임 설명은 'No Intel'. 업적 「Bounty Without Borders」가 50회 처치. 드롭은 플로라 앤 페이트·본 위드 어 실버 스푼.",
+        "en": "The in-game entry reads 'No Intel'. The Bounty Without Borders achievement needs 50 kills. Drops Flora and Fate and Born With a Silver Spoon.",
+        "zh-Hant": "遊戲內說明為「No Intel」。成就 Bounty Without Borders 需擊殺 50 次。掉落 Flora and Fate 與 Born With a Silver Spoon。"
+       },
+       {
+        "ko": "공개 자료에 개별 모션이 없습니다. 공통 루프 밖의 특징은 아직 확인되지 않았습니다.",
+        "en": "No public move list exists. Nothing outside the universal loop has been confirmed.",
+        "zh-Hant": "公開資料沒有個別招式，通用循環以外的特徵尚未確認。"
+       },
+       {
+        "ko": "목적이 범용 서포터 세트(본 위드 어 실버 스푼)라 속도보다 안정입니다. 생존 1을 넣고 길게 끌지 않습니다.",
+        "en": "The goal is a general support set (Born With a Silver Spoon), so favour stability: bring one sustain character and do not drag the fight out.",
+        "zh-Hant": "目標是泛用輔助套裝（Born With a Silver Spoon），求穩不求快：帶一名生存角色，別把戰鬥拖長。"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      {
+       "ko": "출처",
+       "en": "Source",
+       "zh-Hant": "來源"
+      },
+      {
+       "ko": "구리 손가락 · 장검 전문가 · 테일브레이크",
+       "en": "Copper Finger, Longblade Specialist, Tailbreak",
+       "zh-Hant": "銅指・長劍專家・Tailbreak"
+      },
+      {
+       "ko": "아비우스",
+       "en": "Avius",
+       "zh-Hant": "Avius"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "ko": "tooltip.gg 게이트·적 목록",
+        "en": "tooltip.gg gauntlet and enemy list",
+        "zh-Hant": "tooltip.gg 關卡與敵人列表"
+       },
+       {
+        "ko": "부식(Ferrugo) 40%",
+        "en": "Ferrugo 40%",
+        "zh-Hant": "腐蝕（Ferrugo）40%"
+       },
+       {
+        "ko": "연소(Ignis) 40%",
+        "en": "Ignis 40%",
+        "zh-Hant": "燃燒（Ignis）40%"
+       }
+      ],
+      [
+       {
+        "ko": "silverpalacemeta 적 DB (2026-12-14 확인)",
+        "en": "silverpalacemeta enemy DB (checked 2026-12-14)",
+        "zh-Hant": "silverpalacemeta 敵人資料庫（2026-12-14 確認）"
+       },
+       {
+        "ko": "상승 내성 없음 — 전 속성 10%",
+        "en": "No raised resistance — 10% on all attributes",
+        "zh-Hant": "沒有額外抗性 — 全屬性 10%"
+       },
+       {
+        "ko": "상승 내성 없음 — 전 속성 10%",
+        "en": "No raised resistance — 10% on all attributes",
+        "zh-Hant": "沒有額外抗性 — 全屬性 10%"
+       }
+      ],
+      [
+       {
+        "ko": "stashgg 적 목록 (출시 주 데이터)",
+        "en": "stashgg enemy list (launch-week data)",
+        "zh-Hant": "stashgg 敵人列表（上市週資料）"
+       },
+       {
+        "ko": "'Ferrugo (Unconfirmed)'로 미확인 표기",
+        "en": "Listed as 'Ferrugo (Unconfirmed)'",
+        "zh-Hant": "標為「Ferrugo（Unconfirmed）」未確認"
+       },
+       {
+        "ko": "'Unconfirmed'로 미확인 표기",
+        "en": "Listed as 'Unconfirmed'",
+        "zh-Hant": "標為「Unconfirmed」未確認"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "note",
+     "text": {
+      "ko": "세 출처가 서로 다르므로 이 글은 어느 쪽도 정답으로 적지 않습니다. 1.0 게이트 입장 화면의 적 정보가 확정값이니, 주력 딜러 속성을 정하기 전에 그 화면을 한 번 확인하세요. 네 보스 모두 판당 활력 30이고, 보상은 온스 500·명성 150에 드롭 세트 두 종입니다(난이도 I~VI 공통).",
+      "en": "The three sources disagree, so this guide does not crown a winner. The enemy info on the 1.0 gauntlet entry screen is the authoritative value — check it before you lock in a carry's attribute. All four cost 30 Vitality per run and pay 500 Ounce, 150 Reputation and two implement sets at every difficulty from I to VI.",
+      "zh-Hant": "三個來源互不相同，本文不判定哪一方正確。1.0 關卡入場畫面的敵人資訊才是確定值，決定主輸出屬性前先看一次。四關每場皆 30 體力，獎勵為 500 Ounce、150 名聲與兩套裝（I~VI 相同）。"
+     }
+    }
+   ]
+  },
+  {
    "id": "open-questions",
    "title": {
     "ko": "확인하지 못한 것",
@@ -483,6 +1254,16 @@
        "ko": "야성의 집행자의 연소 내성 30%는 보스 표준(40%)과 다른 예외값입니다. 인게임 표시로 재확인할 항목입니다.",
        "en": "The Savage Enforcer's 30% Ignis resistance is an exception to the 40% boss standard and is worth rechecking in game.",
        "zh-Hant": "野性執行者的燃燒 30% 抗性是首領標準（40%）之外的例外值，值得在遊戲內再確認。"
+      },
+      {
+       "ko": "게이트 보스 4종(구리 손가락·장검 전문가·아비우스·테일브레이크)의 개별 공격 모션은 공개 자료에 아직 없습니다. 인게임에서 확인되면 이 글에 채웁니다.",
+       "en": "No public source documents the individual attack moves of the four gauntlet bosses (Copper Finger, Longblade Specialist, Avius, Tailbreak). They will be added once confirmed in game.",
+       "zh-Hant": "四個關卡首領（銅指、長劍專家、Avius、Tailbreak）的個別攻招式，公開資料仍缺。遊戲內確認後會補上。"
+      },
+      {
+       "ko": "위 네 보스의 40% 내성 속성은 출처가 갈립니다(tooltip.gg는 부식·연소, silverpalacemeta는 전 속성 10%, stashgg는 미확인). 어느 쪽도 확정으로 적지 않았습니다.",
+       "en": "The 40% resistance of those four is disputed: tooltip.gg says Ferrugo and Ignis, silverpalacemeta says all seven sit at 10%, stashgg marks it unconfirmed. Neither value is stated as final here.",
+       "zh-Hant": "上述四名首領的 40% 抗性說法不一：tooltip.gg 為腐蝕・燃燒，silverpalacemeta 為全屬性 10%，stashgg 標為未確認。本文不把任一方寫成定論。"
       }
      ]
     },
@@ -645,6 +1426,26 @@
   {
    "label": "Hako 장비 가이드 — 강화 순서와 비용 계산",
    "url": "https://hakosilverpalace.com/gear-guide",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "SilverPalace.life 적 DB — 게이트 보스 4종 난이도·등장처 (2026-12-15 갱신)",
+   "url": "https://silverpalace.life/database/gauntlets/",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Silver Palace Meta 적 DB — 구리 손가락 내성 (2026-12-14 확인)",
+   "url": "https://www.silverpalacemeta.com/enemies/arms-smuggler-copper-finger",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "Silver Palace Meta 적 DB — 장검 전문가·아비우스·테일브레이크 내성 (2026-12-14 확인)",
+   "url": "https://www.silverpalacemeta.com/enemies/longblade-specialist",
+   "verified_at": "2026-12-16"
+  },
+  {
+   "label": "GM Treks 보스 가이드 (2026-12-15) — 공통 루프와 내성 규칙",
+   "url": "https://gmtreks.com/silver-palace/page/01M9T2GQ81YG6HG2J56HN197XK",
    "verified_at": "2026-12-16"
   }
  ]

@@ -904,6 +904,15 @@
   table.data.data--fit td .attr { font-size: 10.5px; }
   @media (max-width: 380px) { table.data.data--fit td .attr { font-size: 9.5px; letter-spacing: 0; } }
   .table-wrap--fit { overflow-x: hidden; }
+  /* 390px — data--fit 3열 표: 칸이 좁아도 단어 중간에서 쪼개지지 않게 (06시 검수) */
+  @media (max-width: 640px) {
+    table.data.data--fit { font-size: 12px; }
+    table.data.data--fit th, table.data.data--fit td { padding: 6px 8px; overflow-wrap: break-word; }
+    table.data.data--fit thead th { font-size: 10.5px; }
+    table.data.data--fit td .attr { overflow-wrap: anywhere; }
+    table.data.data--fit td strong { white-space: nowrap; }
+    table.data.data--fit th:first-child, table.data.data--fit td:first-child { padding-left: 6px; }
+  }
   /* 좁은 화면 — 매트릭스 표(보스 12·게이트 8·사건 회고·장비 네 층)를 카드형 키-값 스택으로 */
   @media (max-width: 640px) {
     .table-wrap--stack { overflow-x: visible; border: 0; border-radius: 0; }
@@ -938,8 +947,8 @@
   .matrix-kpi span { font-size: 10.5px; color: var(--text-3); letter-spacing: .04em; }
   @media (max-width: 620px) { .matrix-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
-<link rel="stylesheet" href="/assets/css/nexa-chrome.css?v=a908a3a775">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"실버 팰리스 공략 허브","url":"https://goldmir-95.github.io/silver-palace/","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ko","description":"실버 팰리스 1.0 캐릭터 20명 도감, 4인 파티 빌더, 7속성 상성, 탐정 추리 도구, 임무 검색, 쿠폰·활력·천장 계산을 한 페이지에 모은 공략 허브","isPartOf":{"@type":"WebSite","name":"NEXA","url":"https://goldmir-95.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NEXA","item":"https://goldmir-95.github.io/"},{"@type":"ListItem","position":2,"name":"실버 팰리스 공략","item":"https://goldmir-95.github.io/silver-palace/"}]},{"@type":"ItemList","name":"실버 팰리스 공략 가이드","itemListElement":[{"@type":"ListItem","position":1,"name":"실버 팰리스 세계관·탐정 추리·전투 시스템 총정리","url":"https://goldmir-95.github.io/ko/guides/silver-palace-world-detective-combat/"},{"@type":"ListItem","position":2,"name":"실버 팰리스 출시 현황·지원 플랫폼·설치 준비 체크리스트","url":"https://goldmir-95.github.io/ko/guides/silver-palace-launch-platform-checklist/"},{"@type":"ListItem","position":3,"name":"실버 팰리스 속성·파티 편성·활력·천장 기초 가이드","url":"https://goldmir-95.github.io/ko/guides/silver-palace-team-attributes-stamina/"},{"@type":"ListItem","position":4,"name":"실버 팰리스 보스 12종 패턴·약점 속성 & 게이트 8종 클리어 공략","url":"https://goldmir-95.github.io/ko/guides/silver-palace-boss-gate-guide/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"실버 팰리스 쿠폰 SILVERPALACE1214는 언제까지 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 12월 21일 23:59(UTC+8), 한국 시간으로 12월 22일 00:59까지입니다. 캐릭터당 1회만 입력할 수 있고, 보상은 게임 우편함에서 30일 안에 받아야 합니다."}},{"@type":"Question","name":"실버 팰리스 활력은 최대 얼마이고 얼마나 걸려 차나요?","acceptedAnswer":{"@type":"Answer","text":"활력 상한은 240이고 6분당 1씩 회복되어 0에서 가득까지 24시간 걸립니다. 도시 탐험에 쓰는 자유 시간은 별도 게이지로 상한 300입니다."}},{"@type":"Question","name":"실버 팰리스 무료 캐릭터는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"탐정이 기본 지급 5성이고, 4성 코델리아는 사전예약 달성 보상, 5성 신시아 2세는 14일 추론 출석으로 무료로 들어옵니다."}},{"@type":"Question","name":"실버 팰리스 뽑기 천장은 몇 회인가요?","acceptedAnswer":{"@type":"Answer","text":"한정 캐릭터 공연은 100회, 상설 공연과 한정 모티브 공연은 80회, 초보자 공연은 50회입니다. 뽑기 1회에 리액터 결정 160개가 들고, 한정 캐릭터 누적 횟수는 다음 한정 캐릭터 공연으로 이월됩니다."}}]}]}</script>
+<link rel="stylesheet" href="/assets/css/nexa-chrome.css?v=49366c627b">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"실버 팰리스 공략 허브","url":"https://goldmir-95.github.io/silver-palace/","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ko","description":"실버 팰리스 1.0 캐릭터 20명 도감, 4인 파티 빌더, 7속성 상성, 탐정 추리 도구, 임무 검색, 쿠폰·활력·천장 계산을 한 페이지에 모은 공략 허브","isPartOf":{"@type":"WebSite","name":"NEXA","url":"https://goldmir-95.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NEXA","item":"https://goldmir-95.github.io/"},{"@type":"ListItem","position":2,"name":"실버 팰리스 공략","item":"https://goldmir-95.github.io/silver-palace/"}]},{"@type":"ItemList","name":"실버 팰리스 공략 가이드","itemListElement":[{"@type":"ListItem","position":1,"name":"실버 팰리스 세계관·탐정 추리·전투 시스템 총정리","url":"https://goldmir-95.github.io/ko/guides/silver-palace-world-detective-combat/"},{"@type":"ListItem","position":2,"name":"실버 팰리스 출시 현황·지원 플랫폼·설치 준비 체크리스트","url":"https://goldmir-95.github.io/ko/guides/silver-palace-launch-platform-checklist/"},{"@type":"ListItem","position":3,"name":"실버 팰리스 속성·파티 편성·활력·천장 기초 가이드","url":"https://goldmir-95.github.io/ko/guides/silver-palace-team-attributes-stamina/"},{"@type":"ListItem","position":4,"name":"실버 팰리스 보스 12종 패턴·약점 속성 & 게이트 8종 클리어 공략","url":"https://goldmir-95.github.io/ko/guides/silver-palace-boss-gate-guide/"},{"@type":"ListItem","position":5,"name":"실버 팰리스 리세마라·초반 5성 우선순위·무과금 4인 파티 & 첫 주 성장 루트","url":"https://goldmir-95.github.io/ko/guides/silver-palace-reroll-tier-guide/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"실버 팰리스 쿠폰 SILVERPALACE1214는 언제까지 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 12월 21일 23:59(UTC+8), 한국 시간으로 12월 22일 00:59까지입니다. 캐릭터당 1회만 입력할 수 있고, 보상은 게임 우편함에서 30일 안에 받아야 합니다."}},{"@type":"Question","name":"실버 팰리스 활력은 최대 얼마이고 얼마나 걸려 차나요?","acceptedAnswer":{"@type":"Answer","text":"활력 상한은 240이고 6분당 1씩 회복되어 0에서 가득까지 24시간 걸립니다. 도시 탐험에 쓰는 자유 시간은 별도 게이지로 상한 300입니다."}},{"@type":"Question","name":"실버 팰리스 무료 캐릭터는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"탐정이 기본 지급 5성이고, 4성 코델리아는 사전예약 달성 보상, 5성 신시아 2세는 14일 추론 출석으로 무료로 들어옵니다."}},{"@type":"Question","name":"실버 팰리스 뽑기 천장은 몇 회인가요?","acceptedAnswer":{"@type":"Answer","text":"한정 캐릭터 공연은 100회, 상설 공연과 한정 모티브 공연은 80회, 초보자 공연은 50회입니다. 뽑기 1회에 리액터 결정 160개가 들고, 한정 캐릭터 누적 횟수는 다음 한정 캐릭터 공연으로 이월됩니다."}}]}]}</script>
 </head>
 <body>
 
@@ -1005,7 +1014,7 @@
       <button type="button" class="nx-tab" role="tab" data-tab="routine" aria-selected="false" aria-controls="tab-routine" onclick="switchTab('routine')">활력·천장 <small>240</small></button>
       <button type="button" class="nx-tab" role="tab" data-tab="cipher" aria-selected="false" aria-controls="tab-cipher" onclick="switchTab('cipher')">추리 <small>4자리</small></button>
       <button type="button" class="nx-tab" role="tab" data-tab="board" aria-selected="false" aria-controls="tab-board" onclick="switchTab('board')">1.0 루틴 <small>게이트 8</small></button>
-      <button type="button" class="nx-tab" role="tab" data-tab="guides" aria-selected="false" aria-controls="tab-guides" onclick="switchTab('guides')">가이드 <small>4편</small></button>
+      <button type="button" class="nx-tab" role="tab" data-tab="guides" aria-selected="false" aria-controls="tab-guides" onclick="switchTab('guides')">가이드 <small>5편</small></button>
     </div>
     <span class="nx-tabbar-meta is-text mono">KR · 2026-12-16 기준</span>
   </div>
@@ -1568,17 +1577,40 @@
 <tr><td data-label="게이트">늑대왕의 사냥</td><td data-label="보스 · 내성">탐식자 「글러튼」 · <span class="attr-cell" style="--attr-color:#f2cf4a"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-fulmen"></use></svg></span><strong>전격</strong> <span class="attr">Fulmen</span></span></td><td data-label="드롭 세트 2종">엠버스 앤 플레임 · 코그스 오브 더 시티</td></tr>
 <tr><td data-label="게이트">감독</td><td data-label="보스 · 내성">렉스·감독관 · <span class="attr-cell" style="--attr-color:#f2cf4a"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-fulmen"></use></svg></span><strong>전격</strong> <span class="attr">Fulmen</span></span></td><td data-label="드롭 세트 2종">헤이 잭 · 사냥꾼과 사냥감</td></tr>
 <tr><td data-label="게이트">반란</td><td data-label="보스 · 내성">불량아 3인방 · <span class="attr-cell" style="--attr-color:#f2cf4a"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-fulmen"></use></svg></span><strong>전격</strong> <span class="attr">Fulmen</span></span></td><td data-label="드롭 세트 2종">투 서브 앤 프로텍트 · 엘리티즘</td></tr>
-<tr><td data-label="게이트">돌비 포격</td><td data-label="보스 · 내성">무기 밀수꾼 「구리 손가락」 · <span class="attr-cell" style="--attr-color:#d98a5b"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-ferrugo"></use></svg></span><strong>부식</strong> <span class="attr">Ferrugo</span></span></td><td data-label="드롭 세트 2종">퀸즈 디바인 라이트 · 일루전 오브 라이프</td></tr>
-<tr><td data-label="게이트">외부 도전</td><td data-label="보스 · 내성">장검 전문가 · <span class="attr-cell" style="--attr-color:#d98a5b"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-ferrugo"></use></svg></span><strong>부식</strong> <span class="attr">Ferrugo</span></span></td><td data-label="드롭 세트 2종">시티 그라임 얼라이언스 · 리테이너스 코드</td></tr>
+<tr><td data-label="게이트">돌비 포격</td><td data-label="보스 · 내성">무기 밀수꾼 「구리 손가락」 · <span class="attr-cell" style="--attr-color:#d98a5b"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-ferrugo"></use></svg></span><strong>부식</strong> <span class="attr">Ferrugo</span> <span class="attr" title="출처별 표기가 갈립니다">†</span></span></td><td data-label="드롭 세트 2종">퀸즈 디바인 라이트 · 일루전 오브 라이프</td></tr>
+<tr><td data-label="게이트">외부 도전</td><td data-label="보스 · 내성">장검 전문가 · <span class="attr-cell" style="--attr-color:#d98a5b"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-ferrugo"></use></svg></span><strong>부식</strong> <span class="attr">Ferrugo</span> <span class="attr" title="출처별 표기가 갈립니다">†</span></span></td><td data-label="드롭 세트 2종">시티 그라임 얼라이언스 · 리테이너스 코드</td></tr>
 <tr><td data-label="게이트">기사의 창</td><td data-label="보스 · 내성">훈장 기사 · <span class="attr-cell" style="--attr-color:#cbb075"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-alba"></use></svg></span><strong>정화</strong> <span class="attr">Alba</span></span></td><td data-label="드롭 세트 2종">더 프리-아전트 라이트 · 히포크라틱 오스</td></tr>
-<tr><td data-label="게이트">가는 등불</td><td data-label="보스 · 내성">고속도로 약탈자 「아비우스」 · <span class="attr-cell" style="--attr-color:#ff7a4d"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-ignis"></use></svg></span><strong>연소</strong> <span class="attr">Ignis</span></span></td><td data-label="드롭 세트 2종">센추리스 오브 위즈덤 · 세앙스 위스퍼스</td></tr>
-<tr><td data-label="게이트">도망자의 계략</td><td data-label="보스 · 내성">외국인 중범 「테일브레이크」 · <span class="attr-cell" style="--attr-color:#d98a5b"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-ferrugo"></use></svg></span><strong>부식</strong> <span class="attr">Ferrugo</span></span></td><td data-label="드롭 세트 2종">플로라 앤 페이트 · 본 위드 어 실버 스푼</td></tr>
+<tr><td data-label="게이트">가는 등불</td><td data-label="보스 · 내성">고속도로 약탈자 「아비우스」 · <span class="attr-cell" style="--attr-color:#ff7a4d"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-ignis"></use></svg></span><strong>연소</strong> <span class="attr">Ignis</span> <span class="attr" title="출처별 표기가 갈립니다">†</span></span></td><td data-label="드롭 세트 2종">센추리스 오브 위즈덤 · 세앙스 위스퍼스</td></tr>
+<tr><td data-label="게이트">도망자의 계략</td><td data-label="보스 · 내성">외국인 중범 「테일브레이크」 · <span class="attr-cell" style="--attr-color:#d98a5b"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-ferrugo"></use></svg></span><strong>부식</strong> <span class="attr">Ferrugo</span> <span class="attr" title="출처별 표기가 갈립니다">†</span></span></td><td data-label="드롭 세트 2종">플로라 앤 페이트 · 본 위드 어 실버 스푼</td></tr>
 </tbody></table></div>
           <p class="card-note">
             게이트는 어젠다의 「임플리먼트 정비」에 모여 있고, 한 판에 세트 두 종이 섞여 나옵니다. 원하는 세트가 나오는
             게이트만 골라야 반쪽이 헛나오지 않습니다. <strong>가능한 가장 높은 위기 등급에서 파밍하세요.</strong> 드롭 레벨을
             위기 등급이 정하므로, 낮은 등급에서 맞춘 세트는 40·60·70에서 통째로 다시 맞춰야 합니다. 입장 화면의 활력
             표시가 우선입니다(출시 전 자료에는 40으로 적힌 곳도 있습니다).
+            <br /><strong>† 출처별 표기가 갈립니다.</strong> 구리 손가락·장검 전문가·아비우스·테일브레이크 네 보스는
+            게이트 목록 사이트(tooltip.gg)가 부식·연소를 적고, 적 정보 DB(silverpalacemeta, 2026-12-14 확인)는
+            <em>상승 내성 없음 — 전 속성 10%</em>로 적습니다. 어느 쪽이 맞는지는 게이트 입장 화면의 적 정보가
+            우선이므로, 주력 딜러 속성을 정하기 전에 그 화면을 한 번 확인하세요.
+          </p>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <div class="card-head">
+            <h3><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg>게이트 보스 4종 — 확인된 기믹만 적었습니다</h3>
+            <span class="pill pill--sky">미확인은 비워 둡니다</span>
+          </div>
+          <div class="table-wrap table-wrap--stack"><table class="data data--matrix"><thead><tr><th>보스</th><th>확인된 사실</th><th>패턴 · 신호</th><th>대응</th><th>아직 모르는 것</th></tr></thead><tbody>
+<tr><td data-label="보스">무기 밀수꾼 「구리 손가락」 <span class="attr">Copper Finger</span></td><td data-label="확인된 사실">게이트 「돌비 포격」 전용. 스톤폴 신디케이트의 무기 밀수꾼입니다. 난이도 I~VI의 적 레벨은 32·39·45·57·66·80이고, 업적 「Justice Enforced」가 50회 처치입니다. 인게임 설명은 ‘No Intel’입니다.</td><td data-label="패턴 · 신호">개별 모션을 적은 1.0 자료가 아직 없습니다. 게이트 배경 설명이 “밀수한 화기로 무장하고 화력에 의존한다”까지입니다.</td><td data-label="대응">화력 의존이 곧 약점이라는 설명만 확인됩니다. 공통 루프(노랑 패링 · 빨강 회피 · 파랑 끊기)로 스턴을 쌓고 처형하며, 판당 활력 30에 온스 500·명성 150입니다.</td><td data-label="아직 모르는 것">개별 공격 모션·페이즈·테너시티·HP, 40% 내성 속성(출처 갈림).</td></tr>
+<tr><td data-label="보스">장검 전문가 <span class="attr">Longblade Specialist</span></td><td data-label="확인된 사실">MISS 소속 동방 사무라이. 인게임 설명은 “긴 검으로 화려하면서도 치명적인 일격”입니다. 외부 도전 I~VI(적 레벨 32~80), 사고 실험 브레인스토밍 5번 하단(2팀·Lv 95), 현상 수배 「Longblade Specialist ‘Heart’」, 업적 「Proven Swordsman」.</td><td data-label="패턴 · 신호">‘긴 검’이라는 설정과 인게임 설명까지가 확인된 범위입니다. 콤보 개수·배기·찌르기 구분은 공개 자료에 없습니다.</td><td data-label="대응">사거리가 길다는 전제로, 뒤로 빠지며 도망가기보다 옆으로 흘리기. 파랑 신호는 강공격으로 끊기, 나머지는 공통 루프 그대로.</td><td data-label="아직 모르는 것">콤보 구성·페이즈·테너시티, 40% 내성 속성(출처 갈림).</td></tr>
+<tr><td data-label="보스">고속도로 약탈자 「아비우스」 <span class="attr">Avius</span></td><td data-label="확인된 사실">UMI제 오토바이 프로토타입을 훔쳐 갱의 상징이 된 인물. 브리지헤드 부시가를 자기 경마장처럼 씁니다. 힐베르트 호텔 「Tiers of Glory」 I~VI(적 레벨 20·30·40·50·60·75)에도 나오고, 관련 퀘스트는 「Safer Streets」입니다.</td><td data-label="패턴 · 신호">인게임 설명이 배기가스를 <strong>전장 연막</strong>으로 쓰고, 조명은 끄지 않는다고 적습니다. 탈것 기반 기동이라는 것까지 확인.</td><td data-label="대응">회피용 스태미나를 남겨 두고, 시야가 가려질 때는 무리한 패링보다 각을 만드는 쪽. 판당 활력 30·온스 500·명성 150.</td><td data-label="아직 모르는 것">돌진 판정·연막 지속·페이즈, 40% 내성 속성(출처 갈림).</td></tr>
+<tr><td data-label="보스">외국인 중범 「테일브레이크」 <span class="attr">Tailbreak</span></td><td data-label="확인된 사실">인게임 설명이 ‘No Intel’입니다. 도망자의 계략 I~VI(적 레벨 32~80), 사고 실험 「Ongoing Project」 9번 방(2팀·Lv 75), 업적 「Bounty Without Borders」가 50회 처치입니다. 드롭은 플로라 앤 페이트·본 위드 어 실버 스푼.</td><td data-label="패턴 · 신호">공개 자료에 개별 모션이 없습니다. 공통 루프 밖의 특징은 아직 확인되지 않았습니다.</td><td data-label="대응">서포터 세트(본 위드 어 실버 스푼)를 노리는 게이트라, 속도보다 안정입니다. 파티에 생존 1을 넣고 오래 끌지 않게 정리하세요.</td><td data-label="아직 모르는 것">패턴·테너시티·페이즈 전반, 40% 내성 속성(출처 갈림).</td></tr>
+</tbody></table></div>
+          <p class="card-note">
+            네 보스는 모두 게이트(임플리먼트 정비) 전용이라 스토리 보스처럼 페이즈·패턴 정리가 된 자료가 아직 없습니다.
+            위 ‘패턴 · 신호’ 칸은 인게임 설명과 공개 데이터에서 확인된 사실만 적었고, 모르는 칸은 비워 두었습니다.
+            확인되는 대로 표와 가이드를 함께 갱신합니다. 보스 공통 규칙은 위 ‘스턴 → 처형 4단계’와 엘리멘타
+            「탐정 실전 매뉴얼 I·II」가 기준입니다.
           </p>
         </div>
 
@@ -1650,9 +1682,16 @@
         </a>
 
         <a class="gcard" href="/ko/guides/silver-palace-boss-gate-guide/">
-          <div class="gcard-top"><span class="gcard-tag is-gold">보스 12 · 게이트 8</span><span class="gcard-side"><span class="gcard-faces" aria-hidden="true"><img src="/assets/img/silver-palace/characters/cinderella.webp" alt="" width="24" height="24" loading="lazy" decoding="async"><img src="/assets/img/silver-palace/characters/rex.webp" alt="" width="24" height="24" loading="lazy" decoding="async"><img src="/assets/img/silver-palace/characters/gratia.webp" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="gcard-min">약 18분</span></span></div>
+          <div class="gcard-top"><span class="gcard-tag is-gold">보스 12 · 게이트 8</span><span class="gcard-side"><span class="gcard-faces" aria-hidden="true"><img src="/assets/img/silver-palace/characters/cinderella.webp" alt="" width="24" height="24" loading="lazy" decoding="async"><img src="/assets/img/silver-palace/characters/rex.webp" alt="" width="24" height="24" loading="lazy" decoding="async"><img src="/assets/img/silver-palace/characters/gratia.webp" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="gcard-min">약 23분</span></span></div>
           <h3>보스 12종 패턴·약점 속성 &amp; 게이트 8종 클리어 공략</h3>
           <p>약점 속성이 없는 게임에서 무엇을 피하고 무엇을 깨야 하는지, 보스별 텔레그래프와 게이트 8종 팀·파밍 순서를 한 장에 정리했습니다.</p>
+          <span class="gcard-foot">가이드 읽기 <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+        </a>
+
+        <a class="gcard" href="/ko/guides/silver-palace-reroll-tier-guide/">
+          <div class="gcard-top"><span class="gcard-tag is-gold">리세마라 · 5성 순서 · 첫 주</span><span class="gcard-side"><span class="gcard-faces" aria-hidden="true"><img src="/assets/img/silver-palace/characters/detective.webp" alt="" width="24" height="24" loading="lazy" decoding="async"><img src="/assets/img/silver-palace/characters/cynthia-2.webp" alt="" width="24" height="24" loading="lazy" decoding="async"><img src="/assets/img/silver-palace/characters/cordelia.webp" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="gcard-min">약 18분</span></span></div>
+          <h3>리세마라·초반 5성 우선순위·무과금 4인 파티 &amp; 첫 주 루트</h3>
+          <p>다시 시작할지 판단하는 기준부터 회차 절차·소요 시간, 뽑기 우선순위, 무과금 4인 파티 4종, 첫 주 활력·명성 루트를 1.0 실측으로 정리했습니다.</p>
           <span class="gcard-foot">가이드 읽기 <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
         </a>
       </div>
@@ -2701,17 +2740,18 @@ let sheetRows = [
     category: "육성",
     title: "게이트 「돌비 포격」 — 구리 손가락과 두 세트",
     aliases: ["돌비 포격", "구리 손가락", "무기 밀수꾼", "dolbi", "퀸즈 디바인 라이트", "일루전 오브 라이프"],
-    next_action: "부식 내성 보스라 중력·정화·전격 딜러로 팀을 짜고, 판당 활력 30으로 두 세트를 노립니다.",
-    location_or_requirement: "어젠다 → 임플리먼트 정비 → 돌비 포격 · 무기 밀수꾼 「구리 손가락」 / 부식(Ferrugo) · 활력 30",
+    next_action: "판당 활력 30으로 두 세트를 노리는 파밍 게이트입니다. 보스 개별 패턴은 공개 자료가 아직 없어, 공통 루프(패링·회피·끊기 → 스턴 → 처형)로 안정적으로 도세요.",
+    location_or_requirement: "어젠다 → 임플리먼트 정비 → 돌비 포격 · 무기 밀수꾼 「구리 손가락」 / 부식(Ferrugo) 표기 · 활력 30",
     steps: [
       "게이트 하나에서 임플리먼트 두 세트가 섞여 나옵니다. 원하는 세트가 있는 게이트만 도세요.",
       "돌비 포격 드롭은 퀸즈 디바인 라이트, 일루전 오브 라이프입니다.",
-      "보스는 부식 40% 내성이라 모르가네를 주력으로 데려가면 딜이 60%만 들어갑니다.",
+      "구리 손가락의 부식 40%는 게이트 목록 사이트 표기입니다. 적 정보 DB(silverpalacemeta)는 상승 내성 없이 전 속성 10%로 적어 출처가 갈립니다 — 입장 화면의 적 정보를 먼저 확인하세요.",
+      "난이도 I~VI의 적 레벨은 32·39·45·57·66·80입니다. 판당 온스 500·명성 150.",
       "드롭 레벨은 위기 등급이 정합니다. 낮은 등급에서 맞추면 40·60·70에서 다시 맞춰야 합니다."
     ],
     game_version: "1.0",
-    verified_at: "2026-12-15",
-    source_url: "https://www.prydwen.gg/silver-palace/guides/implements-guide",
+    verified_at: "2026-12-16",
+    source_url: "https://silverpalace.life/database/enemies/arms-smuggler-copper-finger/",
     tip: "게이트 활력 비용은 1.0 인게임 표기 기준 30입니다. 출시 전 자료의 40은 패치 전 값으로 보입니다.",
     likes: 0
   },
@@ -2721,17 +2761,17 @@ let sheetRows = [
     category: "육성",
     title: "게이트 「외부 도전」 — 장검 전문가와 그라임 세트",
     aliases: ["외부 도전", "장검 전문가", "external challenge", "시티 그라임", "리테이너스 코드"],
-    next_action: "부식 내성 보스입니다. 시티 그라임 얼라이언스나 리테이너스 코드를 노린다면 이 게이트만 도세요.",
-    location_or_requirement: "어젠다 → 임플리먼트 정비 → 외부 도전 · 장검 전문가 / 부식(Ferrugo) · 활력 30",
+    next_action: "부식 표기가 있는 보스지만 출처가 갈립니다. 시티 그라임 얼라이언스나 리테이너스 코드를 노린다면 이 게이트만 도세요.",
+    location_or_requirement: "어젠다 → 임플리먼트 정비 → 외부 도전 · 장검 전문가 / 부식(Ferrugo) 표기 · 활력 30",
     steps: [
       "드롭 두 세트는 시티 그라임 얼라이언스와 리테이너스 코드입니다.",
-      "장검 전문가는 긴 베기와 찌르기를 섞습니다. 베기는 패링, 찌르기는 회피로 나눠 받습니다.",
-      "부식 40% 내성이라 모르가네 주력은 피하고, 다른 속성 딜러를 세웁니다.",
-      "4피스 강화까지 생각하면 같은 게이트를 여러 판 돌게 되므로, 위기 등급을 먼저 올리고 입장하세요."
+      "장검 전문가는 MISS 소속 동방 사무라이입니다. 인게임 설명은 '긴 검으로 화려하면서도 치명적인 일격'까지이고, 베기·찌르기 같은 모션 구분은 공개 자료에 없습니다.",
+      "부식 40%는 게이트 목록 사이트 표기이고 적 정보 DB는 상승 내성 없음으로 적습니다. 입장 화면의 적 정보가 우선입니다.",
+      "사고 실험 브레인스토밍 5번 하단에도 2팀·Lv 95로 나옵니다. 4피스 강화까지 생각하면 위기 등급을 먼저 올리고 입장하세요."
     ],
     game_version: "1.0",
-    verified_at: "2026-12-15",
-    source_url: "https://tooltip.gg/silver-palace/gauntlets/",
+    verified_at: "2026-12-16",
+    source_url: "https://silverpalace.life/database/enemies/longblade-specialist/",
     tip: "세트별 파밍표는 「1.0 루틴」 탭의 게이트 8종 표에 한 번에 정리해 두었습니다.",
     likes: 0
   },
@@ -2741,17 +2781,18 @@ let sheetRows = [
     category: "육성",
     title: "게이트 「가는 등불」 — 아비우스와 지혜 세트",
     aliases: ["가는 등불", "아비우스", "고속도로 약탈자", "dying lantern", "센추리스 오브 위즈덤", "세앙스 위스퍼스"],
-    next_action: "연소 내성 보스라 응결·전격 딜러로 팀을 짜고, 지혜·위스퍼 세트를 노리세요.",
-    location_or_requirement: "어젠다 → 임플리먼트 정비 → 가는 등불 · 고속도로 약탈자 「아비우스」 / 연소(Ignis) · 활력 30",
+    next_action: "연소 표기가 있는 보스지만 출처가 갈립니다. 센추리스 오브 위즈덤·세앙스 위스퍼스를 노리세요.",
+    location_or_requirement: "어젠다 → 임플리먼트 정비 → 가는 등불 · 고속도로 약탈자 「아비우스」 / 연소(Ignis) 표기 · 활력 30",
     steps: [
       "드롭 두 세트는 센추리스 오브 위즈덤과 세앙스 위스퍼스입니다.",
       "세앙스 위스퍼스는 공명 팀 서포터용이라, 궁극 충전 효율 125%를 맞출 수 있는 캐릭터에게 입힙니다.",
-      "아비우스는 연소 40% 내성이라 신데렐라·붉은 장미를 주력으로 두면 손해입니다.",
-      "약탈자 계열은 붉은 신호 회피가 잦습니다. 스태미나를 회피에 남겨 두세요."
+      "아비우스의 연소 40%는 게이트 목록 사이트 표기이고 적 정보 DB는 상승 내성 없음으로 적습니다. 입장 화면의 적 정보를 확인하세요.",
+      "인게임 설명은 배기가스를 전장 연막으로 쓰고 조명은 끄지 않는다고 적습니다. 시야가 가려질 때를 대비해 회피 스태미나를 남기세요.",
+      "힐베르트 호텔 「Tiers of Glory」에도 I~VI(적 레벨 20~75)로 나옵니다."
     ],
     game_version: "1.0",
-    verified_at: "2026-12-15",
-    source_url: "https://www.prydwen.gg/silver-palace/guides/implements-guide",
+    verified_at: "2026-12-16",
+    source_url: "https://silverpalace.life/database/enemies/highway-raider-avius/",
     tip: "서포터 세트는 조건(궁극 충전 효율 125% 이상)을 못 맞추면 4세트를 끼고도 효과가 켜지지 않습니다.",
     likes: 0
   },
@@ -2761,17 +2802,18 @@ let sheetRows = [
     category: "육성",
     title: "게이트 「도망자의 계략」 — 테일브레이크와 실버 스푼",
     aliases: ["도망자의 계략", "테일브레이크", "외국인 중범", "fugitive", "플로라 앤 페이트", "본 위드 어 실버 스푼"],
-    next_action: "범용 서포터 세트인 본 위드 어 실버 스푼이 나오는 게이트입니다. 부식 내성이라 모르가네는 피하세요.",
-    location_or_requirement: "어젠다 → 임플리먼트 정비 → 도망자의 계략 · 외국인 중범 「테일브레이크」 / 부식(Ferrugo) · 활력 30",
+    next_action: "범용 서포터 세트인 본 위드 어 실버 스푼이 나오는 게이트입니다. 보스 모션 정보는 아직 없으니 속도보다 안정으로 도세요.",
+    location_or_requirement: "어젠다 → 임플리먼트 정비 → 도망자의 계략 · 외국인 중범 「테일브레이크」 / 부식(Ferrugo) 표기 · 활력 30",
     steps: [
       "드롭 두 세트는 플로라 앤 페이트와 본 위드 어 실버 스푼입니다.",
       "본 위드 어 실버 스푼은 궁극 사용 시 팀 공격력 +12%(50초)로, 서포트 전반에 무난합니다.",
-      "테일브레이크는 부식 40% 내성입니다. 모르가네 대신 다른 속성 서포터를 세웁니다.",
+      "테일브레이크는 인게임 설명이 'No Intel'이고 공개 자료에 개별 모션이 없습니다. 부식 40%도 출처가 갈리니 입장 화면의 적 정보를 확인하세요.",
+      "사고 실험 「Ongoing Project」 9번 방에 2팀·Lv 75로 나옵니다. 두 팀을 굴려야 하는 구간이라 미리 확인하세요.",
       "같은 팀 버프는 두 번 겹치지 않으므로, 팀원끼리 같은 세트를 겹쳐 입히지 않습니다."
     ],
     game_version: "1.0",
-    verified_at: "2026-12-15",
-    source_url: "https://www.prydwen.gg/silver-palace/guides/implements-guide",
+    verified_at: "2026-12-16",
+    source_url: "https://silverpalace.life/database/enemies/foreign-felon-tailbreak/",
     tip: "서포터 세트는 주력 딜러 세트를 끝낸 뒤에 손대는 것이 순서입니다. 4세트 효과가 값의 대부분입니다.",
     likes: 0
   },
@@ -4353,6 +4395,6 @@ window.addEventListener("hashchange", openTabFromLocation);
 updateKstResetClock();
 setInterval(updateKstResetClock, 1000);
 </script>
-<script src="/assets/js/chrome.js?v=a908a3a775" defer></script>
+<script src="/assets/js/chrome.js?v=49366c627b" defer></script>
 </body>
 </html>

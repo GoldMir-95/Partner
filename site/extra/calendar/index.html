@@ -351,16 +351,10 @@
       </div>
 
       <div class="nx-card">
-        <div class="nx-ch"><h2>이번 주에 먼저 할 것</h2><small>마감이 빠른 순서</small></div>
+        <div class="nx-ch"><h2>이번 주에 먼저 할 것</h2><small id="week-first-sub">7일 안 마감 순 · 자동 갱신</small></div>
         <div class="nx-cb">
-          <ul class="nx-dotlist">
-            <li><b>12-16 오전 7시:</b> 원신 7.3 점검이 07:00에 시작해 12:00에 끝납니다. 사전 다운로드(PC 약 10GB·모바일 약 4GB)를 미리 받아 두고, 점검 전에 일일 숙제와 재화를 정리하세요.</li>
-            <li><b>12-16:</b> 롤토체스 19.2 패치가 같은 날 적용됩니다. 한국 서버는 보통 새벽~오전에 점검하니 랭크를 돌리기 전에 패치 노트를 확인하세요.</li>
-            <li><b>12-17:</b> 스타레일 2026HYFXOXO·REDVELVETFR1 코드가 끝납니다. 웹 교환 페이지에서 서버를 Asia로 고르세요.</li>
-            <li><b>12-18:</b> 포켓몬 챔피언스 Monthly Challenge 2026.12가 11:00에 열리고, Pokémon GO 연동 캠페인은 23:59에 끝납니다.</li>
-            <li><b>12-22:</b> 명조 4.0 점검과 실버 팰리스 SILVERPALACE1214 만료(00:59)가 같은 날입니다. 코드는 점검과 무관하게 그 전에 넣어야 합니다.</li>
-            <li><b>12-23:</b> 스타레일 4.8 업데이트. 4.7 기간에 못 받은 보상은 업데이트 전에 정리하세요.</li>
-          </ul>
+          <div id="week-first"></div>
+          <p class="foot-note" style="margin-top:10px">일정 데이터에서 향후 7일(최대 4건)을 자동으로 골라 만든 목록입니다. 시각이 지나면 30초 안에 다음 일정이 올라오고, 기준 시각은 <span class="mono">2026-12-16 06:00 KST</span>입니다.</p>
         </div>
       </div>
       <div class="nx-card">
@@ -434,7 +428,7 @@
       </div>
 
       <div class="nx-card">
-        <div class="nx-ch"><h2>일정별 출처</h2><small>2026-12-16 확인</small></div>
+        <div class="nx-ch"><h2>일정별 출처</h2><small>2026-12-16 06:00 확인</small></div>
         <div class="nx-cb">
           <ul class="nx-linklist" id="source-list"></ul>
         </div>
@@ -490,7 +484,7 @@
   <div class="nx-shell foot-inner">
     <div>
       <p class="foot-brand">NEXA</p>
-      <p class="foot-note">패치·점검·픽업·코드 만료·대회 일정은 2026-12-16 05:00(한국 시간) 기준으로 각 게임사 공식 공지와 공식 일정 페이지를 확인해 정리했습니다. 원문이 UTC+8·PT로 적힌 일정은 한국 시간으로 환산했고, 환산값은 공지된 날짜를 기준으로 계산한 값입니다. 점검 시간은 연장될 수 있고 패치일은 변경될 수 있습니다. NEXA는 각 게임사와 무관한 비공식 정보 사이트이며, 게임 이름과 상표는 각 권리자에게 있습니다.</p>
+      <p class="foot-note">패치·점검·픽업·코드 만료·대회 일정은 2026-12-16 06:00(한국 시간) 기준으로 각 게임사 공식 공지와 공식 일정 페이지를 확인해 정리했습니다. 원문이 UTC+8·PT로 적힌 일정은 한국 시간으로 환산했고, 환산값은 공지된 날짜를 기준으로 계산한 값입니다. 점검 시간은 연장될 수 있고 패치일은 변경될 수 있습니다. NEXA는 각 게임사와 무관한 비공식 정보 사이트이며, 게임 이름과 상표는 각 권리자에게 있습니다.</p>
     </div>
     <ul class="foot-links">
       <li><a href="{{BASE}}/">NEXA 홈</a></li>
@@ -886,6 +880,69 @@
       : '<p class="empty-line">지난 일정이 없습니다.</p>';
   }
 
+  /* ------------------------------------------------------------ 이번 주에 먼저 할 것
+     EVENTS 에서 시각까지 지나지 않은 향후 7일(오늘 포함) 일정을 마감 빠른 순으로 최대 4건 골라
+     목록을 자동으로 만듭니다. 30초 시계가 분을 넘길 때마다 다시 그리므로, 첫 일정 시각이 지나면
+     다음 일정이 바로 올라옵니다. */
+  var WEEK_HINTS = {
+    code: "이 시각에 코드가 닫힙니다. 그 전에 교환 페이지에서 입력하세요.",
+    maint: "점검 전에 일일 숙제·재화를 정리하고 사전 다운로드가 있으면 미리 받아 두세요.",
+    patch: "적용일입니다. 점검 시각이 공지되지 않았다면 그날 서버 공지를 확인하세요.",
+    banner: "픽업이 닫히기 전에 뽑기·재화 계획을 정하세요.",
+    cup: "참가 엔트리 마감과 대회 시작 시각이 다를 수 있으니 둘을 따로 확인하세요.",
+    event: "종료 전에 보상 수령 조건을 채워야 합니다.",
+    release: "출시 당일에는 사전 다운로드와 서버 상태를 먼저 확인하세요."
+  };
+
+  function weekFirstEvents() {
+    return EVENTS.filter(function (ev) {
+      if (isPast(ev)) return false;
+      var d = ddayOf(ev.start);
+      return d >= 0 && d <= 7;
+    }).sort(function (a, b) { return toDate(a.start) - toDate(b.start); }).slice(0, 4);
+  }
+
+  function weekWhen(ev) {
+    var d = toDate(ev.start);
+    var label = monthDayLabel(d) + "(" + weekdayLabel(d) + ")";
+    if (!hasTime(ev.start)) return label + " 종일 · " + ddayText(ddayOf(ev.start));
+    var line = label + " " + hmStr(ev.start);
+    if (ev.end && hasTime(ev.end)) line += "~" + hmStr(ev.end);
+    return line + " · " + ddayText(ddayOf(ev.start));
+  }
+
+  function firstFact(note) {
+    var raw = String(note == null ? "" : note);
+    var cut = raw.indexOf(" · ");
+    var text = cut > 0 ? raw.slice(0, cut) : raw;
+    if (text.length > 72) text = text.slice(0, 70).replace(/\s+$/, "") + "…";
+    return text;
+  }
+
+  function renderWeekFirst() {
+    var box = document.getElementById("week-first");
+    if (!box) return;
+    var list = weekFirstEvents();
+    var sub = document.getElementById("week-first-sub");
+    if (list.length) {
+      if (sub) sub.textContent = "7일 안 " + list.length + "건 · 마감 빠른 순";
+      box.innerHTML = '<ul class="nx-dotlist">' + list.map(function (ev) {
+        var fact = firstFact(ev.note);
+        return '<li data-g="' + ev.g + '"><b>' + esc(weekWhen(ev)) + ':</b> ' + esc(ev.title) +
+          ' <span class="nx-sp">· ' + esc(TYPES[ev.t]) + '</span>' +
+          (fact ? ' — ' + esc(fact) : '') +
+          (WEEK_HINTS[ev.t] ? ' ' + esc(WEEK_HINTS[ev.t]) : '') + '</li>';
+      }).join("") + '</ul>';
+      return;
+    }
+    if (sub) sub.textContent = "7일 안 마감 일정 없음";
+    var next = upcomingEvents().slice(0, 2);
+    box.innerHTML = '<p class="empty-line">7일 안에 마감하는 일정이 없습니다.' +
+      (next.length ? " 다음 일정은 " + next.map(function (ev) {
+        return esc(ev.short) + "(" + esc(ddayText(ddayOf(ev.start))) + ")";
+      }).join(" · ") + "입니다." : "") + '</p>';
+  }
+
   function renderFilters() {
     var allOn = ORDER.every(function (g) { return state.games[g] !== false; });
     var html = '<button type="button" class="gbtn gbtn-all" data-g="all" aria-pressed="' + allOn + '">전체 <small>' + EVENTS.length + '</small></button>';
@@ -1114,6 +1171,7 @@
     renderFilters();
     renderGameChecks();
     renderUpcoming();
+    renderWeekFirst();
     renderNext();
     renderKpi();
     if (state.tab === "month") renderCalendar();
@@ -1147,6 +1205,7 @@
   renderFilters();
   renderGameChecks();
   renderUpcoming();
+  renderWeekFirst();
   renderNext();
   renderKpi();
   renderSources();
