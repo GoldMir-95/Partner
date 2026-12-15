@@ -3495,9 +3495,13 @@ ul{{list-style:none;padding:0;display:flex;gap:1rem}} a{{color:{esc(game.theme_v
         """
         if 'class="nx-comments"' in text or "giscus.app/client.js" in text:
             return text
-        match = re.search(r"^<footer\b[^>]*>", text, re.M)
+        match = re.search(r"^([ \t]*)<footer\b[^>]*>", text, re.M)
         if match:
-            return text[:match.start()] + self.comments_section(lang, heading_id="nx-comments-title") + text[match.start():]
+            indent = match.group(1)
+            block = self.comments_section(lang, heading_id="nx-comments-title")
+            if indent:
+                block = "\n".join(indent + line if line.strip() else line for line in block.split("\n"))
+            return text[:match.start()] + block + text[match.start():]
         close = text.rfind("</body>")
         if close == -1:
             return text
