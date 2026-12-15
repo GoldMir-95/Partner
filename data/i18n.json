@@ -73,6 +73,11 @@
       "en": "Games",
       "zh-Hant": "遊戲列表"
     },
+    "nav.silver": {
+      "ko": "실버 팰리스",
+      "en": "Silver Palace",
+      "zh-Hant": "Silver Palace"
+    },
     "nav.roadmap": {
       "ko": "로드맵",
       "en": "Roadmap",
@@ -432,6 +437,36 @@
       "ko": "지금 등록된 3개 게임이 이 구조의 첫 증거입니다: 아난타는 풀 데이터, 나머지 둘은 메타만으로 이미 랜딩 페이지가 서 있습니다.",
       "en": "The three games here are the proof: ANANTA runs on full data, while the other two already stand on metadata alone.",
       "zh-Hant": "現有三款遊戲就是證明：《無限大》使用完整資料，其餘兩款僅靠設定資料便已有專屬頁面。"
+    },
+    "hub.hubs.title": {
+      "ko": "게임별 전용 허브",
+      "en": "Dedicated game hubs",
+      "zh-Hant": "遊戲專屬資訊站"
+    },
+    "hub.hubs.sub": {
+      "ko": "GMeta 공통 구조 대신 그 게임만을 위해 만든 특화 허브입니다. 같은 주소에서 바로 열립니다.",
+      "en": "Purpose-built hubs for a single game, outside the standard GMeta layout. They open right here on the same domain.",
+      "zh-Hant": "不套用 GMeta 通用架構、專為單一遊戲打造的資訊站，在同一個網域直接開啟。"
+    },
+    "hub.extra.cta": {
+      "ko": "허브 열기",
+      "en": "Open hub",
+      "zh-Hant": "開啟資訊站"
+    },
+    "hub.silver-palace.tag": {
+      "ko": "추리 · 공략 검색",
+      "en": "Puzzle · walkthrough search",
+      "zh-Hant": "解謎 · 攻略搜尋"
+    },
+    "hub.silver-palace.title": {
+      "ko": "실버 팰리스 공략 허브",
+      "en": "Silver Palace hub",
+      "zh-Hant": "Silver Palace 攻略站"
+    },
+    "hub.silver-palace.desc": {
+      "ko": "막힌 임무명·화면 문구·초성으로 다음 행동을 3초 만에 찾는 검색 허브. 실버니아 전술 맵, 자물쇠·암호 보조기, 속성 공명 파티 빌더, 쿠폰·활력·천장 계산까지 한 페이지에 모았습니다.",
+      "en": "A search hub that finds the next step in about three seconds from a stuck quest name, an on-screen line, or Korean initial consonants — with a Silvernia tactical map, lock and cipher helpers, an elemental resonance party builder, and coupon, stamina and pity calculators on one page.",
+      "zh-Hant": "用卡關的任務名稱、畫面文字或韓文初聲，3 秒內找到下一步的搜尋站，並收錄席爾維尼亞戰術地圖、鎖與密碼輔助、屬性共鳴隊伍配置、兌換券與保底計算。"
     },
     "search.open": {
       "ko": "검색",

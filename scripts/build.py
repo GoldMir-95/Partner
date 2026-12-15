@@ -22,6 +22,7 @@
     data/games/<slug>/updates.json     소식·수집 소스
     site/templates/base.html       페이지 껍데기
     site/static/                   css, js, img
+    site/extra/                    독립 허브 앱(공통 틀 미사용) — dist/ 루트로 복사. {{ORIGIN}}·{{BASE}} 치환
 
 출력
     dist/{lang}/                                  멀티게임 허브
@@ -33,6 +34,7 @@
     dist/{lang}/guides/{slug}/                    가이드 글
     dist/{lang}/about/ · contact/ · privacy/ · terms/   소개·문의·개인정보처리방침·이용약관
     dist/{game}/                                  언어 자동 선택 바로가기
+    dist/silver-palace/                          실버 팰리스 공략 허브 (site/extra/ 사본)
     dist/sitemap.xml · robots.txt · feed.xml · 404.html · _headers · ads.txt · .nojekyll
     dist/assets/data/search.json                  통합 검색 인덱스
 """
@@ -56,6 +58,13 @@ GAMES_DIR = DATA / "games"
 GUIDES_DIR = DATA / "guides"
 SITE = ROOT / "site"
 DIST = ROOT / "dist"
+EXTRA_DIR = SITE / "extra"
+
+# GMeta 공통 틀을 쓰지 않고 site/extra/ 에 통째로 두는 독립 허브 앱.
+# build_extra() 가 dist/ 루트로 복사하며 {{ORIGIN}}·{{BASE}} 자리표시자를 실제 값으로 바꿉니다.
+EXTRA_APPS = {
+    "silver-palace": {"lang": "ko", "sitemap": True},
+}
 
 # 게임과 무관한 플랫폼 페이지: id -> 언어 루트 기준 경로
 STATIC_PAGES = {
@@ -740,6 +749,7 @@ class Site:
     def nav(self, lang: str, page: str) -> str:
         items = [
             ("nav.hub", self.url(lang, None, "hub"), page == "hub"),
+            ("nav.silver", self.extra_app_href("silver-palace"), page == "silver-palace"),
             ("nav.guides", self.static_url(lang, "guides"), page in ("guides", "guide")),
             ("nav.roadmap", self.url(lang, None, "hub") + "#roadmap", False),
             ("nav.about_page", self.static_url(lang, "about"), page == "about"),
@@ -1037,6 +1047,7 @@ class Site:
             for g in self.games
         )
         search = self.search_box(lang, variant="inline")
+        hubs_section = self.hubs_section(lang)
         gsec = self.guides_section(
             lang, self.guides[:3], section_id="guides",
             title_key="hub.guides.title", sub_key="hub.guides.sub",
@@ -1067,6 +1078,7 @@ class Site:
     </div>
   </div>
 </section>
+{hubs_section}
 
 <section class="section" id="platform">
   <div class="wrap">
@@ -1095,6 +1107,36 @@ class Site:
         </ul>
         <p class="small muted" style="margin:.9rem 0 0">{esc(self.P.get('hub.roadmap.note', lang))}</p>
       </div>
+    </div>
+  </div>
+</section>
+"""
+
+    def hubs_section(self, lang: str) -> str:
+        """GMeta 공통 틀 밖에서 따로 만든 특수 목적 허브 진입 카드 (site/extra/)."""
+        cards = []
+        for app in self.extra_app_urls():
+            slug = app["slug"]
+            tag = self.t_opt(f"hub.{slug}.tag", lang) or ""
+            desc = self.t_opt(f"hub.{slug}.desc", lang) or ""
+            cta = self.t_opt("hub.extra.cta", lang) or ""
+            cards.append(f"""
+      <a class="card hub-card" href="{app['url']}">
+        <div class="hub-card-top"><span class="badge hub-badge">{esc(tag)}</span><span class="hub-card-lang mono">KO</span></div>
+        <h3>{esc(self.t(f"hub.{slug}.title", lang))}</h3>
+        <p>{esc(desc)}</p>
+        <span class="go">{esc(cta)} →</span>
+      </a>""")
+        if not cards:
+            return ""
+        return f"""
+<section class="section" id="hubs">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{esc(self.t("hub.hubs.title", lang))}</h2>
+      <p>{esc(self.t("hub.hubs.sub", lang))}</p>
+    </div>
+    <div class="hub-grid">{''.join(cards)}
     </div>
   </div>
 </section>
@@ -2493,6 +2535,17 @@ ul{{list-style:none;padding:0;display:flex;gap:1rem}} a{{color:{esc(game.theme_v
 
     def build_sitemap(self) -> None:
         entries = []
+        for app in self.extra_app_urls():
+            if not app["sitemap"]:
+                continue
+            entries.append(
+                f"  <url>\n    <loc>{self.origin}{app['url']}</loc>\n"
+                f"    <lastmod>{self.build_date}</lastmod>\n"
+                f'      <xhtml:link rel="alternate" hreflang="{app["lang"]}" '
+                f'href="{self.origin}{app["url"]}"/>\n'
+                f'      <xhtml:link rel="alternate" hreflang="x-default" '
+                f'href="{self.origin}{app["url"]}"/>\n  </url>'
+            )
         for group in self.url_groups():
             alternates = "".join(
                 f'\n      <xhtml:link rel="alternate" hreflang="{other}" href="{self.origin}{group[other]}"/>'
@@ -2679,6 +2732,42 @@ ul{{list-style:none;padding:0;display:flex;gap:1rem}} a{{color:{esc(game.theme_v
     def search_index_url(self) -> str:
         return self.asset_url(f"/assets/data/search-{self.build_id}.json")
 
+    def extra_app_urls(self) -> list[dict]:
+        """독립 허브 앱의 주소 목록 (sitemap·검증이 공유)."""
+        items = []
+        for slug, meta in EXTRA_APPS.items():
+            items.append({
+                "slug": slug,
+                "url": f"{self.base_path}/{slug}/",
+                "lang": meta.get("lang", self.default_lang),
+                "sitemap": bool(meta.get("sitemap", True)),
+            })
+        return items
+
+    def extra_app_href(self, slug: str) -> str:
+        return f"{self.base_path}/{slug}/"
+
+    def build_extra(self) -> int:
+        """site/extra/ 아래 파일을 dist/ 루트로 복사하고 자리표시자를 치환합니다."""
+        if not EXTRA_DIR.exists():
+            return 0
+        count = 0
+        for path in sorted(EXTRA_DIR.rglob("*")):
+            if not path.is_file():
+                continue
+            rel = path.relative_to(EXTRA_DIR).as_posix()
+            text = path.read_text(encoding="utf-8")
+            text = (text.replace("{{ORIGIN}}", self.origin)
+                        .replace("{{BASE}}", self.base_path)
+                        .replace("{{SITE_NAME}}", self.site_name)
+                        .replace("{{BUILD_DATE}}", self.build_date))
+            leftover = re.findall(r"\{\{[A-Za-z_]+\}\}", text)
+            if leftover:
+                die(f"site/extra/{rel}: 치환되지 않은 자리표시자 {', '.join(sorted(set(leftover)))}")
+            self.write(rel, text)
+            count += 1
+        return count
+
     def build_search_index(self) -> None:
         path = self.search_index_url()
         if self.base_path and path.startswith(self.base_path):
@@ -2752,13 +2841,16 @@ def main() -> int:
     site.build_ads_txt()
     site.build_nojekyll()
     assets = site.copy_static()
+    extra = site.build_extra()
     site.build_search_index()
 
     files = sum(1 for p in DIST.rglob("*") if p.is_file())
     print(f"[build] 완료 — 콘텐츠 페이지 {pages}개 (게임 {len(site.games)} × 언어 {len(site.languages)}), "
           f"가이드·정책 페이지 {static_pages}개 (가이드 {len(site.guides)}편 × 언어 {len(site.languages)} + 정책 5종), "
-          f"바로가기 {shortcuts}개, 파일 {files}개, 에셋 {assets}개 → dist/")
+          f"바로가기 {shortcuts}개, 독립 허브 {extra}개 파일, 파일 {files}개, 에셋 {assets}개 → dist/")
     print(f"[build] 기준 주소 {site.origin}{site.base_path or '/'} · build id {site.build_id} · {site.build_date}")
+    for app in site.extra_app_urls():
+        print(f"[build]   · {app['url']} — site/extra/{app['slug']}/ ({app['lang']})")
     for game in site.games:
         print(f"[build]   · /{{lang}}/{game.slug}/ — {game.status}, 모듈 {', '.join(game.modules_active())}")
     for guide in site.guides:

@@ -248,13 +248,24 @@ python3 scripts/build.py --clean && python3 scripts/check_build.py && python3 te
 /{lang}/guides/                           가이드 목록
 /{lang}/guides/{slug}/                    가이드 글 (6편)
 /{lang}/about/  contact/  privacy/  terms/    정책 페이지
+/silver-palace/                           실버 팰리스 공략 허브 (독립 앱, 한국어)
 /ananta  /palworld-mobile  /dednet        언어를 고르지 않는 짧은 주소 → 언어 자동 선택
 ```
 
 - 페이지 URL 규칙이 게임마다 같아서, 새 게임도 `/{lang}/{slug}/characters/` 에 그대로 들어갑니다.
 - 모든 페이지에 `hreflang`(3개 언어 + `x-default`), canonical, OG, JSON-LD, sitemap 교차 링크가 붙습니다.
 - 가이드 글의 JSON-LD 는 `Article` + `BreadcrumbList`(+`about: VideoGame`)입니다.
-- `sitemap.xml` 은 **실제로 생성된 페이지만** 정확히 담습니다(54개 URL).
+- `sitemap.xml` 은 **실제로 생성된 페이지만** 정확히 담습니다(55개 URL = 3언어 × 18 + 독립 허브 1개).
+
+### 독립 허브 앱 (`site/extra/`)
+
+게임 하나만을 위한 특수 화면(예: 실버 팰리스 임무 검색)은 GMeta 공통 템플릿 대신 완성된 단일 HTML 파일을 `site/extra/<slug>/index.html` 로 넣습니다.
+
+- `python3 scripts/build.py` 가 `site/extra/` 아래 파일을 `dist/` 루트로 복사하며 `{{ORIGIN}}`(사이트 주소), `{{BASE}}`(서브패스), `{{SITE_NAME}}`, `{{BUILD_DATE}}` 를 실제 값으로 치환합니다.
+- 새 독립 허브를 추가하면 `scripts/build.py` 의 `EXTRA_APPS` 에 `"slug": {"lang": "ko", "sitemap": True}` 한 줄을 넣습니다. 그러면 sitemap·허브 카드·검사·상단 내비게이션에 자동으로 연결됩니다.
+- 각 페이지는 자체 테마(빅토리안 누아르 + 앤티크 샴페인 골드)와 상단 멀티 게임 허브 스위처(`GMeta 홈 / 실버 팰리스 / 무한대`)를 유지하고, `<head>` 에 애드센스 스크립트와 canonical·OG·JSON-LD 가 들어 있습니다.
+- 애드센스 정책상 푸터에서 `/ko/about/`·`/ko/contact/`·`/ko/privacy/`·`/ko/terms/` 로 나가는 링크를 반드시 유지하세요.
+- `scripts/check_build.py` 는 독립 허브에 대해 canonical·og:url·h1 1개·JSON-LD 파싱·애드센스 스크립트·허브 링크·내부 링크를 따로 검사합니다(`check_extra_apps`).
 
 ---
 
@@ -274,7 +285,8 @@ gmeta-hub/
 │     └─ dednet/               game_meta (출시 전)
 ├─ site/
 │  ├─ templates/base.html      페이지 껍데기(헤더·게임 탭·검색 오버레이·푸터·SEO 자리표시자)
-│  └─ static/                  css / js / img(og.png)
+│  ├─ static/                  css / js / img(og.png)
+│  └─ extra/silver-palace/     ★ 독립 허브 앱 — GMeta 공통 틀 없이 dist/ 루트로 그대로 복사
 ├─ scripts/
 │  ├─ build.py                 정적 생성기 — registry·pages·guides 를 읽어 페이지 생성
 │  ├─ check_build.py           결과물 검사 (링크·앵커·hreflang·sitemap·검색 인덱스·데이터)
@@ -290,7 +302,7 @@ gmeta-hub/
 
 ### 화면 구성
 
-- **허브**: 게임 카드 그리드(Active / Coming Soon), 통합 검색바, 플랫폼 소개, 최신 가이드 3편, 새 게임 로드맵
+- **허브**: 게임 카드 그리드(Active / Coming Soon), 통합 검색바, 게임별 전용 허브 카드(`/silver-palace/`), 플랫폼 소개, 최신 가이드 3편, 새 게임 로드맵
 - **게임 페이지**: 상단 게임 탭(개요/캐릭터 DB/계산기/지도, 미구현 모듈은 "준비 중"), 게임별 테마 색, 이 게임 가이드 목록
 - **가이드**: 목차(TOC)·본문·FAQ·출처·이어 읽을 가이드
 - **검색**: 헤더의 `검색` 버튼 또는 `/` 키 → 오버레이 검색. 게임·페이지·캐릭터·가이드를 즉시 필터링.

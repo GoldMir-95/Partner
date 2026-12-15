@@ -145,6 +145,11 @@ def check_html_shell(path: Path, *, require_meta: bool) -> str:
             errors.append(f"{rel}: 언어 바로가기/404 페이지에 noindex 가 없음")
 
     # 내부 링크·에셋·앵커
+    check_internal_links(rel, raw)
+    return raw
+
+
+def check_internal_links(rel: str, raw: str) -> None:
     for attr in ("href", "src"):
         for value in re.findall(rf'{attr}="([^"]+)"', raw):
             if value.startswith(("http://", "https://", "mailto:", "data:", "javascript:")):
@@ -163,7 +168,62 @@ def check_html_shell(path: Path, *, require_meta: bool) -> str:
             if anchor and target.suffix == ".html":
                 if f'id="{anchor}"' not in read(target) and f"id='{anchor}'" not in read(target):
                     errors.append(f"{rel}: 앵커 대상 없음 → {value}")
-    return raw
+
+
+EXTRA_REQUIRED_META = {
+    "title": r"<title>[^<]+</title>",
+    "description": r'<meta name="description" content="[^"]+"',
+    "og:title": r'<meta property="og:title"',
+}
+
+
+def check_extra_apps(site: "builder.Site") -> None:
+    """site/extra/ 로 복사되는 독립 허브 앱 — 공통 틀을 안 쓰므로 별도 규칙으로 점검합니다."""
+    ads_client = ((CONFIG.get("adsense") or {}).get("client") or "").strip()
+    ads_enabled = bool((CONFIG.get("adsense") or {}).get("enabled")) and bool(ads_client)
+    for app in site.extra_app_urls():
+        rel = site.html_rel(app["url"])
+        path = DIST / rel
+        if not path.exists():
+            errors.append(f"독립 허브 앱 누락: {app['url']} → dist/{rel}")
+            continue
+        raw = read(path)
+        parser = TagChecker(rel)
+        parser.feed(raw)
+        errors.extend(parser.finish())
+        if re.search(r"\{\{[A-Za-z_]+\}\}", raw):
+            errors.append(f"{rel}: 치환되지 않은 자리표시자 {{{{...}}}} 가 남아 있음")
+        for name, pattern in EXTRA_REQUIRED_META.items():
+            if not re.search(pattern, raw):
+                errors.append(f"{rel}: {name} 없음")
+        canonical = f'<link rel="canonical" href="{ORIGIN}{app["url"]}">'
+        if canonical not in raw:
+            errors.append(f"{rel}: canonical 불일치 (기대 {ORIGIN}{app['url']})")
+        if f'<link rel="alternate" hreflang="{app["lang"]}" href="{ORIGIN}{app["url"]}">' not in raw:
+            errors.append(f"{rel}: hreflang {app['lang']} 없음")
+        if f'<meta property="og:url" content="{ORIGIN}{app["url"]}">' not in raw:
+            errors.append(f"{rel}: og:url 불일치")
+        og_image = re.search(r'<meta property="og:image" content="([^"]+)"', raw)
+        if not og_image or not og_image.group(1).startswith(ORIGIN + "/"):
+            errors.append(f"{rel}: og:image 가 사이트 주소를 가리키지 않음")
+        if len(re.findall(r"<h1[ >]", raw)) != 1:
+            errors.append(f"{rel}: h1 개수 {len(re.findall(r'<h1[ >]', raw))}")
+        for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', raw, re.S):
+            try:
+                json.loads(block)
+            except json.JSONDecodeError as exc:
+                errors.append(f"{rel}: JSON-LD 파싱 오류 {exc}")
+        if not re.findall(r'<script type="application/ld\+json">', raw):
+            errors.append(f"{rel}: JSON-LD 없음")
+        if ads_enabled and f'pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ads_client}' not in raw:
+            errors.append(f"{rel}: 애드센스 스크립트({ads_client})가 없음")
+        # 같은 도메인의 다른 허브로 가는 링크가 실제로 있는지
+        if f'href="{app["url"]}"' not in raw:
+            errors.append(f"{rel}: 자기 자신으로 가는 허브 링크 없음")
+        if f'href="{BASE}/"' not in raw:
+            errors.append(f"{rel}: 허브 홈({BASE}/) 링크 없음")
+        check_internal_links(rel, raw)
+        _ = path
 
 
 def expected_pages(site: "builder.Site") -> list[dict]:
@@ -211,6 +271,8 @@ def check_expected(site: "builder.Site", pages: list[dict]) -> None:
     expected |= {"index.html", "404.html"}
     for game in site.games:
         expected.add(f"{game.slug}/index.html")
+    for app in site.extra_app_urls():
+        expected.add(site.html_rel(app["url"]))
     for extra in sorted(produced - expected):
         warnings.append(f"예상에 없는 HTML: dist/{extra}")
 
@@ -307,11 +369,24 @@ def check_sitemap(site: "builder.Site", pages: list[dict]) -> None:
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
           "x": "http://www.w3.org/1999/xhtml"}
     urls = tree.getroot().findall("s:url", ns)
-    if len(urls) != len(pages):
-        errors.append(f"sitemap.xml: url {len(urls)}개 (기대 {len(pages)}개)")
+    extra_apps = [a for a in site.extra_app_urls() if a["sitemap"]]
+    if len(urls) != len(pages) + len(extra_apps):
+        errors.append(f"sitemap.xml: url {len(urls)}개 (기대 {len(pages) + len(extra_apps)}개)")
     expected = {ORIGIN + p["url"] for p in pages}
+    extra_expected = {ORIGIN + a["url"] for a in extra_apps}
     for url in urls:
         loc = (url.findtext("s:loc", "", ns) or "").strip()
+        if loc in extra_expected:
+            rel = strip_base(loc[len(ORIGIN):]).strip("/")
+            if not (DIST / rel / "index.html").exists():
+                errors.append(f"sitemap.xml: 파일 없음 → {loc}")
+            alternates = url.findall("x:link", ns)
+            langs = {a.get("hreflang") for a in alternates}
+            if not langs or not langs <= set(LANGS) | {"x-default"} or "x-default" not in langs:
+                errors.append(f"sitemap.xml: {loc} 의 hreflang 링크 {sorted(langs)}")
+            if not url.findtext("s:lastmod", "", ns):
+                errors.append(f"sitemap.xml: {loc} lastmod 없음")
+            continue
         if loc not in expected:
             errors.append(f"sitemap.xml: 등록되지 않은 주소 → {loc}")
             continue
@@ -467,6 +542,7 @@ def main() -> int:
             check_html_shell(shortcut, require_meta=False)
 
     check_expected(site, pages)
+    check_extra_apps(site)
     check_hub(site)
     check_game_pages(site)
     check_sitemap(site, pages)

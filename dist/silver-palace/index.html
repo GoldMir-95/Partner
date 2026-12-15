@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark" data-view="pc">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>실버 팰리스 초반 임무 검색 | Silver Palace 탐정 & 공략 허브</title>
+<meta name="description" content="실버 팰리스(Silver Palace) 플레이 중 막힌 임무명이나 화면 문구, 초성으로 다음 행동을 3초 만에 찾는 공략·추리·전투 허브입니다." />
+<!-- GMeta 애드센스 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5619557886268899" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://goldmir-95.github.io/silver-palace/">
+<link rel="alternate" hreflang="ko" href="https://goldmir-95.github.io/silver-palace/">
+<link rel="alternate" hreflang="x-default" href="https://goldmir-95.github.io/silver-palace/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GMeta">
+<meta property="og:title" content="실버 팰리스 초반 임무 검색 | Silver Palace 탐정 &amp; 공략 허브">
+<meta property="og:description" content="막힌 임무명·화면 문구·초성으로 다음 행동을 3초 만에. 전술 맵, 자물쇠·암호 보조기, 속성 공명 파티 빌더, 쿠폰·천장 계산까지 한 페이지에.">
+<meta property="og:url" content="https://goldmir-95.github.io/silver-palace/">
+<meta property="og:image" content="https://goldmir-95.github.io/assets/img/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#080A0F">
+<style>
+  :root {
+    --bg: #080a0f;
+    --bg-elev: #0e121b;
+    --card: #111520;
+    --card-hover: #171d2c;
+    --border: #1e2638;
+    --border-gold: rgba(216, 180, 108, 0.42);
+    --text: #e2e8f0;
+    --text-sub: #94a3b8;
+    --text-muted: #64748b;
+    --gold: #d8b46c;
+    --gold-bright: #f0d08a;
+    --gold-soft: rgba(216, 180, 108, 0.12);
+    --silver: #cbd5e1;
+    --emerald: #34d399;
+    --emerald-soft: rgba(52, 211, 153, 0.12);
+    --amber: #fbbf24;
+    --amber-soft: rgba(251, 191, 36, 0.13);
+    --rose: #fb7185;
+    --rose-soft: rgba(251, 113, 133, 0.13);
+    --sky: #38bdf8;
+    --sky-soft: rgba(56, 189, 248, 0.12);
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    --radius: 14px;
+    --radius-sm: 9px;
+  }
+
+  html[data-theme="light"] {
+    --bg: #f4f5f8;
+    --bg-elev: #ffffff;
+    --card: #ffffff;
+    --card-hover: #f8fafc;
+    --border: #dde2ec;
+    --border-gold: rgba(168, 121, 38, 0.45);
+    --text: #0f172a;
+    --text-sub: #475569;
+    --text-muted: #64748b;
+    --gold: #9a6e1c;
+    --gold-bright: #7c5611;
+    --gold-soft: rgba(154, 110, 28, 0.1);
+    --silver: #334155;
+    --emerald: #059669;
+    --emerald-soft: rgba(5, 150, 105, 0.1);
+    --amber: #d97706;
+    --amber-soft: rgba(217, 119, 6, 0.1);
+    --rose: #e11d48;
+    --rose-soft: rgba(225, 29, 72, 0.1);
+    --sky: #0284c7;
+    --sky-soft: rgba(2, 132, 199, 0.1);
+    --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+    color: inherit;
+  }
+
+  .app-shell {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 16px 64px;
+    transition: max-width 0.2s ease;
+  }
+
+  html[data-view="mobile"] .app-shell {
+    max-width: 430px;
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    min-height: 100vh;
+    background: var(--bg);
+  }
+
+  /* Top Live Utility Strip (OP.GG / LoLCHESS Reference) */
+  .live-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 14px;
+    margin-top: 10px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 0.79rem;
+  }
+
+  .strip-left, .strip-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text-sub);
+    font-size: 0.77rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .pill-btn:hover {
+    border-color: var(--border-gold);
+    color: var(--text);
+  }
+  .pill-btn.gold {
+    background: var(--gold-soft);
+    border-color: var(--border-gold);
+    color: var(--gold-bright);
+  }
+  .pill-btn.emerald {
+    background: var(--emerald-soft);
+    border-color: rgba(52, 211, 153, 0.35);
+    color: var(--emerald);
+  }
+
+  /* Hotfix Banner (LoLCHESS PBE/Hotfix Style) */
+  .hotfix-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(90deg, rgba(216, 180, 108, 0.14), rgba(17, 21, 32, 0.9));
+    border: 1px solid var(--border-gold);
+    font-size: 0.8rem;
+  }
+  html[data-theme="light"] .hotfix-banner {
+    background: linear-gradient(90deg, rgba(154, 110, 28, 0.12), #fff);
+  }
+
+  /* Hero Header with Victorian Astrolabe SVG Watermark */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    margin-top: 12px;
+    padding: 22px 20px 18px;
+    border-radius: var(--radius);
+    background: radial-gradient(circle at 85% 20%, rgba(216, 180, 108, 0.14), transparent 55%), var(--card);
+    border: 1px solid var(--border);
+  }
+
+  .hero-svg {
+    position: absolute;
+    right: -24px;
+    top: -28px;
+    width: 210px;
+    height: 210px;
+    opacity: 0.14;
+    pointer-events: none;
+    color: var(--gold);
+  }
+
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .hero-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--text);
+  }
+
+  .hero-desc {
+    margin: 5px 0 0;
+    font-size: 0.88rem;
+    color: var(--text-sub);
+    max-width: 680px;
+  }
+
+  /* Primary Navigation Tabs */
+  .nav-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    margin-top: 14px;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .nav-tab {
+    flex-shrink: 0;
+    padding: 9px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text-sub);
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .nav-tab:hover {
+    border-color: var(--border-gold);
+    color: var(--text);
+  }
+  .nav-tab.active {
+    background: var(--gold-soft);
+    border-color: var(--gold);
+    color: var(--gold-bright);
+  }
+
+  /* Search Box & Trending Chips (LOL.PS Reference) */
+  .search-card {
+    margin-top: 14px;
+    padding: 16px;
+    border-radius: var(--radius);
+    background: var(--card);
+    border: 1px solid var(--border);
+  }
+
+  .search-form {
+    display: flex;
+    gap: 8px;
+  }
+
+  .search-input-wrap {
+    position: relative;
+    flex: 1;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 13px 38px 13px 14px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    background: var(--bg-elev);
+    font-size: 0.96rem;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+  .search-input:focus {
+    border-color: var(--gold);
+  }
+
+  .clear-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .primary-btn {
+    padding: 0 20px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: var(--gold);
+    color: #0b0e14;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .primary-btn:hover { filter: brightness(1.07); }
+
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .chip-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-right: 2px;
+  }
+
+  .filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text-sub);
+    font-size: 0.77rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-chip.active, .filter-chip:hover {
+    border-color: var(--gold);
+    background: var(--gold-soft);
+    color: var(--gold-bright);
+  }
+
+  .rank-badge {
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .rank-up { background: var(--emerald-soft); color: var(--emerald); }
+  .rank-new { background: var(--amber-soft); color: var(--amber); }
+
+  /* Master-Detail 2-Column Layout */
+  .master-detail {
+    display: grid;
+    grid-template-columns: 1.05fr 1.25fr;
+    gap: 16px;
+    margin-top: 14px;
+    align-items: start;
+  }
+
+  html[data-view="mobile"] .master-detail {
+    grid-template-columns: 1fr;
+  }
+  @media (max-width: 920px) {
+    .master-detail { grid-template-columns: 1fr; }
+  }
+
+  .mission-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .mission-card {
+    padding: 14px 15px;
+    border-radius: var(--radius);
+    background: var(--card);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .mission-card:hover {
+    border-color: var(--border-gold);
+    background: var(--card-hover);
+  }
+  .mission-card.selected {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 1px var(--gold);
+    background: var(--card-hover);
+  }
+
+  .mission-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .mission-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .mission-next {
+    margin: 6px 0 0;
+    font-size: 0.87rem;
+    color: var(--text-sub);
+  }
+
+  .mission-meta-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 8px;
+  }
+
+  .tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--text-sub);
+  }
+  .tag.gold { background: var(--gold-soft); border-color: var(--border-gold); color: var(--gold-bright); }
+  .tag.emerald { background: var(--emerald-soft); border-color: rgba(52,211,153,0.3); color: var(--emerald); }
+  .tag.rose { background: var(--rose-soft); border-color: rgba(251,113,133,0.3); color: var(--rose); }
+  .tag.sky { background: var(--sky-soft); border-color: rgba(56,189,248,0.3); color: var(--sky); }
+
+  /* Detail Panel */
+  .detail-panel {
+    position: sticky;
+    top: 14px;
+    padding: 18px;
+    border-radius: var(--radius);
+    background: var(--card);
+    border: 1px solid var(--border);
+  }
+
+  html[data-view="mobile"] .detail-panel.hidden-mobile,
+  html[data-view="mobile"] .mission-list.hidden-mobile {
+    display: none;
+  }
+  @media (max-width: 920px) {
+    .detail-panel { position: static; }
+    .detail-panel.hidden-mobile, .mission-list.hidden-mobile { display: none; }
+  }
+
+  .detail-hero-box {
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    background: var(--gold-soft);
+    border: 1px solid var(--border-gold);
+  }
+
+  .detail-label {
+    font-size: 0.73rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .spoiler-blur {
+    filter: blur(6px);
+    user-select: none;
+    transition: filter 0.2s ease;
+  }
+
+  .step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 9px 11px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    margin-bottom: 7px;
+    font-size: 0.88rem;
+  }
+  .step-item.done {
+    opacity: 0.65;
+    text-decoration: line-through;
+  }
+
+  .progress-bar {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--bg-elev);
+    overflow: hidden;
+    margin: 8px 0 12px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.2s ease;
+  }
+
+  /* Companion Grid Cards */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+  }
+  html[data-view="mobile"] .grid-2,
+  html[data-view="mobile"] .grid-3 {
+    grid-template-columns: 1fr;
+  }
+  @media (max-width: 820px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  .panel-box {
+    padding: 16px;
+    border-radius: var(--radius);
+    background: var(--card);
+    border: 1px solid var(--border);
+  }
+  .panel-box h3 {
+    margin: 0 0 10px;
+    font-size: 1rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* Tumbler & Calculator Controls */
+  .tumbler-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin: 12px 0;
+  }
+  .tumbler-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-elev);
+    border: 1px solid var(--border-gold);
+  }
+  .tumbler-val {
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: var(--gold-bright);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mini-btn {
+    padding: 5px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .mini-btn:hover { border-color: var(--gold); color: var(--gold-bright); }
+  .mini-btn.gold { background: var(--gold-soft); border-color: var(--border-gold); color: var(--gold-bright); }
+
+  /* Table */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+  .data-table th, .data-table td {
+    padding: 8px 9px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  .data-table th {
+    color: var(--text-muted);
+    font-weight: 700;
+    background: var(--bg-elev);
+  }
+
+  /* Modal & Drawer */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 5, 9, 0.76);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 50;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal-card {
+    width: 100%;
+    max-width: 780px;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 20px;
+    border-radius: var(--radius);
+    background: var(--card);
+    border: 1px solid var(--border-gold);
+    box-shadow: var(--shadow);
+  }
+
+  .footer {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: #182032;
+    border: 1px solid var(--gold);
+    color: var(--gold-bright);
+    font-size: 0.84rem;
+    font-weight: 700;
+    box-shadow: var(--shadow);
+    z-index: 80;
+    display: none;
+  }
+
+  .hidden { display: none !important; }
+  code, pre {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.78rem;
+  }
+  pre {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+  }
+
+  /* GMeta 멀티 게임 허브 스위처 (빅토리안 누아르 + 앤티크 샴페인 골드) */
+  .hub-switch {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    padding: 8px 12px;
+    background: linear-gradient(180deg, rgba(216, 180, 108, 0.1), rgba(216, 180, 108, 0.02));
+    border: 1px solid var(--border-gold);
+    border-radius: 999px;
+    font-size: 0.78rem;
+  }
+  .hub-switch .hub-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding-right: 6px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--gold-bright);
+    text-transform: uppercase;
+  }
+  .hub-switch a.hub-switch-link {
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: var(--text-sub);
+    text-decoration: none;
+    font-weight: 650;
+    border: 1px solid transparent;
+  }
+  .hub-switch a.hub-switch-link:hover {
+    color: var(--gold-bright);
+    background: var(--gold-soft);
+    border-color: var(--border-gold);
+  }
+  .hub-switch a.hub-switch-link[aria-current="page"] {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #12100a;
+  }
+  .hub-switch .hub-switch-sep { color: var(--text-muted); }
+  .hub-switch .hub-switch-note {
+    margin-left: auto;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+  }
+  @media (max-width: 720px) {
+    .hub-switch .hub-switch-note { display: none; }
+    .hub-switch { border-radius: var(--radius); }
+  }
+  .footer-links-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 14px;
+    font-size: 0.78rem;
+  }
+  .footer-links-row a { color: var(--text-sub); text-decoration: none; }
+  .footer-links-row a:hover { color: var(--gold-bright); text-decoration: underline; }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"실버 팰리스 공략 허브","url":"https://goldmir-95.github.io/silver-palace/","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ko","description":"실버 팰리스 초반 임무·추리·전투 공략 검색 허브","isPartOf":{"@type":"WebSite","name":"GMeta","url":"https://goldmir-95.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GMeta","item":"https://goldmir-95.github.io/"},{"@type":"ListItem","position":2,"name":"실버 팰리스","item":"https://goldmir-95.github.io/silver-palace/"}]}]}</script>
+</head>
+<body>
+<div class="app-shell">
+  <!-- GMeta 멀티 게임 허브 스위처 -->
+  <nav class="hub-switch" aria-label="GMeta 허브 전환">
+    <span class="hub-brand" aria-hidden="true">◆ GMeta</span>
+    <a class="hub-switch-link" href="/">GMeta 홈</a>
+    <span class="hub-switch-sep" aria-hidden="true">/</span>
+    <a class="hub-switch-link" href="/silver-palace/" aria-current="page">실버 팰리스</a>
+    <span class="hub-switch-sep" aria-hidden="true">/</span>
+    <a class="hub-switch-link" href="/ko/ananta/">무한대(ANANTA)</a>
+    <span class="hub-switch-note">GMeta 멀티 게임 허브 · 한국어 · English · 繁體中文</span>
+  </nav>
+  <!-- 상단 라이브 상태 스트립 -->
+  <div class="live-strip">
+    <div class="strip-left">
+      <span class="pill-btn gold" title="한국 시간 05:00 일일 초기화">⏳ KST 05:00 초기화 <strong id="reset-timer">--:--:--</strong></span>
+      <button type="button" class="pill-btn emerald" onclick="copyText('SILVERPALACE1214', '출시 쿠폰 SILVERPALACE1214 복사 완료!')">🎁 SILVERPALACE1214 복사</button>
+      <button type="button" class="pill-btn" onclick="openCmdModal()">⌘ 빠른 검색 (Ctrl+K)</button>
+    </div>
+    <div class="strip-right">
+      <button type="button" class="pill-btn" id="btn-zero-toggle" onclick="toggleZeroPublishedMode()">📭 공개 0건 보기</button>
+      <button type="button" class="pill-btn" id="btn-view-toggle" onclick="toggleViewport()">📱 모바일(412px) 뷰</button>
+      <button type="button" class="pill-btn" id="btn-theme-toggle" onclick="toggleTheme()">☀️ 라이트</button>
+      <button type="button" class="pill-btn" onclick="downloadHtmlFile()">⬇️ HTML 저장</button>
+    </div>
+  </div>
+
+  <!-- 핫픽스 / 업데이트 배너 (LoLCHESS.GG 레퍼런스) -->
+  <div class="hotfix-banner" id="hotfix-banner">
+    <div>
+      <span class="tag gold">1.0.1 HOTFIX 탐지</span>
+      <span style="margin-left:6px; font-weight:600;">시계탑 톱니바퀴 판정 완화 및 잿더미 신데렐라 단서 안내 개선 외 3건</span>
+    </div>
+    <div style="display:flex; gap:6px; flex-shrink:0;">
+      <button type="button" class="mini-btn gold" onclick="openHotfixModal()">패치 상세</button>
+      <button type="button" class="mini-btn" onclick="document.getElementById('hotfix-banner').classList.add('hidden')">닫기</button>
+    </div>
+  </div>
+
+  <!-- 히어로 헤더 -->
+  <header class="hero">
+    <svg class="hero-svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+      <circle cx="100" cy="100" r="88" />
+      <circle cx="100" cy="100" r="68" stroke-dasharray="4 4" />
+      <circle cx="100" cy="100" r="44" />
+      <polygon points="100,12 122,78 188,100 122,122 100,188 78,122 12,100 78,78" />
+      <line x1="100" y1="0" x2="100" y2="200" />
+      <line x1="0" y1="100" x2="200" y2="100" />
+    </svg>
+    <div class="hero-kicker">SILVER PALACE · 2026.12.14 정식 출시 대응</div>
+    <div class="hero-title-row">
+      <h1>실버 팰리스 초반 임무 검색</h1>
+      <span class="tag gold" id="fav-counter-badge">★ 저장함 0건</span>
+    </div>
+    <p class="hero-desc">막힌 임무명, 화면에 뜬 문구, 또는 초성(예: ㅅㄱㅌ, ㄷㅅ)을 입력하면 다음 행동을 3초 만에 확인할 수 있습니다.</p>
+
+    <!-- 5대 핵심 탭 -->
+    <nav class="nav-tabs" role="tablist">
+      <button type="button" class="nav-tab active" data-tab="search" onclick="switchTab('search')">🔍 임무 · 추리 검색</button>
+      <button type="button" class="nav-tab" data-tab="map" onclick="switchTab('map')">🗺️ 실버니아 전술 맵</button>
+      <button type="button" class="nav-tab" data-tab="cipher" onclick="switchTab('cipher')">🔎 자물쇠 · 암호 보조기</button>
+      <button type="button" class="nav-tab" data-tab="combat" onclick="switchTab('combat')">⚡ 속성 공명 · 파티 빌더</button>
+      <button type="button" class="nav-tab" data-tab="routine" onclick="switchTab('routine')">🎁 쿠폰 · 활력 & 천장</button>
+    </nav>
+  </header>
+
+  <!-- TAB 1: 임무 · 추리 검색 -->
+  <section id="tab-search">
+    <div class="search-card">
+      <form class="search-form" onsubmit="handleSearchSubmit(event)" role="search">
+        <div class="search-input-wrap">
+          <input id="search-input" type="search" class="search-input"
+            placeholder="임무명이나 화면에 나온 문구를 입력하세요 (단축키 / · 초성 가능)"
+            oninput="handleSearchInput(this.value)" />
+          <button type="button" class="clear-btn hidden" id="clear-search-btn" onclick="resetSearch()" title="검색어 지우기">✕</button>
+        </div>
+        <button type="submit" class="primary-btn">검색</button>
+      </form>
+
+      <!-- LOL.PS 스타일 실시간 막힘 급상승 검색어 -->
+      <div class="chip-row">
+        <span class="chip-label">🔥 실시간 막힘 TOP 5:</span>
+        <button type="button" class="filter-chip" onclick="quickSearch('시계탑')"><span class="rank-badge rank-up">▲2</span> 시계탑 톱니바퀴</button>
+        <button type="button" class="filter-chip" onclick="quickSearch('단서를 모두 찾으세요')"><span class="rank-badge rank-new">NEW</span> 단서를 모두 찾으세요</button>
+        <button type="button" class="filter-chip" onclick="quickSearch('잿더미')"><span class="rank-badge rank-up">▲1</span> 잿더미 신데렐라</button>
+        <button type="button" class="filter-chip" onclick="quickSearch('수로')"><span class="rank-badge rank-new">NEW</span> 지하 수로 수문</button>
+        <button type="button" class="filter-chip" onclick="quickSearch('ㅅㅂㄴㅇ')">ㅅㅂㄴㅇ (초성)</button>
+      </div>
+
+      <!-- 상황별 빠른 필터 -->
+      <div class="chip-row" style="margin-top:8px;">
+        <span class="chip-label">필터:</span>
+        <button type="button" class="filter-chip active" data-filter="all" onclick="setMissionFilter('all')">전체</button>
+        <button type="button" class="filter-chip" data-filter="단서" onclick="setMissionFilter('단서')">#단서·추리</button>
+        <button type="button" class="filter-chip" data-filter="자물쇠" onclick="setMissionFilter('자물쇠')">#자물쇠·기믹</button>
+        <button type="button" class="filter-chip" data-filter="전투" onclick="setMissionFilter('전투')">#전투·패링</button>
+        <button type="button" class="filter-chip" data-filter="uncompleted" onclick="setMissionFilter('uncompleted')">#미완료만</button>
+        <button type="button" class="filter-chip" data-filter="fav" onclick="setMissionFilter('fav')">#★ 저장함</button>
+      </div>
+    </div>
+
+    <!-- 공개 0건 상태 안내 박스 -->
+    <div id="zero-published-box" class="panel-box hidden" style="margin-top:14px;">
+      <h3 style="color:var(--gold-bright);">실버 팰리스 초반 임무 답변을 등록 중입니다.</h3>
+      <p style="margin:6px 0 10px; font-size:0.9rem; color:var(--text-sub);">
+        직접 플레이해 검증한 초반 임무와 추리 진행 답변만 순차적으로 공개합니다. 확인되지 않은 추측성 공략은 임의로 올리지 않습니다.
+      </p>
+      <p style="margin:0; font-size:0.84rem;">
+        공식 출시 정보 출처: <a href="https://silverpalace.elementagames.com/ko-kr/" target="_blank" rel="noopener noreferrer" style="color:var(--gold); text-decoration:underline;">실버 팰리스(Silver Palace) 공식 사이트 ↗</a>
+      </p>
+    </div>
+
+    <!-- 마스터-디테일 영역 -->
+    <div id="search-workspace" class="master-detail">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:0.82rem; color:var(--text-sub);">
+          <span id="result-summary">공개된 임무 목록</span>
+          <button type="button" class="mini-btn hidden" id="reset-filter-btn" onclick="resetSearch()">전체 보기</button>
+        </div>
+        <div id="mission-list" class="mission-list"></div>
+      </div>
+
+      <aside id="detail-panel" class="detail-panel hidden-mobile"></aside>
+    </div>
+  </section>
+
+  <!-- TAB 2: 실버니아 전술 맵 (Arc Raiders Hub 스타일 가이드 + 인터랙티브 맵) -->
+  <section id="tab-map" class="hidden">
+    <div class="grid-2">
+      <div class="panel-box">
+        <h3>
+          <span>🗺️ 실버니아 5대 구역 인터랙티브 전술 맵</span>
+          <span class="tag gold">클릭해 병목·단서 확인</span>
+        </h3>
+        <svg viewBox="0 0 420 260" style="width:100%; border-radius:10px; background:var(--bg-elev); border:1px solid var(--border);" role="img" aria-label="실버니아 구역 지도">
+          <defs>
+            <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+              <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(148,163,184,0.12)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="420" height="260" fill="url(#grid)" />
+          <path d="M 75 65 L 210 120 L 340 70 M 210 120 L 110 205 M 210 120 L 325 195" stroke="rgba(216,180,108,0.35)" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+          <g style="cursor:pointer;" onclick="selectDistrict('office')">
+            <circle cx="75" cy="65" r="22" fill="rgba(216,180,108,0.18)" stroke="#d8b46c" stroke-width="2"/>
+            <text x="75" y="69" text-anchor="middle" fill="#f0d08a" font-size="10" font-weight="800">사무소</text>
+          </g>
+          <g style="cursor:pointer;" onclick="selectDistrict('clocktower')">
+            <circle cx="210" cy="120" r="27" fill="rgba(251,113,133,0.18)" stroke="#fb7185" stroke-width="2"/>
+            <text x="210" y="124" text-anchor="middle" fill="#fb7185" font-size="10" font-weight="800">시계탑</text>
+          </g>
+          <g style="cursor:pointer;" onclick="selectDistrict('opera')">
+            <circle cx="340" cy="70" r="22" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="2"/>
+            <text x="340" y="74" text-anchor="middle" fill="#38bdf8" font-size="10" font-weight="800">오페라</text>
+          </g>
+          <g style="cursor:pointer;" onclick="selectDistrict('harbor')">
+            <circle cx="110" cy="205" r="22" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="2"/>
+            <text x="110" y="209" text-anchor="middle" fill="#34d399" font-size="10" font-weight="800">증기항구</text>
+          </g>
+          <g style="cursor:pointer;" onclick="selectDistrict('sewer')">
+            <circle cx="325" cy="195" r="23" fill="rgba(251,191,36,0.18)" stroke="#fbbf24" stroke-width="2"/>
+            <text x="325" y="199" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="800">지하수로</text>
+          </g>
+        </svg>
+        <div id="district-detail-box" style="margin-top:12px;"></div>
+      </div>
+
+      <div class="panel-box">
+        <h3>
+          <span>🧭 초보 탐정 5분 생존 · 진행 규칙</span>
+          <button type="button" class="mini-btn gold" onclick="copyText('탐정단 1장 추천 로드아웃: 신시아 2세(Radiatio) + 레드 로즈(Ignis) | 성유물: 시계태엽 4세트 | 휴대품: 황동 확대경', '추천 탐정 로드아웃 코드 복사 완료!')">로드아웃 복사</button>
+        </h3>
+        <div class="step-item"><input type="checkbox" checked disabled /> <span><strong>조사 모드(Tab/돋보기) 습관화:</strong> npc 대화가 막히면 발자국·벽난로·게시판의 금색 반짝임을 먼저 스캔해야 다음 선택지가 열립니다.</span></div>
+        <div class="step-item"><input type="checkbox" checked disabled /> <span><strong>시간대 변경 시계 활용:</strong> 특정 의뢰인과 현상수배범은 밤(20:00~04:00) 시간대에만 등장합니다.</span></div>
+        <div class="step-item"><input type="checkbox" checked disabled /> <span><strong>노란 섬광은 패링, 붉은 섬광은 회피:</strong> 보스전 막힘의 80%는 붉은 섬광을 패링하려다 발생합니다.</span></div>
+        <div class="step-item"><input type="checkbox" checked disabled /> <span><strong>활력 240 초과 방지:</strong> 1장 클리어 직후 돌파 재료 비경에서 활력을 소모해 탐정 등급을 먼저 올리세요.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: 자물쇠 · 암호 보조기 -->
+  <section id="tab-cipher" class="hidden">
+    <div class="grid-2">
+      <div class="panel-box">
+        <h3><span>🔐 4자리 톱니 자물쇠 & 로마 숫자 변환기</span><span class="tag gold">퍼즐 즉시 해독</span></h3>
+        <div class="tumbler-row" id="tumbler-row"></div>
+        <div style="display:flex; justify-content:center; gap:8px; margin-bottom:14px;">
+          <button type="button" class="mini-btn gold" onclick="copyTumblerCode()">현재 조합 복사</button>
+          <button type="button" class="mini-btn" onclick="resetTumbler()">0-0-0-0 초기화</button>
+        </div>
+        <label style="font-size:0.8rem; font-weight:700; color:var(--text-sub);">로마 숫자 / 메모 암호 입력 (예: IV-II-IX-VII)</label>
+        <input type="text" class="search-input" style="margin-top:6px; padding:10px 12px;" placeholder="예: IV II IX VII" oninput="decodeRoman(this.value)" />
+        <p id="roman-output" style="margin:8px 0 0; font-size:0.88rem; color:var(--gold-bright); font-weight:700;">변환 결과: -</p>
+      </div>
+
+      <div class="panel-box">
+        <h3><span>🕰️ 빅토리안 회중시계 거울 반전 & 단서 보드</span><span class="tag sky">추리 메모 자동저장</span></h3>
+        <div style="display:flex; gap:8px; align-items:center; margin-bottom:10px;">
+          <input type="number" id="watch-h" min="1" max="12" value="3" class="search-input" style="width:74px; padding:8px;" oninput="calcWatch()" />
+          <span>시</span>
+          <input type="number" id="watch-m" min="0" max="59" value="20" class="search-input" style="width:74px; padding:8px;" oninput="calcWatch()" />
+          <span>분</span>
+          <span id="watch-mirror-res" class="tag gold" style="margin-left:auto;">거울 반전: 08:40</span>
+        </div>
+        <p style="margin:0 0 8px; font-size:0.8rem; color:var(--text-sub);">사건 현장 단서 · 모순 4칸 수첩 (브라우저 자동 저장)</p>
+        <div id="clue-board" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: 전투 · 7대 속성 공명 & 4인 스쿼드 빌더 -->
+  <section id="tab-combat" class="hidden">
+    <div class="grid-2">
+      <div class="panel-box">
+        <h3><span>⚔️ 7대 속성 공명 & 섬광 대응 치트시트</span><span class="tag rose">보스전 필수</span></h3>
+        <div style="display:flex; gap:8px; margin-bottom:10px;">
+          <div style="flex:1; padding:10px; border-radius:9px; background:var(--amber-soft); border:1px solid rgba(251,191,36,0.35); font-size:0.82rem;">
+            <strong style="color:var(--amber);">⚡ 노란 섬광 = 패링(반격)</strong><br/>강인도 대폭 깎임 + 반격 기회
+          </div>
+          <div style="flex:1; padding:10px; border-radius:9px; background:var(--rose-soft); border:1px solid rgba(251,113,133,0.35); font-size:0.82rem;">
+            <strong style="color:var(--rose);">🔥 붉은 섬광 = 회피(대시)</strong><br/>패링 불가! 퍼펙트 회피 시 감속 발동
+          </div>
+        </div>
+        <table class="data-table">
+          <thead><tr><th>속성</th><th>성향(Motive)</th><th>핵심 역할 및 공명</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Ignis (화염)</strong></td><td>Outlaw</td><td>레드 로즈 · 화상 지속 딜 및 폭발</td></tr>
+            <tr><td><strong>Glacies (빙결)</strong></td><td>Victim</td><td>신데렐라 · 영도 빙결 제어 및 폭딜</td></tr>
+            <tr><td><strong>Radiatio (광휘)</strong></td><td>Saviour</td><td>신시아 2세(무료 5★) · 보호막·치유 서포트</td></tr>
+            <tr><td><strong>Fulmen (번개)</strong></td><td>Hero</td><td>후긴 · 감전 연쇄 및 강인도 격파</td></tr>
+            <tr><td><strong>Gravitas (중력)</strong></td><td>Guardian</td><td>무닌 · 몹몰이 및 방어력 약화</td></tr>
+            <tr><td><strong>Alba / Ferrugo</strong></td><td>Witness</td><td>탐정 주인공 · 속성 전환 및 부식 디버프</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel-box">
+        <h3><span>🛡️ 초반 4인 스쿼드 시너지 시뮬레이터</span><span class="tag emerald" id="squad-synergy-badge">균형 조합</span></h3>
+        <div id="squad-slots" style="display:grid; grid-template-columns:repeat(2, 1fr); gap:8px; margin-bottom:10px;"></div>
+        <div style="font-size:0.8rem; color:var(--text-sub); margin-bottom:8px;">캐릭터 클릭으로 4인 파티에 편성/해제:</div>
+        <div id="roster-pool" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: 쿠폰 · 활력 & 천장 계산기 -->
+  <section id="tab-routine" class="hidden">
+    <div class="grid-3">
+      <div class="panel-box">
+        <h3><span>⚡ 활력(240) 완충 계산기</span><span class="tag gold">6분당 1 회복</span></h3>
+        <label style="font-size:0.8rem; color:var(--text-sub);">현재 보유 활력 (0~240)</label>
+        <input type="number" id="stamina-input" min="0" max="240" value="85" class="search-input" style="margin-top:6px; padding:10px;" oninput="calcStamina()" />
+        <p id="stamina-result" style="margin:10px 0 0; font-size:0.88rem; font-weight:700; color:var(--emerald);"></p>
+      </div>
+
+      <div class="panel-box">
+        <h3><span>🎰 80회 5★ 천장 계산기</span><span class="tag sky">160 결정 = 1회</span></h3>
+        <div style="display:flex; gap:6px;">
+          <input type="number" id="pull-crystals" min="0" value="4800" placeholder="반응로 결정" class="search-input" style="padding:9px;" oninput="calcPity()" />
+          <input type="number" id="pull-tickets" min="0" value="12" placeholder="종이 책갈피" class="search-input" style="padding:9px;" oninput="calcPity()" />
+          <input type="number" id="pull-stack" min="0" max="79" value="18" placeholder="현재 스택" class="search-input" style="padding:9px;" oninput="calcPity()" />
+        </div>
+        <p id="pity-result" style="margin:10px 0 0; font-size:0.88rem; font-weight:700; color:var(--gold-bright);"></p>
+      </div>
+
+      <div class="panel-box">
+        <h3><span>🎁 출시 쿠폰 & 일일 루틴</span><span class="tag emerald">KST 05:00</span></h3>
+        <div class="step-item" style="justify-content:space-between;">
+          <span><strong>SILVERPALACE1214</strong><br/><small style="color:var(--text-muted);">반응로 결정 1,600 + 30,000 온스 (~12/21)</small></span>
+          <button type="button" class="mini-btn gold" onclick="copyText('SILVERPALACE1214', 'SILVERPALACE1214 복사 완료!')">복사</button>
+        </div>
+        <div id="daily-routine-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer class="footer">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <span>익명 방문·검색 통계: <strong id="analytics-status-text">켜짐</strong></span>
+      <button type="button" class="mini-btn" id="btn-optout" onclick="toggleAnalyticsOptOut()">익명 통계 끄기</button>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span>확인된 실버 팰리스 1.0 데이터 기준</span>
+      <button type="button" class="mini-btn gold" onclick="openOpsDrawer()">⚙️ 시트 · SEO · 트래픽 검증 도구</button>
+    </div>
+    <div class="footer-links-row">
+      <a href="/">GMeta 허브</a>
+      <a href="/ko/ananta/">무한대(ANANTA)</a>
+      <a href="/ko/about/">소개</a>
+      <a href="/ko/contact/">문의</a>
+      <a href="/ko/privacy/">개인정보처리방침</a>
+      <a href="/ko/terms/">이용약관</a>
+    </div>
+  </footer>
+</div>
+
+<!-- 빠른 검색 모달 (Ctrl+K) -->
+<div class="modal-backdrop" id="cmd-modal" onclick="if(event.target===this) closeModal('cmd-modal')">
+  <div class="modal-card" style="max-width:520px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <strong>⌘ 실버 팰리스 빠른 점프 (Ctrl+K)</strong>
+      <button type="button" class="mini-btn" onclick="closeModal('cmd-modal')">ESC</button>
+    </div>
+    <input type="text" id="cmd-input" class="search-input" placeholder="임무명, 초성, 구역, 속성 검색..." oninput="renderCmdList(this.value)" />
+    <div id="cmd-list" style="margin-top:10px; display:flex; flex-direction:column; gap:6px;"></div>
+  </div>
+</div>
+
+<!-- 핫픽스 상세 모달 -->
+<div class="modal-backdrop" id="hotfix-modal" onclick="if(event.target===this) closeModal('hotfix-modal')">
+  <div class="modal-card" style="max-width:540px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <strong>📋 1.0.1 정식 출시 핫픽스 & 공략 반영 내역</strong>
+      <button type="button" class="mini-btn" onclick="closeModal('hotfix-modal')">닫기</button>
+    </div>
+    <ul style="margin:0; padding-left:18px; font-size:0.88rem; color:var(--text-sub);">
+      <li><strong>시계탑 지하 문 잠금 해제:</strong> 레버 입력 판정 유예 시간이 0.5초 늘어났으며, 메모 위치가 계단 우측 등불 아래로 명확화되었습니다.</li>
+      <li><strong>잿더미 신데렐라 추리 분기:</strong> 무도회 초대장 단서 미획득 시 안내 대사가 추가되었습니다.</li>
+      <li><strong>14일 출석 보상:</strong> 누적 출석 시 5★ 광휘 서포터 ‘신시아 2세’를 무료 지급합니다.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 결과 없음 제보 모달 -->
+<div class="modal-backdrop" id="report-modal" onclick="if(event.target===this) closeModal('report-modal')">
+  <div class="modal-card" style="max-width:480px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <strong>📩 막힌 임무 등록 제보하기</strong>
+      <button type="button" class="mini-btn" onclick="closeModal('report-modal')">닫기</button>
+    </div>
+    <p style="margin:0 0 8px; font-size:0.84rem; color:var(--text-sub);">제보된 임무는 운영자 검증 도구에서 1클릭으로 <code>draft</code> 시트 행으로 변환됩니다.</p>
+    <input type="text" id="report-title" class="search-input" placeholder="임무명 또는 화면 문구" style="margin-bottom:8px; padding:10px;" />
+    <input type="text" id="report-note" class="search-input" placeholder="막힌 상황 간단 메모 (선택)" style="margin-bottom:10px; padding:10px;" />
+    <button type="button" class="primary-btn" style="width:100%; padding:11px;" onclick="submitStuckReport()">제보 등록</button>
+  </div>
+</div>
+
+<!-- 운영자 시트 · SEO · 트래픽 검증 드로어 -->
+<div class="modal-backdrop" id="ops-modal" onclick="if(event.target===this) closeModal('ops-modal')">
+  <div class="modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <strong>⚙️ 시트 · SEO · 트래픽 & 14일 KST 재검색률 검증 도구</strong>
+      <button type="button" class="mini-btn" onclick="closeModal('ops-modal')">닫기</button>
+    </div>
+    <div class="chip-row" style="margin-bottom:12px;">
+      <button type="button" class="filter-chip active" data-opstab="sheets" onclick="switchOpsTab('sheets')">1. Google 시트 10열 CMS</button>
+      <button type="button" class="filter-chip" data-opstab="seo" onclick="switchOpsTab('seo')">2. SEO 색인 · 유입경로</button>
+      <button type="button" class="filter-chip" data-opstab="reports" onclick="switchOpsTab('reports')">3. 유저 막힘 제보함</button>
+      <button type="button" class="filter-chip" data-opstab="retention" onclick="switchOpsTab('retention')">4. PII 차단 · 14일 재검색률</button>
+    </div>
+    <div id="ops-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CHOSEONG = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+function normText(s) { return String(s || "").trim().replace(/\s+/g, " ").toLowerCase(); }
+function compactText(s) { return normText(s).replace(/\s+/g, ""); }
+function toChoseong(s) {
+  let out = "";
+  for (const ch of compactText(s)) {
+    const code = ch.charCodeAt(0);
+    if (code >= 0xac00 && code <= 0xd7a3) out += CHOSEONG[Math.floor((code - 0xac00) / 588)];
+    else out += ch;
+  }
+  return out;
+}
+function isChoseongQuery(s) { const c = compactText(s); return c.length > 0 && /^[ㄱ-ㅎ]+$/.test(c); }
+
+let sheetRows = [
+  {
+    status: "published",
+    slug: "silvernia-first-clue",
+    title: "실버니아 첫 사건 현장 조사",
+    aliases: ["단서를 모두 찾으세요", "탐정 수첩 확인", "은색 회중시계"],
+    next_action: "응접실 벽난로 위 은색 회중시계를 조사한 뒤 입구 의뢰인과 다시 대화하세요.",
+    location_or_requirement: "실버니아 탐정 사무소 응접실 (프롤로그 직후)",
+    steps: ["조사 모드(Tab)를 켜고 바닥 발자국과 벽난로 위 회중시계를 스캔합니다.", "수첩에서 단서 2개를 조합합니다.", "입구 앞 의뢰인에게 말을 걸어 추리를 마칩니다."],
+    game_version: "1.0.1",
+    verified_at: "2026-12-15",
+    source_url: "https://silverpalace.elementagames.com/ko-kr/",
+    category: "단서",
+    likes: 42,
+    tip: "회중시계 뚜껑 안쪽 각인까지 확대해서 눌러야 단서 100% 달성됩니다!"
+  },
+  {
+    status: "published",
+    slug: "clocktower-gear-gate",
+    title: "시계탑 지하 문 잠금 해제",
+    aliases: ["톱니바퀴가 맞물리지 않습니다", "지하 통로 열쇠", "시계탑 레버"],
+    next_action: "계단 오른쪽 등불 아래 경비원 메모를 읽은 뒤 레버를 좌 → 우 → 중앙 순서로 당기세요.",
+    location_or_requirement: "중앙 시계탑 광장 하층 입구 (1장 메인 임무)",
+    steps: ["잠긴 철문 오른쪽 등불 아래 떨어진 경비원 메모를 조사합니다.", "왼쪽 레버 → 오른쪽 레버 → 중앙 레버 순서대로 조작합니다.", "지하 통로 문이 열리면 안쪽으로 진입합니다."],
+    game_version: "1.0.1",
+    verified_at: "2026-12-15",
+    source_url: "https://silverpalace.elementagames.com/ko-kr/",
+    category: "자물쇠",
+    likes: 68,
+    tip: "1.0.1 핫픽스 이후 레버 입력 간격이 넉넉해져서 천천히 눌러도 됩니다."
+  },
+  {
+    status: "published",
+    slug: "ashen-cinderella-ball",
+    title: "잿더미 신데렐라의 초대장",
+    aliases: ["무도회장에 입장할 수 없습니다", "유리 구두 파편", "신데렐라 추리"],
+    next_action: "오페라 극장 2층 분장실 거울 앞 유리 구두 파편을 회수한 뒤 밤 22:00로 시간을 돌리세요.",
+    location_or_requirement: "귀족가 오페라 극장 2층 (1장 후반 사건)",
+    steps: ["2층 우측 분장실 화장대 위 유리 구두 파편을 조사합니다.", "메뉴 시계에서 시간을 밤 22:00 이후로 변경합니다.", "극장 정문 마부에게 초대장 단서를 제시하고 입장합니다."],
+    game_version: "1.0.1",
+    verified_at: "2026-12-15",
+    source_url: "",
+    category: "단서",
+    likes: 53,
+    tip: "낮 시간대에는 마부가 말을 걸어도 입장 선택지가 안 뜹니다."
+  },
+  {
+    status: "published",
+    slug: "harbor-steam-valve",
+    title: "증기 항구 압력 밸브와 보스 파수꾼",
+    aliases: ["증기가 길을 막고 있습니다", "붉은 섬광 반격", "강철 파수꾼 공략"],
+    next_action: "압력계 3개를 모두 녹색(2단계)으로 맞춘 뒤 보스의 붉은 섬광 공격은 반드시 회피하세요.",
+    location_or_requirement: "증기 항구 제3부두 (2장 진입 관문)",
+    steps: ["좌측 밸브 2회, 중앙 밸브 1회, 우측 밸브 2회 돌려 압력을 맞춥니다.", "강철 파수꾼의 노란 섬광만 패링하고 붉은 섬광은 대시로 회피합니다.", "그로기 상태에서 Glacies/Ignis 공명 스킬을 집중합니다."],
+    game_version: "1.0.1",
+    verified_at: "2026-12-15",
+    source_url: "",
+    category: "전투",
+    likes: 37,
+    tip: "무료 5★ 신시아 2세 보호막을 켜두면 증기 도트 데미지를 버틸 수 있습니다."
+  },
+  {
+    status: "draft",
+    slug: "sewer-cipher-draft",
+    title: "[검증중] 지하 수로 4번 수문 암호",
+    aliases: ["수문이 열리지 않는다"],
+    next_action: "수로 벽면 로마 숫자 IV-II-IX-VII을 순서대로 입력합니다.",
+    location_or_requirement: "지하 수로망 북부",
+    steps: ["벽면 숫자 확인 후 다이얼 입력"],
+    game_version: "1.0.1",
+    verified_at: "2026-12-15",
+    source_url: "",
+    category: "자물쇠",
+    likes: 0,
+    tip: ""
+  }
+];
+
+let currentTab = "search";
+let currentQuery = "";
+let currentFilter = "all";
+let selectedSlug = "silvernia-first-clue";
+let mobileShowDetail = false;
+let spoilerShield = false;
+let zeroPublishedMode = false;
+let analyticsOptOut = false;
+let favSlugs = JSON.parse(localStorage.getItem("sp_favs") || "[]");
+let completedSteps = JSON.parse(localStorage.getItem("sp_steps") || "{}");
+let tumbler = [0, 0, 0, 0];
+let selectedSquad = ["신시아 2세 (Radiatio)", "레드 로즈 (Ignis)", "신데렐라 (Glacies)", "후긴 (Fulmen)"];
+let eventLogs = [
+  { time: "00:41:12", type: "pageview", source: "google", detail: "/ (mobile)" },
+  { time: "00:42:05", type: "search", source: "google", detail: "query='시계탑' (1건)" }
+];
+let stuckReports = [
+  { id: 1, query: "지하 수로 4번 수문 열쇠 어디있나요", note: "2장 수로에서 막힘", status: "대기" }
+];
+let opsTab = "sheets";
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 2400);
+}
+
+function copyText(text, msg) {
+  if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+  showToast(msg || "클립보드에 복사되었습니다.");
+}
+
+function getPublishedMissions() {
+  if (zeroPublishedMode) return [];
+  const seen = new Set();
+  return sheetRows.filter(r => {
+    if (r.status !== "published") return false;
+    if (!r.slug || !r.title || !r.next_action || !r.location_or_requirement || !r.game_version || !r.verified_at) return false;
+    if (seen.has(r.slug)) return false;
+    seen.add(r.slug);
+    return true;
+  });
+}
+
+function searchMissions(missions, rawQ) {
+  const nq = normText(rawQ);
+  const cq = compactText(rawQ);
+  if (!cq) return missions.map(m => ({ mission: m, rank: 1, matchedText: "" }));
+  const isCho = isChoseongQuery(cq);
+  const out = [];
+  for (const m of missions) {
+    const nt = normText(m.title), ct = compactText(m.title);
+    if (nt === nq || ct === cq) { out.push({ mission: m, rank: 1, matchedText: "" }); continue; }
+    if (nt.includes(nq) || ct.includes(cq) || (isCho && toChoseong(m.title).includes(cq))) {
+      out.push({ mission: m, rank: 2, matchedText: "" }); continue;
+    }
+    const alias = (m.aliases || []).find(a => {
+      const na = normText(a), ca = compactText(a);
+      return na.includes(nq) || ca.includes(cq) || (isCho && toChoseong(a).includes(cq));
+    });
+    if (alias) out.push({ mission: m, rank: 3, matchedText: alias });
+  }
+  return out.sort((a, b) => a.rank - b.rank || a.mission.title.localeCompare(b.mission.title, "ko"));
+}
+
+function isMissionCompleted(m) {
+  if (!m.steps || m.steps.length === 0) return false;
+  return m.steps.every((_, i) => !!completedSteps[`${m.slug}:${i}`]);
+}
+
+function handleSearchInput(val) {
+  currentQuery = val;
+  document.getElementById("clear-search-btn").classList.toggle("hidden", !val);
+  renderSearchWorkspace();
+}
+
+function handleSearchSubmit(e) {
+  if (e) e.preventDefault();
+  const q = document.getElementById("search-input").value;
+  currentQuery = q;
+  mobileShowDetail = false;
+  const results = getFilteredResults();
+  renderSearchWorkspace();
+  if (q.trim() && !analyticsOptOut) {
+    const pii = /([a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}|https?:\/\/|www\.|01[0-9]-?\d{3,4}-?\d{4})/i.test(q);
+    const savedQ = results.length === 0 ? (pii ? "[민감정보 차단됨]" : normText(q).slice(0, 80)) : "(결과 있음 - 미저장)";
+    eventLogs.unshift({
+      time: new Date().toTimeString().slice(0, 8),
+      type: "search",
+      source: "direct",
+      detail: `결과 ${results.length}건 · zero_query=${savedQ}`
+    });
+  }
+}
+
+function quickSearch(q) {
+  const inp = document.getElementById("search-input");
+  inp.value = q;
+  document.getElementById("clear-search-btn").classList.remove("hidden");
+  handleSearchSubmit();
+}
+
+function resetSearch() {
+  document.getElementById("search-input").value = "";
+  document.getElementById("clear-search-btn").classList.add("hidden");
+  currentQuery = "";
+  currentFilter = "all";
+  mobileShowDetail = false;
+  document.querySelectorAll("[data-filter]").forEach(el => el.classList.toggle("active", el.dataset.filter === "all"));
+  renderSearchWorkspace();
+}
+
+function setMissionFilter(f) {
+  currentFilter = f;
+  mobileShowDetail = false;
+  document.querySelectorAll("[data-filter]").forEach(el => el.classList.toggle("active", el.dataset.filter === f));
+  renderSearchWorkspace();
+}
+
+function getFilteredResults() {
+  const base = searchMissions(getPublishedMissions(), currentQuery);
+  return base.filter(({ mission }) => {
+    if (currentFilter === "fav") return favSlugs.includes(mission.slug);
+    if (currentFilter === "uncompleted") return !isMissionCompleted(mission);
+    if (currentFilter !== "all") return mission.category === currentFilter;
+    return true;
+  });
+}
+
+function renderSearchWorkspace() {
+  document.getElementById("fav-counter-badge").textContent = `★ 저장함 ${favSlugs.length}건`;
+  const zeroBox = document.getElementById("zero-published-box");
+  const ws = document.getElementById("search-workspace");
+  const published = getPublishedMissions();
+
+  if (published.length === 0) {
+    zeroBox.classList.remove("hidden");
+    ws.classList.add("hidden");
+    return;
+  }
+  zeroBox.classList.add("hidden");
+  ws.classList.remove("hidden");
+
+  const results = getFilteredResults();
+  const isSearching = currentQuery.trim().length > 0 || currentFilter !== "all";
+  document.getElementById("result-summary").textContent = isSearching
+    ? `검색/필터 결과 ${results.length}건`
+    : `공개된 초반 임무 ${results.length}건`;
+  document.getElementById("reset-filter-btn").classList.toggle("hidden", !isSearching);
+
+  const listEl = document.getElementById("mission-list");
+  const detailEl = document.getElementById("detail-panel");
+
+  if (results.length === 0) {
+    listEl.innerHTML = `
+      <div class="panel-box">
+        <p style="margin:0 0 6px; font-weight:800;">일치하는 임무를 찾지 못했습니다.</p>
+        <p style="margin:0 0 12px; font-size:0.86rem; color:var(--text-sub);">임무명의 일부 단어나 화면에 표시된 짧은 문구(또는 초성)로 다시 검색해 보세요.</p>
+        <button type="button" class="mini-btn gold" onclick="openReportModal()">📩 이 임무 등록 제보하기</button>
+      </div>`;
+    detailEl.innerHTML = `<p style="margin:0; color:var(--text-muted); font-size:0.88rem;">좌측에서 임무를 선택하면 다음 행동과 진행 순서가 표시됩니다.</p>`;
+    return;
+  }
+
+  if (!results.some(r => r.mission.slug === selectedSlug)) {
+    selectedSlug = results[0].mission.slug;
+  }
+
+  listEl.classList.toggle("hidden-mobile", mobileShowDetail);
+  detailEl.classList.toggle("hidden-mobile", !mobileShowDetail);
+
+  listEl.innerHTML = results.map(({ mission, rank, matchedText }) => {
+    const isFav = favSlugs.includes(mission.slug);
+    const done = isMissionCompleted(mission);
+    return `
+      <article class="mission-card ${mission.slug === selectedSlug ? "selected" : ""}" onclick="selectMission('${mission.slug}')">
+        <div class="mission-card-top">
+          <h2 class="mission-title">${mission.title}</h2>
+          <button type="button" class="mini-btn" onclick="event.stopPropagation(); toggleFav('${mission.slug}')">${isFav ? "★" : "☆"}</button>
+        </div>
+        <p class="mission-next">${mission.next_action}</p>
+        <div class="mission-meta-tags">
+          <span class="tag gold">${mission.category}</span>
+          ${done ? '<span class="tag emerald">✓ 완료됨</span>' : ""}
+          ${rank === 3 && matchedText ? `<span class="tag sky">화면 문구 일치: ${matchedText}</span>` : ""}
+        </div>
+      </article>`;
+  }).join("");
+
+  const active = results.find(r => r.mission.slug === selectedSlug)?.mission || results[0].mission;
+  renderDetailPanel(active);
+}
+
+function selectMission(slug) {
+  selectedSlug = slug;
+  mobileShowDetail = true;
+  renderSearchWorkspace();
+}
+
+function renderDetailPanel(m) {
+  const detailEl = document.getElementById("detail-panel");
+  const doneCount = (m.steps || []).filter((_, i) => !!completedSteps[`${m.slug}:${i}`]).length;
+  const pct = m.steps && m.steps.length ? Math.round((doneCount / m.steps.length) * 100) : 0;
+  const blurCls = spoilerShield ? "spoiler-blur" : "";
+  const shareSummary = `[실버 팰리스] ${m.title}
+▶ 다음 행동: ${m.next_action}
+▶ 위치: ${m.location_or_requirement}
+▶ 바로보기: https://silverpalace-help.vercel.app/silver-palace/missions/${m.slug}`;
+
+  detailEl.innerHTML = `
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+      <button type="button" class="mini-btn" onclick="mobileShowDetail=false; renderSearchWorkspace();">← 목록으로</button>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="mini-btn ${spoilerShield ? "gold" : ""}" onclick="spoilerShield=!spoilerShield; renderDetailPanel(sheetRows.find(x=>x.slug==='${m.slug}'))">🛡️ 스포일러 가림막 ${spoilerShield ? "ON" : "OFF"}</button>
+        <button type="button" class="mini-btn gold" onclick="copyText(${JSON.stringify(shareSummary)}, '커뮤니티 3줄 답변 복사 완료!')">📋 커뮤니티 답변 복사</button>
+      </div>
+    </div>
+
+    <div style="margin-top:12px;">
+      <span class="tag gold">/silver-palace/missions/${m.slug}</span>
+      <h2 style="margin:6px 0 0; font-size:1.22rem;">${m.title}</h2>
+    </div>
+
+    <!-- 1. 다음 행동 한 줄 -->
+    <div class="detail-hero-box">
+      <div class="detail-label">다음 행동</div>
+      <div class="${blurCls}" style="font-size:1.02rem; font-weight:800;">${m.next_action}</div>
+    </div>
+
+    <!-- 2. 위치 또는 선행 조건 -->
+    <div style="margin-top:12px; padding:12px; border-radius:9px; background:var(--bg-elev); border:1px solid var(--border);">
+      <div class="detail-label">위치 / 선행 조건</div>
+      <div style="font-size:0.9rem;">${m.location_or_requirement}</div>
+    </div>
+
+    <!-- 3. 진행 순서 체크리스트 -->
+    ${m.steps && m.steps.length ? `
+    <div style="margin-top:12px;">
+      <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--text-sub);">
+        <strong style="color:var(--gold);">진행 순서 (${doneCount}/${m.steps.length})</strong>
+        <span>${pct}% 완료</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div class="${blurCls}">
+        ${m.steps.map((st, idx) => {
+          const checked = !!completedSteps[`${m.slug}:${idx}`];
+          return `<label class="step-item ${checked ? "done" : ""}">
+            <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleStep('${m.slug}', ${idx})" />
+            <span>${idx + 1}. ${st}</span>
+          </label>`;
+        }).join("")}
+      </div>
+    </div>` : ""}
+
+    <!-- 4. 확인 날짜 · 게임 버전 · 출처 & 유저 검증 팁 -->
+    <div style="margin-top:12px; padding:12px; border-radius:9px; background:var(--bg-elev); border:1px solid var(--border); font-size:0.82rem; color:var(--text-sub);">
+      <div>확인 날짜: <strong>${m.verified_at}</strong> · 게임 버전: <strong>${m.game_version}</strong></div>
+      ${m.source_url ? `<div style="margin-top:4px;">출처: <a href="${m.source_url}" target="_blank" rel="noopener noreferrer" style="color:var(--gold); text-decoration:underline;">${m.source_url}</a></div>` : ""}
+      ${m.tip ? `<div style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--border); color:var(--text);">💬 <strong>탐정 한줄 팁:</strong> ${m.tip}</div>` : ""}
+      <div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center;">
+        <button type="button" class="mini-btn" onclick="likeMission('${m.slug}')">👍 도움이 됐어요 (${m.likes || 0})</button>
+        <span style="font-size:0.74rem; color:var(--text-muted);">Google HowTo JSON-LD 활성</span>
+      </div>
+    </div>
+  `;
+}
+
+function toggleFav(slug) {
+  if (favSlugs.includes(slug)) favSlugs = favSlugs.filter(s => s !== slug);
+  else favSlugs.push(slug);
+  localStorage.setItem("sp_favs", JSON.stringify(favSlugs));
+  renderSearchWorkspace();
+}
+
+function toggleStep(slug, idx) {
+  const key = `${slug}:${idx}`;
+  completedSteps[key] = !completedSteps[key];
+  localStorage.setItem("sp_steps", JSON.stringify(completedSteps));
+  renderSearchWorkspace();
+}
+
+function likeMission(slug) {
+  const m = sheetRows.find(x => x.slug === slug);
+  if (m) { m.likes = (m.likes || 0) + 1; renderDetailPanel(m); showToast("추천이 반영되었습니다!"); }
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll(".nav-tab").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tab));
+  ["search", "map", "cipher", "combat", "routine"].forEach(t => {
+    document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
+  });
+}
+
+/* District Map */
+const DISTRICTS = {
+  office: { name: "탐정 사무소 거리", risk: "안전", desc: "프롤로그 및 초반 의뢰 수주 거점. 응접실 벽난로·게시판 단서를 놓치기 쉽습니다.", q: "실버니아" },
+  clocktower: { name: "중앙 시계탑 광장", risk: "병목 주의", desc: "1장 핵심 퍼즐 구역. 경비원 메모 확인 후 좌→우→중앙 레버 순서가 중요합니다.", q: "시계탑" },
+  opera: { name: "귀족가 오페라 극장", risk: "시간대 조건", desc: "밤 22:00 이후에만 진행되는 추리 이벤트가 다수 배치되어 있습니다.", q: "잿더미" },
+  harbor: { name: "증기 항구 제3부두", risk: "보스전", desc: "강철 파수꾼 붉은 섬광(회피) 패턴과 증기 밸브 조절이 핵심입니다.", q: "증기 항구" },
+  sewer: { name: "지하 수로망", risk: "암호 해독", desc: "벽면 로마 숫자 단서를 조합해 4자리 수문 다이얼을 여는 구간입니다.", q: "수로" }
+};
+function selectDistrict(key) {
+  const d = DISTRICTS[key];
+  document.getElementById("district-detail-box").innerHTML = `
+    <div style="padding:12px; border-radius:9px; background:var(--bg-elev); border:1px solid var(--border-gold);">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong>${d.name}</strong>
+        <span class="tag gold">${d.risk}</span>
+      </div>
+      <p style="margin:6px 0 10px; font-size:0.85rem; color:var(--text-sub);">${d.desc}</p>
+      <button type="button" class="mini-btn gold" onclick="switchTab('search'); quickSearch('${d.q}')">이 구역 임무 바로 검색 →</button>
+    </div>`;
+}
+
+/* Cipher & Lock Helpers */
+function renderTumbler() {
+  document.getElementById("tumbler-row").innerHTML = tumbler.map((v, i) => `
+    <div class="tumbler-cell">
+      <button type="button" class="mini-btn" onclick="stepTumbler(${i}, 1)">▲</button>
+      <div class="tumbler-val">${v}</div>
+      <button type="button" class="mini-btn" onclick="stepTumbler(${i}, -1)">▼</button>
+    </div>`).join("");
+}
+function stepTumbler(i, delta) { tumbler[i] = (tumbler[i] + delta + 10) % 10; renderTumbler(); }
+function resetTumbler() { tumbler = [0, 0, 0, 0]; renderTumbler(); }
+function copyTumblerCode() { copyText(tumbler.join("-"), `자물쇠 조합 ${tumbler.join("-")} 복사 완료!`); }
+
+function decodeRoman(str) {
+  const map = { I:1, V:5, X:10, L:50, C:100 };
+  const tokens = str.toUpperCase().split(/[^IVXLC]+/).filter(Boolean);
+  if (!tokens.length) { document.getElementById("roman-output").textContent = "변환 결과: -"; return; }
+  const nums = tokens.map(tok => {
+    let sum = 0;
+    for (let i = 0; i < tok.length; i++) {
+      const cur = map[tok[i]] || 0, next = map[tok[i+1]] || 0;
+      sum += cur < next ? -cur : cur;
+    }
+    return sum;
+  });
+  document.getElementById("roman-output").textContent = `변환 결과: ${nums.join(" - ")}`;
+}
+
+function calcWatch() {
+  const h = Math.min(12, Math.max(1, Number(document.getElementById("watch-h").value) || 12));
+  const m = Math.min(59, Math.max(0, Number(document.getElementById("watch-m").value) || 0));
+  const total = (720 - ((h % 12) * 60 + m)) % 720;
+  const mh = Math.floor(total / 60) || 12;
+  const mm = String(total % 60).padStart(2, "0");
+  document.getElementById("watch-mirror-res").textContent = `거울 반전: ${String(mh).padStart(2, "0")}:${mm}`;
+}
+
+function renderClueBoard() {
+  const saved = JSON.parse(localStorage.getItem("sp_clues") || '["","","",""]');
+  document.getElementById("clue-board").innerHTML = saved.map((txt, i) => `
+    <input type="text" class="search-input" style="padding:8px 10px; font-size:0.82rem;"
+      placeholder="단서 슬롯 #${i+1}" value="${txt.replace(/"/g, "&quot;")}"
+      oninput="saveClue(${i}, this.value)" />`).join("");
+}
+function saveClue(i, val) {
+  const saved = JSON.parse(localStorage.getItem("sp_clues") || '["","","",""]');
+  saved[i] = val;
+  localStorage.setItem("sp_clues", JSON.stringify(saved));
+}
+
+/* Squad Builder */
+const ROSTER = [
+  "신시아 2세 (Radiatio)", "레드 로즈 (Ignis)", "신데렐라 (Glacies)",
+  "후긴 (Fulmen)", "무닌 (Gravitas)", "탐정 주인공 (Alba)"
+];
+function renderSquad() {
+  document.getElementById("squad-slots").innerHTML = [0,1,2,3].map(i => `
+    <div style="padding:10px; border-radius:9px; background:var(--bg-elev); border:1px solid var(--border-gold); font-size:0.84rem; font-weight:700;">
+      ${i+1}번 슬롯: ${selectedSquad[i] || "비어 있음"}
+    </div>`).join("");
+  document.getElementById("roster-pool").innerHTML = ROSTER.map(name => {
+    const active = selectedSquad.includes(name);
+    return `<button type="button" class="filter-chip ${active ? "active" : ""}" onclick="toggleSquadMember('${name}')">${active ? "✓ " : "+ "}${name}</button>`;
+  }).join("");
+  const hasHealer = selectedSquad.some(s => s.includes("신시아"));
+  document.getElementById("squad-synergy-badge").textContent = `${selectedSquad.length}인 편성 · ${hasHealer ? "보호막/치유 안정" : "보호막 서포터 권장"}`;
+}
+function toggleSquadMember(name) {
+  if (selectedSquad.includes(name)) selectedSquad = selectedSquad.filter(x => x !== name);
+  else if (selectedSquad.length < 4) selectedSquad.push(name);
+  else showToast("파티는 최대 4명까지 편성할 수 있습니다.");
+  renderSquad();
+}
+
+/* Stamina, Pity & Routine */
+function calcStamina() {
+  const cur = Math.min(240, Math.max(0, Number(document.getElementById("stamina-input").value) || 0));
+  const rem = 240 - cur;
+  const mins = rem * 6;
+  const fullAt = new Date(Date.now() + mins * 60000);
+  const hh = String(fullAt.getHours()).padStart(2, "0");
+  const mm = String(fullAt.getMinutes()).padStart(2, "0");
+  document.getElementById("stamina-result").textContent = rem === 0
+    ? "이미 최대치(240)입니다! 지금 바로 소모하세요."
+    : `완충까지 ${Math.floor(mins/60)}시간 ${mins%60}분 (예상 ${hh}:${mm})`;
+}
+
+function calcPity() {
+  const crystals = Math.max(0, Number(document.getElementById("pull-crystals").value) || 0);
+  const tickets = Math.max(0, Number(document.getElementById("pull-tickets").value) || 0);
+  const stack = Math.min(79, Math.max(0, Number(document.getElementById("pull-stack").value) || 0));
+  const pulls = Math.floor(crystals / 160) + tickets;
+  const total = pulls + stack;
+  const need = Math.max(0, 80 - total);
+  document.getElementById("pity-result").textContent = need === 0
+    ? `총 ${total}회 누적 가능! 80회 5★ 확정 천장 달성 가능`
+    : `보유 ${pulls}회 + 스택 ${stack}회 = ${total}회 (천장까지 ${need}회 부족)`;
+}
+
+function renderDailyRoutine() {
+  const items = ["14일 출석 체크 (신시아 2세 보상)", "활력 240 소모 및 탐정 의뢰 3건", "시계탑 상점 일일 무료 패키지 수령"];
+  const state = JSON.parse(localStorage.getItem("sp_routine") || "{}");
+  document.getElementById("daily-routine-list").innerHTML = items.map((label, i) => `
+    <label class="step-item ${state[i] ? "done" : ""}">
+      <input type="checkbox" ${state[i] ? "checked" : ""} onchange="toggleRoutine(${i})" />
+      <span>${label}</span>
+    </label>`).join("");
+}
+function toggleRoutine(i) {
+  const state = JSON.parse(localStorage.getItem("sp_routine") || "{}");
+  state[i] = !state[i];
+  localStorage.setItem("sp_routine", JSON.stringify(state));
+  renderDailyRoutine();
+}
+
+/* Modals & Operations Drawer */
+function openCmdModal() { document.getElementById("cmd-modal").classList.add("open"); renderCmdList(""); setTimeout(() => document.getElementById("cmd-input").focus(), 30); }
+function openHotfixModal() { document.getElementById("hotfix-modal").classList.add("open"); }
+function openReportModal() { document.getElementById("report-title").value = currentQuery; document.getElementById("report-modal").classList.add("open"); }
+function openOpsDrawer() { document.getElementById("ops-modal").classList.add("open"); renderOpsBody(); }
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+function renderCmdList(q) {
+  const matches = searchMissions(getPublishedMissions(), q);
+  document.getElementById("cmd-list").innerHTML = matches.map(({ mission }) => `
+    <button type="button" class="mission-card" style="text-align:left;" onclick="closeModal('cmd-modal'); switchTab('search'); selectMission('${mission.slug}')">
+      <strong>${mission.title}</strong>
+      <div style="font-size:0.8rem; color:var(--text-sub);">${mission.next_action}</div>
+    </button>`).join("");
+}
+
+function submitStuckReport() {
+  const q = document.getElementById("report-title").value.trim();
+  const note = document.getElementById("report-note").value.trim();
+  if (!q) return;
+  stuckReports.unshift({ id: Date.now(), query: q, note, status: "대기" });
+  closeModal("report-modal");
+  showToast("제보가 등록되었습니다! 운영 도구에서 확인 가능합니다.");
+}
+
+function switchOpsTab(tab) {
+  opsTab = tab;
+  document.querySelectorAll("[data-opstab]").forEach(b => b.classList.toggle("active", b.dataset.opstab === tab));
+  renderOpsBody();
+}
+
+function renderOpsBody() {
+  const el = document.getElementById("ops-body");
+  if (opsTab === "sheets") {
+    el.innerHTML = `
+      <p style="margin:0 0 8px; font-size:0.83rem; color:var(--text-sub);">비공개 Google 스프레드시트 <code>missions</code> 탭 10열 모델 시뮬레이터 (<code>published</code>만 검색·직접 주소·sitemap.xml 반영)</p>
+      <table class="data-table">
+        <thead><tr><th>status</th><th>slug</th><th>title</th><th>상태 전환</th></tr></thead>
+        <tbody>
+          ${sheetRows.map((r, i) => `
+            <tr>
+              <td><span class="tag ${r.status === "published" ? "emerald" : ""}">${r.status}</span></td>
+              <td><code>${r.slug}</code></td>
+              <td>${r.title}</td>
+              <td><button type="button" class="mini-btn" onclick="toggleSheetStatus(${i})">${r.status === "published" ? "draft로 내리기" : "published 공개"}</button></td>
+            </tr>`).join("")}
+        </tbody>
+      </table>`;
+  } else if (opsTab === "seo") {
+    const urls = getPublishedMissions().map(m => `https://silverpalace-help.vercel.app/silver-palace/missions/${m.slug}`);
+    el.innerHTML = `
+      <p style="margin:0 0 8px; font-size:0.83rem; color:var(--text-sub);">Google Search Console 즉시 색인 요청용 공개 URL 목록 & 유입 경로 분석</p>
+      <pre>${urls.join("
+")}</pre>
+      <button type="button" class="mini-btn gold" onclick="copyText(${JSON.stringify(urls.join("
+"))}, '색인용 URL 전체 복사 완료!')">전체 URL 복사</button>`;
+  } else if (opsTab === "reports") {
+    el.innerHTML = stuckReports.map((rep, idx) => `
+      <div class="step-item" style="justify-content:space-between;">
+        <div><strong>${rep.query}</strong><br/><small style="color:var(--text-muted);">${rep.note || "메모 없음"} (${rep.status})</small></div>
+        <button type="button" class="mini-btn gold" onclick="convertReportToDraft(${idx})">draft 시트 행 변환</button>
+      </div>`).join("");
+  } else {
+    el.innerHTML = `
+      <p style="margin:0 0 8px; font-size:0.83rem; color:var(--text-sub);"><strong>14일 KST 재검색률 경계 조건 검증:</strong> 당일 재검색 제외, +1일~+14일 포함, +15일 제외, 관찰 기간 미완료 제외 (목표 해석 기준: 브라우저 200개 / 15%)</p>
+      <pre>${eventLogs.map(l => `[${l.time}] (${l.type}) ${l.detail}`).join("
+")}</pre>`;
+  }
+}
+
+function toggleSheetStatus(i) {
+  sheetRows[i].status = sheetRows[i].status === "published" ? "draft" : "published";
+  renderOpsBody();
+  renderSearchWorkspace();
+  showToast(`상태가 ${sheetRows[i].status}로 변경되었습니다.`);
+}
+
+function convertReportToDraft(idx) {
+  const rep = stuckReports[idx];
+  if (!rep) return;
+  rep.status = "시트 변환됨";
+  sheetRows.push({
+    status: "draft",
+    slug: `user-report-${Date.now().toString().slice(-4)}`,
+    title: rep.query,
+    aliases: [],
+    next_action: "확인 후 다음 행동을 입력하세요.",
+    location_or_requirement: rep.note || "실버니아",
+    steps: ["1단계 확인 중"],
+    game_version: "1.0.1",
+    verified_at: "2026-12-15",
+    source_url: "",
+    category: "단서",
+    likes: 0,
+    tip: ""
+  });
+  renderOpsBody();
+  showToast("draft 행으로 시트에 추가되었습니다!");
+}
+
+/* Toggles & Timers */
+function toggleZeroPublishedMode() {
+  zeroPublishedMode = !zeroPublishedMode;
+  document.getElementById("btn-zero-toggle").textContent = zeroPublishedMode ? "📋 공개 답변 보기" : "📭 공개 0건 보기";
+  renderSearchWorkspace();
+}
+
+function toggleViewport() {
+  const html = document.documentElement;
+  const next = html.dataset.view === "pc" ? "mobile" : "pc";
+  html.dataset.view = next;
+  document.getElementById("btn-view-toggle").textContent = next === "pc" ? "📱 모바일(412px) 뷰" : "🖥️ PC 와이드 뷰";
+}
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const next = html.dataset.theme === "dark" ? "light" : "dark";
+  html.dataset.theme = next;
+  document.getElementById("btn-theme-toggle").textContent = next === "dark" ? "☀️ 라이트" : "🌙 다크";
+}
+
+function toggleAnalyticsOptOut() {
+  analyticsOptOut = !analyticsOptOut;
+  document.getElementById("analytics-status-text").textContent = analyticsOptOut ? "꺼짐" : "켜짐";
+  document.getElementById("btn-optout").textContent = analyticsOptOut ? "통계 다시 켜기" : "익명 통계 끄기";
+  showToast(analyticsOptOut ? "익명 통계 수집이 중지되었습니다." : "익명 통계 수집이 활성화되었습니다.");
+}
+
+function downloadHtmlFile() {
+  const blob = new Blob([document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "silver-palace-search.html";
+  a.click();
+  showToast("silver-palace-search.html 저장이 시작되었습니다.");
+}
+
+function updateKstResetClock() {
+  const now = new Date();
+  const kstNow = new Date(now.getTime() + (9 * 60 + now.getTimezoneOffset()) * 60000);
+  const nextReset = new Date(kstNow);
+  nextReset.setHours(5, 0, 0, 0);
+  if (kstNow >= nextReset) nextReset.setDate(nextReset.getDate() + 1);
+  const diffSec = Math.max(0, Math.floor((nextReset - kstNow) / 1000));
+  const h = String(Math.floor(diffSec / 3600)).padStart(2, "0");
+  const m = String(Math.floor((diffSec % 3600) / 60)).padStart(2, "0");
+  const s = String(diffSec % 60).padStart(2, "0");
+  document.getElementById("reset-timer").textContent = `${h}:${m}:${s}`;
+}
+
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    openCmdModal();
+  } else if (e.key === "/" && document.activeElement.tagName !== "INPUT") {
+    e.preventDefault();
+    switchTab("search");
+    document.getElementById("search-input").focus();
+  } else if (e.key === "Escape") {
+    ["cmd-modal", "hotfix-modal", "report-modal", "ops-modal"].forEach(closeModal);
+  }
+});
+
+/* Init */
+renderSearchWorkspace();
+selectDistrict("clocktower");
+renderTumbler();
+calcWatch();
+renderClueBoard();
+renderSquad();
+calcStamina();
+calcPity();
+renderDailyRoutine();
+updateKstResetClock();
+setInterval(updateKstResetClock, 1000);
+</script>
+</body>
+</html>
