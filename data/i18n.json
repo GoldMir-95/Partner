@@ -2143,6 +2143,126 @@
       "en": "Champions ranks",
       "zh-Hant": "冠軍排行"
     },
+    "hub.tool.tft-decks.tag": {
+      "ko": "롤토체스 · 덱",
+      "en": "TFT · Decks",
+      "zh-Hant": "聯盟戰棋 · 陣容"
+    },
+    "hub.tool.tft-decks.title": {
+      "ko": "19.1 메타 덱 9종 티어표",
+      "en": "9 meta decks for 19.1",
+      "zh-Hant": "19.1 版本 9 套強勢陣容"
+    },
+    "hub.tool.tft-decks.desc": {
+      "ko": "덱을 누르면 핵심 유닛·추천 아이템·레벨업 타이밍이 열립니다.",
+      "en": "Tap a deck for core units, recommended items and level-up timing.",
+      "zh-Hant": "點選陣容即可查看核心棋子、推薦裝備與升級時機。"
+    },
+    "hub.tool.tft-decks.short": {
+      "ko": "메타 덱 티어",
+      "en": "Meta deck tiers",
+      "zh-Hant": "陣容梯度"
+    },
+    "hub.tool.tft-items.tag": {
+      "ko": "롤토체스 · 계산",
+      "en": "TFT · Items",
+      "zh-Hant": "聯盟戰棋 · 裝備"
+    },
+    "hub.tool.tft-items.title": {
+      "ko": "아이템 조합 36종 계산기",
+      "en": "36-item combine calculator",
+      "zh-Hant": "36 件裝備合成計算器"
+    },
+    "hub.tool.tft-items.desc": {
+      "ko": "재료 두 개를 고르면 완성 아이템과 효과가 바로 나옵니다.",
+      "en": "Pick two components to see the finished item and its effect.",
+      "zh-Hant": "選兩件基礎裝備，立即顯示合成裝備與效果。"
+    },
+    "hub.tool.tft-items.short": {
+      "ko": "아이템 조합",
+      "en": "Item combiner",
+      "zh-Hant": "裝備合成"
+    },
+    "hub.tool.arc-weapons.tag": {
+      "ko": "아크 레이더스 · 무기",
+      "en": "ARC Raiders · Weapons",
+      "zh-Hant": "ARC Raiders · 武器"
+    },
+    "hub.tool.arc-weapons.title": {
+      "ko": "무기 26종 티어·비교표",
+      "en": "26-weapon tiers & compare",
+      "zh-Hant": "26 把武器梯度比較"
+    },
+    "hub.tool.arc-weapons.desc": {
+      "ko": "사거리·탄약·클래스로 걸러 티어와 수치를 비교합니다.",
+      "en": "Filter by range, ammo and class to compare tiers and stats.",
+      "zh-Hant": "依射程、彈藥與類別篩選並比較梯度與數值。"
+    },
+    "hub.tool.arc-weapons.short": {
+      "ko": "무기 티어",
+      "en": "Weapon tiers",
+      "zh-Hant": "武器梯度"
+    },
+    "hub.tool.arc-loadout.tag": {
+      "ko": "아크 레이더스 · 출격",
+      "en": "ARC Raiders · Raid",
+      "zh-Hant": "ARC Raiders · 出擊"
+    },
+    "hub.tool.arc-loadout.title": {
+      "ko": "출격 로드아웃 플래너",
+      "en": "Raid loadout planner",
+      "zh-Hant": "出擊配裝規劃"
+    },
+    "hub.tool.arc-loadout.desc": {
+      "ko": "증강·방패·무기·탄약을 짜면 무게와 인벤토리 칸이 계산됩니다.",
+      "en": "Plan augments, shield, weapons and ammo, with weight and slots tallied.",
+      "zh-Hant": "配置強化、護盾、武器與彈藥，自動計算重量與背包格數。"
+    },
+    "hub.tool.arc-loadout.short": {
+      "ko": "로드아웃",
+      "en": "Loadout",
+      "zh-Hant": "配裝"
+    },
+    "hub.tool.wuwa-roster.tag": {
+      "ko": "명조 · 도감",
+      "en": "Wuthering Waves · Codex",
+      "zh-Hant": "鳴潮 · 圖鑑"
+    },
+    "hub.tool.wuwa-roster.title": {
+      "ko": "공명자 61명 도감·티어",
+      "en": "61-resonator codex & tiers",
+      "zh-Hant": "61 名共鳴者圖鑑與梯度"
+    },
+    "hub.tool.wuwa-roster.desc": {
+      "ko": "속성·역할로 걸러 추천 무기·에코·파티까지 확인합니다.",
+      "en": "Filter by element and role, with weapons, echoes and teams.",
+      "zh-Hant": "依屬性與定位篩選，並查看推薦武器、聲骸與隊伍。"
+    },
+    "hub.tool.wuwa-roster.short": {
+      "ko": "공명자 도감",
+      "en": "Resonator codex",
+      "zh-Hant": "共鳴者圖鑑"
+    },
+    "hub.tool.wuwa-tower.tag": {
+      "ko": "명조 · 역경의 탑",
+      "en": "Wuthering Waves · Tower",
+      "zh-Hant": "鳴潮 · 逆境之塔"
+    },
+    "hub.tool.wuwa-tower.title": {
+      "ko": "역경의 탑 3인 파티 빌더",
+      "en": "Tower three-member builder",
+      "zh-Hant": "逆境之塔三人配置"
+    },
+    "hub.tool.wuwa-tower.desc": {
+      "ko": "3인 파티를 짜면 평균 티어와 시너지 운용 메모가 붙습니다.",
+      "en": "Build a three-member team with average tier and synergy notes.",
+      "zh-Hant": "編成三人隊伍，附上平均梯度與協同運作備註。"
+    },
+    "hub.tool.wuwa-tower.short": {
+      "ko": "역경의 탑",
+      "en": "Tower builder",
+      "zh-Hant": "逆境之塔"
+    },
     "hub.lol.release": {
       "ko": "패치 26.24",
       "en": "Patch 26.24",
