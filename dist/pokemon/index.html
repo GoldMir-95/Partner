@@ -219,6 +219,31 @@
   .ubar { display: block; width: 100%; min-width: 54px; height: 4px; margin-top: 4px; border-radius: 999px; background: rgba(255,255,255,.1); overflow: hidden; }
   .ubar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--cyan), var(--gold)); }
   html[data-theme="light"] .ubar { background: rgba(20,30,70,.12); }
+  .brow { display: grid; grid-template-columns: 18px 84px minmax(0, 1fr) 44px; align-items: center; gap: 8px; padding: 3px 0; }
+  .brow .rank { font-family: var(--mono); font-size: 11px; color: var(--text-3); }
+  .brow .nm2 { font-size: 12.5px; font-weight: 700; }
+  .brow .ubar { margin: 0; }
+  .brow b { font-size: 12px; text-align: right; font-family: var(--mono); }
+  @media (max-width: 560px) { .brow { grid-template-columns: 16px 72px minmax(0, 1fr) 38px; gap: 6px; } .brow .nm2 { font-size: 12px; } }
+  .lrow { display: grid; grid-template-columns: 64px minmax(0, 1fr) 40px; align-items: center; gap: 8px; padding: 3px 0; }
+  .lrow span:first-child { font-size: 12px; font-weight: 700; }
+  .lrow b { font-size: 12px; text-align: right; font-family: var(--mono); }
+  .lrow .ubar { margin: 0; }
+  .cols2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 620px) { .cols2 { grid-template-columns: 1fr; gap: 12px; } }
+  .srow { display: flex; gap: 8px; align-items: center; padding: 4px 0; border-bottom: 1px solid var(--line); }
+  .srow .n { font-size: 12px; flex: 1; }
+  .srow b { font-size: 12px; font-family: var(--mono); }
+  .drow { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+  .drow .n { font-size: 12.5px; font-weight: 700; flex: 1; }
+  .drow .d { font-size: 11px; color: var(--text-3); font-family: var(--mono); }
+  .drow b { font-size: 12px; font-family: var(--mono); width: 44px; text-align: right; }
+  .itrow { display: grid; grid-template-columns: minmax(0, 120px) repeat(3, minmax(0, 1fr)); gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .itrow .nmc { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; }
+  .itrow .i1 { font-size: 11.5px; }
+  .itrow .i2 { font-size: 11.5px; color: var(--text-2); }
+  .itrow .i3 { font-size: 11.5px; color: var(--text-3); }
+  @media (max-width: 620px) { .itrow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 2px; } .itrow > div:first-child { grid-column: 1 / -1; } }
 
   /* teams */
   .teams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 12px 14px; }
@@ -702,11 +727,11 @@ function renderRank() {
 /* ---------- community bars ---------- */
 function renderComm() {
   document.getElementById('comm-bars').innerHTML = D.comm.map(([name, v], i) => `
-    <div style="display:grid;grid-template-columns:18px 84px minmax(0,1fr) 44px;align-items:center;gap:8px;padding:3px 0">
-      <span class="mono hint">${i + 1}</span>
-      <span style="font-size:12.5px;font-weight:700">${name}</span>
-      <span class="ubar" style="margin:0"><i style="width:${Math.min(100, v * 2)}%"></i></span>
-      <b class="mono" style="font-size:12px;text-align:right">${v}%</b>
+    <div class="brow">
+      <span class="rank">${i + 1}</span>
+      <span class="nm2">${name}</span>
+      <span class="ubar"><i style="width:${Math.min(100, v * 2)}%"></i></span>
+      <b>${v}%</b>
     </div>`).join('');
 }
 
@@ -715,14 +740,14 @@ function renderRisers() {
   const row = (arr, dir) => arr.map(([n, a, b]) => {
     const up = dir === 'up';
     const color = up ? 'var(--green)' : 'var(--coral)';
-    return `<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)">
-      <span style="font-size:12.5px;font-weight:700;flex:1">${n}</span>
-      <span class="mono hint">${a}% → ${b}%</span>
-      <b class="mono" style="font-size:12px;color:${color};width:44px;text-align:right">${up ? '+' : ''}${b - a}</b>
+    return `<div class="drow">
+      <span class="n">${n}</span>
+      <span class="d">${a}% → ${b}%</span>
+      <b style="color:${color}">${up ? '+' : ''}${b - a}</b>
     </div>`;
   }).join('');
   document.getElementById('risers').innerHTML = `
-    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+    <div class="cols2">
       <div><p class="hint" style="margin-bottom:4px;color:var(--green);font-weight:800">상승</p>${row(D.risers.up, 'up')}</div>
       <div><p class="hint" style="margin-bottom:4px;color:var(--coral);font-weight:800">하락</p>${row(D.risers.down, 'down')}</div>
     </div>`;
@@ -886,9 +911,9 @@ function renderTables() {
 
   document.getElementById('items').innerHTML = D.items.map(([k, a, b, c]) => {
     const m = MON[k];
-    return `<div style="display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)">
-      <span class="nmc" style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700">${img(m, 24)}${m.ko}</span>
-      <span style="font-size:11.5px">${a}</span><span style="font-size:11.5px;color:var(--text-2)">${b}</span><span style="font-size:11.5px;color:var(--text-3)">${c}</span>
+    return `<div class="itrow">
+      <div class="nmc">${img(m, 24)}${m.ko}</div>
+      <span class="i1">${a}</span><span class="i2">${b}</span><span class="i3">${c}</span>
     </div>`;
   }).join('');
 }
@@ -896,10 +921,10 @@ function renderTables() {
 /* ---------- landscape ---------- */
 function renderLandscape() {
   document.getElementById('landscape').innerHTML = D.landscape.map(([t, v]) => `
-    <div style="display:grid;grid-template-columns:64px minmax(0,1fr) 40px;align-items:center;gap:8px;padding:3px 0">
-      <span style="font-size:12px;font-weight:700">${t}</span>
-      <span class="ubar" style="margin:0"><i style="width:${v}%;background:${COLOR[t] || 'var(--gold)'}"></i></span>
-      <b class="mono" style="font-size:12px;text-align:right">${v}%</b>
+    <div class="lrow">
+      <span>${t}</span>
+      <span class="ubar"><i style="width:${v}%;background:${COLOR[t] || 'var(--gold)'}"></i></span>
+      <b>${v}%</b>
     </div>`).join('');
 }
 
@@ -907,11 +932,11 @@ function renderLandscape() {
 function renderRating() {
   const col = (title, sub, arr) => `
     <div><p class="hint" style="margin-bottom:4px;font-weight:800">${title} <span style="font-weight:600">${sub}</span></p>
-      ${arr.map(([n, v]) => `<div style="display:flex;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)">
-        <span style="font-size:12px;flex:1">${n}</span><b class="mono" style="font-size:12px">${v}%</b></div>`).join('')}
+      ${arr.map(([n, v]) => `<div class="srow">
+        <span class="n">${n}</span><b>${v}%</b></div>`).join('')}
     </div>`;
   document.getElementById('rating-split').innerHTML = `
-    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+    <div class="cols2">
       ${col('2000+', '13팀', D.rating.high)}
       ${col('1000~1999', '73팀', D.rating.low)}
     </div>`;
