@@ -284,6 +284,44 @@
     <p class="nx-comments-foot">留言依本頁網址歸入對應的 GitHub Discussions 討論串。 <a href="https://github.com/GoldMir-95/goldmir-95.github.io/discussions" rel="noopener nofollow" target="_blank">在 GitHub 開啟討論</a></p>
   </div>
 </section>
+<script>
+(function () {
+  var ORIGIN = "https://giscus.app";
+  function currentTheme() {
+    var t = document.documentElement.dataset.theme;
+    if (t === "light" || t === "dark") return t;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  }
+  function sync() {
+    var box = document.querySelector(".nx-comments-body");
+    var frame = box && box.querySelector("iframe.giscus-frame");
+    if (!frame || !frame.contentWindow) return;
+    try { frame.contentWindow.postMessage({ giscus: { setConfig: { theme: currentTheme() } } }, ORIGIN); } catch (e) {}
+  }
+  var queued = false;
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    setTimeout(function () { queued = false; sync(); }, 60);
+  }
+  try {
+    new MutationObserver(function (records) {
+      for (var i = 0; i < records.length; i++) {
+        if (records[i].attributeName === "data-theme") { schedule(); return; }
+      }
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    var box = document.querySelector(".nx-comments-body");
+    if (box) new MutationObserver(schedule).observe(box, { childList: true });
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(prefers-color-scheme: light)");
+      if (mq.addEventListener) mq.addEventListener("change", schedule);
+    }
+  } catch (e) {}
+  window.addEventListener("load", schedule);
+  schedule();
+  setTimeout(schedule, 1500);
+})();
+</script>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">

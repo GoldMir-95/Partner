@@ -197,6 +197,46 @@ GISCUS = {
 GISCUS_LANGS = {"ko": "ko", "en": "en", "zh-Hant": "zh-TW"}
 # 댓글을 붙이는 페이지 id. 정책·안내(about·contact·privacy·terms)·404 에는 붙이지 않습니다.
 COMMENT_PAGES = {"home", "guides", "guide"}
+# 독립 허브·본체 모두 다크 단일 테마지만, site/extra/ 허브에는 밝은/어두운 전환 버튼이 있습니다.
+# 위젯이 페이지 테마를 따라가도록 giscus 에 setConfig 를 postMessage 합니다(토글·OS 설정 모두 감시).
+COMMENTS_THEME_SCRIPT = """<script>
+(function () {
+  var ORIGIN = "https://giscus.app";
+  function currentTheme() {
+    var t = document.documentElement.dataset.theme;
+    if (t === "light" || t === "dark") return t;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  }
+  function sync() {
+    var box = document.querySelector(".nx-comments-body");
+    var frame = box && box.querySelector("iframe.giscus-frame");
+    if (!frame || !frame.contentWindow) return;
+    try { frame.contentWindow.postMessage({ giscus: { setConfig: { theme: currentTheme() } } }, ORIGIN); } catch (e) {}
+  }
+  var queued = false;
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    setTimeout(function () { queued = false; sync(); }, 60);
+  }
+  try {
+    new MutationObserver(function (records) {
+      for (var i = 0; i < records.length; i++) {
+        if (records[i].attributeName === "data-theme") { schedule(); return; }
+      }
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    var box = document.querySelector(".nx-comments-body");
+    if (box) new MutationObserver(schedule).observe(box, { childList: true });
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(prefers-color-scheme: light)");
+      if (mq.addEventListener) mq.addEventListener("change", schedule);
+    }
+  } catch (e) {}
+  window.addEventListener("load", schedule);
+  schedule();
+  setTimeout(schedule, 1500);
+})();
+</script>"""
 GOOGLE_ADS_TXT_AUTHORITY = "f08c47fec0942fa0"
 
 # page id -> 하위 경로 (게임 루트 기준)
@@ -1158,6 +1198,7 @@ class Site:
     <p class="nx-comments-foot">{esc(self.P.get('comments.note', lang))} <a href="{threads}" rel="noopener nofollow" target="_blank">{esc(self.P.get('comments.open', lang))}</a></p>
   </div>
 </section>
+{COMMENTS_THEME_SCRIPT}
 """
 
     def footer_links(self, game: Game | None, lang: str) -> str:
