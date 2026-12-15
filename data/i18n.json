@@ -179,9 +179,9 @@
       "zh-Hant": "工具 · 實用"
     },
     "genre.tools.sub": {
-      "ko": "리딤 코드 · 게임 일정",
-      "en": "Redeem codes & game schedules",
-      "zh-Hant": "兌換碼 · 遊戲行程"
+      "ko": "리딤 코드 · 게임 일정 · 내 대시보드",
+      "en": "Redeem codes, schedules & dashboard",
+      "zh-Hant": "兌換碼 · 遊戲行程 · 我的面板"
     },
     "badge.soon": {
       "ko": "순차 오픈 예정",
@@ -2213,6 +2213,11 @@
       "en": "Game calendar",
       "zh-Hant": "遊戲行事曆"
     },
+    "nav.my": {
+      "ko": "내 대시보드",
+      "en": "My dashboard",
+      "zh-Hant": "我的面板"
+    },
     "hub.sts2.release": {
       "ko": "정식 v0.111.1 · 베타 v0.115.0",
       "en": "Stable v0.111.1 · Beta v0.115.0",
@@ -2297,6 +2302,41 @@
       "ko": "월간 달력",
       "en": "Monthly view",
       "zh-Hant": "月曆"
+    },
+    "hub.my.note": {
+      "ko": "브라우저 저장 · 2026-12-15 공개",
+      "en": "Saved in your browser · launched 2026-12-15",
+      "zh-Hant": "儲存於瀏覽器 · 2026-12-15 上線"
+    },
+    "hub.my.card": {
+      "ko": "즐겨찾기·최근 방문 · 일일 숙제 체크 · 보유 캐릭터·내 파티 · 안 쓴 리딤 코드 · 다가오는 일정",
+      "en": "Favourites and recents · daily task checks · owned characters and parties · unused codes · upcoming events",
+      "zh-Hant": "收藏與最近瀏覽 · 每日任務勾選 · 持有角色與隊伍 · 未用兌換碼 · 即將到期行程"
+    },
+    "hub.my.genre": {
+      "ko": "대시보드 · 유틸리티",
+      "en": "Dashboard · Utility",
+      "zh-Hant": "面板 · 實用"
+    },
+    "hub.my.mod.overview": {
+      "ko": "개요",
+      "en": "Overview",
+      "zh-Hant": "總覽"
+    },
+    "hub.my.mod.tasks": {
+      "ko": "오늘의 숙제",
+      "en": "Today's tasks",
+      "zh-Hant": "今日任務"
+    },
+    "hub.my.mod.roster": {
+      "ko": "캐릭터·파티",
+      "en": "Characters & parties",
+      "zh-Hant": "角色與隊伍"
+    },
+    "hub.my.mod.codes": {
+      "ko": "쿠폰·일정",
+      "en": "Codes & schedule",
+      "zh-Hant": "兌換碼與行程"
     },
     "hub.calendar.mod.info": {
       "ko": "시간대·출처",
@@ -2592,6 +2632,21 @@
       "ko": "데이터 연동 완료",
       "en": "Live data linked",
       "zh-Hant": "資料已連動"
+    },
+    "state.label.tool": {
+      "ko": "도구",
+      "en": "Tool",
+      "zh-Hant": "工具"
+    },
+    "state.tool.live": {
+      "ko": "상시 운영",
+      "en": "Always on",
+      "zh-Hant": "常態營運"
+    },
+    "state.tool.data.live": {
+      "ko": "실시간·정기 갱신",
+      "en": "Live and scheduled refresh",
+      "zh-Hant": "即時·定期更新"
     },
     "state.data.preview": {
       "ko": "사전 정보 제공",

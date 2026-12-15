@@ -46,7 +46,8 @@
       "id": "tools",
       "games": [
         { "slug": "codes" },
-        { "slug": "calendar" }
+        { "slug": "calendar" },
+        { "slug": "my" }
       ]
     }
   ],

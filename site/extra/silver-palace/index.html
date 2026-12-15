@@ -622,6 +622,50 @@
     border: 1px solid var(--gold); box-shadow: 0 0 16px -6px var(--gold);
   }
 
+  /* 보유 표시 — 카드 오른쪽 아래 작은 토글 (localStorage nexa:sp:roster:v1) */
+  .db-own {
+    position: absolute; right: 8px; bottom: 6px; z-index: 3;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 20px; min-width: 20px; padding: 0 7px;
+    border-radius: 999px; cursor: pointer; border: 1px solid var(--line-2);
+    background: color-mix(in srgb, var(--surface-2) 92%, transparent);
+    color: var(--text-3); font-family: inherit; font-size: 10px; font-weight: 800; line-height: 1;
+    transition: color .14s ease, border-color .14s ease, background .14s ease;
+  }
+  .db-own .icon { width: 9px; height: 9px; }
+  .db-own:hover, .db-own:focus-visible { color: var(--emerald); border-color: rgba(67, 214, 163, .42); background: var(--emerald-soft); }
+  .db-own.is-owned { color: var(--emerald); border-color: rgba(67, 214, 163, .45); background: var(--emerald-soft); }
+  .db-card.is-owned { border-color: rgba(67, 214, 163, .32); }
+  /* 보유·힌트 줄이 카드 본문 마지막 줄과 겹치지 않도록 아래 여백을 늘립니다. */
+  .db-card { padding-bottom: 28px; }
+  @media (max-width: 420px) { .db-own span { display: none; } .db-own { padding: 0 5px; } }
+  .db-filter-row--owned { gap: 6px; }
+  .db-owned-party { margin-left: auto; }
+  @media (max-width: 560px) { .db-owned-party { margin-left: 0; } }
+
+  /* 저장한 파티 — 4인 파티 패널 (localStorage nexa:sp:party:v1) */
+  .squad-save { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+  .squad-save .btn { flex: 1 1 auto; justify-content: center; }
+  .squad-save-note { flex: none; font-family: var(--mono); font-size: 10.5px; color: var(--text-3); }
+  .squad-saved { display: grid; gap: 6px; margin-top: 8px; }
+  .squad-saved-empty { margin: 0; font-size: 11px; line-height: 1.55; color: var(--text-3); }
+  .squad-saved-row {
+    display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--bg);
+  }
+  .squad-saved-body { flex: 1; min-width: 0; display: grid; gap: 1px; }
+  .squad-saved-body b { font-size: 10px; font-weight: 800; letter-spacing: .06em; color: var(--text-3); }
+  .squad-saved-body span { font-size: 11.5px; font-weight: 650; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .squad-saved-row .squad-saved-load, .squad-saved-row .squad-saved-del {
+    flex: none; cursor: pointer; border-radius: 6px; border: 1px solid var(--line-2);
+    background: var(--surface-2); color: var(--text-2); font-family: inherit; font-weight: 700;
+  }
+  .squad-saved-row .squad-saved-load { padding: 3px 8px; font-size: 10.5px; }
+  .squad-saved-row .squad-saved-load:hover { color: var(--gold-2); border-color: var(--gold-line); background: var(--gold-soft); }
+  .squad-saved-row .squad-saved-del { width: 22px; height: 22px; display: grid; place-items: center; font-size: 12px; line-height: 1; color: var(--text-3); }
+  .squad-saved-row .squad-saved-del:hover { color: var(--rose); border-color: rgba(242, 121, 141, .4); }
+  .squad-saved-clear { margin-top: 2px; justify-content: center; }
+  .char-actions .btn.is-owned { color: var(--emerald); border-color: rgba(67, 214, 163, .42); background: var(--emerald-soft); }
+
   /* 파티 슬롯 초상화 */
   .squad-slot { display: flex; align-items: center; gap: 9px; }
   .squad-slot .slot-portrait { width: 36px; height: 36px; border-radius: 50%; flex: none; display: block; }
@@ -714,6 +758,7 @@
   .squad-attr-row .cnt { font-family: var(--mono); font-size: 10.5px; color: var(--text-3); }
   .squad-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .squad-presets .btn { flex: 1 1 auto; justify-content: center; }
+  .squad-presets .btn.squad-presets-all { flex: 1 0 100%; }
 
   /* 캐릭터 상세 — 역할 팁 · 속성 메모 · 추천 대체 */
   .char-blocks { display: grid; gap: 9px; margin-top: 14px; }
@@ -849,6 +894,14 @@
   table.data.data--matrix { min-width: 620px; font-size: 12.2px; }
   table.data.data--matrix th, table.data.data--matrix td { padding: 7px 10px; }
   table.data.data--matrix .pill { display: inline-block; padding: 1px 7px; font-size: 10px; letter-spacing: .02em; }
+  /* 3열 카드 표 — 카드 폭에 맞춰 줄바꿈, 가로 스크롤 없이 (22시 검수 QA) */
+  table.data.data--fit { min-width: 0; table-layout: fixed; font-size: 12.2px; }
+  table.data.data--fit th, table.data.data--fit td { padding: 7px 9px; word-break: keep-all; overflow-wrap: anywhere; }
+  table.data.data--fit thead th { letter-spacing: .04em; }
+  table.data.data--fit td .attr-cell { flex-wrap: wrap; gap: 4px 6px; }
+  table.data.data--fit td .attr { font-size: 10.5px; }
+  @media (max-width: 380px) { table.data.data--fit td .attr { font-size: 9.5px; letter-spacing: 0; } }
+  .table-wrap--fit { overflow-x: hidden; }
   .matrix-kpi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
   .matrix-kpi div { padding: 9px 11px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--surface-2); }
   .matrix-kpi b { display: block; font-family: var(--mono); font-size: 15px; color: var(--gold-2); letter-spacing: -.01em; }
@@ -1086,6 +1139,12 @@
                 <span class="db-filter-label" style="width:auto;margin-left:6px">획득</span>
                 <button type="button" class="db-chip" id="db-free-toggle" data-filter-group="free" data-filter-value="free" onclick="setDbFilter('free','free')">무료만</button>
               </div>
+              <div class="db-filter-row db-filter-row--owned">
+                <span class="db-filter-label">보유</span>
+                <button type="button" class="db-chip" id="db-owned-toggle" data-filter-group="owned" data-filter-value="owned" aria-pressed="false" onclick="setDbFilter('owned','owned')"><svg class="glyph" aria-hidden="true"><use href="#i-check"></use></svg>내 보유 캐릭터만<span class="n" id="db-owned-count">0명</span></button>
+                <button type="button" class="btn btn--quiet btn--sm" onclick="clearOwnedRoster()">보유 초기화</button>
+                <button type="button" class="btn btn--gold btn--sm db-owned-party" onclick="buildPartyFromOwned()"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-users"></use></svg>내 보유로 파티 짜기</button>
+              </div>
             </div>
 
             <div id="roster-grid" class="db-grid"></div>
@@ -1093,6 +1152,7 @@
               등급·속성·역할은 1.0 공개 정보와 커뮤니티 DB(Prydwen·silpal.gg)의 표기를 대조해 적었습니다.
               초상화·전신 일러스트는 <a href="https://silverpalace.elementagames.com/ko-kr/roles" target="_blank" rel="noopener noreferrer">실버 팰리스 공식 캐릭터 소개</a>의 이미지를 내려받아 씁니다.
               카드를 누르면 전신 일러스트·획득처·역할 팁이 담긴 상세 보기가 열립니다. 카드 오른쪽 위 <b>+</b> 를 누르면 파티에 들어가고, 다시 누르면 빠집니다.
+              오른쪽 아래 <b>보유</b>를 누르면 가진 캐릭터로 표시되고, <b>내 보유 캐릭터만</b> 필터와 <b>내 보유로 파티 짜기</b>가 그 목록을 씁니다. 보유 표시는 이 브라우저(localStorage <span class="mono">nexa:sp:roster:v1</span>)에만 저장됩니다.
             </p>
           </div>
       </section>
@@ -1218,8 +1278,9 @@
               <div class="flash flash--rose"><b>붉은 섬광</b>패링 대신 회피</div>
               <div class="flash flash--sky"><b>파란 섬광</b>강공격으로 끊기</div>
             </div>
-            <div class="table-wrap">
-              <table class="data">
+            <div class="table-wrap table-wrap--fit">
+              <table class="data data--fit">
+                <colgroup><col style="width:30%"><col style="width:24%"><col></colgroup>
                 <thead><tr><th>속성</th><th>표기</th><th>확인된 캐릭터</th></tr></thead>
                 <tbody>
                   <tr><td><span class="attr-cell" style="--attr-color:#ff7a4d"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-ignis"></use></svg></span><strong>연소</strong></span></td><td class="attr">Ignis</td><td>신데렐라 · 코델리아 · 붉은 장미 · 알프</td></tr>
@@ -1247,8 +1308,9 @@
               1.0 캐릭터 20명을 역할로 나누면 딜러 5 · 제압 4 · 서포터 8 · 생존 3입니다. 딜러 둘에 서포터 하나,
               생존 하나를 두는 구성이 가장 무난하고, 보스의 약점 속성을 맞출 때만 속성을 바꿉니다.
             </p>
-            <div class="table-wrap">
-              <table class="data">
+            <div class="table-wrap table-wrap--fit">
+              <table class="data data--fit">
+                <colgroup><col style="width:32%"><col style="width:16%"><col></colgroup>
                 <thead><tr><th>역할</th><th>인원</th><th>대표 캐릭터</th></tr></thead>
                 <tbody>
                   <tr><td><span class="attr-cell"><span class="attr-badge" style="--attr-color:var(--gold)"><svg class="glyph" aria-hidden="true"><use href="#role-dealer"></use></svg></span><strong>딜러</strong></span></td><td class="attr">5</td><td>신데렐라 · 탐정 · 렉스 · 알프 · 벤담</td></tr>
@@ -1497,7 +1559,7 @@
             </div>
             <div class="table-wrap"><table class="data data--matrix"><thead><tr><th>사건 회고</th><th>보스 · 내성</th><th>드롭 재료</th><th>이 재료를 쓰는 캐릭터</th></tr></thead><tbody>
 <tr><td>영원과 찰나</td><td>삶과 죽음 · <span class="attr-cell" style="--attr-color:#cbb075"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-alba"></use></svg></span><strong>정화</strong> <span class="attr">Alba</span></span></td><td>병 속의 배아</td><td>아르고스 · 신시아 2세 · 붉은 장미 · 구시아 · 덜커덩 팀장 · 그림 · 모르가네 · 코델리아</td></tr>
-<tr><td>이별과 재</td><td>「신데렐라」 · <span class="attr-cell" style="--attr-color:#ff7a4d"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-ignis"></use></svg></span><strong>연소</strong> <span class="attr">Ignis</span></span></td><td>영원히 타오르는 체인소드</td><td>휴긴 · 신데렐라 · 알프 · 로른 · 퍼소 · 렉스 · 벤담 · 그라티아 · 무닌 · 틴즐리 · 수잔 · 페이스 · 스킹크</td></tr>
+<tr><td>이별과 재</td><td>「신데렐라」 · <span class="attr-cell" style="--attr-color:#ff7a4d"><span class="attr-badge"><svg class="glyph" aria-hidden="true"><use href="#el-ignis"></use></svg></span><strong>연소</strong> <span class="attr">Ignis</span></span></td><td>영원히 타오르는 체인소드</td><td>탐정(휴긴·무닌) · 신데렐라 · 알프 · 로른 · 퍼소 · 렉스 · 벤담 · 그라티아 · 틴슬리 · 수잔 · 페시 · 블루텅(스킹크)</td></tr>
 </tbody></table></div>
             <p class="card-note">
               보상은 판당 오운스 8,750(최고 난이도 20,000)과 명성 300, 그리고 그 보스만 주는 메서드 재료입니다. 주 3회
@@ -1569,13 +1631,21 @@
         <div class="squad-presets">
           <button type="button" class="btn btn--quiet btn--sm" onclick="applySquadPreset('balanced')">역할 균형 예시</button>
           <button type="button" class="btn btn--quiet btn--sm" onclick="applySquadPreset('free')">무료만</button>
+          <button type="button" class="btn btn--gold btn--sm squad-presets-all" onclick="buildPartyFromOwned()">내 보유로 파티 짜기</button>
         </div>
         <div id="squad-attr" class="squad-attr"></div>
         <div class="btn-row" style="margin-top:12px">
           <button type="button" class="btn btn--quiet btn--sm" onclick="clearSquad()">편성 비우기</button>
           <button type="button" class="btn btn--quiet btn--sm" onclick="copySquad()">목록 복사</button>
         </div>
-        <p class="card-note">같은 속성 수를 세어 공명 편성에 참고하세요. 편성은 이 브라우저에 저장됩니다. 예시 버튼은 공식 추천이 아니라 역할 4칸을 채운 참고용입니다.</p>
+        <div class="squad-save">
+          <button type="button" class="btn btn--quiet btn--sm" id="squad-save-btn" onclick="saveCurrentParty()">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-inbox"></use></svg>내 파티 저장
+          </button>
+          <span class="squad-save-note" id="squad-save-note">저장 0/3</span>
+        </div>
+        <div id="squad-saved" class="squad-saved"></div>
+        <p class="card-note">같은 속성 수를 세어 공명 편성에 참고하세요. 편성·보유 체크·저장한 파티는 이 브라우저(localStorage)에 남습니다. 예시 버튼은 공식 추천이 아니라 역할 4칸을 채운 참고용입니다.</p>
       </section>
 
       <section class="card">
@@ -2614,10 +2684,10 @@ let sheetRows = [
       "치명타 딜러 — 엠버스 앤 플레임: 궁극 사용 시 20초간 치명타 피해 +48%. 탐정·신데렐라·코델리아.",
       "공명 딜러 — 투 서브 앤 프로텍트: 공명 치명타 배율 +28.8%, 공명 치명타 50% 이상이면 같은 값이 한 번 더. 렉스.",
       "공명 딜러 대안 — 일루전 오브 라이프: 피해를 주면 16초간 공명 치명타 배율 +13.5%, 3회 중첩. 벤담·알프.",
-      "치명타 팀 서포터 — 더 프리-아전트 라이트: 궁극 충전 효율 125% 이상일 때 기습기 사용 시 팀 치명타 피해 +20.2%. 붉은 장미·스킹크·수잔.",
+      "치명타 팀 서포터 — 더 프리-아전트 라이트: 궁극 충전 효율 125% 이상일 때 기습기 사용 시 팀 치명타 피해 +20.2%. 붉은 장미·블루텅(스킹크)·수잔.",
       "범용 서포터 — 본 위드 어 실버 스푼: 궁극 사용 시 팀 공격력 +12%(50초).",
       "힐러·보호막 — 히포크라틱 오스: 회복할 때 팀 공격력 +7%, 궁극 사용 뒤 팀 궁극 충전 효율 +7%. 퍼소·그라티아.",
-      "브레이커 — 코그스 오브 더 시티: 브레이크 활용 +220, 500 이상이면 브레이크 피해 +8.4%. 틴즐리·덜커덩 팀장·로른.",
+      "브레이커 — 코그스 오브 더 시티: 브레이크 활용 +220, 500 이상이면 브레이크 피해 +8.4%. 틴슬리·덜커덩 팀장·로른.",
       "공명 팀 서포터 — 세앙스 위스퍼스: 궁극 충전 효율 125% 이상일 때 기습기 사용 시 팀 공명 치명타 배율 +20.2%. 아르고스·그림·모르가네."
     ],
     game_version: "1.0",
@@ -2702,7 +2772,7 @@ let sheetRows = [
     location_or_requirement: "위기 등급 2 해금 · 판당 활력 60 · 보상 주 3회 · 난이도 I~VI(적 레벨 32~80)",
     steps: [
       "「영원과 찰나」 — 삶과 죽음 / 정화 내성. 병 속의 배아를 줍니다. 아르고스·신시아 2세·붉은 장미·구시아·덜커덩 팀장·그림·모르가네·코델리아가 씁니다.",
-      "「이별과 재」 — 「신데렐라」 / 연소 내성. 영원히 타오르는 체인소드를 줍니다. 휴긴·신데렐라·알프·로른·퍼소·렉스·벤담·그라티아·무닌·틴즐리·수잔·페이스·스킹크가 씁니다.",
+      "「이별과 재」 — 「신데렐라」 / 연소 내성. 영원히 타오르는 체인소드를 줍니다. 탐정(휴긴·무닌)·신데렐라·알프·로른·퍼소·렉스·벤담·그라티아·틴슬리·수잔·페시·블루텅(스킹크), 12명이 씁니다.",
       "보상은 판당 오운스 8,750(최고 난이도 20,000)과 명성 300, 그리고 그 보스만 주는 메서드 재료입니다.",
       "메서드 9→10레벨에는 트윈 아젠트 샌즈와 함께 보스 재료가 들어가므로, 두 보스를 다 돌면 한쪽이 모자랍니다.",
       "두 보스 중 원하는 쪽을 골라 돌 수 있고, 난이도 I~VI의 적 레벨은 32에서 80까지 올라갑니다."
@@ -3450,7 +3520,7 @@ function saveClue(i, val) {
 }
 
 /* ------------------------------------------------ 캐릭터 도감 · 파티 ------------------------------------ */
-let dbFilter = { attr: "all", role: "all", rarity: "all", free: false };
+let dbFilter = { attr: "all", role: "all", rarity: "all", free: false, owned: false };
 let dbQuery = "";
 
 function attrOf(c) { return ATTR_INFO[c.attr] || { ko: c.attr, lat: c.attr, color: "#d9b779" }; }
@@ -3474,6 +3544,7 @@ function matchesDb(c) {
   if (dbFilter.role !== "all" && c.role !== dbFilter.role) return false;
   if (dbFilter.rarity !== "all" && String(c.rarity) !== dbFilter.rarity) return false;
   if (dbFilter.free && c.obtain !== "free") return false;
+  if (dbFilter.owned && !isOwnedName(c.name)) return false;
   const q = dbQuery.trim();
   if (q) {
     const hay = compactText([c.name, c.en, c.job, c.sub, c.roleLabel, attrOf(c).ko, attrOf(c).lat].join(" "));
@@ -3490,8 +3561,8 @@ function matchesDb(c) {
 }
 
 function setDbFilter(group, value) {
-  if (group === "free") {
-    dbFilter.free = !dbFilter.free;
+  if (group === "free" || group === "owned") {
+    dbFilter[group] = !dbFilter[group];
   } else {
     dbFilter[group] = value;
   }
@@ -3499,7 +3570,7 @@ function setDbFilter(group, value) {
     const g = btn.dataset.filterGroup;
     const v = btn.dataset.filterValue;
     let on = false;
-    if (g === "free") on = dbFilter.free;
+    if (g === "free" || g === "owned") on = !!dbFilter[g];
     else on = dbFilter[g] === v;
     btn.classList.toggle("active", on);
     btn.setAttribute("aria-pressed", on ? "true" : "false");
@@ -3515,6 +3586,118 @@ function clearDbSearch() {
   renderRoster();
 }
 
+/* ------------------------------------------- MY NEXA · 보유 캐릭터 (nexa:sp:roster:v1) ------------------ */
+const LS_OWNED = "nexa:sp:roster:v1";
+const LS_PARTY = "nexa:sp:party:v1";
+const PARTY_SAVE_LIMIT = 3;
+
+function readStoredJson(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return fallback;
+    const val = JSON.parse(raw);
+    return (val === null || val === undefined) ? fallback : val;
+  } catch (e) { return fallback; }
+}
+
+function writeStoredJson(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+  catch (e) { return false; }
+}
+
+function rosterByName(name) { return ROSTER.find(r => r.name === name) || null; }
+
+let ownedIds = [];
+
+/* 저장된 ID 배열을 읽어 지금 로스터에 있는 캐릭터만 중복 없이 남깁니다. */
+function loadOwnedIds() {
+  const valid = ROSTER.map(r => r.id);
+  const raw = readStoredJson(LS_OWNED, []);
+  const list = Array.isArray(raw) ? raw : [];
+  ownedIds = [];
+  list.forEach(id => {
+    if (typeof id === "string" && valid.indexOf(id) >= 0 && ownedIds.indexOf(id) < 0) ownedIds.push(id);
+  });
+}
+
+function isOwnedName(name) {
+  const c = rosterByName(name);
+  return !!c && ownedIds.indexOf(c.id) >= 0;
+}
+
+function toggleOwned(name, event) {
+  if (event && event.stopPropagation) event.stopPropagation();
+  const c = rosterByName(name);
+  if (!c) return;
+  const i = ownedIds.indexOf(c.id);
+  const nowOwned = i < 0;
+  if (nowOwned) ownedIds.push(c.id); else ownedIds.splice(i, 1);
+  const saved = writeStoredJson(LS_OWNED, ownedIds);
+  renderRoster();
+  syncModalOwned();
+  if (!saved) showToast("브라우저 저장이 막혀 있어 이번 화면에만 적용됩니다.");
+  else showToast(c.name + (nowOwned ? " — 보유 중으로 표시했습니다." : " — 보유 표시를 해제했습니다."));
+}
+
+/* 실수로 누르는 일이 없도록 두 번 눌러 확인합니다 — 브라우저 confirm 대화상자에 기대지 않습니다. */
+let pendingConfirm = { key: "", at: 0 };
+
+function clearOwnedRoster() {
+  if (!ownedIds.length) { showToast("보유로 체크한 캐릭터가 없습니다."); return; }
+  confirmTwice("owned", "보유 표시 " + ownedIds.length + "명을 모두 해제합니다", () => {
+    ownedIds = [];
+    writeStoredJson(LS_OWNED, ownedIds);
+    renderRoster();
+    syncModalOwned();
+    showToast("보유 표시를 모두 해제했습니다.");
+  });
+}
+
+function confirmTwice(key, message, action) {
+  const now = Date.now();
+  if (pendingConfirm.key === key && now - pendingConfirm.at < 5000) {
+    pendingConfirm = { key: "", at: 0 };
+    action();
+    return;
+  }
+  pendingConfirm = { key: key, at: now };
+  showToast(message + " — 5초 안에 한 번 더 누르면 실행합니다.");
+}
+
+/* 보유 캐릭터만으로 4인 파티를 짭니다 — 메인 딜러를 잡고 역할을 하나씩 채우며,
+   메인 딜러와 같은 속성(공명)을 먼저 고릅니다. 보유가 4명보다 적으면 있는 만큼만 채웁니다. */
+function buildPartyFromOwned() {
+  const owned = ROSTER.filter(r => ownedIds.indexOf(r.id) >= 0);
+  if (!owned.length) {
+    showToast("먼저 카드 오른쪽 아래 '보유'를 눌러 가진 캐릭터를 체크해 주세요.");
+    return;
+  }
+  const byRarity = (a, b) => (b.rarity - a.rarity) || (ROSTER.indexOf(a) - ROSTER.indexOf(b));
+  const main = owned.filter(r => r.role === "dealer").sort(byRarity)[0] || owned.slice().sort(byRarity)[0];
+  const score = c => (c.attr === main.attr ? 2 : 0) + (c.rarity === 5 ? 1 : 0);
+  const picks = [];
+  const taken = {};
+  const take = c => { picks.push(c); taken[c.id] = true; };
+  take(main);
+  ["dealer", "dealer", "support", "sustain", "breaker"].forEach(role => {
+    if (picks.length >= 4) return;
+    const pool = owned.filter(r => r.role === role && !taken[r.id]);
+    if (!pool.length) return;
+    pool.sort((a, b) => (score(b) - score(a)) || byRarity(a, b));
+    take(pool[0]);
+  });
+  if (picks.length < 4) {
+    owned.slice().sort((a, b) => (score(b) - score(a)) || byRarity(a, b)).forEach(c => {
+      if (picks.length < 4 && !taken[c.id]) take(c);
+    });
+  }
+  selectedSquad = picks.slice(0, 4).map(c => c.name);
+  writeStoredJson("sp_squad", selectedSquad);
+  renderSquad();
+  showToast("보유 " + owned.length + "명 중 " + selectedSquad.length + "명으로 파티를 짰습니다 — " +
+    selectedSquad.join(" · ") + (owned.length < 4 ? " (보유가 4명보다 적어 빈 칸은 남습니다)" : ""));
+}
+
 function renderRoster() {
   const grid = document.getElementById("roster-grid");
   if (!grid) return;
@@ -3525,16 +3708,21 @@ function renderRoster() {
 
   const rows = ROSTER.filter(matchesDb);
   document.getElementById("db-count").textContent = ROSTER.length + "명 중 " + rows.length + "명";
+  const ownedCnt = document.getElementById("db-owned-count");
+  if (ownedCnt) ownedCnt.textContent = ownedIds.length + "명";
 
   if (!rows.length) {
-    grid.innerHTML = '<div class="db-empty" style="grid-column:1/-1">조건에 맞는 캐릭터가 없습니다. 필터를 줄이거나 이름을 다시 확인해 주세요.</div>';
+    grid.innerHTML = '<div class="db-empty" style="grid-column:1/-1">' + (dbFilter.owned
+      ? '보유로 체크한 캐릭터가 없거나 다른 필터에 걸렸습니다. 카드 오른쪽 아래 <b>보유</b>를 눌러 가진 캐릭터를 표시해 주세요.'
+      : '조건에 맞는 캐릭터가 없습니다. 필터를 줄이거나 이름을 다시 확인해 주세요.') + '</div>';
     return;
   }
   grid.innerHTML = rows.map(c => {
     const a = attrOf(c);
     const inSquad = selectedSquad.indexOf(c.name) >= 0;
+    const owned = isOwnedName(c.name);
     const obtainCls = c.obtain === "free" ? " db-tag--free" : (c.obtain === "soon" ? " db-tag--soon" : "");
-    return '<div class="db-card r' + c.rarity + (inSquad ? " is-in" : "") + '"' +
+    return '<div class="db-card r' + c.rarity + (inSquad ? " is-in" : "") + (owned ? " is-owned" : "") + '"' +
       ' style="--attr-color:' + a.color + '" data-attr="' + c.attr + '" data-role="' + c.role + '"' +
       ' data-rarity="' + c.rarity + '">' +
       '<button type="button" class="db-open" aria-haspopup="dialog" aria-label="' + escAttr(c.name) + ' 상세 보기"' +
@@ -3545,6 +3733,13 @@ function renderRoster() {
         ' onclick="event.stopPropagation(); toggleSquadMember(\'' + escAttr(c.name) + '\')">' +
         '<svg class="icon" aria-hidden="true"><use href="#' + (inSquad ? 'i-check' : 'i-plus') + '"></use></svg>' +
         '<span aria-hidden="true">' + (inSquad ? '편성됨' : '파티') + '</span>' +
+      '</button>' +
+      '<button type="button" class="db-own' + (owned ? " is-owned" : "") + '" aria-pressed="' + (owned ? "true" : "false") + '"' +
+        ' aria-label="' + escAttr(c.name) + (owned ? ' 보유 표시 해제' : ' 보유 중으로 표시') + '"' +
+        ' title="' + (owned ? '보유 표시 해제' : '보유 중으로 표시') + '"' +
+        ' onclick="toggleOwned(\'' + escAttr(c.name) + '\', event)">' +
+        '<svg class="icon" aria-hidden="true"><use href="#' + (owned ? 'i-check' : 'i-plus') + '"></use></svg>' +
+        '<span aria-hidden="true">' + (owned ? '보유 중' : '보유') + '</span>' +
       '</button>' +
       '<span class="db-card-top">' +
         '<span class="db-portrait">' +
@@ -3665,6 +3860,98 @@ function copySquad() {
   copyText("[실버 팰리스] 4인 파티 — " + text, "파티 구성을 복사했습니다.");
 }
 
+/* --------------------------------------------- MY NEXA · 저장한 파티 (nexa:sp:party:v1) ------------------ */
+let savedParties = [];
+
+function loadSavedParties() {
+  const raw = readStoredJson(LS_PARTY, []);
+  let list = Array.isArray(raw) ? raw : [];
+  /* 이름 배열 하나만 저장되어 있어도 한 개의 저장 파티로 읽습니다. */
+  if (list.length && list.every(n => typeof n === "string")) list = [{ members: list, savedAt: "" }];
+  savedParties = [];
+  list.forEach(entry => {
+    const src = Array.isArray(entry) ? entry : (entry && Array.isArray(entry.members) ? entry.members : []);
+    const members = src.filter(n => typeof n === "string" && rosterByName(n)).slice(0, 4);
+    if (!members.length) return;
+    savedParties.push({ members: members, savedAt: (entry && entry.savedAt) || "" });
+  });
+  savedParties = savedParties.slice(0, PARTY_SAVE_LIMIT);
+}
+
+function persistSavedParties() { return writeStoredJson(LS_PARTY, savedParties); }
+
+function saveCurrentParty() {
+  if (!selectedSquad.length) { showToast("먼저 파티를 편성해 주세요."); return; }
+  const members = selectedSquad.slice(0, 4);
+  const signature = members.join("|");
+  const replaced = savedParties.some(p => p.members.join("|") === signature);
+  let dropped = false;
+  savedParties = savedParties.filter(p => p.members.join("|") !== signature);
+  savedParties.unshift({ members: members, savedAt: new Date().toISOString() });
+  if (savedParties.length > PARTY_SAVE_LIMIT) { savedParties = savedParties.slice(0, PARTY_SAVE_LIMIT); dropped = true; }
+  if (!persistSavedParties()) { showToast("브라우저 저장이 막혀 파티를 저장하지 못했습니다."); return; }
+  renderSavedParties();
+  showToast(replaced
+    ? "같은 편성이 이미 있어 맨 위로 올렸습니다."
+    : "내 파티를 저장했습니다 — " + members.join(" · ") + (dropped ? " (가장 오래된 저장은 지웠습니다)" : ""));
+}
+
+function loadSavedParty(index) {
+  const p = savedParties[index];
+  if (!p) return;
+  selectedSquad = p.members.slice(0, 4);
+  writeStoredJson("sp_squad", selectedSquad);
+  renderSquad();
+  showToast("저장 " + (index + 1) + " 파티를 불러왔습니다 — " + selectedSquad.join(" · "));
+}
+
+function deleteSavedParty(index) {
+  const gone = savedParties[index];
+  if (!gone) return;
+  savedParties.splice(index, 1);
+  persistSavedParties();
+  renderSavedParties();
+  showToast("저장한 파티(" + gone.members.join(" · ") + ")를 지웠습니다.");
+}
+
+function clearSavedParties() {
+  if (!savedParties.length) return;
+  confirmTwice("saved", "저장한 파티 " + savedParties.length + "개를 지웁니다", () => {
+    savedParties = [];
+    persistSavedParties();
+    renderSavedParties();
+    showToast("저장한 파티를 초기화했습니다.");
+  });
+}
+
+function renderSavedParties() {
+  const box = document.getElementById("squad-saved");
+  const note = document.getElementById("squad-save-note");
+  if (note) note.textContent = "저장 " + savedParties.length + "/" + PARTY_SAVE_LIMIT;
+  if (!box) return;
+  if (!savedParties.length) {
+    box.innerHTML = '<p class="squad-saved-empty">저장한 파티가 없습니다. 지금 편성을 저장해 두면 다음에 한 번에 불러옵니다.</p>';
+    return;
+  }
+  box.innerHTML = savedParties.map((p, i) => {
+    const when = savedAtLabel(p.savedAt);
+    return '<div class="squad-saved-row"' + (when ? ' title="' + escAttr(when) + '"' : '') + '>' +
+      '<span class="squad-saved-body"><b>저장 ' + (i + 1) + '</b><span>' + escAttr(p.members.join(" · ")) + '</span></span>' +
+      '<button type="button" class="squad-saved-load" onclick="loadSavedParty(' + i + ')">불러오기</button>' +
+      '<button type="button" class="squad-saved-del" aria-label="저장 ' + (i + 1) + ' 지우기" title="지우기" onclick="deleteSavedParty(' + i + ')">×</button>' +
+      '</div>';
+  }).join("") +
+    '<button type="button" class="btn btn--quiet btn--sm squad-saved-clear" onclick="clearSavedParties()">저장 초기화</button>';
+}
+
+function savedAtLabel(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return "";
+  const p = n => String(n).padStart(2, "0");
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes()) + " 저장";
+}
+
 /* ------------------------------------------------ 계산기 ------------------------------------------------ */
 function calcStamina() {
   const cur = Math.min(240, Math.max(0, Number(document.getElementById("stamina-input").value) || 0));
@@ -3754,6 +4041,23 @@ function charModalSquad() {
   renderCharModal();
 }
 
+function ownedBtnLabel(on) {
+  return '<svg class="icon icon--sm" aria-hidden="true"><use href="#' + (on ? "i-check" : "i-plus") + '"></use></svg>' +
+    (on ? "보유 중 · 해제" : "보유 중으로 표시");
+}
+
+/* 모달을 다시 그리지 않고 보유 버튼만 맞춥니다 — 상세 보기 스크롤을 잃지 않게. */
+function syncModalOwned() {
+  const btn = document.getElementById("char-owned-btn");
+  if (!btn) return;
+  const on = isOwnedName(charModalName);
+  btn.classList.toggle("is-owned", on);
+  btn.setAttribute("aria-pressed", on ? "true" : "false");
+  btn.innerHTML = ownedBtnLabel(on);
+}
+
+function charModalOwned() { toggleOwned(charModalName); }
+
 function renderCharModal() {
   const c = ROSTER.find(r => r.name === charModalName);
   if (!c) return;
@@ -3830,6 +4134,8 @@ function renderCharModal() {
         '<div class="char-actions">' +
           '<button type="button" class="btn ' + (inSquad ? "btn--quiet" : "btn--gold") + ' btn--sm" onclick="charModalSquad()">' +
             (inSquad ? "파티에서 빼기" : "파티에 넣기") + '</button>' +
+          '<button type="button" id="char-owned-btn" class="btn btn--quiet btn--sm' + (isOwnedName(c.name) ? " is-owned" : "") + '"' +
+            ' aria-pressed="' + (isOwnedName(c.name) ? "true" : "false") + '" onclick="charModalOwned()">' + ownedBtnLabel(isOwnedName(c.name)) + '</button>' +
           '<a class="btn btn--quiet btn--sm" href="https://silverpalace.elementagames.com/ko-kr/roles" target="_blank" rel="noopener noreferrer">공식 캐릭터 소개 <span aria-hidden="true">↗</span></a>' +
         '</div>' +
       '</div>' +
@@ -3931,7 +4237,10 @@ renderSearchWorkspace();
 renderTumbler();
 calcWatch();
 renderClueBoard();
+loadOwnedIds();
+loadSavedParties();
 renderSquad();
+renderSavedParties();
 restoreBoard();
 calcStamina();
 calcPity();

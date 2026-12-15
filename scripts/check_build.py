@@ -616,9 +616,23 @@ def check_track3(site: "builder.Site") -> None:
     if game_state_label not in hub or data_state_label not in hub:
         errors.append(f"{hub_rel}: 게임 상태·데이터 상태 라벨이 없음")
     expected_cards = len(site.games) + len(site.extra_app_urls())
-    if hub.count('class="state-chip"') < expected_cards * 4:
-        errors.append(f"{hub_rel}: 상태 칩이 부족함 (카드 {expected_cards}개 × 2 + 출시 일정)")
     rows = re.findall(r'<li class="release-row">(.*?)</li>', hub, re.S)
+    # 카드 1장당 상태 칩 2개 + 출시 일정 줄(플랫폼 도구 제외) 당 2개
+    expected_chips = (expected_cards + len(rows)) * 2
+    if hub.count('class="state-chip"') < expected_chips:
+        errors.append(f"{hub_rel}: 상태 칩이 부족함 (카드 {expected_cards}개 + 출시 일정 {len(rows)}줄 = {expected_chips}개)")
+    # 플랫폼 도구는 '게임 상태 · 정식 출시' 대신 '도구 · 상시 운영' 으로, 출시 일정 표에서는 제외
+    tool_label = site.P.get("state.label.tool", "ko")
+    tool_text = site.P.get("state.tool.live", "ko")
+    if tool_label not in hub or tool_text not in hub:
+        errors.append(f"{hub_rel}: 플랫폼 도구 상태 표기('{tool_label} · {tool_text}')가 없음")
+    for slug in builder.PLATFORM_TOOLS:
+        if slug not in builder.EXTRA_APPS:
+            continue
+        href = f'href="{site.extra_app_href(slug)}"'
+        for index, row in enumerate(rows):
+            if href in row:
+                errors.append(f"{hub_rel}: 출시 일정 {index + 1}번째 줄에 플랫폼 도구 {slug} 가 들어감")
     for index, row in enumerate(rows):
         if 'class="state-chip"' not in row:
             errors.append(f"{hub_rel}: 출시 일정 {index + 1}번째 줄에 상태 칩이 없음")

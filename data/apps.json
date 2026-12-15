@@ -998,6 +998,111 @@
           ]
         }
       ]
+    },
+    "my": {
+      "name": {
+        "ko": "MY NEXA",
+        "en": "MY NEXA",
+        "zh-Hant": "MY NEXA"
+      },
+      "image": "img/games/my.webp",
+      "states": {
+        "game": "live",
+        "data": "live"
+      },
+      "since": "2026-12-15",
+      "updated": "2026-12-15",
+      "aliases": [
+        "MY NEXA",
+        "마이 넥사",
+        "개인 대시보드",
+        "내 게임",
+        "오늘의 할 일",
+        "보유 캐릭터",
+        "내 파티",
+        "숙제",
+        "대시보드",
+        "dashboard",
+        "my nexa"
+      ],
+      "tools": [
+        {
+          "label": {
+            "ko": "개요 — 즐겨찾기·최근 방문",
+            "en": "Overview — favourites and recents",
+            "zh-Hant": "總覽 — 收藏與最近瀏覽"
+          },
+          "href": "#tab-overview",
+          "cat": "tool",
+          "aliases": [
+            "개요",
+            "요약",
+            "대시보드",
+            "즐겨찾기",
+            "최근 방문",
+            "overview",
+            "dashboard",
+            "favourites"
+          ]
+        },
+        {
+          "label": {
+            "ko": "오늘의 숙제 체크 (일일·주간)",
+            "en": "Today's task checks (daily and weekly)",
+            "zh-Hant": "今日任務勾選（每日·每週）"
+          },
+          "href": "#tab-tasks",
+          "cat": "tool",
+          "aliases": [
+            "숙제",
+            "일일 숙제",
+            "주간 숙제",
+            "할 일",
+            "체크",
+            "tasks",
+            "daily",
+            "weekly",
+            "todo"
+          ]
+        },
+        {
+          "label": {
+            "ko": "보유 캐릭터·내 파티",
+            "en": "Owned characters and my parties",
+            "zh-Hant": "持有角色與我的隊伍"
+          },
+          "href": "#tab-roster",
+          "cat": "tool",
+          "aliases": [
+            "보유 캐릭터",
+            "내 파티",
+            "파티 저장",
+            "캐릭터",
+            "roster",
+            "party",
+            "characters"
+          ]
+        },
+        {
+          "label": {
+            "ko": "안 쓴 리딤 코드·다가오는 일정",
+            "en": "Unused codes and upcoming events",
+            "zh-Hant": "未用兌換碼與即將到期行程"
+          },
+          "href": "#tab-codes",
+          "cat": "tool",
+          "aliases": [
+            "쿠폰",
+            "리딤 코드",
+            "안 쓴 코드",
+            "일정",
+            "마감",
+            "codes",
+            "coupon",
+            "schedule"
+          ]
+        }
+      ]
     }
   }
 }

@@ -83,9 +83,10 @@ STATE_DATA_VALUES = ("live", "preview")
 NEW_WINDOW_DAYS = 21
 UPDATED_WINDOW_DAYS = 2
 
-# 게임 타이틀이 아니라 NEXA 가 직접 굴리는 플랫폼 도구 — 홈 통계의 '게임' 수와
-# 킥커의 타이틀 수에서 제외합니다(카드·검색·네비에는 그대로 노출).
-PLATFORM_TOOLS = ("codes", "calendar")
+# 게임 타이틀이 아니라 NEXA 가 직접 굴리는 플랫폼 도구 — 홈 통계의 '게임' 수,
+# 킥커의 타이틀 수, '출시 일정' 표에서 제외합니다(카드·검색·네비에는 그대로 노출).
+# 카드의 상태 표기도 게임과 다릅니다 — '도구 · 상시 운영' / '데이터 · 실시간·정기 갱신'.
+PLATFORM_TOOLS = ("codes", "calendar", "my")
 
 # NEXA 공통 틀을 쓰지 않고 site/extra/ 에 통째로 두는 독립 허브 앱.
 # build_extra() 가 dist/ 루트로 복사하며 {{ORIGIN}}·{{BASE}} 자리표시자를 실제 값으로 바꿉니다.
@@ -236,6 +237,19 @@ EXTRA_APPS = {
             ("hub.calendar.mod.list", "#tab-list"),
             ("hub.calendar.mod.month", "#tab-month"),
             ("hub.calendar.mod.info", "#tab-info"),
+        ],
+    },
+    "my": {
+        "lang": "ko", "sitemap": True, "label_key": "nav.my",
+        "title_en": "My NEXA",
+        "release_note_key": "hub.my.note",
+        "accent": "#a78bfa",
+        "mark": "MY",
+        "mods": [
+            ("hub.my.mod.overview", "#tab-overview"),
+            ("hub.my.mod.tasks", "#tab-tasks"),
+            ("hub.my.mod.roster", "#tab-roster"),
+            ("hub.my.mod.codes", "#tab-codes"),
         ],
     },
 }
@@ -1120,12 +1134,39 @@ class Site:
         data_state = states.get("data") if states.get("data") in STATE_DATA_VALUES else "live"
         return game_state, data_state
 
-    def state_pair(self, game_state: str, data_state: str, lang: str, *, cls: str = "") -> str:
-        """게임 상태와 데이터 상태를 라벨과 함께 따로 보여 줍니다(카드·출시 일정·상세가 같은 값 사용)."""
-        cells = (
-            ("game", game_state, self.P.get("state.label.game", lang), self.P.get(f"state.game.{game_state}", lang)),
-            ("data", data_state, self.P.get("state.label.data", lang), self.P.get(f"state.data.{data_state}", lang)),
-        )
+    def app_state_text(self, slug: str, lang: str) -> str:
+        """검색 결과 부제용 상태 두 값 — 플랫폼 도구는 도구 전용 라벨을 씁니다."""
+        game_state, data_state = self.app_states(slug)
+        if slug in PLATFORM_TOOLS:
+            return (f'{self._tool_state_text("state.tool", game_state, "state.game", lang)} · '
+                    f'{self._tool_state_text("state.tool.data", data_state, "state.data", lang)}')
+        return (f'{self.P.get("state.game." + game_state, lang)} · '
+                f'{self.P.get("state.data." + data_state, lang)}')
+
+    def _tool_state_text(self, key_prefix: str, value: str, fallback_prefix: str, lang: str) -> str:
+        """도구 전용 상태 문구가 있으면 그것을, 없으면 게임 상태 문구를 그대로 씁니다."""
+        key = f"{key_prefix}.{value}"
+        return self.P.get(key if self.P.has(key) else f"{fallback_prefix}.{value}", lang)
+
+    def state_pair(self, game_state: str, data_state: str, lang: str, *, cls: str = "",
+                   tool: bool = False) -> str:
+        """게임 상태와 데이터 상태를 라벨과 함께 따로 보여 줍니다(카드·출시 일정·상세가 같은 값 사용).
+
+        tool=True 는 플랫폼 도구(codes·calendar·my) 카드용 — '게임 상태 · 정식 출시' 대신
+        '도구 · 상시 운영' / '데이터 · 실시간·정기 갱신' 으로 적습니다.
+        """
+        if tool:
+            cells = (
+                ("game", game_state, self.P.get("state.label.tool", lang),
+                 self._tool_state_text("state.tool", game_state, "state.game", lang)),
+                ("data", data_state, self.P.get("state.label.data", lang),
+                 self._tool_state_text("state.tool.data", data_state, "state.data", lang)),
+            )
+        else:
+            cells = (
+                ("game", game_state, self.P.get("state.label.game", lang), self.P.get(f"state.game.{game_state}", lang)),
+                ("data", data_state, self.P.get("state.label.data", lang), self.P.get(f"state.data.{data_state}", lang)),
+            )
         body = "".join(
             f'<span class="state-chip" data-state="{esc(value)}" data-kind="{kind}">'
             f'<i>{esc(label)}</i><b>{esc(text)}</b></span>'
@@ -1702,7 +1743,7 @@ class Site:
             {lang_note}
             <div class="game-card-mods">{mods}</div>
             <div class="game-card-foot">
-              {self.state_pair(game_state, data_state, lang)}
+              {self.state_pair(game_state, data_state, lang, tool=slug in PLATFORM_TOOLS)}
               <span class="go">{esc(self.P.get('hub.extra.cta', lang))} →</span>
             </div>
           </div>
@@ -1888,6 +1929,9 @@ class Site:
             for g in self.games
         )
         for slug, meta in EXTRA_APPS.items():
+            # 플랫폼 도구(codes·calendar·my)는 게임이 아니므로 '출시 일정' 표에서 빠집니다.
+            if slug in PLATFORM_TOOLS:
+                continue
             releases += f"""
         <li class="release-row">
           <span class="release-dot" aria-hidden="true" style="background:{esc(self.app_accent(slug))}"></span>
@@ -3760,9 +3804,7 @@ ul{{list-style:none;padding:0;display:flex;gap:1rem}} a{{color:{esc(game.theme_v
         aliases = [str(a) for a in (meta.get("aliases") or [])]
         card_key = f"hub.{slug}.card"
         summary = self.P.get(card_key, lang) if self.P.has(card_key) else ""
-        game_state, data_state = self.app_states(slug)
-        state_text = (f'{self.P.get("state.game." + game_state, lang)} · '
-                      f'{self.P.get("state.data." + data_state, lang)}')
+        state_text = self.app_state_text(slug, lang)
         entries = [{
             "kind": "game", "cat": "game", "title": name,
             "sub": summary or state_text,

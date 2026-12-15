@@ -1,0 +1,2308 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MY NEXA | 내 게임·일일 숙제·캐릭터·쿠폰 개인 대시보드</title>
+<meta name="description" content="내 즐겨찾기 게임과 최근 방문, 게임별 일일·주간 숙제 체크, 실버 팰리스 보유 캐릭터·내 파티, 아직 안 쓴 리딤 코드와 다가오는 패치·마감 일정을 한 화면에 모은 개인 대시보드입니다. 모든 기록은 이 브라우저(localStorage)에만 저장되고 서버로 보내지 않습니다." />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5619557886268899" crossorigin="anonymous"></script>
+<link rel="canonical" href="{{ORIGIN}}{{BASE}}/my/">
+<link rel="alternate" hreflang="ko" href="{{ORIGIN}}{{BASE}}/my/">
+<link rel="alternate" hreflang="x-default" href="{{ORIGIN}}{{BASE}}/my/">
+<link rel="icon" href="{{BASE}}/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NEXA">
+<meta property="og:title" content="MY NEXA | 내 게임·숙제·캐릭터·쿠폰 대시보드">
+<meta property="og:description" content="즐겨찾기 게임·최근 방문·일일/주간 숙제·보유 캐릭터와 파티·안 쓴 리딤 코드·다가오는 일정을 한 화면에. 기록은 이 브라우저에만 남습니다.">
+<meta property="og:url" content="{{ORIGIN}}{{BASE}}/my/">
+<meta property="og:image" content="{{ORIGIN}}{{BASE}}/assets/img/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0812">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"MY NEXA 개인 대시보드","url":"{{ORIGIN}}{{BASE}}/my/","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ko","description":"NEXA에서 즐겨찾기한 게임과 최근 방문, 게임별 일일·주간 숙제 체크, 실버 팰리스 보유 캐릭터·내 파티, 아직 쓰지 않은 리딤 코드와 다가오는 패치·마감 일정을 한 화면에 모은 개인 대시보드입니다. 모든 기록은 브라우저 localStorage에만 저장되는 비공식 정보 도구입니다.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"NEXA","url":"{{ORIGIN}}{{BASE}}/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NEXA","item":"{{ORIGIN}}{{BASE}}/"},{"@type":"ListItem","position":2,"name":"MY NEXA","item":"{{ORIGIN}}{{BASE}}/my/"}]}]}</script>
+<style>
+  /* ==========================================================================
+     MY NEXA — 개인 대시보드 (NEXA 독립 앱 시트)
+     보랏빛 밤 바탕 · 라일락 액센트 · 기록은 모두 이 브라우저(localStorage)에만
+     ========================================================================== */
+  :root {
+    --bg: #0a0812;
+    --bg-2: #0d0a18;
+    --panel: #110e1c;
+    --panel-2: #161224;
+    --panel-3: #1d1830;
+    --line: rgba(167, 139, 250, .14);
+    --line-2: rgba(167, 139, 250, .32);
+    --text: #ece9f7;
+    --text-2: #a9a3c4;
+    --text-3: #857ea6;
+    --gold: #a78bfa;
+    --gold-2: #c9b8ff;
+    --gold-soft: rgba(167, 139, 250, .13);
+    --mint: #4fe0b8;
+    --amber: #f4c76a;
+    --rose: #ff8f9c;
+    --sky: #7cc0ff;
+    --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+  html[data-theme="light"] {
+    --bg: #f5f3fb;
+    --bg-2: #ece8f8;
+    --panel: #ffffff;
+    --panel-2: #f7f5fd;
+    --panel-3: #ece8fa;
+    --line: rgba(60, 40, 120, .12);
+    --line-2: rgba(60, 40, 120, .26);
+    --text: #14101f;
+    --text-2: #4a4360;
+    --text-3: #6f6885;
+    --gold: #6d4fd0;
+    --gold-2: #4f37a8;
+    --gold-soft: rgba(109, 79, 208, .1);
+    --mint: #0b7a63;
+    --amber: #8a6108;
+    --rose: #bf3a4c;
+    --sky: #1a6ba8;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--text); font-family: var(--font); font-size: 14.5px; line-height: 1.55;
+    background:
+      radial-gradient(920px 420px at 86% -14%, rgba(167, 139, 250, .18), transparent 62%),
+      radial-gradient(760px 360px at 0% -6%, rgba(79, 224, 184, .08), transparent 58%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: break-word;
+  }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--gold-2); }
+  h1, h2, h3, h4 { margin: 0; line-height: 1.28; letter-spacing: -.02em; }
+  p { margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  [hidden] { display: none !important; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  /* ------------------------------------------------------------- 게임 태그 */
+  .gtag {
+    flex: none; padding: 1px 8px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 800; letter-spacing: -.01em;
+    border: 1px solid var(--line-2); color: var(--text-2); background: rgba(255, 255, 255, .04);
+    white-space: nowrap;
+  }
+  .gtag[data-g="silver"] { color: #efd9ab; border-color: rgba(217, 183, 121, .4); background: rgba(217, 183, 121, .13); }
+  .gtag[data-g="genshin"] { color: #a4d9ff; border-color: rgba(99, 185, 240, .36); background: rgba(99, 185, 240, .13); }
+  .gtag[data-g="wuwa"] { color: #b5c1ff; border-color: rgba(140, 158, 255, .36); background: rgba(140, 158, 255, .13); }
+  .gtag[data-g="starrail"] { color: #d5c0ff; border-color: rgba(199, 155, 255, .36); background: rgba(199, 155, 255, .13); }
+  .gtag[data-g="pokemon"] { color: #ffdd8f; border-color: rgba(245, 197, 66, .36); background: rgba(245, 197, 66, .13); }
+  .gtag[data-g="tft"] { color: #9ce8d6; border-color: rgba(79, 209, 181, .36); background: rgba(79, 209, 181, .13); }
+  .gtag[data-g="ananta"] { color: #ffb193; border-color: rgba(255, 138, 92, .36); background: rgba(255, 138, 92, .13); }
+  .ttag {
+    flex: none; padding: 1px 7px; border-radius: 6px;
+    font-size: 10px; font-weight: 800; letter-spacing: .02em;
+    border: 1px solid var(--line); color: var(--text-3); white-space: nowrap;
+  }
+  .ttag[data-t="patch"] { color: var(--gold-2); border-color: var(--line-2); background: var(--gold-soft); }
+  .ttag[data-t="maint"] { color: var(--amber); border-color: rgba(244, 199, 106, .32); background: rgba(244, 199, 106, .1); }
+  .ttag[data-t="code"] { color: var(--rose); border-color: rgba(255, 143, 156, .32); background: rgba(255, 143, 156, .09); }
+  .ttag[data-t="banner"] { color: #c9b3ff; border-color: rgba(201, 179, 255, .32); background: rgba(201, 179, 255, .1); }
+  .ttag[data-t="event"] { color: var(--mint); border-color: rgba(79, 224, 184, .32); background: rgba(79, 224, 184, .1); }
+  .ttag[data-t="release"] { color: #ffb193; border-color: rgba(255, 138, 92, .32); background: rgba(255, 138, 92, .1); }
+  .ttag[data-t="cup"] { color: #8fd0ff; border-color: rgba(143, 208, 255, .32); background: rgba(143, 208, 255, .1); }
+
+  /* ------------------------------------------------------------- 내 게임 카드 */
+  .my-favgrid {
+    display: grid; gap: 9px;
+    grid-template-columns: repeat(auto-fill, minmax(152px, 1fr));
+  }
+  .my-game {
+    position: relative; display: flex; flex-direction: column;
+    border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+    background: var(--panel-2); min-width: 0;
+  }
+  .my-game:hover { border-color: var(--line-2); }
+  .my-game-cover { position: relative; display: block; aspect-ratio: 16 / 9; background: var(--panel-3); }
+  .my-game-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .my-game-cover span {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 42%, rgba(8, 6, 16, .82));
+  }
+  .my-game-name {
+    display: block; padding: 7px 9px 8px; font-size: 12px; font-weight: 700; line-height: 1.35;
+    color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .my-star {
+    position: absolute; top: 6px; right: 6px; z-index: 2;
+    display: grid; place-items: center; width: 24px; height: 24px; padding: 0;
+    border-radius: 8px; border: 1px solid var(--line-2);
+    background: rgba(10, 8, 18, .74); color: var(--gold-2); font-size: 12px; line-height: 1;
+    backdrop-filter: blur(4px);
+  }
+  .my-star:hover { color: #fff; background: rgba(255, 143, 156, .28); }
+
+  .my-addrow { display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
+  .my-add {
+    display: flex; align-items: center; gap: 6px; min-width: 0;
+    padding: 6px 9px; border-radius: 9px; border: 1px solid var(--line);
+    background: transparent; color: var(--text-2); font-family: inherit;
+    font-size: 11.5px; font-weight: 700; text-align: left;
+  }
+  .my-add span.my-add-n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .my-add i { font-style: normal; flex: none; color: var(--text-3); }
+  .my-add:hover { color: var(--text); border-color: var(--line-2); }
+  .my-add[aria-pressed="true"] { color: var(--gold-2); border-color: var(--line-2); background: var(--gold-soft); }
+  .my-add[aria-pressed="true"] i { color: var(--gold); }
+
+  /* ------------------------------------------------------------------ 목록 */
+  .my-list { display: grid; gap: 3px; }
+  .my-list--box { gap: 7px; }
+  .my-item {
+    display: flex; align-items: center; gap: 8px; min-width: 0;
+    padding: 7px 9px; border-radius: 9px; border: 1px solid transparent;
+    font-size: 12px;
+  }
+  .my-item:hover { background: rgba(255, 255, 255, .035); border-color: var(--line); }
+  .my-link { flex: 1 1 auto; min-width: 0; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .my-link small { display: block; font-size: 10px; font-weight: 600; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; }
+  .my-meta { font-size: 10.5px; color: var(--text-3); white-space: nowrap; }
+  .my-x {
+    flex: none; width: 20px; height: 20px; padding: 0; border-radius: 6px;
+    border: 1px solid transparent; background: transparent; color: var(--text-3);
+    font-size: 12px; line-height: 1;
+  }
+  .my-x:hover { color: var(--rose); border-color: rgba(255, 143, 156, .3); background: rgba(255, 143, 156, .1); }
+  .my-item--box { display: block; padding: 9px 10px; border-color: var(--line); background: var(--panel-2); }
+  .my-item--box:hover { border-color: var(--line-2); }
+  .my-item-top { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .my-item--box .my-name { margin: 5px 0 0; font-size: 12.5px; font-weight: 700; line-height: 1.4; }
+  .my-item--box .my-sub { margin: 3px 0 0; font-size: 11px; line-height: 1.55; color: var(--text-3); }
+  .my-code {
+    padding: 1px 6px; border-radius: 6px; border: 1px solid var(--line);
+    background: var(--panel-3); color: var(--text);
+    font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: .02em;
+  }
+  .my-code:hover { color: var(--gold-2); border-color: var(--line-2); }
+  .my-dday {
+    margin-left: auto; flex: none; padding: 1px 7px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--text-2);
+    font-family: var(--mono); font-size: 10px; font-weight: 800;
+  }
+  .my-dday[data-u="urgent"] { color: var(--rose); border-color: rgba(255, 143, 156, .38); background: rgba(255, 143, 156, .1); }
+  .my-dday[data-u="soon"] { color: var(--amber); border-color: rgba(244, 199, 106, .34); background: rgba(244, 199, 106, .09); }
+  .my-dday[data-u="past"] { color: var(--text-3); }
+  .my-used {
+    display: inline-flex; align-items: center; gap: 4px;
+    margin-left: 2px; font-size: 10.5px; font-weight: 700; color: var(--text-3); cursor: pointer;
+  }
+  .my-used input { width: 13px; height: 13px; margin: 0; accent-color: var(--gold); }
+  .my-item.is-used .my-code { color: var(--text-3); text-decoration: line-through; }
+
+  .my-empty {
+    padding: 14px 12px; border: 1px dashed var(--line-2); border-radius: 10px;
+    font-size: 12px; line-height: 1.6; color: var(--text-3); text-align: center;
+  }
+  .my-empty a { color: var(--gold-2); }
+
+  /* --------------------------------------------------- 숙제: 게임 켜기 · 리셋 */
+  .my-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+  .my-chip {
+    display: inline-flex; align-items: baseline; gap: 5px;
+    padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line);
+    background: transparent; color: var(--text-3);
+    font-size: 11.5px; font-weight: 700; white-space: nowrap;
+  }
+  .my-chip small { font-family: var(--mono); font-size: 10px; color: var(--text-3); }
+  .my-chip:hover { color: var(--text); border-color: var(--line-2); }
+  .my-chip[aria-pressed="true"] { color: var(--gold-2); border-color: var(--line-2); background: var(--gold-soft); }
+  .my-chip[aria-pressed="true"] small { color: var(--gold); }
+
+  .my-resetbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .my-resetbar-label { font-size: 11px; font-weight: 800; color: var(--text-3); letter-spacing: .02em; }
+  .my-resetbar .nx-seg { padding: 3px; }
+  .my-resetbar .nx-seg button { padding: 4px 11px; font-size: 11.5px; }
+  .my-resetbar .nx-seg button[aria-pressed="true"] {
+    color: var(--gold-2); background: var(--gold-soft); border-color: var(--line-2);
+  }
+  .my-resetbar #reset-now { margin-left: auto; }
+
+  .my-progress { font-family: var(--mono); font-size: 11.5px; font-weight: 800; color: var(--gold-2); }
+  .my-group + .my-group { margin-top: 14px; padding-top: 13px; border-top: 1px solid var(--line); }
+  .my-gh { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 8px; }
+  .my-gh-name { font-size: 12.5px; font-weight: 800; }
+  .my-gh-name:hover { color: var(--gold-2); }
+  .my-gh small { font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--text-3); }
+  .my-reset-note { margin-left: auto; font-size: 10.5px; color: var(--text-3); }
+  .my-group .nx-check-head { margin: 9px 0 5px; }
+  .my-group .nx-check-head:first-of-type { margin-top: 0; }
+  .my-done-note { margin: 0 0 4px; font-size: 11px; color: var(--mint); }
+  .my-hint { margin: 8px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--text-2); }
+
+  /* ------------------------------------------------------- 보유 캐릭터 · 파티 */
+  .my-roster { display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+  .my-chr {
+    display: block; width: 100%; padding: 7px 9px 8px; text-align: left;
+    border-radius: 10px; border: 1px solid var(--line);
+    background: var(--panel-2); color: var(--text-2); font-family: inherit;
+  }
+  .my-chr:hover { border-color: var(--line-2); color: var(--text); }
+  .my-chr[aria-pressed="true"] {
+    border-color: var(--line-2); color: var(--text);
+    background: linear-gradient(150deg, var(--gold-soft), transparent 82%), var(--panel-2);
+  }
+  .my-chr-top { display: flex; align-items: center; gap: 4px; }
+  .my-chr-r { font-size: 9.5px; font-weight: 800; color: var(--amber); }
+  .my-chr-mark { margin-left: auto; font-size: 10px; font-weight: 800; color: var(--gold); }
+  .my-chr-name { display: block; margin-top: 2px; font-size: 12px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .my-chr-sub { display: block; margin-top: 1px; font-size: 10px; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .my-chr-sub i { display: inline-block; width: 6px; height: 6px; margin-right: 4px; border-radius: 50%; font-style: normal; vertical-align: 1px; }
+
+  .my-party { display: grid; gap: 7px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .my-slot { display: grid; gap: 4px; min-width: 0; }
+  .my-slot b { font-size: 10px; font-weight: 800; color: var(--text-3); letter-spacing: .04em; text-transform: uppercase; }
+  .my-slot select {
+    width: 100%; height: 32px; padding: 0 7px;
+    border: 1px solid var(--line); border-radius: 8px;
+    background: var(--panel-2); color: var(--text);
+    font-family: inherit; font-size: 11.5px; font-weight: 650;
+  }
+  .my-slot select:focus { outline: none; border-color: var(--gold); }
+  .my-party-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+  .my-note {
+    width: 100%; min-height: 58px; margin-top: 9px; padding: 8px 10px; resize: vertical;
+    border: 1px solid var(--line); border-radius: 9px;
+    background: var(--panel-2); color: var(--text);
+    font-family: inherit; font-size: 12px; line-height: 1.6;
+  }
+  .my-note:focus { outline: none; border-color: var(--gold); }
+  .my-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 12px; border-radius: 9px; border: 1px solid var(--line-2);
+    background: var(--gold-soft); color: var(--gold-2);
+    font-size: 11.5px; font-weight: 800;
+  }
+  .my-btn:hover { color: var(--text); border-color: var(--gold); }
+  .my-btn--quiet { background: transparent; border-color: var(--line); color: var(--text-2); }
+  .my-btn--quiet:hover { color: var(--text); border-color: var(--line-2); }
+
+  .my-other { display: grid; gap: 7px; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); }
+  .my-other-card {
+    display: flex; flex-direction: column; gap: 2px;
+    padding: 9px 10px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--panel-2); font-size: 11.5px;
+  }
+  .my-other-card:hover { border-color: var(--line-2); }
+  .my-other-card b { font-size: 12px; font-weight: 800; }
+  .my-other-card span { font-size: 10.5px; color: var(--text-3); }
+
+  /* --------------------------------------------------------------- 푸터·토스트 */
+  .foot { border-top: 1px solid var(--line); background: var(--bg-2); padding: 22px 0 30px; margin-top: 8px; }
+  .foot-inner { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; justify-content: space-between; }
+  .foot-brand { font-size: 12px; font-weight: 800; letter-spacing: .16em; color: var(--gold); }
+  .foot-note { margin-top: 5px; max-width: 660px; font-size: 11.5px; color: var(--text-3); line-height: 1.6; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--text-2); }
+  .foot-links a:hover { color: var(--gold-2); }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 22px; z-index: 120;
+    transform: translate(-50%, 14px); opacity: 0; pointer-events: none;
+    max-width: min(92vw, 420px); padding: 9px 15px; border-radius: 999px;
+    border: 1px solid var(--line-2); background: var(--panel-3); color: var(--text);
+    font-size: 12px; font-weight: 700; text-align: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .35); transition: opacity .18s ease, transform .18s ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ------------------------------------------------------------------ 좁은 화면 */
+  @media (max-width: 780px) {
+    .my-party { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .my-resetbar #reset-now { margin-left: 0; }
+  }
+  @media (max-width: 520px) {
+    .my-favgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .my-roster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .my-addrow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .my-item { padding: 7px 6px; }
+    .my-code { font-size: 11px; }
+  }
+</style>
+<link rel="stylesheet" href="{{BASE}}/assets/css/nexa-chrome.css?v={{BUILD_ID}}">
+</head>
+<body>
+
+<a class="nx-skip" href="#main">본문으로 건너뛰기</a>
+<header class="nx-top">
+  <div class="nx-shell nx-top-inner">
+    <a class="nx-brand" href="{{BASE}}/ko/" aria-label="NEXA 홈">
+      <span class="nx-brand-mark" aria-hidden="true">N</span>
+      <span class="nx-brand-site">NEXA</span>
+      <span class="nx-brand-sep" aria-hidden="true">/</span>
+      <span class="nx-brand-title">MY NEXA</span>
+    </a>
+    {{NAV}}
+    <div class="nx-utils">
+      <span class="nx-chip nx-chip--data" id="my-chip">숙제 0/0</span>
+      <button type="button" class="nx-icon-btn nx-nav-toggle" data-nx-nav-toggle
+              aria-expanded="false" aria-controls="nx-games" aria-label="메뉴"><span aria-hidden="true"></span></button>
+      <button type="button" class="nx-icon-btn" id="theme-btn" onclick="toggleTheme()" aria-label="밝은 테마로 전환">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="nx-tabbar">
+  <div class="nx-shell nx-tabbar-inner">
+    <div class="nx-tabs" role="tablist" aria-label="MY NEXA 화면">
+      <button type="button" class="nx-tab" role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview" onclick="setTab('overview')">개요 <small id="tab-n-favs">0</small></button>
+      <button type="button" class="nx-tab" role="tab" id="tab-tasks" aria-selected="false" aria-controls="panel-tasks" onclick="setTab('tasks')">오늘의 숙제 <small id="tab-n-tasks">0/0</small></button>
+      <button type="button" class="nx-tab" role="tab" id="tab-roster" aria-selected="false" aria-controls="panel-roster" onclick="setTab('roster')">캐릭터·파티 <small id="tab-n-roster">0</small></button>
+      <button type="button" class="nx-tab" role="tab" id="tab-codes" aria-selected="false" aria-controls="panel-codes" onclick="setTab('codes')">쿠폰·일정 <small id="tab-n-codes">0</small></button>
+    </div>
+    <span class="nx-tabbar-meta is-text mono" id="tab-meta">이 브라우저에만 저장</span>
+  </div>
+</div>
+
+<section class="nx-strip">
+  <div class="nx-shell nx-strip-inner">
+    <div>
+      <p class="nx-eyebrow">MY NEXA · PERSONAL DASHBOARD</p>
+      <h1>내 <em>게임 대시보드</em></h1>
+      <p class="nx-lede">
+        홈에서 ★로 담은 게임과 최근 방문, 게임별 일일·주간 숙제, 실버 팰리스 보유 캐릭터와 내 파티,
+        아직 쓰지 않은 리딤 코드와 다가오는 패치·마감 일정을 한 화면에 모았습니다.
+        입력한 내용은 이 브라우저에만 저장되고 서버로 보내지 않습니다.
+      </p>
+      <div class="nx-kpis">
+        <div><b id="kpi-favs">0</b><span>즐겨찾기</span></div>
+        <div><b id="kpi-tasks">0/0</b><span>오늘 숙제</span></div>
+        <div><b id="kpi-codes">0</b><span>안 쓴 코드</span></div>
+        <div><b id="kpi-events">0</b><span>14일 내 일정</span></div>
+      </div>
+    </div>
+    <ul class="nx-strip-art" id="strip-next" aria-label="가장 가까운 일정"></ul>
+  </div>
+</section>
+
+<div class="nx-shell nx-layout">
+  <main class="nx-main" id="main">
+
+    <!-- ============================================================ 개요 -->
+    <div class="nx-panel" id="panel-overview" role="tabpanel" aria-label="개요">
+
+      <section class="nx-card">
+        <div class="nx-ch">
+          <h2>내 게임</h2>
+          <small id="fav-count">0 / 12</small>
+          <span class="nx-sp">홈 카드의 ★와 같은 목록</span>
+          <a class="nx-reset" href="{{BASE}}/ko/">게임 목록 →</a>
+        </div>
+        <div class="nx-cb">
+          <div class="my-favgrid" id="fav-grid"></div>
+          <p class="my-empty" id="fav-empty">
+            아직 즐겨찾기한 게임이 없습니다. 아래 <b>게임 추가</b>에서 ★를 누르거나,
+            <a href="{{BASE}}/ko/">NEXA 홈</a>의 게임 카드에서 ★를 눌러 보세요.
+          </p>
+          <p class="nx-check-head">게임 추가 · 제거</p>
+          <div class="my-addrow" id="fav-add"></div>
+        </div>
+      </section>
+
+      <section class="nx-card">
+        <div class="nx-ch">
+          <h2>최근 방문</h2>
+          <small id="recent-count">0</small>
+          <span class="nx-sp">허브·도구를 열면 자동으로 쌓입니다</span>
+          <button type="button" class="nx-reset" id="recent-clear" data-recent-clear>기록 지우기</button>
+        </div>
+        <div class="nx-cb">
+          <ul class="my-list" id="recent-list"></ul>
+          <p class="my-empty" id="recent-empty">아직 방문 기록이 없습니다. 허브를 하나 열면 여기에 이어집니다.</p>
+        </div>
+      </section>
+
+      <section class="nx-card">
+        <div class="nx-ch">
+          <h2>오늘의 숙제</h2>
+          <b class="my-progress" id="ov-count">0 / 0</b>
+          <span class="nx-sp" id="ov-period">—</span>
+          <button type="button" class="nx-reset" onclick="setTab('tasks')">숙제 전체 보기 →</button>
+        </div>
+        <div class="nx-cb">
+          <div class="nx-meter" aria-hidden="true"><div class="nx-meter-bar"><span id="ov-meter"></span></div><b id="ov-pct">0%</b></div>
+          <p class="my-done-note" id="ov-done" hidden>지금 숙제를 모두 마쳤습니다.</p>
+          <div class="nx-checklist" id="ov-next"></div>
+          <p class="my-empty" id="ov-empty" hidden>켠 게임이 없습니다. <b>오늘의 숙제</b> 탭에서 게임을 켜면 항목이 생깁니다.</p>
+        </div>
+      </section>
+
+      <section class="nx-card">
+        <div class="nx-ch">
+          <h2>쿠폰 · 일정</h2>
+          <span class="nx-sp" id="ov-codes-note">—</span>
+          <a class="nx-reset" href="{{BASE}}/codes/">코드 센터 →</a>
+          <a class="nx-reset" href="{{BASE}}/calendar/">캘린더 →</a>
+        </div>
+        <div class="nx-cb">
+          <div class="nx-grid nx-grid--2">
+            <div>
+              <p class="nx-check-head">아직 안 쓴 코드</p>
+              <ul class="my-list my-list--box" id="ov-codes"></ul>
+              <p class="my-empty" id="ov-codes-empty" hidden>지금 표시할 코드가 없습니다.</p>
+            </div>
+            <div>
+              <p class="nx-check-head">다가오는 일정</p>
+              <ul class="my-list my-list--box" id="ov-events"></ul>
+              <p class="my-empty" id="ov-events-empty" hidden>표시할 일정이 없습니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ============================================================ 숙제 -->
+    <div class="nx-panel" id="panel-tasks" role="tabpanel" aria-label="오늘의 숙제" hidden>
+
+      <section class="nx-card">
+        <div class="nx-ch">
+          <h2>숙제로 볼 게임</h2>
+          <span class="nx-sp">켠 게임만 아래 목록에 나옵니다</span>
+        </div>
+        <div class="nx-cb">
+          <div class="my-chips" id="task-games"></div>
+          <div class="my-resetbar">
+            <span class="my-resetbar-label">리셋 기준</span>
+            <div class="nx-seg" role="group" aria-label="숙제 리셋 기준">
+              <button type="button" data-reset-mode="00" aria-pressed="false">자정 지나면 비우기</button>
+              <button type="button" data-reset-mode="04" aria-pressed="true">04:00 지나면 비우기</button>
+            </div>
+            <span class="my-meta" id="reset-next">다음 리셋 —</span>
+            <button type="button" class="nx-reset" id="reset-now" data-reset-now>체크 모두 비우기</button>
+          </div>
+          <p class="nx-note">
+            체크는 <b>일일</b>과 <b>주간</b>으로 나뉘어 이 브라우저에만 저장됩니다. 리셋 기준 시각을 지나면 일일 항목이,
+            월요일이 지나면 주간 항목이 자동으로 비워집니다. 게임 안의 실제 초기화는
+            <b>원신·스타레일·명조 04:00 서버(= 05:00 KST)</b>, <b>실버 팰리스 04:00 서버(= 05:00 KST)</b>,
+            <b>LoL·TFT 한국 서버 자정</b> 기준이라, 위 시각은 내 체크를 비우는 기준으로만 씁니다.
+          </p>
+        </div>
+      </section>
+
+      <section class="nx-card">
+        <div class="nx-ch">
+          <h2>오늘 · 이번 주 숙제</h2>
+          <b class="my-progress" id="task-progress">0 / 0</b>
+          <span class="nx-sp" id="task-period">—</span>
+        </div>
+        <div class="nx-cb" id="task-body"></div>
+      </section>
+
+    </div>
+
+    <!-- ======================================================= 캐릭터·파티 -->
+    <div class="nx-panel" id="panel-roster" role="tabpanel" aria-label="캐릭터와 파티" hidden>
+
+      <section class="nx-card">
+        <div class="nx-ch">
+          <h2>실버 팰리스 보유 캐릭터</h2>
+          <small id="roster-count">0 / 20</small>
+          <span class="nx-sp">허브 도감의 <b>보유 중</b> 체크와 같은 기록</span>
+          <button type="button" class="nx-reset" id="roster-clear" data-roster-clear>전체 해제</button>
+          <a class="nx-reset" href="{{BASE}}/silver-palace/#tab-roster">도감 열기 →</a>
+        </div>
+        <div class="nx-cb">
+          <div class="my-roster" id="roster-grid"></div>
+          <p class="my-hint" id="roster-hint" hidden>아직 보유 캐릭터를 고르지 않았습니다. 위의 캐릭터를 눌러 보유로 표시하거나, 도감에서 <b>보유 중</b>을 체크하세요.</p>
+          <p class="nx-note">
+            캐릭터를 누르면 <b>보유 중</b>으로 표시됩니다. 실버 팰리스 허브의 캐릭터 도감에서 체크해도 이 화면에 그대로 나타나고,
+            여기서 바꾼 내용도 허브에 바로 반영됩니다. 보유 캐릭터는 아래 <b>내 파티</b>의 선택지에 먼저 나옵니다.
+          </p>
+        </div>
+      </section>
+
+      <section class="nx-card">
+        <div class="nx-ch">
+          <h2>내 파티</h2>
+          <small id="party-count">0 / 4</small>
+          <span class="nx-sp" id="party-source">—</span>
+          <button type="button" class="nx-reset" id="party-clear" data-party-clear>비우기</button>
+        </div>
+        <div class="nx-cb">
+          <div class="my-party" id="party-slots"></div>
+          <div class="my-party-foot">
+            <button type="button" class="my-btn" id="party-save" data-party-save>파티 저장</button>
+            <button type="button" class="my-btn my-btn--quiet" id="party-reload" data-party-reload>저장본 다시 읽기</button>
+            <span class="my-meta" id="party-saved">—</span>
+            <a class="my-btn my-btn--quiet" href="{{BASE}}/silver-palace/#tab-combat">허브 파티 빌더 →</a>
+          </div>
+          <label class="visually-hidden" for="party-note">파티 운용 메모</label>
+          <textarea class="my-note" id="party-note" placeholder="파티 운용 메모 — 예: 탐정은 개막 딜, 모르가네는 부식 유지. 이 브라우저에 저장됩니다."></textarea>
+        </div>
+      </section>
+
+      <section class="nx-card">
+        <div class="nx-ch">
+          <h2>다른 게임 파티</h2>
+          <span class="nx-sp">각 허브의 파티 빌더에 저장된 구성</span>
+        </div>
+        <div class="nx-cb">
+          <div class="my-other" id="other-party"></div>
+          <p class="nx-note">원신·명조·스타레일의 파티는 각 허브 파티 빌더에서 고른 그대로를 세어 보여 줍니다. 캐릭터 이름까지 보려면 허브에서 확인하세요.</p>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ============================================================ 쿠폰·일정 -->
+    <div class="nx-panel" id="panel-codes" role="tabpanel" aria-label="쿠폰과 일정" hidden>
+
+      <section class="nx-card">
+        <div class="nx-ch">
+          <h2>아직 안 쓴 리딤 코드</h2>
+          <b class="my-progress" id="codes-count">0</b>
+          <span class="nx-sp">코드 센터의 사용 완료 기록과 같은 값</span>
+          <a class="nx-reset" href="{{BASE}}/codes/">전체 코드 →</a>
+        </div>
+        <div class="nx-cb">
+          <div class="my-chips" id="codes-games"></div>
+          <ul class="my-list my-list--box" id="codes-list"></ul>
+          <p class="my-empty" id="codes-empty" hidden>아직 안 쓴 코드가 없습니다. 코드 센터에서 새 코드를 확인하세요.</p>
+          <p class="nx-note" id="codes-note">
+            코드와 만료일은 <a href="{{BASE}}/codes/">리딤 코드 센터</a>의 2026-12-15 확인분을 요약한 것입니다.
+            여기서 <b>사용 완료</b>를 체크하면 코드 센터에서도 같은 코드가 사용 처리됩니다.
+          </p>
+        </div>
+      </section>
+
+      <section class="nx-card">
+        <div class="nx-ch">
+          <h2>다가오는 패치 · 마감</h2>
+          <b class="my-progress" id="events-count">0</b>
+          <span class="nx-sp" id="events-span">14일 안</span>
+          <a class="nx-reset" href="{{BASE}}/calendar/">캘린더 →</a>
+        </div>
+        <div class="nx-cb">
+          <ul class="my-list my-list--box" id="events-list"></ul>
+          <p class="my-empty" id="events-empty" hidden>14일 안에 표시할 일정이 없습니다. 캘린더에서 전체 일정을 보세요.</p>
+          <p class="nx-note">
+            일정 시각은 한국 시간(KST)입니다. 게임 캘린더에서 게임별로 감춘 일정은 여기서도 감춰지고,
+            <a href="{{BASE}}/calendar/#tab-month">월 보기</a>에서 구글 캘린더로 바로 담을 수 있습니다.
+          </p>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <aside class="nx-rail">
+    <section class="nx-card">
+      <div class="nx-ch"><h3>오늘 진행률</h3><span class="nx-sp" id="rail-period">—</span></div>
+      <div class="nx-cb">
+        <p class="nx-big"><b id="rail-pct">0%</b><span id="rail-count">0 / 0</span></p>
+        <div class="nx-meter" aria-hidden="true"><div class="nx-meter-bar"><span id="rail-meter"></span></div><b id="rail-count2">0/0</b></div>
+        <ul class="nx-dotlist" id="rail-next"></ul>
+      </div>
+    </section>
+
+    <section class="nx-card">
+      <div class="nx-ch"><h3>바로가기</h3></div>
+      <div class="nx-cb">
+        <ul class="nx-linklist" id="rail-links">
+          <li><a href="{{BASE}}/ko/">게임 목록 <span class="nx-sp">NEXA</span></a></li>
+          <li><a href="{{BASE}}/codes/">리딤 코드 센터 <span class="nx-sp">CODE</span></a></li>
+          <li><a href="{{BASE}}/calendar/">게임 캘린더 <span class="nx-sp">CAL</span></a></li>
+          <li><a href="{{BASE}}/silver-palace/#tab-roster">실버 팰리스 도감 <span class="nx-sp">SP</span></a></li>
+          <li><a href="{{BASE}}/genshin/#tab-roster">원신 파티 빌더 <span class="nx-sp">GI</span></a></li>
+          <li><a href="{{BASE}}/wuwa/#tab-roster">명조 파티 빌더 <span class="nx-sp">WU</span></a></li>
+          <li><a href="{{BASE}}/starrail/#tab-roster">스타레일 도감 <span class="nx-sp">SR</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="nx-card">
+      <div class="nx-ch"><h3>저장 위치</h3></div>
+      <div class="nx-cb">
+        <p class="nx-note">
+          즐겨찾기·최근 방문·숙제·보유 캐릭터·내 파티·코드 사용 기록은 모두 이 브라우저의 저장소(localStorage)에만 남습니다.
+          서버로 보내지 않고, 다른 기기나 다른 브라우저와 저절로 맞춰지지도 않습니다.
+        </p>
+        <p class="nx-check-head">내 기록 지우기</p>
+        <div class="my-party-foot">
+          <button type="button" class="my-btn my-btn--quiet" data-wipe-tasks>숙제 기록만 지우기</button>
+          <button type="button" class="my-btn my-btn--quiet" data-wipe-all>MY NEXA 기록 모두 지우기</button>
+        </div>
+        <p class="my-meta" style="margin-top:7px">모두 지우기는 즐겨찾기·최근 방문·숙제·파티 메모를 지웁니다. 보유 캐릭터·파티는 허브와 함께 쓰는 기록이라 남겨 둡니다.</p>
+      </div>
+    </section>
+  </aside>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer class="foot">
+  <div class="nx-shell foot-inner">
+    <div>
+      <p class="foot-brand">MY NEXA</p>
+      <p class="foot-note">
+        MY NEXA는 NEXA가 직접 굴리는 개인 대시보드입니다. 즐겨찾기·최근 방문·숙제 체크·보유 캐릭터·내 파티·코드 사용 기록은
+        모두 이용자 브라우저의 localStorage에만 저장되며 서버로 전송되지 않습니다. 숙제·코드·일정 정보는 2026-12-15 기준으로
+        실버 팰리스·원신·명조·스타레일·포켓몬 챔피언스 허브와 리딤 코드 센터·게임 캘린더를 대조해 정리한 비공식 자료이고,
+        게임 이름과 상표는 각 권리자에게 있습니다.
+      </p>
+    </div>
+    <ul class="foot-links">
+      <li><a href="{{BASE}}/my/">MY NEXA</a></li>
+      <li><a href="{{BASE}}/">NEXA 홈</a></li>
+      <li><a href="{{BASE}}/codes/">리딤 코드</a></li>
+      <li><a href="{{BASE}}/calendar/">게임 캘린더</a></li>
+      <li><a href="{{BASE}}/silver-palace/">실버 팰리스</a></li>
+      <li><a href="{{BASE}}/genshin/">원신</a></li>
+      <li><a href="{{BASE}}/wuwa/">명조</a></li>
+      <li><a href="{{BASE}}/starrail/">스타레일</a></li>
+      <li><a href="{{BASE}}/ko/privacy/">개인정보처리방침</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ================================================================ 저장 키 */
+  var LS = {
+    favs: "nexa:favs:v1",
+    visited: "nexa:visited:v1",
+    tasks: "nexa:my:tasks:v1",
+    roster: "nexa:sp:roster:v1",
+    party: "nexa:sp:party:v1",
+    codesUsed: "nexa:codes:used",
+    calGames: "nexa:cal:games",
+    theme: "nexa:my:theme",
+    partyNote: "nexa:my:party:note:v1"
+  };
+  var MAX_FAVS = 12;
+  var MAX_RECENT = 6;
+  var MAX_CODES_OV = 4;
+  var MAX_EVENTS_OV = 4;
+  var EVENT_SPAN_DAYS = 14;
+
+  /* ================================================================ 게임 목록 */
+  /* 홈 게임 카드의 이름·색·대표 이미지와 같은 값. slug 는 nexa:favs:v1 의 slug 와 같습니다. */
+  var GAMES = {
+    "lol": { name: "리그 오브 레전드", short: "LoL", href: "{{BASE}}/lol/", color: "#c8aa6e", cat: "game" },
+    "pokemon": { name: "포켓몬 챔피언스", short: "포켓몬", href: "{{BASE}}/pokemon/", color: "#f5c542", cat: "game" },
+    "tft": { name: "전략적 팀 전투", short: "TFT", href: "{{BASE}}/tft/", color: "#eab308", cat: "game" },
+    "silver-palace": { name: "실버 팰리스", short: "실팰", href: "{{BASE}}/silver-palace/", color: "#d9b779", cat: "game" },
+    "ananta": { name: "무한대(ANANTA)", short: "ANANTA", href: "{{BASE}}/ko/ananta/", color: "#ff2e63", cat: "game" },
+    "palworld-mobile": { name: "팰월드 모바일", short: "팰월드", href: "{{BASE}}/ko/palworld-mobile/", color: "#34d399", cat: "game" },
+    "wuwa": { name: "명조", short: "명조", href: "{{BASE}}/wuwa/", color: "#4fd3e0", cat: "game" },
+    "genshin": { name: "원신", short: "원신", href: "{{BASE}}/genshin/", color: "#60a5fa", cat: "game" },
+    "starrail": { name: "붕괴: 스타레일", short: "스타레일", href: "{{BASE}}/starrail/", color: "#d9b45a", cat: "game" },
+    "gta-6": { name: "GTA 6", short: "GTA 6", href: "{{BASE}}/ko/gta-6/", color: "#a855f7", cat: "game" },
+    "arc-raiders": { name: "아크 레이더스", short: "아크", href: "{{BASE}}/arc-raiders/", color: "#f97316", cat: "game" },
+    "dednet": { name: "PUBG: DED.NET", short: "DED.NET", href: "{{BASE}}/ko/dednet/", color: "#4cc9f0", cat: "game" },
+    "maplestory": { name: "메이플스토리", short: "메이플", href: "{{BASE}}/maplestory/", color: "#f0a83c", cat: "game" },
+    "sts2": { name: "슬레이 더 스파이어 2", short: "슬더스2", href: "{{BASE}}/sts2/", color: "#e3a03c", cat: "game" },
+    "codes": { name: "리딤 코드 센터", short: "코드", href: "{{BASE}}/codes/", color: "#3ddc97", cat: "tool" },
+    "calendar": { name: "게임 캘린더", short: "캘린더", href: "{{BASE}}/calendar/", color: "#7ba6ff", cat: "tool" }
+  };
+  var GAME_ORDER = ["lol", "pokemon", "tft", "silver-palace", "ananta", "palworld-mobile", "wuwa",
+    "genshin", "starrail", "gta-6", "arc-raiders", "dednet", "maplestory", "sts2", "codes", "calendar"];
+
+  function gameOf(slug) {
+    return GAMES[slug] || { name: slug, short: slug, href: "#", color: "#a78bfa", cat: "game" };
+  }
+  function coverOf(slug) {
+    return "{{BASE}}/assets/img/games/" + slug + ".webp";
+  }
+
+  /* ============================================================== 숙제 데이터 */
+  /* 각 게임 허브의 루틴·공략 문구를 그대로 옮겨 적었습니다. */
+  var TASKS = {
+    "silver-palace": {
+      label: "실버 팰리스", gtag: "silver", resetNote: "초기화 05:00 KST",
+      daily: [
+        { k: "d-stamina", t: "활력 240이 차기 전에 소모", d: "6분당 1 회복, 24시간이면 가득. 가득 차면 회복이 멈춥니다." },
+        { k: "d-100", t: "일일 100 채우기", d: "접속 20 + 활력 150 소모 60 + 궁극기 3회 20이면 채워집니다." },
+        { k: "d-free", t: "자유 시간 회수", d: "상한 300. 도시 콘텐츠에 쓰는 별도 게이지입니다." },
+        { k: "d-directive", t: "일일 지령 정산", d: "서버 04:00(한국 05:00) 초기화 전에 일일 임무를 마칩니다." },
+        { k: "d-mail", t: "우편함 확인", d: "출시 기념 우편과 쿠폰 보상은 30일 안에 받아야 합니다." }
+      ],
+      weekly: [
+        { k: "w-directive", t: "주간 지령 정산", d: "월요일 서버 04:00 초기화 전에 주간 보상을 받습니다." },
+        { k: "w-case", t: "사건 회고 주간 보스 3회", d: "판당 활력 60, 보상은 주 3회까지. 메서드 재료가 필요한 보스에 몰아줍니다." }
+      ]
+    },
+    "genshin": {
+      label: "원신", gtag: "genshin", resetNote: "초기화 05:00 KST",
+      daily: [
+        { k: "d-comm", t: "일일 의뢰 4개 완료", d: "캐서린에게 보고하면 모험 경험 500과 원석 60을 받습니다." },
+        { k: "d-resin", t: "퓨어 레진 200 아래로", d: "8분에 1 회복, 하루 180. 잠들기 전 20 이하로 비워 두면 손실이 없습니다." },
+        { k: "d-spend", t: "레진 소모 (비경 20 · 필드 보스 40)", d: "키우는 캐릭터의 돌파·특성 재료를 먼저 채웁니다." },
+        { k: "d-event", t: "이벤트 상점 · 기간 한정 교환", d: "버전 이벤트 상점은 다음 버전에서 닫히므로 남은 재화를 확인합니다." }
+      ],
+      weekly: [
+        { k: "w-boss", t: "주간 보스 3회 (30레진)", d: "4회째부터 60레진. 주간 보스 재료는 특성 레벨에 쓰입니다." },
+        { k: "w-rep", t: "평판 의뢰 · 현상금 3회", d: "지역 평판은 주 3회까지 셉니다. 모라·평판 경험을 챙깁니다." },
+        { k: "w-pot", t: "선계 항아리 구매 한도", d: "동전으로 단기 레진·성유물·모라를 사는 주간 한도를 확인합니다." },
+        { k: "w-bp", t: "기행 주간 경험치", d: "주간 상한(10,000)을 채우면 다음 단계 보상을 받습니다." }
+      ]
+    },
+    "wuwa": {
+      label: "명조", gtag: "wuwa", resetNote: "초기화 05:00 KST",
+      daily: [
+        { k: "d-plate", t: "웨이브플레이트 240 소모", d: "6분당 1 회복. 가득 이후엔 결정으로 12분당 1개(최대 480)만 쌓입니다." },
+        { k: "d-act", t: "일일 활동 100점 채우기", d: "플레이트 180 소모 60 + 로그인 20 + 나이트메어·테이싯 둥지 20." },
+        { k: "d-free", t: "나이트메어 정화 · 테이싯 둥지 무료 에코", d: "일일 한도가 따로 있어 웨이브플레이트를 쓰지 않습니다." },
+        { k: "d-sign", t: "출석 · 이벤트 보상 수령", d: "일일 항목은 04:00 서버 시간(= 05:00 KST)에 갱신됩니다." },
+        { k: "d-mail", t: "우편함 확인", d: "코드·점검 보상은 우편함에서 받고, 오래 두면 사라집니다." }
+      ],
+      weekly: [
+        { k: "w-weekly", t: "주간 도전 3회", d: "1회 60 웨이브플레이트. 주간 보스 재료는 공명자 스킬 레벨에 쓰입니다." },
+        { k: "w-activity", t: "주간 활동 포인트 보상", d: "가이드북 주간 탭. 월요일 05:00 KST에 초기화됩니다." },
+        { k: "w-merge", t: "지정 합성 10회", d: "월요일 05:00 KST에 횟수가 돌아옵니다." },
+        { k: "w-absorb", t: "COST 4 에코 강화 흡수 20회", d: "데이터뱅크 30레벨 기준 주간 상한." }
+      ]
+    },
+    "starrail": {
+      label: "붕괴: 스타레일", gtag: "starrail", resetNote: "초기화 05:00 KST",
+      daily: [
+        { k: "d-power", t: "개척력 300 아래로", d: "6분에 1 회복, 상한 300. 넘치면 예비 개척력(18분에 1)으로만 쌓입니다." },
+        { k: "d-train", t: "일일 훈련 점수 채우기", d: "개척 임무·캘릭스·유물 파밍으로 일일 점수를 채워 보상을 받습니다." },
+        { k: "d-su", t: "시뮬레이션 우주 · 차분화 우주 1회", d: "패스 보상과 유물·장신구 추출. 개척력 40이 드는 쪽은 상한을 보고 결정합니다." },
+        { k: "d-mail", t: "우편함 · 출석 보상 수령", d: "일일 항목은 05:00 KST에 갱신됩니다. 우편은 30일이 지나면 사라집니다." },
+        { k: "d-hoyolab", t: "호요랩 출석 체크", d: "하루 1회, 성옥과 재화를 받습니다." }
+      ],
+      weekly: [
+        { k: "w-echo", t: "전쟁의 여운(주간 보스) 3회", d: "1회 30 개척력. 행적 레벨 재료는 주 3회까지만 보상을 줍니다." },
+        { k: "w-divergent", t: "차분화 우주 주간 보상", d: "개척력을 쓰지 않는 주간 콘텐츠. 장신구와 재화를 챙깁니다." },
+        { k: "w-su", t: "시뮬레이션 우주 주간 점수", d: "주간 점수 보상은 월요일 05:00 KST에 갱신됩니다." },
+        { k: "w-shop", t: "주간 상점 · 임무 정리", d: "별의 궤도 상점, 주간 임무, 호요랩 주간 보상을 확인합니다." }
+      ]
+    },
+    "lol": {
+      label: "리그 오브 레전드", gtag: null, resetNote: "초기화 자정 KST",
+      daily: [
+        { k: "d-firstwin", t: "첫 승리 보너스 (하루 1회)", d: "일반·랭크·칼바람 어느 모드든 그날 첫 승리에 경험치·명예 보너스가 붙습니다." },
+        { k: "d-mission", t: "이벤트 미션 확인", d: "진행 중인 이벤트 미션과 보상 수령 기한을 확인합니다." }
+      ],
+      weekly: [
+        { k: "w-reward", t: "주간 보상 받기", d: "주간 단위로 돌아오는 보상·상자를 받아 둡니다." },
+        { k: "w-patch", t: "패치 노트 · 로테이션 확인", d: "패치 적용일과 이번 주 챔피언 로테이션을 확인합니다." }
+      ]
+    },
+    "tft": {
+      label: "전략적 팀 전투", gtag: "tft", resetNote: "초기화 자정 KST",
+      daily: [
+        { k: "d-first", t: "오늘 첫 게임", d: "하루 첫 판으로 일일 미션·경험치를 받아 둡니다." },
+        { k: "d-mission", t: "일일 미션 확인", d: "패스·미션 탭에서 오늘 받을 수 있는 보상을 확인합니다." }
+      ],
+      weekly: [
+        { k: "w-pass", t: "주간 미션 · 패스 경험치", d: "주간 미션을 채워 패스 보상을 받습니다." },
+        { k: "w-patch", t: "패치 · 로테이션 확인", d: "패치 적용일과 메타 변화를 확인합니다." }
+      ]
+    }
+  };
+  var TASK_ORDER = ["silver-palace", "genshin", "wuwa", "starrail", "lol", "tft"];
+  var DEFAULT_TASK_GAMES = ["silver-palace", "genshin", "wuwa", "starrail"];
+
+  /* ============================================================ 보유 캐릭터 */
+  var ATTR = {
+    ignis: { ko: "연소", color: "#ff7a4d" },
+    glacies: { ko: "응결", color: "#6cc8f2" },
+    fulmen: { ko: "전격", color: "#f2cf4a" },
+    gravitas: { ko: "중력", color: "#a78bfa" },
+    radiatio: { ko: "방사", color: "#4ade80" },
+    alba: { ko: "정화", color: "#cbb075" },
+    ferrugo: { ko: "부식", color: "#d98a5b" }
+  };
+  var ROLE = { dealer: "딜러", breaker: "제압", support: "서포터", sustain: "생존" };
+  var SP_ROSTER = [
+    { id: "detective", name: "탐정", en: "Detective", r: 5, attr: "gravitas", role: "dealer" },
+    { id: "cinderella", name: "신데렐라", en: "Cinderella", r: 5, attr: "ignis", role: "dealer" },
+    { id: "cynthia-2", name: "신시아 2세", en: "Cynthia II", r: 5, attr: "alba", role: "support" },
+    { id: "gratia", name: "그라티아", en: "Gratia", r: 5, attr: "glacies", role: "sustain" },
+    { id: "rex", name: "렉스", en: "Rex", r: 5, attr: "fulmen", role: "dealer" },
+    { id: "tinsley", name: "틴슬리", en: "Tinsley", r: 5, attr: "alba", role: "breaker" },
+    { id: "morgane", name: "모르가네", en: "Morgane", r: 5, attr: "ferrugo", role: "support" },
+    { id: "red-rose", name: "붉은 장미", en: "Red Rose", r: 5, attr: "ignis", role: "support" },
+    { id: "alf", name: "알프", en: "Alf", r: 4, attr: "ignis", role: "dealer" },
+    { id: "argos", name: "아르고스", en: "Argos", r: 4, attr: "glacies", role: "support" },
+    { id: "bentham", name: "벤담", en: "Bentham", r: 4, attr: "glacies", role: "dealer" },
+    { id: "firtho", name: "퍼소", en: "Firtho", r: 4, attr: "radiatio", role: "sustain" },
+    { id: "lorin", name: "로른", en: "Lorin", r: 4, attr: "fulmen", role: "breaker" },
+    { id: "grimm", name: "그림", en: "Grimm", r: 4, attr: "fulmen", role: "support" },
+    { id: "kaboom", name: "덜커덩 팀장", en: "Captain Kaboom", r: 4, attr: "radiatio", role: "breaker" },
+    { id: "skink", name: "블루텅", en: "Skink", r: 4, attr: "radiatio", role: "support" },
+    { id: "gucia", name: "구시아", en: "Gucia", r: 4, attr: "alba", role: "support" },
+    { id: "cordelia", name: "코델리아", en: "Cordelia", r: 4, attr: "ignis", role: "breaker" },
+    { id: "feys", name: "페시", en: "Feys", r: 4, attr: "gravitas", role: "sustain" },
+    { id: "susan", name: "수잔", en: "Susan", r: 4, attr: "gravitas", role: "support" }
+  ];
+
+  /* ================================================================== 코드 */
+  /* 리딤 코드 센터(2026-12-15 22:00 KST 확인)의 활성 코드 중 핵심만 옮겼습니다.
+     g 값은 nexa:codes:used 의 키("게임:코드")와 같은 게임 id 입니다. */
+  var CODES = [
+    { g: "silver", label: "실버 팰리스", code: "SILVERPALACE1214", reward: "리액터 결정 1,600 · 온스 30,000 · 육성 재료", ends: "2026-12-22T00:59", s: "official" },
+    { g: "silver", label: "실버 팰리스", code: "JPOOH", reward: "온스 20,000 · 만물 연구 확장편 2", ends: "", s: "reported" },
+    { g: "silver", label: "실버 팰리스", code: "SP1214", reward: "온스 20,000 · 만물 연구 확장편 2", ends: "", s: "reported" },
+    { g: "genshin", label: "원신", code: "POYMANSXF877", reward: "원석 20 · 구현의 수정 160", ends: "2026-12-16T01:00", s: "official" },
+    { g: "genshin", label: "원신", code: "PJ2KEBRAYSRM", reward: "원석 60 · 모험가의 경험 5", ends: "2026-12-30", s: "official" },
+    { g: "genshin", label: "원신", code: "GENSHINGIFT", reward: "원석 50 · 영웅의 경험 3 (상시)", ends: "", s: "official" },
+    { g: "genshin", label: "원신", code: "BDDXLL2RKD9S", reward: "원석 60 · 모험가의 경험 5", ends: "", s: "official" },
+    { g: "wuwa", label: "명조", code: "WUTHERINGGIFT", reward: "별의 소리 50 · 공명 촉진제 2 (상시)", ends: "", s: "official" },
+    { g: "starrail", label: "스타레일", code: "2026HYFXOXO", reward: "성옥 60", ends: "2026-12-17", s: "official" },
+    { g: "starrail", label: "스타레일", code: "REDVELVETFR1", reward: "성옥 60", ends: "2026-12-17", s: "official" },
+    { g: "starrail", label: "스타레일", code: "STARRAILGIFT", reward: "성옥 50 · 여행 가이드 2 (상시)", ends: "", s: "official" },
+    { g: "pokemon", label: "포켓몬 챔피언스", code: "10M1NTRNR", reward: "퀵 쿠폰 100장", ends: "2026-12-31", s: "official" }
+  ];
+  /* 코드 게임 id ↔ 숙제 게임 slug */
+  /* 코드 탭의 게임 순서 (nexa:codes:used 키의 게임 id) */
+  var CODE_ORDER = ["silver", "genshin", "wuwa", "starrail", "pokemon"];
+
+  /* ================================================================== 일정 */
+  /* 게임 캘린더의 일정 중 앞으로의 것만 옮겼습니다. g 값은 nexa:cal:games 의 키와 같습니다. */
+  var EVENTS = [
+    { id: "t-patch", g: "tft", t: "patch", short: "TFT 19.2 패치", title: "롤토체스 19.2 패치 적용 (한국 서버)", start: "2026-12-16" },
+    { id: "g-code1", g: "genshin", t: "code", short: "POYMANSXF877 만료", title: "원신 POYMANSXF877 코드 만료", start: "2026-12-16T01:00" },
+    { id: "g-maint", g: "genshin", t: "maint", short: "원신 7.3 점검", title: "원신 7.3 「그녀가 사랑한 세상」 업데이트 점검", start: "2026-12-16T07:00" },
+    { id: "g-open", g: "genshin", t: "patch", short: "원신 7.3 개막", title: "원신 7.3 개막 · 전반 기원 「극야의 첫 여명」", start: "2026-12-16T12:00" },
+    { id: "s-code", g: "starrail", t: "code", short: "HYFXOXO 만료", title: "스타레일 2026HYFXOXO · REDVELVETFR1 코드 만료", start: "2026-12-17" },
+    { id: "k-go", g: "pokemon", t: "event", short: "GO 연동 종료", title: "포켓몬 챔피언스 · Pokémon GO 연동 캠페인 종료", start: "2026-12-18T23:59" },
+    { id: "k-mc", g: "pokemon", t: "cup", short: "월간 챌린지 개최", title: "포켓몬 챔피언스 Monthly Challenge Series 2026.12 개최", start: "2026-12-18T11:00" },
+    { id: "w-maint", g: "wuwa", t: "maint", short: "명조 4.0 점검", title: "명조 4.0 업데이트 점검 (06:00~13:00 KST)", start: "2026-12-22" },
+    { id: "p-code", g: "silver", t: "code", short: "SILVERPALACE1214 만료", title: "실버 팰리스 SILVERPALACE1214 쿠폰 만료", start: "2026-12-22T00:59" },
+    { id: "s-maint", g: "starrail", t: "maint", short: "스타레일 4.8 점검", title: "스타레일 4.8 「필름에서 온 여행객」 업데이트 점검", start: "2026-12-23T07:00" },
+    { id: "k-gc", g: "pokemon", t: "cup", short: "글로벌 챌린지 개최", title: "포켓몬 챔피언스 Global Challenge 2027 III 개최", start: "2026-12-25T11:00" },
+    { id: "g-code2", g: "genshin", t: "code", short: "PJ2KEBRAYSRM 만료", title: "원신 PJ2KEBRAYSRM 코드 만료", start: "2026-12-30" },
+    { id: "k-code", g: "pokemon", t: "code", short: "10M1NTRNR 만료", title: "포켓몬 챔피언스 10M1NTRNR 시리얼 코드 만료", start: "2026-12-31" },
+    { id: "p-banner", g: "silver", t: "banner", short: "신데렐라 픽업 종료", title: "실버 팰리스 한정 공연 「개미의 복수」 종료 — 신데렐라", start: "2027-01-04T11:59" },
+    { id: "k-bp", g: "pokemon", t: "event", short: "배틀패스 M-9 종료", title: "포켓몬 챔피언스 배틀패스 시즌 M-9 종료", start: "2027-01-06T10:59" },
+    { id: "a-release", g: "ananta", t: "release", short: "무한대 출시", title: "무한대(ANANTA) 전 세계 동시 출시", start: "2027-01-15" }
+  ];
+  var EVENT_GAMES = { genshin: "원신", starrail: "스타레일", wuwa: "명조", silver: "실팰", pokemon: "포켓몬", tft: "TFT", ananta: "ANANTA" };
+  var TYPE_LABEL = { patch: "패치", maint: "점검", code: "코드 만료", banner: "픽업 종료", event: "이벤트", release: "출시", cup: "대회" };
+  /* 다른 게임 허브가 저장한 파티 키 → 표시 이름·링크 */
+  var OTHER_PARTIES = [
+    { key: "gi_party", label: "원신", href: "{{BASE}}/genshin/#tab-roster", max: 4 },
+    { key: "wu_party", label: "명조", href: "{{BASE}}/wuwa/#tab-roster", max: 3 },
+    { key: "sr_party", label: "붕괴: 스타레일", href: "{{BASE}}/starrail/#tab-roster", max: 4 }
+  ];
+
+  /* ================================================================ 상태 */
+  var now = new Date();
+  var state = {
+    favs: [],
+    visited: [],
+    tasks: null,
+    roster: [],
+    party: { members: [], shape: "none" },
+    codesUsed: {},
+    calGames: {},
+    codeFilter: "all",
+    partyNote: ""
+  };
+  var toastTimer = 0;
+
+  /* ============================================================== 저장 도우미 */
+  function readRaw(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function readJSON(key, fallback) {
+    var raw = readRaw(key);
+    if (raw === null || raw === "") return fallback;
+    try {
+      var value = JSON.parse(raw);
+      return value === null ? fallback : value;
+    } catch (e) { return fallback; }
+  }
+  function writeJSON(key, value) {
+    try { window.localStorage.setItem(key, JSON.stringify(value)); return true; }
+    catch (e) { return false; }
+  }
+  function removeKey(key) {
+    try { window.localStorage.removeItem(key); } catch (e) {}
+  }
+  function esc(value) {
+    return String(value === null || value === undefined ? "" : value)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function $(id) { return document.getElementById(id); }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  function showToast(message) {
+    var el = $("toast");
+    if (!el) return;
+    el.textContent = message;
+    el.className = "toast show";
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () {
+      el.className = "toast";
+    }, 2200);
+  }
+
+  /* ============================================================== 시간 도우미 */
+  var KST_FMT = null;
+  try {
+    KST_FMT = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+    });
+  } catch (e) { KST_FMT = null; }
+
+  function kstParts(date) {
+    var d = date || new Date();
+    if (!KST_FMT) {
+      return { y: d.getFullYear(), m: pad(d.getMonth() + 1), d: pad(d.getDate()), h: pad(d.getHours()), mi: pad(d.getMinutes()) };
+    }
+    var out = {};
+    var parts = KST_FMT.formatToParts(d);
+    for (var i = 0; i < parts.length; i++) out[parts[i].type] = parts[i].value;
+    return { y: out.year, m: out.month, d: out.day, h: out.hour, mi: out.minute };
+  }
+  function kstDayString(date) {
+    var p = kstParts(date);
+    return p.y + "-" + p.m + "-" + p.d;
+  }
+  /* 리셋 기준 시각(resetHour)을 지났는지로 하루를 나눕니다. */
+  function periodDay(resetHour, date) {
+    var p = kstParts(date);
+    var t = Date.UTC(Number(p.y), Number(p.m) - 1, Number(p.d));
+    if (Number(p.h) < resetHour) t -= 86400000;
+    var s = new Date(t);
+    return s.getUTCFullYear() + "-" + pad(s.getUTCMonth() + 1) + "-" + pad(s.getUTCDate());
+  }
+  function periodWeek(dayStr) {
+    var bits = dayStr.split("-");
+    var t = Date.UTC(Number(bits[0]), Number(bits[1]) - 1, Number(bits[2]));
+    var dow = new Date(t).getUTCDay();
+    var back = (dow + 6) % 7;
+    var s = new Date(t - back * 86400000);
+    return s.getUTCFullYear() + "-" + pad(s.getUTCMonth() + 1) + "-" + pad(s.getUTCDate());
+  }
+  function minutesToReset(resetHour) {
+    var p = kstParts(new Date());
+    var nowMin = Number(p.h) * 60 + Number(p.mi);
+    var resetMin = resetHour * 60;
+    var diff = resetMin - nowMin;
+    if (diff <= 0) diff += 1440;
+    return diff;
+  }
+  function resetCountdownText(resetHour) {
+    var diff = minutesToReset(resetHour);
+    var hh = Math.floor(diff / 60);
+    var mm = diff % 60;
+    if (hh <= 0) return "다음 리셋까지 " + mm + "분";
+    return "다음 리셋까지 " + hh + "시간 " + (mm ? mm + "분" : "");
+  }
+  function parseStart(str) {
+    if (!str) return null;
+    var d = str.indexOf("T") > -1 ? new Date(str + ":00+09:00") : new Date(str + "T00:00:00+09:00");
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function dayNumKST(date) {
+    var p = kstParts(date);
+    return Date.UTC(Number(p.y), Number(p.m) - 1, Number(p.d));
+  }
+  function ddayOf(str) {
+    var d = parseStart(str);
+    if (!d) return null;
+    return Math.round((dayNumKST(d) - dayNumKST(new Date())) / 86400000);
+  }
+  function ddayText(dd) {
+    if (dd === null) return "일정 미정";
+    if (dd < 0) return "D+" + Math.abs(dd);
+    if (dd === 0) return "D-day";
+    return "D-" + dd;
+  }
+  function ddayUrgency(dd) {
+    if (dd === null) return "past";
+    if (dd < 0) return "past";
+    if (dd <= 2) return "urgent";
+    if (dd <= 7) return "soon";
+    return "";
+  }
+  function eventDateLabel(str) {
+    var d = parseStart(str);
+    if (!d) return "";
+    var p = kstParts(d);
+    var base = Number(p.m) + "." + Number(p.d);
+    if (String(str).indexOf("T") > -1) return base + " " + p.h + ":" + p.mi;
+    return base;
+  }
+  /* 코드 만료일 표기 — 시각이 있으면 "~12.22 00:59 KST", 없으면 날짜만 */
+  function endsLabel(str) {
+    if (!str) return "만료일 미공지";
+    return "~" + eventDateLabel(str) + " KST";
+  }
+  function relativeTime(ms) {
+    if (!ms) return "";
+    var diff = Date.now() - Number(ms);
+    if (isNaN(diff) || diff < 0) return "방금";
+    var min = Math.floor(diff / 60000);
+    if (min < 1) return "방금";
+    if (min < 60) return min + "분 전";
+    var hour = Math.floor(min / 60);
+    if (hour < 24) return hour + "시간 전";
+    var day = Math.floor(hour / 24);
+    if (day < 30) return day + "일 전";
+    return Math.floor(day / 30) + "개월 전";
+  }
+
+  /* ================================================================= 불러오기 */
+  function loadFavs() {
+    var raw = readJSON(LS.favs, []);
+    var list = [];
+    if (Array.isArray(raw)) {
+      for (var i = 0; i < raw.length; i++) {
+        var item = raw[i];
+        if (!item || !item.slug) continue;
+        list.push({
+          slug: String(item.slug),
+          name: item.name || gameOf(item.slug).name,
+          url: item.url || gameOf(item.slug).href,
+          color: item.color || gameOf(item.slug).color,
+          img: item.img || coverOf(item.slug)
+        });
+      }
+    }
+    state.favs = list;
+  }
+
+  function loadVisited() {
+    var raw = readJSON(LS.visited, []);
+    var list = [];
+    if (Array.isArray(raw)) {
+      for (var i = 0; i < raw.length; i++) {
+        var item = raw[i];
+        if (!item || !item.slug) continue;
+        if (item.slug === "my") continue;
+        list.push({
+          slug: String(item.slug),
+          title: item.title || gameOf(item.slug).name,
+          url: item.url || gameOf(item.slug).href,
+          t: Number(item.t) || 0
+        });
+      }
+    }
+    state.visited = list.slice(0, 24);
+  }
+
+  function loadTasks() {
+    var raw = readJSON(LS.tasks, null);
+    var t = {
+      v: 1, games: {}, reset: "04",
+      dailyKey: "", dailyDone: {}, weeklyKey: "", weeklyDone: {}
+    };
+    if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+      if (raw.games && typeof raw.games === "object") t.games = raw.games;
+      if (raw.reset === "00" || raw.reset === "04") t.reset = raw.reset;
+      if (raw.dailyDone && typeof raw.dailyDone === "object") t.dailyDone = raw.dailyDone;
+      if (raw.weeklyDone && typeof raw.weeklyDone === "object") t.weeklyDone = raw.weeklyDone;
+      if (typeof raw.dailyKey === "string") t.dailyKey = raw.dailyKey;
+      if (typeof raw.weeklyKey === "string") t.weeklyKey = raw.weeklyKey;
+    }
+    if (!Object.keys(t.games).length) {
+      var picked = [];
+      for (var i = 0; i < state.favs.length; i++) {
+        if (TASKS[state.favs[i].slug]) picked.push(state.favs[i].slug);
+      }
+      if (!picked.length) picked = DEFAULT_TASK_GAMES.slice(0);
+      for (var j = 0; j < picked.length; j++) t.games[picked[j]] = true;
+    }
+    state.tasks = t;
+    rollPeriods(true);
+  }
+
+  function resetHour() { return state.tasks && state.tasks.reset === "00" ? 0 : 4; }
+
+  /* 기준 시각이 지나면 일일/주간 체크를 비웁니다. */
+  function rollPeriods(persist) {
+    var t = state.tasks;
+    if (!t) return false;
+    var hour = resetHour();
+    var day = periodDay(hour, new Date());
+    var week = periodWeek(day);
+    var changed = false;
+    if (t.dailyKey !== day) {
+      if (t.dailyKey) t.dailyDone = {};
+      t.dailyKey = day;
+      changed = true;
+    }
+    if (t.weeklyKey !== week) {
+      if (t.weeklyKey) t.weeklyDone = {};
+      t.weeklyKey = week;
+      changed = true;
+    }
+    if (changed && persist) saveTasks();
+    return changed;
+  }
+
+  function saveTasks() {
+    if (!state.tasks) return;
+    writeJSON(LS.tasks, state.tasks);
+  }
+
+  function isTaskDone(kind, key) {
+    if (!state.tasks) return false;
+    var map = kind === "w" ? state.tasks.weeklyDone : state.tasks.dailyDone;
+    return !!(map && map[key]);
+  }
+
+  function setTaskDone(kind, key, done) {
+    if (!state.tasks) return;
+    var map = kind === "w" ? state.tasks.weeklyDone : state.tasks.dailyDone;
+    if (!map) { map = {}; if (kind === "w") state.tasks.weeklyDone = map; else state.tasks.dailyDone = map; }
+    if (done) map[key] = true; else delete map[key];
+    saveTasks();
+  }
+
+  function enabledTaskGames() {
+    var list = [];
+    for (var i = 0; i < TASK_ORDER.length; i++) {
+      if (state.tasks && state.tasks.games[TASK_ORDER[i]] === true) list.push(TASK_ORDER[i]);
+    }
+    return list;
+  }
+
+  function taskTotals() {
+    var games = enabledTaskGames();
+    var total = 0, done = 0;
+    for (var i = 0; i < games.length; i++) {
+      var def = TASKS[games[i]];
+      if (!def) continue;
+      var groups = [["d", def.daily || []], ["w", def.weekly || []]];
+      for (var gi = 0; gi < groups.length; gi++) {
+        var kind = groups[gi][0], items = groups[gi][1];
+        for (var ii = 0; ii < items.length; ii++) {
+          total += 1;
+          if (isTaskDone(kind, games[i] + ":" + items[ii].k)) done += 1;
+        }
+      }
+    }
+    return { total: total, done: done };
+  }
+
+  function resolveChar(value) {
+    var v = String(value || "").trim();
+    if (!v) return null;
+    var lower = v.toLowerCase();
+    for (var i = 0; i < SP_ROSTER.length; i++) {
+      var c = SP_ROSTER[i];
+      if (c.id === v || c.name === v) return c;
+    }
+    for (var j = 0; j < SP_ROSTER.length; j++) {
+      var d = SP_ROSTER[j];
+      if (String(d.en).toLowerCase() === lower || String(d.name).toLowerCase() === lower) return d;
+    }
+    return null;
+  }
+
+  function loadRoster() {
+    var raw = readJSON(LS.roster, []);
+    var ids = [];
+    if (Array.isArray(raw)) {
+      for (var i = 0; i < raw.length; i++) {
+        var item = raw[i];
+        var val = typeof item === "string" ? item : (item && (item.id || item.name || item.slug)) || "";
+        if (!val) continue;
+        var chr = resolveChar(val);
+        ids.push(chr ? chr.id : String(val));
+      }
+    } else if (raw && typeof raw === "object") {
+      var keys = Object.keys(raw);
+      for (var k = 0; k < keys.length; k++) {
+        if (raw[keys[k]]) {
+          var found = resolveChar(keys[k]);
+          ids.push(found ? found.id : keys[k]);
+        }
+      }
+    }
+    state.roster = ids;
+  }
+
+  function rosterSet() {
+    var set = {};
+    for (var i = 0; i < state.roster.length; i++) set[state.roster[i]] = true;
+    return set;
+  }
+
+  function saveRoster() {
+    writeJSON(LS.roster, state.roster);
+  }
+
+  function loadParty() {
+    var raw = readJSON(LS.party, null);
+    var members = [];
+    var shape = "none";
+    if (Array.isArray(raw)) {
+      shape = "array";
+      for (var i = 0; i < raw.length; i++) {
+        var item = raw[i];
+        var val = typeof item === "string" ? item : (item && (item.id || item.name || item.slug)) || "";
+        if (val) members.push(String(val));
+      }
+    } else if (raw && typeof raw === "object") {
+      shape = "object";
+      var fields = ["members", "slots", "ids", "party", "list", "chars"];
+      for (var f = 0; f < fields.length; f++) {
+        var arr = raw[fields[f]];
+        if (Array.isArray(arr)) {
+          for (var a = 0; a < arr.length; a++) {
+            var v = arr[a];
+            var s = typeof v === "string" ? v : (v && (v.id || v.name || v.slug)) || "";
+            if (s) members.push(String(s));
+          }
+          break;
+        }
+        if (arr && typeof arr === "object") {
+          var okeys = Object.keys(arr);
+          for (var ok = 0; ok < okeys.length; ok++) {
+            var ov = arr[okeys[ok]];
+            var os = typeof ov === "string" ? ov : (ov && (ov.id || ov.name)) || "";
+            if (os) members.push(String(os));
+          }
+          break;
+        }
+      }
+    }
+    var ids = [];
+    for (var m = 0; m < members.length && ids.length < 4; m++) {
+      var chr = resolveChar(members[m]);
+      var id = chr ? chr.id : members[m];
+      var dup = false;
+      for (var d = 0; d < ids.length; d++) if (ids[d] === id) dup = true;
+      if (!dup) ids.push(id);
+    }
+    state.party = { members: ids, shape: shape, raw: raw };
+  }
+
+  function saveParty(ids) {
+    var raw = state.party ? state.party.raw : null;
+    var clean = [];
+    for (var i = 0; i < ids.length; i++) {
+      if (!ids[i]) continue;
+      var dup = false;
+      for (var j = 0; j < clean.length; j++) if (clean[j] === ids[i]) dup = true;
+      if (!dup) clean.push(ids[i]);
+    }
+    var writeValue = clean.slice(0, 4);
+    if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+      var copy = {};
+      var keys = Object.keys(raw);
+      for (var k = 0; k < keys.length; k++) copy[keys[k]] = raw[keys[k]];
+      var fields = ["members", "slots", "ids", "party", "list", "chars"];
+      var slot = "";
+      for (var f = 0; f < fields.length; f++) {
+        if (raw[fields[f]] !== undefined) { slot = fields[f]; break; }
+      }
+      if (!slot) slot = "members";
+      copy[slot] = writeValue;
+      writeValue = copy;
+    }
+    var ok = writeJSON(LS.party, writeValue);
+    if (ok) {
+      state.party = { members: clean.slice(0, 4), shape: raw && !Array.isArray(raw) ? "object" : "array", raw: writeValue };
+    }
+    return ok;
+  }
+
+  function loadCodesUsed() {
+    var raw = readJSON(LS.codesUsed, {});
+    var map = {};
+    if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+      var keys = Object.keys(raw);
+      for (var i = 0; i < keys.length; i++) if (raw[keys[i]]) map[keys[i]] = true;
+    } else if (Array.isArray(raw)) {
+      for (var j = 0; j < raw.length; j++) if (typeof raw[j] === "string") map[raw[j]] = true;
+    }
+    state.codesUsed = map;
+  }
+
+  function saveCodesUsed() {
+    writeJSON(LS.codesUsed, state.codesUsed);
+  }
+
+  function loadCalGames() {
+    var raw = readJSON(LS.calGames, {});
+    var map = {};
+    if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+      var keys = Object.keys(raw);
+      for (var i = 0; i < keys.length; i++) map[keys[i]] = raw[keys[i]] !== false;
+    }
+    state.calGames = map;
+  }
+
+  function loadPartyNote() {
+    var raw = readRaw(LS.partyNote);
+    state.partyNote = raw === null ? "" : raw;
+  }
+
+  function loadAll() {
+    loadFavs();
+    loadVisited();
+    loadTasks();
+    loadRoster();
+    loadParty();
+    loadCodesUsed();
+    loadCalGames();
+    loadPartyNote();
+  }
+
+  /* ================================================================ 필터 계산 */
+  /* 코드는 켠 게임과 상관없이 다섯 게임을 기본으로 보여 주고, 칩으로 좁혀 봅니다. */
+  function codeGameList() {
+    return CODE_ORDER.slice(0);
+  }
+
+  function unusedCodes(filterOverride) {
+    var games = codeGameList();
+    var filter = filterOverride || state.codeFilter;
+    if (filter !== "all" && games.indexOf(filter) === -1) { filter = "all"; state.codeFilter = "all"; }
+    var out = [];
+    for (var i = 0; i < CODES.length; i++) {
+      var c = CODES[i];
+      if (filter !== "all" && c.g !== filter) continue;
+      if (state.codesUsed[c.g + ":" + c.code]) continue;
+      var dd = ddayOf(c.ends);
+      if (dd !== null && dd < 0) continue;
+      out.push({ c: c, dd: dd });
+    }
+    out.sort(function (a, b) {
+      if (a.dd === null && b.dd === null) return 0;
+      if (a.dd === null) return 1;
+      if (b.dd === null) return -1;
+      return a.dd - b.dd;
+    });
+    return out;
+  }
+
+  function upcomingEvents(spanDays) {
+    var out = [];
+    for (var i = 0; i < EVENTS.length; i++) {
+      var ev = EVENTS[i];
+      if (state.calGames[ev.g] === false) continue;
+      var dd = ddayOf(ev.start);
+      if (dd === null || dd < 0) continue;
+      if (spanDays && dd > spanDays) continue;
+      out.push({ ev: ev, dd: dd });
+    }
+    out.sort(function (a, b) { return a.dd - b.dd; });
+    return out;
+  }
+
+  /* ================================================================== 렌더 */
+  function renderKpis() {
+    var totals = taskTotals();
+    var codes = unusedCodes("all").length;
+    var events = upcomingEvents(EVENT_SPAN_DAYS).length;
+    setText("kpi-favs", state.favs.length);
+    setText("kpi-tasks", totals.done + "/" + totals.total);
+    setText("kpi-codes", codes);
+    setText("kpi-events", events);
+    setText("my-chip", "숙제 " + totals.done + "/" + totals.total);
+    setText("tab-n-favs", state.favs.length);
+    setText("tab-n-tasks", totals.done + "/" + totals.total);
+    setText("tab-n-roster", state.roster.length);
+    setText("tab-n-codes", codes);
+  }
+
+  function setText(id, value) {
+    var el = $(id);
+    if (el) el.textContent = String(value);
+  }
+
+  function renderStrip() {
+    var box = $("strip-next");
+    if (!box) return;
+    var list = upcomingEvents(EVENT_SPAN_DAYS).slice(0, 3);
+    var html = "";
+    for (var i = 0; i < list.length; i++) {
+      html += '<li><b>' + esc(ddayText(list[i].dd)) + '</b>' + esc(list[i].ev.short) + '</li>';
+    }
+    if (!html) html = '<li><b>—</b>예정된 일정 없음</li>';
+    box.innerHTML = html;
+  }
+  function renderFavs() {
+    var grid = $("fav-grid");
+    var empty = $("fav-empty");
+    var add = $("fav-add");
+    setText("fav-count", state.favs.length + " / " + MAX_FAVS);
+    if (grid) {
+      var html = "";
+      for (var i = 0; i < state.favs.length; i++) {
+        var f = state.favs[i];
+        var g = gameOf(f.slug);
+        html += '<article class="my-game">' +
+          '<button type="button" class="my-star" data-fav-remove="' + esc(f.slug) + '" ' +
+            'aria-label="' + esc(f.name) + ' 즐겨찾기에서 빼기" title="즐겨찾기에서 빼기">★</button>' +
+          '<a class="my-game-cover" href="' + esc(f.url || g.href) + '" aria-label="' + esc(f.name) + ' 열기">' +
+            '<img src="' + esc(f.img || coverOf(f.slug)) + '" alt="" width="720" height="405" loading="lazy" decoding="async">' +
+            '<span aria-hidden="true"></span>' +
+          '</a>' +
+          '<a class="my-game-name" href="' + esc(f.url || g.href) + '">' + esc(f.name) + '</a>' +
+        '</article>';
+      }
+      grid.innerHTML = html;
+      grid.hidden = state.favs.length === 0;
+    }
+    if (empty) empty.hidden = state.favs.length > 0;
+    if (add) {
+      var set = {};
+      for (var s = 0; s < state.favs.length; s++) set[state.favs[s].slug] = true;
+      var chips = "";
+      for (var o = 0; o < GAME_ORDER.length; o++) {
+        var slug = GAME_ORDER[o];
+        var gm = gameOf(slug);
+        var on = !!set[slug];
+        chips += '<button type="button" class="my-add" data-fav-toggle="' + esc(slug) + '" ' +
+          'aria-pressed="' + (on ? "true" : "false") + '" title="' + esc(on ? "즐겨찾기에서 빼기" : "즐겨찾기에 추가") + '">' +
+          '<i aria-hidden="true">' + (on ? "★" : "☆") + '</i>' +
+          '<span class="my-add-n">' + esc(gm.name) + '</span>' +
+        '</button>';
+      }
+      add.innerHTML = chips;
+    }
+  }
+
+  function renderRecent() {
+    var list = $("recent-list");
+    var empty = $("recent-empty");
+    var clear = $("recent-clear");
+    setText("recent-count", state.visited.length);
+    if (list) {
+      var html = "";
+      var items = state.visited.slice(0, MAX_RECENT);
+      for (var i = 0; i < items.length; i++) {
+        var v = items[i];
+        var g = gameOf(v.slug);
+        html += '<li class="my-item">' +
+          '<a class="my-link" href="' + esc(v.url || g.href) + '">' + esc(v.title || g.name) +
+            '<small>' + esc(g.name) + '</small></a>' +
+          '<span class="my-meta">' + esc(relativeTime(v.t)) + '</span>' +
+          '<button type="button" class="my-x" data-visit-remove="' + esc(v.slug) + '" ' +
+            'aria-label="' + esc(v.title || g.name) + ' 기록 지우기">×</button>' +
+        '</li>';
+      }
+      list.innerHTML = html;
+      list.hidden = items.length === 0;
+    }
+    if (empty) empty.hidden = state.visited.length > 0;
+    if (clear) clear.hidden = state.visited.length === 0;
+  }
+
+  function renderTaskGames() {
+    var box = $("task-games");
+    if (!box) return;
+    var html = "";
+    for (var i = 0; i < TASK_ORDER.length; i++) {
+      var slug = TASK_ORDER[i];
+      var def = TASKS[slug];
+      var on = state.tasks.games[slug] === true;
+      var count = (def.daily ? def.daily.length : 0) + (def.weekly ? def.weekly.length : 0);
+      html += '<button type="button" class="my-chip" data-task-game="' + esc(slug) + '" ' +
+        'aria-pressed="' + (on ? "true" : "false") + '">' + esc(def.label) +
+        '<small>' + count + '</small></button>';
+    }
+    box.innerHTML = html;
+  }
+
+  function taskItemHtml(slug, kind, item, done) {
+    var key = slug + ":" + item.k;
+    return '<label class="nx-check' + (done ? " is-done" : "") + '">' +
+      '<input type="checkbox" data-task-kind="' + kind + '" data-task-key="' + esc(key) + '"' +
+        (done ? " checked" : "") + '>' +
+      '<span class="nx-check-body"><strong>' + esc(item.t) + '</strong><span>' + esc(item.d) + '</span></span>' +
+    '</label>';
+  }
+
+  function renderTasks() {
+    var body = $("task-body");
+    var games = enabledTaskGames();
+    var totals = taskTotals();
+    setText("task-progress", totals.done + " / " + totals.total);
+    var hour = resetHour();
+    setText("task-period", (state.tasks.reset === "00" ? "자정" : "04:00") + " 기준 · " + resetCountdownText(hour));
+
+    var seg = document.querySelectorAll ? document.querySelectorAll("[data-reset-mode]") : [];
+    if (seg && seg.length) {
+      for (var s = 0; s < seg.length; s++) {
+        seg[s].setAttribute("aria-pressed", seg[s].getAttribute("data-reset-mode") === state.tasks.reset ? "true" : "false");
+      }
+    }
+    setText("reset-next", resetCountdownText(hour));
+
+    if (!body) return;
+    if (!games.length) {
+      body.innerHTML = '<p class="my-empty">켠 게임이 없습니다. 위에서 숙제를 볼 게임을 하나 이상 켜 주세요.</p>';
+      return;
+    }
+    var html = "";
+    for (var i = 0; i < games.length; i++) {
+      var slug = games[i];
+      var def = TASKS[slug];
+      var g = gameOf(slug);
+      var dTotal = def.daily ? def.daily.length : 0;
+      var wTotal = def.weekly ? def.weekly.length : 0;
+      var dDone = 0, wDone = 0;
+      var items = "";
+      if (dTotal) {
+        items += '<p class="nx-check-head">일일</p><div class="nx-checklist">';
+        for (var d = 0; d < dTotal; d++) {
+          var dk = slug + ":" + def.daily[d].k;
+          var dIsDone = isTaskDone("d", dk);
+          if (dIsDone) dDone += 1;
+          items += taskItemHtml(slug, "d", def.daily[d], dIsDone);
+        }
+        items += "</div>";
+      }
+      if (wTotal) {
+        items += '<p class="nx-check-head">주간</p><div class="nx-checklist">';
+        for (var w = 0; w < wTotal; w++) {
+          var wk = slug + ":" + def.weekly[w].k;
+          var wIsDone = isTaskDone("w", wk);
+          if (wIsDone) wDone += 1;
+          items += taskItemHtml(slug, "w", def.weekly[w], wIsDone);
+        }
+        items += "</div>";
+      }
+      html += '<div class="my-group">' +
+        '<div class="my-gh">' +
+          '<a class="my-gh-name" href="' + esc(g.href) + '">' + esc(def.label) + '</a>' +
+          '<small>일일 ' + dDone + '/' + dTotal + ' · 주간 ' + wDone + '/' + wTotal + '</small>' +
+          '<span class="my-reset-note">' + esc(def.resetNote) + '</span>' +
+        '</div>' + items +
+      '</div>';
+    }
+    body.innerHTML = html;
+  }
+
+  function renderOverviewTasks() {
+    var totals = taskTotals();
+    var pct = totals.total ? Math.round(totals.done * 100 / totals.total) : 0;
+    setText("ov-count", totals.done + " / " + totals.total);
+    setText("ov-pct", pct + "%");
+    setText("ov-period", (state.tasks.reset === "00" ? "자정" : "04:00") + " 기준 · " + resetCountdownText(resetHour()));
+    var bar = $("ov-meter");
+    if (bar) bar.style.width = pct + "%";
+
+    var note = $("ov-done");
+    if (note) note.hidden = !(totals.total > 0 && totals.done === totals.total);
+    var empty = $("ov-empty");
+    if (empty) empty.hidden = enabledTaskGames().length > 0;
+
+    var box = $("ov-next");
+    if (!box) return;
+    var games = enabledTaskGames();
+    var html = "";
+    var shown = 0;
+    for (var i = 0; i < games.length && shown < 4; i++) {
+      var slug = games[i];
+      var def = TASKS[slug];
+      var groups = [["d", def.daily || []], ["w", def.weekly || []]];
+      for (var gi = 0; gi < groups.length && shown < 4; gi++) {
+        var kind = groups[gi][0];
+        var list = groups[gi][1];
+        for (var ii = 0; ii < list.length && shown < 4; ii++) {
+          var key = slug + ":" + list[ii].k;
+          if (isTaskDone(kind, key)) continue;
+          html += '<label class="nx-check">' +
+            '<input type="checkbox" data-task-kind="' + kind + '" data-task-key="' + esc(key) + '">' +
+            '<span class="nx-check-body"><strong>' + esc(list[ii].t) + '</strong>' +
+            '<span>' + esc(def.label) + " · " + (kind === "w" ? "주간" : "일일") + '</span></span>' +
+          '</label>';
+          shown += 1;
+        }
+      }
+    }
+    if (!html) {
+      html = totals.total
+        ? '<p class="my-empty">오늘·이번 주 항목을 모두 마쳤습니다. 다음 주기에 새로 채워집니다.</p>'
+        : '<p class="my-empty">켠 게임이 없습니다.</p>';
+    }
+    box.innerHTML = html;
+  }
+
+  function renderRail() {
+    var totals = taskTotals();
+    var pct = totals.total ? Math.round(totals.done * 100 / totals.total) : 0;
+    setText("rail-pct", pct + "%");
+    setText("rail-count", totals.done + " / " + totals.total);
+    setText("rail-count2", totals.done + "/" + totals.total);
+    setText("rail-period", (state.tasks.reset === "00" ? "자정" : "04:00") + " 리셋");
+    var bar = $("rail-meter");
+    if (bar) bar.style.width = pct + "%";
+
+    var box = $("rail-next");
+    if (!box) return;
+    var html = "";
+    var games = enabledTaskGames();
+    var left = 0;
+    for (var i = 0; i < games.length && left < 3; i++) {
+      var slug = games[i];
+      var def = TASKS[slug];
+      var groups = [["d", def.daily || []], ["w", def.weekly || []]];
+      for (var gi = 0; gi < groups.length && left < 3; gi++) {
+        var kind = groups[gi][0];
+        var list = groups[gi][1];
+        for (var ii = 0; ii < list.length && left < 3; ii++) {
+          if (isTaskDone(kind, slug + ":" + list[ii].k)) continue;
+          html += "<li>" + esc(def.label) + " · " + esc(list[ii].t) + "</li>";
+          left += 1;
+        }
+      }
+    }
+    if (!html) html = "<li>" + (totals.total ? "남은 항목이 없습니다." : "켠 게임이 없습니다.") + "</li>";
+    box.innerHTML = html;
+  }
+
+  function renderRoster() {
+    var box = $("roster-grid");
+    setText("roster-count", state.roster.length + " / " + SP_ROSTER.length);
+    var hint = $("roster-hint");
+    if (hint) hint.hidden = state.roster.length > 0;
+    var set = rosterSet();
+    if (!box) return;
+    var html = "";
+    for (var i = 0; i < SP_ROSTER.length; i++) {
+      var c = SP_ROSTER[i];
+      var on = !!set[c.id];
+      var attr = ATTR[c.attr] || { ko: "—", color: "#a78bfa" };
+      html += '<button type="button" class="my-chr" data-roster-toggle="' + esc(c.id) + '" ' +
+        'aria-pressed="' + (on ? "true" : "false") + '" ' +
+        'aria-label="' + esc(c.name + (on ? " 보유 해제" : " 보유 체크")) + '">' +
+        '<span class="my-chr-top"><span class="my-chr-r">★' + c.r + '</span>' +
+          '<span class="my-chr-mark" aria-hidden="true">' + (on ? "✓" : "") + '</span></span>' +
+        '<span class="my-chr-name">' + esc(c.name) + '</span>' +
+        '<span class="my-chr-sub"><i style="background:' + esc(attr.color) + '"></i>' +
+          esc(attr.ko) + " · " + esc(ROLE[c.role] || "") + '</span>' +
+      '</button>';
+    }
+    box.innerHTML = html;
+  }
+
+  function ownedOrder() {
+    var set = rosterSet();
+    var owned = [], rest = [];
+    for (var i = 0; i < SP_ROSTER.length; i++) {
+      if (set[SP_ROSTER[i].id]) owned.push(SP_ROSTER[i]); else rest.push(SP_ROSTER[i]);
+    }
+    owned.sort(function (a, b) { return b.r - a.r; });
+    return owned.concat(rest);
+  }
+
+  function renderParty() {
+    var box = $("party-slots");
+    setText("party-count", state.party.members.length + " / 4");
+    var source = $("party-source");
+    if (source) {
+      source.textContent = state.party.shape === "none"
+        ? "저장된 파티 없음"
+        : (state.party.shape === "array" ? "실버 팰리스 허브와 같은 기록" : "저장된 파티 불러옴");
+    }
+    var saved = $("party-saved");
+    if (saved) {
+      saved.textContent = state.party.members.length
+        ? state.party.members.length + "명 저장됨"
+        : "아직 저장하지 않았습니다";
+    }
+    if (!box) return;
+    var order = ownedOrder();
+    var ownedSet = rosterSet();
+    var html = "";
+    var names = ["1번", "2번", "3번", "4번"];
+    for (var i = 0; i < 4; i++) {
+      var picked = state.party.members[i] || "";
+      var htmlOptions = '<option value="">— 비움 —</option>';
+      var ownedHtml = "", restHtml = "";
+      for (var o = 0; o < order.length; o++) {
+        var c = order[o];
+        var opt = '<option value="' + esc(c.id) + '"' + (picked === c.id ? " selected" : "") + '>' +
+          esc(c.name) + ' · ★' + c.r + '</option>';
+        if (ownedSet[c.id]) ownedHtml += opt; else restHtml += opt;
+      }
+      if (ownedHtml) htmlOptions += '<optgroup label="보유 중">' + ownedHtml + '</optgroup>';
+      if (restHtml) htmlOptions += '<optgroup label="전체 캐릭터">' + restHtml + '</optgroup>';
+      if (picked && !resolveChar(picked)) {
+        htmlOptions += '<optgroup label="저장된 파티"><option value="' + esc(picked) + '" selected>' +
+          esc(picked) + ' (허브에서 저장)</option></optgroup>';
+      }
+      html += '<div class="my-slot"><b>' + names[i] + '</b>' +
+        '<label class="visually-hidden" for="party-slot-' + i + '">' + names[i] + ' 파티원</label>' +
+        '<select id="party-slot-' + i + '" data-party-slot="' + i + '">' + htmlOptions + '</select></div>';
+    }
+    box.innerHTML = html;
+  }
+
+  function renderOtherParties() {
+    var box = $("other-party");
+    if (!box) return;
+    var html = "";
+    for (var i = 0; i < OTHER_PARTIES.length; i++) {
+      var item = OTHER_PARTIES[i];
+      var raw = readJSON(item.key, []);
+      var count = 0;
+      if (Array.isArray(raw)) {
+        for (var r = 0; r < raw.length; r++) {
+          var v = raw[r];
+          var val = typeof v === "string" ? v : (v && (v.id || v.name)) || "";
+          if (val) count += 1;
+        }
+      }
+      html += '<a class="my-other-card" href="' + esc(item.href) + '">' +
+        '<b>' + esc(item.label) + ' · ' + count + ' / ' + item.max + '</b>' +
+        '<span>' + (count ? count + "명 구성 저장됨 · 허브에서 보기" : "아직 저장된 파티 없음") + '</span>' +
+      '</a>';
+    }
+    box.innerHTML = html;
+  }
+
+  function renderCodes() {
+    var list = $("codes-list");
+    var gamesBox = $("codes-games");
+    var items = unusedCodes();
+    setText("codes-count", items.length);
+    setText("ov-codes-note", "안 쓴 코드 " + unusedCodes("all").length + "개 · 14일 내 일정 " + upcomingEvents(EVENT_SPAN_DAYS).length + "건");
+
+    if (gamesBox) {
+      var allGames = codeGameList();
+      var chips = '<button type="button" class="my-chip" data-code-filter="all" aria-pressed="' +
+        (state.codeFilter === "all" ? "true" : "false") + '">전체<small>' + allGames.length + '</small></button>';
+      for (var g = 0; g < allGames.length; g++) {
+        var gid = allGames[g];
+        var label = EVENT_GAMES[gid] || gid;
+        var n = 0;
+        for (var ci = 0; ci < CODES.length; ci++) {
+          if (CODES[ci].g !== gid) continue;
+          if (state.codesUsed[gid + ":" + CODES[ci].code]) continue;
+          var dd0 = ddayOf(CODES[ci].ends);
+          if (dd0 !== null && dd0 < 0) continue;
+          n += 1;
+        }
+        chips += '<button type="button" class="my-chip" data-code-filter="' + esc(gid) + '" aria-pressed="' +
+          (state.codeFilter === gid ? "true" : "false") + '">' + esc(label) + '<small>' + n + '</small></button>';
+      }
+      gamesBox.innerHTML = chips;
+    }
+
+    if (list) {
+      var html = "";
+      for (var i = 0; i < items.length; i++) {
+        var c = items[i].c;
+        var dd = items[i].dd;
+        html += '<li class="my-item my-item--box">' +
+          '<div class="my-item-top">' +
+            '<span class="gtag" data-g="' + esc(c.g) + '">' + esc(c.label) + '</span>' +
+            (c.s === "reported" ? '<span class="ttag" data-t="event">제보만</span>' : '') +
+            '<button type="button" class="my-code" data-copy="' + esc(c.code) + '" ' +
+              'aria-label="' + esc(c.code) + ' 복사" title="눌러서 복사">' + esc(c.code) + '</button>' +
+            '<span class="my-dday" data-u="' + ddayUrgency(dd) + '">' +
+              (dd === null ? "상시·미표기" : esc(ddayText(dd))) + '</span>' +
+          '</div>' +
+          '<p class="my-sub">' + esc(c.reward) + " · " + esc(endsLabel(c.ends)) + '</p>' +
+          '<label class="my-used"><input type="checkbox" data-used="' + esc(c.g + ":" + c.code) + '"> 사용 완료</label>' +
+        '</li>';
+      }
+      list.innerHTML = html;
+      list.hidden = items.length === 0;
+    }
+    var empty = $("codes-empty");
+    if (empty) empty.hidden = items.length > 0;
+  }
+
+  function renderEvents() {
+    var list = $("events-list");
+    var ovList = $("ov-events");
+    var items = upcomingEvents(EVENT_SPAN_DAYS);
+    setText("events-count", items.length);
+    setText("events-span", EVENT_SPAN_DAYS + "일 안 · KST");
+
+    function row(item, compact) {
+      var ev = item.ev;
+      var html = '<li class="my-item my-item--box">' +
+        '<div class="my-item-top">' +
+          '<span class="gtag" data-g="' + esc(ev.g) + '">' + esc(EVENT_GAMES[ev.g] || ev.g) + '</span>' +
+          '<span class="ttag" data-t="' + esc(ev.t) + '">' + esc(TYPE_LABEL[ev.t] || ev.t) + '</span>' +
+          '<span class="my-meta mono">' + esc(eventDateLabel(ev.start)) + '</span>' +
+          '<span class="my-dday" data-u="' + ddayUrgency(item.dd) + '">' + esc(ddayText(item.dd)) + '</span>' +
+        '</div>';
+      if (!compact) html += '<p class="my-name">' + esc(ev.title) + '</p>';
+      else html += '<p class="my-sub">' + esc(ev.title) + '</p>';
+      html += '</li>';
+      return html;
+    }
+
+    if (list) {
+      var html = "";
+      for (var i = 0; i < items.length; i++) html += row(items[i], false);
+      list.innerHTML = html;
+      list.hidden = items.length === 0;
+    }
+    if (ovList) {
+      var oHtml = "";
+      for (var j = 0; j < items.length && j < MAX_EVENTS_OV; j++) oHtml += row(items[j], true);
+      ovList.innerHTML = oHtml;
+      ovList.hidden = items.length === 0;
+    }
+    var empty = $("events-empty");
+    if (empty) empty.hidden = items.length > 0;
+    var ovEmpty = $("ov-events-empty");
+    if (ovEmpty) ovEmpty.hidden = items.length > 0;
+  }
+
+  function renderOverviewCodes() {
+    var box = $("ov-codes");
+    if (!box) return;
+    var items = unusedCodes("all");
+    var html = "";
+    for (var i = 0; i < items.length && i < MAX_CODES_OV; i++) {
+      var c = items[i].c;
+      html += '<li class="my-item my-item--box">' +
+        '<div class="my-item-top">' +
+          '<span class="gtag" data-g="' + esc(c.g) + '">' + esc(c.label) + '</span>' +
+          '<button type="button" class="my-code" data-copy="' + esc(c.code) + '" ' +
+            'aria-label="' + esc(c.code) + ' 복사" title="눌러서 복사">' + esc(c.code) + '</button>' +
+          '<span class="my-dday" data-u="' + ddayUrgency(items[i].dd) + '">' +
+            (items[i].dd === null ? "상시" : esc(ddayText(items[i].dd))) + '</span>' +
+        '</div>' +
+        '<p class="my-sub">' + esc(c.reward) + '</p>' +
+      '</li>';
+    }
+    box.innerHTML = html;
+    box.hidden = items.length === 0;
+    var empty = $("ov-codes-empty");
+    if (empty) empty.hidden = items.length > 0;
+  }
+
+  function renderPartyNote() {
+    var el = $("party-note");
+    if (el && el.value !== state.partyNote) el.value = state.partyNote;
+  }
+
+  function renderTheme() {
+    var btn = $("theme-btn");
+    if (!btn) return;
+    var light = document.documentElement.dataset.theme === "light";
+    btn.setAttribute("aria-label", light ? "어두운 테마로 전환" : "밝은 테마로 전환");
+  }
+
+  function renderAll() {
+    renderKpis();
+    renderStrip();
+    renderFavs();
+    renderRecent();
+    renderTaskGames();
+    renderTasks();
+    renderOverviewTasks();
+    renderRail();
+    renderRoster();
+    renderParty();
+    renderOtherParties();
+    renderCodes();
+    renderEvents();
+    renderOverviewCodes();
+    renderPartyNote();
+    renderTheme();
+  }
+
+  /* ================================================================ 동작 */
+  function toggleFav(slug) {
+    if (!slug) return;
+    var next = [];
+    var found = false;
+    for (var i = 0; i < state.favs.length; i++) {
+      if (state.favs[i].slug === slug) { found = true; continue; }
+      next.push(state.favs[i]);
+    }
+    if (!found) {
+      var g = gameOf(slug);
+      next.push({ slug: slug, name: g.name, url: g.href, color: g.color, img: coverOf(slug) });
+      if (next.length > MAX_FAVS) next = next.slice(next.length - MAX_FAVS);
+      showToast(g.name + " 즐겨찾기에 담았습니다.");
+    } else {
+      showToast(gameOf(slug).name + " 즐겨찾기에서 뺐습니다.");
+    }
+    var ok = writeJSON(LS.favs, next);
+    if (!ok) { showToast("이 브라우저에 저장할 수 없습니다."); }
+    loadFavs();
+    renderFavs();
+    renderKpis();
+    if (!Object.keys(state.tasks.games).length) loadTasks();
+  }
+
+  function removeVisit(slug) {
+    var next = [];
+    for (var i = 0; i < state.visited.length; i++) {
+      if (state.visited[i].slug !== slug) next.push(state.visited[i]);
+    }
+    state.visited = next;
+    var raw = readJSON(LS.visited, []);
+    var out = [];
+    if (Array.isArray(raw)) {
+      for (var j = 0; j < raw.length; j++) {
+        var item = raw[j];
+        if (!item || !item.slug || item.slug === slug) continue;
+        out.push(item);
+      }
+    }
+    writeJSON(LS.visited, out);
+    renderRecent();
+  }
+
+  function clearRecent() {
+    writeJSON(LS.visited, []);
+    state.visited = [];
+    renderRecent();
+    showToast("최근 방문 기록을 지웠습니다.");
+  }
+
+  function toggleTask(kind, key, checked) {
+    setTaskDone(kind === "w" ? "w" : "d", key, checked);
+    var slug = String(key).split(":")[0];
+    if (checked && slug && TASKS[slug]) showToast(TASKS[slug].label + " 항목을 마쳤습니다.");
+    renderTasks();
+    renderOverviewTasks();
+    renderRail();
+    renderKpis();
+  }
+
+  function toggleTaskGame(slug) {
+    if (!TASKS[slug]) return;
+    var on = state.tasks.games[slug] === true;
+    state.tasks.games[slug] = !on;
+    saveTasks();
+    renderTaskGames();
+    renderTasks();
+    renderOverviewTasks();
+    renderRail();
+    renderKpis();
+    renderCodes();
+    renderOverviewCodes();
+  }
+
+  function setResetMode(mode) {
+    if (mode !== "00" && mode !== "04") return;
+    if (state.tasks.reset === mode) return;
+    state.tasks.reset = mode;
+    rollPeriods(true);
+    saveTasks();
+    renderTasks();
+    renderOverviewTasks();
+    renderRail();
+    renderEvents();
+    renderKpis();
+    showToast("리셋 기준을 " + (mode === "00" ? "자정" : "04:00") + "(KST)으로 바꿨습니다.");
+  }
+
+  function resetNow() {
+    state.tasks.dailyDone = {};
+    state.tasks.weeklyDone = {};
+    saveTasks();
+    renderTasks();
+    renderOverviewTasks();
+    renderRail();
+    renderKpis();
+    showToast("오늘·이번 주 체크를 비웠습니다.");
+  }
+
+  function toggleRoster(id) {
+    var set = rosterSet();
+    if (set[id]) {
+      var next = [];
+      for (var i = 0; i < state.roster.length; i++) if (state.roster[i] !== id) next.push(state.roster[i]);
+      state.roster = next;
+      if (state.party.members.indexOf(id) > -1) {
+        var pm = [];
+        for (var p = 0; p < state.party.members.length; p++) if (state.party.members[p] !== id) pm.push(state.party.members[p]);
+        state.party.members = pm;
+        saveParty(pm);
+      }
+    } else {
+      state.roster.push(id);
+    }
+    saveRoster();
+    renderRoster();
+    renderParty();
+    renderKpis();
+  }
+
+  function clearRoster() {
+    state.roster = [];
+    saveRoster();
+    renderRoster();
+    renderParty();
+    renderKpis();
+    showToast("보유 표시를 모두 해제했습니다.");
+  }
+
+  function partySlotIds() {
+    var ids = [];
+    for (var i = 0; i < 4; i++) {
+      var el = $("party-slot-" + i);
+      ids.push(el ? String(el.value || "") : "");
+    }
+    return ids;
+  }
+
+  function onPartySlotChange() {
+    var ids = partySlotIds();
+    var wanted = 0;
+    for (var i = 0; i < ids.length; i++) if (ids[i]) wanted += 1;
+    var ok = saveParty(ids);
+    if (!ok) { showToast("이 브라우저에 저장할 수 없습니다."); return; }
+    if (state.party.members.length < wanted) {
+      renderParty();
+      showToast("같은 캐릭터는 한 번만 넣을 수 있습니다.");
+      return;
+    }
+    renderPartySavedOnly();
+  }
+
+  function renderPartySavedOnly() {
+    setText("party-count", state.party.members.length + " / 4");
+    var saved = $("party-saved");
+    if (saved) {
+      saved.textContent = state.party.members.length
+        ? state.party.members.length + "명 저장됨"
+        : "아직 저장하지 않았습니다";
+    }
+  }
+
+  function savePartyClick() {
+    var ids = partySlotIds();
+    var ok = saveParty(ids);
+    renderParty();
+    if (ok) showToast("내 파티를 저장했습니다. 실버 팰리스 허브에서도 함께 보입니다.");
+    else showToast("이 브라우저에 저장할 수 없습니다.");
+  }
+
+  function clearParty() {
+    state.party.members = [];
+    saveParty([]);
+    renderParty();
+    showToast("파티를 비웠습니다.");
+  }
+
+  function reloadParty() {
+    loadParty();
+    renderParty();
+    showToast("저장된 파티를 다시 읽었습니다.");
+  }
+
+  function toggleCodeUsed(id, checked) {
+    if (!id) return;
+    if (checked) state.codesUsed[id] = true; else delete state.codesUsed[id];
+    saveCodesUsed();
+    renderCodes();
+    renderOverviewCodes();
+    renderKpis();
+    if (checked) showToast("사용 완료로 기록했습니다. 코드 센터에도 반영됩니다.");
+  }
+
+  function setCodeFilter(g) {
+    state.codeFilter = g;
+    renderCodes();
+  }
+
+  function copyText(text) {
+    if (!text) return;
+    var done = function () { showToast(text + " 복사했습니다."); };
+    var fail = function () { showToast("복사하지 못했습니다. 코드를 직접 선택해 복사해 주세요."); };
+    try {
+      if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text, done, fail); });
+        return;
+      }
+    } catch (e) {}
+    legacyCopy(text, done, fail);
+  }
+
+  function legacyCopy(text, done, fail) {
+    try {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "readonly");
+      area.style.position = "fixed";
+      area.style.left = "-9999px";
+      document.body.appendChild(area);
+      area.select();
+      var ok = document.execCommand && document.execCommand("copy");
+      document.body.removeChild(area);
+      if (ok) done(); else fail();
+    } catch (e) { fail(); }
+  }
+
+  function wipeTasks() {
+    if (!window.confirm("오늘·이번 주 숙제 체크를 모두 지웁니다. 계속할까요?")) return;
+    state.tasks.dailyDone = {};
+    state.tasks.weeklyDone = {};
+    saveTasks();
+    renderAll();
+    showToast("숙제 기록을 지웠습니다.");
+  }
+
+  function wipeAll() {
+    if (!window.confirm("MY NEXA 기록(즐겨찾기·최근 방문·숙제·파티 메모)을 모두 지웁니다. 보유 캐릭터·파티는 허브와 함께 쓰는 기록이라 남습니다. 계속할까요?")) return;
+    removeKey(LS.favs);
+    removeKey(LS.visited);
+    removeKey(LS.tasks);
+    removeKey(LS.partyNote);
+    state.favs = [];
+    state.visited = [];
+    state.tasks = null;
+    state.partyNote = "";
+    loadAll();
+    renderAll();
+    showToast("MY NEXA 기록을 지웠습니다.");
+  }
+
+  /* ================================================================ 이벤트 */
+  function closestButton(node) {
+    var el = node;
+    while (el && el !== document.body) {
+      if (el.tagName === "BUTTON" || el.tagName === "A" || el.tagName === "LABEL") return el;
+      el = el.parentNode;
+    }
+    return null;
+  }
+
+  document.addEventListener("click", function (event) {
+    var node = closestButton(event.target);
+    if (!node) return;
+    var attr;
+    attr = node.getAttribute("data-fav-toggle");
+    if (attr) { event.preventDefault(); toggleFav(attr); return; }
+    attr = node.getAttribute("data-fav-remove");
+    if (attr) { event.preventDefault(); toggleFav(attr); return; }
+    attr = node.getAttribute("data-visit-remove");
+    if (attr) { event.preventDefault(); removeVisit(attr); return; }
+    if (node.hasAttribute("data-recent-clear")) {
+      event.preventDefault(); clearRecent(); return;
+    }
+    attr = node.getAttribute("data-task-game");
+    if (attr) { event.preventDefault(); toggleTaskGame(attr); return; }
+    attr = node.getAttribute("data-reset-mode");
+    if (attr) { event.preventDefault(); setResetMode(attr); return; }
+    if (node.hasAttribute("data-reset-now")) { event.preventDefault(); resetNow(); return; }
+    attr = node.getAttribute("data-roster-toggle");
+    if (attr) { event.preventDefault(); toggleRoster(attr); return; }
+    if (node.hasAttribute("data-roster-clear")) { event.preventDefault(); clearRoster(); return; }
+    if (node.hasAttribute("data-party-save")) { event.preventDefault(); savePartyClick(); return; }
+    if (node.hasAttribute("data-party-clear")) { event.preventDefault(); clearParty(); return; }
+    if (node.hasAttribute("data-party-reload")) { event.preventDefault(); reloadParty(); return; }
+    if (node.hasAttribute("data-wipe-tasks")) { event.preventDefault(); wipeTasks(); return; }
+    if (node.hasAttribute("data-wipe-all")) { event.preventDefault(); wipeAll(); return; }
+    attr = node.getAttribute("data-copy");
+    if (attr) { event.preventDefault(); copyText(attr); return; }
+    attr = node.getAttribute("data-code-filter");
+    if (attr) { event.preventDefault(); setCodeFilter(attr); return; }
+  });
+
+  document.addEventListener("change", function (event) {
+    var target = event.target;
+    if (!target) return;
+    var used = target.getAttribute ? target.getAttribute("data-used") : null;
+    if (used) { toggleCodeUsed(used, !!target.checked); return; }
+    var kind = target.getAttribute ? target.getAttribute("data-task-kind") : null;
+    var key = target.getAttribute ? target.getAttribute("data-task-key") : null;
+    if (kind && key) { toggleTask(kind, key, !!target.checked); return; }
+    var slot = target.getAttribute ? target.getAttribute("data-party-slot") : null;
+    if (slot !== null && slot !== undefined && slot !== "") { onPartySlotChange(); return; }
+  });
+
+  document.addEventListener("input", function (event) {
+    var target = event.target;
+    if (!target || !target.id) return;
+    if (target.id === "party-note") {
+      state.partyNote = target.value;
+      try { window.localStorage.setItem(LS.partyNote, state.partyNote); } catch (e) {}
+    }
+  });
+
+  /* 다른 탭·다른 페이지에서 바뀐 같은 기록을 바로 반영합니다. */
+  function refreshFromStorage() {
+    loadAll();
+    if (rollPeriods(true)) {
+      renderTasks();
+    }
+    renderAll();
+  }
+
+  window.addEventListener("storage", function (event) {
+    if (!event || !event.key) return;
+    var key = String(event.key);
+    var otherKeys = [];
+    for (var i = 0; i < OTHER_PARTIES.length; i++) otherKeys.push(OTHER_PARTIES[i].key);
+    if (key.indexOf("nexa:") !== 0 && otherKeys.indexOf(key) === -1) return;
+    if (key === LS.theme) return;
+    refreshFromStorage();
+  });
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") refreshFromStorage();
+  });
+
+  window.addEventListener("focus", function () { refreshFromStorage(); });
+  window.addEventListener("pageshow", function () { refreshFromStorage(); });
+
+  window.setTab = function (name) {
+    var names = ["overview", "tasks", "roster", "codes"];
+    for (var i = 0; i < names.length; i++) {
+      var tab = $("tab-" + names[i]);
+      var panel = $("panel-" + names[i]);
+      var on = names[i] === name;
+      if (tab) tab.setAttribute("aria-selected", on ? "true" : "false");
+      if (panel) panel.hidden = !on;
+    }
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, "", "#tab-" + name);
+    }
+  };
+
+  window.toggleTheme = function () {
+    var html = document.documentElement;
+    var next = html.dataset.theme === "light" ? "dark" : "light";
+    html.dataset.theme = next;
+    try { window.localStorage.setItem(LS.theme, next); } catch (e) {}
+    renderTheme();
+  };
+
+  /* ================================================================== 시작 */
+  var savedTheme = readRaw(LS.theme);
+  if (savedTheme === "light" || savedTheme === "dark") document.documentElement.dataset.theme = savedTheme;
+
+  loadAll();
+  renderAll();
+
+  var hash = (window.location.hash || "").replace("#", "");
+  if (/^tab-(overview|tasks|roster|codes)$/.test(hash)) window.setTab(hash.replace("tab-", ""));
+  else window.setTab("overview");
+
+  /* 1분마다 리셋 카운트다운만 갱신합니다(목록을 다시 그려 체크 중인 포커스를 잃지 않도록). */
+  function tickClock() {
+    var rolled = rollPeriods(true);
+    if (rolled) {
+      renderTasks();
+      renderOverviewTasks();
+      renderRail();
+      renderKpis();
+      return;
+    }
+    if (!state.tasks) return;
+    var label = (state.tasks.reset === "00" ? "자정" : "04:00") + " 기준 · " + resetCountdownText(resetHour());
+    setText("task-period", label);
+    setText("ov-period", label);
+    setText("reset-next", resetCountdownText(resetHour()));
+  }
+
+  window.setInterval(tickClock, 60000);
+})();
+</script>
+<script src="{{BASE}}/assets/js/chrome.js?v={{BUILD_ID}}" defer></script>
+</body>
+</html>
