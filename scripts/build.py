@@ -64,7 +64,7 @@ EXTRA_DIR = SITE / "extra"
 # GMeta 공통 틀을 쓰지 않고 site/extra/ 에 통째로 두는 독립 허브 앱.
 # build_extra() 가 dist/ 루트로 복사하며 {{ORIGIN}}·{{BASE}} 자리표시자를 실제 값으로 바꿉니다.
 EXTRA_APPS = {
-    "silver-palace": {"lang": "ko", "sitemap": True},
+    "silver-palace": {"lang": "ko", "sitemap": True, "label_key": "nav.silver"},
 }
 
 # 게임과 무관한 플랫폼 페이지: id -> 언어 루트 기준 경로
@@ -1981,6 +1981,12 @@ class Site:
         game_name = ""
         if guide.game and guide.game in self.by_slug:
             game_name = self.by_slug[guide.game].title(lang)
+        else:
+            # 독립 허브(site/extra/)에서 다루는 게임의 글은 그 게임 이름을 붙입니다.
+            for app_slug, app_meta in EXTRA_APPS.items():
+                if guide.slug.startswith(app_slug + "-"):
+                    game_name = self.P.get(app_meta.get("label_key", f"nav.{app_slug}"), lang)
+                    break
         badge = (f'<span class="guide-game">{esc(game_name)}</span>' if game_name
                  else f'<span class="guide-game is-platform">{esc(self.site_name)}</span>')
         return f"""
