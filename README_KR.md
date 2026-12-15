@@ -292,8 +292,10 @@ gmeta-hub/
 │  ├─ i18n.json                플랫폼 공통 UI 문구 × 3언어
 │  ├─ pages.json               소개·문의·개인정보처리방침·이용약관 본문
 │  ├─ guides/*.json            ★ 가이드 글 (파일 하나 = 한 편)
+│  ├─ source-labels.json       가이드 출처 라벨의 en·zh-Hant 대조표 (ko 는 원문 그대로)
 │  └─ games/
-│     ├─ ananta/               game_meta · characters · weapons_sample · locations · updates · i18n
+│     ├─ ananta/               game_meta · home · characters · weapons_sample · locations · updates · i18n
+│     ├─ gta-6/                game_meta · home · i18n
 │     ├─ palworld-mobile/      game_meta (출시 전)
 │     └─ dednet/               game_meta (출시 전)
 ├─ site/
@@ -316,7 +318,7 @@ gmeta-hub/
 ### 화면 구성
 
 - **허브**: 게임 카드 그리드(Active / Coming Soon), 통합 검색바, 게임별 전용 허브 카드(`/silver-palace/`), 플랫폼 소개, 최신 가이드 3편, 새 게임 로드맵
-- **게임 페이지**: 상단 게임 탭(개요/캐릭터 DB/계산기/지도, 미구현 모듈은 "준비 중"), 게임별 테마 색, 이 게임 가이드 목록
+- **게임 페이지**: 컴팩트 배너(제목·KPI·플랫폼 칩) + 좌우 2컬럼(`nx-layout`) — 왼쪽은 게임별 패널 탭(한눈에/진행 보드/지도·지역/출시 정보/가이드 등), 오른쪽은 고정 패널(`nx-rail`: 상태·핵심 정보·바로가기·공식 링크·정보 기준). 패널 구성은 `data/games/<slug>/home.json` 에서 정하고, 체크리스트 상태와 탭 전환은 `assets/js/hub-tools.js` 가 브라우저에만 저장합니다.
 - **가이드**: 목차(TOC)·본문·FAQ·출처·이어 읽을 가이드
 - **검색**: 헤더의 `검색` 버튼 또는 `/` 키 → 오버레이 검색. 게임·페이지·캐릭터·가이드를 즉시 필터링.
 
@@ -378,6 +380,19 @@ python3 tests/run_js_tests.py        # 계산기 수치·필터·지도 저장·
 > 광고 코드를 넣기 전에는 `ads.txt` 가 주석 상태인지.
 
 ---
+
+### 게임 홈 패널 정의 (`data/games/<slug>/home.json`)
+
+```jsonc
+{
+  "kpis":   [{ "label": {"ko":"플랫폼","en":"Platforms","zh-Hant":"平台"}, "value": "2" }],
+  "panels": [ { "id": "progress", "label": {...}, "type": "checklist", "storage": "gta6-leonida-v1",
+                "groups": [ { "title": {...}, "items": [ { "id": "vice-city", "label": {...}, "detail": {...} } ] } ] } ],
+  "rail":   { "note": {...}, "links": [ { "label": {...}, "url": "https://..." } ] }
+}
+```
+
+`panels[].type` 은 `overview` · `checklist` · `regions` · `facts` · `guides` · `roster` · `cities` 중 하나이고, 텍스트는 모두 `{ko, en, zh-Hant}` 사전입니다. 파일이 없으면 `facts`·`guides` 패널로 자동 대체됩니다.
 
 ## 12. 데이터 정책 — 이 사이트의 규칙
 
