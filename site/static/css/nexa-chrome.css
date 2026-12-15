@@ -449,7 +449,7 @@ button.nx-chip:hover { border-color: var(--gold, var(--accent)); }
 }
 .nx-strip-art li b { display: block; font-size: 13px; font-weight: 800; color: var(--gold-2, var(--accent)); }
 @media (max-width: 900px) {
-  .nx-strip-art { overflow-x: auto; padding-bottom: 4px; }
+  .nx-strip-art { flex-wrap: wrap; overflow: visible; padding-bottom: 0; }
 }
 
 /* 허브 본문 보조 */
