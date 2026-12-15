@@ -6,6 +6,30 @@
     <language>en</language>
     <lastBuildDate>2026-12-15</lastBuildDate>
     <item>
+      <title>[Guide] Silver Palace: world, detective deduction and combat systems (1.0)</title>
+      <link>https://goldmir-95.github.io/en/guides/silver-palace-world-detective-combat/</link>
+      <guid isPermaLink="false">guide-silver-palace-world-detective-combat</guid>
+      <pubDate>2026-12-15T09:00:00Z</pubDate>
+      <category>Guides</category>
+      <description>Silvernia, the Victorian city that runs on Liquid Silver; deduction built on clues and case files; combat built on four-character switching, Resonance and Execution. Only what official material and the launch FAQ confirm about 1.0 “Burned to Cinders”, released on 14 December 2026.</description>
+    </item>
+    <item>
+      <title>[Guide] Silver Palace attributes, party building, stamina and pity: 1.0 basics</title>
+      <link>https://goldmir-95.github.io/en/guides/silver-palace-team-attributes-stamina/</link>
+      <guid isPermaLink="false">guide-silver-palace-team-attributes-stamina</guid>
+      <pubDate>2026-12-15T09:00:00Z</pubDate>
+      <category>Guides</category>
+      <description>Seven attributes and four roles, the shape of a four-character party, Stamina 240 and Free Time 300, 160 crystals per pull and the pity ceiling for each banner — only the numbers confirmed in 1.0.</description>
+    </item>
+    <item>
+      <title>[Guide] Silver Palace release status, platforms and install checklist</title>
+      <link>https://goldmir-95.github.io/en/guides/silver-palace-launch-platform-checklist/</link>
+      <guid isPermaLink="false">guide-silver-palace-launch-platform-checklist</guid>
+      <pubDate>2026-12-15T09:00:00Z</pubDate>
+      <category>Guides</category>
+      <description>Released worldwide on 14 December 2026 at 12:00 KST. The four platforms, system requirements and install sizes, servers and account linking, what to do on day one, and what the launch gives you — from the official launch FAQ.</description>
+    </item>
+    <item>
       <title>[Guide] Three 2027 releases compared: ANANTA, Palworld Mobile and PUBG: DED.NET</title>
       <link>https://goldmir-95.github.io/en/guides/new-releases-2027/</link>
       <guid isPermaLink="false">guide-new-releases-2027</guid>
@@ -138,30 +162,6 @@
       <link>https://www.anantagame.com/news/official/20250923/41397_1260743.html</link>
       <guid isPermaLink="false">official_site:41397_1260743</guid>
       <pubDate>2025-09-23T00:00:00Z</pubDate>
-      <category>ANANTA</category>
-      <description></description>
-    </item>
-    <item>
-      <title>[ANANTA] Cheers to the Spring Festival</title>
-      <link>https://www.anantagame.com/news/official/20250122/41397_1208692.html</link>
-      <guid isPermaLink="false">official_site:41397_1208692</guid>
-      <pubDate>2025-01-22T00:00:00Z</pubDate>
-      <category>ANANTA</category>
-      <description></description>
-    </item>
-    <item>
-      <title>[ANANTA] HAPPY NEW YEAR!</title>
-      <link>https://www.anantagame.com/news/official/20241231/41397_1203538.html</link>
-      <guid isPermaLink="false">official_site:41397_1203538</guid>
-      <pubDate>2024-12-31T00:00:00Z</pubDate>
-      <category>ANANTA</category>
-      <description></description>
-    </item>
-    <item>
-      <title>[ANANTA] Merry ANANTA!</title>
-      <link>https://www.anantagame.com/news/activity/20241225/41400_1202278.html</link>
-      <guid isPermaLink="false">official_site:41400_1202278</guid>
-      <pubDate>2024-12-25T00:00:00Z</pubDate>
       <category>ANANTA</category>
       <description></description>
     </item>

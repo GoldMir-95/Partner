@@ -1,0 +1,381 @@
+{
+  "slug": "silver-palace-world-detective-combat",
+  "game": null,
+  "published_at": "2026-12-15",
+  "updated_at": "2026-12-15",
+  "tags": [
+    "silver-palace",
+    "실버 팰리스",
+    "실버 팰리스 공략",
+    "세계관",
+    "탐정",
+    "추리",
+    "전투",
+    "실버니아"
+  ],
+  "title": {
+    "ko": "실버 팰리스 세계관·탐정 추리·전투 시스템 총정리 (1.0 기준)",
+    "en": "Silver Palace: world, detective deduction and combat systems (1.0)",
+    "zh-Hant": "《白銀之城》世界觀、偵探推理與戰鬥系統總整理（以 1.0 版本為準）"
+  },
+  "summary": {
+    "ko": "빅토리아풍 도시 실버니아와 LS(리퀴드 실버), 사건 파일로 단서를 맞추는 추리, 4인 교대와 공명·처형으로 돌아가는 전투까지. 2026년 12월 14일 출시된 1.0 「잿더미 신데렐라」의 공식 자료와 출시 FAQ로 확인한 범위만 정리했습니다.",
+    "en": "Silvernia, the Victorian city that runs on Liquid Silver; deduction built on clues and case files; combat built on four-character switching, Resonance and Execution. Only what official material and the launch FAQ confirm about 1.0 “Burned to Cinders”, released on 14 December 2026.",
+    "zh-Hant": "從維多利亞風格城市白銀城與 LS（液態銀）、透過案件檔案拼湊線索的推理，到以 4 人輪替與共鳴·處刑運作的戰鬥。本篇僅整理了透過 2026 年 12 月 14 日發布的 1.0「灰燼仙蒂瑞拉」官方資料與發布 FAQ 所確認的內容範圍。"
+  },
+  "sections": [
+    {
+      "id": "at-a-glance",
+      "title": {
+        "ko": "한눈에 보는 실버 팰리스",
+        "en": "Silver Palace at a Glance",
+        "zh-Hant": "《白銀之城》一覽"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "실버 팰리스(Silver Palace)는 엘레멘타(Elementa)가 서비스하는 오픈월드 탐정 액션 RPG입니다. 언리얼 엔진 5로 개발됐고, 2026년 12월 14일 12:00(KST)에 PC·iOS·Android·PlayStation 5로 글로벌 동시 출시됐습니다. 지금 서비스 중인 버전은 1.0 「잿더미 신데렐라」입니다.",
+            "en": "Silver Palace (Silver Palace) is an open-world detective action RPG serviced by Elementa (Elementa). Developed with Unreal Engine 5, it was launched globally at the same time on December 14, 2026, at 12:00 (KST) for PC, iOS, Android, and PlayStation 5. The version currently in service is 1.0 \"Burned to Cinders\".",
+            "zh-Hant": "《白銀之城》（Silver Palace）是由 Elementa（Elementa）營運的開放世界偵探動作 RPG。遊戲採用虛幻引擎 5 開發，於 2026 年 12 月 14 日 12:00（KST）在 PC、iOS、Android 及 PlayStation 5 平台全球同步發行。目前營運中的版本為 1.0「灰燼仙蒂瑞拉」。"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "무대는 신비한 물질 LS(리퀴드 실버)를 동력으로 번영한 빅토리아풍 대도시 실버니아입니다. 플레이어는 도시로 돌아온 탐정이 되어 동료들과 사건 현장을 조사하고, 모은 단서로 화려한 도시 이면에 숨은 비밀을 밝혀 냅니다. 오픈월드 탐험과 추리, 실시간 액션 전투가 한 게임 안에 묶여 있습니다.",
+            "en": "The stage is Silvernia, a Victorian-style metropolis that prospered with the mysterious substance LS (Liquid Silver) as its power source. Players become a detective returning to the city, investigating crime scenes with companions, and uncovering secrets hidden behind the glamorous city using gathered clues. Open-world exploration, deduction, and real-time action combat are combined within a single game.",
+            "zh-Hant": "舞台是利用神秘物質 LS（液態銀）作為動力而繁榮的維多利亞風格大都市白銀城。玩家將扮演返回城市的偵探，與同伴一同調查案件現場，並利用收集到的線索揭開繁華城市背後隱藏的秘密。開放世界探索、推理以及即時動作戰鬥融為一體。"
+          }
+        },
+        {
+          "type": "note",
+          "text": {
+            "ko": "이 글은 공식 사이트와 2026년 12월 11일 정식 출시 FAQ, 1.0 업데이트 공지로 확인한 내용만 담았습니다. 확인되지 않은 수치나 일정은 넣지 않았고, 끝부분에 '아직 확인되지 않은 것'으로 따로 적었습니다.",
+            "en": "This article contains only contents confirmed through the official site, the official release FAQ on December 11, 2026, and the 1.0 update notice. Unconfirmed numbers or schedules were not included, and were separately noted as 'Things Not Yet Confirmed' at the end.",
+            "zh-Hant": "本文僅包含透過官方網站、2026 年 12 月 11 日正式發布 FAQ 以及 1.0 更新公告所確認的內容。未經確認的數據或時程並未納入，並於末尾另行記錄為「尚未確認的事項」。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "silvernia-and-story",
+      "title": {
+        "ko": "실버니아와 「잿더미 신데렐라」",
+        "en": "Silvernia and \"Burned to Cinders\"",
+        "zh-Hant": "白銀城與「灰燼仙蒂瑞拉」"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "실버니아는 LS(리퀴드 실버)라는 물질을 동력으로 삼아 번영한 도시입니다. 공식 소개는 이 도시를 화려함과 쇠락이 맞닿은 곳으로 설명합니다. 같은 거리에서 부와 빈곤, 질서와 범죄가 겹쳐 보이도록 설계된 배경이고, 탐정은 그 경계를 오가며 사건을 맡습니다.",
+            "en": "Silvernia is a city that prospered using a substance called LS (Liquid Silver) as its power source. Official introductions describe this city as a place where splendor and decline meet. It is a setting designed so that wealth and poverty, order and crime overlap on the same streets, and the detective takes on cases while moving between these boundaries.",
+            "zh-Hant": "白銀城是一座以名為 LS（液態銀）的物質作為動力而繁榮的城市。官方介紹將這座城市描述為繁華與衰敗交織之地。背景設計讓財富與貧困、秩序與犯罪在同一條街區重疊展現，而偵探則穿梭於這些界線之間執行任務。"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "1.0 메인 스토리의 이름은 「잿더미 신데렐라」입니다. 신데렐라처럼 익숙한 동화를 비틀어 사건으로 다시 쓰는 구성이 이 게임 스토리의 특징으로 소개됐습니다. 도시로 돌아온 탐정이 사건을 하나씩 해결하는 동안, 사건마다 성격이 다른 동료가 파티에 합류합니다.",
+            "en": "The title of Main Story 1.0 is 「Ashen Cinderella」. The structure of twisting a familiar fairy tale like Cinderella and rewriting it into a case was introduced as a feature of this game's story. While the detective who returned to the city solves cases one by one, a companion with a different personality joins the party for each case.",
+            "zh-Hant": "1.0 主線劇情的名稱為「灰燼仙履奇緣」。扭轉像仙履奇緣這樣熟悉的童話並將其重新改寫為事件的結構，被介紹為這款遊戲劇情的特色。在返回城市的偵探逐一解決事件的期間，每個事件都會有性格不同的夥伴加入隊伍。"
+          }
+        },
+        {
+          "type": "note",
+          "text": {
+            "ko": "스토리의 전개와 결말은 이 글에서 다루지 않습니다. 사건의 진실은 직접 플레이에서 확인하세요.",
+            "en": "The progression and ending of the story are not covered in this article. Please check the truth of the case directly in the game.",
+            "zh-Hant": "本文不涉及劇情的展開與結局。事件的真相請透過親自遊玩來確認。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "detective-loop",
+      "title": {
+        "ko": "탐정 추리: 단서에서 결론까지",
+        "en": "Detective Reasoning: From Clues to Conclusion",
+        "zh-Hant": "偵探推理：從線索到結論"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "추리는 이 게임의 중심 콘텐츠입니다. 사건 현장을 돌아다니며 단서를 찾고, 찾은 단서를 사건 파일에 모아 서로 맞춰 보면서 결론을 세우는 흐름입니다. 전투만으로 밀어붙이는 게 아니라, 누가 언제 어디에 있었는지를 단서로 맞추는 구간이 계속 나옵니다.",
+            "en": "Reasoning is the core content of this game. The flow involves moving around the case scene to find clues, gathering the found clues in the case file, and piecing them together to establish a conclusion. Instead of pushing through with combat alone, sections continuously appear where you match clues about who was where and when.",
+            "zh-Hant": "推理是這款遊戲的核心內容。流程為在事件現場巡視並尋找線索，將找到的線索收集至事件檔案中互相比對，進而得出結論。遊戲並非僅憑戰鬥推進，而是會持續出現根據線索比對「誰在何時位於何處」的環節。"
+          }
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "현장 조사 — 의뢰를 받고 현장으로 이동해 사람과 사물을 조사합니다.",
+              "en": "On-site investigation — Receive a request, move to the site, and investigate people and objects.",
+              "zh-Hant": "現場調查 — 接受委託後前往現場，調查人員與物品。"
+            },
+            {
+              "ko": "단서 수집 — 조사한 내용이 사건 파일에 차곡차곡 쌓입니다.",
+              "en": "Clue collection — Investigated details are accumulated step by step in the case file.",
+              "zh-Hant": "線索收集 — 調查的內容會依序累積在事件檔案中。"
+            },
+            {
+              "ko": "추론 — 모은 단서를 조합해 사건의 경위를 세웁니다. 단서가 모자라면 현장을 다시 뒤져야 합니다.",
+              "en": "Deduction — Combine collected clues to establish the circumstances of the case. If clues are insufficient, you must search the site again.",
+              "zh-Hant": "推論 — 組合收集到的線索以建立事件的經緯。若線索不足，則必須重新搜查現場。"
+            },
+            {
+              "ko": "결론 — 세운 추론으로 사건을 마무리하고 보상을 받습니다.",
+              "en": "Conclusion — Conclude the case with the established deduction and receive rewards.",
+              "zh-Hant": "結論 — 以建立的推論結束事件並獲得獎勵。"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "그래서 공략을 찾을 때도 전투 난이도보다 '단서가 어디에 있는지'를 검색하는 경우가 많습니다. 막히는 지점이 전투인지 조사인지 먼저 구분하면 찾는 시간이 줄어듭니다.",
+            "en": "That is why, even when searching for guides, people often search for 'where the clues are' rather than combat difficulty. First distinguishing whether the point where you are stuck is combat or investigation will reduce the time spent searching.",
+            "zh-Hant": "因此在尋找攻略時，相比戰鬥難度，更多人會搜尋「線索在哪裡」。先確認卡關的地方是戰鬥還是調查，可以減少尋找的時間。"
+          }
+        },
+        {
+          "type": "note",
+          "text": {
+            "ko": "조사 화면의 메뉴 이름과 단축키는 플랫폼과 패치에 따라 다를 수 있어 확정해 적지 않았습니다.",
+            "en": "The menu names and shortcut keys on the investigation screen may vary depending on the platform and patch, so they have not been definitively specified.",
+            "zh-Hant": "調查畫面的選單名稱與快捷鍵可能會依平台及補丁而有所不同，因此未明確寫出。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "combat-loop",
+      "title": {
+        "ko": "전투: 4인 교대·공명·처형",
+        "en": "Combat: 4-character swap · Resonance · Execution",
+        "zh-Hant": "戰鬥：4人切換·共鳴·處刑"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "전투는 4인 파티로 진행하고, 한 번에 한 명만 직접 조작합니다. 나머지 셋은 대기하다가 교대해 들어오며, 교대 자체가 전술의 핵심입니다. 같은 캐릭터로 계속 때리는 것보다 누구를 언제 들여보내는지가 딜량을 가릅니다.",
+            "en": "Combat is conducted with a 4-character party, and you directly control only one character at a time. The remaining three wait and tag in, and tagging itself is the core of tactics. Rather than continuously attacking with the same character, deciding who to bring in and when determines damage output.",
+            "zh-Hant": "戰鬥以4人小隊進行，一次僅直接操作一人。其餘三人會處於預備狀態並進行切換登場，而切換本身就是戰術的核心。比起使用同一名角色持續攻擊，何時讓誰登場更能決定傷害輸出。"
+          }
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "리액터 에너지 — 공격으로 게이지를 채우고, 게이지가 준비된 상태에서 교대하면 들어오는 캐릭터의 기습기(택티컬 어설트)가 발동합니다.",
+              "en": "Reactor Energy — The gauge is filled by attacking, and if you tag in while the gauge is ready, the incoming character's ambush skill (Tactical Assault) is activated.",
+              "zh-Hant": "反應爐能量 — 透過攻擊填滿量條，在量條準備就緒的狀態下切換，登場角色的奇襲技（Tactical Assault）就會發動。"
+            },
+            {
+              "ko": "스턴 게이지와 처형 — 적의 스턴 게이지를 끝까지 깎으면 그로기 상태가 되고, 이때 강력한 처형 공격을 넣을 수 있습니다.",
+              "en": "Stun Gauge and Execution — Depleting the enemy's stun gauge to the end puts them into a groggy state, during which a powerful execution attack can be landed.",
+              "zh-Hant": "暈眩量條與處刑 — 將敵人的暈眩量條削減到底就會進入癱瘓狀態，此時可以進行強力的處刑攻擊。"
+            },
+            {
+              "ko": "속성 공명 — 같은 속성 공격으로 공명 게이지를 채워 공명 피해를 터뜨립니다. 공명 피해는 일반 치명타와 별개로 '공명 치명타'로 커집니다.",
+              "en": "Elemental Resonance — Fill the resonance gauge with attacks of the same element to trigger resonance damage. Resonance damage grows through a 'Resonance Critical Hit,' separate from regular critical hits.",
+              "zh-Hant": "屬性共鳴 — 以同屬性攻擊填滿共鳴量條來觸發共鳴傷害。共鳴傷害與一般暴擊分開，會透過「共鳴暴擊」提高。"
+            },
+            {
+              "ko": "섬광 신호 — 노란 섬광은 패링, 붉은 섬광은 회피, 파란 섬광은 강공격으로 대응하는 것으로 정리돼 있습니다(테스트·커뮤니티 기준).",
+              "en": "Flash Signals — It is summarized that yellow flashes are responded to with parrying, red flashes with dodging, and blue flashes with heavy attacks (based on tests and community findings).",
+              "zh-Hant": "閃光信號 — 已整理為以黃色閃光對應招架、紅色閃光對應閃避、藍色閃光對應重攻擊（依測試與社群基準）。"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "그래서 딜러만 네 명 넣은 파티는 오래 버티지 못합니다. 메인 딜러 1명, 스턴을 쌓는 격파 1명, 버프를 거는 서포터 1명, 보호막과 회복을 맡는 생존 1명이 기본 틀입니다.",
+            "en": "Therefore, a party consisting only of four damage dealers will not last long. The basic structure is 1 Main DPS, 1 Stunner to accumulate stun, 1 Supporter to apply buffs, and 1 Sustainer in charge of shields and healing.",
+            "zh-Hant": "因此，僅由四名輸出角色組成的隊伍無法持久。基本框架為 1 名主輸出、1 名累積眩暈的擊破、1 名施加增益的支援，以及 1 名負責護盾與治療的生存。"
+          }
+        },
+        {
+          "type": "note",
+          "text": {
+            "ko": "섬광 색과 대응, 처형 타이밍은 밸런스 패치로 조정될 수 있습니다. 인게임 튜토리얼과 최신 패치 노트를 우선하세요.",
+            "en": "Flash colors, counter-actions, and execution timing may be adjusted through balance patches. Please prioritize the in-game tutorial and the latest patch notes.",
+            "zh-Hant": "閃光顏色與應對方式、處刑時機可能會透過平衡補丁進行調整。請以遊戲內教學與最新補丁說明為準。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "version-1-0",
+      "title": {
+        "ko": "1.0에는 무엇이 들어 있나",
+        "en": "What is included in 1.0",
+        "zh-Hant": "1.0 包含哪些內容"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "1.0 「잿더미 신데렐라」는 2026년 12월 14일부터 2027년 1월 24일까지 운영되고, 다음 버전은 2027년 1월 25일에 시작됩니다. 1.0에서 플레이할 수 있는 캐릭터는 20명입니다.",
+            "en": "1.0 \"Burned to Cinders\" runs from December 14, 2026 to January 24, 2027, and the next version begins on January 25, 2027. There are 20 playable characters in 1.0.",
+            "zh-Hant": "1.0「灰燼Cinderella」營運期間為 2026 年 12 月 14 日至 2027 年 1 月 24 日，下一版本將於 2027 年 1 月 25 日開始。1.0 可遊玩的角色共有 20 名。"
+          }
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "ko": "한정 공연 「개미의 복수」 — 신데렐라 픽업. 2027년 1월 4일 11:59(서버 시간)까지.",
+              "en": "Limited Performance \"Ant's Revenge\" — Cinderella Pick-up. Until January 4, 2027, 11:59 (Server Time).",
+              "zh-Hant": "限定表演「螞蟻的復仇」— Cinderella機率提升。截至 2027 年 1 月 4 日 11:59（伺服器時間）。"
+            },
+            {
+              "ko": "초보자 공연 — 50회 안에 5성 1명 확정.",
+              "en": "Beginner Performance — 1 guaranteed 5-star within 50 pulls.",
+              "zh-Hant": "新手表演 — 50 次內保底 1 名 5 星。"
+            },
+            {
+              "ko": "상설 공연 — 80회 안에 5성 확정.",
+              "en": "Permanent Performance — Guaranteed 5-star within 80 pulls.",
+              "zh-Hant": "常駐表演 — 80 次內保底 5 星。"
+            },
+            {
+              "ko": "한정 모티브(전용 무기) 공연 — 80회 안에 확정.",
+              "en": "Limited Motif (Signature Weapon) Performance — Guaranteed within 80 pulls.",
+              "zh-Hant": "限定專屬（專用武器）表演 — 80 次內保底。"
+            },
+            {
+              "ko": "한정 캐릭터 공연 — 100회 안에 픽업 5성 확정. 남은 횟수는 다음 한정 캐릭터 공연으로 이월됩니다.",
+              "en": "Limited Character Performance — Guaranteed pickup 5-star within 100 pulls. The remaining count carries over to the next Limited Character Performance.",
+              "zh-Hant": "限定角色表演 — 100次內必得UP 5星。剩餘次數將繼承至下一次限定角色表演。"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "도시 콘텐츠로는 생각 실험(고정 10개 스테이지와 교체되는 브레인스토밍), 힐베르트 호텔, 스칼렛 갬빗, 커피하우스, 왕실 마술 경기 등이 1.0 업데이트 노트에 정리돼 있습니다.",
+            "en": "City content listed in the 1.0 update notes includes Thought Experiment (10 fixed stages and rotating Brainstorming), Hilbert Hotel, Scarlet Gambit, Coffee House, and Royal Magic Contest.",
+            "zh-Hant": "城市內容在 1.0 更新筆記中整理有思想實驗（固定 10 個關卡與替換的頭腦風暴）、希爾伯特飯店、緋紅棋局、咖啡館、王室魔術賽等。"
+          }
+        },
+        {
+          "type": "note",
+          "text": {
+            "ko": "확률과 천장 횟수는 공식 1.0 론칭 프리뷰 방송과 출시 FAQ에서 확인된 값입니다. 픽업 일정은 바뀔 수 있으니 인게임 공연 화면도 함께 확인하세요.",
+            "en": "Rates and pity counts are values confirmed in the official 1.0 launch preview broadcast and release FAQ. Pickup schedules may change, so please also check the in-game performance screen.",
+            "zh-Hant": "機率與保底次數為官方 1.0 預覽直播與發售 FAQ 中確認的數值。UP 時程可能會有所變動，請一併確認遊戲內的表演畫面。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "still-unknown",
+      "title": {
+        "ko": "아직 확인되지 않은 것",
+        "en": "Things Not Yet Confirmed",
+        "zh-Hant": "尚未確認的事項"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "ko": "다음 버전의 세부 콘텐츠, 신규 캐릭터 명단, 멀티플레이 콘텐츠의 일정은 공식 공지로 확인되지 않았습니다. 보도로는 '탐욕의 저택'이라는 멀티플레이 콘텐츠가 예고됐지만 출시일은 공개되지 않았습니다.",
+            "en": "Detailed content for the next version, the new character roster, and the schedule for multiplayer content have not been confirmed through official announcements. Reports previewed multiplayer content titled 'Manor of Greed', but the release date has not been disclosed.",
+            "zh-Hant": "下個版本的詳細內容、新角色名單以及多人遊戲內容的時程尚未透過官方公告確認。雖然報導預告了名為「貪婪宅邸」的多人遊戲內容，但發售日期並未公開。"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "ko": "확인되는 대로 이 글과 수정일을 함께 갱신합니다. 틀린 내용을 발견하면 사이트 문의로 알려 주세요.",
+            "en": "As soon as it is confirmed, this post will be updated along with the modification date. If you find any incorrect information, please let us know via site inquiry.",
+            "zh-Hant": "一經確認，本篇文章將與修改日期一同更新。若發現錯誤內容，請透過網站諮詢告知。"
+          }
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": {
+        "ko": "실버 팰리스는 무료인가요?",
+        "en": "Is Silver Palace free?",
+        "zh-Hant": "《白銀之城》是免費的嗎？"
+      },
+      "a": {
+        "ko": "기본 플레이는 무료입니다. 캐릭터와 모티브 뽑기, 패스형 상품이 유료 요소입니다.",
+        "en": "Basic play is free. Character and motive draws, as well as pass-type products, are paid elements.",
+        "zh-Hant": "基本遊玩免費。角色與動機抽取、通行證類商品為付費要素。"
+      }
+    },
+    {
+      "q": {
+        "ko": "어떤 기기에서 할 수 있나요?",
+        "en": "Which devices can it be played on?",
+        "zh-Hant": "可以在哪些裝置上遊玩？"
+      },
+      "a": {
+        "ko": "PC, PlayStation 5, iOS, Android입니다. 같은 서버 안에서는 기기를 바꿔도 진행이 이어집니다.",
+        "en": "They are PC, PlayStation 5, iOS, and Android. Within the same server, progress carries over even if you switch devices.",
+        "zh-Hant": "為 PC、PlayStation 5、iOS、Android。在相同伺服器內，即使更換裝置，進度也會延續。"
+      }
+    },
+    {
+      "q": {
+        "ko": "추리만 하는 별도 모드가 있나요?",
+        "en": "Is there a separate mode for deduction only?",
+        "zh-Hant": "是否有僅進行推理的獨立模式？"
+      },
+      "a": {
+        "ko": "추리만 모아 둔 별도 모드는 확인되지 않았습니다. 사건을 진행하려면 현장 이동과 전투가 함께 필요합니다.",
+        "en": "A separate mode consisting only of deduction has not been confirmed. To progress through a case, both scene movement and combat are required.",
+        "zh-Hant": "尚未確認有僅收集推理內容的獨立模式。若要推進案件，需要同時進行現場移動與戰鬥。"
+      }
+    },
+    {
+      "q": {
+        "ko": "1.0 다음 업데이트는 언제인가요?",
+        "en": "When is the next update after 1.0?",
+        "zh-Hant": "1.0 之後的下一次更新是什麼時候？"
+      },
+      "a": {
+        "ko": "2027년 1월 25일에 다음 버전이 시작됩니다.",
+        "en": "The next version begins on January 25, 2027.",
+        "zh-Hant": "下一個版本將於 2027 年 1 月 25 日開始。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "실버 팰리스 공식 사이트 (한국어)",
+      "url": "https://silverpalace.elementagames.com/ko-kr/",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "공식 정식 출시 FAQ (2026-12-11)",
+      "url": "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=246",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "공식 공지·뉴스 목록",
+      "url": "https://silverpalace.elementagames.com/ko-kr/news",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "ZDNet 코리아 2026-12-14 출시 보도",
+      "url": "https://zdnet.co.kr/view/?no=20261214165215",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "label": "비즈트리뷴 2026-12-14 출시 보도",
+      "url": "https://biztribune.co.kr/news/articleView.html?idxno=364309",
+      "verified_at": "2026-12-15"
+    }
+  ]
+}
