@@ -83,10 +83,10 @@
   function toggle(slug) {
     var list = favorites();
     var exists = list.some(function (item) { return item.slug === slug; });
+    var button = document.querySelector('[data-fav-toggle="' + slug + '"]');
     if (exists) {
       list = list.filter(function (item) { return item.slug !== slug; });
     } else {
-      var button = document.querySelector('[data-fav-toggle="' + slug + '"]');
       var card = cards[slug] || {};
       list.push({
         slug: slug,
@@ -100,6 +100,18 @@
     write(FAV_KEY, list);
     syncButtons();
     renderFavorites();
+    popStar(button);
+  }
+
+  /* ★을 누를 때 한 번 톡 튀는 애니메이션 (style.css 의 nx-fav-pop) */
+  function popStar(button) {
+    if (!button || !button.classList) return;
+    button.classList.remove("is-pop");
+    button.classList.add("is-pop");
+    if (typeof setTimeout !== "function") return;
+    setTimeout(function () {
+      try { button.classList.remove("is-pop"); } catch (error) {}
+    }, 520);
   }
 
   function chip(item, removeAttr) {

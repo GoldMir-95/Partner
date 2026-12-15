@@ -10,12 +10,13 @@
 <link rel="alternate" hreflang="ko" href="https://goldmir-95.github.io/my/">
 <link rel="alternate" hreflang="x-default" href="https://goldmir-95.github.io/my/">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NEXA">
 <meta property="og:title" content="MY NEXA | 내 게임·숙제·캐릭터·쿠폰 대시보드">
 <meta property="og:description" content="즐겨찾기 게임·최근 방문·일일/주간 숙제·보유 캐릭터와 파티·안 쓴 리딤 코드·다가오는 일정을 한 화면에. 기록은 이 브라우저에만 남습니다.">
 <meta property="og:url" content="https://goldmir-95.github.io/my/">
-<meta property="og:image" content="https://goldmir-95.github.io/assets/img/og.png">
+<meta property="og:image" content="https://goldmir-95.github.io/assets/img/og-default.png">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0812">
@@ -298,6 +299,134 @@
   .my-other-card b { font-size: 12px; font-weight: 800; }
   .my-other-card span { font-size: 10.5px; color: var(--text-3); }
 
+
+  /* ------------------------------------------- 개인화 게임 비서 (P4 #20) */
+  .my-adv-lede {
+    margin: 0; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--line-2);
+    background: linear-gradient(150deg, var(--gold-soft), transparent 88%), var(--panel-2);
+    font-size: 13px; line-height: 1.7; font-weight: 600;
+  }
+  .my-adv-lede b { color: var(--gold-2); font-weight: 800; }
+  .my-adv-stats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .my-adv-stat {
+    padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line);
+    background: rgba(255, 255, 255, .03);
+    font-size: 10.5px; font-weight: 700; color: var(--text-2);
+  }
+  .my-adv-stat b { font-family: var(--mono); font-weight: 800; color: var(--gold-2); }
+  .my-adv-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+  .my-adv-chip {
+    padding: 7px 12px; border-radius: 10px; border: 1px solid var(--line-2);
+    background: var(--gold-soft); color: var(--gold-2);
+    font-size: 11.5px; font-weight: 800;
+  }
+  .my-adv-chip:hover { color: var(--text); border-color: var(--gold); }
+  .my-adv-chip[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #14101f; }
+  .my-adv-answer {
+    margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+    border: 1px dashed var(--line-2); background: rgba(255, 255, 255, .02);
+  }
+  .my-adv-answer .my-empty { padding: 2px 0; border: 0; text-align: left; background: none; }
+  .my-adv-answer h3 { margin: 0 0 6px; font-size: 12.5px; font-weight: 800; color: var(--gold-2); }
+  .my-adv-answer p { margin: 6px 0 0; font-size: 12px; line-height: 1.65; color: var(--text-2); }
+  .my-adv-answer p:first-of-type { margin-top: 0; }
+  .my-adv-answer .my-adv-btns { margin-top: 8px; }
+  .my-adv-acts { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .my-adv-act {
+    display: flex; gap: 9px; padding: 10px 11px; border-radius: 11px;
+    border: 1px solid var(--line); background: var(--panel-2);
+  }
+  .my-adv-act:hover { border-color: var(--line-2); }
+  .my-adv-rank {
+    flex: none; display: grid; place-items: center; width: 22px; height: 22px;
+    border-radius: 50%; border: 1px solid var(--line-2); background: var(--gold-soft);
+    color: var(--gold-2); font-family: var(--mono); font-size: 11px; font-weight: 800;
+  }
+  .my-adv-body { flex: 1 1 auto; min-width: 0; display: grid; gap: 3px; }
+  .my-adv-top { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .my-adv-title { margin: 0; font-size: 12.5px; font-weight: 800; line-height: 1.45; }
+  .my-adv-why { margin: 0; font-size: 11px; line-height: 1.55; color: var(--text-3); }
+  .my-adv-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 3px; }
+  .my-adv-tag {
+    flex: none; padding: 1px 7px; border-radius: 6px;
+    border: 1px solid var(--line); color: var(--text-3);
+    font-size: 10px; font-weight: 800; white-space: nowrap;
+  }
+  .my-adv-tag[data-k="code"] { color: var(--rose); border-color: rgba(255, 143, 156, .32); background: rgba(255, 143, 156, .09); }
+  .my-adv-tag[data-k="maint"] { color: var(--amber); border-color: rgba(244, 199, 106, .32); background: rgba(244, 199, 106, .1); }
+  .my-adv-tag[data-k="daily"] { color: var(--mint); border-color: rgba(79, 224, 184, .32); background: rgba(79, 224, 184, .1); }
+  .my-adv-tag[data-k="weekly"] { color: var(--sky); border-color: rgba(124, 192, 255, .32); background: rgba(124, 192, 255, .1); }
+  .my-adv-tag[data-k="party"] { color: var(--gold-2); border-color: var(--line-2); background: var(--gold-soft); }
+  .my-adv-tag[data-k="setup"] { color: var(--text-2); }
+  .my-adv-coderow { margin-top: 5px; gap: 4px; }
+  .my-adv-roles { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
+  .my-adv-role {
+    display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px;
+    border-radius: 999px; border: 1px solid var(--line);
+    font-size: 11px; font-weight: 700; color: var(--text-3);
+  }
+  .my-adv-role b { font-weight: 800; color: var(--text-2); }
+  .my-adv-role[data-on="true"] { color: var(--mint); border-color: rgba(79, 224, 184, .34); background: rgba(79, 224, 184, .08); }
+  .my-adv-role[data-on="true"] b { color: var(--mint); }
+  .my-adv-role[data-on="false"] { color: var(--rose); border-color: rgba(255, 143, 156, .3); background: rgba(255, 143, 156, .06); }
+  .my-adv-role[data-on="false"] b { color: var(--rose); }
+  .my-adv-plan { display: grid; gap: 6px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .my-adv-slot {
+    min-width: 0; padding: 7px 9px; border-radius: 9px;
+    border: 1px solid var(--line); background: var(--panel-2);
+  }
+  .my-adv-slot b {
+    display: block; font-size: 11.5px; font-weight: 800;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .my-adv-slot b em { font-style: normal; font-size: 10px; color: var(--gold-2); }
+  .my-adv-slot span {
+    display: block; margin-top: 2px; font-size: 10px; color: var(--text-3);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .my-adv-slot span i {
+    display: inline-block; width: 6px; height: 6px; margin-right: 4px;
+    border-radius: 50%; font-style: normal; vertical-align: 1px;
+  }
+  .my-adv-slot[data-empty="true"] { border-style: dashed; background: transparent; }
+  .my-adv-slot[data-empty="true"] b { color: var(--text-3); font-weight: 700; }
+  .my-adv-plan-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 9px; }
+  .my-adv-plan-foot .my-btn[disabled] { opacity: .55; cursor: default; }
+  .my-adv-notes { display: grid; gap: 4px; margin-top: 9px; list-style: none; padding: 0; }
+  .my-adv-notes li {
+    position: relative; padding-left: 11px;
+    font-size: 11.5px; line-height: 1.6; color: var(--text-2);
+  }
+  .my-adv-notes li::before { content: "·"; position: absolute; left: 2px; color: var(--gold); font-weight: 800; }
+  .my-adv-notes li[data-tone="warn"] { color: var(--amber); }
+  .my-adv-notes li b { color: var(--text); }
+  .my-adv-route { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .my-adv-step {
+    display: flex; gap: 9px; padding: 9px 10px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--panel-2);
+  }
+  .my-adv-when {
+    flex: none; width: 76px; font-family: var(--mono);
+    font-size: 10px; font-weight: 800; line-height: 1.5; color: var(--gold-2);
+  }
+  .my-adv-steps { display: grid; gap: 3px; min-width: 0; list-style: none; padding: 0; }
+  .my-adv-steps li { font-size: 11.5px; line-height: 1.55; color: var(--text-2); }
+  .my-adv-steps li[data-tone="rose"] { color: var(--rose); }
+  .my-adv-steps li[data-tone="amber"] { color: var(--amber); }
+  .my-adv-mini { display: grid; gap: 4px; margin-top: 8px; list-style: none; padding: 0; }
+  .my-adv-mini li { font-size: 11.5px; line-height: 1.55; color: var(--text-2); }
+  .my-adv-mini li b { margin-right: 4px; font-family: var(--mono); color: var(--gold-2); }
+  .my-adv-mini li span { display: block; font-size: 10.5px; color: var(--text-3); }
+  @media (max-width: 780px) {
+    .my-adv-plan { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .my-adv-when { width: 62px; }
+  }
+  @media (max-width: 520px) {
+    .my-adv-act { padding: 9px; }
+    .my-adv-chip { padding: 6px 10px; font-size: 11px; }
+  }
+
   /* --------------------------------------------------------------- 푸터·토스트 */
   .foot { border-top: 1px solid var(--line); background: var(--bg-2); padding: 22px 0 30px; margin-top: 8px; }
   .foot-inner { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; justify-content: space-between; }
@@ -329,7 +458,7 @@
     .my-code { font-size: 11px; }
   }
 </style>
-<link rel="stylesheet" href="/assets/css/nexa-chrome.css?v=ab6ece6ee1">
+<link rel="stylesheet" href="/assets/css/nexa-chrome.css?v=8450130683">
 </head>
 <body>
 
@@ -337,12 +466,12 @@
 <header class="nx-top">
   <div class="nx-shell nx-top-inner">
     <a class="nx-brand" href="/ko/" aria-label="NEXA 홈">
-      <span class="nx-brand-mark" aria-hidden="true">N</span>
+      <span class="nx-brand-mark" aria-hidden="true"><img src="/assets/img/nexa-mark.svg" alt="" width="28" height="28" decoding="async"></span>
       <span class="nx-brand-site">NEXA</span>
       <span class="nx-brand-sep" aria-hidden="true">/</span>
       <span class="nx-brand-title">MY NEXA</span>
     </a>
-    <nav class="nx-games" id="nx-games" aria-label="주 메뉴"><a class="nx-games-home" href="/ko/">게임 목록</a><div class="nx-mega" data-nx-mega><button class="nx-mega-btn is-current" type="button" data-nx-mega-btn aria-expanded="false" aria-controls="nx-mega-panel"><span>전체 게임·도구</span><span class="nx-mega-count" aria-hidden="true">17</span><span class="nx-mega-caret" aria-hidden="true">▾</span></button><div class="nx-mega-panel" id="nx-mega-panel" data-nx-mega-panel hidden><div class="nx-mega-grid"><details class="nx-mega-col" open><summary class="nx-mega-head"><span>전략 · 배틀</span><small>MOBA · 오토배틀러 · 대전</small></summary><ul class="nx-mega-list"><li><a href="/lol/">LoL · 증바람</a></li><li><a href="/pokemon/">포켓몬 챔피언스</a></li><li><a href="/tft/">롤토체스</a></li><li><a class="nx-mega-all" href="/ko/?genre=battle#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>오픈월드 · RPG</span><small>서브컬처 · 오픈월드 액션 RPG</small></summary><ul class="nx-mega-list"><li><a href="/silver-palace/">실버 팰리스</a></li><li><a href="/ko/ananta/">무한대(ANANTA)</a></li><li><a href="/ko/palworld-mobile/">팰월드 모바일</a></li><li><a href="/wuwa/">명조</a></li><li><a href="/genshin/">원신</a></li><li><a href="/starrail/">붕괴: 스타레일</a></li><li><a class="nx-mega-all" href="/ko/?genre=rpg#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>슈터 · 액션</span><small>오픈월드 슈터 · 추출 슈터</small></summary><ul class="nx-mega-list"><li><a href="/ko/gta-6/">GTA 6</a></li><li><a href="/arc-raiders/">아크 레이더스</a></li><li><a class="nx-mega-all" href="/ko/?genre=shooter#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>MMORPG · 로그라이크</span><small>MMORPG · 로그라이크 덱빌딩</small></summary><ul class="nx-mega-list"><li><a href="/ko/dednet/">PUBG: DED.NET</a></li><li><a href="/maplestory/">메이플스토리</a></li><li><a href="/sts2/">슬레이 더 스파이어 2</a></li><li><a class="nx-mega-all" href="/ko/?genre=roguelike#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>도구 · 유틸리티</span><small>리딤 코드 · 게임 일정 · 내 대시보드</small></summary><ul class="nx-mega-list"><li><a href="/codes/">리딤 코드</a></li><li><a href="/calendar/">게임 캘린더</a></li><li><a href="/my/" aria-current="page">내 대시보드</a></li><li><a class="nx-mega-all" href="/ko/?genre=tools#games">전체 보기 →</a></li></ul></details></div><p class="nx-mega-foot"><a href="/ko/#games">장르별 전체 목록 →</a></p></div></div><a class="nx-quick" href="/silver-palace/">실버 팰리스</a><a class="nx-quick" href="/lol/">LoL</a><a class="nx-quick" href="/ko/ananta/">무한대</a><span class="nx-games-sep" aria-hidden="true"></span><a href="/ko/guides/">가이드</a><a href="/ko/about/">소개</a></nav>
+    <nav class="nx-games" id="nx-games" aria-label="주 메뉴"><a class="nx-games-home" href="/ko/">게임 목록</a><div class="nx-mega" data-nx-mega><button class="nx-mega-btn is-current" type="button" data-nx-mega-btn aria-expanded="false" aria-controls="nx-mega-panel"><span>전체 게임·도구</span><span class="nx-mega-count" aria-hidden="true">18</span><span class="nx-mega-caret" aria-hidden="true">▾</span></button><div class="nx-mega-panel" id="nx-mega-panel" data-nx-mega-panel hidden><div class="nx-mega-grid"><details class="nx-mega-col" open><summary class="nx-mega-head"><span>전략 · 배틀</span><small>MOBA · 오토배틀러 · 대전</small></summary><ul class="nx-mega-list"><li><a href="/lol/">LoL · 증바람</a></li><li><a href="/pokemon/">포켓몬 챔피언스</a></li><li><a href="/tft/">롤토체스</a></li><li><a class="nx-mega-all" href="/ko/?genre=battle#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>오픈월드 · RPG</span><small>서브컬처 · 오픈월드 액션 RPG</small></summary><ul class="nx-mega-list"><li><a href="/silver-palace/">실버 팰리스</a></li><li><a href="/ko/ananta/">무한대(ANANTA)</a></li><li><a href="/ko/palworld-mobile/">팰월드 모바일</a></li><li><a href="/wuwa/">명조</a></li><li><a href="/genshin/">원신</a></li><li><a href="/starrail/">붕괴: 스타레일</a></li><li><a class="nx-mega-all" href="/ko/?genre=rpg#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>슈터 · 액션</span><small>오픈월드 슈터 · 추출 슈터</small></summary><ul class="nx-mega-list"><li><a href="/ko/gta-6/">GTA 6</a></li><li><a href="/arc-raiders/">아크 레이더스</a></li><li><a class="nx-mega-all" href="/ko/?genre=shooter#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>MMORPG · 로그라이크</span><small>MMORPG · 로그라이크 덱빌딩</small></summary><ul class="nx-mega-list"><li><a href="/ko/dednet/">PUBG: DED.NET</a></li><li><a href="/maplestory/">메이플스토리</a></li><li><a href="/sts2/">슬레이 더 스파이어 2</a></li><li><a class="nx-mega-all" href="/ko/?genre=roguelike#games">전체 보기 →</a></li></ul></details><details class="nx-mega-col" open><summary class="nx-mega-head"><span>도구 · 유틸리티</span><small>리딤 코드 · 게임 일정 · 내 대시보드</small></summary><ul class="nx-mega-list"><li><a href="/codes/">리딤 코드</a></li><li><a href="/calendar/">게임 캘린더</a></li><li><a href="/my/" aria-current="page">내 대시보드</a></li><li><a href="/feed/">업데이트 피드</a></li><li><a class="nx-mega-all" href="/ko/?genre=tools#games">전체 보기 →</a></li></ul></details></div><p class="nx-mega-foot"><a href="/ko/#games">장르별 전체 목록 →</a></p></div></div><a class="nx-quick" href="/silver-palace/">실버 팰리스</a><a class="nx-quick" href="/lol/">LoL</a><a class="nx-quick" href="/ko/ananta/">무한대</a><span class="nx-games-sep" aria-hidden="true"></span><a href="/ko/guides/">가이드</a><a href="/ko/about/">소개</a></nav>
     <div class="nx-utils">
       <span class="nx-chip nx-chip--data" id="my-chip">숙제 0/0</span>
       <button type="button" class="nx-icon-btn nx-nav-toggle" data-nx-nav-toggle
@@ -359,6 +488,7 @@
       <button type="button" class="nx-tab" role="tab" id="tab-tasks" aria-selected="false" aria-controls="panel-tasks" onclick="setTab('tasks')">오늘의 숙제 <small id="tab-n-tasks">0/0</small></button>
       <button type="button" class="nx-tab" role="tab" id="tab-roster" aria-selected="false" aria-controls="panel-roster" onclick="setTab('roster')">캐릭터·파티 <small id="tab-n-roster">0</small></button>
       <button type="button" class="nx-tab" role="tab" id="tab-codes" aria-selected="false" aria-controls="panel-codes" onclick="setTab('codes')">쿠폰·일정 <small id="tab-n-codes">0</small></button>
+      <button type="button" class="nx-tab" role="tab" id="tab-advisor" aria-selected="false" aria-controls="panel-advisor" onclick="setTab('advisor')">게임 비서 <small id="tab-n-advisor">—</small></button>
     </div>
     <span class="nx-tabbar-meta is-text mono" id="tab-meta">이 브라우저에만 저장</span>
   </div>
@@ -372,6 +502,7 @@
       <p class="nx-lede">
         홈에서 ★로 담은 게임과 최근 방문, 게임별 일일·주간 숙제, 실버 팰리스 보유 캐릭터와 내 파티,
         아직 쓰지 않은 리딤 코드와 다가오는 패치·마감 일정을 한 화면에 모았습니다.
+        즐겨찾기·보유 캐릭터·남은 숙제·임박 쿠폰을 다시 계산해 지금 할 일을 정리하는 <b>개인화 게임 비서</b>도 함께 있습니다.
         입력한 내용은 이 브라우저에만 저장되고 서버로 보내지 않습니다.
       </p>
       <div class="nx-kpis">
@@ -390,6 +521,22 @@
 
     <!-- ============================================================ 개요 -->
     <div class="nx-panel" id="panel-overview" role="tabpanel" aria-label="개요">
+
+
+      <!-- 개인화 게임 비서 요약 (P4 #20) -->
+      <section class="nx-card">
+        <div class="nx-ch">
+          <h2>개인화 게임 비서</h2>
+          <small id="adv-ov-badge">—</small>
+          <span class="nx-sp">내 기록만으로 계산 · 서버 전송 없음</span>
+          <button type="button" class="nx-reset" onclick="setTab('advisor')">비서 전체 보기 →</button>
+        </div>
+        <div class="nx-cb">
+          <p class="my-adv-lede" id="adv-ov-line">—</p>
+          <ol class="my-adv-mini" id="adv-ov-list"></ol>
+          <p class="my-hint" id="adv-ov-empty" hidden>즐겨찾기와 보유 캐릭터를 채우면 브리핑이 더 구체해집니다.</p>
+        </div>
+      </section>
 
       <section class="nx-card">
         <div class="nx-ch">
@@ -590,6 +737,105 @@
             일정 시각은 한국 시간(KST)입니다. 게임 캘린더에서 게임별로 감춘 일정은 여기서도 감춰지고,
             <a href="/calendar/#tab-month">월 보기</a>에서 구글 캘린더로 바로 담을 수 있습니다.
           </p>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ==================================================== 개인화 게임 비서 -->
+    <div class="nx-panel" id="panel-advisor" role="tabpanel" aria-label="개인화 게임 비서" hidden>
+
+      <section class="nx-card">
+        <div class="nx-ch">
+          <h2>개인화 게임 비서</h2>
+          <b class="my-progress" id="adv-score">우선 0건</b>
+          <span class="nx-sp" id="adv-stamp">—</span>
+        </div>
+        <div class="nx-cb">
+          <p class="my-adv-lede" id="adv-headline">—</p>
+          <div class="my-adv-stats" id="adv-stats"></div>
+          <div class="my-adv-chips" id="adv-chips" role="group" aria-label="빠른 상담 질문"></div>
+          <div class="my-adv-answer" id="adv-answer" aria-live="polite">
+            <p class="my-empty" id="adv-answer-idle">궁금한 항목을 누르면 저장된 내 기록만으로 그 자리에서 답합니다.</p>
+            <div id="adv-answer-body" hidden></div>
+          </div>
+          <p class="nx-note">
+            즐겨찾기 · 실버 팰리스 보유 캐릭터(<b>nexa:sp:roster:v1</b>) · 남은 숙제 · 임박 쿠폰 · 일정을 이 브라우저에서만 다시 계산합니다.
+            서버나 외부 AI로 보내는 값은 없고, 화면을 열거나 기록이 바뀔 때 지금 상태로 다시 계산합니다.
+          </p>
+        </div>
+      </section>
+
+      <section class="nx-card">
+        <div class="nx-ch">
+          <h2>지금 챙길 우선순위</h2>
+          <small id="adv-action-count">0</small>
+          <span class="nx-sp">마감·리셋이 가까운 순서</span>
+          <button type="button" class="nx-reset" data-adv-refresh>다시 분석</button>
+        </div>
+        <div class="nx-cb">
+          <ol class="my-adv-acts" id="adv-actions"></ol>
+          <p class="my-hint" id="adv-actions-more" hidden></p>
+          <ul class="my-adv-mini" id="adv-tips" hidden></ul>
+          <p class="my-empty" id="adv-actions-empty" hidden>지금 급한 항목이 없습니다. 즐겨찾기와 보유 캐릭터를 채우면 브리핑이 더 구체해집니다.</p>
+        </div>
+      </section>
+
+      <section class="nx-card">
+        <div class="nx-ch">
+          <h2>긴급 보상 알림 · 쿠폰</h2>
+          <b class="my-progress" id="adv-code-count">0</b>
+          <span class="nx-sp">48시간 안 마감부터</span>
+          <a class="nx-reset" href="/codes/">코드 센터 →</a>
+        </div>
+        <div class="nx-cb">
+          <div class="nx-grid nx-grid--2">
+            <div>
+              <p class="nx-check-head">지금 챙길 코드</p>
+              <ul class="my-list my-list--box" id="adv-codes"></ul>
+              <p class="my-empty" id="adv-codes-empty" hidden>48시간 안에 마감되는 미사용 코드가 없습니다.</p>
+              <p class="my-hint" id="adv-codes-soon-note" hidden></p>
+              <ul class="my-list my-list--box" id="adv-codes-soon"></ul>
+            </div>
+            <div>
+              <p class="nx-check-head">7일 안 일정</p>
+              <ul class="my-list my-list--box" id="adv-events"></ul>
+              <p class="my-empty" id="adv-events-empty" hidden>7일 안에 챙길 일정이 없습니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="nx-card">
+        <div class="nx-ch">
+          <h2>내 캐릭터로 짤 수 있는 파티</h2>
+          <small id="adv-party-count">0 / 4</small>
+          <span class="nx-sp">실버 팰리스 보유 캐릭터 기준</span>
+          <button type="button" class="nx-reset" data-adv-goto="roster">보유 캐릭터 고르기 →</button>
+        </div>
+        <div class="nx-cb">
+          <div class="my-adv-roles" id="adv-roles"></div>
+          <div class="my-adv-plan" id="adv-plan"></div>
+          <div class="my-adv-plan-foot">
+            <button type="button" class="my-btn" id="adv-apply" data-adv-apply-party>이 파티 적용</button>
+            <button type="button" class="my-btn my-btn--quiet" data-adv-goto="roster">캐릭터·파티 탭 열기</button>
+            <span class="my-meta" id="adv-plan-note">—</span>
+          </div>
+          <ul class="my-adv-notes" id="adv-party-notes"></ul>
+          <p class="my-hint" id="adv-party-empty" hidden>아직 보유 캐릭터가 없습니다. 캐릭터·파티 탭에서 보유 중인 캐릭터를 눌러 주면 그 안에서 역할 균형 파티를 계산해 드립니다.</p>
+        </div>
+      </section>
+
+      <section class="nx-card">
+        <div class="nx-ch">
+          <h2>오늘의 플레이 루트</h2>
+          <small id="adv-route-count">0</small>
+          <span class="nx-sp">남은 숙제 + 패치·점검을 시간순으로</span>
+          <a class="nx-reset" href="/calendar/">캘린더 →</a>
+        </div>
+        <div class="nx-cb">
+          <ol class="my-adv-route" id="adv-route"></ol>
+          <p class="my-empty" id="adv-route-empty" hidden>오늘 남은 숙제와 7일 안 일정이 없습니다.</p>
         </div>
       </section>
 
@@ -969,7 +1215,8 @@
     codesUsed: {},
     calGames: {},
     codeFilter: "all",
-    partyNote: ""
+    partyNote: "",
+    advChip: ""
   };
   var toastTimer = 0;
 
@@ -1973,6 +2220,1019 @@
     renderOverviewCodes();
     renderPartyNote();
     renderTheme();
+    renderAdvisor();
+  }
+
+
+  /* ======================================================= 개인화 게임 비서 */
+  /* P4 #20 — 즐겨찾기 게임 · 보유 캐릭터(nexa:sp:roster:v1) · 남은 숙제 · 임박 쿠폰/일정을
+     이 브라우저 안에서만 다시 계산해 "지금 챙길 것"을 순서대로 제시합니다.
+     외부 API 호출이나 서버 전송은 없습니다(화면 계산 전용). */
+  var ADV_CHIPS = [
+    { k: "now", t: "지금 뭐부터 할까?" },
+    { k: "party", t: "내 실버 팰리스 파티 진단" },
+    { k: "codes", t: "놓치기 쉬운 쿠폰·일정" },
+    { k: "next", t: "다음 추천 게임" }
+  ];
+  var ADV_URGENT_HOURS = 48;
+  var ADV_ACTION_LIMIT = 6;
+  var ADV_SOON_DAYS = 7;
+  var ADV_ROLE_ORDER = ["dealer", "breaker", "support", "sustain"];
+  /* 보유하지 않은 포지션을 메울 때 권하는 캐릭터 — 4성 우선, 5성은 대안 */
+  var ADV_FILL = {
+    dealer: { id: "alf", alt: "cinderella", why: "4성 알프(딜러)로 채울 수 있습니다" },
+    breaker: { id: "lorin", alt: "tinsley", why: "4성 로른(제압)으로 채울 수 있습니다" },
+    support: { id: "skink", alt: "cynthia-2", why: "4성 블루텅(서포터)으로 채울 수 있습니다" },
+    sustain: { id: "firtho", alt: "gratia", why: "4성 퍼소(생존)로 채울 수 있습니다" }
+  };
+  /* 점검 전에 정리할 것 — 각 허브의 초기화 기준을 그대로 옮겼습니다. */
+  var ADV_PREP = {
+    genshin: { short: "레진·주간 보스 정리", detail: "퓨어 레진 200 아래로, 주간 보스 3회" },
+    wuwa: { short: "웨이브플레이트 소진", detail: "플레이트 240 소진, 주간 도전 3회" },
+    starrail: { short: "개척력 정리", detail: "개척력 300 아래로, 전쟁의 여운 3회" },
+    "silver-palace": { short: "활력·주간 지령 정리", detail: "활력 240 소진, 주간 지령·사건 회고 3회" },
+    tft: { short: "패스·미션 정리", detail: "주간 미션 보상 수령" },
+    lol: { short: "주간 보상 수령", detail: "주간 보상·이벤트 미션 확인" }
+  };
+
+  function advHoursUntil(str) {
+    var d = parseStart(str);
+    if (!d) return null;
+    return (d.getTime() - Date.now()) / 3600000;
+  }
+
+  function advDuration(hours) {
+    if (hours === null || hours === undefined) return "만료일 미공지";
+    if (hours < 0) return "지난 일정";
+    if (hours < 1) {
+      var mins = Math.round(hours * 60);
+      return (mins < 1 ? 1 : mins) + "분 뒤";
+    }
+    if (hours < 24) {
+      var hh = Math.floor(hours);
+      var mm = Math.round((hours - hh) * 60);
+      if (mm === 60) { hh += 1; mm = 0; }
+      return hh + "시간" + (mm ? " " + mm + "분" : "") + " 뒤";
+    }
+    var dd = Math.floor(hours / 24);
+    var rh = Math.round(hours - dd * 24);
+    if (rh === 24) { dd += 1; rh = 0; }
+    return dd + "일" + (rh ? " " + rh + "시간" : "") + " 뒤";
+  }
+
+  function advUrgency(hours) {
+    if (hours === null || hours === undefined) return "";
+    if (hours <= 24) return "urgent";
+    if (hours <= 72) return "soon";
+    return "";
+  }
+
+  function advClock(date) {
+    var p = kstParts(date);
+    return p.h + ":" + p.mi;
+  }
+
+  function advResetTimeLabel() {
+    var hour = resetHour();
+    return (hour < 10 ? "0" : "") + hour + ":00";
+  }
+
+  /* 다음 주간 초기화(월 04:00 KST)까지 남은 시간 */
+  function advHoursToWeekReset() {
+    var p = kstParts(new Date());
+    var t = Date.UTC(Number(p.y), Number(p.m) - 1, Number(p.d));
+    var dow = new Date(t).getUTCDay();
+    var nowMin = Number(p.h) * 60 + Number(p.mi);
+    var resetMin = resetHour() * 60;
+    if (dow === 1 && nowMin < resetMin) return (resetMin - nowMin) / 60;
+    var add = (8 - dow) % 7;
+    if (add === 0) add = 7;
+    return add * 24 + (resetMin - nowMin) / 60;
+  }
+
+  /* 코드 게임 id ↔ 숙제 게임 slug */
+  function advSlugOfCode(g) {
+    if (g === "silver") return "silver-palace";
+    return g;
+  }
+  function advTagKey(slug) {
+    if (slug === "silver" || slug === "silver-palace") return "silver";
+    return slug;
+  }
+  function advGameLabel(g) {
+    var slug = advSlugOfCode(g);
+    if (EVENT_GAMES[g]) return EVENT_GAMES[g];
+    return gameOf(slug).short;
+  }
+
+  /* ---------------------------------------------------------- 내 상태 수집 */
+  function advSnapshot() {
+    var favSet = {};
+    for (var f = 0; f < state.favs.length; f++) favSet[state.favs[f].slug] = true;
+
+    var games = enabledTaskGames();
+    var daily = [], weekly = [];
+    var leftTotal = 0, totalTotal = 0, doneTotal = 0;
+    for (var i = 0; i < games.length; i++) {
+      var slug = games[i];
+      var def = TASKS[slug];
+      if (!def) continue;
+      var dList = def.daily || [], wList = def.weekly || [];
+      var openD = [], openW = [];
+      var dDone = 0, wDone = 0;
+      for (var d = 0; d < dList.length; d++) {
+        if (isTaskDone("d", slug + ":" + dList[d].k)) dDone += 1; else openD.push(dList[d]);
+      }
+      for (var w = 0; w < wList.length; w++) {
+        if (isTaskDone("w", slug + ":" + wList[w].k)) wDone += 1; else openW.push(wList[w]);
+      }
+      leftTotal += openD.length + openW.length;
+      totalTotal += dList.length + wList.length;
+      doneTotal += dDone + wDone;
+      if (openD.length) {
+        daily.push({ slug: slug, label: def.label, left: openD.length, total: dList.length, done: dDone, open: openD });
+      }
+      if (openW.length) {
+        weekly.push({ slug: slug, label: def.label, left: openW.length, total: wList.length, done: wDone, open: openW });
+      }
+    }
+
+    var codes = { urgent: [], soon: [], later: [] };
+    for (var c = 0; c < CODES.length; c++) {
+      var code = CODES[c];
+      if (state.codesUsed[code.g + ":" + code.code]) continue;
+      var h = advHoursUntil(code.ends);
+      var dd = ddayOf(code.ends);
+      if (dd !== null && dd < 0) continue;
+      if (h !== null && h <= 0) continue; /* 오늘 이미 지난 시각 */
+      var row = { c: code, h: h, dd: dd };
+      if (h !== null && h <= ADV_URGENT_HOURS) codes.urgent.push(row);
+      else if (h !== null && h <= ADV_SOON_DAYS * 24) codes.soon.push(row);
+      else codes.later.push(row);
+    }
+    codes.urgent.sort(function (a, b) { return a.h - b.h; });
+    codes.soon.sort(function (a, b) { return a.h - b.h; });
+
+    var events = [];
+    for (var e = 0; e < EVENTS.length; e++) {
+      var ev = EVENTS[e];
+      if (state.calGames[ev.g] === false) continue;
+      var eh = advHoursUntil(ev.start);
+      if (eh === null || eh < 0) continue;
+      if (eh > ADV_SOON_DAYS * 24) continue;
+      events.push({ ev: ev, h: eh, dd: ddayOf(ev.start) });
+    }
+    events.sort(function (a, b) { return a.h - b.h; });
+
+    var ownedSet = rosterSet();
+    var owned = [];
+    for (var s = 0; s < SP_ROSTER.length; s++) {
+      if (ownedSet[SP_ROSTER[s].id]) owned.push(SP_ROSTER[s]);
+    }
+
+    return {
+      favSet: favSet,
+      games: games,
+      daily: daily,
+      weekly: weekly,
+      leftTotal: leftTotal,
+      totalTotal: totalTotal,
+      doneTotal: doneTotal,
+      codes: codes,
+      events: events,
+      owned: owned,
+      resetHours: minutesToReset(resetHour()) / 60,
+      weekHours: advHoursToWeekReset(),
+      party: state.party ? state.party.members.slice(0) : []
+    };
+  }
+
+  function advRewardText(rewards) {
+    var uniq = [];
+    for (var i = 0; i < rewards.length; i++) {
+      if (uniq.indexOf(rewards[i]) === -1) uniq.push(rewards[i]);
+    }
+    return uniq.join(" / ");
+  }
+
+  /* 같은 게임·같은 만료 시각의 코드를 한 줄로 묶습니다. */
+  function advCodeGroups(rows) {
+    var map = {}, order = [], out = [];
+    for (var i = 0; i < rows.length; i++) {
+      var c = rows[i].c;
+      var key = c.g + "|" + (c.ends || "always");
+      if (!map[key]) {
+        map[key] = { g: c.g, label: c.label, ends: c.ends, h: rows[i].h, dd: rows[i].dd, codes: [], rewards: [] };
+        order.push(key);
+      }
+      map[key].codes.push(c.code);
+      map[key].rewards.push(c.reward);
+    }
+    for (var j = 0; j < order.length; j++) out.push(map[order[j]]);
+    return out;
+  }
+
+  /* ------------------------------------------------- 실버 팰리스 파티 계산 */
+  function advPartyPlan(snap) {
+    var owned = snap.owned || [];
+    var used = {}, usedAttr = {}, picked = [], roles = {}, gaps = [];
+    for (var i = 0; i < ADV_ROLE_ORDER.length; i++) {
+      var role = ADV_ROLE_ORDER[i];
+      var best = null, bestScore = -1;
+      for (var p = 0; p < owned.length; p++) {
+        var c = owned[p];
+        if (used[c.id] || c.role !== role) continue;
+        var score = c.r * 10 + (usedAttr[c.attr] ? 0 : 6);
+        if (score > bestScore) { bestScore = score; best = c; }
+      }
+      if (best) {
+        used[best.id] = true;
+        usedAttr[best.attr] = true;
+        picked.push(best);
+        roles[role] = best;
+      } else {
+        gaps.push(role);
+      }
+    }
+    /* 남는 자리는 보유 캐릭터 중 높은 등급·다른 속성 순으로 채웁니다. */
+    var rest = [];
+    for (var q = 0; q < owned.length; q++) if (!used[owned[q].id]) rest.push(owned[q]);
+    rest.sort(function (a, b) { return b.r - a.r; });
+    var extra = [];
+    for (var e = 0; e < rest.length && picked.length + extra.length < 4; e++) extra.push(rest[e]);
+    var lineup = picked.concat(extra);
+
+    var attrs = {}, five = 0;
+    for (var a = 0; a < lineup.length; a++) {
+      attrs[lineup[a].attr] = true;
+      if (lineup[a].r >= 5) five += 1;
+    }
+    return {
+      lineup: lineup,
+      roles: roles,
+      gaps: gaps,
+      extras: extra,
+      distinctAttr: Object.keys(attrs).length,
+      fiveStars: five
+    };
+  }
+
+  function advIdsOf(list) {
+    var ids = [];
+    for (var i = 0; i < list.length; i++) ids.push(list[i].id);
+    return ids;
+  }
+
+  function advSameParty(ids, target) {
+    if (ids.length !== target.length) return false;
+    var set = {};
+    for (var i = 0; i < ids.length; i++) set[ids[i]] = true;
+    for (var j = 0; j < target.length; j++) if (!set[target[j]]) return false;
+    return true;
+  }
+
+  /* 파티 진단 문장 — 저장된 파티와 추천 구성의 차이를 사실만 적습니다. */
+  function advPartyNotes(snap, plan) {
+    var notes = [];
+    var ids = snap.party || [];
+    if (!ids.length) {
+      notes.push({ t: "저장된 파티가 없습니다 — 아래 추천으로 한 번에 저장할 수 있습니다.", tone: "warn" });
+    } else {
+      var names = [], covered = {}, attrs = {}, unknown = 0;
+      for (var i = 0; i < ids.length; i++) {
+        var c = resolveChar(ids[i]);
+        if (!c) { unknown += 1; names.push(ids[i]); continue; }
+        names.push(c.name + " ★" + c.r);
+        covered[c.role] = true;
+        attrs[c.attr] = true;
+      }
+      notes.push({ t: "지금 저장된 파티: " + names.join(" · ") + " (" + ids.length + "/4)" });
+      if (ids.length < 4) {
+        notes.push({ t: (4 - ids.length) + "자리가 비어 있습니다 — 4인으로 맞추면 역할이 안정됩니다.", tone: "warn" });
+      }
+      var missing = [];
+      for (var r = 0; r < ADV_ROLE_ORDER.length; r++) {
+        if (!covered[ADV_ROLE_ORDER[r]]) missing.push(ROLE[ADV_ROLE_ORDER[r]]);
+      }
+      if (missing.length) {
+        notes.push({ t: missing.join("·") + " 포지션이 없습니다.", tone: "warn" });
+      }
+      var attrCount = Object.keys(attrs).length;
+      if (attrCount <= 2 && ids.length >= 3) {
+        notes.push({ t: "속성이 " + attrCount + "종으로 겹칩니다 — 다른 속성을 섞으면 상성 대응이 쉽습니다." });
+      }
+      if (unknown) {
+        notes.push({ t: "허브에서 저장한 이름 " + unknown + "개는 이 화면에서 역할을 알 수 없습니다." });
+      }
+    }
+
+    for (var g = 0; g < plan.gaps.length; g++) {
+      var role = plan.gaps[g];
+      var fill = ADV_FILL[role];
+      var altName = fill && resolveChar(fill.alt) ? resolveChar(fill.alt).name : "";
+      var msg = ROLE[role] + " 포지션이 비었습니다 — " + (fill ? fill.why : "보유 캐릭터로 채워 보세요");
+      if (altName) msg += ". 가장 가까운 대안은 " + altName + "(★5)입니다";
+      notes.push({ t: msg + ".", tone: "warn" });
+    }
+    if (plan.lineup.length && !plan.gaps.length) {
+      notes.push({ t: "추천 편성은 네 포지션이 모두 찼습니다 — 속성 " + plan.distinctAttr + "종 · ★5 " + plan.fiveStars + "명." });
+    } else if (plan.lineup.length) {
+      notes.push({ t: "지금은 보유 캐릭터 " + plan.lineup.length + "명으로만 편성합니다(부족한 포지션은 위 안내대로 보강)." });
+    }
+    if (plan.lineup.length) {
+      var order = [];
+      for (var r2 = 0; r2 < ADV_ROLE_ORDER.length; r2++) {
+        var cand = plan.roles[ADV_ROLE_ORDER[r2]];
+        if (cand) order.push(cand.name + "(★" + cand.r + ")");
+      }
+      if (order.length) {
+        notes.push({ t: "육성 우선순위: " + order.join(" → ") + " — 딜러 → 제압 → 서포터 → 생존 순으로 재료를 몰아 주면 파티가 먼저 굴러갑니다." });
+      }
+    }
+    return notes;
+  }
+
+  /* ------------------------------------------------------------ 우선순위 */
+  function advActions(snap) {
+    var out = [];
+    var urgent = advCodeGroups(snap.codes.urgent);
+    for (var i = 0; i < urgent.length; i++) {
+      var grp = urgent[i];
+      var score = grp.h <= 12 ? 980 - grp.h * 4 : 880 - (grp.h - 12) * 2;
+      out.push({
+        k: "code",
+        tag: "코드",
+        g: advTagKey(advSlugOfCode(grp.g)),
+        score: score,
+        hours: grp.h,
+        urgent: advUrgency(grp.h),
+        title: grp.label + " 코드 " + (grp.codes.length > 1 ? grp.codes.length + "개 " : "") + "복사",
+        why: advRewardText(grp.rewards) + " · " + advDuration(grp.h) + " 만료",
+        codes: grp.codes.slice(0),
+        href: gameOf(advSlugOfCode(grp.g)).href,
+        hrefLabel: grp.label + " 열기"
+      });
+    }
+
+    /* 점검(maint)만 '지금 할 일'로 올립니다 — 패치·픽업은 아래 루트에 시간순으로 둡니다. */
+    for (var m = 0; m < snap.events.length; m++) {
+      var item = snap.events[m];
+      if (item.ev.t !== "maint") continue;
+      if (item.h > ADV_URGENT_HOURS) continue;
+      var prep = ADV_PREP[item.ev.g] || ADV_PREP[advSlugOfCode(item.ev.g)] || { short: "남은 일일 숙제 정리", detail: "점검 전 일일 보상 수령" };
+      out.push({
+        k: "maint",
+        tag: "점검",
+        g: advTagKey(item.ev.g),
+        score: 760 - item.h,
+        hours: item.h,
+        urgent: advUrgency(item.h),
+        title: advGameLabel(item.ev.g) + " 점검 전 " + prep.short,
+        why: item.ev.title + " · " + advDuration(item.h) + " 시작" + (prep.detail ? " — " + prep.detail : ""),
+        href: gameOf(advSlugOfCode(item.ev.g)).href,
+        hrefLabel: advGameLabel(item.ev.g) + " 열기"
+      });
+    }
+
+    var resetH = snap.resetHours;
+    var dailyBoost = resetH <= 10 ? (10 - resetH) * 12 : 0;
+    for (var d = 0; d < snap.daily.length; d++) {
+      var day = snap.daily[d];
+      var open = [];
+      for (var oi = 0; oi < day.open.length && oi < 2; oi++) open.push(day.open[oi].t);
+      out.push({
+        k: "daily",
+        tag: "일일",
+        g: advTagKey(day.slug),
+        score: 430 + dailyBoost + (snap.favSet[day.slug] ? 10 : 0),
+        hours: resetH,
+        urgent: advUrgency(resetH),
+        title: day.label + " 일일 " + day.left + "개 남음",
+        why: open.join(" · ") + " — 리셋까지 " + advDuration(resetH) + " (체크 " + day.done + "/" + day.total + ")",
+        href: gameOf(day.slug).href,
+        hrefLabel: day.label + " 열기",
+        goto: "tasks"
+      });
+    }
+
+    var weekBoost = snap.weekHours <= 60 ? (60 - snap.weekHours) * 2 : 0;
+    for (var w = 0; w < snap.weekly.length; w++) {
+      var wk = snap.weekly[w];
+      var wopen = [];
+      for (var wi = 0; wi < wk.open.length && wi < 2; wi++) wopen.push(wk.open[wi].t);
+      out.push({
+        k: "weekly",
+        tag: "주간",
+        g: advTagKey(wk.slug),
+        score: 330 + weekBoost,
+        hours: snap.weekHours,
+        urgent: advUrgency(snap.weekHours),
+        title: wk.label + " 주간 " + wk.left + "개 남음",
+        why: wopen.join(" · ") + " — 주간 초기화까지 " + advDuration(snap.weekHours),
+        href: gameOf(wk.slug).href,
+        hrefLabel: wk.label + " 열기",
+        goto: "tasks"
+      });
+    }
+
+    out.sort(function (a, b) {
+      if (b.score !== a.score) return b.score - a.score;
+      var ah = a.hours === null || a.hours === undefined ? 99999 : a.hours;
+      var bh = b.hours === null || b.hours === undefined ? 99999 : b.hours;
+      return ah - bh;
+    });
+    return out;
+  }
+
+  /* 시간에 묶이지 않은 정비 제안 — 우선순위 목록과 따로 보여 줍니다. */
+  function advTips(snap) {
+    var tips = [];
+    if (!state.favs.length) {
+      tips.push({
+        t: "즐겨찾기 게임을 먼저 담아 주세요 — 개요의 '게임 추가'에서 ★를 누르면 비서가 그 게임의 숙제·쿠폰·일정을 함께 봅니다.",
+        goto: "overview"
+      });
+    }
+    var plan = advPartyPlan(snap);
+    if (!snap.owned.length) {
+      tips.push({
+        t: "실버 팰리스 보유 캐릭터를 표시하면 역할 균형 파티와 부족한 포지션을 바로 계산합니다.",
+        goto: "roster"
+      });
+    } else if (plan.gaps.length) {
+      var g0 = plan.gaps[0];
+      var fill = ADV_FILL[g0];
+      tips.push({
+        t: "파티에 " + ROLE[g0] + " 포지션이 비어 있습니다 — " + (fill ? fill.why : "보유 캐릭터로 채워 보세요") + ".",
+        goto: "roster"
+      });
+    }
+    return tips;
+  }
+
+  function advActionButtons(a) {
+    var html = "";
+    if (a.codes) {
+      for (var i = 0; i < a.codes.length; i++) {
+        html += '<button type="button" class="my-code" data-copy="' + esc(a.codes[i]) + '" ' +
+          'aria-label="' + esc(a.codes[i]) + ' 복사" title="눌러서 복사">' + esc(a.codes[i]) + '</button>';
+      }
+    }
+    if (a.href) {
+      html += '<a class="my-btn my-btn--quiet" href="' + esc(a.href) + '">' + esc(a.hrefLabel || "열기") + '</a>';
+    }
+    if (a.goto) {
+      var label = a.goto === "tasks" ? "숙제 탭 열기" : (a.goto === "roster" ? "캐릭터·파티 열기" : "개요 열기");
+      html += '<button type="button" class="my-btn my-btn--quiet" data-adv-goto="' + esc(a.goto) + '">' + label + '</button>';
+    }
+    return html;
+  }
+
+  /* ------------------------------------------------------------- 브리핑 문장 */
+  function advHeadlineHtml(snap) {
+    var parts = [], tail = [];
+    var urgent = advCodeGroups(snap.codes.urgent);
+    if (urgent.length) {
+      parts.push("<b>" + esc(urgent[0].label) + " 코드 " + urgent[0].codes.length + "개</b>가 " + esc(advDuration(urgent[0].h)) + " 만료됩니다");
+    }
+    var maint = null;
+    for (var i = 0; i < snap.events.length; i++) {
+      if (snap.events[i].ev.t === "maint") { maint = snap.events[i]; break; }
+    }
+    if (maint) {
+      parts.push("<b>" + esc(advGameLabel(maint.ev.g)) + " 점검</b>이 " + esc(advDuration(maint.h)) + " 시작합니다");
+    }
+    if (!parts.length) {
+      var soon = advCodeGroups(snap.codes.soon);
+      if (soon.length) {
+        parts.push("마감이 가까운 코드는 <b>" + esc(soon[0].label) + " " + soon[0].codes.length + "개</b>(" + esc(advDuration(soon[0].h)) + ")입니다");
+      } else {
+        parts.push("지금 바로 마감되는 쿠폰은 없습니다");
+      }
+    }
+    if (snap.totalTotal) {
+      tail.push("숙제는 <b>" + snap.leftTotal + "개</b> 남았고 일일 리셋까지 " + esc(advDuration(snap.resetHours)) + "입니다");
+    } else {
+      tail.push("숙제로 켠 게임이 아직 없습니다");
+    }
+    if (snap.owned.length) {
+      var plan = advPartyPlan(snap);
+      if (plan.gaps.length) tail.push("파티에는 <b>" + esc(ROLE[plan.gaps[0]]) + "</b> 포지션이 비어 있습니다");
+      else tail.push("파티는 네 포지션이 모두 채워져 있습니다");
+    } else {
+      tail.push("보유 캐릭터를 표시하면 파티 진단까지 함께 합니다");
+    }
+    var all = parts.concat(tail), s = "";
+    for (var k = 0; k < all.length; k++) s += (k ? " " : "") + all[k] + ".";
+    return s;
+  }
+
+  function advOverviewLine(snap) {
+    var top = [];
+    var urgent = advCodeGroups(snap.codes.urgent);
+    if (urgent.length) {
+      top.push("<b>" + esc(urgent[0].label) + " 코드 " + urgent[0].codes.length + "개</b>가 " + esc(advDuration(urgent[0].h)) + " 만료");
+    }
+    var maint = null;
+    for (var i = 0; i < snap.events.length; i++) {
+      if (snap.events[i].ev.t === "maint") { maint = snap.events[i]; break; }
+    }
+    if (maint) top.push("<b>" + esc(advGameLabel(maint.ev.g)) + " 점검</b> " + esc(advDuration(maint.h)) + " 시작");
+    if (!top.length) top.push("마감 임박 코드 없음");
+    top.push("숙제 <b>" + snap.leftTotal + "/" + snap.totalTotal + "</b> · 일일 리셋 " + esc(advDuration(snap.resetHours)));
+    return top.join(" · ") + ".";
+  }
+
+  /* ----------------------------------------------------------- 플레이 루트 */
+  function advRouteGroups(snap) {
+    var groups = [], index = {};
+    function add(key, at, label, text, tone) {
+      if (!index[key]) {
+        index[key] = { at: at, label: label, items: [] };
+        groups.push(index[key]);
+      }
+      index[key].items.push({ text: text, tone: tone || "" });
+    }
+    var nowLabel = "지금 " + advClock();
+    var urgent = advCodeGroups(snap.codes.urgent);
+    for (var i = 0; i < urgent.length; i++) {
+      add("now", 0, nowLabel, urgent[i].label + " " + urgent[i].codes.join(", ") + " 복사 — " + advDuration(urgent[i].h) + " 만료", "rose");
+    }
+    for (var d = 0; d < snap.daily.length; d++) {
+      var day = snap.daily[d];
+      var first = day.open[0] ? day.open[0].t : "";
+      add("now", 0, nowLabel, day.label + " 일일 " + day.left + "개" + (first ? " — " + first : ""), "");
+    }
+    var resetLabel = "리셋 전 " + advResetTimeLabel();
+    if (snap.daily.length) {
+      var dleft = 0;
+      for (var d2 = 0; d2 < snap.daily.length; d2++) dleft += snap.daily[d2].left;
+      add("reset", snap.resetHours, resetLabel, "일일 항목 " + dleft + "개가 " + advResetTimeLabel() + " KST에 비워집니다 — 그 전에 마무리", "amber");
+    }
+    if (snap.weekly.length) {
+      var wleft = 0;
+      for (var w = 0; w < snap.weekly.length; w++) wleft += snap.weekly[w].left;
+      add("week", snap.weekHours, "이번 주", "주간 항목 " + wleft + "개 · 주간 초기화(월 04:00 KST)까지 " + advDuration(snap.weekHours), "amber");
+    }
+    for (var e = 0; e < snap.events.length; e++) {
+      var item = snap.events[e], ev = item.ev;
+      if (ev.t === "code") continue;
+      if (ev.t === "maint") {
+        var prep = ADV_PREP[ev.g] || ADV_PREP[advSlugOfCode(ev.g)] || { short: "일일 숙제 정리", detail: "" };
+        add("ev_" + ev.id, item.h, eventDateLabel(ev.start),
+          advGameLabel(ev.g) + " 점검 " + advDuration(item.h) + " 시작 — 그 전에 " + prep.short + (prep.detail ? " (" + prep.detail + ")" : ""), "amber");
+      } else {
+        add("ev_" + ev.id, item.h, eventDateLabel(ev.start),
+          advGameLabel(ev.g) + " · " + (TYPE_LABEL[ev.t] || ev.t) + " — " + ev.title + " (" + advDuration(item.h) + ")", "");
+      }
+    }
+    groups.sort(function (a, b) { return a.at - b.at; });
+    return groups;
+  }
+
+  /* --------------------------------------------------------- 다음 추천 게임 */
+  function advNextGames(snap) {
+    var have = {};
+    for (var f = 0; f < state.favs.length; f++) have[state.favs[f].slug] = true;
+    var out = [];
+    function push(slug, why, score) {
+      if (!GAMES[slug] || GAMES[slug].cat !== "game") return;
+      if (have[slug]) return;
+      for (var k = 0; k < out.length; k++) if (out[k].slug === slug) return;
+      out.push({ slug: slug, why: why, score: score });
+    }
+    var pairs = [
+      { need: "genshin", slug: "starrail", why: "원신과 같은 호요버스 턴제라 개척력·주간 보스 루틴이 비슷합니다." },
+      { need: "starrail", slug: "genshin", why: "스타레일과 같은 호요버스라 원석·레진 루틴을 함께 관리할 수 있습니다." },
+      { need: "silver-palace", slug: "wuwa", why: "실버 팰리스처럼 캐릭터 수집과 액션 전투가 중심입니다." },
+      { need: "wuwa", slug: "silver-palace", why: "명조와 결이 비슷한 수집형 액션 — 보유 캐릭터 도감도 함께 씁니다." },
+      { need: "lol", slug: "tft", why: "LoL 챔피언·아이템 지식을 그대로 쓰는 오토배틀러입니다." },
+      { need: "tft", slug: "lol", why: "TFT를 한다면 챔피언·아이템 감각이 그대로 이어집니다." },
+      { need: "pokemon", slug: "sts2", why: "포켓몬 챔피언스처럼 턴·타입 계산을 좋아한다면 카드 덱 빌더도 맞습니다." },
+      { need: "sts2", slug: "pokemon", why: "슬더스2처럼 턴제 계산을 좋아한다면 타입 상성 허브가 맞습니다." }
+    ];
+    for (var i = 0; i < pairs.length; i++) {
+      if (have[pairs[i].need]) push(pairs[i].slug, pairs[i].why, 60);
+    }
+    for (var t = 0; t < snap.games.length; t++) {
+      var slug = snap.games[t];
+      if (have[slug]) continue;
+      push(slug, "숙제로 켜 두었지만 즐겨찾기에는 없습니다 — 담아 두면 개요와 비서가 이 게임을 함께 봅니다.", 70);
+    }
+    var ananta = null;
+    for (var e = 0; e < EVENTS.length; e++) if (EVENTS[e].g === "ananta") ananta = EVENTS[e];
+    push("ananta", ananta
+      ? "무한대(ANANTA) " + eventDateLabel(ananta.start) + " 전 세계 동시 출시 예정 — 지금 담아 두면 출시 소식을 놓치지 않습니다."
+      : "무한대(ANANTA)는 오픈월드 수집형입니다 — 실버 팰리스·명조를 하는 편이라면 지켜볼 만합니다.", 40);
+    out.sort(function (a, b) { return b.score - a.score; });
+    return out.slice(0, 3);
+  }
+
+  /* ------------------------------------------------------------ 질문 칩 답변 */
+  function advAnswerNow(snap, actions) {
+    var html = '<h3>지금 뭐부터 할까?</h3>';
+    var top = [];
+    for (var i = 0; i < actions.length && top.length < 3; i++) {
+      if (actions[i].k === "setup") continue;
+      top.push(actions[i]);
+    }
+    if (!top.length) {
+      return html + '<p>지금 급한 항목이 없습니다. ' +
+        (snap.totalTotal ? "남은 숙제는 " + snap.leftTotal + "개이고 일일 리셋까지 " + esc(advDuration(snap.resetHours)) + "입니다." : "숙제로 켠 게임이 없어 일정만 보고 있습니다.") +
+        '</p>';
+    }
+    html += '<ol class="my-adv-mini">';
+    for (var j = 0; j < top.length; j++) {
+      html += '<li><b>' + (j + 1) + '</b> ' + esc(top[j].title) + ' — ' + esc(top[j].why) + '</li>';
+    }
+    html += '</ol>';
+    html += '<p>마감 시각 · 일일 리셋까지 남은 시간 · 보유 캐릭터를 함께 보고 정한 순서입니다.</p>';
+    var codes = [];
+    for (var c = 0; c < top.length; c++) {
+      if (!top[c].codes) continue;
+      for (var cc = 0; cc < top[c].codes.length; cc++) codes.push(top[c].codes[cc]);
+    }
+    if (codes.length) {
+      html += '<div class="my-adv-btns">';
+      for (var k = 0; k < codes.length; k++) {
+        html += '<button type="button" class="my-code" data-copy="' + esc(codes[k]) + '" aria-label="' + esc(codes[k]) + ' 복사">' + esc(codes[k]) + '</button>';
+      }
+      html += '</div>';
+    }
+    return html;
+  }
+
+  function advAnswerParty(snap) {
+    var html = '<h3>내 실버 팰리스 파티 진단</h3>';
+    var plan = advPartyPlan(snap);
+    if (!snap.owned.length) {
+      return html + '<p>보유 캐릭터가 아직 없습니다. 캐릭터·파티 탭에서 보유 중인 캐릭터를 눌러 주면 역할 균형 파티를 계산해 드립니다.</p>' +
+        '<div class="my-adv-btns"><button type="button" class="my-btn" data-adv-goto="roster">캐릭터·파티 열기</button></div>';
+    }
+    var notes = advPartyNotes(snap, plan);
+    html += '<ul class="my-adv-notes">';
+    for (var i = 0; i < notes.length; i++) {
+      html += '<li' + (notes[i].tone ? ' data-tone="' + esc(notes[i].tone) + '"' : '') + '>' + esc(notes[i].t) + '</li>';
+    }
+    html += '</ul>';
+    var names = [];
+    for (var j = 0; j < plan.lineup.length; j++) names.push(plan.lineup[j].name + "(" + ROLE[plan.lineup[j].role] + ")");
+    html += '<p>추천 편성: ' + esc(names.join(" · ")) + ' — ' +
+      (plan.gaps.length ? esc(plan.gaps.length + "개 포지션은 보유 캐릭터로 채우지 못했습니다.") : "네 포지션이 모두 찼습니다.") + '</p>';
+    html += '<div class="my-adv-btns"><button type="button" class="my-btn" data-adv-apply-party>이 파티 적용</button></div>';
+    return html;
+  }
+
+  function advAnswerCodes(snap) {
+    var html = '<h3>놓치기 쉬운 쿠폰·일정</h3>';
+    var urgent = advCodeGroups(snap.codes.urgent);
+    if (urgent.length) {
+      html += '<p>48시간 안에 마감되는 미사용 코드가 ' + snap.codes.urgent.length + '개 있습니다.</p><ul class="my-adv-mini">';
+      for (var i = 0; i < urgent.length; i++) {
+        html += '<li>' + esc(urgent[i].label) + ' ' + esc(urgent[i].codes.join(", ")) + ' — ' + esc(advDuration(urgent[i].h)) + ' 만료</li>';
+      }
+      html += '</ul><div class="my-adv-btns">';
+      for (var u = 0; u < urgent.length; u++) {
+        for (var c = 0; c < urgent[u].codes.length; c++) {
+          html += '<button type="button" class="my-code" data-copy="' + esc(urgent[u].codes[c]) + '" aria-label="' + esc(urgent[u].codes[c]) + ' 복사">' + esc(urgent[u].codes[c]) + '</button>';
+        }
+      }
+      html += '</div>';
+    } else {
+      html += '<p>48시간 안에 마감되는 미사용 코드는 없습니다.</p>';
+    }
+    var soon = advCodeGroups(snap.codes.soon);
+    if (soon.length) {
+      html += '<p style="margin-top:8px">7일 안 마감:</p><ul class="my-adv-mini">';
+      for (var s = 0; s < soon.length; s++) {
+        html += '<li>' + esc(soon[s].label) + ' ' + esc(soon[s].codes.join(", ")) + ' — ' + esc(advDuration(soon[s].h)) + ' 만료</li>';
+      }
+      html += '</ul>';
+    }
+    var evs = [];
+    for (var e = 0; e < snap.events.length; e++) if (snap.events[e].ev.t !== "code") evs.push(snap.events[e]);
+    if (evs.length) {
+      html += '<p style="margin-top:8px">7일 안 일정:</p><ul class="my-adv-mini">';
+      for (var v = 0; v < evs.length; v++) {
+        html += '<li>' + esc(eventDateLabel(evs[v].ev.start)) + ' ' + esc(evs[v].ev.title) + ' (' + esc(advDuration(evs[v].h)) + ')</li>';
+      }
+      html += '</ul>';
+    } else {
+      html += '<p style="margin-top:8px">7일 안에 잡힌 점검·패치·마감 일정은 없습니다.</p>';
+    }
+    return html;
+  }
+
+  function advAnswerNext(snap) {
+    var html = '<h3>다음 추천 게임</h3>';
+    var list = advNextGames(snap);
+    if (!list.length) {
+      return html + '<p>지금 즐겨찾기 범위에서는 더 담을 만한 게임을 찾지 못했습니다. NEXA 게임 목록에서 직접 둘러보세요.</p>';
+    }
+    html += '<ul class="my-adv-notes">';
+    for (var i = 0; i < list.length; i++) {
+      html += '<li><b>' + esc(gameOf(list[i].slug).name) + '</b> — ' + esc(list[i].why) + '</li>';
+    }
+    html += '</ul><div class="my-adv-btns">';
+    for (var j = 0; j < list.length; j++) {
+      html += '<button type="button" class="my-btn my-btn--quiet" data-fav-toggle="' + esc(list[j].slug) + '">' +
+        esc(gameOf(list[j].slug).short) + ' 담기</button>';
+    }
+    html += '</div><p>즐겨찾기 · 숙제로 켠 게임 · 보유 캐릭터를 규칙으로 비교한 결과입니다(외부 추천 API를 쓰지 않습니다).</p>';
+    return html;
+  }
+
+  function advAnswerHtml(chip, snap, actions) {
+    if (chip === "now") return advAnswerNow(snap, actions);
+    if (chip === "party") return advAnswerParty(snap);
+    if (chip === "codes") return advAnswerCodes(snap);
+    if (chip === "next") return advAnswerNext(snap);
+    return "";
+  }
+
+  /* ----------------------------------------------------------------- 렌더 */
+  function advChipButtons() {
+    var html = "";
+    for (var i = 0; i < ADV_CHIPS.length; i++) {
+      var chip = ADV_CHIPS[i];
+      html += '<button type="button" class="my-adv-chip" data-adv-chip="' + esc(chip.k) + '" ' +
+        'aria-pressed="' + (state.advChip === chip.k ? "true" : "false") + '">' + esc(chip.t) + '</button>';
+    }
+    return html;
+  }
+
+  function renderAdvChips() {
+    var box = $("adv-chips");
+    if (box) box.innerHTML = advChipButtons();
+  }
+
+  function renderAdvAnswer(snap) {
+    var box = $("adv-answer-body");
+    var idle = $("adv-answer-idle");
+    if (!box) return;
+    var html = "";
+    if (state.advChip) {
+      var s = snap || advSnapshot();
+      html = advAnswerHtml(state.advChip, s, advActions(s));
+    }
+    box.innerHTML = html;
+    box.hidden = !html;
+    if (idle) idle.hidden = !!html;
+  }
+
+  function setAdvChip(chip) {
+    state.advChip = state.advChip === chip ? "" : chip;
+    renderAdvChips();
+    renderAdvAnswer(advSnapshot());
+  }
+
+  function renderAdvHeadline(snap) {
+    var el = $("adv-headline");
+    if (el) el.innerHTML = advHeadlineHtml(snap);
+    var stats = $("adv-stats");
+    if (stats) {
+      stats.innerHTML =
+        '<span class="my-adv-stat">즐겨찾기 <b>' + state.favs.length + '</b></span>' +
+        '<span class="my-adv-stat">보유 캐릭터 <b>' + snap.owned.length + '/' + SP_ROSTER.length + '</b></span>' +
+        '<span class="my-adv-stat">남은 숙제 <b>' + snap.leftTotal + '/' + snap.totalTotal + '</b></span>' +
+        '<span class="my-adv-stat">임박 코드 <b>' + snap.codes.urgent.length + '</b></span>' +
+        '<span class="my-adv-stat">7일 일정 <b>' + snap.events.length + '</b></span>';
+    }
+  }
+
+  function renderAdvActions(actions, snap) {
+    var box = $("adv-actions"), empty = $("adv-actions-empty");
+    setText("adv-action-count", actions.length);
+    if (!box) return;
+    var html = "", shown = 0;
+    for (var i = 0; i < actions.length && shown < ADV_ACTION_LIMIT; i++) {
+      var a = actions[i];
+      shown += 1;
+      html += '<li class="my-adv-act">' +
+        '<span class="my-adv-rank" aria-hidden="true">' + shown + '</span>' +
+        '<div class="my-adv-body">' +
+          '<div class="my-adv-top">' +
+            (a.g ? '<span class="gtag" data-g="' + esc(a.g) + '">' + esc(advGameLabel(a.g)) + '</span>' : '') +
+            '<span class="my-adv-tag" data-k="' + esc(a.k) + '">' + esc(a.tag) + '</span>' +
+            (a.hours === null || a.hours === undefined ? '' :
+              '<span class="my-dday" data-u="' + esc(a.urgent || '') + '">' + esc(advDuration(a.hours)) + '</span>') +
+          '</div>' +
+          '<p class="my-adv-title">' + esc(a.title) + '</p>' +
+          '<p class="my-adv-why">' + esc(a.why) + '</p>' +
+          '<div class="my-adv-btns">' + advActionButtons(a) + '</div>' +
+        '</div>' +
+      '</li>';
+    }
+    box.innerHTML = html;
+    if (empty) empty.hidden = actions.length > 0;
+    var more = $("adv-actions-more");
+    if (more) {
+      more.hidden = actions.length <= ADV_ACTION_LIMIT;
+      more.textContent = actions.length > ADV_ACTION_LIMIT
+        ? "상위 " + ADV_ACTION_LIMIT + "건만 표시합니다 — 나머지 " + (actions.length - ADV_ACTION_LIMIT) + "건은 숙제·쿠폰 탭에서 확인할 수 있습니다."
+        : "";
+    }
+    var tipsBox = $("adv-tips");
+    if (tipsBox) {
+      var tips = advTips(snap || advSnapshot());
+      var th = "";
+      for (var t = 0; t < tips.length; t++) {
+        th += '<li>' + esc(tips[t].t) + ' <button type="button" class="my-btn my-btn--quiet" data-adv-goto="' +
+          esc(tips[t].goto) + '">' + (tips[t].goto === "roster" ? "캐릭터·파티 열기" : "개요 열기") + '</button></li>';
+      }
+      tipsBox.innerHTML = th;
+      tipsBox.hidden = !th;
+    }
+  }
+
+  function advCodeRow(grp, tone) {
+    var codesHtml = "";
+    for (var i = 0; i < grp.codes.length; i++) {
+      codesHtml += '<button type="button" class="my-code" data-copy="' + esc(grp.codes[i]) + '" ' +
+        'aria-label="' + esc(grp.codes[i]) + ' 복사" title="눌러서 복사">' + esc(grp.codes[i]) + '</button> ';
+    }
+    var rewards = [];
+    for (var r = 0; r < grp.rewards.length; r++) rewards.push(grp.rewards[r]);
+    return '<li class="my-item my-item--box">' +
+      '<div class="my-item-top">' +
+        '<span class="gtag" data-g="' + esc(advTagKey(advSlugOfCode(grp.g))) + '">' + esc(grp.label) + '</span>' +
+        '<span class="my-dday" data-u="' + (tone === "urgent" ? "urgent" : "soon") + '">' + esc(advDuration(grp.h)) + '</span>' +
+      '</div>' +
+      '<div class="my-item-top my-adv-coderow">' + codesHtml + '</div>' +
+      '<p class="my-sub">' + esc(advRewardText(rewards)) + ' · ' + esc(grp.ends ? endsLabel(grp.ends) : "만료일 미공지") + '</p>' +
+    '</li>';
+  }
+
+  function renderAdvEvents(snap) {
+    var box = $("adv-events"), empty = $("adv-events-empty");
+    if (!box) return;
+    var html = "";
+    for (var i = 0; i < snap.events.length; i++) {
+      var item = snap.events[i], ev = item.ev;
+      if (ev.t === "code") continue;
+      html += '<li class="my-item my-item--box">' +
+        '<div class="my-item-top">' +
+          '<span class="gtag" data-g="' + esc(advTagKey(ev.g)) + '">' + esc(advGameLabel(ev.g)) + '</span>' +
+          '<span class="ttag" data-t="' + esc(ev.t) + '">' + esc(TYPE_LABEL[ev.t] || ev.t) + '</span>' +
+          '<span class="my-meta mono">' + esc(eventDateLabel(ev.start)) + '</span>' +
+          '<span class="my-dday" data-u="' + esc(advUrgency(item.h)) + '">' + esc(advDuration(item.h)) + '</span>' +
+        '</div>' +
+        '<p class="my-sub">' + esc(ev.title) + '</p>' +
+      '</li>';
+    }
+    box.innerHTML = html;
+    if (empty) empty.hidden = html !== "";
+  }
+
+  function renderAdvCodes(snap) {
+    var box = $("adv-codes"), empty = $("adv-codes-empty");
+    var soonBox = $("adv-codes-soon"), soonNote = $("adv-codes-soon-note");
+    var urgent = advCodeGroups(snap.codes.urgent);
+    var soon = advCodeGroups(snap.codes.soon);
+    setText("adv-code-count", snap.codes.urgent.length + snap.codes.soon.length);
+    var html = "";
+    for (var i = 0; i < urgent.length; i++) html += advCodeRow(urgent[i], "urgent");
+    if (box) { box.innerHTML = html; box.hidden = !html; }
+    if (empty) empty.hidden = !!html;
+    var sHtml = "";
+    for (var j = 0; j < soon.length; j++) sHtml += advCodeRow(soon[j], "soon");
+    if (soonBox) { soonBox.innerHTML = sHtml; soonBox.hidden = !sHtml; }
+    if (soonNote) {
+      soonNote.hidden = !sHtml;
+      soonNote.textContent = sHtml ? "7일 안에 마감되는 코드입니다 — 급하지 않지만 한 번에 복사해 두면 좋습니다." : "";
+    }
+    renderAdvEvents(snap);
+  }
+
+  function renderAdvParty(snap) {
+    var rolesBox = $("adv-roles"), planBox = $("adv-plan"), notesBox = $("adv-party-notes");
+    var empty = $("adv-party-empty"), apply = $("adv-apply"), note = $("adv-plan-note");
+    var plan = advPartyPlan(snap);
+    var ids = advIdsOf(plan.lineup);
+    setText("adv-party-count", plan.lineup.length + " / 4");
+    if (empty) empty.hidden = plan.lineup.length > 0;
+
+    if (rolesBox) {
+      var rh = "";
+      for (var i = 0; i < ADV_ROLE_ORDER.length; i++) {
+        var role = ADV_ROLE_ORDER[i];
+        var who = plan.roles[role];
+        rh += '<span class="my-adv-role" data-on="' + (who ? "true" : "false") + '">' +
+          '<b>' + esc(ROLE[role]) + '</b>' + (who ? esc(who.name) : "없음") + '</span>';
+      }
+      rolesBox.innerHTML = rh;
+      rolesBox.hidden = plan.lineup.length === 0;
+    }
+
+    if (planBox) {
+      var sh = "";
+      var extraSet = {};
+      for (var x = 0; x < plan.extras.length; x++) extraSet[plan.extras[x].id] = true;
+      for (var s = 0; s < 4; s++) {
+        var c = plan.lineup[s];
+        if (c) {
+          var attr = ATTR[c.attr] || { ko: "—", color: "#a78bfa" };
+          sh += '<div class="my-adv-slot" data-empty="false">' +
+            '<b><em>★' + c.r + '</em> ' + esc(c.name) + '</b>' +
+            '<span><i style="background:' + esc(attr.color) + '"></i>' + esc(attr.ko) + ' · ' + esc(ROLE[c.role]) +
+              (extraSet[c.id] ? ' · 대체' : '') + '</span>' +
+          '</div>';
+        } else {
+          sh += '<div class="my-adv-slot" data-empty="true"><b>' + (s + 1) + '번 자리</b><span>보유 캐릭터 없음</span></div>';
+        }
+      }
+      planBox.innerHTML = sh;
+      planBox.hidden = plan.lineup.length === 0;
+    }
+
+    var same = ids.length > 0 && advSameParty(snap.party, ids);
+    if (apply) {
+      apply.disabled = !ids.length || same;
+      apply.textContent = same ? "이미 적용됨" : "이 파티 적용";
+    }
+    if (note) {
+      note.textContent = ids.length
+        ? (same ? "저장된 파티와 같은 구성입니다" : "보유 " + snap.owned.length + "명 중 역할 우선으로 고른 구성")
+        : "보유 캐릭터 없음";
+    }
+
+    if (notesBox) {
+      var notes = advPartyNotes(snap, plan);
+      var nh = "";
+      for (var n = 0; n < notes.length; n++) {
+        nh += '<li' + (notes[n].tone ? ' data-tone="' + esc(notes[n].tone) + '"' : '') + '>' + esc(notes[n].t) + '</li>';
+      }
+      notesBox.innerHTML = nh;
+      notesBox.hidden = !nh;
+    }
+  }
+
+  function renderAdvRoute(snap) {
+    var box = $("adv-route"), empty = $("adv-route-empty");
+    var groups = advRouteGroups(snap);
+    setText("adv-route-count", groups.length);
+    if (!box) return;
+    var html = "", steps = 0;
+    for (var i = 0; i < groups.length; i++) {
+      var g = groups[i], items = "";
+      for (var j = 0; j < g.items.length; j++) {
+        items += '<li' + (g.items[j].tone ? ' data-tone="' + esc(g.items[j].tone) + '"' : '') + '>' + esc(g.items[j].text) + '</li>';
+        steps += 1;
+      }
+      html += '<li class="my-adv-step"><span class="my-adv-when">' + esc(g.label) + '</span>' +
+        '<ul class="my-adv-steps">' + items + '</ul></li>';
+    }
+    box.innerHTML = html;
+    if (empty) empty.hidden = steps > 0;
+  }
+
+  function renderAdvOverview(actions, snap) {
+    var line = $("adv-ov-line"), list = $("adv-ov-list"), empty = $("adv-ov-empty");
+    setText("adv-ov-badge", actions.length ? "지금 " + actions.length + "건" : "쾌적");
+    if (line) line.innerHTML = advOverviewLine(snap);
+    if (list) {
+      var html = "";
+      for (var i = 0; i < actions.length && i < 3; i++) {
+        html += '<li><b>' + (i + 1) + '</b> ' + esc(actions[i].title) + '<span>' + esc(actions[i].why) + '</span></li>';
+      }
+      list.innerHTML = html;
+      list.hidden = !html;
+    }
+    if (empty) empty.hidden = actions.length > 0;
+  }
+
+  function renderAdvisor() {
+    var snap = advSnapshot();
+    var actions = advActions(snap);
+    renderAdvChips();
+    renderAdvHeadline(snap);
+    renderAdvActions(actions, snap);
+    renderAdvCodes(snap);
+    renderAdvParty(snap);
+    renderAdvRoute(snap);
+    renderAdvOverview(actions, snap);
+    renderAdvAnswer(snap);
+    setText("adv-score", actions.length ? "우선 " + actions.length + "건" : "우선 0건");
+    setText("tab-n-advisor", actions.length ? actions.length : "—");
+    setText("adv-stamp", "KST " + advClock() + " 기준 · 이 브라우저에서 계산");
+  }
+
+  /* 추천 파티를 내 파티(nexa:sp:party:v1)에 바로 저장합니다. */
+  function applyAdvParty() {
+    var snap = advSnapshot();
+    var plan = advPartyPlan(snap);
+    var ids = advIdsOf(plan.lineup);
+    if (!ids.length) {
+      showToast("보유 캐릭터를 먼저 표시해 주세요.");
+      return;
+    }
+    if (!saveParty(ids)) {
+      showToast("이 브라우저에 저장할 수 없습니다.");
+      return;
+    }
+    renderParty();
+    renderAdvisor();
+    showToast("추천 파티 " + ids.length + "명을 내 파티에 저장했습니다. 실버 팰리스 허브에도 함께 보입니다.");
   }
 
   /* ================================================================ 동작 */
@@ -1998,6 +3258,7 @@
     renderFavs();
     renderKpis();
     if (!Object.keys(state.tasks.games).length) loadTasks();
+    renderAdvisor();
   }
 
   function removeVisit(slug) {
@@ -2034,6 +3295,7 @@
     renderOverviewTasks();
     renderRail();
     renderKpis();
+    renderAdvisor();
   }
 
   function toggleTaskGame(slug) {
@@ -2048,6 +3310,7 @@
     renderKpis();
     renderCodes();
     renderOverviewCodes();
+    renderAdvisor();
   }
 
   function setResetMode(mode) {
@@ -2061,6 +3324,7 @@
     renderRail();
     renderEvents();
     renderKpis();
+    renderAdvisor();
     showToast("리셋 기준을 " + (mode === "00" ? "자정" : "04:00") + "(KST)으로 바꿨습니다.");
   }
 
@@ -2072,6 +3336,7 @@
     renderOverviewTasks();
     renderRail();
     renderKpis();
+    renderAdvisor();
     showToast("오늘·이번 주 체크를 비웠습니다.");
   }
 
@@ -2094,6 +3359,7 @@
     renderRoster();
     renderParty();
     renderKpis();
+    renderAdvisor();
   }
 
   function clearRoster() {
@@ -2102,6 +3368,7 @@
     renderRoster();
     renderParty();
     renderKpis();
+    renderAdvisor();
     showToast("보유 표시를 모두 해제했습니다.");
   }
 
@@ -2126,6 +3393,7 @@
       return;
     }
     renderPartySavedOnly();
+    renderAdvisor();
   }
 
   function renderPartySavedOnly() {
@@ -2142,6 +3410,7 @@
     var ids = partySlotIds();
     var ok = saveParty(ids);
     renderParty();
+    renderAdvisor();
     if (ok) showToast("내 파티를 저장했습니다. 실버 팰리스 허브에서도 함께 보입니다.");
     else showToast("이 브라우저에 저장할 수 없습니다.");
   }
@@ -2150,6 +3419,7 @@
     state.party.members = [];
     saveParty([]);
     renderParty();
+    renderAdvisor();
     showToast("파티를 비웠습니다.");
   }
 
@@ -2166,6 +3436,7 @@
     renderCodes();
     renderOverviewCodes();
     renderKpis();
+    renderAdvisor();
     if (checked) showToast("사용 완료로 기록했습니다. 코드 센터에도 반영됩니다.");
   }
 
@@ -2266,6 +3537,14 @@
     if (attr) { event.preventDefault(); copyText(attr); return; }
     attr = node.getAttribute("data-code-filter");
     if (attr) { event.preventDefault(); setCodeFilter(attr); return; }
+    attr = node.getAttribute("data-adv-chip");
+    if (attr) { event.preventDefault(); setAdvChip(attr); return; }
+    attr = node.getAttribute("data-adv-goto");
+    if (attr) { event.preventDefault(); window.setTab(attr); return; }
+    if (node.hasAttribute("data-adv-apply-party")) { event.preventDefault(); applyAdvParty(); return; }
+    if (node.hasAttribute("data-adv-refresh")) {
+      event.preventDefault(); renderAdvisor(); showToast("지금 기록으로 다시 계산했습니다."); return;
+    }
   });
 
   document.addEventListener("change", function (event) {
@@ -2316,7 +3595,7 @@
   window.addEventListener("pageshow", function () { refreshFromStorage(); });
 
   window.setTab = function (name) {
-    var names = ["overview", "tasks", "roster", "codes"];
+    var names = ["overview", "tasks", "roster", "codes", "advisor"];
     for (var i = 0; i < names.length; i++) {
       var tab = $("tab-" + names[i]);
       var panel = $("panel-" + names[i]);
@@ -2324,6 +3603,7 @@
       if (tab) tab.setAttribute("aria-selected", on ? "true" : "false");
       if (panel) panel.hidden = !on;
     }
+    if (name === "advisor") renderAdvisor();
     if (window.history && window.history.replaceState) {
       window.history.replaceState(null, "", "#tab-" + name);
     }
@@ -2345,7 +3625,7 @@
   renderAll();
 
   var hash = (window.location.hash || "").replace("#", "");
-  if (/^tab-(overview|tasks|roster|codes)$/.test(hash)) window.setTab(hash.replace("tab-", ""));
+  if (/^tab-(overview|tasks|roster|codes|advisor)$/.test(hash)) window.setTab(hash.replace("tab-", ""));
   else window.setTab("overview");
 
   /* 1분마다 리셋 카운트다운만 갱신합니다(목록을 다시 그려 체크 중인 포커스를 잃지 않도록). */
@@ -2356,6 +3636,7 @@
       renderOverviewTasks();
       renderRail();
       renderKpis();
+      renderAdvisor();
       return;
     }
     if (!state.tasks) return;
@@ -2363,11 +3644,12 @@
     setText("task-period", label);
     setText("ov-period", label);
     setText("reset-next", resetCountdownText(resetHour()));
+    setText("adv-stamp", "KST " + advClock() + " 기준 · 이 브라우저에서 계산");
   }
 
   window.setInterval(tickClock, 60000);
 })();
 </script>
-<script src="/assets/js/chrome.js?v=ab6ece6ee1" defer></script>
+<script src="/assets/js/chrome.js?v=8450130683" defer></script>
 </body>
 </html>

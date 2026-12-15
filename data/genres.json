@@ -47,7 +47,8 @@
       "games": [
         { "slug": "codes" },
         { "slug": "calendar" },
-        { "slug": "my" }
+        { "slug": "my" },
+        { "slug": "feed" }
       ]
     }
   ],

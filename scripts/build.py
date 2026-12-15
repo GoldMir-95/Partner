@@ -76,6 +76,25 @@ GAME_SEARCH_ALIASES = {
 # 게임별 대표 이미지 — site/static/img/games/<slug>.webp 한 장씩. 없으면 카드가 글자 타일로 물러납니다.
 COVER_DIR = "img/games"
 
+# NEXA 독자 심볼·공용 OG 이미지 — 모든 페이지(독립 허브 포함)가 같은 파일을 씁니다.
+# nexa-mark.svg·favicon.svg 는 scripts/nexa_mark.py, og-default.png 는 scripts/make_og.py 가 만듭니다.
+BRAND_MARK_PATH = "/assets/img/nexa-mark.svg"
+FAVICON_PATH = "/assets/img/favicon.svg"
+APPLE_TOUCH_ICON_PATH = "/assets/img/apple-touch-icon.png"
+OG_IMAGE_DEFAULT = "/assets/img/og-default.png"
+# config.json 의 og_image_path 가 예전 기본값(og.png)이거나 비어 있으면 새 기본값을 씁니다.
+OG_IMAGE_LEGACY = ("", "/assets/img/og.png", "assets/img/og.png")
+OG_IMAGE_LEGACY_ALIAS = "/assets/img/og.png"
+
+# site/extra/ 독립 허브는 공통 템플릿을 쓰지 않으므로, build_extra() 가 아래 마크업을 같은 모양으로 바꿔 넣습니다.
+BRAND_MARK_OLD = '<span class="nx-brand-mark" aria-hidden="true">N</span>'
+BRAND_MARK_NEW = ('<span class="nx-brand-mark" aria-hidden="true">'
+                  f'<img src="{{{{BASE}}}}{BRAND_MARK_PATH}" alt="" width="28" height="28" decoding="async">'
+                  '</span>')
+ICON_LINK_OLD = f'<link rel="icon" href="{{{{BASE}}}}{FAVICON_PATH}" type="image/svg+xml">'
+ICON_LINK_NEW = (ICON_LINK_OLD +
+                 f'\n<link rel="apple-touch-icon" href="{{{{BASE}}}}{APPLE_TOUCH_ICON_PATH}">')
+
 # 게임 상태(game) ≠ 데이터 상태(data). 두 값을 따로 적어 카드·출시 일정·상세가 같은 값을 쓰게 합니다.
 STATE_GAME_VALUES = ("live", "upcoming", "prereg")
 STATE_DATA_VALUES = ("live", "preview")
@@ -86,7 +105,7 @@ UPDATED_WINDOW_DAYS = 2
 # 게임 타이틀이 아니라 NEXA 가 직접 굴리는 플랫폼 도구 — 홈 통계의 '게임' 수,
 # 킥커의 타이틀 수, '출시 일정' 표에서 제외합니다(카드·검색·네비에는 그대로 노출).
 # 카드의 상태 표기도 게임과 다릅니다 — '도구 · 상시 운영' / '데이터 · 실시간·정기 갱신'.
-PLATFORM_TOOLS = ("codes", "calendar", "my")
+PLATFORM_TOOLS = ("codes", "calendar", "my", "feed")
 
 # NEXA 공통 틀을 쓰지 않고 site/extra/ 에 통째로 두는 독립 허브 앱.
 # build_extra() 가 dist/ 루트로 복사하며 {{ORIGIN}}·{{BASE}} 자리표시자를 실제 값으로 바꿉니다.
@@ -250,6 +269,19 @@ EXTRA_APPS = {
             ("hub.my.mod.tasks", "#tab-tasks"),
             ("hub.my.mod.roster", "#tab-roster"),
             ("hub.my.mod.codes", "#tab-codes"),
+        ],
+    },
+    "feed": {
+        "lang": "ko", "sitemap": True, "label_key": "nav.feed",
+        "title_en": "Update Feed",
+        "release_note_key": "hub.feed.note",
+        "accent": "#3ddc97",
+        "mark": "FD",
+        # mods 의 #앵커는 site/extra/feed/index.html 의 탭 버튼 id 와 같아야 합니다.
+        "mods": [
+            ("hub.feed.mod.timeline", "#tab-all"),
+            ("hub.feed.mod.week", "#tab-week"),
+            ("hub.feed.mod.game", "#tab-game"),
         ],
     },
 }
@@ -988,6 +1020,16 @@ class Site:
     def asset_url(self, path: str) -> str:
         return f"{self.base_path}/{path.lstrip('/')}"
 
+    def og_image_path(self) -> str:
+        """공용 OG 대표 이미지 경로 — config.json 이 예전 기본값이면 새 기본값(og-default.png)."""
+        configured = str(self.config.get("og_image_path") or "").strip()
+        if configured in OG_IMAGE_LEGACY:
+            return OG_IMAGE_DEFAULT
+        return configured if configured.startswith("/") else "/" + configured
+
+    def og_image_url(self) -> str:
+        return f"{self.origin}{self.asset_url(self.og_image_path())}"
+
     def url_by_lang(self, build) -> dict[str, str]:
         return {lang: build(lang) for lang in self.languages}
 
@@ -1508,7 +1550,7 @@ class Site:
             die(f"{page}: title/description 이 비었습니다.")
         urls = urls or self.url_by_lang(lambda other: self.url(other, game, page))
         canonical = f"{self.origin}{urls[lang]}"
-        og_image = self.config.get("og_image_path", "/assets/img/og.png")
+        og_image = self.og_image_path()
         values = {
             "HTML_LANG": HTML_LANGS.get(lang, lang),
             "LANG": lang,
@@ -3542,9 +3584,11 @@ class Site:
 <meta property="og:type" content="website">
 <meta property="og:title" content="{esc(self.site_name)}">
 <meta property="og:description" content="{esc(self.P.get("meta.hub.desc", self.default_lang))}">
-<meta property="og:image" content="{self.origin}{self.asset_url(self.config.get("og_image_path", "/assets/img/og.png"))}">
+<meta property="og:image" content="{self.og_image_url()}">
 <meta property="og:url" content="{self.abs_url(self.default_lang, None, "hub")}">
 <link rel="canonical" href="{self.abs_url(self.default_lang, None, "hub")}">
+<link rel="icon" href="{self.asset_url(FAVICON_PATH)}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{self.asset_url(APPLE_TOUCH_ICON_PATH)}">
 <noscript><meta http-equiv="refresh" content="0; url={self.url(self.default_lang, None, "hub")}"></noscript>
 {self.hreflang_links(root_urls)}
 <style>body{{margin:0;background:#08090f;color:#e9edf7;font:16px/1.6 -apple-system,"Noto Sans KR",sans-serif;display:grid;place-items:center;min-height:100vh}}
@@ -3580,6 +3624,13 @@ ul{{list-style:none;padding:0;display:flex;gap:1rem}} a{{color:#ff2e63;text-deco
 <title>{esc(game.title(self.default_lang))} · {esc(self.site_name)}</title>
 <meta name="description" content="{esc(self.page_description(game, "home", self.default_lang))}">
 <meta name="robots" content="noindex,follow">
+<link rel="icon" href="{self.asset_url(FAVICON_PATH)}" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{esc(self.site_name)}">
+<meta property="og:title" content="{esc(game.title(self.default_lang))} · {esc(self.site_name)}">
+<meta property="og:description" content="{esc(self.page_description(game, "home", self.default_lang))}">
+<meta property="og:url" content="{self.abs_url(self.default_lang, game, "home")}">
+<meta property="og:image" content="{self.og_image_url()}">
 <noscript><meta http-equiv="refresh" content="0; url={self.url(self.default_lang, game, "home")}"></noscript>
 <link rel="canonical" href="{self.abs_url(self.default_lang, game, "home")}">
 {self.hreflang_links(game_urls)}
@@ -3947,6 +3998,19 @@ ul{{list-style:none;padding:0;display:flex;gap:1rem}} a{{color:{esc(game.theme_v
             return text
         return text[:close] + self.comments_section(lang, heading_id="nx-comments-title") + text[close:]
 
+    def unify_brand_assets(self, text: str) -> str:
+        """독립 허브 HTML 의 글자 로고·OG 주소를 NEXA 독자 심볼로 바꿉니다.
+
+        site/extra/ 파일은 다른 작업이 함께 쓰므로 직접 고치지 않습니다.
+        여기서 바꾸는 것은 빌드 결과(dist/)뿐입니다.
+        """
+        text = text.replace(BRAND_MARK_OLD, BRAND_MARK_NEW)
+        text = text.replace(ICON_LINK_OLD, ICON_LINK_NEW)
+        # OG 대표 이미지 — 옛 주소(og.png)를 쓰는 허브도 새 공용 이미지를 가리키게 합니다.
+        for old in (f"{{{{BASE}}}}{OG_IMAGE_LEGACY_ALIAS}", f"{{{{ORIGIN}}}}{{{{BASE}}}}{OG_IMAGE_LEGACY_ALIAS}"):
+            text = text.replace(old, old.replace(OG_IMAGE_LEGACY_ALIAS, OG_IMAGE_DEFAULT))
+        return text
+
     def build_extra(self) -> int:
         """site/extra/ 아래 파일을 dist/ 루트로 복사하고 자리표시자를 치환합니다.
 
@@ -3976,6 +4040,9 @@ ul{{list-style:none;padding:0;display:flex;gap:1rem}} a{{color:{esc(game.theme_v
                 slug = rel.split("/")[0]
                 lang = EXTRA_APPS[slug].get("lang", self.default_lang)
                 text = text.replace("{{NAV}}", self.nav(lang, slug, None))
+            # 독립 허브의 상단 로고·파비콘·OG 이미지를 본체와 같은 NEXA 심볼로 맞춥니다.
+            # (site/extra/ 원본은 건드리지 않고, 빌드 결과만 바꿉니다.)
+            text = self.unify_brand_assets(text)
             if rel.endswith(".html"):
                 lang = EXTRA_APPS.get(rel.split("/")[0], {}).get("lang", lang)
                 text = self.extra_comments(text, lang)
@@ -4004,7 +4071,15 @@ ul{{list-style:none;padding:0;display:flex;gap:1rem}} a{{color:{esc(game.theme_v
         if dst.exists():
             shutil.rmtree(dst)
         shutil.copytree(src, dst)
+        self.write_og_alias(dst)
         return sum(1 for p in dst.rglob("*") if p.is_file())
+
+    def write_og_alias(self, dst: Path) -> None:
+        """옛 OG 주소(/assets/img/og.png)로 이미 공유된 링크가 404 가 되지 않게 별칭을 둡니다."""
+        canonical = dst / OG_IMAGE_DEFAULT.lstrip("/").removeprefix("assets/")
+        alias = dst / OG_IMAGE_LEGACY_ALIAS.lstrip("/").removeprefix("assets/")
+        if canonical.exists() and not alias.exists():
+            shutil.copyfile(canonical, alias)
 
 
 # --------------------------------------------------------------------------- #

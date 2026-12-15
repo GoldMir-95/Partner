@@ -1103,6 +1103,84 @@
           ]
         }
       ]
+    },
+    "feed": {
+      "name": {
+        "ko": "업데이트 피드",
+        "en": "Update Feed",
+        "zh-Hant": "更新動態"
+      },
+      "image": "img/games/feed.webp",
+      "states": {
+        "game": "live",
+        "data": "live"
+      },
+      "since": "2026-12-15",
+      "updated": "2026-12-15",
+      "aliases": [
+        "업데이트",
+        "패치",
+        "패치노트",
+        "점검",
+        "신규 소식",
+        "업데이트 피드",
+        "최신 업데이트",
+        "update feed",
+        "patch notes",
+        "patch"
+      ],
+      "tools": [
+        {
+          "label": {
+            "ko": "타임라인 — 최신 15건 한 줄기",
+            "en": "Timeline — the latest 15 in one stream",
+            "zh-Hant": "時間軸 — 最新 15 則一線看完"
+          },
+          "href": "#tab-all",
+          "cat": "tool",
+          "aliases": [
+            "타임라인",
+            "최신순",
+            "전체 보기",
+            "업데이트 목록",
+            "timeline",
+            "all updates"
+          ]
+        },
+        {
+          "label": {
+            "ko": "이번 주 업데이트만",
+            "en": "This week's updates only",
+            "zh-Hant": "只看本週更新"
+          },
+          "href": "#tab-week",
+          "cat": "tool",
+          "aliases": [
+            "이번 주",
+            "주간",
+            "최근 7일",
+            "이번주 패치",
+            "week",
+            "this week"
+          ]
+        },
+        {
+          "label": {
+            "ko": "게임별 최신 소식",
+            "en": "Latest per game",
+            "zh-Hant": "各遊戲最新消息"
+          },
+          "href": "#tab-game",
+          "cat": "tool",
+          "aliases": [
+            "게임별",
+            "게임별 최신",
+            "게임별 패치",
+            "by game",
+            "per game"
+          ]
+        }
+      ]
     }
   }
 }

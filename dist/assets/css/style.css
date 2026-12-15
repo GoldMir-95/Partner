@@ -287,7 +287,7 @@ code, kbd { font-family: var(--mono); font-size: 0.9em; }
   border-radius: 9px; background: var(--accent-soft); color: var(--accent); font-size: 0.9rem; font-weight: 800;
   border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
 }
-.tool-card { display: flex; flex-direction: column; padding: 1.35rem; transition: transform 0.16s ease, border-color 0.16s ease; }
+.tool-card { display: flex; flex-direction: column; padding: 1.35rem; transition: transform 0.24s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.22s ease, box-shadow 0.24s ease; }
 .tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
 .tool-grid .tool-card h3 { font-size: 0.98rem; line-height: 1.4; }
 .tool-grid .tool-card .go { margin-top: 0.55rem; }
@@ -307,7 +307,7 @@ code, kbd { font-family: var(--mono); font-size: 0.9em; }
 .hub-quick-list a:hover .g { transform: translateX(2px); }
 .hub-quick-more { display: inline-block; margin-top: 0.75rem; font-size: 0.78rem; font-weight: 700; color: var(--accent); }
 .hub-quick-more:hover { text-decoration: underline; text-underline-offset: 3px; }
-.tool-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+.tool-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 35%, transparent); box-shadow: 0 20px 40px -32px rgba(0, 0, 0, 0.9), 0 0 26px -16px color-mix(in srgb, var(--accent) 60%, transparent); }
 .tool-card h3 { font-size: 1.02rem; margin-bottom: 0.35rem; }
 .tool-card p { color: var(--muted); font-size: 0.86rem; flex: 1; }
 .tool-card .go { font-size: 0.83rem; font-weight: 700; color: var(--accent); }
@@ -339,7 +339,9 @@ table.data .num { font-family: var(--mono); font-variant-numeric: tabular-nums; 
 .chip {
   border: 1px solid var(--border-strong); background: rgba(255, 255, 255, 0.03); color: var(--muted);
   padding: 0.38rem 0.8rem; border-radius: 999px; font: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
 }
+.chip:active { transform: scale(0.97); }
 .chip:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.3); }
 .chip[aria-pressed="true"] { background: var(--accent-soft); color: #fff; border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
 .search-input {
@@ -456,6 +458,10 @@ tr.is-active td { background: rgba(76, 201, 240, 0.08); }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  /* 움직임을 줄이도록 설정한 사람에게는 카드 들림·★ 팝도 없이 색만 바뀝니다 */
+  .game-card:hover, .game-card:focus-within { transform: none !important; }
+  .game-fav.is-pop { animation: none !important; }
+  .game-fav.is-pop::after { animation: none !important; opacity: 0; }
 }
 
 /* ==========================================================================
@@ -502,8 +508,9 @@ tr.is-active td { background: rgba(76, 201, 240, 0.08); }
   display: inline-flex; align-items: center; gap: 0.35rem;
   padding: 0.72rem 0.75rem 0.66rem; font-size: 0.87rem; font-weight: 650;
   color: var(--muted); white-space: nowrap; border-bottom: 2px solid transparent;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
 }
+.tab:active { transform: translateY(1px); }
 a.tab:hover { color: var(--text); }
 .tab[aria-current="page"] { color: #fff; border-bottom-color: var(--accent); }
 .tab.is-planned { color: var(--muted-2); cursor: default; }
@@ -591,8 +598,7 @@ body.is-search-open { overflow: hidden; }
 .hub-stats span { font-size: 0.76rem; color: var(--muted-2); letter-spacing: 0.04em; text-transform: uppercase; }
 
 /* ---------- 게임 카드 ---------- */
-.game-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
-@media (max-width: 1040px) { .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.game-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }@media (max-width: 1040px) { .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .game-grid { grid-template-columns: 1fr; } }
 /* 카드가 5개면 한 줄에 5개로 맞춰 마지막 카드만 남는 줄을 만들지 않습니다. */
 .game-grid.is-five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -604,14 +610,41 @@ body.is-search-open { overflow: hidden; }
 @media (max-width: 620px) { .game-grid.is-five { grid-template-columns: 1fr; } }
 .game-card {
   display: flex; flex-direction: column; gap: 0.5rem; padding: 1.3rem 1.3rem 1.15rem;
-  position: relative; overflow: hidden;
-  transition: transform 0.16s ease, border-color 0.16s ease;
+  position: relative; overflow: hidden; isolation: isolate;
+  transition: transform 0.26s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.24s ease,
+    box-shadow 0.26s ease, background-color 0.24s ease;
+}
+/* 카드 위쪽에서 은은하게 번지는 강조색 — 호버할 때만 보입니다.
+   z-index:-1 + isolation 으로 카드 배경 바로 위, 내용 아래에 깔립니다. */
+.game-card::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(120% 78% at 50% 0%,
+    color-mix(in srgb, var(--card-accent, var(--accent)) 16%, transparent), transparent 62%);
+  opacity: 0; transition: opacity 0.26s ease;
 }
 .game-card::before {
   content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
   background: var(--card-accent, var(--accent)); opacity: 0.9;
+  transition: opacity 0.24s ease;
 }
-.game-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--card-accent, var(--accent)) 45%, transparent); }
+@media (hover: hover) {
+  .game-card:hover, .game-card:focus-within {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--card-accent, var(--accent)) 45%, transparent);
+    box-shadow:
+      0 22px 44px -30px rgba(0, 0, 0, 0.95),
+      0 0 0 1px color-mix(in srgb, var(--card-accent, var(--accent)) 22%, transparent),
+      0 0 32px -16px color-mix(in srgb, var(--card-accent, var(--accent)) 60%, transparent);
+  }
+  .game-card:hover::after, .game-card:focus-within::after { opacity: 1; }
+  .game-card:hover::before, .game-card:focus-within::before { opacity: 1; }
+  /* 아직 허브가 없는 카드는 눌러도 갈 곳이 없으니 들러 올리지 않습니다 */
+  .game-card--soon:hover, .game-card--soon:focus-within {
+    transform: none; box-shadow: none;
+    border-color: var(--border-strong);
+  }
+  .game-card--soon:hover::after { opacity: 0.45; }
+}
 .game-card-top { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
 .game-mark {
   display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px;
@@ -979,6 +1012,23 @@ body[data-page="hub"] .nx-brand-title { font-weight: 800; }
   background: rgba(255, 209, 102, 0.18);
   text-shadow: 0 0 12px rgba(255, 209, 102, 0.55);
 }
+/* ★을 누를 때 — 별이 톡 튀어 오르고 테두리가 한 번 퍼집니다 (hub.js 가 is-pop 을 붙였다 뺍니다) */
+@keyframes nx-fav-pop {
+  0% { transform: scale(1) rotate(0deg); }
+  32% { transform: scale(1.32) rotate(-7deg); }
+  58% { transform: scale(0.93) rotate(3deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+@keyframes nx-fav-ring {
+  0% { opacity: 0.5; transform: scale(0.85); }
+  100% { opacity: 0; transform: scale(1.85); }
+}
+.game-fav::after {
+  content: ""; position: absolute; inset: -2px; border-radius: inherit;
+  border: 1px solid currentColor; opacity: 0; pointer-events: none;
+}
+.game-fav.is-pop { animation: nx-fav-pop 0.46s cubic-bezier(0.22, 0.85, 0.3, 1); }
+.game-fav.is-pop::after { animation: nx-fav-ring 0.46s ease-out; }
 
 /* ---------- (P1 #08 #09) 내 즐겨찾기 · 최근 방문 ---------- */
 .hub-personal {

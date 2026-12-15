@@ -79,6 +79,12 @@
       <xhtml:link rel="alternate" hreflang="x-default" href="https://goldmir-95.github.io/my/"/>
   </url>
   <url>
+    <loc>https://goldmir-95.github.io/feed/</loc>
+    <lastmod>2026-12-15</lastmod>
+      <xhtml:link rel="alternate" hreflang="ko" href="https://goldmir-95.github.io/feed/"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://goldmir-95.github.io/feed/"/>
+  </url>
+  <url>
     <loc>https://goldmir-95.github.io/ko/</loc>
     <lastmod>2026-12-15</lastmod>
       <xhtml:link rel="alternate" hreflang="ko" href="https://goldmir-95.github.io/ko/"/>

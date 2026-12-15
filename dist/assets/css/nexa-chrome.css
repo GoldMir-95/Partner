@@ -55,15 +55,20 @@
   min-height: var(--nx-header-h);
 }
 
-/* 브랜드 — 모든 페이지에서 왼쪽 같은 자리, 같은 크기 */
+/* 브랜드 — 모든 페이지에서 왼쪽 같은 자리, 같은 크기.
+   마크는 글자가 아니라 NEXA 독자 심볼(/assets/img/nexa-mark.svg)입니다.
+   site/extra/ 독립 허브에도 build.py 가 같은 <img> 마크업을 넣습니다. */
 .nx-brand { display: inline-flex; align-items: center; gap: 8px; flex: none; width: 208px; min-width: 0; }
 .nx-brand-mark {
   display: grid; place-items: center;
   width: 28px; height: 28px; border-radius: 8px;
-  border: 1px solid var(--line-2, var(--border-strong));
-  background: linear-gradient(150deg, var(--gold-soft, var(--accent-soft)), transparent);
+  flex: none; overflow: hidden;
+  border: 0; background: none;
   color: var(--gold-2, var(--accent)); font-size: 12px; font-weight: 800;
+  transition: transform 0.24s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.24s ease;
 }
+.nx-brand-mark img { width: 100%; height: 100%; display: block; border-radius: inherit; }
+.nx-brand:hover .nx-brand-mark { transform: translateY(-1px) scale(1.04); filter: drop-shadow(0 4px 12px rgba(255, 61, 110, 0.3)); }
 .nx-brand-site {
   font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
   color: var(--text-3, var(--muted-2));
@@ -86,6 +91,7 @@
   padding: 6px 10px; border-radius: 8px;
   font-size: 12.5px; font-weight: 600; color: var(--text-2, var(--muted));
   white-space: nowrap;
+  transition: color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
 }
 .nx-games a:hover { background: rgba(255, 255, 255, .05); color: var(--text); }
 .nx-games a[aria-current="page"] {
@@ -144,8 +150,9 @@
   display: block; padding: 5px 8px; border-radius: 7px;
   font-size: 12px; font-weight: 600; color: var(--text-2, var(--muted));
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
 }
-.nx-mega-list a:hover { background: rgba(255, 255, 255, .06); color: var(--text, #e9edf7); }
+.nx-mega-list a:hover { background: rgba(255, 255, 255, .06); color: var(--text, #e9edf7); transform: translateX(2px); }
 .nx-mega-list a[aria-current="page"] { color: var(--gold-2, var(--accent)); background: var(--gold-soft, var(--accent-soft)); }
 .nx-mega-soon { color: var(--text-3, var(--muted-2)); cursor: default; white-space: normal; line-height: 1.35; }
 .nx-mega-soon small {
@@ -170,10 +177,12 @@
   background: var(--gold-soft, var(--accent-soft));
   color: var(--gold-2, var(--accent));
   font-size: 11px; font-weight: 700; white-space: nowrap;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
 }
 .nx-chip strong { font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
 button.nx-chip { cursor: pointer; font-family: inherit; }
-button.nx-chip:hover { border-color: var(--gold, var(--accent)); }
+button.nx-chip:hover { border-color: var(--gold, var(--accent)); background: color-mix(in srgb, var(--gold, var(--accent)) 18%, transparent); }
+button.nx-chip:active { transform: scale(0.97); }
 .nx-icon-btn {
   display: grid; place-items: center;
   width: 32px; height: 32px; border-radius: 8px;
@@ -181,8 +190,10 @@ button.nx-chip:hover { border-color: var(--gold, var(--accent)); }
   background: var(--panel, var(--surface));
   color: var(--text-2, var(--muted));
   cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
 }
 .nx-icon-btn:hover { color: var(--gold-2, var(--accent)); border-color: var(--line-2, var(--border-strong)); }
+.nx-icon-btn:active { transform: scale(0.95); }
 
 /* 언어 전환 — 멀티 언어 페이지에서만 쓰는 알약 */
 .nx-lang {
@@ -276,7 +287,9 @@ button.nx-chip:hover { border-color: var(--gold, var(--accent)); }
   color: var(--text-2, var(--muted));
   font-family: inherit; font-size: 13px; font-weight: 700; line-height: 1.4;
   white-space: nowrap; cursor: pointer;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 }
+.nx-tab:active { transform: translateY(1px); }
 .nx-tab small { font-size: 10.5px; font-weight: 600; color: var(--text-3, var(--muted-2)); }
 .nx-tab:hover { color: var(--text); background: rgba(255, 255, 255, .04); }
 .nx-tab[aria-current="page"],
@@ -388,7 +401,9 @@ button.nx-chip:hover { border-color: var(--gold, var(--accent)); }
   padding: 6px 13px; border-radius: 999px; border: 1px solid transparent;
   background: transparent; color: var(--text-2, var(--muted));
   font-family: inherit; font-size: 12.5px; font-weight: 700; white-space: nowrap; cursor: pointer;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 }
+.nx-seg button:active { transform: scale(0.97); }
 .nx-seg button small { font-size: 10px; font-weight: 600; color: var(--text-3, var(--muted-2)); }
 .nx-seg button:hover { color: var(--text, #e9edf7); background: rgba(255, 255, 255, .05); }
 .nx-seg button[aria-selected="true"] {
@@ -616,4 +631,45 @@ button.nx-chip:hover { border-color: var(--gold, var(--accent)); }
   .nx-comments-inner { width: calc(100% - 24px); }
   .nx-comments-title { font-size: 15.5px; }
   .nx-comments-body { padding: 10px; border-radius: 12px; }
+}
+
+/* ==========================================================================
+ 마이크로 인터랙션 — 눌림·전환을 짧고 일정하게 (P3 #19)
+ base.html 페이지와 독립 허브가 같은 손맛을 쓰도록 이 파일에 모읍니다.
+ ========================================================================== */
+.nx-lang a { transition: color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease; }
+.nx-brand-site,
+.nx-brand-sep,
+.nx-brand-title { transition: color 0.2s ease; }
+.nx-brand:hover .nx-brand-title { color: var(--text, #e9edf7); }
+.nx-mega-btn { transition: color 0.16s ease, background-color 0.16s ease; }
+.nx-mega-list a:hover .nx-mega-count { border-color: var(--gold, var(--accent)); }
+.nx-chip:focus-visible,
+.nx-icon-btn:focus-visible,
+.nx-tab:focus-visible,
+.nx-mega-btn:focus-visible,
+.nx-lang a:focus-visible,
+.nx-games a:focus-visible {
+  outline: 2px solid var(--gold, var(--accent));
+  outline-offset: 2px;
+}
+
+/* 움직임을 줄이도록 설정한 사람에게는 전환·애니메이션을 끕니다 */
+@media (prefers-reduced-motion: reduce) {
+  .nx-brand-mark,
+  .nx-brand-mark img,
+  .nx-brand-title,
+  .nx-chip,
+  .nx-icon-btn,
+  .nx-tab,
+  .nx-mega-btn,
+  .nx-mega-list a,
+  .nx-lang a,
+  .nx-games a,
+  .nx-seg button {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+  .nx-brand:hover .nx-brand-mark { transform: none; filter: none; }
 }

@@ -315,13 +315,14 @@ gmeta-hub/
 │     └─ dednet/               game_meta (출시 전)
 ├─ site/
 │  ├─ templates/base.html      페이지 껍데기(헤더·게임 탭·검색 오버레이·푸터·SEO 자리표시자)
-│  ├─ static/                  css / js / img(og.png)
+│  ├─ static/                  css / js / img(nexa-mark.svg · favicon.svg · og-default.png)
 │  └─ extra/silver-palace/     ★ 독립 허브 앱 — 공통 크롬(nexa-chrome.css)만 공유하고 dist/ 루트로 복사
 ├─ scripts/
 │  ├─ build.py                 정적 생성기 — registry·pages·guides 를 읽어 페이지 생성
 │  ├─ check_build.py           결과물 검사 (링크·앵커·hreflang·sitemap·검색 인덱스·데이터)
 │  ├─ fetch_updates.py         게임별 소식 수집 + diff 파이프라인 (adapter 구조)
-│  └─ make_og.py               공유 미리보기 이미지 재생성 (Pillow, 선택)
+│  ├─ make_og.py               공유 미리보기 이미지(og-default.png) 재생성 (Pillow, 선택)
+│  ├─ nexa_mark.py             NEXA 심볼 좌표 — nexa-mark.svg · favicon.svg · apple-touch-icon.png 생성 (Pillow)
 ├─ tests/run_js_tests.py       계산기·필터·지도·검색 스크립트 실행 검증
 ├─ .github/workflows/
 │  ├─ deploy-pages.yml         main push → 빌드·검사 → GitHub Pages 배포
@@ -336,6 +337,7 @@ gmeta-hub/
 - **게임 페이지**: 컴팩트 배너(제목·KPI·플랫폼 칩) + 좌우 2컬럼(`nx-layout`) — 왼쪽은 게임별 패널 탭(한눈에/진행 보드/지도·지역/출시 정보/가이드 등), 오른쪽은 고정 패널(`nx-rail`: 상태·핵심 정보·바로가기·공식 링크·정보 기준). 패널 구성은 `data/games/<slug>/home.json` 에서 정하고, 체크리스트 상태와 탭 전환은 `assets/js/hub-tools.js` 가 브라우저에만 저장합니다.
 - **가이드**: 목차(TOC)·본문·FAQ·출처·이어 읽을 가이드
 - **검색**: 헤더의 `검색` 버튼 또는 `/` 키 → 오버레이 검색. 게임·페이지·캐릭터·가이드를 즉시 필터링.
+- **로컬 행동 집계** (`assets/js/chrome.js`): 페이지 조회·검색어(결과 0건 포함)·게임 카드/도구 클릭·즐겨찾기 토글을 `localStorage['nexa:analytics:v1']` 에만 쌓습니다. 서버로 보내는 코드는 없습니다. GA4/Plausible 을 붙일 때는 `window.NEXA_ANALYTICS.sink = function (name, params) { gtag('event', name, params); }` 한 줄만 추가하면 그동안 쌓인 이름·값 그대로 전송됩니다. 직접 기록은 `window.NEXA_TRACK('event', {key: 'value'})`, 확인·삭제는 `window.NEXA_ANALYTICS.summary()` · `.clear()`, 끄기는 `.setEnabled(false)`. Do Not Track·Global Privacy Control 이 켜져 있으면 자동 수집을 하지 않습니다.
 
 ---
 
@@ -345,7 +347,7 @@ gmeta-hub/
 python3 scripts/build.py --clean     # dist/ 생성
 python3 scripts/check_build.py       # 오류 0 / 경고 0 이어야 정상
 pip install -r tests/requirements-dev.txt
-python3 tests/run_js_tests.py        # 계산기 수치·필터·지도 저장·검색 매칭을 실제 JS 엔진에서 실행
+python3 tests/run_js_tests.py        # 계산기 수치·필터·지도 저장·검색 매칭·방문 기록·행동 집계를 실제 JS 엔진에서 실행
 ```
 
 `check_build.py` 가 보는 것:
@@ -424,7 +426,7 @@ python3 tests/run_js_tests.py        # 계산기 수치·필터·지도 저장·
 - **캐릭터 번체 이름**: 넷이즈가 중문 캐릭터 명을 공개하지 않아 영어 표기로 나옵니다(의도된 처리). 한국어 표기는 임시 음차입니다.
 - **지도**: 배경과 마커는 자리표시자입니다. 실제 지형·좌표는 출시 후 공급됩니다.
 - **자동 수집 뉴스**: 원문 언어 그대로 들어옵니다. `display_title` 에 번역을 넣으면 그 언어 페이지에서 번역문이 보입니다.
-- **이미지**: 공식 스크린샷은 아직 넣지 않았습니다. OG 이미지 한 장(`assets/img/og.png`)만 있습니다.
+- **이미지**: 공식 스크린샷은 아직 넣지 않았습니다. 공용 OG 이미지 한 장(`assets/img/og-default.png`, 1200×630)과 NEXA 심볼(`assets/img/nexa-mark.svg` · `favicon.svg` · `apple-touch-icon.png`)만 있습니다. OG 이미지는 `python3 scripts/make_og.py`, 심볼은 `python3 scripts/nexa_mark.py` 로 다시 그립니다.
 - **검색**: 클라이언트 즉시 검색이라 페이지 수가 수천 개로 늘면 별도 검색 인덱스가 필요합니다. 지금 규모(54페이지)에서는 정적 JSON으로 충분합니다.
 - **법적 고지**: 비공식 팬 사이트이며 각 게임 개발사·퍼블리셔와 무관하다는 문구가 모든 페이지 하단에 있습니다.
 - **문의 메일**: `config.json` 의 `contact_email`(현재 `goldmir100@gmail.com`)이 사이트에 공개됩니다. 전용 주소를 쓰려면 이 값만 바꾸면 됩니다.

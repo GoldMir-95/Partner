@@ -715,10 +715,120 @@ def run_visit_recorder() -> int:
     return 0 if not problems else 1
 
 
+def run_analytics() -> int:
+    """chrome.js — 로컬 행동 집계 (P2 #17): 조회·검색(0건 포함)·즐겨찾기·NEXA_TRACK 훅."""
+    src = (JS / "chrome.js").read_text(encoding="utf-8")
+    prelude = '''
+    var __store = {};
+    var window = globalThis;
+    window.localStorage = {
+      getItem: function (k) { return __store[k] === undefined ? null : __store[k]; },
+      setItem: function (k, v) { __store[k] = String(v); },
+      removeItem: function (k) { delete __store[k]; }
+    };
+    var __timers = [];
+    var setTimeout = function (fn) { __timers.push(fn); return __timers.length; };
+    var clearTimeout = function () {};
+    var __flush = function () { var list = __timers; __timers = []; list.forEach(function (f) { f(); }); };
+    var __handlers = {};
+    var __results = { count: 0, empty: true };
+    var __favButton = {
+      getAttribute: function (k) {
+        if (k === "data-fav-toggle") return "lol";
+        if (k === "aria-pressed") return "true";
+        return null;
+      },
+      closest: function (sel) { return sel === "[data-fav-toggle]" ? __favButton : null; }
+    };
+    var document = {
+      body: {
+        hasAttribute: function (n) { return n === "data-page"; },
+        getAttribute: function (n) {
+          if (n === "data-page") return "hub";
+          if (n === "data-game") return "";
+          return null;
+        }
+      },
+      documentElement: { getAttribute: function () { return "ko"; } },
+      referrer: "",
+      querySelector: function (sel) {
+        if (sel === "[data-search-results]") return { children: { length: __results.count } };
+        if (sel === "[data-search-empty]") return { hidden: !__results.empty };
+        if (sel === "[data-search-input]") return { value: "" };
+        return null;
+      },
+      querySelectorAll: function () { return []; },
+      addEventListener: function (type, fn) { __handlers[type] = fn; }
+    };
+    var location = { pathname: "/ko/", hash: "", host: "goldmir-95.github.io" };
+    '''
+    ctx = quickjs.Context()
+    ctx.eval(prelude)
+    ctx.eval(src)
+
+    problems = []
+    if not ctx.eval('typeof window.NEXA_TRACK === "function"'):
+        problems.append("window.NEXA_TRACK 훅이 없음")
+    if not ctx.eval('typeof window.NEXA_ANALYTICS === "object"'):
+        problems.append("window.NEXA_ANALYTICS 가 없음")
+
+    pages = ctx.eval('window.NEXA_ANALYTICS.summary().pageviews.total')
+    if pages != 1:
+        problems.append(f"페이지 조회 {pages}건 (기대 1)")
+    if not ctx.eval('!!window.NEXA_ANALYTICS.summary().pageviews.paths["/ko/"]'):
+        problems.append("조회 경로가 집계되지 않음")
+
+    ctx.eval('window.NEXA_TRACK("custom_event", { key: "value" });')
+    if not ctx.eval('window.NEXA_ANALYTICS.read().events.some(function (e) { return e.e === "custom_event" && e.key === "value"; })'):
+        problems.append("NEXA_TRACK 으로 넣은 이벤트가 남지 않음")
+
+    # 결과 0건 검색 — 입력이 멈추면 한 건으로 셉니다.
+    ctx.eval('''
+    __handlers.input({ target: { hasAttribute: function (n) { return n === "data-search-input"; }, value: "없는검색어" } });
+    __flush();
+    ''')
+    summary = json.loads(ctx.eval('JSON.stringify(window.NEXA_ANALYTICS.summary().searches)'))
+    if summary["total"] != 1 or summary["empty"] != 1:
+        problems.append(f"0건 검색 집계 {summary} (기대 total 1 · empty 1)")
+
+    # 결과가 있는 검색
+    ctx.eval('__results.count = 3; __results.empty = false;')
+    ctx.eval('''
+    __handlers.input({ target: { hasAttribute: function (n) { return n === "data-search-input"; }, value: "포켓몬" } });
+    __flush();
+    ''')
+    summary = json.loads(ctx.eval('JSON.stringify(window.NEXA_ANALYTICS.summary().searches)'))
+    terms = {item["q"]: item for item in summary["top"]}
+    if summary["total"] != 2 or summary["empty"] != 1:
+        problems.append(f"검색 집계 {summary} (기대 total 2 · empty 1)")
+    elif terms.get("포켓몬", {}).get("empty") != 0:
+        problems.append(f"결과가 있는 검색이 0건으로 잡힘: {terms.get('포켓몬')}")
+
+    # 즐겨찾기 토글 — hub.js 가 aria-pressed 를 바꾼 뒤 값을 읽습니다.
+    ctx.eval('__handlers.click({ target: __favButton });')
+    ctx.eval('__flush();')
+    favs = json.loads(ctx.eval('JSON.stringify(window.NEXA_ANALYTICS.read().favorites)'))
+    if favs.get("add") != 1 or not favs.get("items", {}).get("lol", {}).get("on"):
+        problems.append(f"즐겨찾기 집계 {favs}")
+
+    stored = ctx.eval('window.localStorage.getItem("nexa:analytics:v1")')
+    if not stored or '"v":1' not in stored:
+        problems.append("저장 키 nexa:analytics:v1 이 없거나 형식이 다름")
+
+    ctx.eval('window.NEXA_ANALYTICS.clear();')
+    if ctx.eval('window.NEXA_ANALYTICS.read().pageviews.total') != 0:
+        problems.append("clear() 후에도 집계가 남음")
+
+    print(f"[js] chrome.js 분석 — 조회 {pages}건 · 검색 0건 {summary['empty']}건 · 즐겨찾기 {'OK' if not problems else '오류'}")
+    for problem in problems:
+        print(f"[js] 실패: {problem}", file=sys.stderr)
+    return 0 if not problems else 1
+
+
 def main() -> int:
     codes = [run_calculator(), run_characters_filter(), run_map_filter(), run_search_filter(),
              run_genre_filter(), run_search_index(), run_hub_personal(), run_search_ui(),
-             run_visit_recorder()]
+             run_visit_recorder(), run_analytics()]
     if any(codes):
         print("[js] 일부 테스트 실패", file=sys.stderr)
         return 1

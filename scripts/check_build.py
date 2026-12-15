@@ -670,6 +670,42 @@ def check_track3(site: "builder.Site") -> None:
             errors.append(f"{rel}: 메인 카피가 없음")
 
 
+def check_brand_and_locale(site: "builder.Site") -> None:
+    """브랜드 자산 통일(P3 #18)과 en·zh-hant 페이지의 한국어 잔재 0건(P2 #15)."""
+    og_url = site.og_image_url()
+    mark_url = site.asset_url(builder.BRAND_MARK_PATH)
+    letter_mark = '<span class="nx-brand-mark" aria-hidden="true">N</span>'
+    for path in DIST.rglob("*.html"):
+        rel = path.relative_to(DIST).as_posix()
+        raw = read(path)
+        if 'property="og:image"' in raw and og_url not in raw:
+            errors.append(f"{rel}: og:image 가 공용 이미지({og_url})가 아님")
+        if 'class="nx-brand"' in raw:
+            if mark_url not in raw:
+                errors.append(f"{rel}: 상단 로고가 NEXA 심볼({mark_url})이 아님")
+            if letter_mark in raw:
+                errors.append(f"{rel}: 글자 로고(N)가 남아 있음")
+        icons = re.findall(r'<link rel="icon"[^>]*>', raw)
+        if icons and not any(builder.FAVICON_PATH in tag for tag in icons):
+            errors.append(f"{rel}: 파비콘이 공용 심볼({builder.FAVICON_PATH})이 아님")
+
+    hangul = re.compile(r"[\uac00-\ud7a3]")
+    for lang in LANGS:
+        if lang == "ko":
+            continue
+        folder = DIST / SLUGS[lang]
+        if not folder.exists():
+            continue
+        for path in sorted(folder.rglob("*.html")):
+            rel = path.relative_to(DIST).as_posix()
+            raw = read(path)
+            # 언어 전환기의 '한국어'는 그 언어의 이름이라 원문 그대로 둠니다.
+            raw = re.sub(r'<a [^>]*hreflang="ko"[^>]*>한국어</a>', "", raw)
+            found = hangul.findall(raw)
+            if found:
+                errors.append(f"{rel}: {lang} 페이지에 번역되지 않은 한국어가 {len(found)}자 있음")
+
+
 def main() -> int:
     if not DIST.exists():
         print("dist/가 없습니다. 먼저 python3 scripts/build.py 를 실행하세요.", file=sys.stderr)
@@ -705,6 +741,7 @@ def main() -> int:
     check_verification_files()
     check_search_index(site)
     check_track3(site)
+    check_brand_and_locale(site)
     check_data(site)
 
     print(f"[check] 콘텐츠 페이지 {len(pages)}개 · HTML {len(list(DIST.rglob('*.html')))}개 · "

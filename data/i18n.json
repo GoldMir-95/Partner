@@ -1463,6 +1463,11 @@
       "en": "Contact",
       "zh-Hant": "聯絡"
     },
+    "nav.feed": {
+      "ko": "업데이트 피드",
+      "en": "Update feed",
+      "zh-Hant": "更新動態"
+    },
     "footer.guides": {
       "ko": "가이드",
       "en": "Guides",
@@ -2337,6 +2342,36 @@
       "ko": "쿠폰·일정",
       "en": "Codes & schedule",
       "zh-Hant": "兌換碼與行程"
+    },
+    "hub.feed.note": {
+      "ko": "매일 갱신 · 2026-12-15 확인",
+      "en": "Updated daily · checked 2026-12-15",
+      "zh-Hant": "每日更新 · 2026-12-15 確認"
+    },
+    "hub.feed.card": {
+      "ko": "게임 11종 최신 업데이트 15건 · 패치·점검·출시 타임라인 · 이번 주 필터 · 공식 공지 출처",
+      "en": "15 latest updates across 11 games · patch, maintenance and launch timeline · this-week filter · official sources",
+      "zh-Hant": "11 款遊戲 15 則最新更新 · 改版、維護、上市時間軸 · 本週篩選 · 官方公告來源"
+    },
+    "hub.feed.genre": {
+      "ko": "업데이트 · 유틸리티",
+      "en": "Updates · Utility",
+      "zh-Hant": "更新 · 實用"
+    },
+    "hub.feed.mod.timeline": {
+      "ko": "타임라인",
+      "en": "Timeline",
+      "zh-Hant": "時間軸"
+    },
+    "hub.feed.mod.week": {
+      "ko": "이번 주",
+      "en": "This week",
+      "zh-Hant": "本週"
+    },
+    "hub.feed.mod.game": {
+      "ko": "게임별 최신",
+      "en": "Latest per game",
+      "zh-Hant": "各遊戲最新"
     },
     "hub.calendar.mod.info": {
       "ko": "시간대·출처",
