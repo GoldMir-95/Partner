@@ -659,7 +659,7 @@ function openModal(id) {
         <div class="auglist">${augTop.map(([name, score], i) => `
           <div class="augrow"><span class="mono" style="color:var(--text-3)">${i+1}</span>
             <span>${name}</span>
-            <span class="bar"><i style="width:${Math.min(100, score)}%"></i></span>
+            <span class="bar"><i style="width:${Math.max(10, Math.min(100, Math.round((score - 70) / 30 * 100)))}%"></i></span>
             <em>${score}</em></div>`).join('')}</div>
       </div>
       <button type="button" class="btn btn-gold btn-wide" onclick="useInCompare('${c.id}')">3택 비교기에 이 챔피언 넣기</button>
