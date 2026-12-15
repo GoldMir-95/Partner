@@ -71,8 +71,9 @@ code, kbd { font-family: var(--mono); font-size: 0.9em; }
 .wrap { width: min(1120px, calc(100% - 2.5rem)); margin-inline: auto; }
 .section { padding: 3.2rem 0; }
 .section + .section { border-top: 1px solid var(--border); }
-.section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.75rem 1.5rem; margin-bottom: 1.5rem; }
-.section-head p { color: var(--muted); margin: 0; max-width: 62ch; font-size: 0.95rem; }
+.section-head { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; margin-bottom: 1.6rem; }
+.section-head h2 { margin-bottom: 0; }
+.section-head p { color: var(--muted); margin: 0; max-width: 46rem; font-size: 0.93rem; line-height: 1.65; word-break: keep-all; }
 
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
